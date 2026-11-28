@@ -1,0 +1,32 @@
+import json
+from benchmarking.grammar_headroom.manual_lmql_primitives import json_value
+from benchmarking.grammar_headroom.manual_lmql_case40 import check40
+sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+    "{PREFIX}"
+    '{{"input":'
+    INPUT = json_value(PATTERNS["OBJECT_ROOT"], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{INPUT}"
+    check40('input', json.loads(INPUT))
+    ',"engine":'
+    ENGINE = json_value(PATTERNS["OBJECT_ROOT"], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{ENGINE}"
+    check40('engine', json.loads(ENGINE))
+    ',"output":'
+    OUTPUT = json_value(PATTERNS["OBJECT_ROOT"], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{OUTPUT}"
+    check40('output', json.loads(OUTPUT))
+    seen = [',"input":',',"engine":',',"output":']
+    while True:
+        "[NEXT]" where REGEX(NEXT, PATTERNS['OPEN_NEXT']) and (NEXT == '}' or not NEXT in seen)
+        if NEXT == '}':
+            break
+        key = json.loads(NEXT[1:-1])
+        if key == 'general':
+            GENERAL = json_value(PATTERNS['OBJECT_ROOT'], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+            "{GENERAL}"
+            check40('general', json.loads(GENERAL))
+        else:
+            EXTRA = json_value(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+            "{EXTRA}"
+        seen.append(NEXT)
+    return context.prompt[len(PREFIX):]

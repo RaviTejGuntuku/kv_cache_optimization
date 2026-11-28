@@ -1,0 +1,62 @@
+{
+  "policy": {
+    "conditional": "local",
+    "regex": "regular",
+    "oneof": "local",
+    "dependencies": "simple",
+    "closure": "static",
+    "negation": "simple",
+    "tuples": "ban_interactions"
+  },
+  "dfa_state_cap": null,
+  "total": {
+    "candidate": 4423,
+    "review": 233,
+    "excluded": 567
+  },
+  "by_benchmark": {
+    "benchson": {
+      "candidate": 132,
+      "review": 7,
+      "excluded": 11
+    },
+    "mdonigian": {
+      "candidate": 427,
+      "review": 8,
+      "excluded": 65
+    },
+    "ExtractBench": {
+      "candidate": 5
+    },
+    "JSONSchemaBench-test": {
+      "candidate": 2571,
+      "excluded": 187,
+      "review": 97
+    },
+    "SchemaBench-Complex-subset": {
+      "excluded": 158,
+      "candidate": 659,
+      "review": 71
+    },
+    "SchemaBench-Escape-local": {
+      "candidate": 629,
+      "excluded": 146,
+      "review": 50
+    }
+  },
+  "refinement": {
+    "candidate": 322,
+    "review": 233,
+    "excluded": 9
+  },
+  "remaining_reason_counts": {
+    "bounded_recursion_completion": 131,
+    "missing_or_invalid_reference": 33,
+    "review_unique_item_shape": 43,
+    "review_restricted_object_uniqueness": 10,
+    "regex_adapter_or_construction": 25,
+    "applicator_interaction": 18,
+    "general_object_uniqueness": 9,
+    "contains_domain_construction_review": 1
+  }
+}

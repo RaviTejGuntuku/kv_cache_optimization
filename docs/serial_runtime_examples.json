@@ -1,0 +1,259 @@
+{
+  "note": "Synthetic design examples, not corpus samples or executed model traces. Valid/invalid values checked using Draft202012Validator. Error expectations for source semantics are design expectations, not machine proofs of evidence absence.",
+  "examples": [
+    {
+      "id": "shipping",
+      "task": "Create the shipping instruction. Use exactly the requested method, full address and listed labels; do not add labels.",
+      "source": "Deliver the glass vase to 18 River Rd, Boston. Add FRAGILE and KEEP_DRY labels.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Full street delivery address supplied in the request."
+          },
+          "method": {
+            "enum": [
+              "pickup",
+              "delivery"
+            ]
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "FRAGILE",
+                "KEEP_DRY",
+                "RUSH"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 3,
+            "uniqueItems": true,
+            "contains": {
+              "const": "FRAGILE"
+            }
+          }
+        },
+        "required": [
+          "method",
+          "labels"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "method": {
+              "const": "delivery"
+            }
+          },
+          "required": [
+            "method"
+          ]
+        },
+        "then": {
+          "required": [
+            "address"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "address"
+            ]
+          }
+        }
+      },
+      "valid": [
+        {
+          "address": "18 River Rd, Boston",
+          "method": "delivery",
+          "labels": [
+            "FRAGILE",
+            "KEEP_DRY"
+          ]
+        }
+      ],
+      "invalid": [
+        {
+          "method": "delivery",
+          "labels": [
+            "FRAGILE"
+          ]
+        },
+        {
+          "address": "18 River Rd, Boston",
+          "method": "pickup",
+          "labels": [
+            "FRAGILE"
+          ]
+        },
+        {
+          "method": "pickup",
+          "labels": [
+            "FRAGILE",
+            "FRAGILE"
+          ]
+        }
+      ],
+      "failure_variant": {
+        "source": "Deliver the glass vase to the customer in Boston. Add FRAGILE and KEEP_DRY labels. No street address is supplied.",
+        "code": "EVIDENCE_MISSING",
+        "instance_path": "/address"
+      }
+    },
+    {
+      "id": "invoice",
+      "task": "Extract the invoice lines in their source order. Copy unit prices exactly; do not infer missing prices.",
+      "source": "Invoice INV-17. Line 1: SKU A, quantity 2, unit price 12.50. Line 2: SKU B, quantity 1, unit price 8.00.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "invoice_id": {
+            "const": "INV-17"
+          },
+          "lines": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "properties": {
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "sku": {
+                  "enum": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "unit_price": {
+                  "type": "number",
+                  "minimum": 0,
+                  "multipleOf": 0.01
+                }
+              },
+              "required": [
+                "quantity",
+                "sku",
+                "unit_price"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "invoice_id",
+          "lines"
+        ],
+        "additionalProperties": false
+      },
+      "valid": [
+        {
+          "invoice_id": "INV-17",
+          "lines": [
+            {
+              "quantity": 2,
+              "sku": "A",
+              "unit_price": 12.5
+            },
+            {
+              "quantity": 1,
+              "sku": "B",
+              "unit_price": 8
+            }
+          ]
+        }
+      ],
+      "invalid": [
+        {
+          "invoice_id": "INV-17",
+          "lines": [
+            {
+              "quantity": 2,
+              "sku": "A",
+              "unit_price": 12.505
+            },
+            {
+              "quantity": 1,
+              "sku": "B",
+              "unit_price": 8
+            }
+          ]
+        }
+      ],
+      "failure_variant": {
+        "source": "Invoice INV-17. Line 1: SKU A, quantity 2, unit price 12.50. Line 2: SKU B, quantity 1; unit price is not provided.",
+        "code": "EVIDENCE_MISSING",
+        "instance_path": "/lines/1/unit_price"
+      }
+    },
+    {
+      "id": "currency_conflict",
+      "task": "Extract the currency stated in the source; do not convert or substitute currencies.",
+      "source": "Invoice currency: EUR.",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "currency": {
+            "enum": [
+              "USD",
+              "GBP"
+            ]
+          }
+        },
+        "required": [
+          "currency"
+        ],
+        "additionalProperties": false
+      },
+      "valid": [
+        {
+          "currency": "USD"
+        },
+        {
+          "currency": "GBP"
+        }
+      ],
+      "invalid": [
+        {
+          "currency": "EUR"
+        }
+      ],
+      "expected_error": "SOURCE_SCHEMA_CONFLICT",
+      "note": "The valid witnesses satisfy the schema but are not task-correct outputs for this source."
+    },
+    {
+      "id": "contradictory_bounds",
+      "task": "Return an integer satisfying the supplied schema.",
+      "source": "",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "integer",
+        "allOf": [
+          {
+            "minimum": 10
+          },
+          {
+            "maximum": 5
+          }
+        ]
+      },
+      "valid": [],
+      "invalid": [
+        5,
+        10,
+        7
+      ],
+      "expected_error": "UNSATISFIABLE_SCHEMA",
+      "note": "Analytic proof: x >= 10 and x <= 5 cannot both hold. Enumeration is not the proof."
+    }
+  ]
+}

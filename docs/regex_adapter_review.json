@@ -1,0 +1,293 @@
+{
+  "audit_deadline_seconds": 5,
+  "rows": [
+    {
+      "pattern": "$$cap_appname-",
+      "prior_status": "unsupported_adapter",
+      "status": "compiled",
+      "normalized": "$$cap_appname-",
+      "states": 3,
+      "seconds": 0.0005162500019650906,
+      "js_differential_examples": 24
+    },
+    {
+      "pattern": "(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))/(?:\\d|[12]\\d|3[01])",
+      "prior_status": "timeout",
+      "status": "compiled",
+      "normalized": "(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))/(?:\\d|[12]\\d|3[01])",
+      "states": 3507,
+      "seconds": 2.294150458998047,
+      "js_differential_examples": 24
+    },
+    {
+      "pattern": "((^$)|(^.*[^/]$))",
+      "prior_status": "unsupported_adapter",
+      "status": "compiled",
+      "normalized": "^$|^.*[^/]$",
+      "states": 4,
+      "seconds": 0.05384620898985304,
+      "js_differential_examples": 24
+    },
+    {
+      "pattern": "((^|\\.)((25[0-5])|(2[0-4]\\d)|(1\\d\\d)|([1-9]?\\d))){4}/(?:\\d|[12]\\d|3[01])",
+      "prior_status": "unsupported_adapter",
+      "status": "adapter_gap",
+      "error": "'^'",
+      "seconds": 0.0038817919848952442
+    },
+    {
+      "pattern": "(?:^|\\r?\\n)-----BEGIN CERTIFICATE-----(?:\\r?\\n)(?:(?:\\s*[A-Za-z0-9+/]){4})*(?:(?:\\s*[A-Za-z0-9+/]){2}(?:\\s*=){2}|(?:\\s*[A-Za-z0-9+/]){3}(?:\\s*=))?\\s*(?:\\r?\\n)-----END CERTIFICATE-----(?:$|\\r?\\n)",
+      "prior_status": "unsupported_adapter",
+      "status": "adapter_gap",
+      "error": "'^'",
+      "seconds": 0.00048083302681334317
+    },
+    {
+      "pattern": "(@(annually|yearly|monthly|weekly|daily|hourly))|((((\\d+,)+\\d+|(\\d+(\\/|-)\\d+)|\\d+|\\*) ?){5,7})",
+      "prior_status": "timeout",
+      "status": "timeout",
+      "error": "extended_audit_deadline",
+      "seconds": 5.007066999998642
+    },
+    {
+      "pattern": "([A-Za-z0-9_-]*\\.(mp4|webm|gif)$|\\$[A-Za-z0-9_]+)",
+      "prior_status": "unsupported_adapter",
+      "status": "compiled",
+      "normalized": "[A-Za-z0-9_-]*\\.(mp4|webm|gif)$|\\$[A-Za-z0-9_]+",
+      "states": 32,
+      "seconds": 0.010913667007116601,
+      "js_differential_examples": 24
+    },
+    {
+      "pattern": "(^$|^.*=.*$)",
+      "prior_status": "unsupported_adapter",
+      "status": "compiled",
+      "normalized": "^$|^.*=.*$",
+      "states": 5,
+      "seconds": 0.0003725829883478582,
+      "js_differential_examples": 24
+    },
+    {
+      "pattern": "(^(http://|https://|/).*|\\$[A-Za-z0-9_]+)",
+      "prior_status": "unsupported_adapter",
+      "status": "compiled",
+      "normalized": "^(http://|https://|/).*|\\$[A-Za-z0-9_]+",
+      "states": 34,
+      "seconds": 0.0035566659935284406,
+      "js_differential_examples": 24
+    },
+    {
+      "pattern": "(^.+$)",
+      "prior_status": "unsupported_adapter",
+      "status": "compiled",
+      "normalized": "^.+$",
+      "states": 3,
+      "seconds": 0.00015824998263269663,
+      "js_differential_examples": 24
+    },
+    {
+      "pattern": "(^FA$)|(^[OP]-$)",
+      "prior_status": "unsupported_adapter",
+      "status": "compiled",
+      "normalized": "^FA$|^[OP]-$",
+      "states": 5,
+      "seconds": 0.00036387500585988164,
+      "js_differential_examples": 24
+    },
+    {
+      "pattern": "(^[ABDES]?)|(^[ABDEMS]?[0-5](\\.[0-9])?$)",
+      "prior_status": "unsupported_adapter",
+      "status": "compiled",
+      "normalized": "^[ABDES]?|^[ABDEMS]?[0-5](\\.[0-9])?$",
+      "states": 7,
+      "seconds": 0.0011459169909358025,
+      "js_differential_examples": 24
+    },
+    {
+      "pattern": "(^[COHNPKS]|Na$)",
+      "prior_status": "unsupported_adapter",
+      "status": "compiled",
+      "normalized": "^[COHNPKS]|Na$",
+      "states": 9,
+      "seconds": 0.0005795419856440276,
+      "js_differential_examples": 24
+    },
+    {
+      "pattern": ".{8}-.{4}-.{4}-.{4}-.{12}",
+      "prior_status": "timeout",
+      "status": "timeout",
+      "error": "extended_audit_deadline",
+      "seconds": 5.006427916989196
+    },
+    {
+      "pattern": "AGR|CBA|MED|PAT|CTX|CIT|PMC|ETH|HIR",
+      "prior_status": "timeout",
+      "status": "timeout",
+      "error": "extended_audit_deadline",
+      "seconds": 5.004157959017903
+    },
+    {
+      "pattern": "INTERVAL_TICK|INTERVAL_M1|INTERVAL_M2|INTERVAL_M3|INTERVAL_M4|INTERVAL_M5|INTERVAL_M6|INTERVAL_M10|INTERVAL_M15|INTERVAL_M20|INTERVAL_M30|INTERVAL_H1|INTERVAL_H2|INTERVAL_H4|INTERVAL_D1|INTERVAL_W1|INTERVAL_MN1",
+      "prior_status": "timeout",
+      "status": "timeout",
+      "error": "extended_audit_deadline",
+      "seconds": 5.00330425001448
+    },
+    {
+      "pattern": "QTABLE_INT_TYPE|QTABLE_DOUBLE_TYPE|QTABLE_INT64_TYPE|QTABLE_CACHED_STRING_TYPE|QTABLE_TIME_TYPE|QTABLE_DATE_TYPE|QTABLE_STRING_TYPE",
+      "prior_status": "timeout",
+      "status": "timeout",
+      "error": "extended_audit_deadline",
+      "seconds": 5.004881833010586
+    },
+    {
+      "pattern": "UTC|(Africa/[A-Za-z]+)|(America/[A-Za-z]+)|(Antarctica/[A-Za-z]+)|(Arctic/[A-Za-z]+)|(Asia/[A-Za-z]+)|(Atlantic/[A-Za-z]+)|(Australia/[A-Za-z]+)|(Europe/[A-Za-z]+)|(Indian/[A-Za-z]+)|(Pacific/[A-Za-z]+)",
+      "prior_status": "timeout",
+      "status": "timeout",
+      "error": "extended_audit_deadline",
+      "seconds": 5.0015781660040375
+    },
+    {
+      "pattern": "[_a-zA-Z][_a-zA-Z0-9]{0,64}",
+      "prior_status": "timeout",
+      "status": "timeout",
+      "error": "extended_audit_deadline",
+      "seconds": 5.004761124990182
+    },
+    {
+      "pattern": "\\A[^\n]*\\Z",
+      "prior_status": "unsupported_adapter",
+      "status": "adapter_gap",
+      "error": "Escape \\A is not implemented",
+      "seconds": 0.00044845801312476397
+    },
+    {
+      "pattern": "\\A[^\\n]*\\Z",
+      "prior_status": "unsupported_adapter",
+      "status": "adapter_gap",
+      "error": "Escape \\A is not implemented",
+      "seconds": 3.233298775739968e-05
+    },
+    {
+      "pattern": "\\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\\b$",
+      "prior_status": "unsupported_adapter",
+      "status": "adapter_gap",
+      "error": "Escape \\b is not implemented",
+      "seconds": 4.4791988329961896e-05
+    },
+    {
+      "pattern": "^$|(^(?:\\S+\\s+){0,19}\\S+$)",
+      "prior_status": "unsupported_adapter",
+      "status": "compiled",
+      "normalized": "^$|^(?:\\S+\\s+){0,19}\\S+$",
+      "states": 79,
+      "seconds": 0.0028209169977344573,
+      "js_differential_examples": 24
+    },
+    {
+      "pattern": "^(#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})|^([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])$|black|red|green|yellow|blue|magenta|cyan|white|default|darkGray|lightRed|lightGreen|lightYellow|lightBlue|lightMagenta|lightCyan|lightWhite|transparent|parentBackground|parentForeground|background|foreground|accent)$",
+      "prior_status": "unsupported_adapter",
+      "status": "compiled",
+      "normalized": "^#([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$|^[0-9]$|^[1-9][0-9]$|^1[0-9][0-9]$|^2[0-4][0-9]$|^25[0-5]$|^black$|^red$|^green$|^yellow$|^blue$|^magenta$|^cyan$|^white$|^default$|^darkGray$|^lightRed$|^lightGreen$|^lightYellow$|^lightBlue$|^lightMagenta$|^lightCyan$|^lightWhite$|^transparent$|^parentBackground$|^parentForeground$|^background$|^foreground$|^accent$",
+      "states": 171,
+      "seconds": 0.03438337499392219,
+      "js_differential_examples": 24
+    },
+    {
+      "pattern": "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.?\\b){4}$",
+      "prior_status": "unsupported_adapter",
+      "status": "adapter_gap",
+      "error": "Escape \\b is not implemented",
+      "seconds": 0.00016145798144862056
+    },
+    {
+      "pattern": "^(?:(?:(?:[0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}(?:[0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])|(?:(?:^[\\*]|[a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9\\-]*[a-zA-Z0-9])\\.)*(?:[A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9\\-]*[A-Za-z0-9]))$",
+      "prior_status": "unsupported_adapter",
+      "status": "adapter_gap",
+      "error": "'^'",
+      "seconds": 0.00024212501011788845
+    },
+    {
+      "pattern": "^([0-9x]+\\.[0-9x]+\\.*[0-9x]*$|\\%VERSION\\%)",
+      "prior_status": "unsupported_adapter",
+      "status": "compiled",
+      "normalized": "^[0-9x]+\\.[0-9x]+\\.*[0-9x]*$|^\\%VERSION\\%",
+      "states": 18,
+      "seconds": 0.001511459005996585,
+      "js_differential_examples": 24
+    },
+    {
+      "pattern": "^([^,]|$)",
+      "prior_status": "unsupported_adapter",
+      "status": "compiled",
+      "normalized": "^[^,]|^$",
+      "states": 3,
+      "seconds": 0.000378625001758337,
+      "js_differential_examples": 24
+    },
+    {
+      "pattern": "^(\\/?((\\.{2})|([a-z0-9\\-]*))($|\\/))*$",
+      "prior_status": "unsupported_adapter",
+      "status": "adapter_gap",
+      "error": "'$'",
+      "seconds": 9.849999332800508e-05
+    },
+    {
+      "pattern": "^@{{[a-zA-Z0-9-+/*%_\\s]+}}$",
+      "prior_status": "unsupported_adapter",
+      "status": "compiled",
+      "normalized": "^@\\{\\{[a-zA-Z0-9-+/*%_\\s]+\\}\\}$",
+      "states": 8,
+      "seconds": 0.0006900829903315753,
+      "js_differential_examples": 24
+    },
+    {
+      "pattern": "^[0-9]+|DNP|DNPQ|DNQ|DNS|DNF|NC|DSQ|EX|PL$",
+      "prior_status": "timeout",
+      "status": "compiled",
+      "normalized": "^[0-9]+|DNP|DNPQ|DNQ|DNS|DNF|NC|DSQ|EX|PL$",
+      "states": 6019,
+      "seconds": 3.3540992079942953,
+      "js_differential_examples": 24
+    },
+    {
+      "pattern": "^[0-9]{2}.[0-9]{2}.[0-9]{3}-[0-9]{3}($|.[0-9]{3}$)",
+      "prior_status": "unsupported_adapter",
+      "status": "adapter_gap",
+      "error": "'$'",
+      "seconds": 0.0003821669961325824
+    },
+    {
+      "pattern": "^[\\u4e00-\\u9fa5a-zA-Z0-9][\\u4e00-\\u9fa5a-zA-Z0-9\\s_\\-~#@]+$",
+      "prior_status": "unsupported_adapter",
+      "status": "compiled",
+      "normalized": "^[\u4e00-\u9fa5a-zA-Z0-9][\u4e00-\u9fa5a-zA-Z0-9\\s_\\-~#@]+$",
+      "states": 4,
+      "seconds": 0.07667829099227674,
+      "js_differential_examples": 24
+    },
+    {
+      "pattern": "^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$",
+      "prior_status": "unsupported_adapter",
+      "status": "adapter_gap",
+      "error": "Escape \\b is not implemented",
+      "seconds": 0.00021433300571516156
+    },
+    {
+      "pattern": "^url:https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{2,256}\\.[a-z]{2,6}\\b([-a-zA-Z0-9@:%_\\+.~#?&//=]*)$",
+      "prior_status": "unsupported_adapter",
+      "status": "adapter_gap",
+      "error": "Escape \\b is not implemented",
+      "seconds": 0.00023154201335273683
+    },
+    {
+      "pattern": "|auto|page-actual|page-width|page-height|page-fit|[0-9]+\\.?[0-9]*(,[0-9]+\\.?[0-9]*){0,2}",
+      "prior_status": "timeout",
+      "status": "compiled",
+      "normalized": "|auto|page-actual|page-width|page-height|page-fit|[0-9]+\\.?[0-9]*(,[0-9]+\\.?[0-9]*){0,2}",
+      "states": 2497,
+      "seconds": 1.3468841659778263,
+      "js_differential_examples": 24
+    }
+  ]
+}

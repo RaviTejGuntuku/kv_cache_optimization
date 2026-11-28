@@ -1,0 +1,76 @@
+import json
+import re
+from benchmarking.grammar_headroom.manual_lmql_primitives import json_value
+from benchmarking.grammar_headroom.manual_lmql_case38 import check38
+sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+    "{PREFIX}"
+    '{{"basePath":[BASE]' where REGEX(BASE, PATTERNS['STRING'])
+    ',"scaleMode":[SCALE]' where REGEX(SCALE, PATTERNS['SCALE'])
+    ',"startupView":[STARTUP]' where REGEX(STARTUP, PATTERNS['STRING'])
+    ',"tcHmiServer":'
+    SERVER = json_value(PATTERNS["OBJECT_ROOT"], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{SERVER}"
+    check38('tcHmiServer', json.loads(SERVER))
+    ',"userControls":'
+    CONTROLS = json_value(PATTERNS["ARRAY_ROOT"], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{CONTROLS}"
+    check38('userControls', json.loads(CONTROLS))
+    ',"content":'
+    CONTENT = json_value(PATTERNS["ARRAY_ROOT"], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{CONTENT}"
+    check38('content', json.loads(CONTENT))
+    ',"views":'
+    VIEWS = json_value(PATTERNS["ARRAY_ROOT"], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{VIEWS}"
+    check38('views', json.loads(VIEWS))
+    ',"userFunctions":'
+    FUNCTIONS = json_value(PATTERNS["ARRAY_ROOT"], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{FUNCTIONS}"
+    check38('userFunctions', json.loads(FUNCTIONS))
+    ',"symbols":'
+    SYMBOLS = json_value(PATTERNS["OBJECT_ROOT"], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{SYMBOLS}"
+    check38('symbols', json.loads(SYMBOLS))
+    ',"trigger":'
+    TRIGGER = json_value(PATTERNS["ARRAY_ROOT"], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{TRIGGER}"
+    check38('trigger', json.loads(TRIGGER))
+    ',"actionTemplates":'
+    TEMPLATES = json_value(PATTERNS["ARRAY_ROOT"], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{TEMPLATES}"
+    check38('actionTemplates', json.loads(TEMPLATES))
+    ',"languages":'
+    LANGUAGES = json_value(PATTERNS["OBJECT_ROOT"], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{LANGUAGES}"
+    check38('languages', json.loads(LANGUAGES))
+    ',"creatorSettings":'
+    CREATOR = json_value(PATTERNS["OBJECT_ROOT"], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{CREATOR}"
+    check38('creatorSettings', json.loads(CREATOR))
+    ',"binding":{{"symbolError":[ERROR]}}' where REGEX(ERROR, PATTERNS['SYMBOL_ERROR'])
+    ',"systemPopups":{{"providerName":[PROVIDER]}}' where REGEX(PROVIDER, PATTERNS['STRING'])
+    fields = ['$schema','dependencyFiles','activeTheme','themes','locale','loginPage','packages','languageFallback','languagesForFramework','languagesForControls','languagesForFunctions','keyboardLayouts','disableLoadingOptimization','tcspeech','systemKeyboard']
+    while True:
+        escaped_fields = []
+        for field in fields:
+            escaped_fields.append(re.escape('"'+field+'":'))
+        pattern = '(}|,'+'|,'.join(escaped_fields)+')' if fields else '}'
+        "[NEXT]" where REGEX(NEXT, pattern)
+        if NEXT == '}':
+            break
+        key = json.loads(NEXT[1:-1])
+        fields.remove(key)
+        if key in ['$schema','activeTheme','locale','loginPage','languageFallback']:
+            "[TEXT]" where REGEX(TEXT, PATTERNS['STRING'])
+            check38(key, json.loads(TEXT))
+        elif key == 'disableLoadingOptimization':
+            "[BOOL]" where REGEX(BOOL, PATTERNS['BOOLEAN'])
+        elif key in ['dependencyFiles','packages','keyboardLayouts']:
+            ARRAY = json_value(PATTERNS['ARRAY_ROOT'], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+            "{ARRAY}"
+            check38(key, json.loads(ARRAY))
+        else:
+            OBJECT = json_value(PATTERNS['OBJECT_ROOT'], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+            "{OBJECT}"
+            check38(key, json.loads(OBJECT))
+    return context.prompt[len(PREFIX):]

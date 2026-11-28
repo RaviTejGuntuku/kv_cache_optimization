@@ -1,0 +1,194 @@
+from benchmarking.grammar_headroom.manual_lmql_primitives import json_value, object_tail, bounded_string, canonical_key
+import json
+import re
+sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+    # $extends and _uniqueItems are annotations, not assertions.
+    @lmql.query
+    async def account(family, PAIRS, PREFIX=None):
+        '''lmql
+        P = dict(PAIRS)
+        if PREFIX is not None:
+            "{PREFIX}"
+        start = len(context.prompt)
+        fields = ['url','key','username','forum'] if family == 'discourse' else ['token'] if family == 'github' else ['accessToken','url'] if family == 'mastodon' else ['consumer_key','consumer_secret','access_token_key','access_token_secret']
+        "{{"
+        for index,key in enumerate(fields):
+            scaffold = (',' if index else '') + '"' + key + '":'
+            "{scaffold}"
+            if family in ['github','twitter']:
+                VALUE = bounded_string(3, None, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+                '{VALUE}'
+            else:
+                "[VALUE]" where REGEX(VALUE, P['STRING'])
+        seen = [canonical_key(key) for key in fields]
+        while True:
+            "[END]" where REGEX(END, P['OBJECT_TAIL'])
+            if END == '}':
+                break
+            "[KEY]" where REGEX(KEY, P['STRING']) and not KEY in seen
+            seen.append(KEY)
+            ":"
+            if family == 'twitter' and re.search(P['TWITTER_KEY'], json.loads(KEY)):
+                VALUE = bounded_string(3, None, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+                '{VALUE}'
+            else:
+                ANY = json_value(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+                '{ANY}'
+        return context.prompt[start:]
+        '''
+    @lmql.query
+    async def accounts(family, PAIRS, PREFIX=None):
+        '''lmql
+        P = dict(PAIRS)
+        if PREFIX is not None:
+            "{PREFIX}"
+        start = len(context.prompt)
+        "[["
+        if family != 'github':
+            "[FIRST]" where REGEX(FIRST, P['EMPTY_ARRAY'])
+        else:
+            FIRST = ''
+        if FIRST != ']':
+            while True:
+                ACCOUNT = account(family, PAIRS, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+                '{ACCOUNT}'
+                "[END]" where REGEX(END, P['ARRAY_TAIL'])
+                if END == ']':
+                    break
+        return context.prompt[start:]
+        '''
+    @lmql.query
+    async def columns(PAIRS, PREFIX=None):
+        '''lmql
+        P = dict(PAIRS)
+        if PREFIX is not None:
+            "{PREFIX}"
+        start = len(context.prompt)
+        "{{"
+        "[FIRST]" where REGEX(FIRST, P['EMPTY_OBJECT'])
+        seen = []
+        if FIRST != '}':
+            while True:
+                "[KEY]" where REGEX(KEY, P['STRING']) and not KEY in seen
+                seen.append(KEY)
+                ":"
+                if re.search(P['COLUMN_KEY'], json.loads(KEY)):
+                    "[TEXT]" where REGEX(TEXT, P['STRING'])
+                else:
+                    ANY = json_value(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+                    '{ANY}'
+                "[END]" where REGEX(END, P['OBJECT_TAIL'])
+                if END == '}':
+                    break
+        return context.prompt[start:]
+        '''
+    @lmql.query
+    async def sources(PAIRS, PREFIX=None):
+        '''lmql
+        P = dict(PAIRS)
+        if PREFIX is not None:
+            "{PREFIX}"
+        start = len(context.prompt)
+        "[["
+        "[FIRST]" where REGEX(FIRST, P['EMPTY_ARRAY'])
+        if FIRST != ']':
+            while True:
+                '{{"type":[TYPE]' where REGEX(TYPE, P['SOURCE_TYPE'])
+                "[OPTION]" where REGEX(OPTION, P['COLUMNS_OPTION'])
+                if OPTION:
+                    COLUMNS = columns(PAIRS, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+                    '{COLUMNS}'
+                EXTRAS = object_tail(("type", "columns"), PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+                '{EXTRAS}'
+                "[END]" where REGEX(END, P['ARRAY_TAIL'])
+                if END == ']':
+                    break
+        return context.prompt[start:]
+        '''
+    @lmql.query
+    async def scheduling(PAIRS, PREFIX=None):
+        '''lmql
+        P = dict(PAIRS)
+        if PREFIX is not None:
+            "{PREFIX}"
+        start = len(context.prompt)
+        '{{"format":[FORMAT],' where REGEX(FORMAT, P['FORMAT'])
+        "[ZONE]" where REGEX(ZONE, P['ZONE_KEY'])
+        if ZONE == '"region":':
+            "[REGION]" where REGEX(REGION, P['STRING'])
+        else:
+            "[WHOLE]" where REGEX(WHOLE, P['ZONE_WHOLE'])
+            if int(WHOLE) not in [-11,13]:
+                "[FRACTION]" where REGEX(FRACTION, P['FRACTION'])
+        "}}"
+        return context.prompt[start:]
+        '''
+    @lmql.query
+    async def labels(PAIRS, PREFIX=None):
+        '''lmql
+        P = dict(PAIRS)
+        if PREFIX is not None:
+            "{PREFIX}"
+        start = len(context.prompt)
+        "{{"
+        first = True
+        for key in ['invalid','ready']:
+            option = ('' if first else ',') + '"' + key + '":'
+            optional = '(' + re.escape(option) + ')?'
+            "[OPTION]" where REGEX(OPTION, optional)
+            if OPTION:
+                first = False
+                TEXT = bounded_string(1, None, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+                '{TEXT}'
+        "}}"
+        return context.prompt[start:]
+        '''
+    P = tuple(PATTERNS.items())
+    "{PREFIX}"
+    '{{"accounts":{{'
+    first = True
+    for family in ['discourse','github','mastodon','twitter']:
+        option = ('' if first else ',') + '"' + family + '":'
+        optional = '(' + re.escape(option) + ')?'
+        "[OPTION]" where REGEX(OPTION, optional)
+        if OPTION:
+            first = False
+            ACCOUNTS = accounts(family, P, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+            '{ACCOUNTS}'
+    if first:
+        # Empty known-family prefix: extras may start without a leading comma.
+        "[FIRST]" where REGEX(FIRST, PATTERNS['EMPTY_OBJECT'])
+        if FIRST != '}':
+            "[KEY]" where REGEX(KEY, PATTERNS['STRING']) and not KEY in ['"discourse"','"github"','"mastodon"','"twitter"']
+            ':'
+            ANY = json_value(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+            '{ANY}'
+            EXTRAS = object_tail(("discourse","github","mastodon","twitter",json.loads(KEY)), PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+            '{EXTRAS}'
+    else:
+        EXTRAS = object_tail(("discourse","github","mastodon","twitter"), PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+        '{EXTRAS}'
+    ',"boards":[['
+    while True:
+        '{{"repo":[REPO],"githubAccount":[GITHUB],"projectName":' where REGEX(REPO, PATTERNS['REPO']) and REGEX(GITHUB, PATTERNS['STRING'])
+        PROJECT = bounded_string(1, None, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+        '{PROJECT}'
+        for key in ['labels','schedulingTime','sources']:
+            optional = '(' + re.escape(',"'+key+'":') + ')?'
+            "[OPTION]" where REGEX(OPTION, optional)
+            if OPTION:
+                if key == 'labels':
+                    LABELS = labels(P, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+                    '{LABELS}'
+                elif key == 'schedulingTime':
+                    SCHEDULING = scheduling(P, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+                    '{SCHEDULING}'
+                else:
+                    SOURCES = sources(P, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+                    '{SOURCES}'
+        "}}"
+        "[END]" where REGEX(END, PATTERNS['ARRAY_TAIL'])
+        if END == ']':
+            break
+    "}}"
+    return context.prompt[len(PREFIX):]

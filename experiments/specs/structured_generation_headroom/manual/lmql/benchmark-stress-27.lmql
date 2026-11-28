@@ -1,0 +1,12 @@
+from benchmarking.grammar_headroom.manual_lmql_case27 import records27
+sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+    "{PREFIX}"
+    '{{"id":[ID],"version":[VERSION],"type":[TYPE],"context":' where REGEX(ID,PATTERNS['STRING']) and REGEX(VERSION,PATTERNS['STRING']) and REGEX(TYPE,PATTERNS['STRING'])
+    CONTEXT = records27("context", PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    '{CONTEXT}'
+    ',"terms":'
+    TERMS = records27("terms", PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    '{TERMS}'
+    TAIL = records27("root_tail", ("id","version","type","context","terms"), PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    '{TAIL}'
+    return context.prompt[len(PREFIX):]

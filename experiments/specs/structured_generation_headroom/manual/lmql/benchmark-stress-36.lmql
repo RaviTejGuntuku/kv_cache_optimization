@@ -1,0 +1,13 @@
+from benchmarking.grammar_headroom.manual_lmql_primitives import json_object, object_tail
+from benchmarking.grammar_headroom.manual_lmql_checks_c import check36_menu
+from benchmarking.grammar_headroom.structured_generation_session import ManualConstraintDeadEnd
+sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+    "{PREFIX}"
+    '{{"menu":'
+    MENU = json_object(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{MENU}"
+    if not check36_menu(MENU):
+        raise ManualConstraintDeadEnd('manual_lmql36', ['menu'], 'Completed menu violates handwritten menu/action/oneOf assertions')
+    TAIL = object_tail(("menu",), PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{TAIL}"
+    return context.prompt[len(PREFIX):]

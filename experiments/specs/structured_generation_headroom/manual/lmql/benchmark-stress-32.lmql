@@ -1,0 +1,65 @@
+from benchmarking.grammar_headroom.manual_lmql_case32 import checked_string32, code32
+sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+    # Handwritten Recommended Sequence program. No schema traversal or compiler.
+    # Handwritten regex constants are passed as data, avoiding extra DSL unescaping.
+    STRING = PATTERNS['STRING']
+    "{PREFIX}"
+    '{{"sequenceInfo":{{"program":[PROGRAM]' where REGEX(PROGRAM, STRING)
+    checked_string32(PROGRAM, PATTERNS['WORD_VALUE'], ['sequenceInfo','program'])
+    ',"option":[OPTION]' where REGEX(OPTION, STRING)
+    checked_string32(OPTION, PATTERNS['WORD_VALUE'], ['sequenceInfo','option'])
+    ',"entryType":[ENTRY]}}' where REGEX(ENTRY, STRING)
+    checked_string32(ENTRY, PATTERNS['WORD_VALUE'], ['sequenceInfo','entryType'])
+    ',"sourceUrl":[SOURCEURL]' where REGEX(SOURCEURL, STRING)
+    checked_string32(SOURCEURL, PATTERNS['URL_VALUE'], ['sourceUrl'])
+    ',"minTotalCredits":[CREDITS_VALUE]' where REGEX(CREDITS_VALUE, STRING)
+    checked_string32(CREDITS_VALUE, PATTERNS['CREDITS_VALUE'], ['minTotalCredits'])
+    ',"yearList":[['
+    year_count = 0
+    while True:
+        "{{"
+        for season in ['fall', 'winter', 'summer']:
+            if season != 'fall':
+                ","
+            '"{season}":{{"courseList":[['
+            "[COURSE_START]" where REGEX(COURSE_START, PATTERNS['COURSE_START'])
+            if COURSE_START != ']':
+                while True:
+                    is_or_list = COURSE_START == '['
+                    or_count = 0
+                    if is_or_list:
+                        "{{"
+                    while True:
+                        '"code":[CODE]' where REGEX(CODE, STRING)
+                        branch = code32(CODE)
+                        if branch == 'elective':
+                            ',"isElective":[IS_ELECTIVE]' where REGEX(IS_ELECTIVE, PATTERNS['TRUE'])
+                            ',"electiveType":[ELECTIVE_TYPE]}}' where REGEX(ELECTIVE_TYPE, PATTERNS['ELECTIVE_TYPE'])
+                        else:
+                            ',"isElective":[IS_ELECTIVE]' where REGEX(IS_ELECTIVE, PATTERNS['FALSE'])
+                            ',"electiveType":[EMPTY_TYPE]}}' where REGEX(EMPTY_TYPE, PATTERNS['EMPTY_TYPE'])
+                        if not is_or_list:
+                            break
+                        or_count += 1
+                        if or_count < 2:
+                            ",{{"
+                        else:
+                            "[OR_END]" where REGEX(OR_END, PATTERNS['TAIL'])
+                            if OR_END == ']':
+                                break
+                            "{{"
+                    "[COURSE_END]" where REGEX(COURSE_END, PATTERNS['TAIL'])
+                    if COURSE_END == ']':
+                        break
+                    "[COURSE_START]" where REGEX(COURSE_START, PATTERNS['NEXT_COURSE'])
+            ',"isWorkTerm":[WORK_TERM]}}' where REGEX(WORK_TERM, PATTERNS['WORK_TERM'])
+        "}}"
+        year_count += 1
+        if year_count < 3:
+            ","
+        else:
+            "[YEAR_END]" where REGEX(YEAR_END, PATTERNS['TAIL'])
+            if YEAR_END == ']':
+                break
+    "}}"
+    return context.prompt[len(PREFIX):]

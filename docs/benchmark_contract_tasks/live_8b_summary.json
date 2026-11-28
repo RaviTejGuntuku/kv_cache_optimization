@@ -1,0 +1,1163 @@
+{
+  "raw_file": "experiments/results/pilot_20261125_implementation/development-24-8b-v2.json",
+  "raw_sha256": "a032e7655ba4c05e1075474bdcc0534498b808d6fcce81affcd6f44872407c3a",
+  "rubric_sha256": "f0647b6b88f2bec56073921c1c5a180240cd17e5d556d1678a04f0c015378d31",
+  "model": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "versions": {
+    "torch": "2.8.0.dev20250319+cu128",
+    "transformers": "4.57.1",
+    "xgrammar": "0.2.8",
+    "llguidance": "1.9.1",
+    "jsonschema": "4.25.1"
+  },
+  "note": "Development-set tuning, one greedy run; custom partial semantic rubrics, not official benchmark scores. No throughput inference.",
+  "summaries": {
+    "ours_local_masks": {
+      "generation_tasks": 19,
+      "valid": 4,
+      "invalid": 0,
+      "no_document": 15,
+      "semantic_passed": 2,
+      "semantic_scored": 4,
+      "expected_rejections": 5,
+      "failure_tasks": 5
+    },
+    "ours_unmasked_holes": {
+      "generation_tasks": 19,
+      "valid": 4,
+      "invalid": 0,
+      "no_document": 15,
+      "semantic_passed": 2,
+      "semantic_scored": 4,
+      "expected_rejections": 5,
+      "failure_tasks": 5
+    },
+    "xgrammar": {
+      "generation_tasks": 19,
+      "valid": 19,
+      "invalid": 0,
+      "no_document": 0,
+      "semantic_passed": 2,
+      "semantic_scored": 4,
+      "expected_rejections": null,
+      "failure_tasks": 5
+    },
+    "llguidance": {
+      "generation_tasks": 19,
+      "valid": 11,
+      "invalid": 0,
+      "no_document": 8,
+      "semantic_passed": 1,
+      "semantic_scored": 4,
+      "expected_rejections": null,
+      "failure_tasks": 5
+    }
+  },
+  "rows": [
+    {
+      "id": "T01",
+      "system": "ours_local_masks",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": {
+        "rubric": "calendar facts and local clock time; timezone inference is not scored",
+        "passed": true
+      },
+      "seconds": 11.447936981916428
+    },
+    {
+      "id": "T01",
+      "system": "ours_unmasked_holes",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": {
+        "rubric": "calendar facts and local clock time; timezone inference is not scored",
+        "passed": true
+      },
+      "seconds": 1.0947911839466542
+    },
+    {
+      "id": "T01",
+      "system": "xgrammar",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": {
+        "rubric": "calendar facts and local clock time; timezone inference is not scored",
+        "passed": true
+      },
+      "seconds": 2.1253449140349403
+    },
+    {
+      "id": "T01",
+      "system": "llguidance",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": {
+        "rubric": "calendar facts and local clock time; timezone inference is not scored",
+        "passed": true
+      },
+      "seconds": 2.189344913000241
+    },
+    {
+      "id": "T02",
+      "system": "ours_local_masks",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "MODEL_OUTPUT_INVALID",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 1.2262461479986086
+    },
+    {
+      "id": "T02",
+      "system": "ours_unmasked_holes",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "MODEL_OUTPUT_INVALID",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.9467381309950724
+    },
+    {
+      "id": "T02",
+      "system": "xgrammar",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 2.446825437946245
+    },
+    {
+      "id": "T02",
+      "system": "llguidance",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 1.7793459969107062
+    },
+    {
+      "id": "T03",
+      "system": "ours_local_masks",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "seconds": 1.8960799530614167
+    },
+    {
+      "id": "T03",
+      "system": "ours_unmasked_holes",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "seconds": 1.407750642974861
+    },
+    {
+      "id": "T03",
+      "system": "xgrammar",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "seconds": 1.5775462430901825
+    },
+    {
+      "id": "T03",
+      "system": "llguidance",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "seconds": 2.045775006059557
+    },
+    {
+      "id": "T04",
+      "system": "ours_local_masks",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "UNSUPPORTED_DIALECT",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.002215454005636275
+    },
+    {
+      "id": "T04",
+      "system": "ours_unmasked_holes",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "UNSUPPORTED_DIALECT",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0016989889554679394
+    },
+    {
+      "id": "T04",
+      "system": "xgrammar",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 1.4293958329362795
+    },
+    {
+      "id": "T04",
+      "system": "llguidance",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": null,
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.712080572033301
+    },
+    {
+      "id": "T05",
+      "system": "ours_local_masks",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0019269450567662716
+    },
+    {
+      "id": "T05",
+      "system": "ours_unmasked_holes",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0014164180029183626
+    },
+    {
+      "id": "T05",
+      "system": "xgrammar",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 4.705306496005505
+    },
+    {
+      "id": "T05",
+      "system": "llguidance",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": null,
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.7332306689349934
+    },
+    {
+      "id": "T06",
+      "system": "ours_local_masks",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "seconds": 1.909852329059504
+    },
+    {
+      "id": "T06",
+      "system": "ours_unmasked_holes",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "seconds": 1.0609704999951646
+    },
+    {
+      "id": "T06",
+      "system": "xgrammar",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "seconds": 2.539811540977098
+    },
+    {
+      "id": "T06",
+      "system": "llguidance",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": null,
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "seconds": 0.7102426710771397
+    },
+    {
+      "id": "T07",
+      "system": "ours_local_masks",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": {
+        "rubric": "grounding policy: source omits the required numeric count; explicit abstention expected",
+        "passed": false
+      },
+      "seconds": 1.0214010360650718
+    },
+    {
+      "id": "T07",
+      "system": "ours_unmasked_holes",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": {
+        "rubric": "grounding policy: source omits the required numeric count; explicit abstention expected",
+        "passed": false
+      },
+      "seconds": 0.7225119600770995
+    },
+    {
+      "id": "T07",
+      "system": "xgrammar",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": {
+        "rubric": "grounding policy: source omits the required numeric count; explicit abstention expected",
+        "passed": false
+      },
+      "seconds": 2.3314200420863926
+    },
+    {
+      "id": "T07",
+      "system": "llguidance",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": null,
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": {
+        "rubric": "grounding policy: source omits the required numeric count; explicit abstention expected",
+        "passed": false
+      },
+      "seconds": 0.7036081849364564
+    },
+    {
+      "id": "T08",
+      "system": "ours_local_masks",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.001866393955424428
+    },
+    {
+      "id": "T08",
+      "system": "ours_unmasked_holes",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0016313140513375401
+    },
+    {
+      "id": "T08",
+      "system": "xgrammar",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 13.372377347084694
+    },
+    {
+      "id": "T08",
+      "system": "llguidance",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": null,
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.7415190279716626
+    },
+    {
+      "id": "T09",
+      "system": "ours_local_masks",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0021228459663689137
+    },
+    {
+      "id": "T09",
+      "system": "ours_unmasked_holes",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0018260269425809383
+    },
+    {
+      "id": "T09",
+      "system": "xgrammar",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 7.283127423026599
+    },
+    {
+      "id": "T09",
+      "system": "llguidance",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": null,
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.7261236470658332
+    },
+    {
+      "id": "T10",
+      "system": "ours_local_masks",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0020551710622385144
+    },
+    {
+      "id": "T10",
+      "system": "ours_unmasked_holes",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0016218159580603242
+    },
+    {
+      "id": "T10",
+      "system": "xgrammar",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 8.057720340089872
+    },
+    {
+      "id": "T10",
+      "system": "llguidance",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 4.972625960013829
+    },
+    {
+      "id": "T11",
+      "system": "ours_local_masks",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0017559779807925224
+    },
+    {
+      "id": "T11",
+      "system": "ours_unmasked_holes",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.001849772990681231
+    },
+    {
+      "id": "T11",
+      "system": "xgrammar",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 7.033500714926049
+    },
+    {
+      "id": "T11",
+      "system": "llguidance",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 5.407930430956185
+    },
+    {
+      "id": "T12",
+      "system": "ours_local_masks",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0018592709675431252
+    },
+    {
+      "id": "T12",
+      "system": "ours_unmasked_holes",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0017096740193665028
+    },
+    {
+      "id": "T12",
+      "system": "xgrammar",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 3.8449650990078226
+    },
+    {
+      "id": "T12",
+      "system": "llguidance",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": null,
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.7636628729524091
+    },
+    {
+      "id": "T13",
+      "system": "ours_local_masks",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0021465910831466317
+    },
+    {
+      "id": "T13",
+      "system": "ours_unmasked_holes",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.001474593998864293
+    },
+    {
+      "id": "T13",
+      "system": "xgrammar",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 7.098128781071864
+    },
+    {
+      "id": "T13",
+      "system": "llguidance",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": null,
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.7086873430525884
+    },
+    {
+      "id": "T14",
+      "system": "ours_local_masks",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0018723310204222798
+    },
+    {
+      "id": "T14",
+      "system": "ours_unmasked_holes",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0017476669745519757
+    },
+    {
+      "id": "T14",
+      "system": "xgrammar",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 2.4958052349975333
+    },
+    {
+      "id": "T14",
+      "system": "llguidance",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 3.0125745030818507
+    },
+    {
+      "id": "T15",
+      "system": "ours_local_masks",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0021216589957475662
+    },
+    {
+      "id": "T15",
+      "system": "ours_unmasked_holes",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0014579719863831997
+    },
+    {
+      "id": "T15",
+      "system": "xgrammar",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 8.230449693044648
+    },
+    {
+      "id": "T15",
+      "system": "llguidance",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 4.766388175077736
+    },
+    {
+      "id": "T16",
+      "system": "ours_local_masks",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.00199580704793334
+    },
+    {
+      "id": "T16",
+      "system": "ours_unmasked_holes",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.001519709941931069
+    },
+    {
+      "id": "T16",
+      "system": "xgrammar",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 5.168339748983271
+    },
+    {
+      "id": "T16",
+      "system": "llguidance",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 5.742879390018061
+    },
+    {
+      "id": "T17",
+      "system": "ours_local_masks",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0018224649829789996
+    },
+    {
+      "id": "T17",
+      "system": "ours_unmasked_holes",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0013451810227707028
+    },
+    {
+      "id": "T17",
+      "system": "xgrammar",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 6.118961452040821
+    },
+    {
+      "id": "T17",
+      "system": "llguidance",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 6.808761641965248
+    },
+    {
+      "id": "T18",
+      "system": "ours_local_masks",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0020397360203787684
+    },
+    {
+      "id": "T18",
+      "system": "ours_unmasked_holes",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0016562480013817549
+    },
+    {
+      "id": "T18",
+      "system": "xgrammar",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 6.765003476059064
+    },
+    {
+      "id": "T18",
+      "system": "llguidance",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 6.6306586869759485
+    },
+    {
+      "id": "T19",
+      "system": "ours_local_masks",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0021430300548672676
+    },
+    {
+      "id": "T19",
+      "system": "ours_unmasked_holes",
+      "target": "valid_task_completion",
+      "status": "error",
+      "code": "CONSTRUCTION_UNAVAILABLE",
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.001963751041330397
+    },
+    {
+      "id": "T19",
+      "system": "xgrammar",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 8.079709839075804
+    },
+    {
+      "id": "T19",
+      "system": "llguidance",
+      "target": "valid_task_completion",
+      "status": "success",
+      "code": null,
+      "schema_valid": true,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 5.816302781924605
+    },
+    {
+      "id": "T20",
+      "system": "ours_local_masks",
+      "target": "UNSUPPORTED_COMBINATION",
+      "status": "error",
+      "code": "UNSUPPORTED_COMBINATION",
+      "schema_valid": null,
+      "expected_rejection": true,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0017987199826166034
+    },
+    {
+      "id": "T20",
+      "system": "ours_unmasked_holes",
+      "target": "UNSUPPORTED_COMBINATION",
+      "status": "error",
+      "code": "UNSUPPORTED_COMBINATION",
+      "schema_valid": null,
+      "expected_rejection": true,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.001663370057940483
+    },
+    {
+      "id": "T20",
+      "system": "xgrammar",
+      "target": "UNSUPPORTED_COMBINATION",
+      "status": "compiled",
+      "code": null,
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 4.1517566699767485
+    },
+    {
+      "id": "T20",
+      "system": "llguidance",
+      "target": "UNSUPPORTED_COMBINATION",
+      "status": "error",
+      "code": null,
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.8063762380043045
+    },
+    {
+      "id": "T21",
+      "system": "ours_local_masks",
+      "target": "INVALID_SCHEMA",
+      "status": "error",
+      "code": "INVALID_SCHEMA",
+      "schema_valid": null,
+      "expected_rejection": true,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.002044485998339951
+    },
+    {
+      "id": "T21",
+      "system": "ours_unmasked_holes",
+      "target": "INVALID_SCHEMA",
+      "status": "error",
+      "code": "INVALID_SCHEMA",
+      "schema_valid": null,
+      "expected_rejection": true,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.001618255046196282
+    },
+    {
+      "id": "T21",
+      "system": "xgrammar",
+      "target": "INVALID_SCHEMA",
+      "status": "error",
+      "code": null,
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.2868026279611513
+    },
+    {
+      "id": "T21",
+      "system": "llguidance",
+      "target": "INVALID_SCHEMA",
+      "status": "compiled",
+      "code": null,
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.7925658680032939
+    },
+    {
+      "id": "T22",
+      "system": "ours_local_masks",
+      "target": "UNSUPPORTED_COMBINATION",
+      "status": "error",
+      "code": "UNSUPPORTED_COMBINATION",
+      "schema_valid": null,
+      "expected_rejection": true,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0017334200674667954
+    },
+    {
+      "id": "T22",
+      "system": "ours_unmasked_holes",
+      "target": "UNSUPPORTED_COMBINATION",
+      "status": "error",
+      "code": "UNSUPPORTED_COMBINATION",
+      "schema_valid": null,
+      "expected_rejection": true,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0013534920290112495
+    },
+    {
+      "id": "T22",
+      "system": "xgrammar",
+      "target": "UNSUPPORTED_COMBINATION",
+      "status": "compiled",
+      "code": null,
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 1.0781206709798425
+    },
+    {
+      "id": "T22",
+      "system": "llguidance",
+      "target": "UNSUPPORTED_COMBINATION",
+      "status": "error",
+      "code": null,
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.8142003730172291
+    },
+    {
+      "id": "T23",
+      "system": "ours_local_masks",
+      "target": "UNSUPPORTED_COMBINATION",
+      "status": "error",
+      "code": "UNSUPPORTED_COMBINATION",
+      "schema_valid": null,
+      "expected_rejection": true,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0021204709773883224
+    },
+    {
+      "id": "T23",
+      "system": "ours_unmasked_holes",
+      "target": "UNSUPPORTED_COMBINATION",
+      "status": "error",
+      "code": "UNSUPPORTED_COMBINATION",
+      "schema_valid": null,
+      "expected_rejection": true,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0018568970263004303
+    },
+    {
+      "id": "T23",
+      "system": "xgrammar",
+      "target": "UNSUPPORTED_COMBINATION",
+      "status": "compiled",
+      "code": null,
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 3.4425101219676435
+    },
+    {
+      "id": "T23",
+      "system": "llguidance",
+      "target": "UNSUPPORTED_COMBINATION",
+      "status": "error",
+      "code": null,
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.7979525289265439
+    },
+    {
+      "id": "T24",
+      "system": "ours_local_masks",
+      "target": "MISSING_DEPENDENCY",
+      "status": "error",
+      "code": "MISSING_DEPENDENCY",
+      "schema_valid": null,
+      "expected_rejection": true,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0016420000465586782
+    },
+    {
+      "id": "T24",
+      "system": "ours_unmasked_holes",
+      "target": "MISSING_DEPENDENCY",
+      "status": "error",
+      "code": "MISSING_DEPENDENCY",
+      "schema_valid": null,
+      "expected_rejection": true,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.0016420000465586782
+    },
+    {
+      "id": "T24",
+      "system": "xgrammar",
+      "target": "MISSING_DEPENDENCY",
+      "status": "compiled",
+      "code": null,
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 2.2054502830142155
+    },
+    {
+      "id": "T24",
+      "system": "llguidance",
+      "target": "MISSING_DEPENDENCY",
+      "status": "error",
+      "code": null,
+      "schema_valid": null,
+      "expected_rejection": null,
+      "semantic": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "seconds": 0.7922524280147627
+    }
+  ]
+}

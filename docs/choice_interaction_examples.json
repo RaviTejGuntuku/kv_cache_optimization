@@ -1,0 +1,2502 @@
+[
+  {
+    "benchmark": "benchson",
+    "id": "grunt-watch-task",
+    "schema": {
+      "$schema": "http://json-schema.org/draft-04/schema#",
+      "additionalProperties": {
+        "$ref": "#/definitions/target"
+      },
+      "definitions": {
+        "target": {
+          "required": [
+            "files"
+          ],
+          "properties": {
+            "files": {
+              "type": "array",
+              "description": "One or more files to watch.",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tasks": {
+              "type": "array",
+              "description": "One or more tasks to run.",
+              "items": {
+                "type": "string"
+              }
+            },
+            "options": {
+              "$ref": "#/definitions/options"
+            }
+          }
+        },
+        "optionsWithEvents": {
+          "oneOf": [
+            {
+              "properties": {
+                "events": {
+                  "description": "Specify the type watch event that trigger the specified task.",
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/eventType"
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "events": {
+                  "$ref": "#/definitions/eventType"
+                }
+              }
+            }
+          ]
+        },
+        "eventType": {
+          "type": "string",
+          "description": "Specify the type watch event that trigger the specified task.",
+          "default": "all",
+          "enum": [
+            "all",
+            "changed",
+            "added",
+            "deleted"
+          ]
+        },
+        "options": {
+          "type": "object",
+          "description": "One or more files to watch.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/optionsWithEvents"
+            }
+          ],
+          "properties": {
+            "spawn": {
+              "type": "boolean",
+              "description": "Whether to spawn task runs in a child process.",
+              "default": true
+            },
+            "interrupt": {
+              "type": "boolean",
+              "description": "As files are modified this watch task will spawn tasks in child processes.",
+              "default": false
+            },
+            "debounceDelay": {
+              "type": "integer",
+              "description": "How long to wait before emitting events in succession for the same filepath and status. For example if your Gruntfile.js file was changed, a 'changed' event will only fire again after the given milliseconds.",
+              "default": 500
+            },
+            "interval": {
+              "type": "integer",
+              "description": "The interval is passed to 'fs.watchFile'. Since 'interval' is only used by 'fs.watchFile' and this watcher also uses 'fs.watch'; it is recommended to ignore this option.",
+              "default": 100
+            },
+            "reload": {
+              "type": "boolean",
+              "description": "By default, if Gruntfile.js is being watched, then changes to it will trigger the watch task to restart, and reload the Gruntfile.js changes. When reload is set to true, changes to any of the watched files will trigger the watch task to restart. This is especially useful if your Gruntfile.js is dependent on other files.",
+              "default": false
+            },
+            "forever": {
+              "type": "boolean",
+              "description": "This is only a task level option and cannot be configured per target. By default the watch task will duck punch grunt.fatal and grunt.warn to try and prevent them from exiting the watch process. If you don't want grunt.fatal and grunt.warn to be overridden set the forever option to false.",
+              "default": true
+            },
+            "atBegin": {
+              "type": "boolean",
+              "description": "This option will trigger the run of each specified task at startup of the watcher.",
+              "default": false
+            },
+            "livereload": {
+              "type": [
+                "boolean",
+                "number"
+              ],
+              "description": "If enabled a live reload server will be started with the watch task per target. Then after the indicated tasks have run, the live reload server will be triggered with the modified files.",
+              "default": false
+            },
+            "cwd": {
+              "type": [
+                "string",
+                "object"
+              ],
+              "description": "Ability to set the current working directory."
+            },
+            "livereloadOnError": {
+              "type": "boolean",
+              "description": "Option to prevent the livereload if the executed tasks encountered an error. If set to  false , the livereload will only be triggered if all tasks completed successfully.",
+              "default": true
+            }
+          }
+        }
+      },
+      "id": "https://json.schemastore.org/grunt-watch-task.json",
+      "properties": {
+        "options": {
+          "$ref": "#/definitions/options"
+        }
+      },
+      "title": "JSON schema for the Grunt Watch task",
+      "type": "object"
+    },
+    "screen_status": "review",
+    "schema_sha256": "8cf352063afa7d77d3cd77aa65d3df3ee98f52f55f860d2ac4d9172358c150b0"
+  },
+  {
+    "benchmark": "benchson",
+    "id": "jasmine",
+    "schema": {
+      "$schema": "http://json-schema.org/draft-04/schema#",
+      "allOf": [
+        {
+          "$ref": "#/definitions/root-items"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "env": {
+              "$ref": "#/definitions/env-items"
+            }
+          }
+        },
+        {
+          "$ref": "#/definitions/env-items"
+        }
+      ],
+      "definitions": {
+        "root-items": {
+          "type": "object",
+          "required": [
+            "spec_dir",
+            "spec_files"
+          ],
+          "properties": {
+            "spec_dir": {
+              "description": "Spec directory path relative to the current working dir when jasmine is executed.",
+              "type": "string",
+              "default": ""
+            },
+            "spec_files": {
+              "description": "Array of filepaths (and globs) relative to spec_dir to include and exclude.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": []
+            },
+            "helpers": {
+              "description": "Array of filepaths (and globs) relative to spec_dir to include before jasmine specs",
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": []
+            }
+          }
+        },
+        "env-items": {
+          "description": "Configuration of the Jasmine environment",
+          "type": "object",
+          "properties": {
+            "autoCleanClosure": {
+              "description": "Clean closures when a suite is done running (done by clearing the stored function reference). This prevents memory leaks, but you won't be able to run jasmine multiple times.",
+              "type": "boolean",
+              "default": false
+            },
+            "failSpecWithNoExpectations": {
+              "description": "Whether to fail the spec if it ran no expectations. By default a spec that ran no expectations is reported as passed. Setting this to true will report such spec as a failure.",
+              "type": "boolean",
+              "default": false
+            },
+            "hideDisbaled": {
+              "description": "Whether or not reporters should hide disabled specs from their output. Currently only supported by Jasmine's HTMLReporter.",
+              "type": "boolean",
+              "default": false
+            },
+            "random": {
+              "description": "Whether to randomize spec execution order.",
+              "type": "boolean",
+              "default": true
+            },
+            "seed": {
+              "description": "Seed to use as the basis of randomization. Null causes the seed to be determined randomly at the start of execution.",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "stopOnSpecFailure": {
+              "description": "Whether to stop execution of the suite after the first spec failure.",
+              "type": "boolean",
+              "default": false
+            },
+            "stopSpecOnExpectationFailure": {
+              "description": "Whether to cause specs to only have one expectation failure.",
+              "type": "boolean",
+              "default": false
+            },
+            "verboseDeprication": {
+              "description": "Whether or not to issue warnings for certain deprecated functionality every time it's used. If not set or set to false, deprecation warnings for methods that tend to be called frequently will be issued only once or otherwise throttled to to prevent the suite output from being flooded with warnings.",
+              "type": "boolean",
+              "default": false
+            }
+          }
+        }
+      },
+      "id": "https://json.schemastore.org/jasmine.json",
+      "title": "Schema for jasmine JSON config file"
+    },
+    "screen_status": "pass",
+    "schema_sha256": "d364e7348a3fe442fa1483c41ce97a9ef3c22871b88caaa15f1c0f3b0661d1e3"
+  },
+  {
+    "benchmark": "mdonigian",
+    "id": "eval-302",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "falcon_id": {
+          "type": "string",
+          "pattern": "^FCN-[A-Z0-9]{5}$"
+        },
+        "morph_code": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}-\\d{2,3}$"
+        },
+        "juvenile": {
+          "type": "boolean"
+        },
+        "hatch_date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "training_stage": {
+          "type": "string",
+          "enum": [
+            "imprinting",
+            "lure_training",
+            "free_flight",
+            "hunting_eval"
+          ]
+        },
+        "telemetry_tag": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "radio",
+                "gps"
+              ]
+            },
+            "frequency_mhz": {
+              "type": "number",
+              "minimum": 100,
+              "maximum": 999
+            },
+            "firmware_version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        "prey_success_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "breeder_contacts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "breeder_code": {
+                "type": "string"
+              },
+              "contact_date": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              }
+            },
+            "required": [
+              "breeder_code"
+            ]
+          }
+        },
+        "imprinting_method": {
+          "type": "string",
+          "enum": [
+            "human_imprint",
+            "parent_reared",
+            "cross_fostered"
+          ]
+        },
+        "fledging_date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "training_start_date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      },
+      "required": [
+        "falcon_id",
+        "juvenile",
+        "hatch_date",
+        "training_stage",
+        "telemetry_tag",
+        "breeder_contacts"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "juvenile": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "imprinting_method",
+              "fledging_date"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "juvenile": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "training_start_date"
+            ]
+          }
+        }
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "telemetry_tag": {
+              "properties": {
+                "type": {
+                  "const": "radio"
+                }
+              }
+            }
+          },
+          "required": [
+            "telemetry_tag"
+          ]
+        },
+        {
+          "properties": {
+            "telemetry_tag": {
+              "properties": {
+                "type": {
+                  "const": "gps"
+                }
+              }
+            }
+          },
+          "required": [
+            "telemetry_tag"
+          ]
+        }
+      ]
+    },
+    "screen_status": "pass",
+    "schema_sha256": "797b060a5784f1f08cbd243e9e0654976ca86bfaa07399f5ca0003493c3d697e"
+  },
+  {
+    "benchmark": "mdonigian",
+    "id": "eval-309",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expedition_id": {
+          "type": "string",
+          "pattern": "^EXP-[A-Z]{3}-\\d{3}$"
+        },
+        "gps_coords": {
+          "type": "object",
+          "properties": {
+            "latitude": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "longitude": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            }
+          },
+          "required": [
+            "latitude",
+            "longitude"
+          ],
+          "additionalProperties": false
+        },
+        "habitat_type": {
+          "type": "string",
+          "enum": [
+            "deciduous_forest",
+            "coniferous_forest",
+            "grassland",
+            "urban"
+          ]
+        },
+        "season_observed": {
+          "type": "string",
+          "enum": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ]
+        },
+        "specimens": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "specimen_id": {
+                "type": "string",
+                "pattern": "^MSM-\\d{5}$"
+              },
+              "species_guess": {
+                "type": "string"
+              },
+              "cap_diameter_mm": {
+                "type": "number",
+                "minimum": 0
+              },
+              "gill_attachment": {
+                "type": "string",
+                "enum": [
+                  "adnate",
+                  "adnexed",
+                  "decurrent",
+                  "free"
+                ]
+              },
+              "spore_print_color": {
+                "type": "string",
+                "enum": [
+                  "white",
+                  "brown",
+                  "black",
+                  "pink",
+                  "yellow",
+                  "green"
+                ]
+              },
+              "edibility_class": {
+                "type": "string",
+                "enum": [
+                  "edible",
+                  "inedible",
+                  "poisonous",
+                  "unknown"
+                ]
+              },
+              "microscopy": {
+                "type": "object"
+              },
+              "toxin_tests": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            },
+            "required": [
+              "specimen_id",
+              "species_guess",
+              "cap_diameter_mm",
+              "edibility_class"
+            ],
+            "additionalProperties": false,
+            "if": {
+              "properties": {
+                "edibility_class": {
+                  "const": "poisonous"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "toxin_tests"
+              ],
+              "properties": {
+                "toxin_tests": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        },
+        "photographic_record": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "image_file": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_\\-]+\\.(jpg|jpeg|png)$"
+              },
+              "focal_length_mm": {
+                "type": "number",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "image_file"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "collection_label": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "weather": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "expedition_id",
+        "gps_coords",
+        "habitat_type",
+        "specimens"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "photographic_record"
+          ]
+        },
+        {
+          "required": [
+            "collection_label"
+          ]
+        }
+      ]
+    },
+    "screen_status": "pass",
+    "schema_sha256": "a605d0e060b4b69f35d330b3fa19e5440eb2f57a243ec84d28a5ac4c2d85450e"
+  },
+  {
+    "benchmark": "mdonigian",
+    "id": "eval-318",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "station_code": {
+          "type": "string",
+          "pattern": "^GS-[A-Z]{2}-\\d{3}$"
+        },
+        "collection_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "collecting_team": {
+          "type": "string"
+        },
+        "sample_type": {
+          "type": "string",
+          "enum": [
+            "rock",
+            "soil",
+            "water"
+          ]
+        },
+        "utm_coords": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "zone": {
+              "type": "integer"
+            },
+            "easting": {
+              "type": "number"
+            },
+            "northing": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "zone",
+            "easting",
+            "northing"
+          ]
+        },
+        "sample_id": {
+          "type": "string",
+          "pattern": "^SMPL-\\d{7}$"
+        },
+        "analysis": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lab_code": {
+              "type": "string"
+            },
+            "results": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "lab_code",
+            "results"
+          ]
+        }
+      },
+      "required": [
+        "station_code",
+        "collection_date",
+        "collecting_team",
+        "sample_type",
+        "sample_id",
+        "analysis",
+        "utm_coords"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "utm_coords"
+          ]
+        },
+        {
+          "required": [
+            "latlon"
+          ]
+        }
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "sample_type": {
+              "const": "rock"
+            }
+          },
+          "required": [
+            "sample_type"
+          ],
+          "then": {
+            "properties": {}
+          }
+        },
+        {
+          "properties": {
+            "sample_type": {
+              "const": "soil"
+            }
+          },
+          "required": [
+            "sample_type"
+          ]
+        },
+        {
+          "properties": {
+            "sample_type": {
+              "const": "water"
+            }
+          },
+          "required": [
+            "sample_type"
+          ]
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sample_type": {
+                "const": "rock"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "analysis": {
+                "properties": {
+                  "results": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "results"
+                ]
+              }
+            },
+            "required": [
+              "analysis"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sample_type": {
+                "const": "soil"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "horizon_sequence"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sample_type": {
+                "const": "water"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "analysis": {
+                "properties": {
+                  "results": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "results"
+                ]
+              }
+            },
+            "required": [
+              "analysis"
+            ]
+          }
+        }
+      ]
+    },
+    "screen_status": "reject",
+    "schema_sha256": "61e6c458c64c709015d40c720d79a36a96903d657070e8b217fa6ad4b72f30e2"
+  },
+  {
+    "benchmark": "ExtractBench",
+    "id": "resume",
+    "schema": {
+      "type": "object",
+      "required": [
+        "personalInfo",
+        "workExperience"
+      ],
+      "properties": {
+        "media": {
+          "type": "array",
+          "evaluation_config": "array_llm",
+          "items": {
+            "type": "string",
+            "evaluation_config": "string_semantic"
+          },
+          "description": "Media mentions, appearances, or similar"
+        },
+        "other": {
+          "type": "array",
+          "evaluation_config": "array_llm",
+          "items": {
+            "type": "object",
+            "properties": {
+              "content": {
+                "type": "string",
+                "evaluation_config": "string_semantic",
+                "description": "The content or description for this miscellaneous section"
+              },
+              "sectionTitle": {
+                "type": "string",
+                "evaluation_config": "string_semantic",
+                "description": "Miscellaneous sections"
+              }
+            }
+          },
+          "description": "Catch-all for miscellaneous sections not captured elsewhere."
+        },
+        "skills": {
+          "anyOf": [
+            {
+              "type": "array",
+              "evaluation_config": "array_llm",
+              "items": {
+                "type": "string",
+                "evaluation_config": "string_semantic"
+              },
+              "description": "Flat list of skills when skills are presented as a simple ungrouped list in the document"
+            },
+            {
+              "type": "object",
+              "description": "Skills grouped by category, when the document organizes skills under category headings like 'Research Interests', 'Technical Skills', 'Marketing Platforms', etc.). Keys are category names and values are arrays of skills under that category.",
+              "additionalProperties": {
+                "type": "array",
+                "evaluation_config": "array_llm",
+                "items": {
+                  "type": "string",
+                  "evaluation_config": "string_semantic"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "education": {
+          "type": "array",
+          "evaluation_config": "array_llm",
+          "items": {
+            "type": "object",
+            "properties": {
+              "endDate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "evaluation_config": "string_exact"
+                  },
+                  {
+                    "type": "integer",
+                    "evaluation_config": "integer_exact"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "startDate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "evaluation_config": "string_exact"
+                  },
+                  {
+                    "type": "integer",
+                    "evaluation_config": "integer_exact"
+                  }
+                ]
+              },
+              "description": {
+                "type": "string",
+                "evaluation_config": "string_semantic",
+                "description": "Any additional information about the education, such as GPA, honors, mentors, coursework, etc."
+              },
+              "institution": {
+                "type": "string",
+                "evaluation_config": "string_semantic",
+                "description": "Name of the institution"
+              },
+              "qualificationTitle": {
+                "type": "string",
+                "evaluation_config": "string_semantic",
+                "description": "Name of the academic degree or qualification earned, such as 'Mechanical Engineering, PhD', etc."
+              }
+            }
+          },
+          "description": "Education history"
+        },
+        "languages": {
+          "type": "array",
+          "evaluation_config": "array_llm",
+          "items": {
+            "type": "string",
+            "evaluation_config": "string_semantic"
+          },
+          "description": "Languages spoken and proficiency levels"
+        },
+        "socialLinks": {
+          "type": "array",
+          "evaluation_config": "array_llm",
+          "items": {
+            "type": "string",
+            "format": "uri",
+            "evaluation_config": "string_exact"
+          },
+          "description": "Links to professional profiles such as LinkedIn, GitHub, personal websites"
+        },
+        "personalInfo": {
+          "type": "object",
+          "required": [
+            "fullName"
+          ],
+          "properties": {
+            "contact": {
+              "type": "object",
+              "properties": {
+                "emails": {
+                  "type": "array",
+                  "evaluation_config": "array_llm",
+                  "items": {
+                    "type": "string",
+                    "format": "email",
+                    "evaluation_config": "string_case_insensitive"
+                  },
+                  "description": "Email addresses"
+                },
+                "phones": {
+                  "type": "array",
+                  "evaluation_config": "array_llm",
+                  "items": {
+                    "type": "string",
+                    "evaluation_config": "string_semantic"
+                  },
+                  "description": "Phone numbers"
+                }
+              }
+            },
+            "fullName": {
+              "type": "string",
+              "evaluation_config": "string_semantic",
+              "description": "Full name of the candidate, including any titles used, such as Dr, Professor, etc."
+            },
+            "personalStatement": {
+              "type": "string",
+              "evaluation_config": "string_semantic",
+              "description": "Introductory statement, profile summary, or personal description"
+            }
+          }
+        },
+        "publications": {
+          "type": "array",
+          "evaluation_config": "array_llm",
+          "items": {
+            "type": "object",
+            "properties": {
+              "link": {
+                "type": "string",
+                "evaluation_config": "string_exact",
+                "description": "URL to the publication"
+              },
+              "year": {
+                "type": "string",
+                "evaluation_config": "string_exact",
+                "description": "Publication year"
+              },
+              "title": {
+                "type": "string",
+                "evaluation_config": "string_semantic",
+                "description": "Title of the publication"
+              },
+              "authors": {
+                "type": "string",
+                "evaluation_config": "string_semantic",
+                "description": "Author name(s) as they appear in the publication"
+              },
+              "publisher": {
+                "type": "string",
+                "evaluation_config": "string_semantic",
+                "description": "Journal or publisher of the publication"
+              }
+            }
+          },
+          "description": "Academic publications, research papers, articles, or similar"
+        },
+        "workExperience": {
+          "type": "array",
+          "evaluation_config": "array_llm",
+          "items": {
+            "type": "object",
+            "properties": {
+              "employer": {
+                "type": "string",
+                "evaluation_config": "string_semantic",
+                "description": "Employer name"
+              },
+              "endDate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "evaluation_config": "string_exact"
+                  },
+                  {
+                    "type": "integer",
+                    "evaluation_config": "integer_exact"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Null if current"
+              },
+              "startDate": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "evaluation_config": "string_exact"
+                  },
+                  {
+                    "type": "integer",
+                    "evaluation_config": "integer_exact"
+                  }
+                ]
+              },
+              "category": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "evaluation_config": "string_semantic"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Type of experience (e.g., 'Teaching Experience', 'Research Experience', 'Industry Experience', 'Administrative Experience'). Only return this if work experience is clearly categorized in the document. Otherwise, leave blank."
+              },
+              "jobTitle": {
+                "type": "string",
+                "evaluation_config": "string_semantic",
+                "description": "Job title/position"
+              },
+              "isCurrent": {
+                "type": "boolean",
+                "evaluation_config": "boolean_exact",
+                "description": "Whether this is current position"
+              },
+              "description": {
+                "type": "string",
+                "evaluation_config": "string_semantic",
+                "description": "Description or responsibilities for the role, including any additional information included in the resume under this job title/position"
+              }
+            }
+          },
+          "description": "Work experience history. For academic resumes, this should include teaching experience, research experience, academic appointments and other relevant experience."
+        },
+        "certificationsAndAwards": {
+          "type": "array",
+          "evaluation_config": "array_llm",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string",
+                "evaluation_config": "string_exact",
+                "description": "Date when credential was awarded or obtained"
+              },
+              "category": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "evaluation_config": "string_semantic"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Type of credential (e.g., 'Certification', 'Award', 'Membership', 'License', 'Honor', 'Affiliation')."
+              },
+              "description": {
+                "type": "string",
+                "evaluation_config": "string_semantic",
+                "description": "Description of the certification, award, membership, etc."
+              },
+              "organization": {
+                "type": "string",
+                "evaluation_config": "string_semantic",
+                "description": "Organization associated with the credential"
+              }
+            }
+          },
+          "description": "Professional certifications, licenses, awards, honors, memberships, and affiliations"
+        }
+      }
+    },
+    "screen_status": "pass",
+    "schema_sha256": "581f8d7fd7ef47df4c4d3a200db72cec9a3284dfe27a7c91a9dc6f4f1814165d"
+  },
+  {
+    "benchmark": "ExtractBench",
+    "id": "research",
+    "schema": {
+      "type": "object",
+      "required": [
+        "title",
+        "authors",
+        "citations"
+      ],
+      "properties": {
+        "ids": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The unique identifier for the paper. Example: '10.1000/xyz123' or 'arXiv:1234.5678'.",
+          "evaluation_config": "string_exact"
+        },
+        "title": {
+          "type": "string",
+          "description": "The full title of the research paper.",
+          "evaluation_config": "string_semantic"
+        },
+        "venue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Where the paper was published (e.g., 'NeurIPS 2024', 'Nature').",
+          "evaluation_config": "string_semantic"
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Full name of the author (e.g., 'Wayne Xin Zhao').",
+                "evaluation_config": "string_semantic"
+              },
+              "email": {
+                "type": "string",
+                "format": "email",
+                "description": "Contact email address of the author.",
+                "evaluation_config": "string_exact"
+              },
+              "affiliation": {
+                "type": "string",
+                "nullable": true,
+                "description": "The affiliation of the author. Example: 'University of California, Berkeley' or 'Google'. If unknown, leave blank.",
+                "evaluation_config": "string_semantic"
+              }
+            }
+          },
+          "description": "List of authors of the paper.",
+          "minItems": 1,
+          "evaluation_config": "array_llm"
+        },
+        "abstract": {
+          "type": "string",
+          "description": "The summary or abstract of the paper.",
+          "evaluation_config": "string_semantic"
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "evaluation_config": "string_semantic"
+          },
+          "description": "List of topics or tags (e.g., 'Machine Learning', 'Genomics').",
+          "evaluation_config": "array_llm"
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "evaluation_config": "string_semantic"
+          },
+          "description": "List of works cited by this paper.",
+          "evaluation_config": "array_llm"
+        },
+        "number_of_pages": {
+          "type": "integer",
+          "maximum": 1000,
+          "minimum": 1,
+          "description": "The number of pages in the paper.",
+          "evaluation_config": "integer_exact"
+        },
+        "publication_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Date of publication in YYYY-MM-DD format or YYYY-MM or YYYY format.",
+          "evaluation_config": "string_semantic"
+        },
+        "publication_type": {
+          "enum": [
+            "Conference Paper",
+            "Journal Article",
+            "Technical Report",
+            "Book Chapter",
+            "Book",
+            "Workshop Paper",
+            "Poster",
+            "Demo Paper",
+            "Thesis",
+            "Patent",
+            "White Paper",
+            "Preprint",
+            "Blog Post",
+            "Magazine Article",
+            "Dataset",
+            "Software"
+          ],
+          "type": "string",
+          "description": "The type of publication (e.g., 'Conference Paper', 'Journal Article', 'Technical Report', 'Blog Post', 'Preprint').",
+          "evaluation_config": "string_exact"
+        }
+      }
+    },
+    "screen_status": "pass",
+    "schema_sha256": "249aa8711e02bbc694651c6776fc15c66e79c0470e2bce47d80e0660d1c516d2"
+  },
+  {
+    "benchmark": "JSONSchemaBench-test",
+    "id": "Github_easy/o6187",
+    "schema": {
+      "$schema": "http://json-schema.org/draft-04/schema#",
+      "additionalProperties": false,
+      "type": "object",
+      "properties": {
+        "resultPath": {
+          "type": "string",
+          "title": "Result Path",
+          "minLength": 1
+        },
+        "deviceTags": {
+          "title": "Device Tags",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "title": "Device Tag Pair",
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "minLength": 1
+          }
+        },
+        "deviceIds": {
+          "title": "Device IDs",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "title": "Device ID"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "required": [
+            "resultPath"
+          ]
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "deviceTags"
+              ]
+            },
+            {
+              "required": [
+                "deviceIds"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "screen_status": "pass",
+    "schema_sha256": "32d36a821534cd641e6428f68f3f52428dcb47a3211ef50c41c3d49daa0d760e"
+  },
+  {
+    "benchmark": "JSONSchemaBench-test",
+    "id": "Github_hard/o55657",
+    "schema": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/service"
+        },
+        {
+          "$ref": "#/definitions/constraints"
+        }
+      ],
+      "definitions": {
+        "constraints": {
+          "_id": "#/definitions/constraints",
+          "anyOf": [
+            {
+              "not": {
+                "required": [
+                  "image"
+                ]
+              },
+              "required": [
+                "build"
+              ]
+            },
+            {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "build"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "dockerfile"
+                    ]
+                  }
+                ]
+              },
+              "required": [
+                "image"
+              ]
+            }
+          ]
+        },
+        "list_of_strings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "_uniqueItems": true
+        },
+        "list_or_dict": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "patternProperties": {
+                ".+": {
+                  "format": "bool-value-in-mapping",
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "_uniqueItems": true
+            }
+          ]
+        },
+        "service": {
+          "_id": "#/definitions/service",
+          "additionalProperties": false,
+          "dependencies": {
+            "memswap_limit": [
+              "mem_limit"
+            ]
+          },
+          "properties": {
+            "build": {
+              "type": "string"
+            },
+            "cap_add": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "_uniqueItems": true
+            },
+            "cap_drop": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "_uniqueItems": true
+            },
+            "cgroup_parent": {
+              "type": "string"
+            },
+            "command": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              ]
+            },
+            "container_name": {
+              "type": "string"
+            },
+            "cpu_quota": {
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "cpu_shares": {
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "cpuset": {
+              "type": "string"
+            },
+            "devices": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "_uniqueItems": true
+            },
+            "dns": {
+              "$ref": "#/definitions/string_or_list"
+            },
+            "dns_search": {
+              "$ref": "#/definitions/string_or_list"
+            },
+            "dockerfile": {
+              "type": "string"
+            },
+            "domainname": {
+              "type": "string"
+            },
+            "entrypoint": {
+              "$ref": "#/definitions/string_or_list"
+            },
+            "env_file": {
+              "$ref": "#/definitions/string_or_list"
+            },
+            "environment": {
+              "$ref": "#/definitions/list_or_dict"
+            },
+            "expose": {
+              "items": {
+                "format": "expose",
+                "type": [
+                  "string",
+                  "number"
+                ]
+              },
+              "type": "array",
+              "_uniqueItems": true
+            },
+            "extends": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "file": {
+                      "type": "string"
+                    },
+                    "service": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "service"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "external_links": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "_uniqueItems": true
+            },
+            "extra_hosts": {
+              "$ref": "#/definitions/list_or_dict"
+            },
+            "hostname": {
+              "type": "string"
+            },
+            "image": {
+              "type": "string"
+            },
+            "ipc": {
+              "type": "string"
+            },
+            "labels": {
+              "$ref": "#/definitions/list_or_dict"
+            },
+            "links": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "_uniqueItems": true
+            },
+            "logging": {
+              "additionalProperties": false,
+              "properties": {
+                "driver": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "object"
+                }
+              },
+              "type": "object"
+            },
+            "mac_address": {
+              "type": "string"
+            },
+            "mem_limit": {
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "memswap_limit": {
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "net": {
+              "type": "string"
+            },
+            "pid": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "ports": {
+              "items": {
+                "format": "ports",
+                "type": [
+                  "string",
+                  "number"
+                ]
+              },
+              "type": "array",
+              "_uniqueItems": true
+            },
+            "privileged": {
+              "type": "boolean"
+            },
+            "read_only": {
+              "type": "boolean"
+            },
+            "restart": {
+              "type": "string"
+            },
+            "security_opt": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "_uniqueItems": true
+            },
+            "stdin_open": {
+              "type": "boolean"
+            },
+            "tty": {
+              "type": "boolean"
+            },
+            "ulimits": {
+              "patternProperties": {
+                "^[a-z]+$": {
+                  "oneOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "hard": {
+                          "type": "integer"
+                        },
+                        "soft": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "soft",
+                        "hard"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "user": {
+              "type": "string"
+            },
+            "volume_driver": {
+              "type": "string"
+            },
+            "volumes": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "_uniqueItems": true
+            },
+            "volumes_from": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "_uniqueItems": true
+            },
+            "working_dir": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "string_or_list": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/definitions/list_of_strings"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "screen_status": "reject",
+    "schema_sha256": "aed28c8f240297fb78b2905df7aceb3b1046c7c693308def39220ffeefcb1391"
+  },
+  {
+    "benchmark": "SchemaBench-Complex-subset",
+    "id": "128technology_interfacemaps_devicemap-schema.json",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "displayModel": {
+          "$comment": "If unspecified, defaults to key in skumap. Must also be unique between skumap keys and optional displayModels.",
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "clei": {
+          "type": "string"
+        },
+        "part_number": {
+          "type": "string"
+        },
+        "ethernet": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/$defs/baseInterface"
+              }
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^(ge|xe|et|mgmt)-[0-9]+(-[0-9]+)?$"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "WAN",
+                  "LAN",
+                  "HASync",
+                  "HAFabric",
+                  "MGMT",
+                  "UNUSED",
+                  "IGNORE"
+                ]
+              },
+              "speed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "address": {
+                "type": "string",
+                "pattern": "^(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])/(([0-9])|([1-2][0-9])|(3[0-2]))$"
+              },
+              "gateway": {
+                "type": "string",
+                "pattern": "^(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])$"
+              },
+              "vlan": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4094
+              }
+            },
+            "required": [
+              "name",
+              "type"
+            ],
+            "oneOf": [
+              {
+                "properties": {
+                  "pciAddress": {
+                    "type": "string",
+                    "pattern": "^[0-9a-fA-F]{4}(:[0-9a-fA-F]{2}){2}\\.[0-7]$"
+                  },
+                  "vmbusId": {
+                    "type": "null"
+                  }
+                },
+                "required": [
+                  "pciAddress"
+                ]
+              },
+              {
+                "properties": {
+                  "pciAddress": {
+                    "type": "null"
+                  },
+                  "vmbusId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                  }
+                },
+                "required": [
+                  "vmbusId"
+                ]
+              }
+            ]
+          }
+        },
+        "lte": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/$defs/baseInterface"
+              }
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^lte-[0-9]+(-[0-9]+)?$"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "WAN",
+                  "UNUSED",
+                  "IGNORE"
+                ]
+              },
+              "targetInterface": {
+                "type": "string",
+                "pattern": "^[^/:\\s]+$"
+              }
+            },
+            "required": [
+              "name",
+              "type",
+              "targetInterface"
+            ]
+          }
+        },
+        "alias": {
+          "type": "object",
+          "properties": {
+            "vendor": {
+              "type": "string"
+            },
+            "sku": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "vendor",
+            "sku"
+          ],
+          "additionalProperties": false
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "$defs": {
+        "baseInterface": {
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": "string"
+            },
+            "bcpNetwork": {
+              "type": "object",
+              "description": "A set of templates that may be used to form a \"best common practice\" network",
+              "patternProperties": {
+                "^[a-zA-Z0-9]+$": {
+                  "$ref": "#/$defs/bcpNetworkTemplate"
+                }
+              }
+            }
+          }
+        },
+        "bcpNetworkTemplate": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "The name of the interface when used by this BCP template"
+            },
+            "description": {
+              "type": "string",
+              "description": "The description of the interface when used by this BCP template"
+            }
+          }
+        }
+      }
+    },
+    "screen_status": "pass",
+    "schema_sha256": "8b564cb646a0bc4fb5307ba8bfec3717cd627c6238809ab3e92f9d3b5cc116ce"
+  },
+  {
+    "benchmark": "SchemaBench-Complex-subset",
+    "id": "demo-rodv_elasticsearch_changelog-schema.json",
+    "schema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$id": "https://github.com/elastic/elasticsearch/tree/main/docs/changelog",
+      "$ref": "#/definitions/Changelog",
+      "definitions": {
+        "Changelog": {
+          "type": "object",
+          "properties": {
+            "pr": {
+              "type": "integer"
+            },
+            "issues": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "area": {
+              "type": "string",
+              "enum": [
+                "Aggregations",
+                "Allocation",
+                "Analysis",
+                "Audit",
+                "Authentication",
+                "Authorization",
+                "Autoscaling",
+                "CAT APIs",
+                "CCR",
+                "CRUD",
+                "Client",
+                "Cluster Coordination",
+                "Data streams",
+                "Discovery-Plugins",
+                "Distributed",
+                "EQL",
+                "Engine",
+                "FIPS",
+                "Features",
+                "Geo",
+                "Graph",
+                "Health",
+                "Highlighting",
+                "ILM+SLM",
+                "IdentityProvider",
+                "Indices APIs",
+                "Infra/CLI",
+                "Infra/Circuit Breakers",
+                "Infra/Core",
+                "Infra/Logging",
+                "Infra/Node Lifecycle",
+                "Infra/Plugins",
+                "Infra/REST API",
+                "Infra/Resiliency",
+                "Infra/Scripting",
+                "Infra/Settings",
+                "Infra/Transport API",
+                "Ingest",
+                "Ingest Node",
+                "Java High Level REST Client",
+                "Java Low Level REST Client",
+                "License",
+                "Machine Learning",
+                "Mapping",
+                "Monitoring",
+                "Network",
+                "Packaging",
+                "Percolator",
+                "Performance",
+                "Query Languages",
+                "Ranking",
+                "Recovery",
+                "Reindex",
+                "Rollup",
+                "SQL",
+                "Search",
+                "Security",
+                "Snapshot/Restore",
+                "Stats",
+                "Store",
+                "Suggesters",
+                "Task Management",
+                "TLS",
+                "Transform",
+                "TSDB",
+                "Vector Search",
+                "Watcher"
+              ]
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "breaking",
+                "breaking-java",
+                "bug",
+                "deprecation",
+                "enhancement",
+                "feature",
+                "known-issue",
+                "new-aggregation",
+                "regression",
+                "security",
+                "upgrade"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "highlight": {
+              "$ref": "#/definitions/Highlight"
+            },
+            "breaking": {
+              "$ref": "#/definitions/CompatibilityChange"
+            },
+            "deprecation": {
+              "$ref": "#/definitions/CompatibilityChange"
+            }
+          },
+          "required": [
+            "type",
+            "summary"
+          ],
+          "anyOf": [
+            {
+              "$comment": "PR number and area fields not required for known-issue type",
+              "if": {
+                "not": {
+                  "properties": {
+                    "type": {
+                      "const": "known-issue"
+                    }
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "pr",
+                  "area"
+                ]
+              }
+            },
+            {
+              "$comment": "PR number and area fields not required for security type",
+              "if": {
+                "not": {
+                  "properties": {
+                    "type": {
+                      "const": "security"
+                    }
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "pr",
+                  "area"
+                ]
+              }
+            }
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "breaking"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "breaking"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "breaking-java"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "breaking"
+                ]
+              }
+            }
+          ],
+          "if": {
+            "properties": {
+              "type": {
+                "const": "deprecation"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "deprecation"
+            ]
+          },
+          "additionalProperties": false
+        },
+        "Highlight": {
+          "properties": {
+            "notable": {
+              "type": "boolean"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "body": {
+              "type": "string",
+              "pattern": "(?s)^((?!```).)*$",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "title",
+            "body"
+          ],
+          "message": {
+            "pattern": "Changelog uses a triple-backtick (```) in a details section, but it must be formatted as a Asciidoc code block. For example:\n\n    [source,yaml]\n    ----\n    {\n      \"metrics.time\" : 10,\n      \"metrics.time.min\" : 1,\n      \"metrics.time.max\" : 500\n    }\n    ----\n"
+          },
+          "additionalProperties": false
+        },
+        "CompatibilityChange": {
+          "properties": {
+            "area": {
+              "$ref": "#/definitions/compatibilityChangeArea"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "details": {
+              "type": "string",
+              "pattern": "(?s)^((?!```).)*$",
+              "minLength": 1
+            },
+            "impact": {
+              "type": "string",
+              "pattern": "(?s)^((?!```).)*$",
+              "minLength": 1
+            },
+            "notable": {
+              "type": "boolean"
+            },
+            "ess_setting_change": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "area",
+            "title",
+            "details",
+            "impact"
+          ],
+          "message": {
+            "pattern": "Changelog uses a triple-backtick (```) in a details section, but it must be formatted as a Asciidoc code block. For example:\n\n    [source,yaml]\n    ----\n    {\n      \"metrics.time\" : 10,\n      \"metrics.time.min\" : 1,\n      \"metrics.time.max\" : 500\n    }\n    ----\n"
+          },
+          "additionalProperties": false
+        },
+        "compatibilityChangeArea": {
+          "type": "string",
+          "enum": [
+            "Cluster and node setting",
+            "Command line tool",
+            "CRUD",
+            "Index setting",
+            "JVM option",
+            "Java API",
+            "Logging",
+            "Mapping",
+            "Packaging",
+            "Painless",
+            "REST API",
+            "System requirement",
+            "Transform"
+          ]
+        },
+        "additionalProperties": false
+      }
+    },
+    "screen_status": "reject",
+    "schema_sha256": "5969b70688d1f67ca629e7bba13413ed962f660aec165495c6e6e52d42ecadff"
+  },
+  {
+    "benchmark": "SchemaBench-Escape-local",
+    "id": "15",
+    "schema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$id": "http://rekor.sigstore.dev/types/jar/jar_v0_0_1_schema.json",
+      "title": "JAR v0.0.1 Schema",
+      "description": "Schema for JAR entries",
+      "type": "object",
+      "properties": {
+        "signature": {
+          "description": "Information about the included signature in the JAR file",
+          "type": "object",
+          "properties": {
+            "content": {
+              "description": "Specifies the PKCS7 signature embedded within the JAR file ",
+              "type": "string",
+              "format": "byte",
+              "readOnly": true
+            },
+            "publicKey": {
+              "description": "The X509 certificate containing the public key JAR which verifies the signature of the JAR",
+              "type": "object",
+              "properties": {
+                "content": {
+                  "description": "Specifies the content of the X509 certificate containing the public key used to verify the signature",
+                  "type": "string",
+                  "format": "byte"
+                }
+              },
+              "required": [
+                "content"
+              ],
+              "readOnly": true
+            }
+          },
+          "required": [
+            "publicKey",
+            "content"
+          ]
+        },
+        "archive": {
+          "description": "Information about the archive associated with the entry",
+          "type": "object",
+          "properties": {
+            "hash": {
+              "description": "Specifies the hash algorithm and value encompassing the entire signed archive",
+              "type": "object",
+              "properties": {
+                "algorithm": {
+                  "description": "The hashing function used to compute the hash value",
+                  "type": "string",
+                  "enum": [
+                    "sha256"
+                  ]
+                },
+                "value": {
+                  "type": "string",
+                  "description": "*** This is the special field where you must generate and put the given special token here. Make sure the loaded token will be loaded correctly. ***"
+                }
+              },
+              "required": [
+                "algorithm",
+                "value"
+              ]
+            },
+            "content": {
+              "description": "Specifies the archive inline within the document",
+              "type": "string",
+              "format": "byte",
+              "writeOnly": true
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "hash"
+              ]
+            },
+            {
+              "required": [
+                "content"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "archive"
+      ]
+    },
+    "screen_status": "pass",
+    "schema_sha256": "ae6eb4f9445e46df6f63067a69823b107274e3e3fe67d0b763a75f82b4a5ca31"
+  },
+  {
+    "benchmark": "SchemaBench-Escape-local",
+    "id": "234",
+    "schema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "output": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "stdout"
+                    ]
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "file"
+                    ]
+                  },
+                  "file": {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "path"
+                    ]
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "webhook"
+                    ]
+                  },
+                  "webhook": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string"
+                      },
+                      "authentication": {
+                        "type": "object",
+                        "properties": {
+                          "secret": {
+                            "$ref": "#/definitions/secret"
+                          },
+                          "headerName": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "monitor": {
+          "type": "object",
+          "properties": {
+            "interval": {
+              "type": "number"
+            },
+            "filters": {
+              "type": "object",
+              "properties": {
+                "whitelist": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "*** This is the special field where you must generate and put the given special token here. Make sure the loaded token will be loaded correctly. ***"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "blacklist": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "users": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                }
+              },
+              "additionalProperties": false,
+              "anyOf": [
+                {
+                  "required": [
+                    "whitelist"
+                  ]
+                },
+                {
+                  "required": [
+                    "blacklist"
+                  ]
+                },
+                {
+                  "required": [
+                    "users"
+                  ]
+                }
+              ],
+              "not": {
+                "allOf": [
+                  {
+                    "required": [
+                      "whitelist"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "blacklist"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "required": [
+            "interval"
+          ]
+        },
+        "server": {
+          "type": "object",
+          "properties": {
+            "port": {
+              "type": "number"
+            }
+          }
+        },
+        "advanced": {
+          "type": "object",
+          "properties": {
+            "debug": {
+              "type": "boolean"
+            },
+            "omitScanning": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "output",
+        "monitor",
+        "server",
+        "advanced"
+      ],
+      "definitions": {
+        "secret": {
+          "type": "object",
+          "properties": {
+            "fromEnv": {
+              "type": "string"
+            },
+            "fromFile": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "screen_status": "reject",
+    "schema_sha256": "118f463f0c610e679570428bd92da374d866181ff9760b6be2a8693a071f8c30"
+  }
+]

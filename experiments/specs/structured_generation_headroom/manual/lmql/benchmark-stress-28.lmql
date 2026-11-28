@@ -1,0 +1,125 @@
+from benchmarking.grammar_headroom.manual_lmql_primitives import json_metric_value
+import re
+sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+    # Handwritten Eiffel test-case-finished event. Every object here is closed.
+    @lmql.query
+    async def strings(PAIRS, PREFIX=None):
+        '''lmql
+        P = dict(PAIRS)
+        if PREFIX is not None:
+            "{PREFIX}"
+        start = len(context.prompt)
+        "[["
+        "[FIRST]" where REGEX(FIRST, P['EMPTY_ARRAY'])
+        if FIRST != ']':
+            while True:
+                "[TEXT]" where REGEX(TEXT, P['STRING'])
+                "[TAIL]" where REGEX(TAIL, P['ARRAY_TAIL'])
+                if TAIL == ']':
+                    break
+        return context.prompt[start:]
+        '''
+    @lmql.query
+    async def records(kind, PAIRS, PREFIX=None):
+        '''lmql
+        P = dict(PAIRS)
+        if PREFIX is not None:
+            "{PREFIX}"
+        start = len(context.prompt)
+        "[["
+        "[FIRST]" where REGEX(FIRST, P['EMPTY_ARRAY'])
+        if FIRST != ']':
+            while True:
+                if kind == 'link':
+                    '{{"type":[TYPE],"target":[TARGET]}}' where REGEX(TYPE, P['STRING']) and REGEX(TARGET, P['UUID'])
+                elif kind == 'log':
+                    '{{"name":[NAME],"uri":[URI]}}' where REGEX(NAME, P['STRING']) and REGEX(URI, P['STRING'])
+                elif kind == 'metric':
+                    '{{"name":[NAME],"value":' where REGEX(NAME, P['STRING'])
+                    VALUE = json_metric_value(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+                    '{VALUE}'
+                    '}}'
+                else:
+                    '{{"key":[KEY],"value":' where REGEX(KEY, P['STRING'])
+                    VALUE = json_metric_value(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+                    '{VALUE}'
+                    '}}'
+                "[TAIL]" where REGEX(TAIL, P['ARRAY_TAIL'])
+                if TAIL == ']':
+                    break
+        return context.prompt[start:]
+        '''
+    @lmql.query
+    async def source(PAIRS, PREFIX=None):
+        '''lmql
+        P = dict(PAIRS)
+        if PREFIX is not None:
+            "{PREFIX}"
+        start = len(context.prompt)
+        "{{"
+        first = True
+        for key in ['domainId','host','name','serializer','uri']:
+            option = ('' if first else ',') + '"' + key + '":'
+            choice_pattern = '(' + re.escape(option) + ')?'
+            "[OPTION]" where REGEX(OPTION, choice_pattern)
+            if OPTION:
+                first = False
+                if key == 'serializer':
+                    '{{"groupId":[GROUP],"artifactId":[ARTIFACT],"version":[VERSION]}}' where REGEX(GROUP, P['STRING']) and REGEX(ARTIFACT, P['STRING']) and REGEX(VERSION, P['STRING'])
+                else:
+                    "[TEXT]" where REGEX(TEXT, P['STRING'])
+        "}}"
+        return context.prompt[start:]
+        '''
+    @lmql.query
+    async def security(PAIRS, PREFIX=None):
+        '''lmql
+        P = dict(PAIRS)
+        if PREFIX is not None:
+            "{PREFIX}"
+        start = len(context.prompt)
+        "{{"
+        "[OPTION]" where REGEX(OPTION, P['SDM_OPTION'])
+        if OPTION:
+            '{{"authorIdentity":[AUTHOR],"encryptedDigest":[DIGEST]}}' where REGEX(AUTHOR, P['STRING']) and REGEX(DIGEST, P['STRING'])
+        "}}"
+        return context.prompt[start:]
+        '''
+    P = tuple(PATTERNS.items())
+    "{PREFIX}"
+    '{{"meta":{{"id":[ID],"type":"EiffelTestCaseFinishedEvent","version":"1.1.0","time":[TIME]' where REGEX(ID, PATTERNS['UUID']) and REGEX(TIME, PATTERNS['INTEGER'])
+    for key in ['tags','source','security']:
+        option_pattern = '(' + re.escape(',"'+key+'":') + ')?'
+        "[OPTION]" where REGEX(OPTION, option_pattern)
+        if OPTION:
+            if key == 'tags':
+                TAGS = strings(P, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+                '{TAGS}'
+            elif key == 'source':
+                SOURCE = source(P, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+                '{SOURCE}'
+            else:
+                SECURITY = security(P, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+                '{SECURITY}'
+    '}},"data":{{"outcome":{{"verdict":[VERDICT],"conclusion":[CONCLUSION]' where REGEX(VERDICT, PATTERNS['VERDICT']) and REGEX(CONCLUSION, PATTERNS['CONCLUSION'])
+    "[DESCRIPTION_OPTION]" where REGEX(DESCRIPTION_OPTION, PATTERNS['DESCRIPTION_OPTION'])
+    if DESCRIPTION_OPTION:
+        "[DESCRIPTION]" where REGEX(DESCRIPTION, PATTERNS['STRING'])
+    "[METRICS_OPTION]" where REGEX(METRICS_OPTION, PATTERNS['METRICS_OPTION'])
+    if METRICS_OPTION:
+        METRICS = records('metric', P, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+        '{METRICS}'
+    "}}"
+    "[LOGS_OPTION]" where REGEX(LOGS_OPTION, PATTERNS['LOGS_OPTION'])
+    if LOGS_OPTION:
+        LOGS = records('log', P, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+        '{LOGS}'
+    "[CUSTOM_OPTION]" where REGEX(CUSTOM_OPTION, PATTERNS['CUSTOM_OPTION'])
+    if CUSTOM_OPTION:
+        CUSTOM = records('custom', P, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+        '{CUSTOM}'
+    '}},"links":'
+    LINKS = records("link", P, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    '{LINKS}'
+    '}}'
+    return context.prompt[len(PREFIX):]

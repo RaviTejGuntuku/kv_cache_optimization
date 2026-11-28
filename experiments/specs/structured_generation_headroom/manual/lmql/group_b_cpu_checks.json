@@ -1,0 +1,262 @@
+{
+  "lmql_commit": "fc8edd4457dc5a5e4e595302166bec797582bf53",
+  "jsonschema_version": "4.25.1",
+  "format_checker": null,
+  "gpu_used": false,
+  "native_derivative_prefix_checks_passed": 3949,
+  "terminal_oracle_agreement": {
+    "30": 60,
+    "31": 28,
+    "38": 45,
+    "40": 39
+  },
+  "records": [
+    {
+      "task_id": "benchmark-stress-29",
+      "compile": "passed",
+      "program_sha256": "ad49f1229469bf33ab9185a406927a447bd9927a5b36446bb9efea6690eb4150",
+      "patterns_sha256": "bfc3ca0343aa216b8af8754697595f0eb7c9f69ab3ac32346a9559e19d6b374d",
+      "original_schema_sha256": "868ba5402585191afc456188adf258b0f8dd6a2c4d0c3a3f26ffe9627493b859",
+      "oracle": "Draft202012Validator",
+      "compiler_warnings": [
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['NONEMPTY']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['PORT']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['HEALTH']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['MONITOR_START']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['ARRAY_TAIL']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['NONEMPTY']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['FRONTEND_BRANCH']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['NONEMPTY']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['NONEMPTY']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['IAPP_TABLES']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['PORT']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['BALANCE']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['PROTOCOL']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['NONEMPTY']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'P['UNSIGNED']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'P['DIGITS']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'P['FRACTION']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'P['EXPONENT']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'P['STRING_BODY']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'P['ARRAY_FIRST']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'P['OBJECT_FIRST']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'P['ARRAY_NEXT']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'P['STRING']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'P['OBJECT_NEXT']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'P['MORE']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'P['STRING']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'P['OBJECT_NEXT']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'P['STRING']'"
+      ],
+      "imported_handwritten_sources": {
+        "benchmarking/grammar_headroom/manual_lmql_primitives.py": "1cbdc9e23bc5b138437db54d3c55ed9324b3a70a4bec31f4e55987d4bca6486f"
+      },
+      "semantic_enforcement": "native constraints and explicit control flow",
+      "positive_cpu_fixture": {
+        "output": "{\"virtualServer\":{\"backend\":{\"serviceName\":\"s\",\"servicePort\":9},\"frontend\":{\"partition\":\"p\",\"iapp\":\"i\",\"iappOptions\":{},\"iappVariables\":{},\"iappPoolMemberTable\":{\"name\":\"t\",\"columns\":[]}}}}",
+        "kind": "original native constraints intersected with singleton variable fixtures",
+        "oracle_valid": true
+      },
+      "terminal_rejection_cpu_fixture_passed": false
+    },
+    {
+      "task_id": "benchmark-stress-30",
+      "compile": "passed",
+      "program_sha256": "4e56067fe5885a5c6b819161ddbf8a75837918b38bc313e778c51601e1a7481c",
+      "patterns_sha256": "2e0d4de0f424e85ce601015bb0a71397ec8ca08b15317d26b5e9701d55d44db0",
+      "original_schema_sha256": "a5a969ebf2eab6ce61c6461641cf3424a531b42f01901faeac4de398af9ab363",
+      "oracle": "Draft4Validator",
+      "compiler_warnings": [
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['ARRAY_TAIL']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['OPEN_NEXT']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['ARRAY_TAIL']'"
+      ],
+      "imported_handwritten_sources": {
+        "benchmarking/grammar_headroom/manual_lmql_primitives.py": "1cbdc9e23bc5b138437db54d3c55ed9324b3a70a4bec31f4e55987d4bca6486f",
+        "benchmarking/grammar_headroom/manual_lmql_case30.py": "92859c4a5f836212e64a709e42878051d466c438e4c3a635765dc16883922e00"
+      },
+      "semantic_enforcement": "native prefix constraints plus completed-value semantic checks",
+      "positive_cpu_fixture": {
+        "output": "{\"cacheManagers\":[{\"handles\":[{\"knownType\":\"Dictionary\"}]}]}",
+        "kind": "original native constraints intersected with singleton variable fixtures",
+        "oracle_valid": true
+      },
+      "terminal_rejection_cpu_fixture_passed": false
+    },
+    {
+      "task_id": "benchmark-stress-31",
+      "compile": "passed",
+      "program_sha256": "c9aa2fe0df16f90919cd991f2a1bcea98544099a1d7e291b2fd2b73009321412",
+      "patterns_sha256": "d69cfdf20235ce9feb209bc91712f115840e4caa635404eb00315d622bcdf41b",
+      "original_schema_sha256": "739d2b0b4e9734c6cd8835675074f6e44ce1697fcde5a365adf6f25661c5464a",
+      "oracle": "Draft202012Validator",
+      "compiler_warnings": [
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['STRING']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['OPEN_NEXT']'"
+      ],
+      "imported_handwritten_sources": {
+        "benchmarking/grammar_headroom/manual_lmql_primitives.py": "1cbdc9e23bc5b138437db54d3c55ed9324b3a70a4bec31f4e55987d4bca6486f",
+        "benchmarking/grammar_headroom/manual_lmql_case31.py": "50d944872d4904b1678cb894b84ba7beaac62a1d2b9c837d86c756372863dc67"
+      },
+      "semantic_enforcement": "native prefix constraints plus completed-value semantic checks",
+      "positive_cpu_fixture": {
+        "output": "{\"name\":\"\",\"type\":\"matrix-diagram\",\"meta\":{},\"data\":[{\"name\":\"\",\"source\":\"\"}],\"canvas\":{\"width\":null,\"height\":0,\"padding\":{\"left\":null,\"right\":null,\"top\":null,\"bottom\":null}},\"scales\":{\"x\":{\"type\":\"ordinal\",\"domain\":[],\"range\":\"width\"},\"y\":{\"type\":\"ordinal\",\"domain\":[],\"range\":\"height\"},\"z\":{\"type\":\"linear\",\"domain\":{\"min\":null,\"max\":0},\"range\":{\"min\":0,\"max\":1}},\"color\":{\"type\":\"ordinal\",\"domain\":[],\"range\":[]}},\"axes\":{\"x\":{\"scale\":\"\",\"label\":\"\"},\"y\":{\"scale\":\"\",\"label\":\"\"}},\"marks\":[{\"type\":\"rect\",\"data\":{\"name\":\"\"},\"properties\":{\"fill\":{\"scale\":\"color\",\"field\":null},\"fillOpacity\":{\"scale\":\"z\",\"field\":\"\"}}}],\"legend\":{\"fill\":{\"label\":\"\"},\"fillOpacity\":{\"label\":\"\"}}}",
+        "actual_model_generated_tokens": 1936,
+        "kind": "original stock native JSON syntax intersected with CPU-only singleton routes; saved root/checks retained",
+        "oracle_valid": true
+      },
+      "terminal_rejection_cpu_fixture_passed": true
+    },
+    {
+      "task_id": "benchmark-stress-33",
+      "compile": "passed",
+      "program_sha256": "e7f150151e9d67d225976adb07dbfcad32683585056fc3e9fdb88517d67df9dc",
+      "patterns_sha256": "fa1cfce43e8dbcbda55af9c20c007c172a8b32c381b63fc72a11d1014cfb92d2",
+      "original_schema_sha256": "24b73a73734f062c391933829cb0d57bc61d1e677df647f712f83e5dbef8956b",
+      "oracle": "Draft4Validator",
+      "compiler_warnings": [
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['ABSOLUTE_PATH']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['PUBLISHING_APP']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['RENDERING_APP']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['STRING']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['BOOLEAN']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['NULLABLE_STRING']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['LINK_HEAD']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['LOCALE']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['PHASE']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['UPDATE_TYPE']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['STRING']'"
+      ],
+      "imported_handwritten_sources": {
+        "benchmarking/grammar_headroom/manual_lmql_primitives.py": "1cbdc9e23bc5b138437db54d3c55ed9324b3a70a4bec31f4e55987d4bca6486f"
+      },
+      "semantic_enforcement": "native constraints and explicit control flow",
+      "positive_cpu_fixture": {
+        "output": "{\"base_path\":\"/\",\"details\":{\"subscription_list_title_prefix\":\"\"},\"document_type\":\"finder_email_signup\",\"publishing_app\":\"frontend\",\"rendering_app\":\"frontend\",\"routes\":[{\"path\":\"\",\"type\":\"prefix\"}],\"schema_name\":\"finder_email_signup\",\"title\":\"\"}",
+        "kind": "original native constraints intersected with singleton variable fixtures",
+        "oracle_valid": true
+      },
+      "terminal_rejection_cpu_fixture_passed": false
+    },
+    {
+      "task_id": "benchmark-stress-34",
+      "compile": "passed",
+      "program_sha256": "afc89df4d0887b5285a0117b8b4e70df58a0b3e33dbb4892f87d202e22f2e392",
+      "patterns_sha256": "7698cb62aefd6ce4f9851112fc4081aa139c6fac5bd0db3841ae9f2f6366fb49",
+      "original_schema_sha256": "b42897545261b2d22fc3efb2dc7b9f7567e9f3e1f8240f82248c321383cc2050",
+      "oracle": "Draft4Validator",
+      "compiler_warnings": [
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['ABSOLUTE_PATH']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['PUBLISHING_APP']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['RENDERING_APP']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['STRING']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['BOOLEAN']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['NULLABLE_STRING']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['LINK_HEAD']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['LOCALE']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['PHASE']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['UPDATE_TYPE']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['STRING']'"
+      ],
+      "imported_handwritten_sources": {
+        "benchmarking/grammar_headroom/manual_lmql_primitives.py": "1cbdc9e23bc5b138437db54d3c55ed9324b3a70a4bec31f4e55987d4bca6486f"
+      },
+      "semantic_enforcement": "native constraints and explicit control flow",
+      "positive_cpu_fixture": {
+        "output": "{\"base_path\":\"/\",\"details\":{\"body\":\"\",\"political\":false},\"document_type\":\"world_location_news_article\",\"publishing_app\":\"frontend\",\"rendering_app\":\"frontend\",\"routes\":[{\"path\":\"\",\"type\":\"prefix\"}],\"schema_name\":\"world_location_news_article\",\"title\":\"\"}",
+        "kind": "original native constraints intersected with singleton variable fixtures",
+        "oracle_valid": true
+      },
+      "terminal_rejection_cpu_fixture_passed": false
+    },
+    {
+      "task_id": "benchmark-stress-38",
+      "compile": "passed",
+      "program_sha256": "6bae84e641df79084ea92a8480a502484e77ac7b5bd6a35442b03465e2ca19d4",
+      "patterns_sha256": "05dc018a48bd78dd98e05e6f2dbfd293e6535150eb876b102dee8d42aeb20929",
+      "original_schema_sha256": "702651cbe40ef1fa75f23ba84b8157f8e002a362293f8d1b856c6ce5f934c690",
+      "oracle": "Draft4Validator",
+      "compiler_warnings": [
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['STRING']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['SCALE']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['STRING']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['SYMBOL_ERROR']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['STRING']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['STRING']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['BOOLEAN']'"
+      ],
+      "imported_handwritten_sources": {
+        "benchmarking/grammar_headroom/manual_lmql_primitives.py": "1cbdc9e23bc5b138437db54d3c55ed9324b3a70a4bec31f4e55987d4bca6486f",
+        "benchmarking/grammar_headroom/manual_lmql_case38.py": "14540ee95ac034165f202ccc9d24a17950c4080d06088494e07bf6b80855fe0d",
+        "benchmarking/grammar_headroom/manual_lmql_case40.py": "170f472000289a9c39463b9a822555c6ddbeec5900247a2215241cf75776a6ca"
+      },
+      "semantic_enforcement": "native prefix constraints plus completed-value semantic checks",
+      "positive_cpu_fixture": {
+        "output": "{\"basePath\":\"\",\"scaleMode\":\"None\",\"startupView\":\"\",\"tcHmiServer\":{},\"userControls\":[],\"content\":[],\"views\":[],\"userFunctions\":[],\"symbols\":{\"internal\":{}},\"trigger\":[],\"actionTemplates\":[],\"languages\":{},\"creatorSettings\":{\"viewport\":{\"defaultHeight\":0,\"defaultWidth\":0}},\"binding\":{\"symbolError\":\"Ignore\"},\"systemPopups\":{\"providerName\":\"\"}}",
+        "actual_model_generated_tokens": 400,
+        "kind": "original stock native JSON syntax intersected with CPU-only singleton routes; saved root/checks retained",
+        "oracle_valid": true
+      },
+      "terminal_rejection_cpu_fixture_passed": true
+    },
+    {
+      "task_id": "benchmark-stress-40",
+      "compile": "passed",
+      "program_sha256": "8e5c361caf02b90447ec84bd93dec958333db62eb5497675ed312a705d3bf286",
+      "patterns_sha256": "f99280e50d2e729dcb1a5a426493028458690ff5dce0fe8359ae368b26c362e6",
+      "original_schema_sha256": "161d8495fe67603896831c075bf4340af49c0fa32a0897409a348a822651650e",
+      "oracle": "Draft202012Validator",
+      "compiler_warnings": [
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['OPEN_NEXT']'"
+      ],
+      "imported_handwritten_sources": {
+        "benchmarking/grammar_headroom/manual_lmql_primitives.py": "1cbdc9e23bc5b138437db54d3c55ed9324b3a70a4bec31f4e55987d4bca6486f",
+        "benchmarking/grammar_headroom/manual_lmql_case40.py": "170f472000289a9c39463b9a822555c6ddbeec5900247a2215241cf75776a6ca"
+      },
+      "semantic_enforcement": "native prefix constraints plus completed-value semantic checks",
+      "positive_cpu_fixture": {
+        "output": "{\"input\":{},\"engine\":{\"agent\":{\"model\":{\"service\":{\"_type\":\"nemo\"},\"model_name\":\"\"}},\"checklist_model\":{\"service\":{\"_type\":\"nemo\"},\"model_name\":\"\"},\"justification_model\":{\"service\":{\"_type\":\"nemo\"},\"model_name\":\"\"},\"summary_model\":{\"service\":{\"_type\":\"nemo\"},\"model_name\":\"\"},\"rag_embedding\":{}},\"output\":{\"_type\":\"print\"}}",
+        "actual_model_generated_tokens": 1504,
+        "kind": "original stock native JSON syntax intersected with CPU-only singleton routes; saved root/checks retained",
+        "oracle_valid": true
+      },
+      "terminal_rejection_cpu_fixture_passed": true
+    },
+    {
+      "task_id": "benchmark-stress-41",
+      "compile": "passed",
+      "program_sha256": "2143f90b14a75a08c6083ec5db386cbafe802b37be2f9c0ea488b3a118cc5031",
+      "patterns_sha256": "3f5076e4c8b159a2c4aece0c98ad46904f58896b0571ed20040e847b5644a4bd",
+      "original_schema_sha256": "c15238c1fd6c75df9efe4c2585d2541460a7283b960baa1024b7c188a561fc4a",
+      "oracle": "Draft7Validator",
+      "compiler_warnings": [
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['STRING']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['OPTIONAL_KEY']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['STRING']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['STRING']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['STRING']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['STRING']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['OPTIONAL_KEY']'",
+        "compiler warning: expressions of type <class 'ast.Subscript'> are not explicitly supported: 'PATTERNS['STRING']'"
+      ],
+      "imported_handwritten_sources": {
+        "benchmarking/grammar_headroom/manual_lmql_primitives.py": "1cbdc9e23bc5b138437db54d3c55ed9324b3a70a4bec31f4e55987d4bca6486f"
+      },
+      "semantic_enforcement": "native constraints and explicit control flow",
+      "positive_cpu_fixture": {
+        "output": "{\"@context\":[],\"type\":\"\",\"credentialSubject\":{},\"issuer\":\"\",\"issuanceDate\":\"\",\"openAttestationMetadata\":{\"proof\":{\"type\":\"OpenAttestationProofMethod\",\"method\":\"DID\",\"value\":\"\"},\"identityProof\":{\"type\":\"DID\",\"identifier\":\"\"}}}",
+        "kind": "original native constraints intersected with singleton variable fixtures",
+        "oracle_valid": true
+      },
+      "terminal_rejection_cpu_fixture_passed": false
+    }
+  ],
+  "limitations": [
+    "Finite CPU fixtures and prefix probes are not exhaustive proofs or generated study results.",
+    "Cases30,31,38,40 include terminal semantic checks; invalid completed values fail the first attempt without retry or repair.",
+    "Broader optional/open/recursive branch runtime fixtures remain necessary before freezing the pack.",
+    "An unrestricted Qwen direct-SDK enum probe once returned an empty method despite native REGEX; native final-model enforcement remains under investigation by root.",
+    "Local child query definitions in29/30/33/34/41 compile during native execution, including on warm calls; final native execution time includes that work.",
+    "Native insertion counts include reinsertion of child-returned values and are not unique final scaffold counts."
+  ]
+}

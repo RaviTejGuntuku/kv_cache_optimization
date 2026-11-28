@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const {studyCells}=require('./study.js');
+const run=(policy,budget,outcome)=>({policy,parameters:{decode_budget:budget},outcome,scores:{decode_removed_entries:policy==='full_kv'?0:4}});
+const tasks=[{model:'4B',runs:[run('full_kv',null,'pass'),run('fifo',512,'wrong_result'),run('h2o',512,'pass')]},{model:'8B',runs:[run('full_kv',null,'wrong_result'),run('fifo',512,'infrastructure_failure')]}];
+const cells=studyCells(tasks);
+assert.equal(cells.find(c=>c.model==='4B'&&c.policy==='fifo').loss,1);
+assert.equal(cells.find(c=>c.model==='4B'&&c.policy==='h2o').loss,0);
+assert.equal(cells.find(c=>c.model==='8B'&&c.policy==='fifo').n,0);
+assert.equal(cells.find(c=>c.model==='8B'&&c.policy==='fifo').interrupted,1);
+assert.equal(cells.find(c=>c.model==='8B'&&c.policy==='h2o').pending,1);
+console.log('Study checks passed: model separation, paired losses, interruption and pending denominators.');

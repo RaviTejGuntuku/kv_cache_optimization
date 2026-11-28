@@ -1,0 +1,20 @@
+from benchmarking.grammar_headroom.manual_lmql_case45 import records45
+import json
+sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+    "{PREFIX}"
+    '{{"submissionName":[NAME]' where REGEX(NAME, PATTERNS['STRING'])
+    ',"submissionDate":[DATE]' where REGEX(DATE, PATTERNS['STRING'])
+    ',"batchProcessingStatus":[PROCESSING]' where REGEX(PROCESSING, PATTERNS['PROCESSING'])
+    ',"batchReleaseStatus":[RELEASE]' where REGEX(RELEASE, PATTERNS['RELEASE'])
+    ',"totalCount":[COUNT]' where REGEX(COUNT, PATTERNS['INTEGER'])
+    ',"totalErrors":[ERRORS]' where REGEX(ERRORS, PATTERNS['INTEGER'])
+    ',"totalSuccess":[SUCCESS]' where REGEX(SUCCESS, PATTERNS['INTEGER'])
+    ',"totalPublic":[PUBLIC]' where REGEX(PUBLIC, PATTERNS['INTEGER'])
+    ',[BRANCH]:' where REGEX(BRANCH, PATTERNS['BRANCH'])
+    choice = json.loads(BRANCH)
+    ITEMS = records45(choice, (), PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{ITEMS}"
+    seen = ['"submissionName"', '"submissionDate"', '"batchProcessingStatus"', '"batchReleaseStatus"', '"totalCount"', '"totalErrors"', '"totalSuccess"', '"totalPublic"', BRANCH]
+    TAIL = records45("root_tail", tuple(seen), PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{TAIL}"
+    return context.prompt[len(PREFIX):]

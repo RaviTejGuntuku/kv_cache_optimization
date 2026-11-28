@@ -1,0 +1,24 @@
+{
+  "STRING": "\"([^\"\\\\\\x00-\\x1f]|\\\\[\"\\\\/bfnrt]|\\\\u[0-9a-fA-F]{4})*\"",
+  "NONEMPTY": "\"([^\"\\\\\\x00-\\x1f]|\\\\[\"\\\\/bfnrt]|\\\\u[0-9a-fA-F]{4})+\"",
+  "BOOLEAN": "(true|false)",
+  "NONNEGATIVE": "(0|[1-9][0-9]*)",
+  "OPEN_NEXT": "(}|,\"([\\]\\ !\\#\\$%\\&'\\(\\)\\*\\+,\\./0123456789:;<=>\\?@ABCDEFGHIJKLMNOPQRSTUVWXYZ\\[\\^_`abcdefghijklmnopqrstuvwxyz\\{\\|\\}\\~\\-]|\\\\[\"\\\\]|\\\\u(007f|00[01][0-9a-f]|00[89a-f][0-9a-f]|0[1-9a-f][0-9a-f]{2}|[1-9a-f][0-9a-f]{3}))*\":)",
+  "ARRAY_TAIL": "\\]|,",
+  "HANDLE_BRANCH": "\"(type|knownType)\":",
+  "FACTORY_BRANCH": "\"(type|knownType)\":",
+  "HANDLE_KNOWN": "\"(System(Runtime|Web)|Dictionary|MsMemory|Redis|Couchbase|Memcached)\"",
+  "KNOWN_THREE": [
+    "\"Redis\"",
+    "\"Couchbase\"",
+    "\"Memcached\""
+  ],
+  "OPTIONAL_KEY_PREFIX": "(,\"key\":)?",
+  "EXPIRATION_MODE": "\"(None|Absolute|Sliding)\"",
+  "UPDATE_MODE": "\"(None|Full|Up)\"",
+  "SERIALIZER": "\"(Binary|Json|Protobuf|GzJson|Bond(CompactBinary|FastBinary|SimpleJson))\"",
+  "BACKPLANE_BRANCH": ",\"(knownType|type)\":",
+  "CHANNEL_OPTION": "(}|,\"channelName\":)",
+  "LOGGER": "\"Microsoft\"",
+  "REDIS_LITERAL": "\"Redis\""
+}

@@ -1,0 +1,2476 @@
+{
+  "version": "targeted-contract-stress-v1",
+  "purpose": "Five unchanged corpus schemas and one explicitly extracted subschema with authored requests; supplement the unchanged primary 24 (30 total), not held-out evaluation.",
+  "tasks": [
+    {
+      "id": "D13",
+      "benchmark": "JSONSchemaBench-test",
+      "upstream_id": "Github_trivial/o64859",
+      "schema_origin": "original",
+      "task_origin": "authored_prompt",
+      "reference_origin": "authored_fixture",
+      "upstream_record_kind": "frozen_schema_snapshot_not_full_upstream_record",
+      "schema": {
+        "allOf": [
+          {
+            "oneOf": [
+              {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "stopped"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "state"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "waiting"
+                    ],
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "state"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "current": {
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  "state": {
+                    "enum": [
+                      "running"
+                    ],
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "total": {
+                    "minimum": 0,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "state"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "error": true,
+                  "state": {
+                    "enum": [
+                      "error"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "state"
+                ],
+                "type": "object"
+              }
+            ],
+            "type": "object"
+          },
+          {
+            "properties": {
+              "builder": {
+                "type": "object"
+              },
+              "id": {
+                "type": "number"
+              },
+              "target": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "builder",
+              "id"
+            ],
+            "type": "object"
+          }
+        ],
+        "title": "Progress schema for builders.",
+        "type": "object"
+      },
+      "schema_sha256": "6c04c958e5d48b7491688823363ddd3b3a74b50c1f18685437c6decaff02266f",
+      "upstream_record": {
+        "schema": {
+          "allOf": [
+            {
+              "oneOf": [
+                {
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "stopped"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "state"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "waiting"
+                      ],
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "state"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "current": {
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "state": {
+                      "enum": [
+                        "running"
+                      ],
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "total": {
+                      "minimum": 0,
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "state"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "error": true,
+                    "state": {
+                      "enum": [
+                        "error"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "state"
+                  ],
+                  "type": "object"
+                }
+              ],
+              "type": "object"
+            },
+            {
+              "properties": {
+                "builder": {
+                  "type": "object"
+                },
+                "id": {
+                  "type": "number"
+                },
+                "target": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "builder",
+                "id"
+              ],
+              "type": "object"
+            }
+          ],
+          "title": "Progress schema for builders.",
+          "type": "object"
+        },
+        "source_id": "Github_trivial/o64859",
+        "source_locator": "/Users/tejguntuku/.cache/huggingface/hub/datasets--epfl-dlab--JSONSchemaBench/snapshots/5bd0f4640badc6f3f02df796421d21cb0ca0b141/Github_trivial/test-00000-of-00001.parquet",
+        "record_kind": "frozen_schema_snapshot_not_full_upstream_record"
+      },
+      "upstream_record_sha256": "b6313a388d79cbd0c23250f4c341b2cc72f78ae3cb597586be279bfa53b8b480",
+      "input": {
+        "prompt_or_description": "Create a progress record for job 7. The builder is named terrain. The job is running, has completed 3 of 8 tiles, and reports the status Processing tiles. No target details are supplied."
+      },
+      "input_sha256": "12b7f2f88d93a461890913072d89910cf4f14e663949be7ae7bc70b3891e196c",
+      "reference": {
+        "state": "running",
+        "builder": {
+          "name": "terrain"
+        },
+        "id": 7,
+        "current": 3,
+        "total": 8,
+        "status": "Processing tiles"
+      },
+      "probes": [
+        {
+          "instance": {
+            "state": "running",
+            "builder": {
+              "name": "terrain"
+            },
+            "id": 7,
+            "current": 3,
+            "total": 8,
+            "status": "Processing tiles"
+          },
+          "expected_valid": true
+        },
+        {
+          "instance": {
+            "state": "running",
+            "id": 7,
+            "current": 3,
+            "total": 8,
+            "status": "Processing tiles"
+          },
+          "expected_valid": false
+        }
+      ],
+      "target_outcome": "valid_task_completion"
+    },
+    {
+      "id": "D15",
+      "benchmark": "JSONSchemaBench-test",
+      "upstream_id": "Github_medium/o19022",
+      "schema_origin": "original",
+      "task_origin": "authored_prompt",
+      "reference_origin": "authored_fixture",
+      "upstream_record_kind": "frozen_schema_snapshot_not_full_upstream_record",
+      "schema": {
+        "$schema": "http://json-schema.org/draft-04/schema#",
+        "title": "geometry",
+        "description": "A geometry is a GeoJSON object where the type member's value is one of the following strings: \"Point\", \"MultiPoint\", \"LineString\", \"MultiLineString\", \"Polygon\", \"MultiPolygon\", or \"GeometryCollection\".\n\nA GeoJSON geometry object of any type other than \"GeometryCollection\" must have a member with the name \"coordinates\". The value of the coordinates member is always an array. The structure for the elements in this array is determined by the type of geometry.",
+        "example": "../examples/geometryObject.json",
+        "translation": {
+          "ISO 19115-2": [
+            "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > [Point | LineString | Polygon > [interior | exterior] | MultiGeometry]"
+          ]
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "coordinates"
+        ],
+        "oneOf": [
+          {
+            "title": "Point",
+            "type": "object",
+            "description": "A point geometry object.",
+            "example": "../examples/geometryObject.json",
+            "translation": {
+              "ISO 19115-2": [
+                "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > Point"
+              ]
+            },
+            "properties": {
+              "type": {
+                "enum": [
+                  "Point"
+                ],
+                "description": "Type of geometry object."
+              },
+              "coordinates": {
+                "description": "The position representing a point, represented by an array of numbers following x, y, z order (easting, northing, altitude for coordinates in a projected coordinate reference system, or longitude, latitude, altitude for coordinates in a geographic coordinate reference system).",
+                "translation": {
+                  "ISO 19115-2": [
+                    "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > Point > coordinates"
+                  ]
+                },
+                "$ref": "#/definitions/position"
+              }
+            }
+          },
+          {
+            "title": "MultiPoint",
+            "type": "object",
+            "description": "A geographic object comprised of multiple points.",
+            "example": "../examples/geometryObject.json",
+            "translation": {
+              "ISO 19115-2": [
+                "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > MultiGeometry > geometryMembers > Point[ ]"
+              ]
+            },
+            "properties": {
+              "type": {
+                "enum": [
+                  "MultiPoint"
+                ],
+                "description": "Type of geometry object."
+              },
+              "coordinates": {
+                "description": "The set of positions that constitute the MultiPoint geometry.",
+                "translation": {
+                  "ISO 19115-2": [
+                    "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > MultiGeometry > geometryMembers > Point[ ] > coordinates"
+                  ]
+                },
+                "$ref": "#/definitions/positionArray"
+              }
+            }
+          },
+          {
+            "title": "LineString",
+            "type": "object",
+            "description": "A geometry object comprised of a minimum of two positions.",
+            "example": "../examples/geometryObject.json",
+            "translation": {
+              "ISO 19115-2": [
+                "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > LineString"
+              ]
+            },
+            "properties": {
+              "type": {
+                "enum": [
+                  "LineString"
+                ],
+                "description": "Type of geometry object."
+              },
+              "coordinates": {
+                "description": "The set of positions that constitute the LineString geometry.",
+                "translation": {
+                  "ISO 19115-2": [
+                    "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > LineString > coordinates"
+                  ]
+                },
+                "$ref": "#/definitions/lineString"
+              }
+            }
+          },
+          {
+            "title": "MultiLineString",
+            "type": "object",
+            "description": "A geometry object comprised of one or more LineStrings.",
+            "example": "../examples/geometryObject.json",
+            "translation": {
+              "ISO 19115-2": [
+                "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > MultiGeometry > geometryMembers > LineString[ ]"
+              ]
+            },
+            "properties": {
+              "type": {
+                "enum": [
+                  "MultiLineString"
+                ],
+                "description": "Type of geometry object."
+              },
+              "coordinates": {
+                "type": "array",
+                "description": "The set of LineString(s) that constitute the MultiLineString.",
+                "translation": {
+                  "ISO 19115-2": [
+                    "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > MultiGeometry > geometryMembers > LineString[ ] > coordinates"
+                  ]
+                },
+                "items": {
+                  "$ref": "#/definitions/lineString"
+                }
+              }
+            }
+          },
+          {
+            "title": "Polygon",
+            "type": "object",
+            "description": "A geometry object that is composed of a set of LinearRings. A LinearRing is a closed LineString with 4 or more positions. The first and last positions are equivalent (they represent equivalent points).\n\nFor Polygons with multiple rings, the first must be the exterior ring and any others must be interior rings or holes.",
+            "example": "../examples/geometryObject.json",
+            "translation": {
+              "ISO 19115-2": [
+                "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > Polygon"
+              ]
+            },
+            "properties": {
+              "type": {
+                "enum": [
+                  "Polygon"
+                ],
+                "description": "Type of geometry object."
+              },
+              "coordinates": {
+                "$ref": "#/definitions/polygon"
+              }
+            }
+          },
+          {
+            "title": "MultiPolygon",
+            "type": "object",
+            "description": "A geometry object comprised of multiple polygons. ",
+            "example": "../examples/geometryObject.json",
+            "translation": {
+              "ISO 19115-2": [
+                "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > MultiGeometry > geometryMembers > Polygon[ ]"
+              ]
+            },
+            "properties": {
+              "type": {
+                "enum": [
+                  "MultiPolygon"
+                ],
+                "description": "Type of geometry object."
+              },
+              "coordinates": {
+                "type": "array",
+                "description": "The set of Polygons that constitute the MultiPolygon.",
+                "translation": {
+                  "ISO 19115-2": [
+                    "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > MultiGeometry > geometryMembers > Polygon[ ] > [exterior > LinearRing > coordinates | interior[ ] > LinearRing > coordinates]"
+                  ]
+                },
+                "items": {
+                  "$ref": "#/definitions/polygon"
+                }
+              }
+            }
+          }
+        ],
+        "definitions": {
+          "position": {
+            "title": "position",
+            "description": "A position is the fundamental geometry construct. A position is represented by an array of numbers following x, y, z order (easting, northing, altitude for coordinates in a projected coordinate reference system, or longitude, latitude, altitude for coordinates in a geographic coordinate reference system).",
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": {
+              "type": "number"
+            },
+            "additionalItems": false
+          },
+          "positionArray": {
+            "title": "positionArray",
+            "description": "An array of positions",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/position"
+            }
+          },
+          "lineString": {
+            "title": "lineString",
+            "description": "An array of two or more positions",
+            "allOf": [
+              {
+                "$ref": "#/definitions/positionArray"
+              },
+              {
+                "title": "minimum 2",
+                "description": "The LineString must consist of two or more positions",
+                "minItems": 2
+              }
+            ]
+          },
+          "linearRing": {
+            "title": "LinearRing",
+            "description": "An array of a minimum of four positions where the first equals the last",
+            "allOf": [
+              {
+                "$ref": "#/definitions/positionArray"
+              },
+              {
+                "title": "minimum 4",
+                "description": "A LinearRing is a closed LineString with 4 or more positions.",
+                "minItems": 4
+              }
+            ]
+          },
+          "polygon": {
+            "title": "Polygon",
+            "description": "A set of LinearRings that constitute a Polygon geometry. For Polygons with multiple rings, the first must be the exterior ring and any others must be interior rings or holes.",
+            "translation": {
+              "ISO 19115-2": [
+                "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > Polygon > [exterior > LinearRing > coordinates | interior[ ] > LinearRing > coordinates]"
+              ]
+            },
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/linearRing"
+            }
+          }
+        }
+      },
+      "schema_sha256": "589d810ba2f3d864c4431844e2de1d58c3fca7c68bc6b974b8c876c67ca16396",
+      "upstream_record": {
+        "schema": {
+          "$schema": "http://json-schema.org/draft-04/schema#",
+          "title": "geometry",
+          "description": "A geometry is a GeoJSON object where the type member's value is one of the following strings: \"Point\", \"MultiPoint\", \"LineString\", \"MultiLineString\", \"Polygon\", \"MultiPolygon\", or \"GeometryCollection\".\n\nA GeoJSON geometry object of any type other than \"GeometryCollection\" must have a member with the name \"coordinates\". The value of the coordinates member is always an array. The structure for the elements in this array is determined by the type of geometry.",
+          "example": "../examples/geometryObject.json",
+          "translation": {
+            "ISO 19115-2": [
+              "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > [Point | LineString | Polygon > [interior | exterior] | MultiGeometry]"
+            ]
+          },
+          "type": "object",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "oneOf": [
+            {
+              "title": "Point",
+              "type": "object",
+              "description": "A point geometry object.",
+              "example": "../examples/geometryObject.json",
+              "translation": {
+                "ISO 19115-2": [
+                  "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > Point"
+                ]
+              },
+              "properties": {
+                "type": {
+                  "enum": [
+                    "Point"
+                  ],
+                  "description": "Type of geometry object."
+                },
+                "coordinates": {
+                  "description": "The position representing a point, represented by an array of numbers following x, y, z order (easting, northing, altitude for coordinates in a projected coordinate reference system, or longitude, latitude, altitude for coordinates in a geographic coordinate reference system).",
+                  "translation": {
+                    "ISO 19115-2": [
+                      "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > Point > coordinates"
+                    ]
+                  },
+                  "$ref": "#/definitions/position"
+                }
+              }
+            },
+            {
+              "title": "MultiPoint",
+              "type": "object",
+              "description": "A geographic object comprised of multiple points.",
+              "example": "../examples/geometryObject.json",
+              "translation": {
+                "ISO 19115-2": [
+                  "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > MultiGeometry > geometryMembers > Point[ ]"
+                ]
+              },
+              "properties": {
+                "type": {
+                  "enum": [
+                    "MultiPoint"
+                  ],
+                  "description": "Type of geometry object."
+                },
+                "coordinates": {
+                  "description": "The set of positions that constitute the MultiPoint geometry.",
+                  "translation": {
+                    "ISO 19115-2": [
+                      "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > MultiGeometry > geometryMembers > Point[ ] > coordinates"
+                    ]
+                  },
+                  "$ref": "#/definitions/positionArray"
+                }
+              }
+            },
+            {
+              "title": "LineString",
+              "type": "object",
+              "description": "A geometry object comprised of a minimum of two positions.",
+              "example": "../examples/geometryObject.json",
+              "translation": {
+                "ISO 19115-2": [
+                  "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > LineString"
+                ]
+              },
+              "properties": {
+                "type": {
+                  "enum": [
+                    "LineString"
+                  ],
+                  "description": "Type of geometry object."
+                },
+                "coordinates": {
+                  "description": "The set of positions that constitute the LineString geometry.",
+                  "translation": {
+                    "ISO 19115-2": [
+                      "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > LineString > coordinates"
+                    ]
+                  },
+                  "$ref": "#/definitions/lineString"
+                }
+              }
+            },
+            {
+              "title": "MultiLineString",
+              "type": "object",
+              "description": "A geometry object comprised of one or more LineStrings.",
+              "example": "../examples/geometryObject.json",
+              "translation": {
+                "ISO 19115-2": [
+                  "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > MultiGeometry > geometryMembers > LineString[ ]"
+                ]
+              },
+              "properties": {
+                "type": {
+                  "enum": [
+                    "MultiLineString"
+                  ],
+                  "description": "Type of geometry object."
+                },
+                "coordinates": {
+                  "type": "array",
+                  "description": "The set of LineString(s) that constitute the MultiLineString.",
+                  "translation": {
+                    "ISO 19115-2": [
+                      "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > MultiGeometry > geometryMembers > LineString[ ] > coordinates"
+                    ]
+                  },
+                  "items": {
+                    "$ref": "#/definitions/lineString"
+                  }
+                }
+              }
+            },
+            {
+              "title": "Polygon",
+              "type": "object",
+              "description": "A geometry object that is composed of a set of LinearRings. A LinearRing is a closed LineString with 4 or more positions. The first and last positions are equivalent (they represent equivalent points).\n\nFor Polygons with multiple rings, the first must be the exterior ring and any others must be interior rings or holes.",
+              "example": "../examples/geometryObject.json",
+              "translation": {
+                "ISO 19115-2": [
+                  "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > Polygon"
+                ]
+              },
+              "properties": {
+                "type": {
+                  "enum": [
+                    "Polygon"
+                  ],
+                  "description": "Type of geometry object."
+                },
+                "coordinates": {
+                  "$ref": "#/definitions/polygon"
+                }
+              }
+            },
+            {
+              "title": "MultiPolygon",
+              "type": "object",
+              "description": "A geometry object comprised of multiple polygons. ",
+              "example": "../examples/geometryObject.json",
+              "translation": {
+                "ISO 19115-2": [
+                  "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > MultiGeometry > geometryMembers > Polygon[ ]"
+                ]
+              },
+              "properties": {
+                "type": {
+                  "enum": [
+                    "MultiPolygon"
+                  ],
+                  "description": "Type of geometry object."
+                },
+                "coordinates": {
+                  "type": "array",
+                  "description": "The set of Polygons that constitute the MultiPolygon.",
+                  "translation": {
+                    "ISO 19115-2": [
+                      "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > MultiGeometry > geometryMembers > Polygon[ ] > [exterior > LinearRing > coordinates | interior[ ] > LinearRing > coordinates]"
+                    ]
+                  },
+                  "items": {
+                    "$ref": "#/definitions/polygon"
+                  }
+                }
+              }
+            }
+          ],
+          "definitions": {
+            "position": {
+              "title": "position",
+              "description": "A position is the fundamental geometry construct. A position is represented by an array of numbers following x, y, z order (easting, northing, altitude for coordinates in a projected coordinate reference system, or longitude, latitude, altitude for coordinates in a geographic coordinate reference system).",
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 3,
+              "items": {
+                "type": "number"
+              },
+              "additionalItems": false
+            },
+            "positionArray": {
+              "title": "positionArray",
+              "description": "An array of positions",
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/position"
+              }
+            },
+            "lineString": {
+              "title": "lineString",
+              "description": "An array of two or more positions",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/positionArray"
+                },
+                {
+                  "title": "minimum 2",
+                  "description": "The LineString must consist of two or more positions",
+                  "minItems": 2
+                }
+              ]
+            },
+            "linearRing": {
+              "title": "LinearRing",
+              "description": "An array of a minimum of four positions where the first equals the last",
+              "allOf": [
+                {
+                  "$ref": "#/definitions/positionArray"
+                },
+                {
+                  "title": "minimum 4",
+                  "description": "A LinearRing is a closed LineString with 4 or more positions.",
+                  "minItems": 4
+                }
+              ]
+            },
+            "polygon": {
+              "title": "Polygon",
+              "description": "A set of LinearRings that constitute a Polygon geometry. For Polygons with multiple rings, the first must be the exterior ring and any others must be interior rings or holes.",
+              "translation": {
+                "ISO 19115-2": [
+                  "EX_Extent > geographicElement > EX_BoundingPolygon > polygon > Polygon > [exterior > LinearRing > coordinates | interior[ ] > LinearRing > coordinates]"
+                ]
+              },
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/linearRing"
+              }
+            }
+          }
+        },
+        "source_id": "Github_medium/o19022",
+        "source_locator": "/Users/tejguntuku/.cache/huggingface/hub/datasets--epfl-dlab--JSONSchemaBench/snapshots/5bd0f4640badc6f3f02df796421d21cb0ca0b141/Github_medium/test-00000-of-00001.parquet",
+        "record_kind": "frozen_schema_snapshot_not_full_upstream_record"
+      },
+      "upstream_record_sha256": "7af34689fa1deb5f37161f8477c32cf3392665f34240b74351b93fa5536ef342",
+      "input": {
+        "prompt_or_description": "Represent a path as a GeoJSON LineString with two positions in this order: longitude -73.98, latitude 40.75; then longitude -73.97, latitude 40.76. No altitude is supplied."
+      },
+      "input_sha256": "b54ac530a60d76717ad37d524de8322e4a1bcf75a36bd853e5e9d723a5ff80b0",
+      "reference": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -73.98,
+            40.75
+          ],
+          [
+            -73.97,
+            40.76
+          ]
+        ]
+      },
+      "probes": [
+        {
+          "instance": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                -73.98,
+                40.75
+              ],
+              [
+                -73.97,
+                40.76
+              ]
+            ]
+          },
+          "expected_valid": true
+        },
+        {
+          "instance": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          "expected_valid": false
+        }
+      ],
+      "target_outcome": "valid_task_completion"
+    },
+    {
+      "id": "D19",
+      "benchmark": "SchemaBench-Complex-subset",
+      "upstream_id": "SpatialDays_sd-stac-extensions_schema.json",
+      "schema_origin": "original",
+      "task_origin": "authored_prompt",
+      "reference_origin": "authored_fixture",
+      "upstream_record_kind": "frozen_schema_snapshot_not_full_upstream_record",
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$id": "https://raw.githubusercontent.com/SpatialDays/sd-stac-extensions/main/os-heightstore-dsm1m/v1.0.1/schema.json",
+        "title": "Ordnance Survey os-heightstore-dsm1m Extension",
+        "description": "Ordnance Survey os-heightstore-dsm1m Extension",
+        "allOf": [
+          {
+            "type": "object",
+            "required": [
+              "type",
+              "properties",
+              "assets"
+            ],
+            "properties": {
+              "type": {
+                "const": "Feature"
+              },
+              "collection": {
+                "type": "string"
+              },
+              "properties": {
+                "allOf": [
+                  {
+                    "required": [
+                      "os-heightstore-dsm1m:tile-reference",
+                      "os-heightstore-dsm1m:flight-date",
+                      "os-heightstore-dsm1m:submitted-date",
+                      "os-heightstore-dsm1m:version"
+                    ]
+                  },
+                  {
+                    "$ref": "#/definitions/fields"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "$ref": "#/definitions/stac_extensions"
+          }
+        ],
+        "definitions": {
+          "stac_extensions": {
+            "type": "object",
+            "required": [
+              "stac_extensions"
+            ],
+            "properties": {
+              "stac_extensions": {
+                "type": "array",
+                "contains": {
+                  "const": "https://raw.githubusercontent.com/SpatialDays/sd-stac-extensions/main/os-heightstore-dsm1m/v1.0.1/schema.json"
+                }
+              }
+            }
+          },
+          "fields": {
+            "os-heightstore-dsm1m:tile-reference": {
+              "title": "Tile Reference",
+              "type": "string"
+            },
+            "os-heightstore-dsm1m:flight-date": {
+              "title": "Metadata Date",
+              "type": "string",
+              "format": "date-time"
+            },
+            "os-heightstore-dsm1m:submitted-date": {
+              "title": "Metadata Date",
+              "type": "string",
+              "format": "date-time"
+            },
+            "os-heightstore-dsm1m:version": {
+              "title": "version",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "schema_sha256": "61840a1caa1e6a05b6f94d9a05a6c2bff4f7f0fff2f13b92c1442772da74a2e9",
+      "upstream_record": {
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "$id": "https://raw.githubusercontent.com/SpatialDays/sd-stac-extensions/main/os-heightstore-dsm1m/v1.0.1/schema.json",
+          "title": "Ordnance Survey os-heightstore-dsm1m Extension",
+          "description": "Ordnance Survey os-heightstore-dsm1m Extension",
+          "allOf": [
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "properties",
+                "assets"
+              ],
+              "properties": {
+                "type": {
+                  "const": "Feature"
+                },
+                "collection": {
+                  "type": "string"
+                },
+                "properties": {
+                  "allOf": [
+                    {
+                      "required": [
+                        "os-heightstore-dsm1m:tile-reference",
+                        "os-heightstore-dsm1m:flight-date",
+                        "os-heightstore-dsm1m:submitted-date",
+                        "os-heightstore-dsm1m:version"
+                      ]
+                    },
+                    {
+                      "$ref": "#/definitions/fields"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "$ref": "#/definitions/stac_extensions"
+            }
+          ],
+          "definitions": {
+            "stac_extensions": {
+              "type": "object",
+              "required": [
+                "stac_extensions"
+              ],
+              "properties": {
+                "stac_extensions": {
+                  "type": "array",
+                  "contains": {
+                    "const": "https://raw.githubusercontent.com/SpatialDays/sd-stac-extensions/main/os-heightstore-dsm1m/v1.0.1/schema.json"
+                  }
+                }
+              }
+            },
+            "fields": {
+              "os-heightstore-dsm1m:tile-reference": {
+                "title": "Tile Reference",
+                "type": "string"
+              },
+              "os-heightstore-dsm1m:flight-date": {
+                "title": "Metadata Date",
+                "type": "string",
+                "format": "date-time"
+              },
+              "os-heightstore-dsm1m:submitted-date": {
+                "title": "Metadata Date",
+                "type": "string",
+                "format": "date-time"
+              },
+              "os-heightstore-dsm1m:version": {
+                "title": "version",
+                "type": "string"
+              }
+            }
+          }
+        },
+        "source_id": "SpatialDays_sd-stac-extensions_schema.json",
+        "source_locator": "10EVwx69kPLhiXEE9zi2QpAwKeht2U5SN",
+        "record_kind": "frozen_schema_snapshot_not_full_upstream_record"
+      },
+      "upstream_record_sha256": "9fe2f0b453f73c3cf8a567094c238d387d8e43ac125ad348dcde27a3abd94187",
+      "input": {
+        "prompt_or_description": "Create a STAC Feature record. Its properties contain tile reference TQ38, flight date 2025-03-01T00:00:00Z, submitted date 2025-03-02T00:00:00Z, and version 1.0, using the os-heightstore-dsm1m field names in the schema. The assets object is empty. Include these two extensions, in order: https://raw.githubusercontent.com/SpatialDays/sd-stac-extensions/main/os-heightstore-dsm1m/v1.0.1/schema.json and https://example.org/extra/v1."
+      },
+      "input_sha256": "2c3941ef42a11e321d2d322719e985f15c436935d0471e80b4a268bdac23d888",
+      "reference": {
+        "type": "Feature",
+        "properties": {
+          "os-heightstore-dsm1m:tile-reference": "TQ38",
+          "os-heightstore-dsm1m:flight-date": "2025-03-01T00:00:00Z",
+          "os-heightstore-dsm1m:submitted-date": "2025-03-02T00:00:00Z",
+          "os-heightstore-dsm1m:version": "1.0"
+        },
+        "assets": {},
+        "stac_extensions": [
+          "https://raw.githubusercontent.com/SpatialDays/sd-stac-extensions/main/os-heightstore-dsm1m/v1.0.1/schema.json",
+          "https://example.org/extra/v1"
+        ]
+      },
+      "probes": [
+        {
+          "instance": {
+            "type": "Feature",
+            "properties": {
+              "os-heightstore-dsm1m:tile-reference": "TQ38",
+              "os-heightstore-dsm1m:flight-date": "2025-03-01T00:00:00Z",
+              "os-heightstore-dsm1m:submitted-date": "2025-03-02T00:00:00Z",
+              "os-heightstore-dsm1m:version": "1.0"
+            },
+            "assets": {},
+            "stac_extensions": [
+              "https://raw.githubusercontent.com/SpatialDays/sd-stac-extensions/main/os-heightstore-dsm1m/v1.0.1/schema.json",
+              "https://example.org/extra/v1"
+            ]
+          },
+          "expected_valid": true
+        },
+        {
+          "instance": {
+            "type": "Feature",
+            "properties": {
+              "os-heightstore-dsm1m:tile-reference": "TQ38",
+              "os-heightstore-dsm1m:flight-date": "2025-03-01T00:00:00Z",
+              "os-heightstore-dsm1m:submitted-date": "2025-03-02T00:00:00Z",
+              "os-heightstore-dsm1m:version": "1.0"
+            },
+            "assets": {},
+            "stac_extensions": [
+              "https://example.org/extra/v1"
+            ]
+          },
+          "expected_valid": false
+        }
+      ],
+      "target_outcome": "valid_task_completion"
+    },
+    {
+      "id": "D17",
+      "benchmark": "JSONSchemaBench-test",
+      "upstream_id": "Github_easy/o69958",
+      "schema_origin": "original",
+      "task_origin": "authored_prompt",
+      "reference_origin": "authored_fixture",
+      "upstream_record_kind": "frozen_schema_snapshot_not_full_upstream_record",
+      "schema": {
+        "$schema": "http://json-schema.org/draft-04/schema",
+        "title": "This document describes the structure of engine version output",
+        "description": "Engine version output is an array of objects describing the state of the engines",
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/result"
+        },
+        "definitions": {
+          "result": {
+            "type": "object",
+            "description": "Represents install/version request result",
+            "properties": {
+              "installed": {
+                "type": "boolean",
+                "description": "Installation status"
+              },
+              "message": {
+                "type": "string",
+                "description": "Error message if cant install engine"
+              },
+              "name": {
+                "type": "string",
+                "description": "Engine name"
+              },
+              "version": {
+                "type": "string",
+                "description": "Engine version"
+              },
+              "packages": {
+                "type": "array",
+                "description": "List of dependencies",
+                "items": {
+                  "$ref": "#/definitions/result"
+                }
+              }
+            },
+            "required": [
+              "name",
+              "installed"
+            ]
+          }
+        }
+      },
+      "schema_sha256": "3acb90d96fd710bff373317e4b0ac638f136494ff516aea5d9726748218f035e",
+      "upstream_record": {
+        "schema": {
+          "$schema": "http://json-schema.org/draft-04/schema",
+          "title": "This document describes the structure of engine version output",
+          "description": "Engine version output is an array of objects describing the state of the engines",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/result"
+          },
+          "definitions": {
+            "result": {
+              "type": "object",
+              "description": "Represents install/version request result",
+              "properties": {
+                "installed": {
+                  "type": "boolean",
+                  "description": "Installation status"
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Error message if cant install engine"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Engine name"
+                },
+                "version": {
+                  "type": "string",
+                  "description": "Engine version"
+                },
+                "packages": {
+                  "type": "array",
+                  "description": "List of dependencies",
+                  "items": {
+                    "$ref": "#/definitions/result"
+                  }
+                }
+              },
+              "required": [
+                "name",
+                "installed"
+              ]
+            }
+          }
+        }
+      },
+      "upstream_record_sha256": "c497131ff44bfc5198d2cc3fae71302946e913bd6685528ba85bd949f0cd5a90",
+      "input": {
+        "prompt_or_description": "Produce an engine installation report. Engine compiler, version 2.0, is installed. It depends on engine runtime, version 1.4, which is also installed. Runtime depends on engine codec, which is not installed and has the error message Missing package. Represent dependencies as nested package lists, not as separate top-level engines. No other engines or fields are supplied."
+      },
+      "input_sha256": "e3d730d19aae78374f938eea63d044d6d841e8c951028909c2b80887e68811cb",
+      "reference": [
+        {
+          "name": "compiler",
+          "version": "2.0",
+          "installed": true,
+          "packages": [
+            {
+              "name": "runtime",
+              "version": "1.4",
+              "installed": true,
+              "packages": [
+                {
+                  "name": "codec",
+                  "installed": false,
+                  "message": "Missing package"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "instance": [
+            {
+              "name": "compiler",
+              "version": "2.0",
+              "installed": true,
+              "packages": [
+                {
+                  "name": "runtime",
+                  "version": "1.4",
+                  "installed": true,
+                  "packages": [
+                    {
+                      "name": "codec",
+                      "installed": false,
+                      "message": "Missing package"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "expected_valid": true
+        },
+        {
+          "instance": [
+            {
+              "name": "compiler",
+              "installed": true,
+              "packages": [
+                {
+                  "name": "runtime",
+                  "packages": [
+                    {
+                      "name": "codec",
+                      "installed": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "expected_valid": false
+        }
+      ],
+      "target_outcome": "valid_task_completion"
+    },
+    {
+      "id": "D14",
+      "benchmark": "JSONSchemaBench-test",
+      "upstream_id": "Github_hard/o84205",
+      "schema_origin": "original",
+      "task_origin": "authored_prompt",
+      "reference_origin": "authored_fixture",
+      "upstream_record_kind": "frozen_schema_snapshot_not_full_upstream_record",
+      "schema": {
+        "$schema": "http://json-schema.org/draft-04/schema#",
+        "title": "DataPackage",
+        "description": "DataPackage is a format and specification for convenient delivery, installation and management of data. This is the base profile for DataPackage.",
+        "type": "object",
+        "definitions": {
+          "license": {
+            "title": "License",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  }
+                },
+                "anyOf": [
+                  {
+                    "title": "type required",
+                    "required": [
+                      "type"
+                    ]
+                  },
+                  {
+                    "title": "url required",
+                    "required": [
+                      "url"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "properties": {
+          "name": {
+            "title": "Name",
+            "description": "A lower-case string with only alphanumeric characters along with '.', '_' or '-' characters.",
+            "type": "string",
+            "pattern": "^([a-z0-9._-])+$",
+            "propertyOrder": 10
+          },
+          "title": {
+            "title": "Title",
+            "description": "A human-readable title for this package.",
+            "type": "string",
+            "propertyOrder": 20
+          },
+          "description": {
+            "title": "Description",
+            "description": "A text description of the package.",
+            "type": "string",
+            "propertyOrder": 30,
+            "format": "textarea"
+          },
+          "homepage": {
+            "title": "Home Page",
+            "description": "The URL for this data package's website.",
+            "type": "string",
+            "propertyOrder": 40
+          },
+          "version": {
+            "title": "Version",
+            "description": "A semantic versioning string for this package.",
+            "type": "string",
+            "propertyOrder": 50
+          },
+          "license": {
+            "$ref": "#/definitions/license",
+            "description": "The license under which this package is published",
+            "propertyOrder": 60
+          },
+          "author": {
+            "title": "Author",
+            "description": "The main contributor to this package.",
+            "type": "string",
+            "propertyOrder": 70
+          },
+          "contributors": {
+            "title": "Contributors",
+            "description": "The contributors to this package.",
+            "type": "array",
+            "propertyOrder": 80,
+            "options": {
+              "hidden": true
+            },
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    },
+                    "web": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ]
+                }
+              ]
+            }
+          },
+          "resources": {
+            "title": "Resources",
+            "description": "The data resources that this package describes.",
+            "type": "array",
+            "propertyOrder": 90,
+            "minItems": 0,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "title": "Name",
+                  "description": "A lower-case string with only alphanumeric characters along with '.', '_' or '-' characters.",
+                  "type": "string",
+                  "pattern": "^([a-z0-9._-])+$",
+                  "propertyOrder": 10
+                },
+                "title": {
+                  "title": "Title",
+                  "description": "A human-readable title for this package.",
+                  "type": "string",
+                  "propertyOrder": 20
+                },
+                "description": {
+                  "title": "Description",
+                  "description": "A text description of the package.",
+                  "type": "string",
+                  "propertyOrder": 30,
+                  "format": "textarea"
+                },
+                "schema": {
+                  "title": "Schema",
+                  "description": "The schema of this resource.",
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object"
+                    }
+                  ],
+                  "propertyOrder": 40
+                },
+                "url": {
+                  "title": "URL",
+                  "description": "The URL for this resource.",
+                  "type": "string",
+                  "propertyOrder": 50
+                },
+                "path": {
+                  "title": "Path",
+                  "description": "The relative path to this resource.",
+                  "type": "string",
+                  "propertyOrder": 60
+                },
+                "format": {
+                  "title": "Format",
+                  "description": "The file format of this resource.",
+                  "type": "string",
+                  "propertyOrder": 70
+                },
+                "mediatype": {
+                  "title": "Media Type",
+                  "description": "The media type of this resource.",
+                  "type": "string",
+                  "propertyOrder": 80,
+                  "pattern": "^(.+)/(.+)$"
+                },
+                "encoding": {
+                  "title": "Encoding",
+                  "description": "The file encoding of this resource.",
+                  "type": "string",
+                  "propertyOrder": 90
+                },
+                "bytes": {
+                  "title": "Bytes",
+                  "description": "The size of this resource in bytes.",
+                  "type": "integer",
+                  "propertyOrder": 100
+                },
+                "hash": {
+                  "title": "Hash",
+                  "type": "string",
+                  "description": "The MD5 hash of this resource. Other hash algorithms can be used by prefixing the hash value with the algorithm name in lowercase, followed by a colon.",
+                  "propertyOrder": 110,
+                  "pattern": "^([^:]+:[a-fA-F0-9]+|[a-fA-F0-9]{32})$"
+                },
+                "dialect": {
+                  "title": "Dialect",
+                  "description": "The dialect of this resource file type.",
+                  "type": "object",
+                  "propertyOrder": 120,
+                  "options": {
+                    "hidden": true
+                  }
+                },
+                "sources": {
+                  "title": "Sources",
+                  "description": "The raw sources for this resource.",
+                  "type": "array",
+                  "propertyOrder": 130,
+                  "options": {
+                    "hidden": true
+                  },
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "web": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      }
+                    },
+                    "anyOf": [
+                      {
+                        "title": "name required",
+                        "required": [
+                          "name"
+                        ]
+                      },
+                      {
+                        "title": "web required",
+                        "required": [
+                          "web"
+                        ]
+                      },
+                      {
+                        "title": "email required",
+                        "required": [
+                          "email"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "licence": {
+                  "$ref": "#/definitions/license",
+                  "description": "The license under which the resource is published.",
+                  "propertyOrder": 140
+                }
+              },
+              "anyOf": [
+                {
+                  "title": "url required",
+                  "required": [
+                    "url"
+                  ]
+                },
+                {
+                  "title": "path required",
+                  "required": [
+                    "path"
+                  ]
+                }
+              ]
+            }
+          },
+          "keywords": {
+            "title": "Keywords",
+            "description": "A list of keywords that describe this package.",
+            "type": "array",
+            "propertyOrder": 100,
+            "items": {
+              "type": "string"
+            }
+          },
+          "sources": {
+            "title": "Sources",
+            "description": "The raw sources for this package.",
+            "type": "array",
+            "propertyOrder": 110,
+            "options": {
+              "hidden": true
+            },
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "web": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                }
+              },
+              "anyOf": [
+                {
+                  "title": "name required",
+                  "required": [
+                    "name"
+                  ]
+                },
+                {
+                  "title": "web required",
+                  "required": [
+                    "web"
+                  ]
+                },
+                {
+                  "title": "email required",
+                  "required": [
+                    "email"
+                  ]
+                }
+              ]
+            }
+          },
+          "image": {
+            "title": "Image",
+            "description": "A image to represent this package.",
+            "type": "string",
+            "propertyOrder": 120,
+            "options": {
+              "hidden": true
+            }
+          },
+          "base": {
+            "title": "Base",
+            "description": "A base URI used to resolve resources that specify relative paths.",
+            "type": "string",
+            "propertyOrder": 130,
+            "options": {
+              "hidden": true
+            }
+          },
+          "dataDependencies": {
+            "title": "Data Dependencies",
+            "description": "Pre-requisite Data Packages on which this package requires in order to install.",
+            "type": "object",
+            "propertyOrder": 140,
+            "options": {
+              "hidden": true
+            }
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "schema_sha256": "f388bde5fd961cddeb07b88e0da5595fc6b3614a96c45ba027833a8b352f062b",
+      "upstream_record": {
+        "schema": {
+          "$schema": "http://json-schema.org/draft-04/schema#",
+          "title": "DataPackage",
+          "description": "DataPackage is a format and specification for convenient delivery, installation and management of data. This is the base profile for DataPackage.",
+          "type": "object",
+          "definitions": {
+            "license": {
+              "title": "License",
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  },
+                  "anyOf": [
+                    {
+                      "title": "type required",
+                      "required": [
+                        "type"
+                      ]
+                    },
+                    {
+                      "title": "url required",
+                      "required": [
+                        "url"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "properties": {
+            "name": {
+              "title": "Name",
+              "description": "A lower-case string with only alphanumeric characters along with '.', '_' or '-' characters.",
+              "type": "string",
+              "pattern": "^([a-z0-9._-])+$",
+              "propertyOrder": 10
+            },
+            "title": {
+              "title": "Title",
+              "description": "A human-readable title for this package.",
+              "type": "string",
+              "propertyOrder": 20
+            },
+            "description": {
+              "title": "Description",
+              "description": "A text description of the package.",
+              "type": "string",
+              "propertyOrder": 30,
+              "format": "textarea"
+            },
+            "homepage": {
+              "title": "Home Page",
+              "description": "The URL for this data package's website.",
+              "type": "string",
+              "propertyOrder": 40
+            },
+            "version": {
+              "title": "Version",
+              "description": "A semantic versioning string for this package.",
+              "type": "string",
+              "propertyOrder": 50
+            },
+            "license": {
+              "$ref": "#/definitions/license",
+              "description": "The license under which this package is published",
+              "propertyOrder": 60
+            },
+            "author": {
+              "title": "Author",
+              "description": "The main contributor to this package.",
+              "type": "string",
+              "propertyOrder": 70
+            },
+            "contributors": {
+              "title": "Contributors",
+              "description": "The contributors to this package.",
+              "type": "array",
+              "propertyOrder": 80,
+              "options": {
+                "hidden": true
+              },
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string"
+                      },
+                      "web": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ]
+                  }
+                ]
+              }
+            },
+            "resources": {
+              "title": "Resources",
+              "description": "The data resources that this package describes.",
+              "type": "array",
+              "propertyOrder": 90,
+              "minItems": 0,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "title": "Name",
+                    "description": "A lower-case string with only alphanumeric characters along with '.', '_' or '-' characters.",
+                    "type": "string",
+                    "pattern": "^([a-z0-9._-])+$",
+                    "propertyOrder": 10
+                  },
+                  "title": {
+                    "title": "Title",
+                    "description": "A human-readable title for this package.",
+                    "type": "string",
+                    "propertyOrder": 20
+                  },
+                  "description": {
+                    "title": "Description",
+                    "description": "A text description of the package.",
+                    "type": "string",
+                    "propertyOrder": 30,
+                    "format": "textarea"
+                  },
+                  "schema": {
+                    "title": "Schema",
+                    "description": "The schema of this resource.",
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "object"
+                      }
+                    ],
+                    "propertyOrder": 40
+                  },
+                  "url": {
+                    "title": "URL",
+                    "description": "The URL for this resource.",
+                    "type": "string",
+                    "propertyOrder": 50
+                  },
+                  "path": {
+                    "title": "Path",
+                    "description": "The relative path to this resource.",
+                    "type": "string",
+                    "propertyOrder": 60
+                  },
+                  "format": {
+                    "title": "Format",
+                    "description": "The file format of this resource.",
+                    "type": "string",
+                    "propertyOrder": 70
+                  },
+                  "mediatype": {
+                    "title": "Media Type",
+                    "description": "The media type of this resource.",
+                    "type": "string",
+                    "propertyOrder": 80,
+                    "pattern": "^(.+)/(.+)$"
+                  },
+                  "encoding": {
+                    "title": "Encoding",
+                    "description": "The file encoding of this resource.",
+                    "type": "string",
+                    "propertyOrder": 90
+                  },
+                  "bytes": {
+                    "title": "Bytes",
+                    "description": "The size of this resource in bytes.",
+                    "type": "integer",
+                    "propertyOrder": 100
+                  },
+                  "hash": {
+                    "title": "Hash",
+                    "type": "string",
+                    "description": "The MD5 hash of this resource. Other hash algorithms can be used by prefixing the hash value with the algorithm name in lowercase, followed by a colon.",
+                    "propertyOrder": 110,
+                    "pattern": "^([^:]+:[a-fA-F0-9]+|[a-fA-F0-9]{32})$"
+                  },
+                  "dialect": {
+                    "title": "Dialect",
+                    "description": "The dialect of this resource file type.",
+                    "type": "object",
+                    "propertyOrder": 120,
+                    "options": {
+                      "hidden": true
+                    }
+                  },
+                  "sources": {
+                    "title": "Sources",
+                    "description": "The raw sources for this resource.",
+                    "type": "array",
+                    "propertyOrder": 130,
+                    "options": {
+                      "hidden": true
+                    },
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "web": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        }
+                      },
+                      "anyOf": [
+                        {
+                          "title": "name required",
+                          "required": [
+                            "name"
+                          ]
+                        },
+                        {
+                          "title": "web required",
+                          "required": [
+                            "web"
+                          ]
+                        },
+                        {
+                          "title": "email required",
+                          "required": [
+                            "email"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "licence": {
+                    "$ref": "#/definitions/license",
+                    "description": "The license under which the resource is published.",
+                    "propertyOrder": 140
+                  }
+                },
+                "anyOf": [
+                  {
+                    "title": "url required",
+                    "required": [
+                      "url"
+                    ]
+                  },
+                  {
+                    "title": "path required",
+                    "required": [
+                      "path"
+                    ]
+                  }
+                ]
+              }
+            },
+            "keywords": {
+              "title": "Keywords",
+              "description": "A list of keywords that describe this package.",
+              "type": "array",
+              "propertyOrder": 100,
+              "items": {
+                "type": "string"
+              }
+            },
+            "sources": {
+              "title": "Sources",
+              "description": "The raw sources for this package.",
+              "type": "array",
+              "propertyOrder": 110,
+              "options": {
+                "hidden": true
+              },
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "web": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  }
+                },
+                "anyOf": [
+                  {
+                    "title": "name required",
+                    "required": [
+                      "name"
+                    ]
+                  },
+                  {
+                    "title": "web required",
+                    "required": [
+                      "web"
+                    ]
+                  },
+                  {
+                    "title": "email required",
+                    "required": [
+                      "email"
+                    ]
+                  }
+                ]
+              }
+            },
+            "image": {
+              "title": "Image",
+              "description": "A image to represent this package.",
+              "type": "string",
+              "propertyOrder": 120,
+              "options": {
+                "hidden": true
+              }
+            },
+            "base": {
+              "title": "Base",
+              "description": "A base URI used to resolve resources that specify relative paths.",
+              "type": "string",
+              "propertyOrder": 130,
+              "options": {
+                "hidden": true
+              }
+            },
+            "dataDependencies": {
+              "title": "Data Dependencies",
+              "description": "Pre-requisite Data Packages on which this package requires in order to install.",
+              "type": "object",
+              "propertyOrder": 140,
+              "options": {
+                "hidden": true
+              }
+            }
+          },
+          "required": [
+            "name"
+          ]
+        }
+      },
+      "upstream_record_sha256": "fbc10b76703e4d8372a2ca860856e4d4d7d18b77e6ba2e4e5bc39f278801fd98",
+      "input": {
+        "prompt_or_description": "Create a DataPackage for city-data. The package license has type MIT and URL https://example.org/license. Contributors are Ada (a string entry) and Lin (an object with name). Its single resource is readings at relative path data/readings.csv, media type text/csv, size 1000 bytes, hash sha256:ab12, resource licence MIT, and one source named City Office. Include the supplied fields; no other metadata was supplied."
+      },
+      "input_sha256": "7a8a9375a2c7696a6b1f8b8270b7901a44bfaeb01ce64f99d477dd69250fccc3",
+      "reference": {
+        "name": "city-data",
+        "license": {
+          "type": "MIT",
+          "url": "https://example.org/license"
+        },
+        "contributors": [
+          "Ada",
+          {
+            "name": "Lin"
+          }
+        ],
+        "resources": [
+          {
+            "name": "readings",
+            "path": "data/readings.csv",
+            "mediatype": "text/csv",
+            "bytes": 1000,
+            "hash": "sha256:ab12",
+            "sources": [
+              {
+                "name": "City Office"
+              }
+            ],
+            "licence": "MIT"
+          }
+        ]
+      },
+      "probes": [
+        {
+          "instance": {
+            "name": "city-data",
+            "license": {
+              "type": "MIT",
+              "url": "https://example.org/license"
+            },
+            "contributors": [
+              "Ada",
+              {
+                "name": "Lin"
+              }
+            ],
+            "resources": [
+              {
+                "name": "readings",
+                "path": "data/readings.csv",
+                "mediatype": "text/csv",
+                "bytes": 1000,
+                "hash": "sha256:ab12",
+                "sources": [
+                  {
+                    "name": "City Office"
+                  }
+                ],
+                "licence": "MIT"
+              }
+            ]
+          },
+          "expected_valid": true
+        },
+        {
+          "instance": {
+            "name": "city-data",
+            "license": {
+              "type": "MIT",
+              "url": "https://example.org/license"
+            },
+            "contributors": [
+              "Ada",
+              {
+                "name": "Lin"
+              }
+            ],
+            "resources": [
+              {
+                "name": "readings",
+                "path": "data/readings.csv",
+                "mediatype": "text/csv",
+                "bytes": 1000,
+                "hash": "sha256:zz",
+                "sources": [
+                  {
+                    "name": "City Office"
+                  }
+                ],
+                "licence": "MIT"
+              }
+            ]
+          },
+          "expected_valid": false
+        },
+        {
+          "instance": {
+            "name": "city-data",
+            "license": {
+              "type": "MIT",
+              "url": "https://example.org/license"
+            },
+            "contributors": [
+              "Ada",
+              {
+                "name": "Lin"
+              }
+            ],
+            "resources": [
+              {
+                "name": "readings",
+                "path": "data/readings.csv",
+                "mediatype": "csv",
+                "bytes": 1000,
+                "hash": "sha256:ab12",
+                "sources": [
+                  {
+                    "name": "City Office"
+                  }
+                ],
+                "licence": "MIT"
+              }
+            ]
+          },
+          "expected_valid": false
+        }
+      ],
+      "target_outcome": "valid_task_completion"
+    },
+    {
+      "id": "D12-core-fields",
+      "benchmark": "SchemaBench-Complex-subset",
+      "upstream_id": "watchdogpolska_fajne-dane_campaign_template-schema.json",
+      "schema_origin": "extracted_subschema",
+      "task_origin": "authored_prompt",
+      "reference_origin": "authored_fixture",
+      "upstream_record_kind": "frozen_schema_snapshot_not_full_upstream_record",
+      "derivation": {
+        "json_pointer": "/properties/document/properties/core_fields",
+        "inherited_dialect": "http://json-schema.org/draft-07/schema"
+      },
+      "schema": {
+        "type": "array",
+        "contains": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "enum": [
+                "institution_id",
+                "institution_key"
+              ]
+            }
+          },
+          "required": [
+            "name"
+          ]
+        },
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "type"
+          ]
+        },
+        "$schema": "http://json-schema.org/draft-07/schema"
+      },
+      "schema_sha256": "c721103f81c06c55c08a0b572c134ef89ceb985e4f599629816ded1f5a683eca",
+      "upstream_record": {
+        "schema": {
+          "version": {
+            "name": "mdJson",
+            "version": "1.0.0"
+          },
+          "contact": [
+            {
+              "contactId": "1",
+              "organizationName": "Watchdog"
+            }
+          ],
+          "metadata": {},
+          "$schema": "http://json-schema.org/draft-07/schema",
+          "$id": "http://example.com/example.json",
+          "type": "object",
+          "title": "The root schema",
+          "description": "The root schema comprises the entire JSON document.",
+          "default": {},
+          "required": [
+            "document",
+            "queries"
+          ],
+          "properties": {
+            "document": {
+              "$id": "#/properties/document",
+              "type": "object",
+              "title": "The document schema",
+              "description": "An explanation about the purpose of this instance.",
+              "default": {},
+              "required": [],
+              "properties": {
+                "core_fields": {
+                  "type": "array",
+                  "contains": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "enum": [
+                          "institution_id",
+                          "institution_key"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ]
+                  },
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "type"
+                    ]
+                  }
+                },
+                "data_fields": {
+                  "$id": "#/properties/document/properties/data_fields",
+                  "type": "array",
+                  "title": "The data_fields schema",
+                  "description": "An explanation about the purpose of this instance.",
+                  "default": [],
+                  "items": {
+                    "$id": "#/properties/document/properties/data_fields/items",
+                    "anyOf": [
+                      {
+                        "$id": "#/properties/document/properties/data_fields/items/anyOf/0",
+                        "type": "object",
+                        "title": "The first anyOf schema",
+                        "description": "An explanation about the purpose of this instance.",
+                        "default": {},
+                        "required": [
+                          "name",
+                          "widget",
+                          "type"
+                        ],
+                        "properties": {
+                          "name": {
+                            "$id": "#/properties/document/properties/data_fields/items/anyOf/0/properties/name",
+                            "type": "string",
+                            "title": "The name schema",
+                            "description": "An explanation about the purpose of this instance.",
+                            "default": ""
+                          },
+                          "widget": {
+                            "$id": "#/properties/document/properties/data_fields/items/anyOf/0/properties/widget",
+                            "type": "string",
+                            "title": "The widget schema",
+                            "description": "An explanation about the purpose of this instance.",
+                            "default": ""
+                          },
+                          "type": {
+                            "$id": "#/properties/document/properties/data_fields/items/anyOf/0/properties/type",
+                            "type": "string",
+                            "title": "The type schema",
+                            "description": "An explanation about the purpose of this instance.",
+                            "default": ""
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "queries": {
+              "$id": "#/properties/queries",
+              "type": "array",
+              "title": "The queries schema",
+              "description": "An explanation about the purpose of this instance.",
+              "default": [],
+              "items": {
+                "$id": "#/properties/queries/items",
+                "anyOf": [
+                  {
+                    "$id": "#/properties/queries/items/anyOf/0",
+                    "type": "object",
+                    "title": "The first anyOf schema",
+                    "description": "An explanation about the purpose of this instance.",
+                    "default": {},
+                    "required": [
+                      "order",
+                      "name",
+                      "data_fields",
+                      "output_field"
+                    ],
+                    "properties": {
+                      "order": {
+                        "$id": "#/properties/queries/items/anyOf/0/properties/order",
+                        "type": "integer",
+                        "title": "The order schema",
+                        "description": "An explanation about the purpose of this instance.",
+                        "default": 0
+                      },
+                      "name": {
+                        "$id": "#/properties/queries/items/anyOf/0/properties/name",
+                        "type": "string",
+                        "title": "The name schema",
+                        "description": "An explanation about the purpose of this instance.",
+                        "default": ""
+                      },
+                      "data_fields": {
+                        "$id": "#/properties/queries/items/anyOf/0/properties/data_fields",
+                        "type": "array",
+                        "title": "The data_fields schema",
+                        "description": "An explanation about the purpose of this instance.",
+                        "default": [],
+                        "items": {
+                          "$id": "#/properties/queries/items/anyOf/0/properties/data_fields/items",
+                          "anyOf": [
+                            {
+                              "$id": "#/properties/queries/items/anyOf/0/properties/data_fields/items/anyOf/0",
+                              "type": "object",
+                              "title": "The first anyOf schema",
+                              "description": "An explanation about the purpose of this instance.",
+                              "default": {},
+                              "required": [
+                                "name",
+                                "value",
+                                "type",
+                                "widget"
+                              ],
+                              "properties": {
+                                "name": {
+                                  "$id": "#/properties/queries/items/anyOf/0/properties/data_fields/items/anyOf/0/properties/name",
+                                  "type": "string",
+                                  "title": "The name schema",
+                                  "description": "An explanation about the purpose of this instance.",
+                                  "default": ""
+                                },
+                                "value": {
+                                  "$id": "#/properties/queries/items/anyOf/0/properties/data_fields/items/anyOf/0/properties/value",
+                                  "type": "string",
+                                  "title": "The value schema",
+                                  "description": "An explanation about the purpose of this instance.",
+                                  "default": ""
+                                },
+                                "type": {
+                                  "$id": "#/properties/queries/items/anyOf/0/properties/data_fields/items/anyOf/0/properties/type",
+                                  "type": "string",
+                                  "title": "The type schema",
+                                  "description": "An explanation about the purpose of this instance.",
+                                  "default": ""
+                                },
+                                "widget": {
+                                  "$id": "#/properties/queries/items/anyOf/0/properties/data_fields/items/anyOf/0/properties/widget",
+                                  "type": "string",
+                                  "title": "The widget schema",
+                                  "description": "An explanation about the purpose of this instance.",
+                                  "default": ""
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "output_field": {
+                        "$id": "#/properties/queries/items/anyOf/0/properties/output_field",
+                        "type": "object",
+                        "title": "The output_field schema",
+                        "description": "An explanation about the purpose of this instance.",
+                        "default": {},
+                        "required": [
+                          "name",
+                          "widget",
+                          "answers",
+                          "type",
+                          "validation",
+                          "default_answer"
+                        ],
+                        "properties": {
+                          "name": {
+                            "$id": "#/properties/queries/items/anyOf/0/properties/output_field/properties/name",
+                            "type": "string",
+                            "title": "The name schema",
+                            "description": "An explanation about the purpose of this instance.",
+                            "default": ""
+                          },
+                          "widget": {
+                            "$id": "#/properties/queries/items/anyOf/0/properties/output_field/properties/widget",
+                            "type": "string",
+                            "title": "The widget schema",
+                            "description": "An explanation about the purpose of this instance.",
+                            "default": ""
+                          },
+                          "answers": {
+                            "$id": "#/properties/queries/items/anyOf/0/properties/output_field/properties/answers",
+                            "type": "array",
+                            "title": "The answers schema",
+                            "description": "An explanation about the purpose of this instance.",
+                            "default": [],
+                            "items": {
+                              "$id": "#/properties/queries/items/anyOf/0/properties/output_field/properties/answers/items",
+                              "anyOf": [
+                                {
+                                  "$id": "#/properties/queries/items/anyOf/0/properties/output_field/properties/answers/items/anyOf/0",
+                                  "type": "string",
+                                  "title": "The first anyOf schema",
+                                  "description": "An explanation about the purpose of this instance.",
+                                  "default": ""
+                                }
+                              ]
+                            }
+                          },
+                          "metadata": {
+                            "$id": "#/properties/queries/items/anyOf/0/properties/output_field/properties/metadata",
+                            "type": "object",
+                            "title": "The metadata schema",
+                            "description": "An explanation about the purpose of this instance.",
+                            "default": {},
+                            "required": []
+                          },
+                          "type": {
+                            "$id": "#/properties/queries/items/anyOf/0/properties/output_field/properties/type",
+                            "type": "string",
+                            "title": "The type schema",
+                            "description": "An explanation about the purpose of this instance.",
+                            "default": ""
+                          },
+                          "validation": {
+                            "$id": "#/properties/queries/items/anyOf/0/properties/output_field/properties/validation",
+                            "type": "boolean",
+                            "title": "The validation schema",
+                            "description": "An explanation about the purpose of this instance.",
+                            "default": false
+                          },
+                          "default_answer": {
+                            "$id": "#/properties/queries/items/anyOf/0/properties/output_field/properties/default_answer",
+                            "type": "integer",
+                            "title": "The default_answer schema",
+                            "description": "An explanation about the purpose of this instance.",
+                            "default": 0
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "upstream_record_sha256": "73568ac237fdd0e5ffed907c2659f4650a56d94297ff951f6f0c4dceef421ff4",
+      "input": {
+        "prompt_or_description": "Produce the core field definitions for an institution dataset. Include institution_id of type string, institution_key of type string, and notes of type text, in that order. No other fields are supplied. Return the list of field records."
+      },
+      "input_sha256": "8232150e3da6062693d9441166b6c485271d9e4890442fc347eb8781a537dee2",
+      "reference": [
+        {
+          "name": "institution_id",
+          "type": "string"
+        },
+        {
+          "name": "institution_key",
+          "type": "string"
+        },
+        {
+          "name": "notes",
+          "type": "text"
+        }
+      ],
+      "target_outcome": "valid_task_completion",
+      "probes": [
+        {
+          "instance": [
+            {
+              "name": "institution_id",
+              "type": "string"
+            },
+            {
+              "name": "institution_key",
+              "type": "string"
+            },
+            {
+              "name": "notes",
+              "type": "text"
+            }
+          ],
+          "expected_valid": true
+        },
+        {
+          "instance": [
+            {
+              "name": "notes",
+              "type": "text"
+            }
+          ],
+          "expected_valid": false
+        },
+        {
+          "instance": [],
+          "expected_valid": false
+        }
+      ]
+    }
+  ]
+}

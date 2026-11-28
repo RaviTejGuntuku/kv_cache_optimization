@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-09",
+  "platform": "Mac CPU only; tiny random one-layer Qwen weights; no GPU",
+  "lmql_upstream_commit": "fc8edd4457dc5a5e4e595302166bec797582bf53",
+  "versions": {
+    "lmql": "0.999999",
+    "jsonschema": "4.25.1",
+    "transformers": "4.57.1",
+    "torch": "2.8.0"
+  },
+  "oracle": "jsonschema 4.25.1 dialect-specific validators; no FormatChecker",
+  "source_hashes": {
+    "benchmarking/grammar_headroom/manual_lmql_primitives.py": "1cbdc9e23bc5b138437db54d3c55ed9324b3a70a4bec31f4e55987d4bca6486f",
+    "benchmarking/grammar_headroom/manual_lmql_case12.py": "e59e9f8f92534e12cb4fac20ae29620f54794ad750e50e55f16454f9bcbadc72",
+    "benchmarking/grammar_headroom/manual_lmql_case25.py": "cfc861171e809c556e2c56b82430ce1e99f184e0858f24410b8af5c879ac42d9",
+    "benchmarking/grammar_headroom/manual_lmql_case27.py": "025f642df590680acf58b87835264712484861361e5588c42fdc3e58972ef38a",
+    "experiments/specs/structured_generation_headroom/manual/lmql/benchmark-stress-12.lmql": "9dede7505995f66753369effaf7f2d98cc7571afdc889c8d39a23daf074c7360",
+    "experiments/specs/structured_generation_headroom/manual/lmql/benchmark-stress-12.patterns.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "experiments/specs/20261108__schema_stress_24/schemas/benchmark-stress-12.schema.json": "2e14f165b314a22a36fec5ec8d04078f794917001d187ce7e096eb2548d98288",
+    "experiments/specs/structured_generation_headroom/manual/lmql/benchmark-stress-20.lmql": "c1adab1edb0ce2f87bb211544035eeacfd8ccdc0a78bcf854db97b7940979131",
+    "experiments/specs/structured_generation_headroom/manual/lmql/benchmark-stress-20.patterns.json": "d7b565825422530ed37f430c563bc6938d7d4ae3200d77df7d3c78c328251344",
+    "experiments/specs/20261108__schema_stress_24/schemas/benchmark-stress-20.schema.json": "caae32bacd479f4bf8d15225e86a93791614bb40129b3345c43f428ff37f1898",
+    "experiments/specs/structured_generation_headroom/manual/lmql/benchmark-stress-25.lmql": "9a608cc945551013c6c8c21f85175d1a7a0f8f6cb0927f55d163ab113e29b7dc",
+    "experiments/specs/structured_generation_headroom/manual/lmql/benchmark-stress-25.patterns.json": "6e59dd843b7b5a1be0e8df3636696f710f9ac3c2a675ae0f159b9106b29c7b9f",
+    "experiments/specs/20261108__schema_stress_24/schemas/benchmark-stress-25.schema.json": "7976cb03ce00c5a8bea9f13003a6fd51c41ccde478fffb44d92275fac1f79fc1",
+    "experiments/specs/structured_generation_headroom/manual/lmql/benchmark-stress-26.lmql": "fde2aa26fd95d0ef94dc840093ae78ad0fd9c9530a6dac6df37deb0c6e58d409",
+    "experiments/specs/structured_generation_headroom/manual/lmql/benchmark-stress-26.patterns.json": "110086529d5a31890c0cead5a8fc54ec2d73e8322003089c8abc0639b2aa9cab",
+    "experiments/specs/20261108__schema_stress_24/schemas/benchmark-stress-26.schema.json": "a8f50dae5c6c6db0fdc93da0c971cadf13924d8ae6f554d13fd4c0539fa89726",
+    "experiments/specs/structured_generation_headroom/manual/lmql/benchmark-stress-27.lmql": "0b441d2a767a8975cf816235219a5b9aa22403a24b61247e5dcb1cf367a47ff6",
+    "experiments/specs/structured_generation_headroom/manual/lmql/benchmark-stress-27.patterns.json": "d584faf5a4029e611561d11c848ff7c7d1a01129b6794119ad72e95debeba44c",
+    "experiments/specs/20261108__schema_stress_24/schemas/benchmark-stress-27.schema.json": "5a75a14b45b1a81b8a7917a8f4170985d810d9793239e940d29a3e2d14f67543",
+    "experiments/specs/structured_generation_headroom/manual/lmql/benchmark-stress-28.lmql": "ce5c82b2cbc20597810cd321986c4fa21d559e3ee0b34b2ea21485f40b0f6abb",
+    "experiments/specs/structured_generation_headroom/manual/lmql/benchmark-stress-28.patterns.json": "4203cd358e108603230fe41e1822d17c8e888b5587503089eb10a14af2b23df9",
+    "experiments/specs/20261108__schema_stress_24/schemas/benchmark-stress-28.schema.json": "29d3d392e368e2eb6024cd8ddcea9a19236f44913544d375dc2f656ad14837d3"
+  },
+  "tests": {
+    "combined_before_last_scalar_extension": {
+      "command": ".venv-structured-gen/bin/python -m unittest benchmarking.grammar_headroom.test_manual_lmql_primitives benchmarking.grammar_headroom.test_manual_lmql_guards_a benchmarking.grammar_headroom.test_manual_lmql_group_a",
+      "passed": 12,
+      "elapsed_seconds": 56.577
+    },
+    "scalar_extension": {
+      "command": ".venv-structured-gen/bin/python -m unittest benchmarking.grammar_headroom.test_manual_lmql_primitives",
+      "passed": 3,
+      "elapsed_seconds": 0.046
+    },
+    "files": {
+      "benchmarking/grammar_headroom/test_manual_lmql_primitives.py": "bb0cd63a729891ef0e4fcbfe786699430d5216dcc6d633b333e08d1ebcfa699c",
+      "benchmarking/grammar_headroom/test_manual_lmql_guards_a.py": "ee0074065449047d5dde30a0d4e160781fd2d687495272dce60172470379fd27",
+      "benchmarking/grammar_headroom/test_manual_lmql_group_a.py": "9ecdb528fe466d395040922db7a76212b459d662abd04892543c893a5372e914"
+    }
+  },
+  "native_fixtures": [
+    "20 transient event and continuous event with exactly four curve points; original oracle valid",
+    "26 empty accounts and minimum board; original oracle valid",
+    "27 required record structure with empty dictionaries/guarantees; original oracle valid",
+    "28 minimal event and empty links; original oracle valid",
+    "12 invalid completed forsendelse ends first attempt with ManualConstraintDeadEnd",
+    "25 invalid completed version ends first attempt with ManualConstraintDeadEnd",
+    "bounded_string exact zero, astral exact one including low surrogate continuation at maximum, two BMP controls exact two, lone high surrogate exact one",
+    "direct object_extras zero output and one extra member, intersected native route fixtures"
+  ],
+  "guard_oracle_probes": "23 manually authored task12 definition/branch fixtures and 8 task25 definition fixtures, recursively mutated type/key/item probes; additional extension depth and keyword uniqueness assertions; all agreed with original oracle",
+  "limitations": [
+    "Finite CPU probes are not exhaustive equivalence proofs or GPU performance results.",
+    "Tasks12/25 use handwritten completed-component guards for most schema semantics; failures are first-attempt constraint_failure, never repair/retry.",
+    "Multi-level inline query macros failed in upstream LMQL; saved authoring uses standard direct Python SDK query calls with full prefix transport, inherited model/output writer/max_len, and verbatim returned suffix.",
+    "Deep optional/nonempty dictionary and arbitrary open-extra combinations remain targeted audit work."
+  ]
+}

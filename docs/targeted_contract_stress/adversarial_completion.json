@@ -1,0 +1,73 @@
+{
+  "mode": "controlled_adversarial_token_preferences",
+  "model_inference": false,
+  "schema": {
+    "type": "array",
+    "items": {
+      "const": "a"
+    },
+    "minItems": 1
+  },
+  "max_generated_tokens": 8,
+  "max_output_bytes": 32,
+  "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "compiler_sha256": "e1b3925d9b9375abba249e42725effa8e06ecf575f63ea972e74a2eeb7d9c5cd",
+  "runtime_sha256": "fd2567c425aecd5e0a25d1dfa3aa5263b0f7b074b2807107a53eb0ce1499cfcd",
+  "preference": [
+    "9",
+    "8",
+    "7",
+    "6",
+    "5",
+    "4",
+    "3",
+    "2",
+    "1",
+    "0",
+    "[",
+    "\"",
+    "a",
+    ",",
+    "]",
+    "EOS"
+  ],
+  "versions": {
+    "xgrammar": "0.2.8",
+    "llguidance": "1.9.1"
+  },
+  "systems": {
+    "ours": {
+      "status": "success",
+      "generated_tokens": 2,
+      "hole_wire": "7",
+      "result": {
+        "status": "success",
+        "value": [
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a",
+          "a"
+        ],
+        "output_bytes": 29
+      }
+    },
+    "xgrammar": {
+      "status": "incomplete_at_token_limit",
+      "generated_tokens": 8,
+      "wire": "[\"a\",\"a\""
+    },
+    "xgrammar_any_order": {
+      "status": "incomplete_at_token_limit",
+      "generated_tokens": 8,
+      "wire": "[\"a\",\"a\""
+    },
+    "llguidance": {
+      "status": "incomplete_at_token_limit",
+      "generated_tokens": 8,
+      "wire": "[\"a\",\"a\""
+    }
+  }
+}

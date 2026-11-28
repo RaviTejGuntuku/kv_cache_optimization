@@ -1,0 +1,19 @@
+from benchmarking.grammar_headroom.manual_lmql_case43 import records43
+from benchmarking.grammar_headroom.manual_lmql_primitives import object_tail
+sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+    "{PREFIX}"
+    '{{"acquisition":'
+    ACQUISITION = records43("Acquisition", PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{ACQUISITION}"
+    ',"instrument":'
+    INSTRUMENT = records43("Instrument", PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{INSTRUMENT}"
+    ',"sample":'
+    SAMPLE = records43("Sample", PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{SAMPLE}"
+    ',"organizational":'
+    ORGANIZATIONAL = records43("Organizational", PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{ORGANIZATIONAL}"
+    EXTRAS = object_tail(("acquisition", "instrument", "sample", "organizational"), PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{EXTRAS}"
+    return context.prompt[len(PREFIX):]

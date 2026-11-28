@@ -1,0 +1,42 @@
+from benchmarking.grammar_headroom.manual_lmql_primitives import bounded_string, json_value, OBJECT_HEAD, ARRAY_HEAD, canonical_key
+from benchmarking.grammar_headroom.manual_lmql_case25 import check_component
+import json
+sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+    # Native scaffold, lengths and typed JSON; completed-component terminal guards.
+    "{PREFIX}"
+    '{{"name":'
+    NAME = bounded_string(1, 30, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    '{NAME}'
+    check_component('name',NAME)
+    ',"timestamp":[TIMESTAMP]' where REGEX(TIMESTAMP,PATTERNS['STRING'])
+    ',"version":'
+    VERSION = json_value(OBJECT_HEAD, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    '{VERSION}'
+    check_component('version',VERSION)
+    ',"tokens":'
+    TOKENS = json_value(ARRAY_HEAD, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    '{TOKENS}'
+    check_component('tokens',TOKENS)
+    seen = [canonical_key(key) for key in ['name','timestamp','version','tokens']]
+    while True:
+        "[END]" where REGEX(END,PATTERNS['OBJECT_TAIL'])
+        if END == '}':
+            break
+        "[KEY]" where REGEX(KEY,PATTERNS['STRING']) and not KEY in seen
+        seen.append(KEY)
+        key = json.loads(KEY)
+        ":"
+        if key in ['tokenMap','tags']:
+            OBJECT = json_value(OBJECT_HEAD, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+            '{OBJECT}'
+            check_component(key,OBJECT)
+        elif key == 'keywords':
+            KEYWORDS = json_value(ARRAY_HEAD, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+            '{KEYWORDS}'
+            check_component(key,KEYWORDS)
+        elif key == 'logoURI':
+            "[URI]" where REGEX(URI,PATTERNS['STRING'])
+        else:
+            ANY = json_value(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+            '{ANY}'
+    return context.prompt[len(PREFIX):]

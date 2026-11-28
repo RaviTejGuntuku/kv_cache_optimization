@@ -1,0 +1,2083 @@
+{
+  "mode": "cpu_token_mask_replay",
+  "model_inference": false,
+  "original_schemas": false,
+  "manifest_sha256": "b5fb7178f5599d5cf37bfab26b3bc3d87ee458221e7759bcf5a29fe379103933",
+  "manifest": "docs/targeted_contract_stress/tasks.json",
+  "compiler_sha256": "e1b3925d9b9375abba249e42725effa8e06ecf575f63ea972e74a2eeb7d9c5cd",
+  "runtime_sha256": "fd2567c425aecd5e0a25d1dfa3aa5263b0f7b074b2807107a53eb0ce1499cfcd",
+  "versions": {
+    "xgrammar": "0.2.8",
+    "llguidance": "1.9.1",
+    "transformers": "4.57.1",
+    "jsonschema": "4.25.1"
+  },
+  "settings": {
+    "xgrammar": {
+      "strict_mode": false,
+      "any_order": false
+    },
+    "xgrammar_any_order": {
+      "strict_mode": false,
+      "any_order": true
+    },
+    "llguidance": {
+      "lenient": false,
+      "coerce_one_of": false
+    }
+  },
+  "tasks": [
+    {
+      "id": "S01",
+      "schema_origin": "original",
+      "schema_sha256": "438442f4809f7e190753f93a149a70077b4a89639df7a13ad36eaa9f86183573",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "compiled",
+          "code": null,
+          "compile_seconds": 0.018223749997559935,
+          "scope": "scripted value reachability; not model accuracy",
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 5
+            },
+            {
+              "label": "controller None; consequences False",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 3
+            },
+            {
+              "label": "controller None; consequences True",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 5
+            },
+            {
+              "label": "controller False; consequences False",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 5
+            },
+            {
+              "label": "controller False; consequences True",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 6
+            },
+            {
+              "label": "controller True; consequences False",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 3
+            },
+            {
+              "label": "controller True; consequences True",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 5
+            }
+          ],
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"cave_aisle\":\"North Passage 3\",\"affinage_weeks\":16,\"rind_microlattice\":true,\"culture_lineage\":\"Lactococcus lactis subsp. cremoris - Alpine strain CL-17\"}",
+              "accepted_including_eos": true,
+              "tokens": 54
+            },
+            {
+              "label": "controller None; consequences False",
+              "oracle_valid": false,
+              "wire": "{\"cave_aisle\":\"North Passage 3\",\"affinage_weeks\":16}",
+              "accepted_including_eos": true,
+              "tokens": 22
+            },
+            {
+              "label": "controller None; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"cave_aisle\":\"North Passage 3\",\"affinage_weeks\":16,\"culture_lineage\":\"Lactococcus lactis subsp. cremoris - Alpine strain CL-17\"}",
+              "accepted_including_eos": true,
+              "tokens": 45
+            },
+            {
+              "label": "controller False; consequences False",
+              "oracle_valid": true,
+              "wire": "{\"cave_aisle\":\"North Passage 3\",\"affinage_weeks\":16,\"rind_microlattice\":false}",
+              "accepted_including_eos": true,
+              "tokens": 31
+            },
+            {
+              "label": "controller False; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"cave_aisle\":\"North Passage 3\",\"affinage_weeks\":16,\"rind_microlattice\":false,\"culture_lineage\":\"Lactococcus lactis subsp. cremoris - Alpine strain CL-17\"}",
+              "accepted_including_eos": true,
+              "tokens": 54
+            },
+            {
+              "label": "controller True; consequences False",
+              "oracle_valid": false,
+              "wire": "{\"cave_aisle\":\"North Passage 3\",\"affinage_weeks\":16,\"rind_microlattice\":true}",
+              "accepted_including_eos": true,
+              "tokens": 31
+            },
+            {
+              "label": "controller True; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"cave_aisle\":\"North Passage 3\",\"affinage_weeks\":16,\"rind_microlattice\":true,\"culture_lineage\":\"Lactococcus lactis subsp. cremoris - Alpine strain CL-17\"}",
+              "accepted_including_eos": true,
+              "tokens": 54
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.9439893339877017,
+          "invalid_probes_accepted": 2,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.9553242090041749
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"cave_aisle\":\"North Passage 3\",\"affinage_weeks\":16,\"rind_microlattice\":true,\"culture_lineage\":\"Lactococcus lactis subsp. cremoris - Alpine strain CL-17\"}",
+              "accepted_including_eos": true,
+              "tokens": 54
+            },
+            {
+              "label": "controller None; consequences False",
+              "oracle_valid": false,
+              "wire": "{\"cave_aisle\":\"North Passage 3\",\"affinage_weeks\":16}",
+              "accepted_including_eos": true,
+              "tokens": 22
+            },
+            {
+              "label": "controller None; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"cave_aisle\":\"North Passage 3\",\"affinage_weeks\":16,\"culture_lineage\":\"Lactococcus lactis subsp. cremoris - Alpine strain CL-17\"}",
+              "accepted_including_eos": true,
+              "tokens": 45
+            },
+            {
+              "label": "controller False; consequences False",
+              "oracle_valid": true,
+              "wire": "{\"cave_aisle\":\"North Passage 3\",\"affinage_weeks\":16,\"rind_microlattice\":false}",
+              "accepted_including_eos": true,
+              "tokens": 31
+            },
+            {
+              "label": "controller False; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"cave_aisle\":\"North Passage 3\",\"affinage_weeks\":16,\"rind_microlattice\":false,\"culture_lineage\":\"Lactococcus lactis subsp. cremoris - Alpine strain CL-17\"}",
+              "accepted_including_eos": true,
+              "tokens": 54
+            },
+            {
+              "label": "controller True; consequences False",
+              "oracle_valid": false,
+              "wire": "{\"cave_aisle\":\"North Passage 3\",\"affinage_weeks\":16,\"rind_microlattice\":true}",
+              "accepted_including_eos": true,
+              "tokens": 31
+            },
+            {
+              "label": "controller True; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"cave_aisle\":\"North Passage 3\",\"affinage_weeks\":16,\"rind_microlattice\":true,\"culture_lineage\":\"Lactococcus lactis subsp. cremoris - Alpine strain CL-17\"}",
+              "accepted_including_eos": true,
+              "tokens": 54
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.9570588749775197,
+          "invalid_probes_accepted": 2,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.9672317919903435
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "error",
+          "error": "Unimplemented keys: [\"if\", \"then\"]",
+          "total_seconds": 0.007801458006724715
+        }
+      }
+    },
+    {
+      "id": "S02",
+      "schema_origin": "original",
+      "schema_sha256": "975022910444faf94449059c4b90880ebaa5cfa8e95d144a06552f76b84ae776",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "compiled",
+          "code": null,
+          "compile_seconds": 0.008285416988655925,
+          "scope": "scripted value reachability; not model accuracy",
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 5
+            },
+            {
+              "label": "controller None; consequences False",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 0
+            },
+            {
+              "label": "controller None; consequences True",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 0
+            },
+            {
+              "label": "controller False; consequences False",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 2
+            },
+            {
+              "label": "controller False; consequences True",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 6
+            },
+            {
+              "label": "controller True; consequences False",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 1
+            },
+            {
+              "label": "controller True; consequences True",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 6
+            }
+          ],
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"freshwater_influence\":true,\"turbidity_ntu\":12.5,\"sedimentation_rate\":0.8}",
+              "accepted_including_eos": true,
+              "tokens": 29
+            },
+            {
+              "label": "controller None; consequences False",
+              "oracle_valid": false,
+              "wire": "{\"sedimentation_rate\":0.8}",
+              "accepted_including_eos": false,
+              "tokens": 11
+            },
+            {
+              "label": "controller None; consequences True",
+              "oracle_valid": false,
+              "wire": "{\"turbidity_ntu\":12.5,\"sedimentation_rate\":0.8,\"salinity_psu\":1}",
+              "accepted_including_eos": false,
+              "tokens": 29
+            },
+            {
+              "label": "controller False; consequences False",
+              "oracle_valid": false,
+              "wire": "{\"freshwater_influence\":false,\"sedimentation_rate\":0.8}",
+              "accepted_including_eos": true,
+              "tokens": 18
+            },
+            {
+              "label": "controller False; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"freshwater_influence\":false,\"turbidity_ntu\":12.5,\"sedimentation_rate\":0.8,\"salinity_psu\":1}",
+              "accepted_including_eos": true,
+              "tokens": 36
+            },
+            {
+              "label": "controller True; consequences False",
+              "oracle_valid": false,
+              "wire": "{\"freshwater_influence\":true,\"sedimentation_rate\":0.8}",
+              "accepted_including_eos": true,
+              "tokens": 18
+            },
+            {
+              "label": "controller True; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"freshwater_influence\":true,\"turbidity_ntu\":12.5,\"sedimentation_rate\":0.8,\"salinity_psu\":1}",
+              "accepted_including_eos": true,
+              "tokens": 36
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 1.027322332985932,
+          "invalid_probes_accepted": 2,
+          "valid_probes_blocked": 0,
+          "total_seconds": 1.0300452079973184
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"freshwater_influence\":true,\"turbidity_ntu\":12.5,\"sedimentation_rate\":0.8}",
+              "accepted_including_eos": true,
+              "tokens": 29
+            },
+            {
+              "label": "controller None; consequences False",
+              "oracle_valid": false,
+              "wire": "{\"sedimentation_rate\":0.8}",
+              "accepted_including_eos": false,
+              "tokens": 11
+            },
+            {
+              "label": "controller None; consequences True",
+              "oracle_valid": false,
+              "wire": "{\"sedimentation_rate\":0.8,\"turbidity_ntu\":12.5,\"salinity_psu\":1}",
+              "accepted_including_eos": true,
+              "tokens": 29
+            },
+            {
+              "label": "controller False; consequences False",
+              "oracle_valid": false,
+              "wire": "{\"sedimentation_rate\":0.8,\"freshwater_influence\":false}",
+              "accepted_including_eos": true,
+              "tokens": 18
+            },
+            {
+              "label": "controller False; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"sedimentation_rate\":0.8,\"freshwater_influence\":false,\"turbidity_ntu\":12.5,\"salinity_psu\":1}",
+              "accepted_including_eos": true,
+              "tokens": 36
+            },
+            {
+              "label": "controller True; consequences False",
+              "oracle_valid": false,
+              "wire": "{\"sedimentation_rate\":0.8,\"freshwater_influence\":true}",
+              "accepted_including_eos": true,
+              "tokens": 18
+            },
+            {
+              "label": "controller True; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"sedimentation_rate\":0.8,\"freshwater_influence\":true,\"turbidity_ntu\":12.5,\"salinity_psu\":1}",
+              "accepted_including_eos": true,
+              "tokens": 36
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 1.051856374979252,
+          "invalid_probes_accepted": 3,
+          "valid_probes_blocked": 0,
+          "total_seconds": 1.057705540995812
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "error",
+          "error": "Unimplemented keys: [\"else\", \"if\", \"then\"]",
+          "total_seconds": 0.0002011250180657953
+        }
+      }
+    },
+    {
+      "id": "S03",
+      "schema_origin": "original",
+      "schema_sha256": "9424b3628269f5c188f902d3a96ce63a587b4498364dccaa522bf8b44f0411e8",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "compiled",
+          "code": null,
+          "compile_seconds": 0.008588458003941923,
+          "scope": "scripted value reachability; not model accuracy",
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 7
+            },
+            {
+              "label": "controller None; consequences False",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 6
+            },
+            {
+              "label": "controller None; consequences True",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 7
+            },
+            {
+              "label": "controller False; consequences False",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 6
+            },
+            {
+              "label": "controller False; consequences True",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 7
+            },
+            {
+              "label": "controller True; consequences False",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 3
+            },
+            {
+              "label": "controller True; consequences True",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 6
+            }
+          ],
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"callsign_prefix\":\"CAVE-A\",\"max_penetration_m\":320.5,\"siltation_visibility_m\":0.8,\"decompression_stop\":true,\"stop_duration_min\":18}",
+              "accepted_including_eos": true,
+              "tokens": 44
+            },
+            {
+              "label": "controller None; consequences False",
+              "oracle_valid": true,
+              "wire": "{\"callsign_prefix\":\"CAVE-A\",\"max_penetration_m\":320.5}",
+              "accepted_including_eos": true,
+              "tokens": 21
+            },
+            {
+              "label": "controller None; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"callsign_prefix\":\"CAVE-A\",\"max_penetration_m\":320.5,\"stop_duration_min\":18}",
+              "accepted_including_eos": true,
+              "tokens": 28
+            },
+            {
+              "label": "controller False; consequences False",
+              "oracle_valid": true,
+              "wire": "{\"callsign_prefix\":\"CAVE-A\",\"max_penetration_m\":320.5,\"decompression_stop\":false}",
+              "accepted_including_eos": true,
+              "tokens": 27
+            },
+            {
+              "label": "controller False; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"callsign_prefix\":\"CAVE-A\",\"max_penetration_m\":320.5,\"decompression_stop\":false,\"stop_duration_min\":18}",
+              "accepted_including_eos": true,
+              "tokens": 34
+            },
+            {
+              "label": "controller True; consequences False",
+              "oracle_valid": false,
+              "wire": "{\"callsign_prefix\":\"CAVE-A\",\"max_penetration_m\":320.5,\"decompression_stop\":true}",
+              "accepted_including_eos": true,
+              "tokens": 27
+            },
+            {
+              "label": "controller True; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"callsign_prefix\":\"CAVE-A\",\"max_penetration_m\":320.5,\"decompression_stop\":true,\"stop_duration_min\":18}",
+              "accepted_including_eos": true,
+              "tokens": 34
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 1.5058570420078468,
+          "invalid_probes_accepted": 1,
+          "valid_probes_blocked": 0,
+          "total_seconds": 1.5115054580091964
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"callsign_prefix\":\"CAVE-A\",\"max_penetration_m\":320.5,\"siltation_visibility_m\":0.8,\"decompression_stop\":true,\"stop_duration_min\":18}",
+              "accepted_including_eos": true,
+              "tokens": 44
+            },
+            {
+              "label": "controller None; consequences False",
+              "oracle_valid": true,
+              "wire": "{\"callsign_prefix\":\"CAVE-A\",\"max_penetration_m\":320.5}",
+              "accepted_including_eos": true,
+              "tokens": 21
+            },
+            {
+              "label": "controller None; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"callsign_prefix\":\"CAVE-A\",\"max_penetration_m\":320.5,\"stop_duration_min\":18}",
+              "accepted_including_eos": true,
+              "tokens": 28
+            },
+            {
+              "label": "controller False; consequences False",
+              "oracle_valid": true,
+              "wire": "{\"callsign_prefix\":\"CAVE-A\",\"max_penetration_m\":320.5,\"decompression_stop\":false}",
+              "accepted_including_eos": true,
+              "tokens": 27
+            },
+            {
+              "label": "controller False; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"callsign_prefix\":\"CAVE-A\",\"max_penetration_m\":320.5,\"decompression_stop\":false,\"stop_duration_min\":18}",
+              "accepted_including_eos": true,
+              "tokens": 34
+            },
+            {
+              "label": "controller True; consequences False",
+              "oracle_valid": false,
+              "wire": "{\"callsign_prefix\":\"CAVE-A\",\"max_penetration_m\":320.5,\"decompression_stop\":true}",
+              "accepted_including_eos": true,
+              "tokens": 27
+            },
+            {
+              "label": "controller True; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"callsign_prefix\":\"CAVE-A\",\"max_penetration_m\":320.5,\"decompression_stop\":true,\"stop_duration_min\":18}",
+              "accepted_including_eos": true,
+              "tokens": 34
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 1.599176042014733,
+          "invalid_probes_accepted": 1,
+          "valid_probes_blocked": 0,
+          "total_seconds": 1.6439448329911102
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "error",
+          "error": "Unimplemented keys: [\"if\", \"then\"]",
+          "total_seconds": 0.014570541010471061
+        }
+      }
+    },
+    {
+      "id": "S04",
+      "schema_origin": "original",
+      "schema_sha256": "7938978ed53ab5e0e87b14ab706f78d9bee32b4674179711140c6f9fdd92f7f3",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "compiled",
+          "code": null,
+          "compile_seconds": 0.050943916983669624,
+          "scope": "scripted value reachability; not model accuracy",
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 6
+            },
+            {
+              "label": "controller None; consequences False",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 3
+            },
+            {
+              "label": "controller None; consequences True",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 7
+            },
+            {
+              "label": "controller False; consequences False",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 3
+            },
+            {
+              "label": "controller False; consequences True",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 7
+            },
+            {
+              "label": "controller True; consequences False",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 3
+            },
+            {
+              "label": "controller True; consequences True",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 7
+            }
+          ],
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"sporocarp_humidity_pct\":78.4,\"cap_pigmentation_scale\":\"6 - warm cinnamon brown\",\"toxicity_assay_performed\":true,\"assay_result_mg\":0.32}",
+              "accepted_including_eos": true,
+              "tokens": 48
+            },
+            {
+              "label": "controller None; consequences False",
+              "oracle_valid": false,
+              "wire": "{\"sporocarp_humidity_pct\":78.4,\"cap_pigmentation_scale\":\"6 - warm cinnamon brown\"}",
+              "accepted_including_eos": true,
+              "tokens": 27
+            },
+            {
+              "label": "controller None; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"sporocarp_humidity_pct\":78.4,\"cap_pigmentation_scale\":\"6 - warm cinnamon brown\",\"assay_result_mg\":0.32,\"edibility_notes\":\"supplied\"}",
+              "accepted_including_eos": true,
+              "tokens": 45
+            },
+            {
+              "label": "controller False; consequences False",
+              "oracle_valid": false,
+              "wire": "{\"sporocarp_humidity_pct\":78.4,\"cap_pigmentation_scale\":\"6 - warm cinnamon brown\",\"toxicity_assay_performed\":false}",
+              "accepted_including_eos": true,
+              "tokens": 37
+            },
+            {
+              "label": "controller False; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"sporocarp_humidity_pct\":78.4,\"cap_pigmentation_scale\":\"6 - warm cinnamon brown\",\"toxicity_assay_performed\":false,\"assay_result_mg\":0.32,\"edibility_notes\":\"supplied\"}",
+              "accepted_including_eos": true,
+              "tokens": 55
+            },
+            {
+              "label": "controller True; consequences False",
+              "oracle_valid": false,
+              "wire": "{\"sporocarp_humidity_pct\":78.4,\"cap_pigmentation_scale\":\"6 - warm cinnamon brown\",\"toxicity_assay_performed\":true}",
+              "accepted_including_eos": true,
+              "tokens": 37
+            },
+            {
+              "label": "controller True; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"sporocarp_humidity_pct\":78.4,\"cap_pigmentation_scale\":\"6 - warm cinnamon brown\",\"toxicity_assay_performed\":true,\"assay_result_mg\":0.32,\"edibility_notes\":\"supplied\"}",
+              "accepted_including_eos": true,
+              "tokens": 55
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 1.7088014579785522,
+          "invalid_probes_accepted": 3,
+          "valid_probes_blocked": 0,
+          "total_seconds": 1.7227609579858836
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"sporocarp_humidity_pct\":78.4,\"cap_pigmentation_scale\":\"6 - warm cinnamon brown\",\"toxicity_assay_performed\":true,\"assay_result_mg\":0.32}",
+              "accepted_including_eos": true,
+              "tokens": 48
+            },
+            {
+              "label": "controller None; consequences False",
+              "oracle_valid": false,
+              "wire": "{\"sporocarp_humidity_pct\":78.4,\"cap_pigmentation_scale\":\"6 - warm cinnamon brown\"}",
+              "accepted_including_eos": true,
+              "tokens": 27
+            },
+            {
+              "label": "controller None; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"sporocarp_humidity_pct\":78.4,\"cap_pigmentation_scale\":\"6 - warm cinnamon brown\",\"assay_result_mg\":0.32,\"edibility_notes\":\"supplied\"}",
+              "accepted_including_eos": true,
+              "tokens": 45
+            },
+            {
+              "label": "controller False; consequences False",
+              "oracle_valid": false,
+              "wire": "{\"sporocarp_humidity_pct\":78.4,\"cap_pigmentation_scale\":\"6 - warm cinnamon brown\",\"toxicity_assay_performed\":false}",
+              "accepted_including_eos": true,
+              "tokens": 37
+            },
+            {
+              "label": "controller False; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"sporocarp_humidity_pct\":78.4,\"cap_pigmentation_scale\":\"6 - warm cinnamon brown\",\"toxicity_assay_performed\":false,\"assay_result_mg\":0.32,\"edibility_notes\":\"supplied\"}",
+              "accepted_including_eos": true,
+              "tokens": 55
+            },
+            {
+              "label": "controller True; consequences False",
+              "oracle_valid": false,
+              "wire": "{\"sporocarp_humidity_pct\":78.4,\"cap_pigmentation_scale\":\"6 - warm cinnamon brown\",\"toxicity_assay_performed\":true}",
+              "accepted_including_eos": true,
+              "tokens": 37
+            },
+            {
+              "label": "controller True; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"sporocarp_humidity_pct\":78.4,\"cap_pigmentation_scale\":\"6 - warm cinnamon brown\",\"toxicity_assay_performed\":true,\"assay_result_mg\":0.32,\"edibility_notes\":\"supplied\"}",
+              "accepted_including_eos": true,
+              "tokens": 55
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 1.6545029999979306,
+          "invalid_probes_accepted": 3,
+          "valid_probes_blocked": 0,
+          "total_seconds": 1.6673815000103787
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "error",
+          "error": "Unimplemented keys: [\"else\", \"if\", \"then\"]",
+          "total_seconds": 0.0003167910035699606
+        }
+      }
+    },
+    {
+      "id": "S05",
+      "schema_origin": "original",
+      "schema_sha256": "e2b9f691b2500c185cc54534a55db623eda17f75ee730ef8cc18bf0a4ec6f51a",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "compiled",
+          "code": null,
+          "compile_seconds": 0.01859679102199152,
+          "scope": "scripted value reachability; not model accuracy",
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 6
+            },
+            {
+              "label": "controller None; consequences False",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 0
+            },
+            {
+              "label": "controller None; consequences True",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 0
+            },
+            {
+              "label": "controller False; consequences False",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 1
+            },
+            {
+              "label": "controller False; consequences True",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 6
+            },
+            {
+              "label": "controller True; consequences False",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 1
+            },
+            {
+              "label": "controller True; consequences True",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 6
+            }
+          ],
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"spores_observed\":true,\"spore_print_richness\":\"moderate\",\"spore_count_estimate\":15000}",
+              "accepted_including_eos": true,
+              "tokens": 30
+            },
+            {
+              "label": "controller None; consequences False",
+              "oracle_valid": false,
+              "wire": "{}",
+              "accepted_including_eos": false,
+              "tokens": 2
+            },
+            {
+              "label": "controller None; consequences True",
+              "oracle_valid": false,
+              "wire": "{\"spore_count_estimate\":15000,\"odor_descriptor\":\"supplied\"}",
+              "accepted_including_eos": false,
+              "tokens": 19
+            },
+            {
+              "label": "controller False; consequences False",
+              "oracle_valid": false,
+              "wire": "{\"spores_observed\":false}",
+              "accepted_including_eos": true,
+              "tokens": 9
+            },
+            {
+              "label": "controller False; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"spores_observed\":false,\"spore_count_estimate\":15000,\"odor_descriptor\":\"supplied\"}",
+              "accepted_including_eos": true,
+              "tokens": 26
+            },
+            {
+              "label": "controller True; consequences False",
+              "oracle_valid": false,
+              "wire": "{\"spores_observed\":true}",
+              "accepted_including_eos": true,
+              "tokens": 9
+            },
+            {
+              "label": "controller True; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"spores_observed\":true,\"spore_count_estimate\":15000,\"odor_descriptor\":\"supplied\"}",
+              "accepted_including_eos": true,
+              "tokens": 26
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 1.0557627500093076,
+          "invalid_probes_accepted": 2,
+          "valid_probes_blocked": 0,
+          "total_seconds": 1.0612990419904236
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"spores_observed\":true,\"spore_print_richness\":\"moderate\",\"spore_count_estimate\":15000}",
+              "accepted_including_eos": true,
+              "tokens": 30
+            },
+            {
+              "label": "controller None; consequences False",
+              "oracle_valid": false,
+              "wire": "{}",
+              "accepted_including_eos": false,
+              "tokens": 2
+            },
+            {
+              "label": "controller None; consequences True",
+              "oracle_valid": false,
+              "wire": "{\"spore_count_estimate\":15000,\"odor_descriptor\":\"supplied\"}",
+              "accepted_including_eos": true,
+              "tokens": 19
+            },
+            {
+              "label": "controller False; consequences False",
+              "oracle_valid": false,
+              "wire": "{\"spores_observed\":false}",
+              "accepted_including_eos": true,
+              "tokens": 9
+            },
+            {
+              "label": "controller False; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"spores_observed\":false,\"spore_count_estimate\":15000,\"odor_descriptor\":\"supplied\"}",
+              "accepted_including_eos": true,
+              "tokens": 26
+            },
+            {
+              "label": "controller True; consequences False",
+              "oracle_valid": false,
+              "wire": "{\"spores_observed\":true}",
+              "accepted_including_eos": true,
+              "tokens": 9
+            },
+            {
+              "label": "controller True; consequences True",
+              "oracle_valid": true,
+              "wire": "{\"spores_observed\":true,\"spore_count_estimate\":15000,\"odor_descriptor\":\"supplied\"}",
+              "accepted_including_eos": true,
+              "tokens": 26
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 1.0262864169781096,
+          "invalid_probes_accepted": 3,
+          "valid_probes_blocked": 0,
+          "total_seconds": 1.030034874973353
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "error",
+          "error": "Unimplemented keys: [\"else\", \"if\", \"then\"]",
+          "total_seconds": 0.0003325419966131449
+        }
+      }
+    },
+    {
+      "id": "S06",
+      "schema_origin": "authored",
+      "schema_sha256": "9184253be73cee66f9efbe0baa25a65fe73e924de885a0d49c31818fa2a4532c",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "compiled",
+          "code": null,
+          "compile_seconds": 0.02524783302214928,
+          "scope": "scripted value reachability; not model accuracy",
+          "probes": [
+            {
+              "label": "['green', 'blue']",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 2
+            },
+            {
+              "label": "['blue', 'green']",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 2
+            },
+            {
+              "label": "['red', 'red']",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 1
+            },
+            {
+              "label": "[]",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 0
+            },
+            {
+              "label": "['red', 'green', 'blue']",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "success",
+              "code": null,
+              "holes": 2
+            }
+          ],
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "['green', 'blue']",
+              "oracle_valid": true,
+              "wire": "[\"green\",\"blue\"]",
+              "accepted_including_eos": true,
+              "tokens": 6
+            },
+            {
+              "label": "['blue', 'green']",
+              "oracle_valid": true,
+              "wire": "[\"blue\",\"green\"]",
+              "accepted_including_eos": true,
+              "tokens": 6
+            },
+            {
+              "label": "['red', 'red']",
+              "oracle_valid": false,
+              "wire": "[\"red\",\"red\"]",
+              "accepted_including_eos": true,
+              "tokens": 6
+            },
+            {
+              "label": "[]",
+              "oracle_valid": false,
+              "wire": "[]",
+              "accepted_including_eos": false,
+              "tokens": 2
+            },
+            {
+              "label": "['red', 'green', 'blue']",
+              "oracle_valid": false,
+              "wire": "[\"red\",\"green\",\"blue\"]",
+              "accepted_including_eos": false,
+              "tokens": 8
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.0011545419984031469,
+          "invalid_probes_accepted": 1,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.0025219170202035457
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "['green', 'blue']",
+              "oracle_valid": true,
+              "wire": "[\"green\",\"blue\"]",
+              "accepted_including_eos": true,
+              "tokens": 6
+            },
+            {
+              "label": "['blue', 'green']",
+              "oracle_valid": true,
+              "wire": "[\"blue\",\"green\"]",
+              "accepted_including_eos": true,
+              "tokens": 6
+            },
+            {
+              "label": "['red', 'red']",
+              "oracle_valid": false,
+              "wire": "[\"red\",\"red\"]",
+              "accepted_including_eos": true,
+              "tokens": 6
+            },
+            {
+              "label": "[]",
+              "oracle_valid": false,
+              "wire": "[]",
+              "accepted_including_eos": false,
+              "tokens": 2
+            },
+            {
+              "label": "['red', 'green', 'blue']",
+              "oracle_valid": false,
+              "wire": "[\"red\",\"green\",\"blue\"]",
+              "accepted_including_eos": false,
+              "tokens": 8
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.0003694159968290478,
+          "invalid_probes_accepted": 1,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.000731875014025718
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "error",
+          "error": "Unimplemented keys: [\"uniqueItems\"]",
+          "total_seconds": 0.00010841700714081526
+        }
+      }
+    },
+    {
+      "id": "S07",
+      "schema_origin": "authored",
+      "schema_sha256": "4ef5bcd4b1c85260a36a137604e1f6d3cd7202cadd443ad9b3e8eb9c7bd0c92b",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "compiled",
+          "code": null,
+          "compile_seconds": 0.0072352089919149876,
+          "scope": "scripted value reachability; not model accuracy",
+          "probes": [
+            {
+              "label": "['green', 'blue']",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 1
+            },
+            {
+              "label": "['blue', 'red']",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 2
+            },
+            {
+              "label": "['red', 'green']",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "success",
+              "code": null,
+              "holes": 1
+            },
+            {
+              "label": "['blue', 'blue']",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 1
+            }
+          ],
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "['green', 'blue']",
+              "oracle_valid": true,
+              "wire": "[\"green\",\"blue\"]",
+              "accepted_including_eos": true,
+              "tokens": 6
+            },
+            {
+              "label": "['blue', 'red']",
+              "oracle_valid": true,
+              "wire": "[\"blue\",\"red\"]",
+              "accepted_including_eos": true,
+              "tokens": 6
+            },
+            {
+              "label": "['red', 'green']",
+              "oracle_valid": false,
+              "wire": "[\"red\",\"green\"]",
+              "accepted_including_eos": true,
+              "tokens": 6
+            },
+            {
+              "label": "['blue', 'blue']",
+              "oracle_valid": false,
+              "wire": "[\"blue\",\"blue\"]",
+              "accepted_including_eos": true,
+              "tokens": 6
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.0013327919878065586,
+          "invalid_probes_accepted": 2,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.0028317919932305813
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "['green', 'blue']",
+              "oracle_valid": true,
+              "wire": "[\"green\",\"blue\"]",
+              "accepted_including_eos": true,
+              "tokens": 6
+            },
+            {
+              "label": "['blue', 'red']",
+              "oracle_valid": true,
+              "wire": "[\"blue\",\"red\"]",
+              "accepted_including_eos": true,
+              "tokens": 6
+            },
+            {
+              "label": "['red', 'green']",
+              "oracle_valid": false,
+              "wire": "[\"red\",\"green\"]",
+              "accepted_including_eos": true,
+              "tokens": 6
+            },
+            {
+              "label": "['blue', 'blue']",
+              "oracle_valid": false,
+              "wire": "[\"blue\",\"blue\"]",
+              "accepted_including_eos": true,
+              "tokens": 6
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.0007151250028982759,
+          "invalid_probes_accepted": 2,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.0012468330096453428
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "error",
+          "error": "Unimplemented keys: [\"contains\", \"maxContains\", \"minContains\", \"uniqueItems\"]",
+          "total_seconds": 0.0002630419912748039
+        }
+      }
+    },
+    {
+      "id": "S08",
+      "schema_origin": "authored",
+      "schema_sha256": "edcd200874452e4df8f10f9a814bb6575981816b2cd5f35bca2f715a6b24beba",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "compiled",
+          "code": null,
+          "compile_seconds": 0.011519624997163191,
+          "scope": "scripted value reachability; not model accuracy",
+          "probes": [
+            {
+              "label": "['ready', 'blocked', 'ready']",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 2
+            },
+            {
+              "label": "['blocked', 'ready', 'ready']",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 1
+            },
+            {
+              "label": "['ready', 'ready', 'ready']",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "success",
+              "code": null,
+              "holes": 2
+            },
+            {
+              "label": "['blocked', 'blocked', 'blocked']",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "success",
+              "code": null,
+              "holes": 1
+            }
+          ],
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "['ready', 'blocked', 'ready']",
+              "oracle_valid": true,
+              "wire": "[\"ready\",\"blocked\",\"ready\"]",
+              "accepted_including_eos": true,
+              "tokens": 8
+            },
+            {
+              "label": "['blocked', 'ready', 'ready']",
+              "oracle_valid": true,
+              "wire": "[\"blocked\",\"ready\",\"ready\"]",
+              "accepted_including_eos": true,
+              "tokens": 8
+            },
+            {
+              "label": "['ready', 'ready', 'ready']",
+              "oracle_valid": false,
+              "wire": "[\"ready\",\"ready\",\"ready\"]",
+              "accepted_including_eos": true,
+              "tokens": 8
+            },
+            {
+              "label": "['blocked', 'blocked', 'blocked']",
+              "oracle_valid": false,
+              "wire": "[\"blocked\",\"blocked\",\"blocked\"]",
+              "accepted_including_eos": true,
+              "tokens": 8
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.003343750024214387,
+          "invalid_probes_accepted": 2,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.00546479201875627
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "['ready', 'blocked', 'ready']",
+              "oracle_valid": true,
+              "wire": "[\"ready\",\"blocked\",\"ready\"]",
+              "accepted_including_eos": true,
+              "tokens": 8
+            },
+            {
+              "label": "['blocked', 'ready', 'ready']",
+              "oracle_valid": true,
+              "wire": "[\"blocked\",\"ready\",\"ready\"]",
+              "accepted_including_eos": true,
+              "tokens": 8
+            },
+            {
+              "label": "['ready', 'ready', 'ready']",
+              "oracle_valid": false,
+              "wire": "[\"ready\",\"ready\",\"ready\"]",
+              "accepted_including_eos": true,
+              "tokens": 8
+            },
+            {
+              "label": "['blocked', 'blocked', 'blocked']",
+              "oracle_valid": false,
+              "wire": "[\"blocked\",\"blocked\",\"blocked\"]",
+              "accepted_including_eos": true,
+              "tokens": 8
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.00047312499373219907,
+          "invalid_probes_accepted": 2,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.0014388329873327166
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "error",
+          "error": "Unimplemented keys: [\"contains\", \"maxContains\", \"minContains\"]",
+          "total_seconds": 0.00020366598619148135
+        }
+      }
+    },
+    {
+      "id": "S09",
+      "schema_origin": "authored",
+      "schema_sha256": "54d70cdb422ec6fca730e6e1b78f0cc00da97e05598c7b08ed1c5ae3404fe902",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "compiled",
+          "code": null,
+          "compile_seconds": 0.007535874989116564,
+          "scope": "scripted value reachability; not model accuracy",
+          "probes": [
+            {
+              "label": "FR-1234A",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 1
+            },
+            {
+              "label": "FR-0000Z",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 1
+            },
+            {
+              "label": "FR-123A",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_OUTPUT_INVALID",
+              "holes": 1
+            },
+            {
+              "label": "FR-1234a",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_OUTPUT_INVALID",
+              "holes": 1
+            },
+            {
+              "label": "FR-1234A\n",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_OUTPUT_INVALID",
+              "holes": 1
+            }
+          ],
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "FR-1234A",
+              "oracle_valid": true,
+              "wire": "\"FR-1234A\"",
+              "accepted_including_eos": true,
+              "tokens": 10
+            },
+            {
+              "label": "FR-0000Z",
+              "oracle_valid": true,
+              "wire": "\"FR-0000Z\"",
+              "accepted_including_eos": true,
+              "tokens": 10
+            },
+            {
+              "label": "FR-123A",
+              "oracle_valid": false,
+              "wire": "\"FR-123A\"",
+              "accepted_including_eos": false,
+              "tokens": 9
+            },
+            {
+              "label": "FR-1234a",
+              "oracle_valid": false,
+              "wire": "\"FR-1234a\"",
+              "accepted_including_eos": false,
+              "tokens": 10
+            },
+            {
+              "label": "FR-1234A\n",
+              "oracle_valid": false,
+              "wire": "\"FR-1234A\\n\"",
+              "accepted_including_eos": false,
+              "tokens": 11
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.0014636249979957938,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.002456208021612838
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "FR-1234A",
+              "oracle_valid": true,
+              "wire": "\"FR-1234A\"",
+              "accepted_including_eos": true,
+              "tokens": 10
+            },
+            {
+              "label": "FR-0000Z",
+              "oracle_valid": true,
+              "wire": "\"FR-0000Z\"",
+              "accepted_including_eos": true,
+              "tokens": 10
+            },
+            {
+              "label": "FR-123A",
+              "oracle_valid": false,
+              "wire": "\"FR-123A\"",
+              "accepted_including_eos": false,
+              "tokens": 9
+            },
+            {
+              "label": "FR-1234a",
+              "oracle_valid": false,
+              "wire": "\"FR-1234a\"",
+              "accepted_including_eos": false,
+              "tokens": 10
+            },
+            {
+              "label": "FR-1234A\n",
+              "oracle_valid": false,
+              "wire": "\"FR-1234A\\n\"",
+              "accepted_including_eos": false,
+              "tokens": 11
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.0004083750245627016,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.000795917003415525
+        },
+        "llguidance": {
+          "probes": [
+            {
+              "label": "FR-1234A",
+              "oracle_valid": true,
+              "wire": "\"FR-1234A\"",
+              "accepted_including_eos": true,
+              "tokens": 10
+            },
+            {
+              "label": "FR-0000Z",
+              "oracle_valid": true,
+              "wire": "\"FR-0000Z\"",
+              "accepted_including_eos": true,
+              "tokens": 10
+            },
+            {
+              "label": "FR-123A",
+              "oracle_valid": false,
+              "wire": "\"FR-123A\"",
+              "accepted_including_eos": false,
+              "tokens": 9
+            },
+            {
+              "label": "FR-1234a",
+              "oracle_valid": false,
+              "wire": "\"FR-1234a\"",
+              "accepted_including_eos": false,
+              "tokens": 10
+            },
+            {
+              "label": "FR-1234A\n",
+              "oracle_valid": false,
+              "wire": "\"FR-1234A\\n\"",
+              "accepted_including_eos": false,
+              "tokens": 11
+            }
+          ],
+          "warnings": [],
+          "status": "compiled",
+          "compile_seconds": 0.002564958995208144,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.01356404201942496
+        }
+      }
+    },
+    {
+      "id": "S10",
+      "schema_origin": "authored",
+      "schema_sha256": "68d665ad57502a9c1b1851d84ab4be97380cb6774f43b1c63f1379761f9251ec",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "compiled",
+          "code": null,
+          "compile_seconds": 0.005818792007630691,
+          "scope": "scripted value reachability; not model accuracy",
+          "probes": [
+            {
+              "label": "()",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 2
+            },
+            {
+              "label": "('request',)",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 2
+            },
+            {
+              "label": "('review',)",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 3
+            },
+            {
+              "label": "('audit',)",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "success",
+              "code": null,
+              "holes": 2
+            },
+            {
+              "label": "('request', 'review')",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 3
+            },
+            {
+              "label": "('request', 'audit')",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 2
+            },
+            {
+              "label": "('review', 'audit')",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 4
+            },
+            {
+              "label": "('request', 'review', 'audit')",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 4
+            }
+          ],
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "()",
+              "oracle_valid": true,
+              "wire": "{}",
+              "accepted_including_eos": true,
+              "tokens": 2
+            },
+            {
+              "label": "('request',)",
+              "oracle_valid": false,
+              "wire": "{\"request\":\"approved\"}",
+              "accepted_including_eos": true,
+              "tokens": 6
+            },
+            {
+              "label": "('review',)",
+              "oracle_valid": false,
+              "wire": "{\"review\":\"approved\"}",
+              "accepted_including_eos": true,
+              "tokens": 6
+            },
+            {
+              "label": "('audit',)",
+              "oracle_valid": false,
+              "wire": "{\"audit\":\"approved\"}",
+              "accepted_including_eos": true,
+              "tokens": 6
+            },
+            {
+              "label": "('request', 'review')",
+              "oracle_valid": false,
+              "wire": "{\"request\":\"approved\",\"review\":\"approved\"}",
+              "accepted_including_eos": true,
+              "tokens": 10
+            },
+            {
+              "label": "('request', 'audit')",
+              "oracle_valid": false,
+              "wire": "{\"request\":\"approved\",\"audit\":\"approved\"}",
+              "accepted_including_eos": true,
+              "tokens": 10
+            },
+            {
+              "label": "('review', 'audit')",
+              "oracle_valid": true,
+              "wire": "{\"review\":\"approved\",\"audit\":\"approved\"}",
+              "accepted_including_eos": true,
+              "tokens": 10
+            },
+            {
+              "label": "('request', 'review', 'audit')",
+              "oracle_valid": true,
+              "wire": "{\"request\":\"approved\",\"review\":\"approved\",\"audit\":\"approved\"}",
+              "accepted_including_eos": true,
+              "tokens": 14
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.0016288750048261136,
+          "invalid_probes_accepted": 5,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.0029344170179683715
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "()",
+              "oracle_valid": true,
+              "wire": "{}",
+              "accepted_including_eos": true,
+              "tokens": 2
+            },
+            {
+              "label": "('request',)",
+              "oracle_valid": false,
+              "wire": "{\"request\":\"approved\"}",
+              "accepted_including_eos": true,
+              "tokens": 6
+            },
+            {
+              "label": "('review',)",
+              "oracle_valid": false,
+              "wire": "{\"review\":\"approved\"}",
+              "accepted_including_eos": true,
+              "tokens": 6
+            },
+            {
+              "label": "('audit',)",
+              "oracle_valid": false,
+              "wire": "{\"audit\":\"approved\"}",
+              "accepted_including_eos": true,
+              "tokens": 6
+            },
+            {
+              "label": "('request', 'review')",
+              "oracle_valid": false,
+              "wire": "{\"request\":\"approved\",\"review\":\"approved\"}",
+              "accepted_including_eos": true,
+              "tokens": 10
+            },
+            {
+              "label": "('request', 'audit')",
+              "oracle_valid": false,
+              "wire": "{\"request\":\"approved\",\"audit\":\"approved\"}",
+              "accepted_including_eos": true,
+              "tokens": 10
+            },
+            {
+              "label": "('review', 'audit')",
+              "oracle_valid": true,
+              "wire": "{\"review\":\"approved\",\"audit\":\"approved\"}",
+              "accepted_including_eos": true,
+              "tokens": 10
+            },
+            {
+              "label": "('request', 'review', 'audit')",
+              "oracle_valid": true,
+              "wire": "{\"request\":\"approved\",\"review\":\"approved\",\"audit\":\"approved\"}",
+              "accepted_including_eos": true,
+              "tokens": 14
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.0010082920198328793,
+          "invalid_probes_accepted": 5,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.0025562499940861017
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "error",
+          "error": "Unimplemented keys: [\"dependentRequired\"]",
+          "total_seconds": 0.0003225840046070516
+        }
+      }
+    },
+    {
+      "id": "S11",
+      "schema_origin": "authored",
+      "schema_sha256": "67ecb40743ab801600f3e2ffbcbcd6f7170c8ff902cca3532646e3079569a567",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "compiled",
+          "code": null,
+          "compile_seconds": 0.009285665990319103,
+          "scope": "scripted value reachability; not model accuracy",
+          "probes": [
+            {
+              "label": "correct air envelope",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 1
+            },
+            {
+              "label": "missing metadata",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "success",
+              "code": null,
+              "holes": 1
+            },
+            {
+              "label": "wrong fixed value",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "success",
+              "code": null,
+              "holes": 1
+            }
+          ],
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "correct air envelope",
+              "oracle_valid": true,
+              "wire": "{\"protocol_metadata_field_00\":\"fixed_protocol_value_00\",\"protocol_metadata_field_01\":\"fixed_protocol_value_01\",\"protocol_metadata_field_02\":\"fixed_protocol_value_02\",\"protocol_metadata_field_03\":\"fixed_protocol_value_03\",\"protocol_metadata_field_04\":\"fixed_protocol_value_04\",\"protocol_metadata_field_05\":\"fixed_protocol_value_05\",\"protocol_metadata_field_06\":\"fixed_protocol_value_06\",\"protocol_metadata_field_07\":\"fixed_protocol_value_07\",\"protocol_metadata_field_08\":\"fixed_protocol_value_08\",\"protocol_metadata_field_09\":\"fixed_protocol_value_09\",\"protocol_metadata_field_10\":\"fixed_protocol_value_10\",\"protocol_metadata_field_11\":\"fixed_protocol_value_11\",\"protocol_metadata_field_12\":\"fixed_protocol_value_12\",\"protocol_metadata_field_13\":\"fixed_protocol_value_13\",\"protocol_metadata_field_14\":\"fixed_protocol_value_14\",\"protocol_metadata_field_15\":\"fixed_protocol_value_15\",\"protocol_metadata_field_16\":\"fixed_protocol_value_16\",\"protocol_metadata_field_17\":\"fixed_protocol_value_17\",\"protocol_metadata_field_18\":\"fixed_protocol_value_18\",\"protocol_metadata_field_19\":\"fixed_protocol_value_19\",\"shipping_method\":\"air\"}",
+              "accepted_including_eos": true,
+              "tokens": 287
+            },
+            {
+              "label": "missing metadata",
+              "oracle_valid": false,
+              "wire": "{\"shipping_method\":\"air\"}",
+              "accepted_including_eos": false,
+              "tokens": 7
+            },
+            {
+              "label": "wrong fixed value",
+              "oracle_valid": false,
+              "wire": "{\"protocol_metadata_field_00\":\"wrong\",\"protocol_metadata_field_01\":\"fixed_protocol_value_01\",\"protocol_metadata_field_02\":\"fixed_protocol_value_02\",\"protocol_metadata_field_03\":\"fixed_protocol_value_03\",\"protocol_metadata_field_04\":\"fixed_protocol_value_04\",\"protocol_metadata_field_05\":\"fixed_protocol_value_05\",\"protocol_metadata_field_06\":\"fixed_protocol_value_06\",\"protocol_metadata_field_07\":\"fixed_protocol_value_07\",\"protocol_metadata_field_08\":\"fixed_protocol_value_08\",\"protocol_metadata_field_09\":\"fixed_protocol_value_09\",\"protocol_metadata_field_10\":\"fixed_protocol_value_10\",\"protocol_metadata_field_11\":\"fixed_protocol_value_11\",\"protocol_metadata_field_12\":\"fixed_protocol_value_12\",\"protocol_metadata_field_13\":\"fixed_protocol_value_13\",\"protocol_metadata_field_14\":\"fixed_protocol_value_14\",\"protocol_metadata_field_15\":\"fixed_protocol_value_15\",\"protocol_metadata_field_16\":\"fixed_protocol_value_16\",\"protocol_metadata_field_17\":\"fixed_protocol_value_17\",\"protocol_metadata_field_18\":\"fixed_protocol_value_18\",\"protocol_metadata_field_19\":\"fixed_protocol_value_19\",\"shipping_method\":\"air\"}",
+              "accepted_including_eos": false,
+              "tokens": 282
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.007327915984205902,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.010180040990235284
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "correct air envelope",
+              "oracle_valid": true,
+              "wire": "{\"protocol_metadata_field_00\":\"fixed_protocol_value_00\",\"protocol_metadata_field_01\":\"fixed_protocol_value_01\",\"protocol_metadata_field_02\":\"fixed_protocol_value_02\",\"protocol_metadata_field_03\":\"fixed_protocol_value_03\",\"protocol_metadata_field_04\":\"fixed_protocol_value_04\",\"protocol_metadata_field_05\":\"fixed_protocol_value_05\",\"protocol_metadata_field_06\":\"fixed_protocol_value_06\",\"protocol_metadata_field_07\":\"fixed_protocol_value_07\",\"protocol_metadata_field_08\":\"fixed_protocol_value_08\",\"protocol_metadata_field_09\":\"fixed_protocol_value_09\",\"protocol_metadata_field_10\":\"fixed_protocol_value_10\",\"protocol_metadata_field_11\":\"fixed_protocol_value_11\",\"protocol_metadata_field_12\":\"fixed_protocol_value_12\",\"protocol_metadata_field_13\":\"fixed_protocol_value_13\",\"protocol_metadata_field_14\":\"fixed_protocol_value_14\",\"protocol_metadata_field_15\":\"fixed_protocol_value_15\",\"protocol_metadata_field_16\":\"fixed_protocol_value_16\",\"protocol_metadata_field_17\":\"fixed_protocol_value_17\",\"protocol_metadata_field_18\":\"fixed_protocol_value_18\",\"protocol_metadata_field_19\":\"fixed_protocol_value_19\",\"shipping_method\":\"air\"}",
+              "accepted_including_eos": true,
+              "tokens": 287
+            },
+            {
+              "label": "missing metadata",
+              "oracle_valid": false,
+              "wire": "{\"shipping_method\":\"air\"}",
+              "accepted_including_eos": false,
+              "tokens": 7
+            },
+            {
+              "label": "wrong fixed value",
+              "oracle_valid": false,
+              "wire": "{\"protocol_metadata_field_00\":\"wrong\",\"protocol_metadata_field_01\":\"fixed_protocol_value_01\",\"protocol_metadata_field_02\":\"fixed_protocol_value_02\",\"protocol_metadata_field_03\":\"fixed_protocol_value_03\",\"protocol_metadata_field_04\":\"fixed_protocol_value_04\",\"protocol_metadata_field_05\":\"fixed_protocol_value_05\",\"protocol_metadata_field_06\":\"fixed_protocol_value_06\",\"protocol_metadata_field_07\":\"fixed_protocol_value_07\",\"protocol_metadata_field_08\":\"fixed_protocol_value_08\",\"protocol_metadata_field_09\":\"fixed_protocol_value_09\",\"protocol_metadata_field_10\":\"fixed_protocol_value_10\",\"protocol_metadata_field_11\":\"fixed_protocol_value_11\",\"protocol_metadata_field_12\":\"fixed_protocol_value_12\",\"protocol_metadata_field_13\":\"fixed_protocol_value_13\",\"protocol_metadata_field_14\":\"fixed_protocol_value_14\",\"protocol_metadata_field_15\":\"fixed_protocol_value_15\",\"protocol_metadata_field_16\":\"fixed_protocol_value_16\",\"protocol_metadata_field_17\":\"fixed_protocol_value_17\",\"protocol_metadata_field_18\":\"fixed_protocol_value_18\",\"protocol_metadata_field_19\":\"fixed_protocol_value_19\",\"shipping_method\":\"air\"}",
+              "accepted_including_eos": false,
+              "tokens": 282
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.004678583005443215,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.006616875005420297
+        },
+        "llguidance": {
+          "probes": [
+            {
+              "label": "correct air envelope",
+              "oracle_valid": true,
+              "wire": "{\"protocol_metadata_field_00\":\"fixed_protocol_value_00\",\"protocol_metadata_field_01\":\"fixed_protocol_value_01\",\"protocol_metadata_field_02\":\"fixed_protocol_value_02\",\"protocol_metadata_field_03\":\"fixed_protocol_value_03\",\"protocol_metadata_field_04\":\"fixed_protocol_value_04\",\"protocol_metadata_field_05\":\"fixed_protocol_value_05\",\"protocol_metadata_field_06\":\"fixed_protocol_value_06\",\"protocol_metadata_field_07\":\"fixed_protocol_value_07\",\"protocol_metadata_field_08\":\"fixed_protocol_value_08\",\"protocol_metadata_field_09\":\"fixed_protocol_value_09\",\"protocol_metadata_field_10\":\"fixed_protocol_value_10\",\"protocol_metadata_field_11\":\"fixed_protocol_value_11\",\"protocol_metadata_field_12\":\"fixed_protocol_value_12\",\"protocol_metadata_field_13\":\"fixed_protocol_value_13\",\"protocol_metadata_field_14\":\"fixed_protocol_value_14\",\"protocol_metadata_field_15\":\"fixed_protocol_value_15\",\"protocol_metadata_field_16\":\"fixed_protocol_value_16\",\"protocol_metadata_field_17\":\"fixed_protocol_value_17\",\"protocol_metadata_field_18\":\"fixed_protocol_value_18\",\"protocol_metadata_field_19\":\"fixed_protocol_value_19\",\"shipping_method\":\"air\"}",
+              "accepted_including_eos": true,
+              "tokens": 287
+            },
+            {
+              "label": "missing metadata",
+              "oracle_valid": false,
+              "wire": "{\"shipping_method\":\"air\"}",
+              "accepted_including_eos": false,
+              "tokens": 7
+            },
+            {
+              "label": "wrong fixed value",
+              "oracle_valid": false,
+              "wire": "{\"protocol_metadata_field_00\":\"wrong\",\"protocol_metadata_field_01\":\"fixed_protocol_value_01\",\"protocol_metadata_field_02\":\"fixed_protocol_value_02\",\"protocol_metadata_field_03\":\"fixed_protocol_value_03\",\"protocol_metadata_field_04\":\"fixed_protocol_value_04\",\"protocol_metadata_field_05\":\"fixed_protocol_value_05\",\"protocol_metadata_field_06\":\"fixed_protocol_value_06\",\"protocol_metadata_field_07\":\"fixed_protocol_value_07\",\"protocol_metadata_field_08\":\"fixed_protocol_value_08\",\"protocol_metadata_field_09\":\"fixed_protocol_value_09\",\"protocol_metadata_field_10\":\"fixed_protocol_value_10\",\"protocol_metadata_field_11\":\"fixed_protocol_value_11\",\"protocol_metadata_field_12\":\"fixed_protocol_value_12\",\"protocol_metadata_field_13\":\"fixed_protocol_value_13\",\"protocol_metadata_field_14\":\"fixed_protocol_value_14\",\"protocol_metadata_field_15\":\"fixed_protocol_value_15\",\"protocol_metadata_field_16\":\"fixed_protocol_value_16\",\"protocol_metadata_field_17\":\"fixed_protocol_value_17\",\"protocol_metadata_field_18\":\"fixed_protocol_value_18\",\"protocol_metadata_field_19\":\"fixed_protocol_value_19\",\"shipping_method\":\"air\"}",
+              "accepted_including_eos": false,
+              "tokens": 282
+            }
+          ],
+          "warnings": [],
+          "status": "compiled",
+          "compile_seconds": 0.0007754999969620258,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.009769333992153406
+        }
+      }
+    },
+    {
+      "id": "S12",
+      "schema_origin": "authored",
+      "schema_sha256": "137bf8c1c8dc11da795f945630f77d9811631b6340c6a90034dce619438b48ae",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "compiled",
+          "code": null,
+          "compile_seconds": 0.0062651250045746565,
+          "scope": "scripted value reachability; not model accuracy",
+          "probes": [
+            {
+              "label": "public",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 1
+            },
+            {
+              "label": "internal",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 1
+            },
+            {
+              "label": "excluded",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 0
+            }
+          ],
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "public",
+              "oracle_valid": true,
+              "wire": "\"public\"",
+              "accepted_including_eos": true,
+              "tokens": 4
+            },
+            {
+              "label": "internal",
+              "oracle_valid": true,
+              "wire": "\"internal\"",
+              "accepted_including_eos": true,
+              "tokens": 4
+            },
+            {
+              "label": "excluded",
+              "oracle_valid": false,
+              "wire": "\"secret\"",
+              "accepted_including_eos": true,
+              "tokens": 4
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.000778957997681573,
+          "invalid_probes_accepted": 1,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.0014104579749982804
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "public",
+              "oracle_valid": true,
+              "wire": "\"public\"",
+              "accepted_including_eos": true,
+              "tokens": 4
+            },
+            {
+              "label": "internal",
+              "oracle_valid": true,
+              "wire": "\"internal\"",
+              "accepted_including_eos": true,
+              "tokens": 4
+            },
+            {
+              "label": "excluded",
+              "oracle_valid": false,
+              "wire": "\"secret\"",
+              "accepted_including_eos": true,
+              "tokens": 4
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.0005374590109568089,
+          "invalid_probes_accepted": 1,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.000811167003121227
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "error",
+          "error": "Unimplemented keys: [\"not\"]",
+          "total_seconds": 0.00022524999803863466
+        }
+      }
+    }
+  ]
+}

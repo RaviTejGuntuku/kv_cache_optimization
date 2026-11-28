@@ -1,0 +1,19 @@
+# Thirty-task schema-conformance comparison
+
+Freeze the primary 24 tasks plus the six supplemental tasks in `docs/v26_corpus_smoke/tasks.json`. This is a development stress suite, not held-out benchmark coverage: 25 generation tasks and five expected compiler errors. Supplemental prompts are authored; five supplemental schemas are unchanged whole corpus schemas and one is explicitly extracted. Do not select or drop cases based on baseline outcomes.
+
+Systems: current compiler/runtime with native hole masks, unconstrained decoding, XGrammar 0.2.8 fixed order, XGrammar 0.2.8 any order, llguidance 1.9.1 strict, and JSONformer 0.12.0. Pin Transformers 4.57.1 and Qwen3-8B revision `b968826d9c46dd6066d109eabc6255188de91218`. Greedy, reasoning off, 2,048 generated tokens per document. Compiler limits: 8,192 bytes, numeric precision 16 significant digits, decimal orders −12 through 12. No harness retries or source-schema rewrites.
+
+Report schema-valid completions, invalid completions, generation/budget errors, and unsupported-schema errors separately. Expected compiler-error tasks are a separate denominator; JSONformer and plain decoding have no schema compiler and are not scored as rejecting them. Preserve validation errors and raw outputs. Semantic scores are secondary. Do not infer serving throughput from the serial diagnostic runner.
+
+## JSONformer compatibility and accounting
+
+Use the unmodified installed JSONformer package. Its removed `transformers.LogitsWarper` base-class import is aliased to `LogitsProcessor`; this adds no schema enforcement. Extend its numeric mask with false entries for padded model vocabulary IDs that have no tokenizer spelling, and place it on the logits device. This preserves every original numeric token choice. Preserve the native prompt and field traversal. For the corrected scored run, allow 256 tokens per string/number, matching the native-hole cap; retain the native 10-item array cap, with the shared token/decision budget still enforced. This avoids penalizing JSONformer for its small upstream defaults (10 string tokens, 6 number tokens, 10 array entries). The initial default-limit attempt and the corrected-mask wide-array-cap attempt remain diagnostic only. The latter exhausted its document budget while adding optional image records; it is not the scored configuration. Force greedy generation consistently with the other systems. Native prompts are not chat-templated; report this interface difference rather than secretly replacing JSONformer's algorithm.
+
+A model proxy applies the global budget across calls. Generated tokens consume their actual count; each direct Boolean or array-continuation decision consumes one additional budget unit. Record every prompt and generated span. Upstream numeric retries remain enabled and are recorded separately from the zero-retry harness policy. These counts are diagnostic, not token-for-token performance equivalence with whole-document decoding. Independently validate JSONformer's returned object against the original schema; do not repair it or preemptively reject unsupported keywords.
+
+## Execution
+
+Build the frozen source on Linux, run focused CPU tests and both manifest preflights, then pilot one task per system before running both complete manifests. Run `implementation.live_comparison` with `--systems ours_local_masks plain xgrammar xgrammar_any_order llguidance jsonformer --conformance-only --max-tokens 2048`, the pinned model/revision, exported byte vocabulary, and numeric profile. Keep separate outputs for primary and supplemental tasks. Write fresh paths and record package versions and binary/source hashes. Sync raw artifacts to the Mac before analysis.
+
+Regex expansion is frozen. Fix only defects or unsupported simple patterns materially blocking these tasks; no attempt at full ECMAScript regex compatibility.

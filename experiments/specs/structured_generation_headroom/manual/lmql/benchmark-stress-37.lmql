@@ -1,0 +1,14 @@
+from benchmarking.grammar_headroom.manual_lmql_primitives import json_array
+from benchmarking.grammar_headroom.manual_lmql_case37 import tail37
+from benchmarking.grammar_headroom.manual_lmql_checks_c import check37_fields
+from benchmarking.grammar_headroom.structured_generation_session import ManualConstraintDeadEnd
+sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+    "{PREFIX}"
+    '{{"fields":'
+    FIELDS = json_array(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{FIELDS}"
+    if not check37_fields(FIELDS):
+        raise ManualConstraintDeadEnd('manual_lmql37', ['fields'], 'Completed fields array violates handwritten field alternatives/uniqueness assertions')
+    TAIL = tail37(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{TAIL}"
+    return context.prompt[len(PREFIX):]

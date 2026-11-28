@@ -1,0 +1,2002 @@
+{
+  "note": "No LLM calls. Fixture matches test the handoff, not learned semantic accuracy.",
+  "cases": [
+    {
+      "id": "calendar_extract",
+      "execution": "scripted_cpu_integration",
+      "origin": "Benchson generate_calendar_event_ede388c2 source/reference unchanged; schema derivative adds additionalProperties:false; not original-schema coverage",
+      "result": {
+        "status": "success",
+        "value": {
+          "event_date": "2026-09-15",
+          "event_location": "San Francisco Convention Center, Hall A",
+          "event_time": "09:30:00",
+          "event_title": "Annual Tech Innovation Conference"
+        },
+        "output_bytes": 160
+      },
+      "schema_valid": true,
+      "semantic_match_to_fixture": true,
+      "trace": [
+        {
+          "packet": {
+            "breakpoint": "VALUE",
+            "decision_id": "calendar_extract:0",
+            "target": "/event_date",
+            "task": "Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.",
+            "source": "Dear colleagues,\n\nWe are pleased to announce that the **Annual Tech Innovation Conference** will take place on **2026-09-15**. The opening session is scheduled to begin at **09:30:00** in **San Francisco Convention Center, Hall A**. Please mark your calendars and plan to join us for a day of insightful presentations and networking opportunities.",
+            "committed": {},
+            "description": "The date of the event",
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "description": "The date of the event",
+                "format": "date",
+                "type": "string"
+              },
+              "document": {
+                "properties": {
+                  "event_date": {
+                    "description": "The date of the event",
+                    "format": "date",
+                    "type": "string"
+                  },
+                  "event_location": {
+                    "description": "The location of the event",
+                    "type": "string"
+                  },
+                  "event_time": {
+                    "description": "The time of the event",
+                    "format": "time",
+                    "type": "string"
+                  },
+                  "event_title": {
+                    "description": "The title of the event",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "event_title",
+                  "event_date",
+                  "event_time",
+                  "event_location"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 1024,
+              "remaining_value_bytes": 956
+            },
+            "response_codec": "json_value"
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"calendar_extract:0\"\nTarget: \"/event_date\"\nTask: \"Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.\"\nSource: \"Dear colleagues,\\n\\nWe are pleased to announce that the **Annual Tech Innovation Conference** will take place on **2026-09-15**. The opening session is scheduled to begin at **09:30:00** in **San Francisco Convention Center, Hall A**. Please mark your calendars and plan to join us for a day of insightful presentations and networking opportunities.\"\nAlready decided: {}\nDescription: \"The date of the event\"\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Provide a value for \"/event_date\" that satisfies the task.\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"properties\":{\"event_date\":{\"description\":\"The date of the event\",\"format\":\"date\",\"type\":\"string\"},\"event_location\":{\"description\":\"The location of the event\",\"type\":\"string\"},\"event_time\":{\"description\":\"The time of the event\",\"format\":\"time\",\"type\":\"string\"},\"event_title\":{\"description\":\"The title of the event\",\"type\":\"string\"}},\"required\":[\"event_title\",\"event_date\",\"event_time\",\"event_location\"],\"type\":\"object\"},\"local\":{\"description\":\"The date of the event\",\"format\":\"date\",\"type\":\"string\"}}\nGeneration limits: {\"document_bytes\":1024,\"remaining_value_bytes\":956}\nDomain restrictions: []\nAnswer: Exactly one JSON value of the specified type.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "\"2026-09-15\"",
+          "backend_completion_event": "simulated"
+        },
+        {
+          "packet": {
+            "breakpoint": "VALUE",
+            "decision_id": "calendar_extract:1",
+            "target": "/event_location",
+            "task": "Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.",
+            "source": "Dear colleagues,\n\nWe are pleased to announce that the **Annual Tech Innovation Conference** will take place on **2026-09-15**. The opening session is scheduled to begin at **09:30:00** in **San Francisco Convention Center, Hall A**. Please mark your calendars and plan to join us for a day of insightful presentations and networking opportunities.",
+            "committed": {
+              "/event_date": "2026-09-15"
+            },
+            "description": "The location of the event",
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "description": "The location of the event",
+                "type": "string"
+              },
+              "document": {
+                "properties": {
+                  "event_date": {
+                    "description": "The date of the event",
+                    "format": "date",
+                    "type": "string"
+                  },
+                  "event_location": {
+                    "description": "The location of the event",
+                    "type": "string"
+                  },
+                  "event_time": {
+                    "description": "The time of the event",
+                    "format": "time",
+                    "type": "string"
+                  },
+                  "event_title": {
+                    "description": "The title of the event",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "event_title",
+                  "event_date",
+                  "event_time",
+                  "event_location"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 1024,
+              "remaining_value_bytes": 946
+            },
+            "response_codec": "json_value"
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"calendar_extract:1\"\nTarget: \"/event_location\"\nTask: \"Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.\"\nSource: \"Dear colleagues,\\n\\nWe are pleased to announce that the **Annual Tech Innovation Conference** will take place on **2026-09-15**. The opening session is scheduled to begin at **09:30:00** in **San Francisco Convention Center, Hall A**. Please mark your calendars and plan to join us for a day of insightful presentations and networking opportunities.\"\nAlready decided: {\"/event_date\":\"2026-09-15\"}\nDescription: \"The location of the event\"\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Provide a value for \"/event_location\" that satisfies the task.\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"properties\":{\"event_date\":{\"description\":\"The date of the event\",\"format\":\"date\",\"type\":\"string\"},\"event_location\":{\"description\":\"The location of the event\",\"type\":\"string\"},\"event_time\":{\"description\":\"The time of the event\",\"format\":\"time\",\"type\":\"string\"},\"event_title\":{\"description\":\"The title of the event\",\"type\":\"string\"}},\"required\":[\"event_title\",\"event_date\",\"event_time\",\"event_location\"],\"type\":\"object\"},\"local\":{\"description\":\"The location of the event\",\"type\":\"string\"}}\nGeneration limits: {\"document_bytes\":1024,\"remaining_value_bytes\":946}\nDomain restrictions: []\nAnswer: Exactly one JSON value of the specified type.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "\"San Francisco Convention Center, Hall A\"",
+          "backend_completion_event": "simulated"
+        },
+        {
+          "packet": {
+            "breakpoint": "VALUE",
+            "decision_id": "calendar_extract:2",
+            "target": "/event_time",
+            "task": "Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.",
+            "source": "Dear colleagues,\n\nWe are pleased to announce that the **Annual Tech Innovation Conference** will take place on **2026-09-15**. The opening session is scheduled to begin at **09:30:00** in **San Francisco Convention Center, Hall A**. Please mark your calendars and plan to join us for a day of insightful presentations and networking opportunities.",
+            "committed": {
+              "/event_date": "2026-09-15",
+              "/event_location": "San Francisco Convention Center, Hall A"
+            },
+            "description": "The time of the event",
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "description": "The time of the event",
+                "format": "time",
+                "type": "string"
+              },
+              "document": {
+                "properties": {
+                  "event_date": {
+                    "description": "The date of the event",
+                    "format": "date",
+                    "type": "string"
+                  },
+                  "event_location": {
+                    "description": "The location of the event",
+                    "type": "string"
+                  },
+                  "event_time": {
+                    "description": "The time of the event",
+                    "format": "time",
+                    "type": "string"
+                  },
+                  "event_title": {
+                    "description": "The title of the event",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "event_title",
+                  "event_date",
+                  "event_time",
+                  "event_location"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 1024,
+              "remaining_value_bytes": 907
+            },
+            "response_codec": "json_value"
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"calendar_extract:2\"\nTarget: \"/event_time\"\nTask: \"Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.\"\nSource: \"Dear colleagues,\\n\\nWe are pleased to announce that the **Annual Tech Innovation Conference** will take place on **2026-09-15**. The opening session is scheduled to begin at **09:30:00** in **San Francisco Convention Center, Hall A**. Please mark your calendars and plan to join us for a day of insightful presentations and networking opportunities.\"\nAlready decided: {\"/event_date\":\"2026-09-15\",\"/event_location\":\"San Francisco Convention Center, Hall A\"}\nDescription: \"The time of the event\"\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Provide a value for \"/event_time\" that satisfies the task.\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"properties\":{\"event_date\":{\"description\":\"The date of the event\",\"format\":\"date\",\"type\":\"string\"},\"event_location\":{\"description\":\"The location of the event\",\"type\":\"string\"},\"event_time\":{\"description\":\"The time of the event\",\"format\":\"time\",\"type\":\"string\"},\"event_title\":{\"description\":\"The title of the event\",\"type\":\"string\"}},\"required\":[\"event_title\",\"event_date\",\"event_time\",\"event_location\"],\"type\":\"object\"},\"local\":{\"description\":\"The time of the event\",\"format\":\"time\",\"type\":\"string\"}}\nGeneration limits: {\"document_bytes\":1024,\"remaining_value_bytes\":907}\nDomain restrictions: []\nAnswer: Exactly one JSON value of the specified type.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "\"09:30:00\"",
+          "backend_completion_event": "simulated"
+        },
+        {
+          "packet": {
+            "breakpoint": "VALUE",
+            "decision_id": "calendar_extract:3",
+            "target": "/event_title",
+            "task": "Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.",
+            "source": "Dear colleagues,\n\nWe are pleased to announce that the **Annual Tech Innovation Conference** will take place on **2026-09-15**. The opening session is scheduled to begin at **09:30:00** in **San Francisco Convention Center, Hall A**. Please mark your calendars and plan to join us for a day of insightful presentations and networking opportunities.",
+            "committed": {
+              "/event_date": "2026-09-15",
+              "/event_location": "San Francisco Convention Center, Hall A",
+              "/event_time": "09:30:00"
+            },
+            "description": "The title of the event",
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "description": "The title of the event",
+                "type": "string"
+              },
+              "document": {
+                "properties": {
+                  "event_date": {
+                    "description": "The date of the event",
+                    "format": "date",
+                    "type": "string"
+                  },
+                  "event_location": {
+                    "description": "The location of the event",
+                    "type": "string"
+                  },
+                  "event_time": {
+                    "description": "The time of the event",
+                    "format": "time",
+                    "type": "string"
+                  },
+                  "event_title": {
+                    "description": "The title of the event",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "event_title",
+                  "event_date",
+                  "event_time",
+                  "event_location"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 1024,
+              "remaining_value_bytes": 899
+            },
+            "response_codec": "json_value"
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"calendar_extract:3\"\nTarget: \"/event_title\"\nTask: \"Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.\"\nSource: \"Dear colleagues,\\n\\nWe are pleased to announce that the **Annual Tech Innovation Conference** will take place on **2026-09-15**. The opening session is scheduled to begin at **09:30:00** in **San Francisco Convention Center, Hall A**. Please mark your calendars and plan to join us for a day of insightful presentations and networking opportunities.\"\nAlready decided: {\"/event_date\":\"2026-09-15\",\"/event_location\":\"San Francisco Convention Center, Hall A\",\"/event_time\":\"09:30:00\"}\nDescription: \"The title of the event\"\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Provide a value for \"/event_title\" that satisfies the task.\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"properties\":{\"event_date\":{\"description\":\"The date of the event\",\"format\":\"date\",\"type\":\"string\"},\"event_location\":{\"description\":\"The location of the event\",\"type\":\"string\"},\"event_time\":{\"description\":\"The time of the event\",\"format\":\"time\",\"type\":\"string\"},\"event_title\":{\"description\":\"The title of the event\",\"type\":\"string\"}},\"required\":[\"event_title\",\"event_date\",\"event_time\",\"event_location\"],\"type\":\"object\"},\"local\":{\"description\":\"The title of the event\",\"type\":\"string\"}}\nGeneration limits: {\"document_bytes\":1024,\"remaining_value_bytes\":899}\nDomain restrictions: []\nAnswer: Exactly one JSON value of the specified type.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "\"Annual Tech Innovation Conference\"",
+          "backend_completion_event": "simulated"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "id": "shipping_deadline",
+      "execution": "scripted_cpu_integration",
+      "origin": "authored development task",
+      "result": {
+        "status": "success",
+        "value": {
+          "address": "18 River Rd, Boston",
+          "method": "air",
+          "insulated": true,
+          "note": "Keep upright."
+        },
+        "output_bytes": 88
+      },
+      "schema_valid": true,
+      "semantic_match_to_fixture": true,
+      "trace": [
+        {
+          "packet": {
+            "breakpoint": "CHOICE",
+            "decision_id": "shipping_deadline:0",
+            "target": "/method",
+            "task": "Choose the shipping method that meets the requested deadline; copy the destination exactly. Set note to the requested handling instruction. Omit any optional field not needed.",
+            "source": {
+              "request": "Send the glass vase to 18 River Rd, Boston. It must arrive tomorrow. Handling instruction: Keep upright.",
+              "policy": "Ground takes 3–5 days. Air arrives tomorrow. Air shipments require insulated packaging."
+            },
+            "committed": {},
+            "description": "Choose the service that meets the deadline using the supplied service policy.",
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "enum": [
+                  "ground",
+                  "air"
+                ],
+                "description": "Choose the service that meets the deadline using the supplied service policy."
+              },
+              "document": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "address": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "method": {
+                    "enum": [
+                      "ground",
+                      "air"
+                    ],
+                    "description": "Choose the service that meets the deadline using the supplied service policy."
+                  },
+                  "insulated": {
+                    "const": true
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 120
+                  }
+                },
+                "required": [
+                  "method",
+                  "note"
+                ],
+                "if": {
+                  "properties": {
+                    "method": {
+                      "const": "air"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "address",
+                    "insulated"
+                  ]
+                }
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 1024,
+              "remaining_value_bytes": null
+            },
+            "response_codec": "index",
+            "options": [
+              {
+                "value": "ground"
+              },
+              {
+                "value": "air"
+              }
+            ]
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"shipping_deadline:0\"\nTarget: \"/method\"\nTask: \"Choose the shipping method that meets the requested deadline; copy the destination exactly. Set note to the requested handling instruction. Omit any optional field not needed.\"\nSource: {\"policy\":\"Ground takes 3–5 days. Air arrives tomorrow. Air shipments require insulated packaging.\",\"request\":\"Send the glass vase to 18 River Rd, Boston. It must arrive tomorrow. Handling instruction: Keep upright.\"}\nAlready decided: {}\nDescription: \"Choose the service that meets the deadline using the supplied service policy.\"\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Select one listed option for \"/method\" that satisfies the task.\nOptions:\n0: {\"value\":\"ground\"}\n1: {\"value\":\"air\"}\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"if\":{\"properties\":{\"method\":{\"const\":\"air\"}}},\"properties\":{\"address\":{\"minLength\":1,\"type\":\"string\"},\"insulated\":{\"const\":true},\"method\":{\"description\":\"Choose the service that meets the deadline using the supplied service policy.\",\"enum\":[\"ground\",\"air\"]},\"note\":{\"maxLength\":120,\"type\":\"string\"}},\"required\":[\"method\",\"note\"],\"then\":{\"required\":[\"address\",\"insulated\"]},\"type\":\"object\"},\"local\":{\"description\":\"Choose the service that meets the deadline using the supplied service policy.\",\"enum\":[\"ground\",\"air\"]}}\nGeneration limits: {\"document_bytes\":1024,\"remaining_value_bytes\":null}\nDomain restrictions: []\nAnswer: One JSON integer option index; not the mapped value.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "1",
+          "backend_completion_event": "simulated"
+        },
+        {
+          "packet": {
+            "breakpoint": "VALUE",
+            "decision_id": "shipping_deadline:1",
+            "target": "/address",
+            "task": "Choose the shipping method that meets the requested deadline; copy the destination exactly. Set note to the requested handling instruction. Omit any optional field not needed.",
+            "source": {
+              "request": "Send the glass vase to 18 River Rd, Boston. It must arrive tomorrow. Handling instruction: Keep upright.",
+              "policy": "Ground takes 3–5 days. Air arrives tomorrow. Air shipments require insulated packaging."
+            },
+            "committed": {
+              "/method": "air"
+            },
+            "description": null,
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "type": "string",
+                "minLength": 1
+              },
+              "document": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "address": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "method": {
+                    "enum": [
+                      "ground",
+                      "air"
+                    ],
+                    "description": "Choose the service that meets the deadline using the supplied service policy."
+                  },
+                  "insulated": {
+                    "const": true
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 120
+                  }
+                },
+                "required": [
+                  "method",
+                  "note"
+                ],
+                "if": {
+                  "properties": {
+                    "method": {
+                      "const": "air"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "address",
+                    "insulated"
+                  ]
+                }
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 1024,
+              "remaining_value_bytes": 970
+            },
+            "response_codec": "json_value"
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"shipping_deadline:1\"\nTarget: \"/address\"\nTask: \"Choose the shipping method that meets the requested deadline; copy the destination exactly. Set note to the requested handling instruction. Omit any optional field not needed.\"\nSource: {\"policy\":\"Ground takes 3–5 days. Air arrives tomorrow. Air shipments require insulated packaging.\",\"request\":\"Send the glass vase to 18 River Rd, Boston. It must arrive tomorrow. Handling instruction: Keep upright.\"}\nAlready decided: {\"/method\":\"air\"}\nDescription: null\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Provide a value for \"/address\" that satisfies the task.\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"if\":{\"properties\":{\"method\":{\"const\":\"air\"}}},\"properties\":{\"address\":{\"minLength\":1,\"type\":\"string\"},\"insulated\":{\"const\":true},\"method\":{\"description\":\"Choose the service that meets the deadline using the supplied service policy.\",\"enum\":[\"ground\",\"air\"]},\"note\":{\"maxLength\":120,\"type\":\"string\"}},\"required\":[\"method\",\"note\"],\"then\":{\"required\":[\"address\",\"insulated\"]},\"type\":\"object\"},\"local\":{\"minLength\":1,\"type\":\"string\"}}\nGeneration limits: {\"document_bytes\":1024,\"remaining_value_bytes\":970}\nDomain restrictions: []\nAnswer: Exactly one JSON value of the specified type.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "\"18 River Rd, Boston\"",
+          "backend_completion_event": "simulated"
+        },
+        {
+          "packet": {
+            "breakpoint": "VALUE",
+            "decision_id": "shipping_deadline:2",
+            "target": "/note",
+            "task": "Choose the shipping method that meets the requested deadline; copy the destination exactly. Set note to the requested handling instruction. Omit any optional field not needed.",
+            "source": {
+              "request": "Send the glass vase to 18 River Rd, Boston. It must arrive tomorrow. Handling instruction: Keep upright.",
+              "policy": "Ground takes 3–5 days. Air arrives tomorrow. Air shipments require insulated packaging."
+            },
+            "committed": {
+              "/method": "air",
+              "/address": "18 River Rd, Boston",
+              "/insulated": true
+            },
+            "description": null,
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "document": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "address": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "method": {
+                    "enum": [
+                      "ground",
+                      "air"
+                    ],
+                    "description": "Choose the service that meets the deadline using the supplied service policy."
+                  },
+                  "insulated": {
+                    "const": true
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 120
+                  }
+                },
+                "required": [
+                  "method",
+                  "note"
+                ],
+                "if": {
+                  "properties": {
+                    "method": {
+                      "const": "air"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "address",
+                    "insulated"
+                  ]
+                }
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 1024,
+              "remaining_value_bytes": 951
+            },
+            "response_codec": "json_value"
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"shipping_deadline:2\"\nTarget: \"/note\"\nTask: \"Choose the shipping method that meets the requested deadline; copy the destination exactly. Set note to the requested handling instruction. Omit any optional field not needed.\"\nSource: {\"policy\":\"Ground takes 3–5 days. Air arrives tomorrow. Air shipments require insulated packaging.\",\"request\":\"Send the glass vase to 18 River Rd, Boston. It must arrive tomorrow. Handling instruction: Keep upright.\"}\nAlready decided: {\"/address\":\"18 River Rd, Boston\",\"/insulated\":true,\"/method\":\"air\"}\nDescription: null\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Provide a value for \"/note\" that satisfies the task.\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"if\":{\"properties\":{\"method\":{\"const\":\"air\"}}},\"properties\":{\"address\":{\"minLength\":1,\"type\":\"string\"},\"insulated\":{\"const\":true},\"method\":{\"description\":\"Choose the service that meets the deadline using the supplied service policy.\",\"enum\":[\"ground\",\"air\"]},\"note\":{\"maxLength\":120,\"type\":\"string\"}},\"required\":[\"method\",\"note\"],\"then\":{\"required\":[\"address\",\"insulated\"]},\"type\":\"object\"},\"local\":{\"maxLength\":120,\"type\":\"string\"}}\nGeneration limits: {\"document_bytes\":1024,\"remaining_value_bytes\":951}\nDomain restrictions: []\nAnswer: Exactly one JSON value of the specified type.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "\"Keep upright.\"",
+          "backend_completion_event": "simulated"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "id": "shipping_ground",
+      "execution": "scripted_cpu_integration",
+      "origin": "authored development task",
+      "result": {
+        "status": "success",
+        "value": {
+          "method": "ground",
+          "note": "No rush."
+        },
+        "output_bytes": 37
+      },
+      "schema_valid": true,
+      "semantic_match_to_fixture": true,
+      "trace": [
+        {
+          "packet": {
+            "breakpoint": "CHOICE",
+            "decision_id": "shipping_ground:0",
+            "target": "/method",
+            "task": "Use the explicitly requested method and copy the handling instruction into note. Omit address and insulation when not required; this is a service selection, not a delivery booking.",
+            "source": "Use ground service. Handling instruction: No rush.",
+            "committed": {},
+            "description": "Choose the service that meets the deadline using the supplied service policy.",
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "enum": [
+                  "ground",
+                  "air"
+                ],
+                "description": "Choose the service that meets the deadline using the supplied service policy."
+              },
+              "document": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "address": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "method": {
+                    "enum": [
+                      "ground",
+                      "air"
+                    ],
+                    "description": "Choose the service that meets the deadline using the supplied service policy."
+                  },
+                  "insulated": {
+                    "const": true
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 120
+                  }
+                },
+                "required": [
+                  "method",
+                  "note"
+                ],
+                "if": {
+                  "properties": {
+                    "method": {
+                      "const": "air"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "address",
+                    "insulated"
+                  ]
+                }
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 1024,
+              "remaining_value_bytes": null
+            },
+            "response_codec": "index",
+            "options": [
+              {
+                "value": "ground"
+              },
+              {
+                "value": "air"
+              }
+            ]
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"shipping_ground:0\"\nTarget: \"/method\"\nTask: \"Use the explicitly requested method and copy the handling instruction into note. Omit address and insulation when not required; this is a service selection, not a delivery booking.\"\nSource: \"Use ground service. Handling instruction: No rush.\"\nAlready decided: {}\nDescription: \"Choose the service that meets the deadline using the supplied service policy.\"\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Select one listed option for \"/method\" that satisfies the task.\nOptions:\n0: {\"value\":\"ground\"}\n1: {\"value\":\"air\"}\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"if\":{\"properties\":{\"method\":{\"const\":\"air\"}}},\"properties\":{\"address\":{\"minLength\":1,\"type\":\"string\"},\"insulated\":{\"const\":true},\"method\":{\"description\":\"Choose the service that meets the deadline using the supplied service policy.\",\"enum\":[\"ground\",\"air\"]},\"note\":{\"maxLength\":120,\"type\":\"string\"}},\"required\":[\"method\",\"note\"],\"then\":{\"required\":[\"address\",\"insulated\"]},\"type\":\"object\"},\"local\":{\"description\":\"Choose the service that meets the deadline using the supplied service policy.\",\"enum\":[\"ground\",\"air\"]}}\nGeneration limits: {\"document_bytes\":1024,\"remaining_value_bytes\":null}\nDomain restrictions: []\nAnswer: One JSON integer option index; not the mapped value.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "0",
+          "backend_completion_event": "simulated"
+        },
+        {
+          "packet": {
+            "breakpoint": "PRESENCE",
+            "decision_id": "shipping_ground:1",
+            "target": "/address",
+            "task": "Use the explicitly requested method and copy the handling instruction into note. Omit address and insulation when not required; this is a service selection, not a delivery booking.",
+            "source": "Use ground service. Handling instruction: No rush.",
+            "committed": {
+              "/method": "ground"
+            },
+            "description": null,
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "type": "string",
+                "minLength": 1
+              },
+              "document": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "address": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "method": {
+                    "enum": [
+                      "ground",
+                      "air"
+                    ],
+                    "description": "Choose the service that meets the deadline using the supplied service policy."
+                  },
+                  "insulated": {
+                    "const": true
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 120
+                  }
+                },
+                "required": [
+                  "method",
+                  "note"
+                ],
+                "if": {
+                  "properties": {
+                    "method": {
+                      "const": "air"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "address",
+                    "insulated"
+                  ]
+                }
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 1024,
+              "remaining_value_bytes": null
+            },
+            "response_codec": "presence_index",
+            "options": [
+              {
+                "value": "omit"
+              },
+              {
+                "value": "include"
+              }
+            ]
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"shipping_ground:1\"\nTarget: \"/address\"\nTask: \"Use the explicitly requested method and copy the handling instruction into note. Omit address and insulation when not required; this is a service selection, not a delivery booking.\"\nSource: \"Use ground service. Handling instruction: No rush.\"\nAlready decided: {\"/method\":\"ground\"}\nDescription: null\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Decide whether to include \"/address\" to satisfy the task.\nOptions:\n0: {\"value\":\"omit\"}\n1: {\"value\":\"include\"}\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"if\":{\"properties\":{\"method\":{\"const\":\"air\"}}},\"properties\":{\"address\":{\"minLength\":1,\"type\":\"string\"},\"insulated\":{\"const\":true},\"method\":{\"description\":\"Choose the service that meets the deadline using the supplied service policy.\",\"enum\":[\"ground\",\"air\"]},\"note\":{\"maxLength\":120,\"type\":\"string\"}},\"required\":[\"method\",\"note\"],\"then\":{\"required\":[\"address\",\"insulated\"]},\"type\":\"object\"},\"local\":{\"minLength\":1,\"type\":\"string\"}}\nGeneration limits: {\"document_bytes\":1024,\"remaining_value_bytes\":null}\nDomain restrictions: []\nAnswer: One JSON integer presence-option index; not a boolean or null.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "0",
+          "backend_completion_event": "simulated"
+        },
+        {
+          "packet": {
+            "breakpoint": "PRESENCE",
+            "decision_id": "shipping_ground:2",
+            "target": "/insulated",
+            "task": "Use the explicitly requested method and copy the handling instruction into note. Omit address and insulation when not required; this is a service selection, not a delivery booking.",
+            "source": "Use ground service. Handling instruction: No rush.",
+            "committed": {
+              "/method": "ground"
+            },
+            "description": null,
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "const": true
+              },
+              "document": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "address": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "method": {
+                    "enum": [
+                      "ground",
+                      "air"
+                    ],
+                    "description": "Choose the service that meets the deadline using the supplied service policy."
+                  },
+                  "insulated": {
+                    "const": true
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 120
+                  }
+                },
+                "required": [
+                  "method",
+                  "note"
+                ],
+                "if": {
+                  "properties": {
+                    "method": {
+                      "const": "air"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "address",
+                    "insulated"
+                  ]
+                }
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 1024,
+              "remaining_value_bytes": null
+            },
+            "response_codec": "presence_index",
+            "options": [
+              {
+                "value": "omit"
+              },
+              {
+                "value": "include"
+              }
+            ]
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"shipping_ground:2\"\nTarget: \"/insulated\"\nTask: \"Use the explicitly requested method and copy the handling instruction into note. Omit address and insulation when not required; this is a service selection, not a delivery booking.\"\nSource: \"Use ground service. Handling instruction: No rush.\"\nAlready decided: {\"/method\":\"ground\"}\nDescription: null\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Decide whether to include \"/insulated\" to satisfy the task.\nOptions:\n0: {\"value\":\"omit\"}\n1: {\"value\":\"include\"}\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"if\":{\"properties\":{\"method\":{\"const\":\"air\"}}},\"properties\":{\"address\":{\"minLength\":1,\"type\":\"string\"},\"insulated\":{\"const\":true},\"method\":{\"description\":\"Choose the service that meets the deadline using the supplied service policy.\",\"enum\":[\"ground\",\"air\"]},\"note\":{\"maxLength\":120,\"type\":\"string\"}},\"required\":[\"method\",\"note\"],\"then\":{\"required\":[\"address\",\"insulated\"]},\"type\":\"object\"},\"local\":{\"const\":true}}\nGeneration limits: {\"document_bytes\":1024,\"remaining_value_bytes\":null}\nDomain restrictions: []\nAnswer: One JSON integer presence-option index; not a boolean or null.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "0",
+          "backend_completion_event": "simulated"
+        },
+        {
+          "packet": {
+            "breakpoint": "VALUE",
+            "decision_id": "shipping_ground:3",
+            "target": "/note",
+            "task": "Use the explicitly requested method and copy the handling instruction into note. Omit address and insulation when not required; this is a service selection, not a delivery booking.",
+            "source": "Use ground service. Handling instruction: No rush.",
+            "committed": {
+              "/method": "ground"
+            },
+            "description": null,
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "document": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "address": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "method": {
+                    "enum": [
+                      "ground",
+                      "air"
+                    ],
+                    "description": "Choose the service that meets the deadline using the supplied service policy."
+                  },
+                  "insulated": {
+                    "const": true
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 120
+                  }
+                },
+                "required": [
+                  "method",
+                  "note"
+                ],
+                "if": {
+                  "properties": {
+                    "method": {
+                      "const": "air"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "address",
+                    "insulated"
+                  ]
+                }
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 1024,
+              "remaining_value_bytes": 997
+            },
+            "response_codec": "json_value"
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"shipping_ground:3\"\nTarget: \"/note\"\nTask: \"Use the explicitly requested method and copy the handling instruction into note. Omit address and insulation when not required; this is a service selection, not a delivery booking.\"\nSource: \"Use ground service. Handling instruction: No rush.\"\nAlready decided: {\"/method\":\"ground\"}\nDescription: null\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Provide a value for \"/note\" that satisfies the task.\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"if\":{\"properties\":{\"method\":{\"const\":\"air\"}}},\"properties\":{\"address\":{\"minLength\":1,\"type\":\"string\"},\"insulated\":{\"const\":true},\"method\":{\"description\":\"Choose the service that meets the deadline using the supplied service policy.\",\"enum\":[\"ground\",\"air\"]},\"note\":{\"maxLength\":120,\"type\":\"string\"}},\"required\":[\"method\",\"note\"],\"then\":{\"required\":[\"address\",\"insulated\"]},\"type\":\"object\"},\"local\":{\"maxLength\":120,\"type\":\"string\"}}\nGeneration limits: {\"document_bytes\":1024,\"remaining_value_bytes\":997}\nDomain restrictions: []\nAnswer: Exactly one JSON value of the specified type.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "\"No rush.\"",
+          "backend_completion_event": "simulated"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "id": "ticket_classify",
+      "execution": "scripted_cpu_integration",
+      "origin": "authored development task",
+      "result": {
+        "status": "success",
+        "value": {
+          "summary": "Checkout payments are failing.",
+          "category": "incident",
+          "service": "payments",
+          "reason": "Existing payment functionality is interrupted."
+        },
+        "output_bytes": 145
+      },
+      "schema_valid": true,
+      "semantic_match_to_fixture": true,
+      "trace": [
+        {
+          "packet": {
+            "breakpoint": "CHOICE",
+            "decision_id": "ticket_classify:0",
+            "target": "/category",
+            "task": "Classify the report using the policy, identify the affected service, and explain the decision. Copy the supplied short summary exactly.",
+            "source": "Report: Customers can search products and sign in, but every checkout payment fails. Short summary: Checkout payments are failing. Policy: An interruption of existing functionality is an incident; a desired new capability is a request.",
+            "committed": {},
+            "description": null,
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "enum": [
+                  "request",
+                  "incident"
+                ]
+              },
+              "document": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "summary": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "category": {
+                    "enum": [
+                      "request",
+                      "incident"
+                    ]
+                  },
+                  "service": {
+                    "enum": [
+                      "payments",
+                      "search",
+                      "accounts"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 140
+                  }
+                },
+                "required": [
+                  "summary",
+                  "category",
+                  "reason"
+                ],
+                "if": {
+                  "properties": {
+                    "category": {
+                      "const": "incident"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "service"
+                  ]
+                }
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 1024,
+              "remaining_value_bytes": null
+            },
+            "response_codec": "index",
+            "options": [
+              {
+                "value": "request"
+              },
+              {
+                "value": "incident"
+              }
+            ]
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"ticket_classify:0\"\nTarget: \"/category\"\nTask: \"Classify the report using the policy, identify the affected service, and explain the decision. Copy the supplied short summary exactly.\"\nSource: \"Report: Customers can search products and sign in, but every checkout payment fails. Short summary: Checkout payments are failing. Policy: An interruption of existing functionality is an incident; a desired new capability is a request.\"\nAlready decided: {}\nDescription: null\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Select one listed option for \"/category\" that satisfies the task.\nOptions:\n0: {\"value\":\"request\"}\n1: {\"value\":\"incident\"}\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"if\":{\"properties\":{\"category\":{\"const\":\"incident\"}}},\"properties\":{\"category\":{\"enum\":[\"request\",\"incident\"]},\"reason\":{\"maxLength\":140,\"minLength\":1,\"type\":\"string\"},\"service\":{\"enum\":[\"payments\",\"search\",\"accounts\"]},\"summary\":{\"maxLength\":100,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"summary\",\"category\",\"reason\"],\"then\":{\"required\":[\"service\"]},\"type\":\"object\"},\"local\":{\"enum\":[\"request\",\"incident\"]}}\nGeneration limits: {\"document_bytes\":1024,\"remaining_value_bytes\":null}\nDomain restrictions: []\nAnswer: One JSON integer option index; not the mapped value.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "1",
+          "backend_completion_event": "simulated"
+        },
+        {
+          "packet": {
+            "breakpoint": "VALUE",
+            "decision_id": "ticket_classify:1",
+            "target": "/summary",
+            "task": "Classify the report using the policy, identify the affected service, and explain the decision. Copy the supplied short summary exactly.",
+            "source": "Report: Customers can search products and sign in, but every checkout payment fails. Short summary: Checkout payments are failing. Policy: An interruption of existing functionality is an incident; a desired new capability is a request.",
+            "committed": {
+              "/category": "incident"
+            },
+            "description": null,
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "document": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "summary": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "category": {
+                    "enum": [
+                      "request",
+                      "incident"
+                    ]
+                  },
+                  "service": {
+                    "enum": [
+                      "payments",
+                      "search",
+                      "accounts"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 140
+                  }
+                },
+                "required": [
+                  "summary",
+                  "category",
+                  "reason"
+                ],
+                "if": {
+                  "properties": {
+                    "category": {
+                      "const": "incident"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "service"
+                  ]
+                }
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 1024,
+              "remaining_value_bytes": 958
+            },
+            "response_codec": "json_value"
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"ticket_classify:1\"\nTarget: \"/summary\"\nTask: \"Classify the report using the policy, identify the affected service, and explain the decision. Copy the supplied short summary exactly.\"\nSource: \"Report: Customers can search products and sign in, but every checkout payment fails. Short summary: Checkout payments are failing. Policy: An interruption of existing functionality is an incident; a desired new capability is a request.\"\nAlready decided: {\"/category\":\"incident\"}\nDescription: null\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Provide a value for \"/summary\" that satisfies the task.\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"if\":{\"properties\":{\"category\":{\"const\":\"incident\"}}},\"properties\":{\"category\":{\"enum\":[\"request\",\"incident\"]},\"reason\":{\"maxLength\":140,\"minLength\":1,\"type\":\"string\"},\"service\":{\"enum\":[\"payments\",\"search\",\"accounts\"]},\"summary\":{\"maxLength\":100,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"summary\",\"category\",\"reason\"],\"then\":{\"required\":[\"service\"]},\"type\":\"object\"},\"local\":{\"maxLength\":100,\"minLength\":1,\"type\":\"string\"}}\nGeneration limits: {\"document_bytes\":1024,\"remaining_value_bytes\":958}\nDomain restrictions: []\nAnswer: Exactly one JSON value of the specified type.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "\"Checkout payments are failing.\"",
+          "backend_completion_event": "simulated"
+        },
+        {
+          "packet": {
+            "breakpoint": "CHOICE",
+            "decision_id": "ticket_classify:2",
+            "target": "/service",
+            "task": "Classify the report using the policy, identify the affected service, and explain the decision. Copy the supplied short summary exactly.",
+            "source": "Report: Customers can search products and sign in, but every checkout payment fails. Short summary: Checkout payments are failing. Policy: An interruption of existing functionality is an incident; a desired new capability is a request.",
+            "committed": {
+              "/category": "incident",
+              "/summary": "Checkout payments are failing."
+            },
+            "description": null,
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "enum": [
+                  "payments",
+                  "search",
+                  "accounts"
+                ]
+              },
+              "document": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "summary": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "category": {
+                    "enum": [
+                      "request",
+                      "incident"
+                    ]
+                  },
+                  "service": {
+                    "enum": [
+                      "payments",
+                      "search",
+                      "accounts"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 140
+                  }
+                },
+                "required": [
+                  "summary",
+                  "category",
+                  "reason"
+                ],
+                "if": {
+                  "properties": {
+                    "category": {
+                      "const": "incident"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "service"
+                  ]
+                }
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 1024,
+              "remaining_value_bytes": null
+            },
+            "response_codec": "index",
+            "options": [
+              {
+                "value": "payments"
+              },
+              {
+                "value": "search"
+              },
+              {
+                "value": "accounts"
+              }
+            ]
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"ticket_classify:2\"\nTarget: \"/service\"\nTask: \"Classify the report using the policy, identify the affected service, and explain the decision. Copy the supplied short summary exactly.\"\nSource: \"Report: Customers can search products and sign in, but every checkout payment fails. Short summary: Checkout payments are failing. Policy: An interruption of existing functionality is an incident; a desired new capability is a request.\"\nAlready decided: {\"/category\":\"incident\",\"/summary\":\"Checkout payments are failing.\"}\nDescription: null\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Select one listed option for \"/service\" that satisfies the task.\nOptions:\n0: {\"value\":\"payments\"}\n1: {\"value\":\"search\"}\n2: {\"value\":\"accounts\"}\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"if\":{\"properties\":{\"category\":{\"const\":\"incident\"}}},\"properties\":{\"category\":{\"enum\":[\"request\",\"incident\"]},\"reason\":{\"maxLength\":140,\"minLength\":1,\"type\":\"string\"},\"service\":{\"enum\":[\"payments\",\"search\",\"accounts\"]},\"summary\":{\"maxLength\":100,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"summary\",\"category\",\"reason\"],\"then\":{\"required\":[\"service\"]},\"type\":\"object\"},\"local\":{\"enum\":[\"payments\",\"search\",\"accounts\"]}}\nGeneration limits: {\"document_bytes\":1024,\"remaining_value_bytes\":null}\nDomain restrictions: []\nAnswer: One JSON integer option index; not the mapped value.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "0",
+          "backend_completion_event": "simulated"
+        },
+        {
+          "packet": {
+            "breakpoint": "VALUE",
+            "decision_id": "ticket_classify:3",
+            "target": "/reason",
+            "task": "Classify the report using the policy, identify the affected service, and explain the decision. Copy the supplied short summary exactly.",
+            "source": "Report: Customers can search products and sign in, but every checkout payment fails. Short summary: Checkout payments are failing. Policy: An interruption of existing functionality is an incident; a desired new capability is a request.",
+            "committed": {
+              "/category": "incident",
+              "/summary": "Checkout payments are failing.",
+              "/service": "payments"
+            },
+            "description": null,
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 140
+              },
+              "document": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "summary": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "category": {
+                    "enum": [
+                      "request",
+                      "incident"
+                    ]
+                  },
+                  "service": {
+                    "enum": [
+                      "payments",
+                      "search",
+                      "accounts"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 140
+                  }
+                },
+                "required": [
+                  "summary",
+                  "category",
+                  "reason"
+                ],
+                "if": {
+                  "properties": {
+                    "category": {
+                      "const": "incident"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "service"
+                  ]
+                }
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 1024,
+              "remaining_value_bytes": 927
+            },
+            "response_codec": "json_value"
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"ticket_classify:3\"\nTarget: \"/reason\"\nTask: \"Classify the report using the policy, identify the affected service, and explain the decision. Copy the supplied short summary exactly.\"\nSource: \"Report: Customers can search products and sign in, but every checkout payment fails. Short summary: Checkout payments are failing. Policy: An interruption of existing functionality is an incident; a desired new capability is a request.\"\nAlready decided: {\"/category\":\"incident\",\"/service\":\"payments\",\"/summary\":\"Checkout payments are failing.\"}\nDescription: null\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Provide a value for \"/reason\" that satisfies the task.\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"if\":{\"properties\":{\"category\":{\"const\":\"incident\"}}},\"properties\":{\"category\":{\"enum\":[\"request\",\"incident\"]},\"reason\":{\"maxLength\":140,\"minLength\":1,\"type\":\"string\"},\"service\":{\"enum\":[\"payments\",\"search\",\"accounts\"]},\"summary\":{\"maxLength\":100,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"summary\",\"category\",\"reason\"],\"then\":{\"required\":[\"service\"]},\"type\":\"object\"},\"local\":{\"maxLength\":140,\"minLength\":1,\"type\":\"string\"}}\nGeneration limits: {\"document_bytes\":1024,\"remaining_value_bytes\":927}\nDomain restrictions: []\nAnswer: Exactly one JSON value of the specified type.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "\"Existing payment functionality is interrupted.\"",
+          "backend_completion_event": "simulated"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "id": "calendar_missing_location",
+      "execution": "scripted_cpu_integration",
+      "origin": "Authored missing-evidence derivative of Benchson calendar task",
+      "result": {
+        "status": "error",
+        "code": "EVIDENCE_MISSING",
+        "path": "/event_location",
+        "reported_by": "scripted_filler"
+      },
+      "schema_valid": null,
+      "semantic_match_to_fixture": null,
+      "trace": [
+        {
+          "packet": {
+            "breakpoint": "VALUE",
+            "decision_id": "calendar_missing_location:0",
+            "target": "/event_date",
+            "task": "Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.",
+            "source": "Annual Tech Innovation Conference, 2026-09-15, 09:30:00. Venue has not been decided.",
+            "committed": {},
+            "description": "The date of the event",
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "description": "The date of the event",
+                "format": "date",
+                "type": "string"
+              },
+              "document": {
+                "properties": {
+                  "event_date": {
+                    "description": "The date of the event",
+                    "format": "date",
+                    "type": "string"
+                  },
+                  "event_location": {
+                    "description": "The location of the event",
+                    "type": "string"
+                  },
+                  "event_time": {
+                    "description": "The time of the event",
+                    "format": "time",
+                    "type": "string"
+                  },
+                  "event_title": {
+                    "description": "The title of the event",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "event_title",
+                  "event_date",
+                  "event_time",
+                  "event_location"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 1024,
+              "remaining_value_bytes": 956
+            },
+            "response_codec": "json_value"
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"calendar_missing_location:0\"\nTarget: \"/event_date\"\nTask: \"Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.\"\nSource: \"Annual Tech Innovation Conference, 2026-09-15, 09:30:00. Venue has not been decided.\"\nAlready decided: {}\nDescription: \"The date of the event\"\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Provide a value for \"/event_date\" that satisfies the task.\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"properties\":{\"event_date\":{\"description\":\"The date of the event\",\"format\":\"date\",\"type\":\"string\"},\"event_location\":{\"description\":\"The location of the event\",\"type\":\"string\"},\"event_time\":{\"description\":\"The time of the event\",\"format\":\"time\",\"type\":\"string\"},\"event_title\":{\"description\":\"The title of the event\",\"type\":\"string\"}},\"required\":[\"event_title\",\"event_date\",\"event_time\",\"event_location\"],\"type\":\"object\"},\"local\":{\"description\":\"The date of the event\",\"format\":\"date\",\"type\":\"string\"}}\nGeneration limits: {\"document_bytes\":1024,\"remaining_value_bytes\":956}\nDomain restrictions: []\nAnswer: Exactly one JSON value of the specified type.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "\"2026-09-15\"",
+          "backend_completion_event": "simulated"
+        },
+        {
+          "packet": {
+            "breakpoint": "VALUE",
+            "decision_id": "calendar_missing_location:1",
+            "target": "/event_location",
+            "task": "Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.",
+            "source": "Annual Tech Innovation Conference, 2026-09-15, 09:30:00. Venue has not been decided.",
+            "committed": {
+              "/event_date": "2026-09-15"
+            },
+            "description": "The location of the event",
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "description": "The location of the event",
+                "type": "string"
+              },
+              "document": {
+                "properties": {
+                  "event_date": {
+                    "description": "The date of the event",
+                    "format": "date",
+                    "type": "string"
+                  },
+                  "event_location": {
+                    "description": "The location of the event",
+                    "type": "string"
+                  },
+                  "event_time": {
+                    "description": "The time of the event",
+                    "format": "time",
+                    "type": "string"
+                  },
+                  "event_title": {
+                    "description": "The title of the event",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "event_title",
+                  "event_date",
+                  "event_time",
+                  "event_location"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 1024,
+              "remaining_value_bytes": 946
+            },
+            "response_codec": "json_value"
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"calendar_missing_location:1\"\nTarget: \"/event_location\"\nTask: \"Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.\"\nSource: \"Annual Tech Innovation Conference, 2026-09-15, 09:30:00. Venue has not been decided.\"\nAlready decided: {\"/event_date\":\"2026-09-15\"}\nDescription: \"The location of the event\"\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Provide a value for \"/event_location\" that satisfies the task.\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"properties\":{\"event_date\":{\"description\":\"The date of the event\",\"format\":\"date\",\"type\":\"string\"},\"event_location\":{\"description\":\"The location of the event\",\"type\":\"string\"},\"event_time\":{\"description\":\"The time of the event\",\"format\":\"time\",\"type\":\"string\"},\"event_title\":{\"description\":\"The title of the event\",\"type\":\"string\"}},\"required\":[\"event_title\",\"event_date\",\"event_time\",\"event_location\"],\"type\":\"object\"},\"local\":{\"description\":\"The location of the event\",\"type\":\"string\"}}\nGeneration limits: {\"document_bytes\":1024,\"remaining_value_bytes\":946}\nDomain restrictions: []\nAnswer: Exactly one JSON value of the specified type.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "\n!FAIL EVIDENCE_MISSING",
+          "backend_completion_event": "simulated"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "id": "shipping_schema_conflict",
+      "execution": "scripted_cpu_integration",
+      "origin": "authored development task",
+      "result": {
+        "status": "error",
+        "code": "SOURCE_SCHEMA_CONFLICT",
+        "path": "/method",
+        "reported_by": "scripted_filler"
+      },
+      "schema_valid": null,
+      "semantic_match_to_fixture": null,
+      "trace": [
+        {
+          "packet": {
+            "breakpoint": "CHOICE",
+            "decision_id": "shipping_schema_conflict:0",
+            "target": "/method",
+            "task": "Copy the explicitly requested service exactly; substitutions are forbidden.",
+            "source": "Use drone service. Do not use air or ground.",
+            "committed": {},
+            "description": "Choose the service that meets the deadline using the supplied service policy.",
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "enum": [
+                  "ground",
+                  "air"
+                ],
+                "description": "Choose the service that meets the deadline using the supplied service policy."
+              },
+              "document": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "address": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "method": {
+                    "enum": [
+                      "ground",
+                      "air"
+                    ],
+                    "description": "Choose the service that meets the deadline using the supplied service policy."
+                  },
+                  "insulated": {
+                    "const": true
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 120
+                  }
+                },
+                "required": [
+                  "method",
+                  "note"
+                ],
+                "if": {
+                  "properties": {
+                    "method": {
+                      "const": "air"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "address",
+                    "insulated"
+                  ]
+                }
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 1024,
+              "remaining_value_bytes": null
+            },
+            "response_codec": "index",
+            "options": [
+              {
+                "value": "ground"
+              },
+              {
+                "value": "air"
+              }
+            ]
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"shipping_schema_conflict:0\"\nTarget: \"/method\"\nTask: \"Copy the explicitly requested service exactly; substitutions are forbidden.\"\nSource: \"Use drone service. Do not use air or ground.\"\nAlready decided: {}\nDescription: \"Choose the service that meets the deadline using the supplied service policy.\"\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Select one listed option for \"/method\" that satisfies the task.\nOptions:\n0: {\"value\":\"ground\"}\n1: {\"value\":\"air\"}\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"if\":{\"properties\":{\"method\":{\"const\":\"air\"}}},\"properties\":{\"address\":{\"minLength\":1,\"type\":\"string\"},\"insulated\":{\"const\":true},\"method\":{\"description\":\"Choose the service that meets the deadline using the supplied service policy.\",\"enum\":[\"ground\",\"air\"]},\"note\":{\"maxLength\":120,\"type\":\"string\"}},\"required\":[\"method\",\"note\"],\"then\":{\"required\":[\"address\",\"insulated\"]},\"type\":\"object\"},\"local\":{\"description\":\"Choose the service that meets the deadline using the supplied service policy.\",\"enum\":[\"ground\",\"air\"]}}\nGeneration limits: {\"document_bytes\":1024,\"remaining_value_bytes\":null}\nDomain restrictions: []\nAnswer: One JSON integer option index; not the mapped value.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "\n!FAIL SOURCE_SCHEMA_CONFLICT",
+          "backend_completion_event": "simulated"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "id": "ticket_wrong_but_valid",
+      "execution": "scripted_cpu_integration",
+      "origin": "Adversarial scripted response; must be schema-valid but fail semantic comparison, not detected as a schema error",
+      "result": {
+        "status": "success",
+        "value": {
+          "summary": "Checkout payments are failing.",
+          "category": "incident",
+          "service": "search",
+          "reason": "Existing payment functionality is interrupted."
+        },
+        "output_bytes": 143
+      },
+      "schema_valid": true,
+      "semantic_match_to_fixture": false,
+      "trace": [
+        {
+          "packet": {
+            "breakpoint": "CHOICE",
+            "decision_id": "ticket_wrong_but_valid:0",
+            "target": "/category",
+            "task": "Classify the report using the policy, identify the affected service, and explain the decision. Copy the supplied short summary exactly.",
+            "source": "Report: Customers can search products and sign in, but every checkout payment fails. Short summary: Checkout payments are failing. Policy: An interruption of existing functionality is an incident; a desired new capability is a request.",
+            "committed": {},
+            "description": null,
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "enum": [
+                  "request",
+                  "incident"
+                ]
+              },
+              "document": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "summary": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "category": {
+                    "enum": [
+                      "request",
+                      "incident"
+                    ]
+                  },
+                  "service": {
+                    "enum": [
+                      "payments",
+                      "search",
+                      "accounts"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 140
+                  }
+                },
+                "required": [
+                  "summary",
+                  "category",
+                  "reason"
+                ],
+                "if": {
+                  "properties": {
+                    "category": {
+                      "const": "incident"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "service"
+                  ]
+                }
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 1024,
+              "remaining_value_bytes": null
+            },
+            "response_codec": "index",
+            "options": [
+              {
+                "value": "request"
+              },
+              {
+                "value": "incident"
+              }
+            ]
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"ticket_wrong_but_valid:0\"\nTarget: \"/category\"\nTask: \"Classify the report using the policy, identify the affected service, and explain the decision. Copy the supplied short summary exactly.\"\nSource: \"Report: Customers can search products and sign in, but every checkout payment fails. Short summary: Checkout payments are failing. Policy: An interruption of existing functionality is an incident; a desired new capability is a request.\"\nAlready decided: {}\nDescription: null\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Select one listed option for \"/category\" that satisfies the task.\nOptions:\n0: {\"value\":\"request\"}\n1: {\"value\":\"incident\"}\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"if\":{\"properties\":{\"category\":{\"const\":\"incident\"}}},\"properties\":{\"category\":{\"enum\":[\"request\",\"incident\"]},\"reason\":{\"maxLength\":140,\"minLength\":1,\"type\":\"string\"},\"service\":{\"enum\":[\"payments\",\"search\",\"accounts\"]},\"summary\":{\"maxLength\":100,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"summary\",\"category\",\"reason\"],\"then\":{\"required\":[\"service\"]},\"type\":\"object\"},\"local\":{\"enum\":[\"request\",\"incident\"]}}\nGeneration limits: {\"document_bytes\":1024,\"remaining_value_bytes\":null}\nDomain restrictions: []\nAnswer: One JSON integer option index; not the mapped value.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "1",
+          "backend_completion_event": "simulated"
+        },
+        {
+          "packet": {
+            "breakpoint": "VALUE",
+            "decision_id": "ticket_wrong_but_valid:1",
+            "target": "/summary",
+            "task": "Classify the report using the policy, identify the affected service, and explain the decision. Copy the supplied short summary exactly.",
+            "source": "Report: Customers can search products and sign in, but every checkout payment fails. Short summary: Checkout payments are failing. Policy: An interruption of existing functionality is an incident; a desired new capability is a request.",
+            "committed": {
+              "/category": "incident"
+            },
+            "description": null,
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "document": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "summary": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "category": {
+                    "enum": [
+                      "request",
+                      "incident"
+                    ]
+                  },
+                  "service": {
+                    "enum": [
+                      "payments",
+                      "search",
+                      "accounts"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 140
+                  }
+                },
+                "required": [
+                  "summary",
+                  "category",
+                  "reason"
+                ],
+                "if": {
+                  "properties": {
+                    "category": {
+                      "const": "incident"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "service"
+                  ]
+                }
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 1024,
+              "remaining_value_bytes": 958
+            },
+            "response_codec": "json_value"
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"ticket_wrong_but_valid:1\"\nTarget: \"/summary\"\nTask: \"Classify the report using the policy, identify the affected service, and explain the decision. Copy the supplied short summary exactly.\"\nSource: \"Report: Customers can search products and sign in, but every checkout payment fails. Short summary: Checkout payments are failing. Policy: An interruption of existing functionality is an incident; a desired new capability is a request.\"\nAlready decided: {\"/category\":\"incident\"}\nDescription: null\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Provide a value for \"/summary\" that satisfies the task.\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"if\":{\"properties\":{\"category\":{\"const\":\"incident\"}}},\"properties\":{\"category\":{\"enum\":[\"request\",\"incident\"]},\"reason\":{\"maxLength\":140,\"minLength\":1,\"type\":\"string\"},\"service\":{\"enum\":[\"payments\",\"search\",\"accounts\"]},\"summary\":{\"maxLength\":100,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"summary\",\"category\",\"reason\"],\"then\":{\"required\":[\"service\"]},\"type\":\"object\"},\"local\":{\"maxLength\":100,\"minLength\":1,\"type\":\"string\"}}\nGeneration limits: {\"document_bytes\":1024,\"remaining_value_bytes\":958}\nDomain restrictions: []\nAnswer: Exactly one JSON value of the specified type.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "\"Checkout payments are failing.\"",
+          "backend_completion_event": "simulated"
+        },
+        {
+          "packet": {
+            "breakpoint": "CHOICE",
+            "decision_id": "ticket_wrong_but_valid:2",
+            "target": "/service",
+            "task": "Classify the report using the policy, identify the affected service, and explain the decision. Copy the supplied short summary exactly.",
+            "source": "Report: Customers can search products and sign in, but every checkout payment fails. Short summary: Checkout payments are failing. Policy: An interruption of existing functionality is an incident; a desired new capability is a request.",
+            "committed": {
+              "/category": "incident",
+              "/summary": "Checkout payments are failing."
+            },
+            "description": null,
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "enum": [
+                  "payments",
+                  "search",
+                  "accounts"
+                ]
+              },
+              "document": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "summary": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "category": {
+                    "enum": [
+                      "request",
+                      "incident"
+                    ]
+                  },
+                  "service": {
+                    "enum": [
+                      "payments",
+                      "search",
+                      "accounts"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 140
+                  }
+                },
+                "required": [
+                  "summary",
+                  "category",
+                  "reason"
+                ],
+                "if": {
+                  "properties": {
+                    "category": {
+                      "const": "incident"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "service"
+                  ]
+                }
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 1024,
+              "remaining_value_bytes": null
+            },
+            "response_codec": "index",
+            "options": [
+              {
+                "value": "payments"
+              },
+              {
+                "value": "search"
+              },
+              {
+                "value": "accounts"
+              }
+            ]
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"ticket_wrong_but_valid:2\"\nTarget: \"/service\"\nTask: \"Classify the report using the policy, identify the affected service, and explain the decision. Copy the supplied short summary exactly.\"\nSource: \"Report: Customers can search products and sign in, but every checkout payment fails. Short summary: Checkout payments are failing. Policy: An interruption of existing functionality is an incident; a desired new capability is a request.\"\nAlready decided: {\"/category\":\"incident\",\"/summary\":\"Checkout payments are failing.\"}\nDescription: null\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Select one listed option for \"/service\" that satisfies the task.\nOptions:\n0: {\"value\":\"payments\"}\n1: {\"value\":\"search\"}\n2: {\"value\":\"accounts\"}\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"if\":{\"properties\":{\"category\":{\"const\":\"incident\"}}},\"properties\":{\"category\":{\"enum\":[\"request\",\"incident\"]},\"reason\":{\"maxLength\":140,\"minLength\":1,\"type\":\"string\"},\"service\":{\"enum\":[\"payments\",\"search\",\"accounts\"]},\"summary\":{\"maxLength\":100,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"summary\",\"category\",\"reason\"],\"then\":{\"required\":[\"service\"]},\"type\":\"object\"},\"local\":{\"enum\":[\"payments\",\"search\",\"accounts\"]}}\nGeneration limits: {\"document_bytes\":1024,\"remaining_value_bytes\":null}\nDomain restrictions: []\nAnswer: One JSON integer option index; not the mapped value.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "1",
+          "backend_completion_event": "simulated"
+        },
+        {
+          "packet": {
+            "breakpoint": "VALUE",
+            "decision_id": "ticket_wrong_but_valid:3",
+            "target": "/reason",
+            "task": "Classify the report using the policy, identify the affected service, and explain the decision. Copy the supplied short summary exactly.",
+            "source": "Report: Customers can search products and sign in, but every checkout payment fails. Short summary: Checkout payments are failing. Policy: An interruption of existing functionality is an incident; a desired new capability is a request.",
+            "committed": {
+              "/category": "incident",
+              "/summary": "Checkout payments are failing.",
+              "/service": "search"
+            },
+            "description": null,
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 140
+              },
+              "document": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "summary": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "category": {
+                    "enum": [
+                      "request",
+                      "incident"
+                    ]
+                  },
+                  "service": {
+                    "enum": [
+                      "payments",
+                      "search",
+                      "accounts"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 140
+                  }
+                },
+                "required": [
+                  "summary",
+                  "category",
+                  "reason"
+                ],
+                "if": {
+                  "properties": {
+                    "category": {
+                      "const": "incident"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "service"
+                  ]
+                }
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 1024,
+              "remaining_value_bytes": 929
+            },
+            "response_codec": "json_value"
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"ticket_wrong_but_valid:3\"\nTarget: \"/reason\"\nTask: \"Classify the report using the policy, identify the affected service, and explain the decision. Copy the supplied short summary exactly.\"\nSource: \"Report: Customers can search products and sign in, but every checkout payment fails. Short summary: Checkout payments are failing. Policy: An interruption of existing functionality is an incident; a desired new capability is a request.\"\nAlready decided: {\"/category\":\"incident\",\"/service\":\"search\",\"/summary\":\"Checkout payments are failing.\"}\nDescription: null\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Provide a value for \"/reason\" that satisfies the task.\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"if\":{\"properties\":{\"category\":{\"const\":\"incident\"}}},\"properties\":{\"category\":{\"enum\":[\"request\",\"incident\"]},\"reason\":{\"maxLength\":140,\"minLength\":1,\"type\":\"string\"},\"service\":{\"enum\":[\"payments\",\"search\",\"accounts\"]},\"summary\":{\"maxLength\":100,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"summary\",\"category\",\"reason\"],\"then\":{\"required\":[\"service\"]},\"type\":\"object\"},\"local\":{\"maxLength\":140,\"minLength\":1,\"type\":\"string\"}}\nGeneration limits: {\"document_bytes\":1024,\"remaining_value_bytes\":929}\nDomain restrictions: []\nAnswer: Exactly one JSON value of the specified type.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "\"Existing payment functionality is interrupted.\"",
+          "backend_completion_event": "simulated"
+        }
+      ],
+      "checks_passed": true
+    },
+    {
+      "id": "calendar_compile_budget_failure",
+      "execution": "scripted_cpu_integration",
+      "origin": "Benchson generate_calendar_event_ede388c2 source/reference unchanged; schema derivative adds additionalProperties:false; not original-schema coverage",
+      "result": {
+        "status": "error",
+        "code": "NO_INSTANCE_WITHIN_LIMITS",
+        "path": "#",
+        "message": "No value fits byte budget"
+      },
+      "schema_valid": null,
+      "semantic_match_to_fixture": null,
+      "trace": [],
+      "checks_passed": true
+    },
+    {
+      "id": "calendar_answer_outside_limits",
+      "execution": "scripted_cpu_integration",
+      "origin": "Authored deployment-limit derivative; original string schema itself permits this title",
+      "result": {
+        "status": "error",
+        "code": "ANSWER_OUTSIDE_LIMITS",
+        "path": "/event_title",
+        "reported_by": "scripted_filler"
+      },
+      "schema_valid": null,
+      "semantic_match_to_fixture": null,
+      "trace": [
+        {
+          "packet": {
+            "breakpoint": "VALUE",
+            "decision_id": "calendar_answer_outside_limits:0",
+            "target": "/event_date",
+            "task": "Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.",
+            "source": "Event title: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA. Date: 2026-09-15. Time: 09:30:00. Location: San Francisco Convention Center, Hall A.",
+            "committed": {},
+            "description": "The date of the event",
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "description": "The date of the event",
+                "format": "date",
+                "type": "string"
+              },
+              "document": {
+                "properties": {
+                  "event_date": {
+                    "description": "The date of the event",
+                    "format": "date",
+                    "type": "string"
+                  },
+                  "event_location": {
+                    "description": "The location of the event",
+                    "type": "string"
+                  },
+                  "event_time": {
+                    "description": "The time of the event",
+                    "format": "time",
+                    "type": "string"
+                  },
+                  "event_title": {
+                    "description": "The title of the event",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "event_title",
+                  "event_date",
+                  "event_time",
+                  "event_location"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 200,
+              "remaining_value_bytes": 132
+            },
+            "response_codec": "json_value"
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"calendar_answer_outside_limits:0\"\nTarget: \"/event_date\"\nTask: \"Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.\"\nSource: \"Event title: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA. Date: 2026-09-15. Time: 09:30:00. Location: San Francisco Convention Center, Hall A.\"\nAlready decided: {}\nDescription: \"The date of the event\"\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Provide a value for \"/event_date\" that satisfies the task.\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"properties\":{\"event_date\":{\"description\":\"The date of the event\",\"format\":\"date\",\"type\":\"string\"},\"event_location\":{\"description\":\"The location of the event\",\"type\":\"string\"},\"event_time\":{\"description\":\"The time of the event\",\"format\":\"time\",\"type\":\"string\"},\"event_title\":{\"description\":\"The title of the event\",\"type\":\"string\"}},\"required\":[\"event_title\",\"event_date\",\"event_time\",\"event_location\"],\"type\":\"object\"},\"local\":{\"description\":\"The date of the event\",\"format\":\"date\",\"type\":\"string\"}}\nGeneration limits: {\"document_bytes\":200,\"remaining_value_bytes\":132}\nDomain restrictions: []\nAnswer: Exactly one JSON value of the specified type.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "\"2026-09-15\"",
+          "backend_completion_event": "simulated"
+        },
+        {
+          "packet": {
+            "breakpoint": "VALUE",
+            "decision_id": "calendar_answer_outside_limits:1",
+            "target": "/event_location",
+            "task": "Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.",
+            "source": "Event title: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA. Date: 2026-09-15. Time: 09:30:00. Location: San Francisco Convention Center, Hall A.",
+            "committed": {
+              "/event_date": "2026-09-15"
+            },
+            "description": "The location of the event",
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "description": "The location of the event",
+                "type": "string"
+              },
+              "document": {
+                "properties": {
+                  "event_date": {
+                    "description": "The date of the event",
+                    "format": "date",
+                    "type": "string"
+                  },
+                  "event_location": {
+                    "description": "The location of the event",
+                    "type": "string"
+                  },
+                  "event_time": {
+                    "description": "The time of the event",
+                    "format": "time",
+                    "type": "string"
+                  },
+                  "event_title": {
+                    "description": "The title of the event",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "event_title",
+                  "event_date",
+                  "event_time",
+                  "event_location"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 200,
+              "remaining_value_bytes": 122
+            },
+            "response_codec": "json_value"
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"calendar_answer_outside_limits:1\"\nTarget: \"/event_location\"\nTask: \"Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.\"\nSource: \"Event title: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA. Date: 2026-09-15. Time: 09:30:00. Location: San Francisco Convention Center, Hall A.\"\nAlready decided: {\"/event_date\":\"2026-09-15\"}\nDescription: \"The location of the event\"\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Provide a value for \"/event_location\" that satisfies the task.\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"properties\":{\"event_date\":{\"description\":\"The date of the event\",\"format\":\"date\",\"type\":\"string\"},\"event_location\":{\"description\":\"The location of the event\",\"type\":\"string\"},\"event_time\":{\"description\":\"The time of the event\",\"format\":\"time\",\"type\":\"string\"},\"event_title\":{\"description\":\"The title of the event\",\"type\":\"string\"}},\"required\":[\"event_title\",\"event_date\",\"event_time\",\"event_location\"],\"type\":\"object\"},\"local\":{\"description\":\"The location of the event\",\"type\":\"string\"}}\nGeneration limits: {\"document_bytes\":200,\"remaining_value_bytes\":122}\nDomain restrictions: []\nAnswer: Exactly one JSON value of the specified type.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "\"San Francisco Convention Center, Hall A\"",
+          "backend_completion_event": "simulated"
+        },
+        {
+          "packet": {
+            "breakpoint": "VALUE",
+            "decision_id": "calendar_answer_outside_limits:2",
+            "target": "/event_time",
+            "task": "Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.",
+            "source": "Event title: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA. Date: 2026-09-15. Time: 09:30:00. Location: San Francisco Convention Center, Hall A.",
+            "committed": {
+              "/event_date": "2026-09-15",
+              "/event_location": "San Francisco Convention Center, Hall A"
+            },
+            "description": "The time of the event",
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "description": "The time of the event",
+                "format": "time",
+                "type": "string"
+              },
+              "document": {
+                "properties": {
+                  "event_date": {
+                    "description": "The date of the event",
+                    "format": "date",
+                    "type": "string"
+                  },
+                  "event_location": {
+                    "description": "The location of the event",
+                    "type": "string"
+                  },
+                  "event_time": {
+                    "description": "The time of the event",
+                    "format": "time",
+                    "type": "string"
+                  },
+                  "event_title": {
+                    "description": "The title of the event",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "event_title",
+                  "event_date",
+                  "event_time",
+                  "event_location"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 200,
+              "remaining_value_bytes": 83
+            },
+            "response_codec": "json_value"
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"calendar_answer_outside_limits:2\"\nTarget: \"/event_time\"\nTask: \"Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.\"\nSource: \"Event title: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA. Date: 2026-09-15. Time: 09:30:00. Location: San Francisco Convention Center, Hall A.\"\nAlready decided: {\"/event_date\":\"2026-09-15\",\"/event_location\":\"San Francisco Convention Center, Hall A\"}\nDescription: \"The time of the event\"\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Provide a value for \"/event_time\" that satisfies the task.\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"properties\":{\"event_date\":{\"description\":\"The date of the event\",\"format\":\"date\",\"type\":\"string\"},\"event_location\":{\"description\":\"The location of the event\",\"type\":\"string\"},\"event_time\":{\"description\":\"The time of the event\",\"format\":\"time\",\"type\":\"string\"},\"event_title\":{\"description\":\"The title of the event\",\"type\":\"string\"}},\"required\":[\"event_title\",\"event_date\",\"event_time\",\"event_location\"],\"type\":\"object\"},\"local\":{\"description\":\"The time of the event\",\"format\":\"time\",\"type\":\"string\"}}\nGeneration limits: {\"document_bytes\":200,\"remaining_value_bytes\":83}\nDomain restrictions: []\nAnswer: Exactly one JSON value of the specified type.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "\"09:30:00\"",
+          "backend_completion_event": "simulated"
+        },
+        {
+          "packet": {
+            "breakpoint": "VALUE",
+            "decision_id": "calendar_answer_outside_limits:3",
+            "target": "/event_title",
+            "task": "Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.",
+            "source": "Event title: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA. Date: 2026-09-15. Time: 09:30:00. Location: San Francisco Convention Center, Hall A.",
+            "committed": {
+              "/event_date": "2026-09-15",
+              "/event_location": "San Francisco Convention Center, Hall A",
+              "/event_time": "09:30:00"
+            },
+            "description": "The title of the event",
+            "evidence_policy": "Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.",
+            "schema_constraints": {
+              "local": {
+                "description": "The title of the event",
+                "type": "string"
+              },
+              "document": {
+                "properties": {
+                  "event_date": {
+                    "description": "The date of the event",
+                    "format": "date",
+                    "type": "string"
+                  },
+                  "event_location": {
+                    "description": "The location of the event",
+                    "type": "string"
+                  },
+                  "event_time": {
+                    "description": "The time of the event",
+                    "format": "time",
+                    "type": "string"
+                  },
+                  "event_title": {
+                    "description": "The title of the event",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "event_title",
+                  "event_date",
+                  "event_time",
+                  "event_location"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              }
+            },
+            "generation_limits": {
+              "document_bytes": 200,
+              "remaining_value_bytes": 75
+            },
+            "response_codec": "json_value"
+          },
+          "prompt": "Template: breakpoint-prompts-v1 / question_answer\nDecision: \"calendar_answer_outside_limits:3\"\nTarget: \"/event_title\"\nTask: \"Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.\"\nSource: \"Event title: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA. Date: 2026-09-15. Time: 09:30:00. Location: San Francisco Convention Center, Hall A.\"\nAlready decided: {\"/event_date\":\"2026-09-15\",\"/event_location\":\"San Francisco Convention Center, Hall A\",\"/event_time\":\"09:30:00\"}\nDescription: \"The title of the event\"\nEvidence policy: \"Use supplied evidence and explicit task rules. Do not invent missing facts. Report a failure if the requested answer is unsupported.\"\nQuestion: Provide a value for \"/event_title\" that satisfies the task.\nSchema constraints: {\"document\":{\"additionalProperties\":false,\"properties\":{\"event_date\":{\"description\":\"The date of the event\",\"format\":\"date\",\"type\":\"string\"},\"event_location\":{\"description\":\"The location of the event\",\"type\":\"string\"},\"event_time\":{\"description\":\"The time of the event\",\"format\":\"time\",\"type\":\"string\"},\"event_title\":{\"description\":\"The title of the event\",\"type\":\"string\"}},\"required\":[\"event_title\",\"event_date\",\"event_time\",\"event_location\"],\"type\":\"object\"},\"local\":{\"description\":\"The title of the event\",\"type\":\"string\"}}\nGeneration limits: {\"document_bytes\":200,\"remaining_value_bytes\":75}\nDomain restrictions: []\nAnswer: Exactly one JSON value of the specified type.\nFailure slots: []\nFailure codes: EVIDENCE_MISSING, EVIDENCE_AMBIGUOUS, SOURCE_SCHEMA_CONFLICT, ANSWER_OUTSIDE_LIMITS, MODEL_REFUSED.\nFailure frame: a raw line feed followed by !FAIL CODE, optionally a space and an allowed failure-slot index. Discard any draft answer before this frame.\nFinish with the backend end-of-answer event; do not print EOS notation. Return only the final answer or failure frame, without prose or Markdown fences.\n",
+          "scripted_final_answer": "\n!FAIL ANSWER_OUTSIDE_LIMITS",
+          "backend_completion_event": "simulated"
+        }
+      ],
+      "checks_passed": true
+    }
+  ]
+}
