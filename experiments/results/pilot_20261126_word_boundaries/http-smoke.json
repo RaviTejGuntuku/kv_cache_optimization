@@ -1,0 +1,38 @@
+{
+  "independent_sessions": [
+    {
+      "pattern": "\\bcat\\b",
+      "value": "cat",
+      "result": {
+        "status": "success",
+        "value": "cat"
+      }
+    },
+    {
+      "pattern": "\\bcat\\b",
+      "value": "cats",
+      "result": {
+        "status": "error",
+        "code": "MODEL_OUTPUT_INVALID",
+        "message": "String violates compiled regular language"
+      }
+    },
+    {
+      "pattern": "\\B",
+      "value": "a😀a",
+      "result": {
+        "status": "error",
+        "code": "MODEL_OUTPUT_INVALID",
+        "message": "String violates compiled regular language"
+      }
+    },
+    {
+      "pattern": "\\B",
+      "value": "aa",
+      "result": {
+        "status": "success",
+        "value": "aa"
+      }
+    }
+  ]
+}

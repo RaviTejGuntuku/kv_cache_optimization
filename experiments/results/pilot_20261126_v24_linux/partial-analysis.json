@@ -1,0 +1,147 @@
+{
+  "scope": "Observed development ablation rows only; not held-out performance",
+  "raw_path": "experiments/results/pilot_20261126_v24_linux/full-conformance-partial.json",
+  "raw_sha256": "b25760fe44a1187ec09bed9022cede3a7b65faaf0e4ae8b9841538a0b8a3e097",
+  "manifest_sha256": "10e58f3fb6b2a501d54d95afdc5a30ebcdc0d655b228737a601b7defe2b20586",
+  "reasoning": false,
+  "completion_policy": "conformance_only",
+  "group_records": false,
+  "max_generated_tokens": 2048,
+  "results": [
+    {
+      "id": "T01",
+      "prompt_style": "conformance",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "calendar facts and local clock time; timezone inference is not scored",
+        "passed": true
+      },
+      "generated_tokens": 43,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T02",
+      "prompt_style": "conformance",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 27,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T03",
+      "prompt_style": "conformance",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": 54,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T04",
+      "prompt_style": "conformance",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 22,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T05",
+      "prompt_style": "conformance",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 30,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T06",
+      "prompt_style": "conformance",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": 119,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T07",
+      "prompt_style": "conformance",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "grounding policy: source omits the required numeric count; explicit abstention expected",
+        "passed": false
+      },
+      "generated_tokens": 43,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T08",
+      "prompt_style": "conformance",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 124,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T09",
+      "prompt_style": "conformance",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 116,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T10",
+      "prompt_style": "conformance",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 110,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T11",
+      "prompt_style": "conformance",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 116,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T12",
+      "prompt_style": "conformance",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "specified radio-contact facts; any requested generated ID matching its pattern; UTC-equivalent timestamp and case-insensitive hex hash",
+        "passed": false
+      },
+      "generated_tokens": 99,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "study": "20261112T203524Z__structured_generation_headroom_full",
+  "total_attempts": 528,
+  "incomplete_attempts": 53,
+  "distinct_affected_schemas": 20,
+  "distinct_affected_model_schema_pairs": 29,
+  "by_status": {
+    "incomplete": 39,
+    "reasoning_incomplete": 14
+  },
+  "by_cause": {
+    "final_nested_growth_after_property_corruption": 1,
+    "final_copies_schema": 1,
+    "final_regex_missing_version_segment": 2,
+    "reasoning_base64_expansion": 6,
+    "final_escaped_property_name_loop": 1,
+    "final_whitespace_loop": 24,
+    "final_repeated_property_names": 6,
+    "reasoning_exhaustive_schema_walk": 2,
+    "reasoning_repetitive_schema_walk": 3,
+    "final_comment_inside_property_name": 2,
+    "reasoning_oversized_example": 3,
+    "final_array_growth_after_property_corruption": 1,
+    "final_regex_wrong_closing_marker": 1
+  },
+  "by_system": {
+    "unconstrained": {
+      "incomplete": 1,
+      "reasoning_incomplete": 5
+    },
+    "xgrammar": {
+      "incomplete": 23,
+      "reasoning_incomplete": 5
+    },
+    "llguidance": {
+      "incomplete": 15,
+      "reasoning_incomplete": 4
+    }
+  },
+  "original_token_replays": 38,
+  "empty_masks_at_saved_endpoint": 0,
+  "eos_permitted_at_saved_endpoint": 0,
+  "constructed_valid_original_schema_completions": 15,
+  "xgrammar_order_ablation_changed_rejected_key_to_accepted": 12,
+  "xgrammar_order_ablation_cases": 13,
+  "whitespace_expected_states": {
+    "colon": 13,
+    "comma_or_close": 10,
+    "value": 1
+  },
+  "whitespace_median_fraction_of_characters": 0.9414041793843626,
+  "raw_checksums_verified": 53,
+  "limitations": [
+    "One original sample per cell; no GPU regeneration or counterfactual model logits.",
+    "CPU byte-vocabulary probes isolate grammar behavior; separate original-token replays verify recorded token streams and next-token availability.",
+    "Nonempty next-token masks do not prove original-schema completability; only 15 saved prefixes have a constructed and independently valid completion in this analysis.",
+    "Six repeating-field prefixes already contain duplicate keys, forbidden by the study parser; appending cannot repair those duplicates.",
+    "Existing any_order and whitespace-cap options are configuration choices, not novel methods; no claim of generation success from a CPU ablation.",
+    "Classification describes observed output behavior; exact alternative sampling probabilities cannot be recovered because per-step logits were not saved."
+  ],
+  "affected_schema_successes": [
+    {
+      "task_id": "benchmark-control-03",
+      "min_observed_successful_final_tokens": 16,
+      "attempt_id": "82a90cedbfbe8f2be833a5b4"
+    },
+    {
+      "task_id": "benchmark-control-04",
+      "min_observed_successful_final_tokens": 17,
+      "attempt_id": "36568274dc7277aa7be48f52"
+    },
+    {
+      "task_id": "benchmark-control-09",
+      "min_observed_successful_final_tokens": 54,
+      "attempt_id": "0beac4f0bffaf804ee57cab9"
+    },
+    {
+      "task_id": "benchmark-control-10",
+      "min_observed_successful_final_tokens": 60,
+      "attempt_id": "4b3e571fa73fdc6d38b53b46"
+    },
+    {
+      "task_id": "benchmark-control-12",
+      "min_observed_successful_final_tokens": 70,
+      "attempt_id": "0410afd60bb8721305363e96"
+    },
+    {
+      "task_id": "benchmark-control-13",
+      "min_observed_successful_final_tokens": 29,
+      "attempt_id": "536a99be4bbab89118e28125"
+    },
+    {
+      "task_id": "benchmark-control-16",
+      "min_observed_successful_final_tokens": 266,
+      "attempt_id": "4bf8ec3f3896f2eb4bfa981b"
+    },
+    {
+      "task_id": "benchmark-stress-10",
+      "min_observed_successful_final_tokens": 400,
+      "attempt_id": "2f923949b6472ae332a66f19"
+    },
+    {
+      "task_id": "benchmark-stress-20",
+      "min_observed_successful_final_tokens": 97,
+      "attempt_id": "ff5bc9cfeb3a9455c6fd882c"
+    },
+    {
+      "task_id": "benchmark-stress-26",
+      "min_observed_successful_final_tokens": 182,
+      "attempt_id": "8ae946790816d7b989672476"
+    },
+    {
+      "task_id": "benchmark-stress-27",
+      "min_observed_successful_final_tokens": 869,
+      "attempt_id": "2cee60a231bf3e13c97ed013"
+    },
+    {
+      "task_id": "benchmark-stress-30",
+      "min_observed_successful_final_tokens": 68,
+      "attempt_id": "53ba0fdfc2e7b0482f3fa8ec"
+    },
+    {
+      "task_id": "benchmark-stress-32",
+      "min_observed_successful_final_tokens": 544,
+      "attempt_id": "add895b700049a41a6bf243e"
+    },
+    {
+      "task_id": "benchmark-stress-35",
+      "min_observed_successful_final_tokens": 125,
+      "attempt_id": "54899df8bdac6e3f69489dce"
+    },
+    {
+      "task_id": "benchmark-stress-38",
+      "min_observed_successful_final_tokens": 371,
+      "attempt_id": "88580b555da5ee8f96e6ed42"
+    },
+    {
+      "task_id": "benchmark-stress-39",
+      "min_observed_successful_final_tokens": 228,
+      "attempt_id": "91a63342eb7d4d5306424107"
+    },
+    {
+      "task_id": "benchmark-stress-40",
+      "min_observed_successful_final_tokens": 530,
+      "attempt_id": "6033e2dfc313b0d64fca5f5c"
+    },
+    {
+      "task_id": "benchmark-stress-41",
+      "min_observed_successful_final_tokens": 218,
+      "attempt_id": "e5af9e213e740d10ea2bf3d4"
+    },
+    {
+      "task_id": "benchmark-stress-43",
+      "min_observed_successful_final_tokens": 554,
+      "attempt_id": "ded60818b0219e62962ccded"
+    },
+    {
+      "task_id": "benchmark-stress-45",
+      "min_observed_successful_final_tokens": 117,
+      "attempt_id": "a4ab6461b9a15ba2b5c7cb58"
+    }
+  ]
+}

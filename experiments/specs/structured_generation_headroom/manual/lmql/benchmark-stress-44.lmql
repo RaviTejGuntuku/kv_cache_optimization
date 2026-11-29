@@ -1,0 +1,53 @@
+from benchmarking.grammar_headroom.manual_lmql_primitives import json_array, json_object, object_tail
+from benchmarking.grammar_headroom.manual_lmql_checks_c import check44_areas, check44_buildings, check44_configuration, check44_decorations, check44_events, check44_nodes, check44_series, check44_streams, check44_links
+from benchmarking.grammar_headroom.structured_generation_session import ManualConstraintDeadEnd
+sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+    "{PREFIX}"
+    '{{"areas":'
+    AREAS = json_array(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{AREAS}"
+    if not check44_areas(AREAS):
+        raise ManualConstraintDeadEnd('manual_lmql44', ['areas'], 'Completed areas violate handwritten geometry assertions')
+    ',"buildings":'
+    BUILDINGS = json_array(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{BUILDINGS}"
+    if not check44_buildings(BUILDINGS):
+        raise ManualConstraintDeadEnd('manual_lmql44', ['buildings'], 'Completed buildings violate handwritten record assertions')
+    ',"configuration":'
+    CONFIGURATION = json_object(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{CONFIGURATION}"
+    if not check44_configuration(CONFIGURATION):
+        raise ManualConstraintDeadEnd('manual_lmql44', ['configuration'], 'Completed configuration violates handwritten record assertions')
+    ',"decorations":'
+    DECORATIONS = json_array(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{DECORATIONS}"
+    if not check44_decorations(DECORATIONS):
+        raise ManualConstraintDeadEnd('manual_lmql44', ['decorations'], 'Completed decorations violate handwritten geometry assertions')
+    ',"events":'
+    EVENTS = json_array(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{EVENTS}"
+    if not check44_events(EVENTS):
+        raise ManualConstraintDeadEnd('manual_lmql44', ['events'], 'Completed events violate handwritten conditional assertions')
+    ',"nodes":'
+    NODES = json_array(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{NODES}"
+    if not check44_nodes(NODES):
+        raise ManualConstraintDeadEnd('manual_lmql44', ['nodes'], 'Completed nodes violate handwritten geometry assertions')
+    ',"series":'
+    SERIES = json_array(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{SERIES}"
+    if not check44_series(SERIES):
+        raise ManualConstraintDeadEnd('manual_lmql44', ['series'], 'Completed series violate handwritten intersecting conditional assertions')
+    ',"streams":'
+    STREAMS = json_array(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{STREAMS}"
+    if not check44_streams(STREAMS):
+        raise ManualConstraintDeadEnd('manual_lmql44', ['streams'], 'Completed streams violate handwritten record assertions')
+    ',"links":'
+    LINKS = json_array(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{LINKS}"
+    if not check44_links(LINKS):
+        raise ManualConstraintDeadEnd('manual_lmql44', ['links'], 'Completed links violate handwritten conditional assertions')
+    TAIL = object_tail(("areas","buildings","configuration","decorations","events","nodes","series","streams","links"), PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{TAIL}"
+    return context.prompt[len(PREFIX):]

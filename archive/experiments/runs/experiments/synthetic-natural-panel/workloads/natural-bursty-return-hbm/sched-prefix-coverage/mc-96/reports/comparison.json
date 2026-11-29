@@ -1,0 +1,502 @@
+{
+  "cache_metrics": {
+    "belady_cache_hit_rate_server": null,
+    "belady_trace_summary": {
+      "event_counts": {
+        "belady_frontier": 545,
+        "match_result": 1945,
+        "node_access": 2987,
+        "node_created": 806,
+        "node_evicted": 545,
+        "node_lock": 3108,
+        "node_split": 267,
+        "request_lookup": 1945
+      },
+      "frontier_belady_diff_rate": 0.9412844036697248,
+      "frontier_decisions": 545,
+      "frontier_same_choice_rate": 0.05871559633027523,
+      "lookup_summary": {
+        "mean_blocks_per_request": 990.2462724935733,
+        "mean_tokens_per_request": 3363.0071979434447,
+        "request_count": 1945,
+        "requested_blocks": 1926029,
+        "requested_tokens": 6541049
+      },
+      "match_summary": {
+        "block_hit_rate": 0.6274085177325991,
+        "block_miss_rate": 0.37259148226740096,
+        "matched_blocks": 1208407,
+        "matched_tokens": 3965812,
+        "missed_blocks": 717622,
+        "missed_tokens": 2575237,
+        "request_count": 1945,
+        "token_hit_rate": 0.6062960237723337,
+        "token_miss_rate": 0.39370397622766623
+      },
+      "most_accessed_blocks": [
+        [
+          -188277647005421326,
+          478
+        ],
+        [
+          -4694837877972648405,
+          478
+        ],
+        [
+          -8224349615760451886,
+          478
+        ],
+        [
+          -7384808319662289404,
+          478
+        ],
+        [
+          3102954519898695307,
+          370
+        ],
+        [
+          -5723144031742287989,
+          370
+        ],
+        [
+          3822564865871334030,
+          302
+        ],
+        [
+          4825902957583756182,
+          120
+        ],
+        [
+          759463544563663011,
+          120
+        ],
+        [
+          -7792118469888979923,
+          120
+        ],
+        [
+          787241889356767663,
+          120
+        ],
+        [
+          3711230941887176305,
+          120
+        ],
+        [
+          -2787541859294255725,
+          120
+        ],
+        [
+          -4421107167937632954,
+          120
+        ],
+        [
+          -8478553965499320479,
+          120
+        ],
+        [
+          3714530036872060101,
+          120
+        ],
+        [
+          -6280080773834389087,
+          120
+        ],
+        [
+          4070263706853124444,
+          120
+        ],
+        [
+          8634469356614124289,
+          120
+        ],
+        [
+          4223536897522248305,
+          120
+        ]
+      ],
+      "most_accessed_nodes": [
+        [
+          85,
+          56
+        ],
+        [
+          73,
+          53
+        ],
+        [
+          137,
+          50
+        ],
+        [
+          363,
+          49
+        ],
+        [
+          182,
+          48
+        ],
+        [
+          20,
+          47
+        ],
+        [
+          388,
+          47
+        ],
+        [
+          389,
+          47
+        ],
+        [
+          407,
+          47
+        ],
+        [
+          82,
+          46
+        ],
+        [
+          191,
+          46
+        ],
+        [
+          439,
+          46
+        ],
+        [
+          537,
+          46
+        ],
+        [
+          14,
+          45
+        ],
+        [
+          127,
+          45
+        ],
+        [
+          539,
+          45
+        ],
+        [
+          547,
+          45
+        ],
+        [
+          76,
+          44
+        ],
+        [
+          129,
+          44
+        ],
+        [
+          548,
+          43
+        ]
+      ],
+      "page_cache_simulation": {
+        "belady_hit_rate": 0.4760598101067014,
+        "belady_hits": 916905,
+        "belady_miss_rate": 0.5239401898932986,
+        "belady_misses": 1009124,
+        "belady_reuse_hit_rate": 0.5017942233505706,
+        "belady_reuse_hits": 916905,
+        "belady_reuse_miss_rate": 0.4982057766494295,
+        "belady_reuse_misses": 910348,
+        "capacity_blocks": 16000,
+        "compulsory_misses": 98776,
+        "lru_hit_rate": 0.2984415084092711,
+        "lru_hits": 574807,
+        "lru_miss_rate": 0.7015584915907289,
+        "lru_misses": 1351222,
+        "lru_reuse_hit_rate": 0.31457439117626296,
+        "lru_reuse_hits": 574807,
+        "lru_reuse_miss_rate": 0.685425608823737,
+        "lru_reuse_misses": 1252446,
+        "reuse_accesses": 1827253,
+        "total_accesses": 1926029
+      },
+      "trace_path": "runs/experiments/synthetic-natural-panel/workloads/natural-bursty-return-hbm/sched-prefix-coverage/mc-96/traces/belady.jsonl",
+      "unique_blocks": 99095,
+      "unique_nodes": 1073
+    },
+    "hbm_hit_count_belady": 916905,
+    "hbm_hit_count_lru": 559880,
+    "hbm_hit_rate_belady": 0.4760598101067014,
+    "hbm_hit_rate_lru": 0.3052890671092853,
+    "hbm_miss_count_belady": 1009124,
+    "hbm_miss_count_lru": 1274054,
+    "hbm_miss_rate_belady": 0.5239401898932986,
+    "hbm_miss_rate_lru": 0.6947109328907147,
+    "lru_cache_hit_rate_server": null,
+    "lru_trace_summary": {
+      "event_counts": {
+        "eviction_frontier": 518,
+        "match_result": 1898,
+        "node_access": 2945,
+        "node_created": 788,
+        "node_evicted": 518,
+        "node_lock": 3092,
+        "node_split": 252,
+        "request_lookup": 1898
+      },
+      "frontier_belady_diff_rate": 0.0,
+      "frontier_decisions": 518,
+      "frontier_same_choice_rate": 1.0,
+      "lookup_summary": {
+        "mean_blocks_per_request": 966.2455216016859,
+        "mean_tokens_per_request": 3365.7239199157007,
+        "request_count": 1898,
+        "requested_blocks": 1833934,
+        "requested_tokens": 6388144
+      },
+      "match_summary": {
+        "block_hit_rate": 0.6361564810947395,
+        "block_miss_rate": 0.3638435189052605,
+        "matched_blocks": 1166669,
+        "matched_tokens": 3952949,
+        "missed_blocks": 667265,
+        "missed_tokens": 2435195,
+        "request_count": 1898,
+        "token_hit_rate": 0.6187945982432456,
+        "token_miss_rate": 0.3812054017567544
+      },
+      "most_accessed_blocks": [
+        [
+          -188277647005421326,
+          452
+        ],
+        [
+          -4694837877972648405,
+          452
+        ],
+        [
+          -8224349615760451886,
+          452
+        ],
+        [
+          -7384808319662289404,
+          452
+        ],
+        [
+          3102954519898695307,
+          337
+        ],
+        [
+          -5723144031742287989,
+          337
+        ],
+        [
+          3822564865871334030,
+          263
+        ],
+        [
+          4825902957583756182,
+          121
+        ],
+        [
+          759463544563663011,
+          121
+        ],
+        [
+          -7792118469888979923,
+          121
+        ],
+        [
+          787241889356767663,
+          121
+        ],
+        [
+          3711230941887176305,
+          121
+        ],
+        [
+          -2787541859294255725,
+          121
+        ],
+        [
+          -4421107167937632954,
+          121
+        ],
+        [
+          -8478553965499320479,
+          121
+        ],
+        [
+          3714530036872060101,
+          121
+        ],
+        [
+          -6280080773834389087,
+          121
+        ],
+        [
+          4070263706853124444,
+          121
+        ],
+        [
+          8634469356614124289,
+          121
+        ],
+        [
+          4223536897522248305,
+          121
+        ]
+      ],
+      "most_accessed_nodes": [
+        [
+          84,
+          56
+        ],
+        [
+          231,
+          56
+        ],
+        [
+          362,
+          55
+        ],
+        [
+          72,
+          53
+        ],
+        [
+          136,
+          50
+        ],
+        [
+          351,
+          50
+        ],
+        [
+          181,
+          49
+        ],
+        [
+          290,
+          48
+        ],
+        [
+          387,
+          48
+        ],
+        [
+          406,
+          47
+        ],
+        [
+          536,
+          47
+        ],
+        [
+          20,
+          46
+        ],
+        [
+          190,
+          46
+        ],
+        [
+          538,
+          46
+        ],
+        [
+          14,
+          45
+        ],
+        [
+          99,
+          45
+        ],
+        [
+          126,
+          45
+        ],
+        [
+          388,
+          45
+        ],
+        [
+          75,
+          44
+        ],
+        [
+          128,
+          44
+        ]
+      ],
+      "page_cache_simulation": {
+        "belady_hit_rate": 0.494475809925548,
+        "belady_hits": 906836,
+        "belady_miss_rate": 0.5055241900744519,
+        "belady_misses": 927098,
+        "belady_reuse_hit_rate": 0.5225440454067447,
+        "belady_reuse_hits": 906836,
+        "belady_reuse_miss_rate": 0.47745595459325524,
+        "belady_reuse_misses": 828589,
+        "capacity_blocks": 16000,
+        "compulsory_misses": 98509,
+        "lru_hit_rate": 0.3052890671092853,
+        "lru_hits": 559880,
+        "lru_miss_rate": 0.6947109328907147,
+        "lru_misses": 1274054,
+        "lru_reuse_hit_rate": 0.32261837878329513,
+        "lru_reuse_hits": 559880,
+        "lru_reuse_miss_rate": 0.6773816212167049,
+        "lru_reuse_misses": 1175545,
+        "reuse_accesses": 1735425,
+        "total_accesses": 1833934
+      },
+      "trace_path": "runs/experiments/synthetic-natural-panel/workloads/natural-bursty-return-hbm/sched-prefix-coverage/mc-96/traces/lru.jsonl",
+      "unique_blocks": 98827,
+      "unique_nodes": 1040
+    }
+  },
+  "inputs": {
+    "belady_bench": "runs/experiments/synthetic-natural-panel/workloads/natural-bursty-return-hbm/sched-prefix-coverage/mc-96/benchmarks/belady.jsonl",
+    "belady_trace_summary": "runs/experiments/synthetic-natural-panel/workloads/natural-bursty-return-hbm/sched-prefix-coverage/mc-96/analysis/belady/summary.json",
+    "lru_bench": "runs/experiments/synthetic-natural-panel/workloads/natural-bursty-return-hbm/sched-prefix-coverage/mc-96/benchmarks/lru.jsonl",
+    "lru_trace_summary": "runs/experiments/synthetic-natural-panel/workloads/natural-bursty-return-hbm/sched-prefix-coverage/mc-96/analysis/lru/summary.json"
+  },
+  "serving_metrics": {
+    "median_itl_ms": {
+      "belady": 9.994421154260635,
+      "delta": -0.8369176648557186,
+      "lru": 10.831338819116354,
+      "pct_delta": 0.08373848289342295
+    },
+    "median_ttft_ms": {
+      "belady": 1088.5592850390822,
+      "delta": 65.46815694309771,
+      "lru": 1023.0911280959845,
+      "pct_delta": -0.06014202243541309
+    },
+    "output_throughput": {
+      "belady": 518.9939977638817,
+      "delta": -17.361315001834214,
+      "lru": 536.3553127657159,
+      "pct_delta": -0.03236905571478467
+    },
+    "p99_itl_ms": {
+      "belady": 1168.9700596589876,
+      "delta": -32.228070414188096,
+      "lru": 1201.1981300731757,
+      "pct_delta": 0.02756962862127511
+    },
+    "p99_ttft_ms": {
+      "belady": 5582.176840156317,
+      "delta": 95.20758110098541,
+      "lru": 5486.969259055331,
+      "pct_delta": -0.017055636864832704
+    }
+  },
+  "transfer_proxy_bytes": {
+    "belady": 2116286414848,
+    "delta": -555598479360,
+    "lru": 2671884894208,
+    "pct_delta": -0.20794252048971237
+  }
+}

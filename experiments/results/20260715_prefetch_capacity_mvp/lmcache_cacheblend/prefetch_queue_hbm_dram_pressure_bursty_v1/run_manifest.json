@@ -1,0 +1,32 @@
+{
+  "arrival_pattern": "bursty",
+  "dram_kv_bytes": 805306368,
+  "experiment": "online_prefetch_workload",
+  "hbm_kv_bytes": 805306368,
+  "lmcache_env": {
+    "LMCACHE_BLEND_CHECK_LAYERS": "1",
+    "LMCACHE_BLEND_MIN_TOKENS": "16",
+    "LMCACHE_BLEND_RECOMPUTE_RATIOS": "0.15",
+    "LMCACHE_BLEND_SPECIAL_STR": " # # ",
+    "LMCACHE_CHUNK_SIZE": "16",
+    "LMCACHE_ENABLE_ASYNC_LOADING": "True",
+    "LMCACHE_ENABLE_BLENDING": "True",
+    "LMCACHE_LOCAL_CPU": "True",
+    "LMCACHE_LOCAL_DISK": "/tmp/lmcache-prefetch_queue_hbm_dram_pressure_bursty_v1-b52ulvdv",
+    "LMCACHE_MAX_LOCAL_CPU_SIZE": "0.75",
+    "LMCACHE_MAX_LOCAL_DISK_SIZE": "24.0",
+    "LMCACHE_USE_LAYERWISE": "True",
+    "VLLM_ALLOW_INSECURE_SERIALIZATION": "1"
+  },
+  "max_model_len": 4096,
+  "max_num_seqs": 8,
+  "model": "mistralai/Mistral-7B-Instruct-v0.2",
+  "page_bytes": 2097152,
+  "page_tokens": 16,
+  "request_count": 64,
+  "ssd_kv_bytes": 25769803776,
+  "system": "lmcache_cacheblend",
+  "workload_id": "prefetch_queue_hbm_dram_pressure_bursty_v1",
+  "workload_manifest_sha256": "88a144626e8c2cf0996815f9cb4f5617d9701216208c9373d2c27bf193087375",
+  "workload_root": "/root/kv_cache_research/generated/workload_lab/prefetch_queue_hbm_dram_pressure_bursty_v1"
+}

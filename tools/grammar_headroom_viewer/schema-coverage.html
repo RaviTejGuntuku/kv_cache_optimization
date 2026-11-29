@@ -1,0 +1,503 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JSON Schema coverage examples</title><style>body{font:16px/1.5 system-ui;margin:40px auto;max-width:1100px;padding:0 24px;color:#172333}a{color:#235e89}section{border:1px solid #d4dde5;border-radius:8px;padding:24px;margin:24px 0;scroll-margin-top:16px}section:target{border:3px solid #b18a00;background:#fffdef}h1,h2{line-height:1.2}pre{font:14px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f5f8;padding:16px;border-radius:6px}.instances{display:grid;grid-template-columns:1fr 1fr;gap:16px}.muted{color:#526174}nav{columns:2}li{margin:6px 0}@media(max-width:700px){.instances{display:block}nav{columns:1}} </style><a href="/">All studies</a><h1>JSON Schema coverage examples</h1><p>Companion to <em>JSON out of scope</em>. Each row has a small schema, a valid instance and an invalid instance. Row numbers match the document; row 22 (numeric constraints) is omitted.</p><p class="muted">XGrammar 0.2.8 · llguidance 1.9.1 · JSONformer bfad031. These are explanatory examples checked with a schema validator. Source-only findings are not decoder measurements. Row 13 uses the study's duplicate-key policy, not a JSON Schema assertion.</p><nav><ol><li value="1"><a href="#row-1">Declared required keys</a></li><li value="2"><a href="#row-2">Optional field omission</a></li><li value="3"><a href="#row-3">Required but undeclared key</a></li><li value="4"><a href="#row-4">Typed extra keys</a></li><li value="5"><a href="#row-5">All key names constrained</a></li><li value="6"><a href="#row-6">Pattern keys plus extra keys</a></li><li value="7"><a href="#row-7">Overlapping key patterns</a></li><li value="8"><a href="#row-8">Named key also matches pattern</a></li><li value="9"><a href="#row-9">Property count with optional fields</a></li><li value="10"><a href="#row-10">Presence dependencies</a></li><li value="11"><a href="#row-11">Close an extended object</a></li><li value="12"><a href="#row-12">Any key order with required identity</a></li><li value="13"><a href="#row-13">Unique dynamic key names</a></li><li value="14"><a href="#row-14">Conditional required fields</a></li><li value="15"><a href="#row-15">Tagged alternative layouts</a></li><li value="16"><a href="#row-16">Combine object requirements</a></li><li value="17"><a href="#row-17">Mutually exclusive credentials</a></li><li value="18"><a href="#row-18">Pattern plus string length</a></li><li value="19"><a href="#row-19">Finite matching markers</a></li><li value="20"><a href="#row-20">Regular lookahead constraint</a></li><li value="21"><a href="#row-21">Enums constants and nullable values</a></li><li value="23"><a href="#row-23">Array length including empty</a></li><li value="24"><a href="#row-24">Heterogeneous tuples</a></li><li value="25"><a href="#row-25">Unique array values</a></li><li value="26"><a href="#row-26">Matching array item counts</a></li><li value="27"><a href="#row-27">Close a reused tuple</a></li><li value="28"><a href="#row-28">Local recursive references</a></li><li value="29"><a href="#row-29">Bundled URI references</a></li><li value="30"><a href="#row-30">Dynamic recursive references</a></li></ol></nav><section id="row-1"><h2>Row 1 · Declared required keys</h2><p>An object must have a string id and no extra fields.</p><h3>Schema</h3><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;id&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>{
+  &quot;id&quot;: &quot;a&quot;
+}</pre></div><div><h3>Invalid instance</h3><pre>{}</pre></div></div><p><strong>XGrammar:</strong> ✓ · <strong>llguidance:</strong> ✓ · <strong>JSONformer:</strong> ✓</p><p>S. Fixed keys; no optional fields.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L3345">X source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/parser/src/json/compiler.rs#L399">L source</a> &nbsp; <a href="https://github.com/1rgs/jsonformer/blob/bfad031876ace84ec0a7853718a1c0828ea1653a/jsonformer/main.py#L137">J source</a> &nbsp; </p></section><section id="row-2"><h2>Row 2 · Optional field omission</h2><p>Keep id, but allow note to be omitted.</p><h3>Schema</h3><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;note&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;id&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>{
+  &quot;id&quot;: &quot;a&quot;
+}</pre></div><div><h3>Invalid instance</h3><pre>{
+  &quot;note&quot;: &quot;n&quot;
+}</pre></div></div><p><strong>XGrammar:</strong> ✓ · <strong>llguidance:</strong> ✓ · <strong>JSONformer:</strong> ✗</p><p>S. J emits every declared field; cannot choose omission.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L2968">X source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/parser/src/json/compiler.rs#L399">L source</a> &nbsp; <a href="https://github.com/1rgs/jsonformer/blob/bfad031876ace84ec0a7853718a1c0828ea1653a/jsonformer/main.py#L137">J source</a> &nbsp; </p></section><section id="row-3"><h2>Row 3 · Required but undeclared key</h2><p>Require id even though only the extra-key schema defines its type.</p><h3>Schema</h3><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {},
+  &quot;required&quot;: [
+    &quot;id&quot;
+  ],
+  &quot;additionalProperties&quot;: {
+    &quot;type&quot;: &quot;string&quot;
+  }
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>{
+  &quot;id&quot;: &quot;a&quot;
+}</pre></div><div><h3>Invalid instance</h3><pre>{}</pre></div></div><p><strong>XGrammar:</strong> ✗ · <strong>llguidance:</strong> ✓ · <strong>JSONformer:</strong> ✗</p><p>S. X map-only path omits required-name enforcement. J iterates properties only.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L3358">X source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/parser/src/json/compiler.rs#L407">L source</a> &nbsp; </p></section><section id="row-4"><h2>Row 4 · Typed extra keys</h2><p>Allow arbitrary keys, but require string values.</p><h3>Schema</h3><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;additionalProperties&quot;: {
+    &quot;type&quot;: &quot;string&quot;
+  }
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>{
+  &quot;color&quot;: &quot;red&quot;
+}</pre></div><div><h3>Invalid instance</h3><pre>{
+  &quot;color&quot;: 1
+}</pre></div></div><p><strong>XGrammar:</strong> ✓ · <strong>llguidance:</strong> ✓ · <strong>JSONformer:</strong> ✗</p><p>S. J cannot select arbitrary key names. Duplicate names handled separately in 13.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L3358">X source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/parser/src/json/compiler.rs#L399">L source</a> &nbsp; </p></section><section id="row-5"><h2>Row 5 · All key names constrained</h2><p>Every key must be a valid identifier: valid_key passes; bad-key fails.</p><h3>Schema</h3><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;propertyNames&quot;: {
+    &quot;pattern&quot;: &quot;^[A-Za-z_][A-Za-z0-9_]*$&quot;
+  },
+  &quot;additionalProperties&quot;: {
+    &quot;type&quot;: &quot;number&quot;
+  }
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>{
+  &quot;valid_key&quot;: 1
+}</pre></div><div><h3>Invalid instance</h3><pre>{
+  &quot;bad-key&quot;: 1
+}</pre></div></div><p><strong>XGrammar:</strong> Map names checked; named keys can bypass. · <strong>llguidance:</strong> ✗ · <strong>JSONformer:</strong> ✗</p><p>T25 / S. L rejects propertyNames. X coverage is partial.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L3254">X source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/parser/src/json/schema.rs#L603">L source</a> &nbsp; </p></section><section id="row-6"><h2>Row 6 · Pattern keys plus extra keys</h2><p>x_count must be a number; other extra fields must be strings.</p><h3>Schema</h3><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;label&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;patternProperties&quot;: {
+    &quot;^x_&quot;: {
+      &quot;type&quot;: &quot;number&quot;
+    }
+  },
+  &quot;additionalProperties&quot;: {
+    &quot;type&quot;: &quot;string&quot;
+  }
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>{
+  &quot;x_count&quot;: 1,
+  &quot;note&quot;: &quot;ok&quot;
+}</pre></div><div><h3>Invalid instance</h3><pre>{
+  &quot;x_count&quot;: &quot;bad&quot;
+}</pre></div></div><p><strong>XGrammar:</strong> Generic extra branch can bypass matching rule. · <strong>llguidance:</strong> ✓ · <strong>JSONformer:</strong> ✗</p><p>S. Nonmatching keys alone use additionalProperties. X emits alternatives.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L3226">X source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/parser/src/json/schema.rs#L1108">L source</a> &nbsp; </p></section><section id="row-7"><h2>Row 7 · Overlapping key patterns</h2><p>x matches two patterns: its string must be at least two characters AND uppercase.</p><h3>Schema</h3><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;patternProperties&quot;: {
+    &quot;^x&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 2
+    },
+    &quot;x$&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^[A-Z]+$&quot;
+    }
+  },
+  &quot;additionalProperties&quot;: false
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>{
+  &quot;x&quot;: &quot;AB&quot;
+}</pre></div><div><h3>Invalid instance</h3><pre>{
+  &quot;x&quot;: &quot;ab&quot;
+}</pre></div></div><p><strong>XGrammar:</strong> ✗ · <strong>llguidance:</strong> ✗ · <strong>JSONformer:</strong> ✗</p><p>S. X uses alternatives; L rejects overlap. Both rules must apply.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L3282">X source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/parser/src/json/shared_context.rs#L40">L source</a> &nbsp; </p></section><section id="row-8"><h2>Row 8 · Named key also matches pattern</h2><p>code must satisfy its named-field rule AND its matching uppercase pattern.</p><h3>Schema</h3><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;code&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 2
+    }
+  },
+  &quot;patternProperties&quot;: {
+    &quot;^code$&quot;: {
+      &quot;pattern&quot;: &quot;^[A-Z]+$&quot;
+    }
+  },
+  &quot;additionalProperties&quot;: false
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>{
+  &quot;code&quot;: &quot;AB&quot;
+}</pre></div><div><h3>Invalid instance</h3><pre>{
+  &quot;code&quot;: &quot;ab&quot;
+}</pre></div></div><p><strong>XGrammar:</strong> ✗ · <strong>llguidance:</strong> ✓ · <strong>JSONformer:</strong> ✗</p><p>S. X named field bypasses pattern rule; L pre-intersects.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L3218">X source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/parser/src/json/schema.rs#L1110">L source</a> &nbsp; </p></section><section id="row-9"><h2>Row 9 · Property count with optional fields</h2><p>Choose exactly two of a, b and c.</p><h3>Schema</h3><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;a&quot;: {
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;b&quot;: {
+      &quot;type&quot;: &quot;number&quot;
+    },
+    &quot;c&quot;: {
+      &quot;type&quot;: &quot;number&quot;
+    }
+  },
+  &quot;additionalProperties&quot;: false,
+  &quot;minProperties&quot;: 2,
+  &quot;maxProperties&quot;: 2
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>{
+  &quot;a&quot;: 1,
+  &quot;b&quot;: 2
+}</pre></div><div><h3>Invalid instance</h3><pre>{
+  &quot;a&quot;: 1
+}</pre></div></div><p><strong>XGrammar:</strong> ✓ · <strong>llguidance:</strong> Restricted; general optional-field case rejected. · <strong>JSONformer:</strong> ✗</p><p>S. L has special 0/1 cases. J ignores schema property counts.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L3100">X source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/parser/src/json/compiler.rs#L457">L source</a> &nbsp; </p></section><section id="row-10"><h2>Row 10 · Presence dependencies</h2><p>If profile is present, source must also be present.</p><h3>Schema</h3><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;dependentRequired&quot;: {
+    &quot;profile&quot;: [
+      &quot;source&quot;
+    ]
+  }
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>{
+  &quot;profile&quot;: &quot;hd&quot;,
+  &quot;source&quot;: &quot;movie.mp4&quot;
+}</pre></div><div><h3>Invalid instance</h3><pre>{
+  &quot;profile&quot;: &quot;hd&quot;
+}</pre></div></div><p><strong>XGrammar:</strong> ✗ · <strong>llguidance:</strong> ✗ · <strong>JSONformer:</strong> ✗</p><p>S; T42 has legacy equivalent. dependentSchemas also unsupported in X/L.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L803">X source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/parser/src/json/schema.rs#L603">L source</a> &nbsp; </p></section><section id="row-11"><h2>Row 11 · Close an extended object</h2><p>Extend a reusable id object with label, then reject all other keys.</p><h3>Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;base&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;id&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;id&quot;
+      ]
+    }
+  },
+  &quot;$ref&quot;: &quot;#/$defs/base&quot;,
+  &quot;properties&quot;: {
+    &quot;label&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;unevaluatedProperties&quot;: false
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>{
+  &quot;id&quot;: &quot;a&quot;,
+  &quot;label&quot;: &quot;A&quot;
+}</pre></div><div><h3>Invalid instance</h3><pre>{
+  &quot;id&quot;: &quot;a&quot;,
+  &quot;extra&quot;: 1
+}</pre></div></div><p><strong>XGrammar:</strong> Partial keyword handling; not this composed closure. · <strong>llguidance:</strong> ✗ · <strong>JSONformer:</strong> ✗</p><p>S. L rejects unevaluatedProperties. X does not track evaluation across applicators.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L808">X source</a> &nbsp; <a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L1382">X closure source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/parser/src/json/schema.rs#L603">L source</a> &nbsp; </p></section><section id="row-12"><h2>Row 12 · Any key order with required identity</h2><p>Accept name then id as well as id then name, without losing required keys.</p><h3>Schema</h3><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;id&quot;: true,
+    &quot;name&quot;: true
+  },
+  &quot;required&quot;: [
+    &quot;id&quot;,
+    &quot;name&quot;
+  ],
+  &quot;additionalProperties&quot;: false
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>{
+  &quot;name&quot;: &quot;N&quot;,
+  &quot;id&quot;: &quot;a&quot;
+}</pre></div><div><h3>Invalid instance</h3><pre>{
+  &quot;name&quot;: &quot;N&quot;
+}</pre></div></div><p><strong>XGrammar:</strong> Ordered by default; any_order loses identity checks. · <strong>llguidance:</strong> ✗ · <strong>JSONformer:</strong> ✗</p><p>S / replay. Serialization coverage, not an extra schema assertion. Canonical order is valid.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L2833">X source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/docs/json_schema.md#property-order">L order source</a> &nbsp; </p></section><section id="row-13"><h2>Row 13 · Unique dynamic key names</h2><p>Allow a dynamic map, but reject repeated object key names.</p><h3>Schema</h3><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;additionalProperties&quot;: {
+    &quot;type&quot;: &quot;string&quot;
+  }
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>{
+  &quot;a&quot;: &quot;1&quot;,
+  &quot;b&quot;: &quot;2&quot;
+}</pre></div><div><h3>Invalid instance</h3><pre>{&quot;a&quot;:&quot;1&quot;,&quot;a&quot;:&quot;2&quot;}</pre></div></div><p><strong>XGrammar:</strong> ✗ · <strong>llguidance:</strong> ✗ · <strong>JSONformer:</strong> Fixed names unique; dynamic maps absent.</p><p>T / S. I violates our duplicate-rejecting serialization policy.</p><p><a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/docs/json_schema.md#departures-from-json-schema-semantics">L source</a> &nbsp; </p></section><section id="row-14"><h2>Row 14 · Conditional required fields</h2><p>An active record must include a nonempty publications array.</p><h3>Schema</h3><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;if&quot;: {
+    &quot;properties&quot;: {
+      &quot;status&quot;: {
+        &quot;const&quot;: &quot;active&quot;
+      }
+    },
+    &quot;required&quot;: [
+      &quot;status&quot;
+    ]
+  },
+  &quot;then&quot;: {
+    &quot;required&quot;: [
+      &quot;publications&quot;
+    ],
+    &quot;properties&quot;: {
+      &quot;publications&quot;: {
+        &quot;type&quot;: &quot;array&quot;,
+        &quot;minItems&quot;: 1
+      }
+    }
+  }
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>{
+  &quot;status&quot;: &quot;active&quot;,
+  &quot;publications&quot;: [
+    &quot;patent:x&quot;
+  ]
+}</pre></div><div><h3>Invalid instance</h3><pre>{
+  &quot;status&quot;: &quot;active&quot;
+}</pre></div></div><p><strong>XGrammar:</strong> ✗ · <strong>llguidance:</strong> ✗ · <strong>JSONformer:</strong> ✗</p><p>T39 / T44. X ignores conditions; L rejects. Example isolates active-status rule.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L803">X source</a> &nbsp; </p></section><section id="row-15"><h2>Row 15 · Tagged alternative layouts</h2><p>A required tag selects a circle layout or a text-label layout.</p><h3>Schema</h3><pre>{
+  &quot;oneOf&quot;: [
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;kind&quot;: {
+          &quot;const&quot;: &quot;circle&quot;
+        },
+        &quot;radius&quot;: {
+          &quot;type&quot;: &quot;number&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;kind&quot;,
+        &quot;radius&quot;
+      ]
+    },
+    {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;kind&quot;: {
+          &quot;const&quot;: &quot;label&quot;
+        },
+        &quot;text&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;kind&quot;,
+        &quot;text&quot;
+      ]
+    }
+  ]
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>{
+  &quot;kind&quot;: &quot;circle&quot;,
+  &quot;radius&quot;: 2
+}</pre></div><div><h3>Invalid instance</h3><pre>{
+  &quot;kind&quot;: &quot;circle&quot;,
+  &quot;text&quot;: &quot;hi&quot;
+}</pre></div></div><p><strong>XGrammar:</strong> ✓ · <strong>llguidance:</strong> ✓ · <strong>JSONformer:</strong> ✗</p><p>S / T35. ✓ only for the explicit required-tag normal form; broader oneOf support is partial.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L1549">X source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/parser/src/json/schema.rs#L231">L source</a> &nbsp; </p></section><section id="row-16"><h2>Row 16 · Combine object requirements</h2><p>Combine reusable object requirements with allOf.</p><h3>Schema</h3><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;allOf&quot;: [
+    {
+      &quot;properties&quot;: {
+        &quot;name&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;name&quot;
+      ]
+    },
+    {
+      &quot;properties&quot;: {
+        &quot;age&quot;: {
+          &quot;type&quot;: &quot;number&quot;,
+          &quot;minimum&quot;: 0
+        }
+      },
+      &quot;required&quot;: [
+        &quot;age&quot;
+      ]
+    }
+  ]
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>{
+  &quot;name&quot;: &quot;Alice&quot;,
+  &quot;age&quot;: 30
+}</pre></div><div><h3>Invalid instance</h3><pre>{
+  &quot;name&quot;: &quot;Alice&quot;
+}</pre></div></div><p><strong>XGrammar:</strong> ✗ · <strong>llguidance:</strong> Compatible intersections supported; general limits. · <strong>JSONformer:</strong> ✗</p><p>T36 / S. X multi-branch allOf becomes unconstrained JSON.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L3506">X source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/docs/json_schema.md">L source</a> &nbsp; </p></section><section id="row-17"><h2>Row 17 · Mutually exclusive credentials</h2><p>Allow password or token, but never both together.</p><h3>Schema</h3><pre>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;password&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;token&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  },
+  &quot;not&quot;: {
+    &quot;required&quot;: [
+      &quot;password&quot;,
+      &quot;token&quot;
+    ]
+  }
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>{
+  &quot;token&quot;: &quot;abc&quot;
+}</pre></div><div><h3>Invalid instance</h3><pre>{
+  &quot;password&quot;: &quot;pw&quot;,
+  &quot;token&quot;: &quot;abc&quot;
+}</pre></div></div><p><strong>XGrammar:</strong> ✗ · <strong>llguidance:</strong> ✗ · <strong>JSONformer:</strong> ✗</p><p>S. Practical use of not: prohibit simultaneous fields.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L803">X source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/parser/src/json/schema.rs#L603">L source</a> &nbsp; </p></section><section id="row-18"><h2>Row 18 · Pattern plus string length</h2><p>An organization code must contain digits and have exactly nine characters.</p><h3>Schema</h3><pre>{
+  &quot;type&quot;: &quot;string&quot;,
+  &quot;pattern&quot;: &quot;^[0-9]+$&quot;,
+  &quot;minLength&quot;: 9,
+  &quot;maxLength&quot;: 9
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>&quot;123456789&quot;</pre></div><div><h3>Invalid instance</h3><pre>&quot;1234567890&quot;</pre></div></div><p><strong>XGrammar:</strong> ✗ · <strong>llguidance:</strong> ✓ · <strong>JSONformer:</strong> ✗</p><p>T12 / T25. X drops length bounds in pattern branch.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L1162">X source</a> &nbsp; </p></section><section id="row-19"><h2>Row 19 · Finite matching markers</h2><p>The closing marker must equal the opening marker, chosen from s or i.</p><h3>Schema</h3><pre>{
+  &quot;type&quot;: &quot;string&quot;,
+  &quot;pattern&quot;: &quot;^%(s|i)%.+%\\1%$&quot;
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>&quot;%s%temperature%s%&quot;</pre></div><div><h3>Invalid instance</h3><pre>&quot;%s%temperature%i%&quot;</pre></div></div><p><strong>XGrammar:</strong> Original rejected; finite expansion compiled. · <strong>llguidance:</strong> ✗ · <strong>JSONformer:</strong> ✗</p><p>T38 X; S L regex backend has no backreferences. Only finite-marker case retained.</p><p><a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/parser/src/json/schema.rs#L974">L regex source</a> &nbsp; </p></section><section id="row-20"><h2>Row 20 · Regular lookahead constraint</h2><p>Allow letters only and require at least one uppercase letter.</p><h3>Schema</h3><pre>{
+  &quot;type&quot;: &quot;string&quot;,
+  &quot;pattern&quot;: &quot;^(?=.*[A-Z])[A-Za-z]+$&quot;
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>&quot;Alice&quot;</pre></div><div><h3>Invalid instance</h3><pre>&quot;alice&quot;</pre></div></div><p><strong>XGrammar:</strong> ✗ · <strong>llguidance:</strong> ✗ · <strong>JSONformer:</strong> ✗</p><p>S. X rejects lookahead / lookbehind; L excludes lookarounds.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/regex_converter.cc#L271">X source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/docs/json_schema.md#L46">L source</a> &nbsp; </p></section><section id="row-21"><h2>Row 21 · Enums constants and nullable values</h2><p>Allow only pending, ready or null.</p><h3>Schema</h3><pre>{
+  &quot;type&quot;: [
+    &quot;string&quot;,
+    &quot;null&quot;
+  ],
+  &quot;enum&quot;: [
+    &quot;pending&quot;,
+    &quot;ready&quot;,
+    null
+  ]
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>null</pre></div><div><h3>Invalid instance</h3><pre>&quot;other&quot;</pre></div></div><p><strong>XGrammar:</strong> ✓ · <strong>llguidance:</strong> ✓ · <strong>JSONformer:</strong> ✗</p><p>S. X/L support scalar enum, const, null. J ignores enum/const and lacks null/type arrays.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L808">X source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/parser/src/json/schema.rs#L15">L source</a> &nbsp; <a href="https://github.com/1rgs/jsonformer/blob/bfad031876ace84ec0a7853718a1c0828ea1653a/jsonformer/main.py#L145">J source</a> &nbsp; </p></section><section id="row-23"><h2>Row 23 · Array length including empty</h2><p>Allow zero to two strings, including an empty array.</p><h3>Schema</h3><pre>{
+  &quot;type&quot;: &quot;array&quot;,
+  &quot;items&quot;: {
+    &quot;type&quot;: &quot;string&quot;
+  },
+  &quot;minItems&quot;: 0,
+  &quot;maxItems&quot;: 2
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>[]</pre></div><div><h3>Invalid instance</h3><pre>[
+  &quot;a&quot;,
+  &quot;b&quot;,
+  &quot;c&quot;
+]</pre></div></div><p><strong>XGrammar:</strong> ✓ · <strong>llguidance:</strong> ✓ · <strong>JSONformer:</strong> ✗</p><p>S. J makes an item before checking stop; max_array_length is not maxItems.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L1238">X source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/parser/src/json/schema.rs#L1025">L source</a> &nbsp; <a href="https://github.com/1rgs/jsonformer/blob/bfad031876ace84ec0a7853718a1c0828ea1653a/jsonformer/main.py#L179">J source</a> &nbsp; </p></section><section id="row-24"><h2>Row 24 · Heterogeneous tuples</h2><p>Require a two-position tuple with different value types.</p><h3>Schema</h3><pre>{
+  &quot;type&quot;: &quot;array&quot;,
+  &quot;prefixItems&quot;: [
+    {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    {
+      &quot;type&quot;: &quot;number&quot;
+    }
+  ],
+  &quot;items&quot;: false,
+  &quot;minItems&quot;: 2
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>[
+  &quot;score&quot;,
+  1
+]</pre></div><div><h3>Invalid instance</h3><pre>[
+  &quot;score&quot;,
+  &quot;one&quot;
+]</pre></div></div><p><strong>XGrammar:</strong> ✓ · <strong>llguidance:</strong> ✓ · <strong>JSONformer:</strong> ✗</p><p>S. J has one homogeneous items schema; no prefixItems.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L1180">X source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/parser/src/json/schema.rs#L1025">L source</a> &nbsp; <a href="https://github.com/1rgs/jsonformer/blob/bfad031876ace84ec0a7853718a1c0828ea1653a/jsonformer/main.py#L165">J source</a> &nbsp; </p></section><section id="row-25"><h2>Row 25 · Unique array values</h2><p>Reject repeated array values, such as [&quot;red&quot;,&quot;red&quot;].</p><h3>Schema</h3><pre>{
+  &quot;type&quot;: &quot;array&quot;,
+  &quot;items&quot;: {
+    &quot;type&quot;: &quot;string&quot;
+  },
+  &quot;uniqueItems&quot;: true
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>[
+  &quot;red&quot;,
+  &quot;blue&quot;
+]</pre></div><div><h3>Invalid instance</h3><pre>[
+  &quot;red&quot;,
+  &quot;red&quot;
+]</pre></div></div><p><strong>XGrammar:</strong> ✗ · <strong>llguidance:</strong> ✗ · <strong>JSONformer:</strong> ✗</p><p>T37 / T25. X accepts duplicates; L rejects uniqueItems.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L1178">X source</a> &nbsp; </p></section><section id="row-26"><h2>Row 26 · Matching array item counts</h2><p>Require one or two occurrences of admin in a string array.</p><h3>Schema</h3><pre>{
+  &quot;type&quot;: &quot;array&quot;,
+  &quot;items&quot;: {
+    &quot;type&quot;: &quot;string&quot;
+  },
+  &quot;contains&quot;: {
+    &quot;const&quot;: &quot;admin&quot;
+  },
+  &quot;minContains&quot;: 1,
+  &quot;maxContains&quot;: 2
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>[
+  &quot;reader&quot;,
+  &quot;admin&quot;
+]</pre></div><div><h3>Invalid instance</h3><pre>[
+  &quot;reader&quot;,
+  &quot;editor&quot;
+]</pre></div></div><p><strong>XGrammar:</strong> ✗ · <strong>llguidance:</strong> ✗ · <strong>JSONformer:</strong> ✗</p><p>S. X does not enforce matching counts; minContains may merely affect array length.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L1178">X source</a> &nbsp; <a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L1245">X length source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/parser/src/json/schema.rs#L603">L source</a> &nbsp; </p></section><section id="row-27"><h2>Row 27 · Close a reused tuple</h2><p>Reuse a tuple schema and forbid unevaluated trailing items.</p><h3>Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;pair&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;prefixItems&quot;: [
+        {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        {
+          &quot;type&quot;: &quot;number&quot;
+        }
+      ],
+      &quot;minItems&quot;: 2
+    }
+  },
+  &quot;$ref&quot;: &quot;#/$defs/pair&quot;,
+  &quot;unevaluatedItems&quot;: false
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>[
+  &quot;score&quot;,
+  1
+]</pre></div><div><h3>Invalid instance</h3><pre>[
+  &quot;score&quot;,
+  1,
+  2
+]</pre></div></div><p><strong>XGrammar:</strong> Partial local handling; not this ref closure. · <strong>llguidance:</strong> ✗ · <strong>JSONformer:</strong> ✗</p><p>S. L rejects unevaluatedItems. X ref dispatch bypasses sibling closure.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L808">X source</a> &nbsp; <a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L1218">X array source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/parser/src/json/schema.rs#L603">L source</a> &nbsp; </p></section><section id="row-28"><h2>Row 28 · Local recursive references</h2><p>A tree node may contain children of the same schema.</p><h3>Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;node&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;value&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        },
+        &quot;children&quot;: {
+          &quot;type&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;$ref&quot;: &quot;#/$defs/node&quot;
+          }
+        }
+      },
+      &quot;required&quot;: [
+        &quot;value&quot;
+      ]
+    }
+  },
+  &quot;$ref&quot;: &quot;#/$defs/node&quot;
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>{
+  &quot;value&quot;: &quot;root&quot;,
+  &quot;children&quot;: [
+    {
+      &quot;value&quot;: &quot;leaf&quot;
+    }
+  ]
+}</pre></div><div><h3>Invalid instance</h3><pre>{
+  &quot;value&quot;: &quot;root&quot;,
+  &quot;children&quot;: [
+    1
+  ]
+}</pre></div></div><p><strong>XGrammar:</strong> ✓ · <strong>llguidance:</strong> ✓ · <strong>JSONformer:</strong> ✗</p><p>S. Plain #/$defs recursion only. L rejects some cycles involving sibling constraints.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L1480">X source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/parser/src/json/schema.rs#L794">L source</a> &nbsp; <a href="https://github.com/1rgs/jsonformer/blob/bfad031876ace84ec0a7853718a1c0828ea1653a/jsonformer/main.py#L145">J source</a> &nbsp; </p></section><section id="row-29"><h2>Row 29 · Bundled URI references</h2><p>Resolve a bundled Address schema by its URI identifier.</p><h3>Schema</h3><pre>{
+  &quot;$defs&quot;: {
+    &quot;Address&quot;: {
+      &quot;$id&quot;: &quot;https://example.org/Address&quot;,
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;city&quot;: {
+          &quot;type&quot;: &quot;string&quot;
+        }
+      },
+      &quot;required&quot;: [
+        &quot;city&quot;
+      ]
+    }
+  },
+  &quot;$ref&quot;: &quot;https://example.org/Address&quot;
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>{
+  &quot;city&quot;: &quot;Boston&quot;
+}</pre></div><div><h3>Invalid instance</h3><pre>{
+  &quot;city&quot;: 1
+}</pre></div></div><p><strong>XGrammar:</strong> ✗ · <strong>llguidance:</strong> Referencing build supports registry / retriever; no default fetch. · <strong>JSONformer:</strong> ✗</p><p>S. X nonlocal ref falls back to any JSON. Remote retrieval is configuration-dependent in L.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L1500">X source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/parser/src/json/context_ref.rs#L30">L source</a> &nbsp; </p></section><section id="row-30"><h2>Row 30 · Dynamic recursive references</h2><p>Resolve recursive children through a dynamic anchor.</p><h3>Schema</h3><pre>{
+  &quot;$dynamicAnchor&quot;: &quot;node&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;children&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$dynamicRef&quot;: &quot;#node&quot;
+      }
+    }
+  },
+  &quot;additionalProperties&quot;: false
+}</pre><div class="instances"><div><h3>Valid instance</h3><pre>{
+  &quot;children&quot;: []
+}</pre></div><div><h3>Invalid instance</h3><pre>{
+  &quot;children&quot;: [
+    1
+  ]
+}</pre></div></div><p><strong>XGrammar:</strong> ✗ · <strong>llguidance:</strong> ✗ · <strong>JSONformer:</strong> ✗</p><p>S. Extensible recursive-schema mechanism. X ignores dynamicRef; strict L rejects it.</p><p><a href="https://github.com/mlc-ai/xgrammar/blob/97787376faee5ed8466cfad57c99855e4ce2f6aa/cpp/json_schema_converter.cc#L803">X source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/parser/src/json/schema.rs#L15">L source</a> &nbsp; <a href="https://github.com/guidance-ai/llguidance/blob/f0971424ec072d3e4d4196bcc7f31a2f60527df9/parser/src/json/shared_context.rs#L128">L guard source</a> &nbsp; </p></section><script>
+function openExample() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target) target.scrollIntoView({block: 'start'});
+}
+window.addEventListener('load', openExample);
+window.addEventListener('hashchange', openExample);
+</script></html>

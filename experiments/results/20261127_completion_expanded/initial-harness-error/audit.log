@@ -1,0 +1,8 @@
+START expanded72 1 72 D13
+DONE expanded72 D13 {'status': 'compiled'} 1.087
+START expanded72 2 72 benchmark-control-04
+Traceback (most recent call last):
+  File "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/results/20261127_completion_expanded/audit.py", line 63, in <module>
+    row=dict(suite=suite,id=task['id'],benchmark=task['benchmark'],upstream_id=task['upstream_id'],target=task['target_outcome'],schema_sha256=task['schema_sha256'],profile=profile,result=result,compiled=response.get('status')=='compiled',seconds=elapsed,exit_code=exit_code,stdout_sha256=sha(raw_bytes),stdout_bytes=len(raw_bytes),compiler_sha256=META['compiler_sha256'],stderr=err.read_text(),schema_file=str(schema))
+                                                                               ~~~~^^^^^^^^^^^^^^^
+KeyError: 'upstream_id'

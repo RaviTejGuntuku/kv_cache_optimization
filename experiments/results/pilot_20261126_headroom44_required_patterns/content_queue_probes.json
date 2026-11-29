@@ -1,0 +1,124 @@
+{
+  "schema_path": "experiments/specs/20261108__schema_stress_24/schemas/benchmark-stress-26.schema.json",
+  "schema_sha256": "a8f50dae5c6c6db0fdc93da0c971cadf13924d8ae6f554d13fd4c0539fa89726",
+  "method": "Authored instance reachability probes; scripted provider, not model inference",
+  "probes": [
+    {
+      "name": "required_pattern_fields",
+      "instance": {
+        "accounts": {
+          "twitter": [
+            {
+              "consumer_key": "abc",
+              "consumer_secret": "abc",
+              "access_token_key": "abc",
+              "access_token_secret": "abc"
+            }
+          ]
+        },
+        "boards": [
+          {
+            "githubAccount": "",
+            "projectName": "0",
+            "repo": "0/0"
+          }
+        ]
+      },
+      "oracle_valid": true,
+      "result": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 18
+      }
+    },
+    {
+      "name": "extra_key",
+      "instance": {
+        "accounts": {
+          "twitter": [
+            {
+              "consumer_key": "abc",
+              "consumer_secret": "abc",
+              "access_token_key": "abc",
+              "access_token_secret": "abc",
+              "extra": "allowed"
+            }
+          ]
+        },
+        "boards": [
+          {
+            "githubAccount": "",
+            "projectName": "0",
+            "repo": "0/0"
+          }
+        ]
+      },
+      "oracle_valid": true,
+      "result": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 22
+      }
+    },
+    {
+      "name": "missing_required",
+      "instance": {
+        "accounts": {
+          "twitter": [
+            {
+              "consumer_secret": "abc",
+              "access_token_key": "abc",
+              "access_token_secret": "abc",
+              "extra": "allowed"
+            }
+          ]
+        },
+        "boards": [
+          {
+            "githubAccount": "",
+            "projectName": "0",
+            "repo": "0/0"
+          }
+        ]
+      },
+      "oracle_valid": false,
+      "result": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_BACKEND_ERROR",
+        "holes": 5
+      }
+    },
+    {
+      "name": "short_required_value",
+      "instance": {
+        "accounts": {
+          "twitter": [
+            {
+              "consumer_key": "a",
+              "consumer_secret": "abc",
+              "access_token_key": "abc",
+              "access_token_secret": "abc"
+            }
+          ]
+        },
+        "boards": [
+          {
+            "githubAccount": "",
+            "projectName": "0",
+            "repo": "0/0"
+          }
+        ]
+      },
+      "oracle_valid": false,
+      "result": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_OUTPUT_INVALID",
+        "holes": 6
+      }
+    }
+  ]
+}

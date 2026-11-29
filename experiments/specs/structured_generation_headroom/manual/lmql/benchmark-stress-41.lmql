@@ -1,0 +1,219 @@
+import json
+from benchmarking.grammar_headroom.manual_lmql_primitives import json_value, object_tail
+sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+    @lmql.query
+    async def objectvalue(PREFIX, PAIRS, opened=False):
+        '''lmql
+        sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+            "{PREFIX}"
+            P = dict(PAIRS)
+            if not opened:
+                "{{"
+            "[HEAD]" where REGEX(HEAD, P['OBJECT_HEAD'])
+            seen = []
+            while HEAD != '}':
+                seen.append(HEAD)
+                VALUE = json_value(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                "{VALUE}"
+                "[TAIL]" where REGEX(TAIL, P['OBJECT_TAIL'])
+                if TAIL == '}':
+                    break
+                "[HEAD]" where REGEX(HEAD, P['OBJECT_KEY']) and not HEAD in seen
+            return context.prompt[len(PREFIX):]
+        '''
+    @lmql.query
+    async def contexts(PREFIX, PAIRS):
+        '''lmql
+        sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+            "{PREFIX}"
+            P = dict(PAIRS)
+            "[["
+            "[HEAD]" where REGEX(HEAD, P['CONTEXT_HEAD'])
+            while HEAD != ']':
+                if HEAD == '{':
+                    OBJECT = objectvalue(context.prompt, tuple(P.items()), True, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                    "{OBJECT}"
+                else:
+                    "[BODY]" where REGEX(BODY, P['STRING_BODY'])
+                "[TAIL]" where REGEX(TAIL, P['ARRAY_TAIL'])
+                if TAIL == ']':
+                    break
+                "[HEAD]" where REGEX(HEAD, P['CONTEXT_ITEM'])
+            return context.prompt[len(PREFIX):]
+        '''
+    @lmql.query
+    async def types(PREFIX, PAIRS):
+        '''lmql
+        sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+            "{PREFIX}"
+            P = dict(PAIRS)
+            "[HEAD]" where REGEX(HEAD, P['TYPE_HEAD'])
+            if HEAD == '"':
+                "[BODY]" where REGEX(BODY, P['STRING_BODY'])
+            else:
+                "[FIRST]" where REGEX(FIRST, P['STRING_ARRAY_FIRST'])
+                if FIRST != ']':
+                    while True:
+                        "[TAIL]" where REGEX(TAIL, P['ARRAY_TAIL'])
+                        if TAIL == ']':
+                            break
+                        "[STRING]" where REGEX(STRING, P['STRING'])
+            return context.prompt[len(PREFIX):]
+        '''
+    @lmql.query
+    async def subject(PREFIX, PAIRS):
+        '''lmql
+        sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+            "{PREFIX}"
+            P = dict(PAIRS)
+            "[HEAD]" where REGEX(HEAD, P['SUBJECT_HEAD'])
+            if HEAD == '{':
+                OBJECT = objectvalue(context.prompt, tuple(P.items()), True, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                "{OBJECT}"
+            else:
+                "[FIRST]" where REGEX(FIRST, P['OBJECT_ARRAY_FIRST'])
+                if FIRST != ']':
+                    OBJECT = objectvalue(context.prompt, tuple(P.items()), True, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                    "{OBJECT}"
+                    while True:
+                        "[TAIL]" where REGEX(TAIL, P['ARRAY_TAIL'])
+                        if TAIL == ']':
+                            break
+                        OBJECT = objectvalue(context.prompt, tuple(P.items()), model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                        "{OBJECT}"
+            return context.prompt[len(PREFIX):]
+        '''
+    @lmql.query
+    async def issuer(PREFIX, PAIRS):
+        '''lmql
+        sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+            "{PREFIX}"
+            P = dict(PAIRS)
+            "[HEAD]" where REGEX(HEAD, P['ISSUER_HEAD'])
+            if HEAD == '"':
+                "[BODY]" where REGEX(BODY, P['STRING_BODY'])
+            else:
+                '"id":[ID]' where REGEX(ID, P['STRING'])
+                ',"name":[NAME]' where REGEX(NAME, P['STRING'])
+                EXTRAS = object_tail(('id','name'), PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                "{EXTRAS}"
+            return context.prompt[len(PREFIX):]
+        '''
+    @lmql.query
+    async def metadata(PREFIX, PAIRS):
+        '''lmql
+        sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+            "{PREFIX}"
+            P = dict(PAIRS)
+            '{{"proof":{{"type":"OpenAttestationProofMethod","method":[METHOD]' where REGEX(METHOD, P['METHOD'])
+            ',"value":[VALUE]' where REGEX(VALUE, P['STRING'])
+            seen_proof = [',"type":',',"method":',',"value":']
+            while True:
+                "[PROOF_NEXT]" where REGEX(PROOF_NEXT, P['OPTIONAL_KEY']) and (PROOF_NEXT == '}' or not PROOF_NEXT in seen_proof)
+                if PROOF_NEXT == '}':
+                    break
+                proof_key = json.loads(PROOF_NEXT[1:-1])
+                if proof_key == 'revocation':
+                    '{{"type":[REVOCATION_TYPE]' where REGEX(REVOCATION_TYPE, P['REVOCATION'])
+                    seen_revocation = [',"type":']
+                    while True:
+                        "[REVOCATION_NEXT]" where REGEX(REVOCATION_NEXT, P['OPTIONAL_KEY']) and (REVOCATION_NEXT == '}' or not REVOCATION_NEXT in seen_revocation)
+                        if REVOCATION_NEXT == '}':
+                            break
+                        if json.loads(REVOCATION_NEXT[1:-1]) == 'location':
+                            "[LOCATION]" where REGEX(LOCATION, P['STRING'])
+                        else:
+                            EXTRA = json_value(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                            "{EXTRA}"
+                        seen_revocation.append(REVOCATION_NEXT)
+                else:
+                    EXTRA = json_value(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                    "{EXTRA}"
+                seen_proof.append(PROOF_NEXT)
+            ',"identityProof":{{"type":[TYPE]' where REGEX(TYPE, P['IDENTITY'])
+            ',"identifier":[IDENTIFIER]}}' where REGEX(IDENTIFIER, P['STRING'])
+            seen = [',"proof":',',"identityProof":']
+            while True:
+                "[NEXT]" where REGEX(NEXT, P['OPTIONAL_KEY']) and (NEXT == '}' or not NEXT in seen)
+                if NEXT == '}':
+                    break
+                key = json.loads(NEXT[1:-1])
+                if key == 'template':
+                    '{{"name":[NAME]' where REGEX(NAME, P['STRING'])
+                    ',"type":"EMBEDDED_RENDERER","url":[URL]}}' where REGEX(URL, P['URL'])
+                else:
+                    EXTRA = json_value(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                    "{EXTRA}"
+                seen.append(NEXT)
+            return context.prompt[len(PREFIX):]
+        '''
+    @lmql.query
+    async def attachments(PREFIX, PAIRS):
+        '''lmql
+        sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+            "{PREFIX}"
+            P = dict(PAIRS)
+            "[["
+            "[HEAD]" where REGEX(HEAD, P['OBJECT_ARRAY_FIRST'])
+            if HEAD != ']':
+                while True:
+                    '"fileName":[NAME]' where REGEX(NAME, P['STRING'])
+                    ',"mimeType":[MIME]' where REGEX(MIME, P['STRING'])
+                    ',"data":[DATA]}}' where REGEX(DATA, P['STRING'])
+                    "[TAIL]" where REGEX(TAIL, P['ARRAY_TAIL'])
+                    if TAIL == ']':
+                        break
+                    "{{"
+            return context.prompt[len(PREFIX):]
+        '''
+    "{PREFIX}"
+    '{{"@context":'
+    CONTEXT = contexts(context.prompt, tuple(PATTERNS.items()), model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{CONTEXT}"
+    ',"type":'
+    TYPE = types(context.prompt, tuple(PATTERNS.items()), model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{TYPE}"
+    ',"credentialSubject":'
+    SUBJECT = subject(context.prompt, tuple(PATTERNS.items()), model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{SUBJECT}"
+    ',"issuer":'
+    ISSUER = issuer(context.prompt, tuple(PATTERNS.items()), model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{ISSUER}"
+    ',"issuanceDate":[DATE]' where REGEX(DATE, PATTERNS['STRING'])
+    ',"openAttestationMetadata":'
+    METADATA = metadata(context.prompt, tuple(PATTERNS.items()), model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{METADATA}"
+    seen = [',"@context":',',"type":',',"credentialSubject":',',"issuer":',',"issuanceDate":',',"openAttestationMetadata":']
+    while True:
+        "[NEXT]" where REGEX(NEXT, PATTERNS['OPTIONAL_KEY']) and (NEXT == '}' or not NEXT in seen)
+        if NEXT == '}':
+            break
+        key = json.loads(NEXT[1:-1])
+        if key in ['id','reference','name','expirationDate','issued','validFrom','validUntil']:
+            "[STRING]" where REGEX(STRING, PATTERNS['STRING'])
+        elif key == 'credentialStatus':
+            '{{"id":[ID]' where REGEX(ID, PATTERNS['STRING'])
+            ',"type":[STATUS_TYPE]' where REGEX(STATUS_TYPE, PATTERNS['STRING'])
+            EXTRAS = object_tail(('id','type'), PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+            "{EXTRAS}"
+        elif key == 'attachments':
+            ATTACHMENTS = attachments(context.prompt, tuple(PATTERNS.items()), model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+            "{ATTACHMENTS}"
+        elif key == 'network':
+            '{{"chain":[CHAIN]' where REGEX(CHAIN, PATTERNS['STRING'])
+            seen_network = [',"chain":']
+            while True:
+                "[NETWORK_NEXT]" where REGEX(NETWORK_NEXT, PATTERNS['OPTIONAL_KEY']) and (NETWORK_NEXT == '}' or not NETWORK_NEXT in seen_network)
+                if NETWORK_NEXT == '}':
+                    break
+                if json.loads(NETWORK_NEXT[1:-1]) == 'chainId':
+                    "[CHAINID]" where REGEX(CHAINID, PATTERNS['STRING'])
+                else:
+                    EXTRA = json_value(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                    "{EXTRA}"
+                seen_network.append(NETWORK_NEXT)
+        else:
+            EXTRA = json_value(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+            "{EXTRA}"
+        seen.append(NEXT)
+    return context.prompt[len(PREFIX):]

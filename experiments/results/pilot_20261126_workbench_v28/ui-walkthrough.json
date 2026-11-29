@@ -1,0 +1,87 @@
+{
+  "scope": "Manual browser fixture walkthrough, not learned generation",
+  "initial_answers": [
+    3,
+    1
+  ],
+  "steps": [
+    {
+      "path": "/0",
+      "kind": "CHOICE",
+      "role": "contains_partition",
+      "answer": 1
+    },
+    {
+      "path": "/0/name",
+      "kind": "CHOICE",
+      "answer": 0
+    },
+    {
+      "path": "/0/type",
+      "kind": "VALUE",
+      "answer": "string"
+    },
+    {
+      "path": "/0",
+      "kind": "CHOICE",
+      "role": "additional_field_presence",
+      "answer": 0
+    },
+    {
+      "path": "/1",
+      "kind": "CHOICE",
+      "role": "contains_partition",
+      "answer": 1
+    },
+    {
+      "path": "/1/name",
+      "kind": "CHOICE",
+      "answer": 1
+    },
+    {
+      "path": "/1/type",
+      "kind": "VALUE",
+      "answer": "string"
+    },
+    {
+      "path": "/1",
+      "kind": "CHOICE",
+      "role": "additional_field_presence",
+      "answer": 0
+    },
+    {
+      "path": "/2/name",
+      "kind": "VALUE",
+      "answer": "notes"
+    },
+    {
+      "path": "/2/type",
+      "kind": "VALUE",
+      "answer": "text"
+    },
+    {
+      "path": "/2",
+      "kind": "CHOICE",
+      "role": "additional_field_presence",
+      "answer": 0
+    }
+  ],
+  "result": {
+    "status": "success",
+    "value": [
+      {
+        "name": "institution_id",
+        "type": "string"
+      },
+      {
+        "name": "institution_key",
+        "type": "string"
+      },
+      {
+        "name": "notes",
+        "type": "text"
+      }
+    ],
+    "output_bytes": 117
+  }
+}

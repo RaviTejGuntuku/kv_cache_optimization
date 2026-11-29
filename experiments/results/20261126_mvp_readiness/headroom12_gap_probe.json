@@ -1,0 +1,52 @@
+{
+  "compilation": [
+    {
+      "case": "headroom12_original_fragment",
+      "result": {
+        "status": "error",
+        "code": "UNSUPPORTED_COMBINATION",
+        "path": "#",
+        "message": "oneOf branches lack a proved type, required-tag or closed-key partition"
+      }
+    },
+    {
+      "case": "headroom12_equivalent_presence_fragment",
+      "result": {
+        "status": "compiled"
+      }
+    }
+  ],
+  "instances": [
+    {
+      "value": {},
+      "valid": false
+    },
+    {
+      "value": {
+        "lengde": {}
+      },
+      "valid": true
+    },
+    {
+      "value": {
+        "ubestemtTid": false
+      },
+      "valid": true
+    },
+    {
+      "value": {
+        "lengde": {},
+        "ubestemtTid": false
+      },
+      "valid": false
+    },
+    {
+      "value": {
+        "lengde": {
+          "unknown": 1
+        }
+      },
+      "valid": false
+    }
+  ]
+}

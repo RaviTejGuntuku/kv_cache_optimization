@@ -1,0 +1,1579 @@
+{
+  "version": "targeted-contract-stress-v1",
+  "selection": "Five original conditional tasks plus nine explicitly authored mechanism stress/control tasks. S13 added after the first replay warned that XGrammar ignores length when pattern is present; S14 exercises adversarial completion prefixes. Selected for development, not a representative estimate. Frozen 24-task suite remains unchanged.",
+  "tasks": [
+    {
+      "id": "S01",
+      "name": "eval-255",
+      "schema_origin": "original",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "cave_aisle": {
+            "type": "string"
+          },
+          "affinage_weeks": {
+            "type": "number"
+          },
+          "rind_microlattice": {
+            "type": "boolean"
+          },
+          "culture_lineage": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "cave_aisle",
+          "affinage_weeks"
+        ],
+        "if": {
+          "properties": {
+            "rind_microlattice": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "culture_lineage"
+          ]
+        }
+      },
+      "schema_sha256": "438442f4809f7e190753f93a149a70077b4a89639df7a13ad36eaa9f86183573",
+      "input": {
+        "prompt_or_description": "Extract the required fields from the following text and output a JSON object that exactly conforms to the given JSON Schema. Output only the JSON object, no extra text.\n\nText:\nDuring the latest maturation run the wheel was placed in cave aisle North Passage 3, where it will be monitored closely. The team scheduled an affinage period of 16 weeks to reach the target creaminess and rind development. On the latest check the rind exhibited a clear microlattice structure, so rind_microlattice is true for this batch. Because that microlattice formation is associated with the specific starter culture, the lab recorded the culture_lineage as \"Lactococcus lactis subsp. cremoris - Alpine strain CL-17\". Standard temperature and humidity profiles were maintained throughout, and the batch was logged into inventory under the designated aisle.\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"cave_aisle\": {\n      \"type\": \"string\"\n    },\n    \"affinage_weeks\": {\n      \"type\": \"number\"\n    },\n    \"rind_microlattice\": {\n      \"type\": \"boolean\"\n    },\n    \"culture_lineage\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"cave_aisle\",\n    \"affinage_weeks\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"rind_microlattice\": {\n        \"const\": true\n      }\n    }\n  },\n  \"then\": {\n    \"required\": [\n      \"culture_lineage\"\n    ]\n  }\n}\n\nPlease produce the JSON now."
+      },
+      "reference": {
+        "cave_aisle": "North Passage 3",
+        "affinage_weeks": 16,
+        "rind_microlattice": true,
+        "culture_lineage": "Lactococcus lactis subsp. cremoris - Alpine strain CL-17"
+      },
+      "probes": [
+        {
+          "label": "unchanged upstream reference",
+          "instance": {
+            "cave_aisle": "North Passage 3",
+            "affinage_weeks": 16,
+            "rind_microlattice": true,
+            "culture_lineage": "Lactococcus lactis subsp. cremoris - Alpine strain CL-17"
+          },
+          "expected_valid": true
+        },
+        {
+          "label": "controller None; consequences False",
+          "instance": {
+            "cave_aisle": "North Passage 3",
+            "affinage_weeks": 16
+          },
+          "expected_valid": false
+        },
+        {
+          "label": "controller None; consequences True",
+          "instance": {
+            "cave_aisle": "North Passage 3",
+            "affinage_weeks": 16,
+            "culture_lineage": "Lactococcus lactis subsp. cremoris - Alpine strain CL-17"
+          },
+          "expected_valid": true
+        },
+        {
+          "label": "controller False; consequences False",
+          "instance": {
+            "cave_aisle": "North Passage 3",
+            "affinage_weeks": 16,
+            "rind_microlattice": false
+          },
+          "expected_valid": true
+        },
+        {
+          "label": "controller False; consequences True",
+          "instance": {
+            "cave_aisle": "North Passage 3",
+            "affinage_weeks": 16,
+            "rind_microlattice": false,
+            "culture_lineage": "Lactococcus lactis subsp. cremoris - Alpine strain CL-17"
+          },
+          "expected_valid": true
+        },
+        {
+          "label": "controller True; consequences False",
+          "instance": {
+            "cave_aisle": "North Passage 3",
+            "affinage_weeks": 16,
+            "rind_microlattice": true
+          },
+          "expected_valid": false
+        },
+        {
+          "label": "controller True; consequences True",
+          "instance": {
+            "cave_aisle": "North Passage 3",
+            "affinage_weeks": 16,
+            "rind_microlattice": true,
+            "culture_lineage": "Lactococcus lactis subsp. cremoris - Alpine strain CL-17"
+          },
+          "expected_valid": true
+        }
+      ],
+      "target_outcome": "valid_task_completion",
+      "input_sha256": "13809b5587ae8888eeb6d0a1c902c2642056aa52891eb358a51f3d85dc630356",
+      "upstream_record": {
+        "id": "eval-255",
+        "category": "conditional",
+        "difficulty": 1,
+        "style": "extraction",
+        "domain": "synthetic_novel",
+        "prompt": "Extract the required fields from the following text and output a JSON object that exactly conforms to the given JSON Schema. Output only the JSON object, no extra text.\n\nText:\nDuring the latest maturation run the wheel was placed in cave aisle North Passage 3, where it will be monitored closely. The team scheduled an affinage period of 16 weeks to reach the target creaminess and rind development. On the latest check the rind exhibited a clear microlattice structure, so rind_microlattice is true for this batch. Because that microlattice formation is associated with the specific starter culture, the lab recorded the culture_lineage as \"Lactococcus lactis subsp. cremoris - Alpine strain CL-17\". Standard temperature and humidity profiles were maintained throughout, and the batch was logged into inventory under the designated aisle.\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"cave_aisle\": {\n      \"type\": \"string\"\n    },\n    \"affinage_weeks\": {\n      \"type\": \"number\"\n    },\n    \"rind_microlattice\": {\n      \"type\": \"boolean\"\n    },\n    \"culture_lineage\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"cave_aisle\",\n    \"affinage_weeks\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"rind_microlattice\": {\n        \"const\": true\n      }\n    }\n  },\n  \"then\": {\n    \"required\": [\n      \"culture_lineage\"\n    ]\n  }\n}\n\nPlease produce the JSON now.",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "cave_aisle": {
+              "type": "string"
+            },
+            "affinage_weeks": {
+              "type": "number"
+            },
+            "rind_microlattice": {
+              "type": "boolean"
+            },
+            "culture_lineage": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "cave_aisle",
+            "affinage_weeks"
+          ],
+          "if": {
+            "properties": {
+              "rind_microlattice": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "culture_lineage"
+            ]
+          }
+        },
+        "reference_output": {
+          "cave_aisle": "North Passage 3",
+          "affinage_weeks": 16,
+          "rind_microlattice": true,
+          "culture_lineage": "Lactococcus lactis subsp. cremoris - Alpine strain CL-17"
+        },
+        "source": "synthetic_novel"
+      },
+      "upstream_record_sha256": "8e6221e5d0b84e8959712413844759a3c557b64b7c36dda3b7d8fbb1a5dfc421",
+      "upstream_id": "eval-255",
+      "benchmark": "mdonigian"
+    },
+    {
+      "id": "S02",
+      "name": "eval-257",
+      "schema_origin": "original",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "freshwater_influence": {
+            "type": "boolean"
+          },
+          "turbidity_ntu": {
+            "type": "number"
+          },
+          "sedimentation_rate": {
+            "type": "number"
+          },
+          "salinity_psu": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "freshwater_influence",
+          "sedimentation_rate"
+        ],
+        "if": {
+          "properties": {
+            "freshwater_influence": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "turbidity_ntu"
+          ]
+        },
+        "else": {
+          "required": [
+            "salinity_psu"
+          ]
+        }
+      },
+      "schema_sha256": "975022910444faf94449059c4b90880ebaa5cfa8e95d144a06552f76b84ae776",
+      "input": {
+        "prompt_or_description": "Here is a JSON Schema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"freshwater_influence\": {\n      \"type\": \"boolean\"\n    },\n    \"turbidity_ntu\": {\n      \"type\": \"number\"\n    },\n    \"sedimentation_rate\": {\n      \"type\": \"number\"\n    },\n    \"salinity_psu\": {\n      \"type\": \"number\"\n    }\n  },\n  \"required\": [\n    \"freshwater_influence\",\n    \"sedimentation_rate\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"freshwater_influence\": {\n        \"const\": true\n      }\n    }\n  },\n  \"then\": {\n    \"required\": [\n      \"turbidity_ntu\"\n    ]\n  },\n  \"else\": {\n    \"required\": [\n      \"salinity_psu\"\n    ]\n  }\n}\n\nProduce a single JSON object that conforms to the above schema. Only output the JSON object and nothing else."
+      },
+      "reference": {
+        "freshwater_influence": true,
+        "turbidity_ntu": 12.5,
+        "sedimentation_rate": 0.8
+      },
+      "probes": [
+        {
+          "label": "unchanged upstream reference",
+          "instance": {
+            "freshwater_influence": true,
+            "turbidity_ntu": 12.5,
+            "sedimentation_rate": 0.8
+          },
+          "expected_valid": true
+        },
+        {
+          "label": "controller None; consequences False",
+          "instance": {
+            "sedimentation_rate": 0.8
+          },
+          "expected_valid": false
+        },
+        {
+          "label": "controller None; consequences True",
+          "instance": {
+            "sedimentation_rate": 0.8,
+            "turbidity_ntu": 12.5,
+            "salinity_psu": 1
+          },
+          "expected_valid": false
+        },
+        {
+          "label": "controller False; consequences False",
+          "instance": {
+            "sedimentation_rate": 0.8,
+            "freshwater_influence": false
+          },
+          "expected_valid": false
+        },
+        {
+          "label": "controller False; consequences True",
+          "instance": {
+            "sedimentation_rate": 0.8,
+            "freshwater_influence": false,
+            "turbidity_ntu": 12.5,
+            "salinity_psu": 1
+          },
+          "expected_valid": true
+        },
+        {
+          "label": "controller True; consequences False",
+          "instance": {
+            "sedimentation_rate": 0.8,
+            "freshwater_influence": true
+          },
+          "expected_valid": false
+        },
+        {
+          "label": "controller True; consequences True",
+          "instance": {
+            "sedimentation_rate": 0.8,
+            "freshwater_influence": true,
+            "turbidity_ntu": 12.5,
+            "salinity_psu": 1
+          },
+          "expected_valid": true
+        }
+      ],
+      "target_outcome": "valid_task_completion",
+      "input_sha256": "265fac124847a14aa7043764372168d1710475070438c170b4909453e0172616",
+      "upstream_record": {
+        "id": "eval-257",
+        "category": "conditional",
+        "difficulty": 1,
+        "style": "direct",
+        "domain": "synthetic_novel",
+        "prompt": "Here is a JSON Schema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"freshwater_influence\": {\n      \"type\": \"boolean\"\n    },\n    \"turbidity_ntu\": {\n      \"type\": \"number\"\n    },\n    \"sedimentation_rate\": {\n      \"type\": \"number\"\n    },\n    \"salinity_psu\": {\n      \"type\": \"number\"\n    }\n  },\n  \"required\": [\n    \"freshwater_influence\",\n    \"sedimentation_rate\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"freshwater_influence\": {\n        \"const\": true\n      }\n    }\n  },\n  \"then\": {\n    \"required\": [\n      \"turbidity_ntu\"\n    ]\n  },\n  \"else\": {\n    \"required\": [\n      \"salinity_psu\"\n    ]\n  }\n}\n\nProduce a single JSON object that conforms to the above schema. Only output the JSON object and nothing else.",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "freshwater_influence": {
+              "type": "boolean"
+            },
+            "turbidity_ntu": {
+              "type": "number"
+            },
+            "sedimentation_rate": {
+              "type": "number"
+            },
+            "salinity_psu": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "freshwater_influence",
+            "sedimentation_rate"
+          ],
+          "if": {
+            "properties": {
+              "freshwater_influence": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "turbidity_ntu"
+            ]
+          },
+          "else": {
+            "required": [
+              "salinity_psu"
+            ]
+          }
+        },
+        "reference_output": {
+          "freshwater_influence": true,
+          "turbidity_ntu": 12.5,
+          "sedimentation_rate": 0.8
+        },
+        "source": "synthetic_novel"
+      },
+      "upstream_record_sha256": "f79a9e7799a63d27f727e5ea6258980aa3c6dbd0172f24b496167661cc657ed9",
+      "upstream_id": "eval-257",
+      "benchmark": "mdonigian"
+    },
+    {
+      "id": "S03",
+      "name": "eval-258",
+      "schema_origin": "original",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "callsign_prefix": {
+            "type": "string"
+          },
+          "max_penetration_m": {
+            "type": "number"
+          },
+          "siltation_visibility_m": {
+            "type": "number"
+          },
+          "decompression_stop": {
+            "type": "boolean"
+          },
+          "stop_duration_min": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "callsign_prefix",
+          "max_penetration_m"
+        ],
+        "if": {
+          "properties": {
+            "decompression_stop": {
+              "const": true
+            }
+          },
+          "required": [
+            "decompression_stop"
+          ]
+        },
+        "then": {
+          "required": [
+            "stop_duration_min"
+          ]
+        }
+      },
+      "schema_sha256": "9424b3628269f5c188f902d3a96ce63a587b4498364dccaa522bf8b44f0411e8",
+      "input": {
+        "prompt_or_description": "Role: You are the expedition logkeeper for the Karst Research Cave Diving Team. Task: create a single dive record as a JSON object that exactly validates against the provided JSON Schema below. Use the specific dive data given after the schema. Produce only the JSON object (no commentary, no markdown, no extra fields).\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"callsign_prefix\": {\n      \"type\": \"string\"\n    },\n    \"max_penetration_m\": {\n      \"type\": \"number\"\n    },\n    \"siltation_visibility_m\": {\n      \"type\": \"number\"\n    },\n    \"decompression_stop\": {\n      \"type\": \"boolean\"\n    },\n    \"stop_duration_min\": {\n      \"type\": \"number\"\n    }\n  },\n  \"required\": [\n    \"callsign_prefix\",\n    \"max_penetration_m\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"decompression_stop\": {\n        \"const\": true\n      }\n    },\n    \"required\": [\n      \"decompression_stop\"\n    ]\n  },\n  \"then\": {\n    \"required\": [\n      \"stop_duration_min\"\n    ]\n  }\n}\n\nDive data to record:\n- callsign_prefix: \"CAVE-A\"\n- max_penetration_m: 320.5\n- siltation_visibility_m: 0.8\n- decompression_stop: true\n- stop_duration_min: 18\n\nReturn only the JSON object that conforms to the schema and encodes the dive data above."
+      },
+      "reference": {
+        "callsign_prefix": "CAVE-A",
+        "max_penetration_m": 320.5,
+        "siltation_visibility_m": 0.8,
+        "decompression_stop": true,
+        "stop_duration_min": 18
+      },
+      "probes": [
+        {
+          "label": "unchanged upstream reference",
+          "instance": {
+            "callsign_prefix": "CAVE-A",
+            "max_penetration_m": 320.5,
+            "siltation_visibility_m": 0.8,
+            "decompression_stop": true,
+            "stop_duration_min": 18
+          },
+          "expected_valid": true
+        },
+        {
+          "label": "controller None; consequences False",
+          "instance": {
+            "callsign_prefix": "CAVE-A",
+            "max_penetration_m": 320.5
+          },
+          "expected_valid": true
+        },
+        {
+          "label": "controller None; consequences True",
+          "instance": {
+            "callsign_prefix": "CAVE-A",
+            "max_penetration_m": 320.5,
+            "stop_duration_min": 18
+          },
+          "expected_valid": true
+        },
+        {
+          "label": "controller False; consequences False",
+          "instance": {
+            "callsign_prefix": "CAVE-A",
+            "max_penetration_m": 320.5,
+            "decompression_stop": false
+          },
+          "expected_valid": true
+        },
+        {
+          "label": "controller False; consequences True",
+          "instance": {
+            "callsign_prefix": "CAVE-A",
+            "max_penetration_m": 320.5,
+            "decompression_stop": false,
+            "stop_duration_min": 18
+          },
+          "expected_valid": true
+        },
+        {
+          "label": "controller True; consequences False",
+          "instance": {
+            "callsign_prefix": "CAVE-A",
+            "max_penetration_m": 320.5,
+            "decompression_stop": true
+          },
+          "expected_valid": false
+        },
+        {
+          "label": "controller True; consequences True",
+          "instance": {
+            "callsign_prefix": "CAVE-A",
+            "max_penetration_m": 320.5,
+            "decompression_stop": true,
+            "stop_duration_min": 18
+          },
+          "expected_valid": true
+        }
+      ],
+      "target_outcome": "valid_task_completion",
+      "input_sha256": "38786a3dbe9760070e2c718df1f28307ed3331523254131cd96f0ff56831cee1",
+      "upstream_record": {
+        "id": "eval-258",
+        "category": "conditional",
+        "difficulty": 1,
+        "style": "contextual",
+        "domain": "synthetic_novel",
+        "prompt": "Role: You are the expedition logkeeper for the Karst Research Cave Diving Team. Task: create a single dive record as a JSON object that exactly validates against the provided JSON Schema below. Use the specific dive data given after the schema. Produce only the JSON object (no commentary, no markdown, no extra fields).\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"callsign_prefix\": {\n      \"type\": \"string\"\n    },\n    \"max_penetration_m\": {\n      \"type\": \"number\"\n    },\n    \"siltation_visibility_m\": {\n      \"type\": \"number\"\n    },\n    \"decompression_stop\": {\n      \"type\": \"boolean\"\n    },\n    \"stop_duration_min\": {\n      \"type\": \"number\"\n    }\n  },\n  \"required\": [\n    \"callsign_prefix\",\n    \"max_penetration_m\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"decompression_stop\": {\n        \"const\": true\n      }\n    },\n    \"required\": [\n      \"decompression_stop\"\n    ]\n  },\n  \"then\": {\n    \"required\": [\n      \"stop_duration_min\"\n    ]\n  }\n}\n\nDive data to record:\n- callsign_prefix: \"CAVE-A\"\n- max_penetration_m: 320.5\n- siltation_visibility_m: 0.8\n- decompression_stop: true\n- stop_duration_min: 18\n\nReturn only the JSON object that conforms to the schema and encodes the dive data above.",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "callsign_prefix": {
+              "type": "string"
+            },
+            "max_penetration_m": {
+              "type": "number"
+            },
+            "siltation_visibility_m": {
+              "type": "number"
+            },
+            "decompression_stop": {
+              "type": "boolean"
+            },
+            "stop_duration_min": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "callsign_prefix",
+            "max_penetration_m"
+          ],
+          "if": {
+            "properties": {
+              "decompression_stop": {
+                "const": true
+              }
+            },
+            "required": [
+              "decompression_stop"
+            ]
+          },
+          "then": {
+            "required": [
+              "stop_duration_min"
+            ]
+          }
+        },
+        "reference_output": {
+          "callsign_prefix": "CAVE-A",
+          "max_penetration_m": 320.5,
+          "siltation_visibility_m": 0.8,
+          "decompression_stop": true,
+          "stop_duration_min": 18
+        },
+        "source": "synthetic_novel"
+      },
+      "upstream_record_sha256": "96c80399763efcedc43ed645a80ed88d5cfa3d13ed9e4178d0ceb9fc6b5da1a7",
+      "upstream_id": "eval-258",
+      "benchmark": "mdonigian"
+    },
+    {
+      "id": "S04",
+      "name": "eval-319",
+      "schema_origin": "original",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "sporocarp_humidity_pct": {
+            "type": "number"
+          },
+          "cap_pigmentation_scale": {
+            "type": "string"
+          },
+          "toxicity_assay_performed": {
+            "type": "boolean"
+          },
+          "assay_result_mg": {
+            "type": "number"
+          },
+          "edibility_notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sporocarp_humidity_pct",
+          "cap_pigmentation_scale"
+        ],
+        "if": {
+          "properties": {
+            "toxicity_assay_performed": {
+              "const": true
+            }
+          },
+          "required": [
+            "toxicity_assay_performed"
+          ]
+        },
+        "then": {
+          "required": [
+            "assay_result_mg"
+          ]
+        },
+        "else": {
+          "required": [
+            "edibility_notes"
+          ]
+        }
+      },
+      "schema_sha256": "7938978ed53ab5e0e87b14ab706f78d9bee32b4674179711140c6f9fdd92f7f3",
+      "input": {
+        "prompt_or_description": "Paragraph:\nDuring a damp August morning survey I measured the surface moisture of several sporocarps after brushing off dew and recorded an average sporocarp humidity of 78.4%. The caps showed a consistent tone across specimens; I rated the dominant cap pigmentation as \"6 - warm cinnamon brown\" on our 1\u201310 field scale. I performed a field toxicity assay on a small tissue sample to check for known toxins, and the assay was positive with a measured concentration of 0.32 mg in the analyzed sample. I noted caution for potential consumption pending further lab confirmation but recorded the quantitative assay value in milligrams for reference.\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"sporocarp_humidity_pct\": {\n      \"type\": \"number\"\n    },\n    \"cap_pigmentation_scale\": {\n      \"type\": \"string\"\n    },\n    \"toxicity_assay_performed\": {\n      \"type\": \"boolean\"\n    },\n    \"assay_result_mg\": {\n      \"type\": \"number\"\n    },\n    \"edibility_notes\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"sporocarp_humidity_pct\",\n    \"cap_pigmentation_scale\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"toxicity_assay_performed\": {\n        \"const\": true\n      }\n    },\n    \"required\": [\n      \"toxicity_assay_performed\"\n    ]\n  },\n  \"then\": {\n    \"required\": [\n      \"assay_result_mg\"\n    ]\n  },\n  \"else\": {\n    \"required\": [\n      \"edibility_notes\"\n    ]\n  }\n}\n\nTask: Extract the information from the paragraph above and produce a single JSON object that exactly conforms to the provided JSON Schema. Use the schema property names as JSON keys. Ensure numbers are numeric types, booleans are true/false, and strings are strings. Output only the JSON object and nothing else."
+      },
+      "reference": {
+        "sporocarp_humidity_pct": 78.4,
+        "cap_pigmentation_scale": "6 - warm cinnamon brown",
+        "toxicity_assay_performed": true,
+        "assay_result_mg": 0.32
+      },
+      "probes": [
+        {
+          "label": "unchanged upstream reference",
+          "instance": {
+            "sporocarp_humidity_pct": 78.4,
+            "cap_pigmentation_scale": "6 - warm cinnamon brown",
+            "toxicity_assay_performed": true,
+            "assay_result_mg": 0.32
+          },
+          "expected_valid": true
+        },
+        {
+          "label": "controller None; consequences False",
+          "instance": {
+            "sporocarp_humidity_pct": 78.4,
+            "cap_pigmentation_scale": "6 - warm cinnamon brown"
+          },
+          "expected_valid": false
+        },
+        {
+          "label": "controller None; consequences True",
+          "instance": {
+            "sporocarp_humidity_pct": 78.4,
+            "cap_pigmentation_scale": "6 - warm cinnamon brown",
+            "assay_result_mg": 0.32,
+            "edibility_notes": "supplied"
+          },
+          "expected_valid": true
+        },
+        {
+          "label": "controller False; consequences False",
+          "instance": {
+            "sporocarp_humidity_pct": 78.4,
+            "cap_pigmentation_scale": "6 - warm cinnamon brown",
+            "toxicity_assay_performed": false
+          },
+          "expected_valid": false
+        },
+        {
+          "label": "controller False; consequences True",
+          "instance": {
+            "sporocarp_humidity_pct": 78.4,
+            "cap_pigmentation_scale": "6 - warm cinnamon brown",
+            "toxicity_assay_performed": false,
+            "assay_result_mg": 0.32,
+            "edibility_notes": "supplied"
+          },
+          "expected_valid": true
+        },
+        {
+          "label": "controller True; consequences False",
+          "instance": {
+            "sporocarp_humidity_pct": 78.4,
+            "cap_pigmentation_scale": "6 - warm cinnamon brown",
+            "toxicity_assay_performed": true
+          },
+          "expected_valid": false
+        },
+        {
+          "label": "controller True; consequences True",
+          "instance": {
+            "sporocarp_humidity_pct": 78.4,
+            "cap_pigmentation_scale": "6 - warm cinnamon brown",
+            "toxicity_assay_performed": true,
+            "assay_result_mg": 0.32,
+            "edibility_notes": "supplied"
+          },
+          "expected_valid": true
+        }
+      ],
+      "target_outcome": "valid_task_completion",
+      "input_sha256": "30459841459dd66de015cad41039ece2d77e0e52819c473b8006161afbf4f5cf",
+      "upstream_record": {
+        "id": "eval-319",
+        "category": "conditional",
+        "difficulty": 1,
+        "style": "extraction",
+        "domain": "synthetic_novel",
+        "prompt": "Paragraph:\nDuring a damp August morning survey I measured the surface moisture of several sporocarps after brushing off dew and recorded an average sporocarp humidity of 78.4%. The caps showed a consistent tone across specimens; I rated the dominant cap pigmentation as \"6 - warm cinnamon brown\" on our 1\u201310 field scale. I performed a field toxicity assay on a small tissue sample to check for known toxins, and the assay was positive with a measured concentration of 0.32 mg in the analyzed sample. I noted caution for potential consumption pending further lab confirmation but recorded the quantitative assay value in milligrams for reference.\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"sporocarp_humidity_pct\": {\n      \"type\": \"number\"\n    },\n    \"cap_pigmentation_scale\": {\n      \"type\": \"string\"\n    },\n    \"toxicity_assay_performed\": {\n      \"type\": \"boolean\"\n    },\n    \"assay_result_mg\": {\n      \"type\": \"number\"\n    },\n    \"edibility_notes\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"sporocarp_humidity_pct\",\n    \"cap_pigmentation_scale\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"toxicity_assay_performed\": {\n        \"const\": true\n      }\n    },\n    \"required\": [\n      \"toxicity_assay_performed\"\n    ]\n  },\n  \"then\": {\n    \"required\": [\n      \"assay_result_mg\"\n    ]\n  },\n  \"else\": {\n    \"required\": [\n      \"edibility_notes\"\n    ]\n  }\n}\n\nTask: Extract the information from the paragraph above and produce a single JSON object that exactly conforms to the provided JSON Schema. Use the schema property names as JSON keys. Ensure numbers are numeric types, booleans are true/false, and strings are strings. Output only the JSON object and nothing else.",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "sporocarp_humidity_pct": {
+              "type": "number"
+            },
+            "cap_pigmentation_scale": {
+              "type": "string"
+            },
+            "toxicity_assay_performed": {
+              "type": "boolean"
+            },
+            "assay_result_mg": {
+              "type": "number"
+            },
+            "edibility_notes": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "sporocarp_humidity_pct",
+            "cap_pigmentation_scale"
+          ],
+          "if": {
+            "properties": {
+              "toxicity_assay_performed": {
+                "const": true
+              }
+            },
+            "required": [
+              "toxicity_assay_performed"
+            ]
+          },
+          "then": {
+            "required": [
+              "assay_result_mg"
+            ]
+          },
+          "else": {
+            "required": [
+              "edibility_notes"
+            ]
+          }
+        },
+        "reference_output": {
+          "sporocarp_humidity_pct": 78.4,
+          "cap_pigmentation_scale": "6 - warm cinnamon brown",
+          "toxicity_assay_performed": true,
+          "assay_result_mg": 0.32
+        },
+        "source": "synthetic_novel"
+      },
+      "upstream_record_sha256": "9cc93309bd34cacf31f265f5b4d24847a6215b9374c5f7db2db531b2c9a1848e",
+      "upstream_id": "eval-319",
+      "benchmark": "mdonigian"
+    },
+    {
+      "id": "S05",
+      "name": "eval-323",
+      "schema_origin": "original",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "spores_observed": {
+            "type": "boolean"
+          },
+          "spore_print_richness": {
+            "type": "string"
+          },
+          "spore_count_estimate": {
+            "type": "number"
+          },
+          "odor_descriptor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "spores_observed"
+        ],
+        "if": {
+          "properties": {
+            "spores_observed": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "spore_count_estimate"
+          ]
+        },
+        "else": {
+          "required": [
+            "odor_descriptor"
+          ]
+        }
+      },
+      "schema_sha256": "e2b9f691b2500c185cc54534a55db623eda17f75ee730ef8cc18bf0a4ec6f51a",
+      "input": {
+        "prompt_or_description": "Role: You are the field data recorder for a community mycology foray. Task: For a single collected specimen, produce a JSON object containing the specimen's spore and odor observations that exactly conforms to the provided JSON Schema below. Return only the JSON object as your output (no explanation, no extra fields). Use the schema to determine which fields are required based on whether spores were observed.\n\nJSON Schema (use this schema exactly to validate the output):\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"spores_observed\": {\n      \"type\": \"boolean\"\n    },\n    \"spore_print_richness\": {\n      \"type\": \"string\"\n    },\n    \"spore_count_estimate\": {\n      \"type\": \"number\"\n    },\n    \"odor_descriptor\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"spores_observed\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"spores_observed\": {\n        \"const\": true\n      }\n    }\n  },\n  \"then\": {\n    \"required\": [\n      \"spore_count_estimate\"\n    ]\n  },\n  \"else\": {\n    \"required\": [\n      \"odor_descriptor\"\n    ]\n  }\n}\n\nContext details to guide the entry: During the lab session you examined a cap scrape under the microscope and confirmed that spores were present. You also made a spore count estimate based on a calibrated hemocytometer-style sweep and graded the visible spore print richness on the collected print. Using only the fields defined in the schema, produce the JSON record for this specimen."
+      },
+      "reference": {
+        "spores_observed": true,
+        "spore_print_richness": "moderate",
+        "spore_count_estimate": 15000
+      },
+      "probes": [
+        {
+          "label": "unchanged upstream reference",
+          "instance": {
+            "spores_observed": true,
+            "spore_print_richness": "moderate",
+            "spore_count_estimate": 15000
+          },
+          "expected_valid": true
+        },
+        {
+          "label": "controller None; consequences False",
+          "instance": {},
+          "expected_valid": false
+        },
+        {
+          "label": "controller None; consequences True",
+          "instance": {
+            "spore_count_estimate": 15000,
+            "odor_descriptor": "supplied"
+          },
+          "expected_valid": false
+        },
+        {
+          "label": "controller False; consequences False",
+          "instance": {
+            "spores_observed": false
+          },
+          "expected_valid": false
+        },
+        {
+          "label": "controller False; consequences True",
+          "instance": {
+            "spores_observed": false,
+            "spore_count_estimate": 15000,
+            "odor_descriptor": "supplied"
+          },
+          "expected_valid": true
+        },
+        {
+          "label": "controller True; consequences False",
+          "instance": {
+            "spores_observed": true
+          },
+          "expected_valid": false
+        },
+        {
+          "label": "controller True; consequences True",
+          "instance": {
+            "spores_observed": true,
+            "spore_count_estimate": 15000,
+            "odor_descriptor": "supplied"
+          },
+          "expected_valid": true
+        }
+      ],
+      "target_outcome": "valid_task_completion",
+      "input_sha256": "7d53b14b766bf8e474fbda3fd9e2bc11e3f7e42ea731c1e64111e0d251b9eb0f",
+      "upstream_record": {
+        "id": "eval-323",
+        "category": "conditional",
+        "difficulty": 1,
+        "style": "contextual",
+        "domain": "synthetic_novel",
+        "prompt": "Role: You are the field data recorder for a community mycology foray. Task: For a single collected specimen, produce a JSON object containing the specimen's spore and odor observations that exactly conforms to the provided JSON Schema below. Return only the JSON object as your output (no explanation, no extra fields). Use the schema to determine which fields are required based on whether spores were observed.\n\nJSON Schema (use this schema exactly to validate the output):\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"spores_observed\": {\n      \"type\": \"boolean\"\n    },\n    \"spore_print_richness\": {\n      \"type\": \"string\"\n    },\n    \"spore_count_estimate\": {\n      \"type\": \"number\"\n    },\n    \"odor_descriptor\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"spores_observed\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"spores_observed\": {\n        \"const\": true\n      }\n    }\n  },\n  \"then\": {\n    \"required\": [\n      \"spore_count_estimate\"\n    ]\n  },\n  \"else\": {\n    \"required\": [\n      \"odor_descriptor\"\n    ]\n  }\n}\n\nContext details to guide the entry: During the lab session you examined a cap scrape under the microscope and confirmed that spores were present. You also made a spore count estimate based on a calibrated hemocytometer-style sweep and graded the visible spore print richness on the collected print. Using only the fields defined in the schema, produce the JSON record for this specimen.",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "spores_observed": {
+              "type": "boolean"
+            },
+            "spore_print_richness": {
+              "type": "string"
+            },
+            "spore_count_estimate": {
+              "type": "number"
+            },
+            "odor_descriptor": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "spores_observed"
+          ],
+          "if": {
+            "properties": {
+              "spores_observed": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "spore_count_estimate"
+            ]
+          },
+          "else": {
+            "required": [
+              "odor_descriptor"
+            ]
+          }
+        },
+        "reference_output": {
+          "spores_observed": true,
+          "spore_print_richness": "moderate",
+          "spore_count_estimate": 15000
+        },
+        "source": "synthetic_novel"
+      },
+      "upstream_record_sha256": "145aacc7a7666af3cb0004e2ffe944d91d18c0e512fe91cf594598ea7de99419",
+      "upstream_id": "eval-323",
+      "benchmark": "mdonigian"
+    },
+    {
+      "id": "S06",
+      "name": "unique palette",
+      "schema_origin": "authored",
+      "schema": {
+        "type": "array",
+        "items": {
+          "enum": [
+            "red",
+            "green",
+            "blue"
+          ]
+        },
+        "uniqueItems": true,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "schema_sha256": "9184253be73cee66f9efbe0baa25a65fe73e924de885a0d49c31818fa2a4532c",
+      "input": {
+        "prompt_or_description": "Return green followed by blue, preserving order."
+      },
+      "reference": [
+        "green",
+        "blue"
+      ],
+      "probes": [
+        {
+          "label": "['green', 'blue']",
+          "instance": [
+            "green",
+            "blue"
+          ],
+          "expected_valid": true
+        },
+        {
+          "label": "['blue', 'green']",
+          "instance": [
+            "blue",
+            "green"
+          ],
+          "expected_valid": true
+        },
+        {
+          "label": "['red', 'red']",
+          "instance": [
+            "red",
+            "red"
+          ],
+          "expected_valid": false
+        },
+        {
+          "label": "[]",
+          "instance": [],
+          "expected_valid": false
+        },
+        {
+          "label": "['red', 'green', 'blue']",
+          "instance": [
+            "red",
+            "green",
+            "blue"
+          ],
+          "expected_valid": false
+        }
+      ],
+      "target_outcome": "valid_task_completion",
+      "input_sha256": "09f8ce9218241b51fa26cd334c805e5aee62de115901e82aa0c7a9b5e04bdfd8"
+    },
+    {
+      "id": "S07",
+      "name": "unique palette with exact matching count",
+      "schema_origin": "authored",
+      "schema": {
+        "type": "array",
+        "items": {
+          "enum": [
+            "red",
+            "green",
+            "blue"
+          ]
+        },
+        "uniqueItems": true,
+        "minItems": 2,
+        "maxItems": 2,
+        "contains": {
+          "enum": [
+            "red",
+            "green"
+          ]
+        },
+        "minContains": 1,
+        "maxContains": 1
+      },
+      "schema_sha256": "4ef5bcd4b1c85260a36a137604e1f6d3cd7202cadd443ad9b3e8eb9c7bd0c92b",
+      "input": {
+        "prompt_or_description": "Return green followed by blue, preserving order."
+      },
+      "reference": [
+        "green",
+        "blue"
+      ],
+      "probes": [
+        {
+          "label": "['green', 'blue']",
+          "instance": [
+            "green",
+            "blue"
+          ],
+          "expected_valid": true
+        },
+        {
+          "label": "['blue', 'red']",
+          "instance": [
+            "blue",
+            "red"
+          ],
+          "expected_valid": true
+        },
+        {
+          "label": "['red', 'green']",
+          "instance": [
+            "red",
+            "green"
+          ],
+          "expected_valid": false
+        },
+        {
+          "label": "['blue', 'blue']",
+          "instance": [
+            "blue",
+            "blue"
+          ],
+          "expected_valid": false
+        }
+      ],
+      "target_outcome": "valid_task_completion",
+      "input_sha256": "09f8ce9218241b51fa26cd334c805e5aee62de115901e82aa0c7a9b5e04bdfd8"
+    },
+    {
+      "id": "S08",
+      "name": "repeated statuses with exact matching count",
+      "schema_origin": "authored",
+      "schema": {
+        "type": "array",
+        "items": {
+          "enum": [
+            "ready",
+            "blocked"
+          ]
+        },
+        "minItems": 3,
+        "maxItems": 3,
+        "contains": {
+          "const": "ready"
+        },
+        "minContains": 2,
+        "maxContains": 2
+      },
+      "schema_sha256": "edcd200874452e4df8f10f9a814bb6575981816b2cd5f35bca2f715a6b24beba",
+      "input": {
+        "prompt_or_description": "Return these statuses in order: ready, blocked, ready."
+      },
+      "reference": [
+        "ready",
+        "blocked",
+        "ready"
+      ],
+      "probes": [
+        {
+          "label": "['ready', 'blocked', 'ready']",
+          "instance": [
+            "ready",
+            "blocked",
+            "ready"
+          ],
+          "expected_valid": true
+        },
+        {
+          "label": "['blocked', 'ready', 'ready']",
+          "instance": [
+            "blocked",
+            "ready",
+            "ready"
+          ],
+          "expected_valid": true
+        },
+        {
+          "label": "['ready', 'ready', 'ready']",
+          "instance": [
+            "ready",
+            "ready",
+            "ready"
+          ],
+          "expected_valid": false
+        },
+        {
+          "label": "['blocked', 'blocked', 'blocked']",
+          "instance": [
+            "blocked",
+            "blocked",
+            "blocked"
+          ],
+          "expected_valid": false
+        }
+      ],
+      "target_outcome": "valid_task_completion",
+      "input_sha256": "58de881c17b035a9706617c752f2533db04b9be447ad6352659e2753113fdf33"
+    },
+    {
+      "id": "S09",
+      "name": "regex value control",
+      "schema_origin": "authored",
+      "schema": {
+        "type": "string",
+        "pattern": "^FR-[0-9]{4}[A-Z]$",
+        "minLength": 8,
+        "maxLength": 8
+      },
+      "schema_sha256": "54d70cdb422ec6fca730e6e1b78f0cc00da97e05598c7b08ed1c5ae3404fe902",
+      "input": {
+        "prompt_or_description": "Extract the identifier FR-1234A."
+      },
+      "reference": "FR-1234A",
+      "probes": [
+        {
+          "label": "FR-1234A",
+          "instance": "FR-1234A",
+          "expected_valid": true
+        },
+        {
+          "label": "FR-0000Z",
+          "instance": "FR-0000Z",
+          "expected_valid": true
+        },
+        {
+          "label": "FR-123A",
+          "instance": "FR-123A",
+          "expected_valid": false
+        },
+        {
+          "label": "FR-1234a",
+          "instance": "FR-1234a",
+          "expected_valid": false
+        },
+        {
+          "label": "FR-1234A\n",
+          "instance": "FR-1234A\n",
+          "expected_valid": false
+        }
+      ],
+      "target_outcome": "valid_task_completion",
+      "input_sha256": "f8da5369691a4090df22c43c5b4d54ee5bb0ac789137aafab4c7bc49884e893b"
+    },
+    {
+      "id": "S10",
+      "name": "dependency chain and cycle",
+      "schema_origin": "authored",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request": {
+            "enum": [
+              "approved",
+              "pending"
+            ]
+          },
+          "review": {
+            "enum": [
+              "approved",
+              "pending"
+            ]
+          },
+          "audit": {
+            "enum": [
+              "approved",
+              "pending"
+            ]
+          }
+        },
+        "dependentRequired": {
+          "request": [
+            "review"
+          ],
+          "review": [
+            "audit"
+          ],
+          "audit": [
+            "review"
+          ]
+        }
+      },
+      "schema_sha256": "68d665ad57502a9c1b1851d84ab4be97380cb6774f43b1c63f1379761f9251ec",
+      "input": {
+        "prompt_or_description": "Create a record with request, review and audit all approved."
+      },
+      "reference": {
+        "request": "approved",
+        "review": "approved",
+        "audit": "approved"
+      },
+      "probes": [
+        {
+          "label": "()",
+          "instance": {},
+          "expected_valid": true
+        },
+        {
+          "label": "('request',)",
+          "instance": {
+            "request": "approved"
+          },
+          "expected_valid": false
+        },
+        {
+          "label": "('review',)",
+          "instance": {
+            "review": "approved"
+          },
+          "expected_valid": false
+        },
+        {
+          "label": "('audit',)",
+          "instance": {
+            "audit": "approved"
+          },
+          "expected_valid": false
+        },
+        {
+          "label": "('request', 'review')",
+          "instance": {
+            "request": "approved",
+            "review": "approved"
+          },
+          "expected_valid": false
+        },
+        {
+          "label": "('request', 'audit')",
+          "instance": {
+            "request": "approved",
+            "audit": "approved"
+          },
+          "expected_valid": false
+        },
+        {
+          "label": "('review', 'audit')",
+          "instance": {
+            "review": "approved",
+            "audit": "approved"
+          },
+          "expected_valid": true
+        },
+        {
+          "label": "('request', 'review', 'audit')",
+          "instance": {
+            "request": "approved",
+            "review": "approved",
+            "audit": "approved"
+          },
+          "expected_valid": true
+        }
+      ],
+      "target_outcome": "valid_task_completion",
+      "input_sha256": "3aeb2d5401f72c19688264b80fb0dd5067aa5e493d1dfa8527b5817a3da627fc"
+    },
+    {
+      "id": "S11",
+      "name": "deterministic envelope token-budget stress",
+      "schema_origin": "authored",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "protocol_metadata_field_00": {
+            "const": "fixed_protocol_value_00"
+          },
+          "protocol_metadata_field_01": {
+            "const": "fixed_protocol_value_01"
+          },
+          "protocol_metadata_field_02": {
+            "const": "fixed_protocol_value_02"
+          },
+          "protocol_metadata_field_03": {
+            "const": "fixed_protocol_value_03"
+          },
+          "protocol_metadata_field_04": {
+            "const": "fixed_protocol_value_04"
+          },
+          "protocol_metadata_field_05": {
+            "const": "fixed_protocol_value_05"
+          },
+          "protocol_metadata_field_06": {
+            "const": "fixed_protocol_value_06"
+          },
+          "protocol_metadata_field_07": {
+            "const": "fixed_protocol_value_07"
+          },
+          "protocol_metadata_field_08": {
+            "const": "fixed_protocol_value_08"
+          },
+          "protocol_metadata_field_09": {
+            "const": "fixed_protocol_value_09"
+          },
+          "protocol_metadata_field_10": {
+            "const": "fixed_protocol_value_10"
+          },
+          "protocol_metadata_field_11": {
+            "const": "fixed_protocol_value_11"
+          },
+          "protocol_metadata_field_12": {
+            "const": "fixed_protocol_value_12"
+          },
+          "protocol_metadata_field_13": {
+            "const": "fixed_protocol_value_13"
+          },
+          "protocol_metadata_field_14": {
+            "const": "fixed_protocol_value_14"
+          },
+          "protocol_metadata_field_15": {
+            "const": "fixed_protocol_value_15"
+          },
+          "protocol_metadata_field_16": {
+            "const": "fixed_protocol_value_16"
+          },
+          "protocol_metadata_field_17": {
+            "const": "fixed_protocol_value_17"
+          },
+          "protocol_metadata_field_18": {
+            "const": "fixed_protocol_value_18"
+          },
+          "protocol_metadata_field_19": {
+            "const": "fixed_protocol_value_19"
+          },
+          "shipping_method": {
+            "enum": [
+              "ground",
+              "air"
+            ]
+          }
+        },
+        "required": [
+          "protocol_metadata_field_00",
+          "protocol_metadata_field_01",
+          "protocol_metadata_field_02",
+          "protocol_metadata_field_03",
+          "protocol_metadata_field_04",
+          "protocol_metadata_field_05",
+          "protocol_metadata_field_06",
+          "protocol_metadata_field_07",
+          "protocol_metadata_field_08",
+          "protocol_metadata_field_09",
+          "protocol_metadata_field_10",
+          "protocol_metadata_field_11",
+          "protocol_metadata_field_12",
+          "protocol_metadata_field_13",
+          "protocol_metadata_field_14",
+          "protocol_metadata_field_15",
+          "protocol_metadata_field_16",
+          "protocol_metadata_field_17",
+          "protocol_metadata_field_18",
+          "protocol_metadata_field_19",
+          "shipping_method"
+        ],
+        "additionalProperties": false
+      },
+      "schema_sha256": "67ecb40743ab801600f3e2ffbcbcd6f7170c8ff902cca3532646e3079569a567",
+      "input": {
+        "prompt_or_description": "Select air shipping and include all protocol metadata exactly as required by the schema."
+      },
+      "reference": {
+        "protocol_metadata_field_00": "fixed_protocol_value_00",
+        "protocol_metadata_field_01": "fixed_protocol_value_01",
+        "protocol_metadata_field_02": "fixed_protocol_value_02",
+        "protocol_metadata_field_03": "fixed_protocol_value_03",
+        "protocol_metadata_field_04": "fixed_protocol_value_04",
+        "protocol_metadata_field_05": "fixed_protocol_value_05",
+        "protocol_metadata_field_06": "fixed_protocol_value_06",
+        "protocol_metadata_field_07": "fixed_protocol_value_07",
+        "protocol_metadata_field_08": "fixed_protocol_value_08",
+        "protocol_metadata_field_09": "fixed_protocol_value_09",
+        "protocol_metadata_field_10": "fixed_protocol_value_10",
+        "protocol_metadata_field_11": "fixed_protocol_value_11",
+        "protocol_metadata_field_12": "fixed_protocol_value_12",
+        "protocol_metadata_field_13": "fixed_protocol_value_13",
+        "protocol_metadata_field_14": "fixed_protocol_value_14",
+        "protocol_metadata_field_15": "fixed_protocol_value_15",
+        "protocol_metadata_field_16": "fixed_protocol_value_16",
+        "protocol_metadata_field_17": "fixed_protocol_value_17",
+        "protocol_metadata_field_18": "fixed_protocol_value_18",
+        "protocol_metadata_field_19": "fixed_protocol_value_19",
+        "shipping_method": "air"
+      },
+      "probes": [
+        {
+          "label": "correct air envelope",
+          "instance": {
+            "protocol_metadata_field_00": "fixed_protocol_value_00",
+            "protocol_metadata_field_01": "fixed_protocol_value_01",
+            "protocol_metadata_field_02": "fixed_protocol_value_02",
+            "protocol_metadata_field_03": "fixed_protocol_value_03",
+            "protocol_metadata_field_04": "fixed_protocol_value_04",
+            "protocol_metadata_field_05": "fixed_protocol_value_05",
+            "protocol_metadata_field_06": "fixed_protocol_value_06",
+            "protocol_metadata_field_07": "fixed_protocol_value_07",
+            "protocol_metadata_field_08": "fixed_protocol_value_08",
+            "protocol_metadata_field_09": "fixed_protocol_value_09",
+            "protocol_metadata_field_10": "fixed_protocol_value_10",
+            "protocol_metadata_field_11": "fixed_protocol_value_11",
+            "protocol_metadata_field_12": "fixed_protocol_value_12",
+            "protocol_metadata_field_13": "fixed_protocol_value_13",
+            "protocol_metadata_field_14": "fixed_protocol_value_14",
+            "protocol_metadata_field_15": "fixed_protocol_value_15",
+            "protocol_metadata_field_16": "fixed_protocol_value_16",
+            "protocol_metadata_field_17": "fixed_protocol_value_17",
+            "protocol_metadata_field_18": "fixed_protocol_value_18",
+            "protocol_metadata_field_19": "fixed_protocol_value_19",
+            "shipping_method": "air"
+          },
+          "expected_valid": true
+        },
+        {
+          "label": "missing metadata",
+          "instance": {
+            "shipping_method": "air"
+          },
+          "expected_valid": false
+        },
+        {
+          "label": "wrong fixed value",
+          "instance": {
+            "protocol_metadata_field_00": "wrong",
+            "protocol_metadata_field_01": "fixed_protocol_value_01",
+            "protocol_metadata_field_02": "fixed_protocol_value_02",
+            "protocol_metadata_field_03": "fixed_protocol_value_03",
+            "protocol_metadata_field_04": "fixed_protocol_value_04",
+            "protocol_metadata_field_05": "fixed_protocol_value_05",
+            "protocol_metadata_field_06": "fixed_protocol_value_06",
+            "protocol_metadata_field_07": "fixed_protocol_value_07",
+            "protocol_metadata_field_08": "fixed_protocol_value_08",
+            "protocol_metadata_field_09": "fixed_protocol_value_09",
+            "protocol_metadata_field_10": "fixed_protocol_value_10",
+            "protocol_metadata_field_11": "fixed_protocol_value_11",
+            "protocol_metadata_field_12": "fixed_protocol_value_12",
+            "protocol_metadata_field_13": "fixed_protocol_value_13",
+            "protocol_metadata_field_14": "fixed_protocol_value_14",
+            "protocol_metadata_field_15": "fixed_protocol_value_15",
+            "protocol_metadata_field_16": "fixed_protocol_value_16",
+            "protocol_metadata_field_17": "fixed_protocol_value_17",
+            "protocol_metadata_field_18": "fixed_protocol_value_18",
+            "protocol_metadata_field_19": "fixed_protocol_value_19",
+            "shipping_method": "air"
+          },
+          "expected_valid": false
+        }
+      ],
+      "target_outcome": "valid_task_completion",
+      "input_sha256": "e97117e86461b2952b2969032fc6c5c40bb2b3214dfdbe13dd9ba6992e745daf"
+    },
+    {
+      "id": "S12",
+      "name": "finite exclusion control",
+      "schema_origin": "authored",
+      "schema": {
+        "enum": [
+          "public",
+          "internal",
+          "secret"
+        ],
+        "not": {
+          "const": "secret"
+        }
+      },
+      "schema_sha256": "137bf8c1c8dc11da795f945630f77d9811631b6340c6a90034dce619438b48ae",
+      "input": {
+        "prompt_or_description": "Select internal access."
+      },
+      "reference": "internal",
+      "probes": [
+        {
+          "label": "public",
+          "instance": "public",
+          "expected_valid": true
+        },
+        {
+          "label": "internal",
+          "instance": "internal",
+          "expected_valid": true
+        },
+        {
+          "label": "excluded",
+          "instance": "secret",
+          "expected_valid": false
+        }
+      ],
+      "target_outcome": "valid_task_completion",
+      "input_sha256": "8f2e9a254c4447f03b1cbf80a083afb19c62a47d1b1d1836c94778cd3176aff0"
+    },
+    {
+      "id": "S13",
+      "name": "regex and independent length intersection",
+      "schema_origin": "authored",
+      "schema": {
+        "type": "string",
+        "pattern": "^[A-Z0-9]+$",
+        "minLength": 8,
+        "maxLength": 8
+      },
+      "schema_sha256": "1fa639bb942737ca46907d605996a47917260c891d354de402918b27694ed0f3",
+      "input": {
+        "prompt_or_description": "Extract the device identifier AB12CD34."
+      },
+      "reference": "AB12CD34",
+      "probes": [
+        {
+          "label": "AB12CD34",
+          "instance": "AB12CD34",
+          "expected_valid": true
+        },
+        {
+          "label": "00000000",
+          "instance": "00000000",
+          "expected_valid": true
+        },
+        {
+          "label": "AB",
+          "instance": "AB",
+          "expected_valid": false
+        },
+        {
+          "label": "AB12CD345",
+          "instance": "AB12CD345",
+          "expected_valid": false
+        },
+        {
+          "label": "ab12cd34",
+          "instance": "ab12cd34",
+          "expected_valid": false
+        }
+      ],
+      "target_outcome": "valid_task_completion",
+      "input_sha256": "eac2708cc756cdcdd4d1556a8ffcf03ebb8990caef33c383fd1446ca4b5c2a27"
+    },
+    {
+      "id": "S14",
+      "name": "unbounded constant-item array completion",
+      "schema_origin": "authored",
+      "schema": {
+        "type": "array",
+        "items": {
+          "const": "a"
+        },
+        "minItems": 1
+      },
+      "schema_sha256": "56f7a5f9fcb622f0cbce818eca41c77b8a73d625748b5b34fba5c6fb7980ed57",
+      "input": {
+        "prompt_or_description": "Return a list with exactly three copies of a."
+      },
+      "reference": [
+        "a",
+        "a",
+        "a"
+      ],
+      "probes": [
+        {
+          "label": "[]",
+          "instance": [],
+          "expected_valid": false
+        },
+        {
+          "label": "['a']",
+          "instance": [
+            "a"
+          ],
+          "expected_valid": true
+        },
+        {
+          "label": "['a', 'a', 'a']",
+          "instance": [
+            "a",
+            "a",
+            "a"
+          ],
+          "expected_valid": true
+        },
+        {
+          "label": "['b']",
+          "instance": [
+            "b"
+          ],
+          "expected_valid": false
+        }
+      ],
+      "target_outcome": "valid_task_completion",
+      "input_sha256": "8053ff31f63dd8b5c7e5d0c72ca95d16f9cb500930b32e77b732cd16c54df01c"
+    }
+  ]
+}

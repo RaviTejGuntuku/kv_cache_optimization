@@ -1,0 +1,48 @@
+{
+  "arrival_rate_rps": 8.0,
+  "concurrency": 8,
+  "model": {
+    "dtype_bytes": 2,
+    "head_dim": 128,
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "num_kv_heads": 4,
+    "num_layers": 28
+  },
+  "num_objects": 24,
+  "num_page_accesses": 624,
+  "num_requests": 48,
+  "page_bytes": 14680064,
+  "page_tokens": 256,
+  "page_unit": {
+    "invariant": "1 LMCache chunk == 1 vLLM KV page",
+    "lmcache_chunk_tokens": 256,
+    "vllm_block_tokens": 256
+  },
+  "schema_version": "workload_lab.v1",
+  "seed": 7,
+  "source_mode": "synthetic",
+  "tiers": [
+    {
+      "kv_bytes": 751619276,
+      "kv_fraction": 0.7,
+      "kv_pages": 51,
+      "name": "HBM",
+      "total_bytes": 1073741824
+    },
+    {
+      "kv_bytes": 1288490188,
+      "kv_fraction": 0.6,
+      "kv_pages": 87,
+      "name": "DRAM",
+      "total_bytes": 2147483648
+    },
+    {
+      "kv_bytes": 2147483648,
+      "kv_fraction": 0.5,
+      "kv_pages": 146,
+      "name": "SSD",
+      "total_bytes": 4294967296
+    }
+  ],
+  "workload_id": "strong_reuse_example"
+}

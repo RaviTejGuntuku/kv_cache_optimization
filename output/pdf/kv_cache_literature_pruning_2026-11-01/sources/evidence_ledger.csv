@@ -1,0 +1,46 @@
+id,name,primary_url,inspection_depth,pruning_implication
+S01,PagedAttention,https://arxiv.org/abs/2309.06180,primary abstract,Paged allocation and sharing are established baselines.
+S02,SGLang,https://arxiv.org/abs/2312.07104,primary abstract + local notes,Radix reuse and structured execution already connect application structure to serving.
+S03,CachedAttention,https://www.usenix.org/system/files/atc24-gao-bin-cost.pdf,targeted primary text,Layerwise restore and asynchronous persistence precede a generic prefetch proposal.
+S04,Strata,https://arxiv.org/abs/2508.18572,targeted full text,Restore layout and batching matter; removing an observed bubble is not automatically a new controller.
+S05,LMCache,https://arxiv.org/abs/2510.09665,primary abstract,A reusable cache layer across memory/storage tiers is established infrastructure.
+S06,CacheFlow v2,https://arxiv.org/abs/2604.25080v2,full text retrieved; restoration sections inspected,Joint loading and recomputation with parallel restoration occupies the broad restore-versus-compute question.
+S07,Cascade,https://arxiv.org/abs/2608.06557,full text retrieved; scheduling/budget sections inspected,"Coordinates per-request latency budget, memory and restoration actions. Direct prior art against the proposed broad distributed controller."
+S08,TempoKV,https://arxiv.org/abs/2609.35065,full text retrieved; staging sections inspected,Separates a claim on cache state from physical staging and accounts for residence time. Generic just-in-time staging is occupied.
+S09,KVFlow,https://arxiv.org/abs/2507.07400,targeted full text + local notes,Workflow lookahead drives prefetch and eviction. Its realistic workload gain is much smaller than the synthetic headline.
+S10,PEEK,https://arxiv.org/abs/2607.02525,targeted full text,Queued requests and pending radix state already inform distributed cache decisions.
+S11,CacheScout,https://arxiv.org/abs/2608.14624,targeted full text including ablations,Prefetch needs comparison against predictive retention; its isolated benefit cannot be assumed.
+S12,Continuum v7,https://arxiv.org/abs/2511.02230v7,full text retrieved; tool-return sections inspected,Tool-aware retention and queue/reload costs have close prior art.
+S13,CacheWise,https://arxiv.org/abs/2606.16824,full text retrieved; trace/policy sections inspected,Coding-agent tool metadata and closed-loop cache behavior are established study inputs.
+S14,Ask the Tool,https://arxiv.org/abs/2609.18849,full text retrieved; progress-signal sections inspected,Live tool progress is already a cache-management signal; do not rename it as an unexplored hint.
+S15,SmoothAgent,https://arxiv.org/abs/2607.00151,full text retrieved; transformation sections inspected,Preparation during agent context changes is occupied; asynchronous work must include interference.
+S16,TraceLab v2,https://arxiv.org/abs/2606.30560v2,full text retrieved; dataset sections inspected,Public agent timing traces enable replay but do not necessarily contain source-availability and KV provenance information.
+S17,Negative tool-prefetch study,https://vitalynetwork.com/blog/tool-pauses-kv-cache/,primary author report; unreviewed,"Real-engine-calibrated simulation finds little value from tool prefetch. This is evidence against the hypothesis, not a distributed hardware result."
+S18,Mooncake,https://arxiv.org/abs/2407.00079v5,targeted full text,"Distributed cache placement, transfer pipelines and load-aware execution are established."
+S19,Preble,https://arxiv.org/abs/2407.00023,primary abstract,Routing must compare prefix locality against load; cache hit rate alone is insufficient.
+S20,FlowKV,https://arxiv.org/abs/2504.03775,primary abstract,Disaggregated transfer and load coordination are already system-design objectives.
+S21,NetKV,https://arxiv.org/abs/2606.03910,primary abstract; simulation evidence,Network-aware cache placement is occupied conceptually; simulation is not proof of cluster performance.
+S22,QoS-aware geo-distributed prefix orchestration,https://ieeexplore.ieee.org/abstract/document/11670114/,primary abstract only,Advertises rank/layer coverage and execution-order issues. Generic partial readiness cannot be called new without full-text comparison.
+S23,Mooncake HiCache design,https://github.com/kvcache-ai/Mooncake/blob/main/docs/source/design/hicache-design.md,official implementation documentation,"Cross-rank coverage, layouts and asynchronous storage already complicate a simple hit/miss model. Living document, not pinned historical code."
+S24,KevlarFlow,https://arxiv.org/abs/2601.22438,primary abstract,Fault recovery and replication are occupied directions.
+S25,GhostServe,https://arxiv.org/abs/2605.00831,primary abstract,Redundant cache state for recovery is not an untouched opportunity.
+S26,CacheGen,https://arxiv.org/abs/2310.07240,primary abstract,Compressed KV transfer with bandwidth adaptation is established.
+S27,CacheBlend,https://www.microsoft.com/en-us/research/uploads/prod/2024/09/eurosys25-final999.pdf,primary paper identification/targeted text,Non-prefix reuse with selective repair is established; exactness must be stated.
+S28,EPIC,https://arxiv.org/abs/2410.15332,primary abstract,Position-independent cache reuse has direct antecedents.
+S29,InfiniGen,https://www.usenix.org/conference/osdi24/presentation/lee,primary paper/abstract,Anticipating sparse KV demand is established; generic next-layer prefetch is not a new question.
+S30,ECHO,https://www.usenix.org/conference/osdi26/presentation/liu-guangda,primary abstract,Exact sparse retrieval has close prior art; do not assume compression is the only alternative.
+S31,PRESERVE,https://arxiv.org/abs/2501.08192,local review + primary abstract,HBM-to-on-chip prefetch overlaps collectives. This is a different boundary from DRAM-to-HBM restore.
+S32,PASK v2,https://arxiv.org/abs/2608.28276v2,"full text retrieved; methods, backend and ablation protocols inspected",Parser-transition retention is occupied. Current-token action allocation does not reconstruct previously discarded history.
+S33,LazyEviction,https://arxiv.org/abs/2506.15969,full text retrieved; recurrence sections inspected,Observed attention recurrence is a required comparator for any proposed reactivation signal.
+S34,CodeComp,https://arxiv.org/abs/2604.10235,targeted primary text,Program structure already guides cache retention. Runtime program calls are not parser call/return states.
+S35,XGrammar,https://openreview.net/pdf/d5ce856a3e5bf7158e415bd2d3fea851dc341217.pdf,primary paper identification/targeted text,Fast legality masking is established. A post-forward mask does not alter same-prefix attention.
+S36,Copy-as-Decode,https://arxiv.org/abs/2604.18170,primary abstract,Deterministic constrained runs already motivate specialized execution; skipping forced-token forwards is not our proposal.
+S37,ExactKV technical report,https://github.com/utkarshg20/ExactKV/blob/main/paper/ExactKV_Technical_Report.md,primary author report; unreviewed,Token margins and functional failures are not novel metrics by themselves.
+S38,kv-exec-bench,https://github.com/pjdurden/kv-exec-bench,primary implementation description,Executable task correctness under KV compression is already an evaluation direction.
+S39,Leyline,https://arxiv.org/abs/2606.01065,primary abstract,Agent-directed span mutation is occupied; a parser study cannot claim a new general lifecycle interface.
+S40,SafeKV,https://arxiv.org/abs/2508.08438,primary abstract,Sharing and isolation already have explicit research treatments.
+S41,Marconi,https://openreview.net/pdf?id=RUaMUu7vMX,primary abstract,Hybrid-state caching is occupied; a new architecture alone does not establish a research gap.
+S42,HyMCache,https://arxiv.org/abs/2607.18141,primary abstract,Tier/topology-aware management has close prior art; CXL/NUMA alone is not a contribution.
+S43,KVTC,https://arxiv.org/abs/2511.01815,primary abstract,"Transform coding occupies another representation tradeoff, beyond eviction and direct quantization."
+S44,Adaptive filtering and structural-role bias v2,https://arxiv.org/abs/2607.13205v2,primary abstract and targeted full text,Role-conditional allocation and counterfactual role suppression are established. Coarse role benefit alone cannot support H1.
+S45,RIFT,https://research.nvidia.com/labs/nemotron/rift/,primary author technical description,Dynamic rescoring already adapts retained history to evolving queries in draft models. Generic refresh or reactivation is not H1 novelty.

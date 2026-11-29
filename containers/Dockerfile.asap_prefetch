@@ -1,0 +1,105 @@
+# syntax=docker/dockerfile:1
+# Optional pinned image build (the RunPod launcher can also prepare this runtime in place):
+# docker buildx build \
+#   -f containers/Dockerfile.asap_prefetch \
+#   -t <registry>/kv-cache-asap-prefetch:sglang-454228e --push .
+ARG BASE_IMAGE=nvcr.io/nvidia/pytorch:25.06-py3
+FROM ${BASE_IMAGE}
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    CUDA_HOME=/usr/local/cuda \
+    HF_HOME=/workspace/hf_home \
+    MPLCONFIGDIR=/tmp/matplotlib \
+    VIRTUAL_ENV=/opt/asap-venv \
+    PATH=/opt/asap-venv/bin:${PATH}
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    bash build-essential ca-certificates curl git ninja-build rsync vim \
+    && rm -rf /var/lib/apt/lists/* \
+    && python -m venv /opt/asap-venv \
+    && /opt/asap-venv/bin/python -m pip install --upgrade \
+        pip 'setuptools>=77,<81' wheel
+
+ARG SGLANG_REVISION=454228e071aa906fe3cbf56deb40e52986bce08a
+ARG LMCACHE_REVISION=cfb5c52ae12bc9df39c77422c46212c46fa2d332
+RUN git clone https://github.com/sgl-project/sglang.git /opt/sglang \
+    && git -C /opt/sglang checkout "${SGLANG_REVISION}" \
+    && git clone https://github.com/LMCache/LMCache.git /opt/lmcache \
+    && git -C /opt/lmcache checkout "${LMCACHE_REVISION}" \
+    && test "$(git -C /opt/lmcache rev-parse HEAD)" = "${LMCACHE_REVISION}"
+COPY containers/patches/sglang_asap_prefetch.patch /tmp/sglang_asap_prefetch.patch
+COPY containers/patches/0001-Trace-exact-prefill-and-KV-demand-state.patch /tmp/sglang_prefill_measurement.patch
+COPY containers/patches/0001-Trace-HiCache-write-buffer-occupancy.patch /tmp/sglang_write_occupancy.patch
+COPY containers/patches/0001-Add-research-only-device-KV-demotion-control.patch /tmp/sglang_device_demote.patch
+COPY containers/patches/0001-Evict-LMCache-KV-after-synchronizing-stores.patch /tmp/sglang_lmcache_demote.patch
+COPY containers/patches/lmcache_sglang_nested_kv.patch /tmp/lmcache_sglang_nested_kv.patch
+RUN git -C /opt/sglang config user.name "KV Cache Research Build" \
+    && git -C /opt/sglang config user.email "kv-cache-build@localhost" \
+    && git -C /opt/sglang am /tmp/sglang_asap_prefetch.patch \
+    && git -C /opt/sglang am /tmp/sglang_prefill_measurement.patch \
+    && git -C /opt/sglang am /tmp/sglang_write_occupancy.patch \
+    && git -C /opt/sglang am /tmp/sglang_device_demote.patch \
+    && git -C /opt/sglang am /tmp/sglang_lmcache_demote.patch \
+    && test "$(git -C /opt/sglang rev-parse HEAD~8)" = "${SGLANG_REVISION}" \
+    && git -C /opt/lmcache apply --check /tmp/lmcache_sglang_nested_kv.patch \
+    && git -C /opt/lmcache apply /tmp/lmcache_sglang_nested_kv.patch
+ENV LD_LIBRARY_PATH=/opt/asap-venv/lib/python3.12/site-packages/torch/lib:${LD_LIBRARY_PATH}
+RUN env -u PIP_CONSTRAINT /opt/asap-venv/bin/python -m pip install \
+        --extra-index-url https://download.pytorch.org/whl/cu129 \
+        -e /opt/sglang/python \
+    && /opt/asap-venv/bin/python -m pip install 'kernels==0.14.1' \
+    && /opt/asap-venv/bin/python -c \
+        'import torch; assert torch.__version__.startswith("2.9.1+cu129"), torch.__version__'
+RUN MAX_JOBS=1 TORCH_CUDA_ARCH_LIST=9.0 LMCACHE_CUDA_MAJOR=12 \
+        env -u PIP_CONSTRAINT /opt/asap-venv/bin/python -m pip install \
+        --no-build-isolation -e /opt/lmcache \
+    && /opt/asap-venv/bin/python -m pip install \
+        'smg-grpc-servicer==0.5.0' \
+        'grpcio-reflection==1.78.0' \
+        'grpcio-health-checking==1.78.0' \
+    && /opt/asap-venv/bin/python - <<'PY'
+import subprocess
+
+result = subprocess.run(
+    ["/opt/asap-venv/bin/python", "-m", "pip", "check"],
+    check=False,
+    capture_output=True,
+    text=True,
+)
+known_arm64_wheel_warning = (
+    "nvidia-cusparselt-cu12 0.7.1 is not supported on this platform"
+)
+unexpected = [
+    line
+    for line in (result.stdout + result.stderr).splitlines()
+    if line and line != known_arm64_wheel_warning
+]
+assert not unexpected, "\n".join(unexpected)
+PY
+
+COPY benchmarking /workspace/benchmarking
+COPY scripts /workspace/scripts
+COPY experiments/specs /workspace/experiments/specs
+COPY containers/lmcache_asap_prefetch.yaml /opt/asap/lmcache_asap_prefetch.yaml
+COPY README.md AGENTS.md CLAUDE.md /workspace/
+
+ENV PYTHONPATH=/workspace:/opt/sglang/python
+WORKDIR /workspace
+
+RUN /opt/asap-venv/bin/python - <<'PY'
+import sglang
+import torch
+import lmcache
+import lmcache.c_ops
+
+assert torch.cuda.is_available() is False or torch.version.cuda is not None
+print(
+    "SGLang", sglang.__version__,
+    "LMCache", getattr(lmcache, "__version__", "unknown"),
+    "Torch", torch.__version__,
+)
+PY
+
+CMD ["/bin/bash"]

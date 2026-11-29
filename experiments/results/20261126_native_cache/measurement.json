@@ -1,0 +1,55 @@
+{
+  "scope": "Local CPU native mask-cache diagnostic; one process, one cold compile, two cache-hit compiles. Not GPU, serving throughput, or repeated statistical latency study.",
+  "date": "2026-11-26 America/Chicago",
+  "cpu": "Apple M3",
+  "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+  "provenance": "Exact stdout copied from completed exec session 90911. Timing was not rerun. Mask spec regenerated deterministically with the same frozen compiler/schema for recording its hash.",
+  "cache_implementation_commit": "81c76d19",
+  "binary": {
+    "path": "implementation/build/mask-server",
+    "sha256": "a2153be875c931e51a6c658073078e4f599af1cdf63f358cd51d37db214a5d3e"
+  },
+  "compiler": {
+    "path": "/tmp/schema-mvp-gpu-checkpoint/default/compiler/compile.exe",
+    "sha256": "71188d5c262ff1df230c26b35363bb2e29dce1a79e4d4d145a652bb614eb967d"
+  },
+  "vocabulary": {
+    "path": "studies/results/runpod_guard_sync/9fsaomsmkdp0uq/__remote_paths/workspace/schema-session/vocabulary.json",
+    "sha256": "cec265d98e22bfb3c211bb2ca5c73cb72fe4b8b202522e9974e5486dd900859a"
+  },
+  "schema": {
+    "path": "experiments/results/20261126_native_cache/schema.json",
+    "sha256": "ff86a0345bf78731d024034a83d13c3881bac0a00855b24ea82802e2846dc8e3"
+  },
+  "spec": {
+    "path": "experiments/results/20261126_native_cache/mask-spec.json",
+    "sha256": "c9ec27f33fe99fd6c398f4c10287f98fc75b2b584e46bd9919fe3f849a84ab64"
+  },
+  "timing": "time.perf_counter around JSON request serialization, pipe write/flush, server handling, response read/JSON decode. Compiler invocation precedes and is excluded from mask timing. First request may include remaining process/vocabulary initialization.",
+  "limits": {
+    "prepared_max_value_bytes": 8192,
+    "session_max_value_bytes": 7959,
+    "session_max_tokens": 256,
+    "cache_capacity": 32
+  },
+  "compile_seconds": [
+    27.386633125017397,
+    0.15250362496590242,
+    0.15624587499769405
+  ],
+  "start_seconds": [
+    [
+      0.0031900000176392496,
+      0.00016816600691527128
+    ],
+    [
+      0.00017458305228501558,
+      0.00021066697081550956
+    ],
+    [
+      0.00047437497414648533,
+      0.000348250032402575
+    ]
+  ],
+  "build_type": "Debug"
+}

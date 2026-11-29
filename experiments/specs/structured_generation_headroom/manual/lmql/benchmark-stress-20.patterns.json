@@ -1,0 +1,15 @@
+{
+  "NONNEGATIVE": "(0|[1-9][0-9]*)",
+  "PERCENT": "(0|[1-9]|[1-9][0-9]|100)",
+  "SIGNED_PERCENT": "(-([1-9]|[1-9][0-9]|100)|(0|[1-9]|[1-9][0-9]|100))",
+  "DURATION": "([1-9]|[1-9][0-9]{1,2}|[1-4][0-9]{3}|5000)",
+  "TYPE": "\"(transient|continuous)\"",
+  "TRANSIENT_DURATION_OPTION": "(,\"Duration\":48)?",
+  "CURVE_OPTION": "(,\"Curve\":)?",
+  "INDEX_OPTION": "(,\"Index\":)?",
+  "INDEX": "[0-2]",
+  "ARRAY_TAIL": "\\]|,",
+  "TRANSIENT_FREQUENCY": "(-([1-9]|[1-4][0-9]|50)|(0|[1-9]|[1-9][0-9]|1[0-4][0-9]|150))",
+  "STRING": "\"([\\]\\ !\\#\\$%\\&'\\(\\)\\*\\+,\\./0123456789:;<=>\\?@ABCDEFGHIJKLMNOPQRSTUVWXYZ\\[\\^_`abcdefghijklmnopqrstuvwxyz\\{\\|\\}\\~\\-]|\\\\[\"\\\\]|\\\\u(007f|00[01][0-9a-f]|00[89a-f][0-9a-f]|0[1-9a-f][0-9a-f]{2}|[1-9a-f][0-9a-f]{3}))*\"",
+  "OBJECT_TAIL": "[,}]"
+}

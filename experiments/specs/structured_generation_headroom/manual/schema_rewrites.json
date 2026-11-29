@@ -1,0 +1,548 @@
+{
+  "benchmark-stress-20": {
+    "reason": "Replace Event if/then/else by explicitly intersected transient and continuous branches.",
+    "equivalence_argument": "Required Type enum has exactly these two values. Transient keeps Duration optional but const48 if present and Frequency[-50,150]. Continuous requires Duration and Curve and Frequency[0,100]. All other assertions and open properties are copied. The union is disjoint and exhaustive."
+  },
+  "benchmark-stress-29": {
+    "reason": "Use anyOf for the column-kind and frontend alternatives.",
+    "equivalence_argument": "Columns are closed: IPAddress and Port have distinct required kind enums, while value requires value and forbids kind. Frontends are closed and IApp requires iapp, forbidden by VS. Hence every pair has empty intersection.",
+    "nonasserting_format_paths": [
+      [
+        "definitions",
+        "virtualAddressType",
+        "properties",
+        "bindAddr",
+        "anyOf",
+        1,
+        "format"
+      ],
+      [
+        "definitions",
+        "virtualAddressType",
+        "properties",
+        "bindAddr",
+        "anyOf",
+        0,
+        "format"
+      ]
+    ],
+    "format_policy": "Nonasserting in original oracle; backend inputs must not strengthen them."
+  },
+  "benchmark-stress-32": {
+    "reason": "Use anyOf for regular/elective/or-list course alternatives.",
+    "equivalence_argument": "or-list is array whereas courses are objects. Regular/elective require mutually exclusive isElective patterns false/true, including the original permitted final newline. Thus the alternatives are pairwise disjoint. Other assertions are copied."
+  },
+  "benchmark-stress-33": {
+    "reason": "Use anyOf at email_filter_by, facet_name and subscription_list_title_prefix.",
+    "equivalence_argument": "Alternatives have disjoint JSON types: string/null or object/string. Therefore oneOf and anyOf accept exactly the same values.",
+    "nonasserting_format_paths": [
+      [
+        "definitions",
+        "public_updated_at",
+        "format"
+      ],
+      [
+        "definitions",
+        "first_published_at",
+        "format"
+      ],
+      [
+        "properties",
+        "last_edited_at",
+        "format"
+      ]
+    ],
+    "format_policy": "Nonasserting in original oracle; backend inputs must not strengthen them."
+  },
+  "benchmark-stress-35": {
+    "reason": "Replace closed item presence-XOR by two complete closed-object alternatives.",
+    "equivalence_argument": "Original item permits only pojo and json and requires exactly one. Each alternative requires its selected property and forbids the other via its closed field set, preserving the selected property's complete original schema."
+  },
+  "benchmark-stress-38": {
+    "reason": "Expand three finite literal backreferences; use anyOf for two active string/array language-map alternatives.",
+    "equivalence_argument": "The referenced capture can be only s,i,l,pp,tp,f,ctrl,ctx,tr (or only ctrl). Each explicit alternative repeats the same chosen literal. Dot, anchors and all other constraints are unchanged. String and array branches are disjoint. Nonstandard languages annotation containers are left unchanged."
+  },
+  "benchmark-stress-41": {
+    "reason": "Use anyOf for type, credentialSubject and issuer alternatives.",
+    "equivalence_argument": "The alternative pairs have disjoint JSON types: array/string, object/array, and object/string, respectively. All child assertions and open object behavior are copied.",
+    "nonasserting_format_paths": [
+      [
+        "definitions",
+        "issuer",
+        "properties",
+        "id",
+        "format"
+      ],
+      [
+        "properties",
+        "credentialStatus",
+        "properties",
+        "id",
+        "format"
+      ],
+      [
+        "properties",
+        "validUntil",
+        "format"
+      ],
+      [
+        "properties",
+        "validFrom",
+        "format"
+      ],
+      [
+        "properties",
+        "issued",
+        "format"
+      ],
+      [
+        "properties",
+        "expirationDate",
+        "format"
+      ],
+      [
+        "properties",
+        "issuanceDate",
+        "format"
+      ],
+      [
+        "properties",
+        "id",
+        "format"
+      ],
+      [
+        "properties",
+        "@context",
+        "items",
+        "format"
+      ]
+    ],
+    "format_policy": "Nonasserting in original oracle; backend inputs must not strengthen them."
+  },
+  "benchmark-stress-25": {
+    "reason": "Erase nonasserting format annotations for backend inputs.",
+    "equivalence_argument": "The original independent validator uses no FormatChecker. Format annotations impose no assertion at any schema position, including inside oneOf; removing them preserves every accepted JSON value.",
+    "nonasserting_format_paths": [
+      [
+        "definitions",
+        "TokenInfo",
+        "properties",
+        "logoURI",
+        "format"
+      ],
+      [
+        "properties",
+        "logoURI",
+        "format"
+      ],
+      [
+        "properties",
+        "timestamp",
+        "format"
+      ]
+    ],
+    "format_policy": "Nonasserting in original oracle; backend inputs must not strengthen them."
+  },
+  "benchmark-stress-27": {
+    "reason": "Erase nonasserting format annotations for backend inputs.",
+    "equivalence_argument": "The original independent validator uses no FormatChecker. Format annotations impose no assertion at any schema position, including inside oneOf; removing them preserves every accepted JSON value.",
+    "nonasserting_format_paths": [
+      [
+        "properties",
+        "compensation",
+        "properties",
+        "upTo",
+        "format"
+      ],
+      [
+        "properties",
+        "pricing",
+        "properties",
+        "cost",
+        "format"
+      ]
+    ],
+    "format_policy": "Nonasserting in original oracle; backend inputs must not strengthen them."
+  },
+  "benchmark-stress-28": {
+    "reason": "Erase nonasserting format annotations for backend inputs.",
+    "equivalence_argument": "The original independent validator uses no FormatChecker. Format annotations impose no assertion at any schema position, including inside oneOf; removing them preserves every accepted JSON value.",
+    "nonasserting_format_paths": [
+      [
+        "properties",
+        "meta",
+        "properties",
+        "time",
+        "format"
+      ]
+    ],
+    "format_policy": "Nonasserting in original oracle; backend inputs must not strengthen them."
+  },
+  "benchmark-stress-30": {
+    "reason": "Erase nonasserting format annotations for backend inputs.",
+    "equivalence_argument": "The original independent validator uses no FormatChecker. Format annotations impose no assertion at any schema position, including inside oneOf; removing them preserves every accepted JSON value.",
+    "nonasserting_format_paths": [
+      [
+        "definitions",
+        "host",
+        "oneOf",
+        2,
+        "format"
+      ],
+      [
+        "definitions",
+        "host",
+        "oneOf",
+        1,
+        "format"
+      ],
+      [
+        "definitions",
+        "host",
+        "oneOf",
+        0,
+        "format"
+      ],
+      [
+        "definitions",
+        "expirationTimeout",
+        "format"
+      ]
+    ],
+    "format_policy": "Nonasserting in original oracle; backend inputs must not strengthen them."
+  },
+  "benchmark-stress-34": {
+    "reason": "Erase nonasserting format annotations for backend inputs.",
+    "equivalence_argument": "The original independent validator uses no FormatChecker. Format annotations impose no assertion at any schema position, including inside oneOf; removing them preserves every accepted JSON value.",
+    "nonasserting_format_paths": [
+      [
+        "definitions",
+        "public_updated_at",
+        "format"
+      ],
+      [
+        "definitions",
+        "image",
+        "properties",
+        "url",
+        "format"
+      ],
+      [
+        "definitions",
+        "image",
+        "properties",
+        "high_resolution_url",
+        "format"
+      ],
+      [
+        "definitions",
+        "first_published_at",
+        "format"
+      ],
+      [
+        "definitions",
+        "first_public_at",
+        "format"
+      ],
+      [
+        "definitions",
+        "file_attachment_asset",
+        "properties",
+        "url",
+        "format"
+      ],
+      [
+        "definitions",
+        "file_attachment_asset",
+        "properties",
+        "preview_url",
+        "format"
+      ],
+      [
+        "definitions",
+        "change_history",
+        "items",
+        "properties",
+        "public_timestamp",
+        "format"
+      ],
+      [
+        "properties",
+        "last_edited_at",
+        "format"
+      ]
+    ],
+    "format_policy": "Nonasserting in original oracle; backend inputs must not strengthen them."
+  },
+  "benchmark-stress-12": {
+    "reason": "Closed presence-XOR alternatives for varighet; disjoint closed-key alternatives for lovbud/personForetak; nonasserting format erasure.",
+    "equivalence_argument": "varighet permits only lengde/ubestemtTid and requires exactly one; the two closed alternatives preserve each selected child schema and exclude the opposite key. The already closed lovbud and personForetak alternatives require mutually exclusive property names, so oneOf equals anyOf. Nonasserting formats impose no conditions.",
+    "nonasserting_format_paths": [
+      [
+        "definitions",
+        "dato",
+        "format"
+      ],
+      [
+        "definitions",
+        "datoTid",
+        "format"
+      ],
+      [
+        "definitions",
+        "epost",
+        "format"
+      ],
+      [
+        "definitions",
+        "forsendelse",
+        "properties",
+        "sendtTid",
+        "format"
+      ]
+    ],
+    "format_policy": "Nonasserting in original oracle; backend inputs must not strengthen them."
+  },
+  "benchmark-stress-36": {
+    "reason": "Erase nonasserting format annotations for backend inputs.",
+    "equivalence_argument": "The original independent validator uses no FormatChecker. Format annotations impose no assertion at any schema position, including inside oneOf; removing them preserves every accepted JSON value.",
+    "nonasserting_format_paths": [
+      [
+        "definitions",
+        "suggestions",
+        "actions",
+        "calendarAction",
+        "properties",
+        "calendarAction",
+        "oneOf",
+        0,
+        "properties",
+        "createCalendarEvent",
+        "properties",
+        "fallbackUrl",
+        "format"
+      ],
+      [
+        "definitions",
+        "suggestions",
+        "actions",
+        "calendarAction",
+        "properties",
+        "calendarAction",
+        "oneOf",
+        0,
+        "properties",
+        "createCalendarEvent",
+        "properties",
+        "endTime",
+        "format"
+      ],
+      [
+        "definitions",
+        "suggestions",
+        "actions",
+        "calendarAction",
+        "properties",
+        "calendarAction",
+        "oneOf",
+        0,
+        "properties",
+        "createCalendarEvent",
+        "properties",
+        "startTime",
+        "format"
+      ],
+      [
+        "definitions",
+        "suggestions",
+        "actions",
+        "mapAction",
+        "properties",
+        "mapAction",
+        "oneOf",
+        0,
+        "properties",
+        "showLocation",
+        "properties",
+        "fallbackUrl",
+        "format"
+      ],
+      [
+        "definitions",
+        "suggestions",
+        "actions",
+        "dialerAction",
+        "properties",
+        "dialerAction",
+        "oneOf",
+        2,
+        "properties",
+        "dialVideoCall",
+        "properties",
+        "fallbackUrl",
+        "format"
+      ],
+      [
+        "definitions",
+        "suggestions",
+        "actions",
+        "dialerAction",
+        "properties",
+        "dialerAction",
+        "oneOf",
+        1,
+        "properties",
+        "dialEnrichedCall",
+        "properties",
+        "fallbackUrl",
+        "format"
+      ],
+      [
+        "definitions",
+        "suggestions",
+        "actions",
+        "dialerAction",
+        "properties",
+        "dialerAction",
+        "oneOf",
+        0,
+        "properties",
+        "dialPhoneNumber",
+        "properties",
+        "fallbackUrl",
+        "format"
+      ],
+      [
+        "definitions",
+        "suggestions",
+        "actions",
+        "urlAction",
+        "properties",
+        "urlAction",
+        "oneOf",
+        0,
+        "properties",
+        "openUrl",
+        "oneOf",
+        1,
+        "properties",
+        "url",
+        "format"
+      ],
+      [
+        "definitions",
+        "suggestions",
+        "actions",
+        "urlAction",
+        "properties",
+        "urlAction",
+        "oneOf",
+        0,
+        "properties",
+        "openUrl",
+        "oneOf",
+        0,
+        "properties",
+        "url",
+        "format"
+      ]
+    ],
+    "format_policy": "Nonasserting in original oracle; backend inputs must not strengthen them."
+  },
+  "benchmark-stress-39": {
+    "reason": "Erase nonasserting format annotations for backend inputs.",
+    "equivalence_argument": "The original independent validator uses no FormatChecker. Format annotations impose no assertion at any schema position, including inside oneOf; removing them preserves every accepted JSON value.",
+    "nonasserting_format_paths": [
+      [
+        "properties",
+        "changelog",
+        "items",
+        "properties",
+        "updated_at",
+        "items",
+        "format"
+      ]
+    ],
+    "format_policy": "Nonasserting in original oracle; backend inputs must not strengthen them."
+  },
+  "benchmark-stress-42": {
+    "reason": "Erase nonasserting format annotations for backend inputs.",
+    "equivalence_argument": "The original independent validator uses no FormatChecker. Format annotations impose no assertion at any schema position, including inside oneOf; removing them preserves every accepted JSON value.",
+    "nonasserting_format_paths": [
+      [
+        "definitions",
+        "licenses",
+        "items",
+        "properties",
+        "end",
+        "format"
+      ],
+      [
+        "definitions",
+        "licenses",
+        "items",
+        "properties",
+        "start",
+        "format"
+      ],
+      [
+        "definitions",
+        "released",
+        "format"
+      ],
+      [
+        "properties",
+        "document_created",
+        "format"
+      ]
+    ],
+    "format_policy": "Nonasserting in original oracle; backend inputs must not strengthen them."
+  },
+  "benchmark-stress-43": {
+    "reason": "Replace date_time $ref-with-sibling intersection by its exact narrowed string type; erase nonasserting formats.",
+    "equivalence_argument": "Draft2019 applies $ref siblings. Any admits null/boolean/object/number/string, while both anyOf alternatives require string. Formats are nonasserting. Their intersection is exactly all strings, including empty and arbitrary non-date strings; null and arrays are rejected.",
+    "nonasserting_format_paths": [
+      [
+        "$defs",
+        "Grant",
+        "properties",
+        "start_date",
+        "format"
+      ],
+      [
+        "$defs",
+        "Grant",
+        "properties",
+        "end_date",
+        "format"
+      ],
+      [
+        "$defs",
+        "Acquisition",
+        "properties",
+        "date_time",
+        "anyOf",
+        1,
+        "format"
+      ],
+      [
+        "$defs",
+        "Acquisition",
+        "properties",
+        "date_time",
+        "anyOf",
+        0,
+        "format"
+      ]
+    ],
+    "format_policy": "Nonasserting in original oracle; backend inputs must not strengthen them."
+  },
+  "benchmark-stress-45": {
+    "reason": "Distribute all root assertions into the two anyOf alternatives, preserving their conjunction.",
+    "equivalence_argument": "C AND (required submissions OR required deletions) is (C AND required submissions) OR (C AND required deletions). Each branch copies the complete original type/properties/open-extra policy and all8 required root fields. Both branches may match when both arrays exist, exactly as original anyOf. No property/value/branch is pruned."
+  },
+  "benchmark-stress-26": {
+    "reason": "Expand closed schedulingTime presence-XOR while preserving common required format property.",
+    "equivalence_argument": "Original object allows only format, timezone, region, requires format, and requires exactly one of timezone/region. The two complete closed alternatives each require format and its selected property, forbid the opposite property and preserve every original value constraint."
+  }
+}

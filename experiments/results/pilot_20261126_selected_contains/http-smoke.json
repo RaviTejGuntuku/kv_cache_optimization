@@ -1,0 +1,40 @@
+{
+  "url": "http://127.0.0.1:8773",
+  "schema": {
+    "type": "array",
+    "items": {
+      "type": "string"
+    },
+    "contains": {
+      "pattern": "^a"
+    },
+    "minItems": 2,
+    "maxItems": 2,
+    "minContains": 1,
+    "maxContains": 1
+  },
+  "trace": [
+    {
+      "path": "/0",
+      "constraint": {
+        "pattern": "^a"
+      }
+    },
+    {
+      "path": "/1",
+      "constraint": {
+        "not": {
+          "pattern": "^a"
+        }
+      }
+    }
+  ],
+  "result": {
+    "status": "success",
+    "value": [
+      "a",
+      "b"
+    ],
+    "output_bytes": 9
+  }
+}

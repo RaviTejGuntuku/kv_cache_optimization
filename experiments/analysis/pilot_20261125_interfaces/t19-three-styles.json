@@ -1,0 +1,49 @@
+{
+  "scope": "Observed development ablation rows only; not held-out performance",
+  "raw_path": "experiments/results/pilot_20261125_interfaces/t19-three-styles.json",
+  "raw_sha256": "be2ba7b8b410f8fc2a3d506b3b20aa62365bab06bdd6455c7652f7daaff76699",
+  "manifest_sha256": "10e58f3fb6b2a501d54d95afdc5a30ebcdc0d655b228737a601b7defe2b20586",
+  "reasoning": false,
+  "max_generated_tokens": 2048,
+  "results": [
+    {
+      "id": "T19",
+      "prompt_style": "prefix",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "all specified accession facts; exactly the three source batches, independent of array order; no extra fields",
+        "passed": false
+      },
+      "generated_tokens": 63,
+      "result": "error",
+      "failure_code": "MODEL_OUTPUT_INVALID",
+      "failure": "Extra field collides with a declared property"
+    },
+    {
+      "id": "T19",
+      "prompt_style": "concise",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "all specified accession facts; exactly the three source batches, independent of array order; no extra fields",
+        "passed": false
+      },
+      "generated_tokens": 111,
+      "result": "error",
+      "failure_code": "MODEL_OUTPUT_INVALID",
+      "failure": "Extra field collides with a declared property"
+    },
+    {
+      "id": "T19",
+      "prompt_style": "compact",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "all specified accession facts; exactly the three source batches, independent of array order; no extra fields",
+        "passed": false
+      },
+      "generated_tokens": 43,
+      "result": "error",
+      "failure_code": "MODEL_OUTPUT_INVALID",
+      "failure": "Extra field collides with a declared property"
+    }
+  ]
+}

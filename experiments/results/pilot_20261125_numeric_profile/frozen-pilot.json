@@ -1,0 +1,51 @@
+{
+  "scope": "Compiler readiness within explicit numeric limits; not model quality",
+  "numeric_profile": {
+    "significant_digits": 16,
+    "min_order": -12,
+    "max_order": 12
+  },
+  "measurement_timeout_seconds": 120,
+  "source_commit": "4f1399c689b35e87fa4ccd60df8da56f32787e60",
+  "manifest_sha256": "10e58f3fb6b2a501d54d95afdc5a30ebcdc0d655b228737a601b7defe2b20586",
+  "tasks": [
+    {
+      "id": "T05",
+      "schema_sha256": "265ce299bade334b8d87934f06fdd640c9d151b94d462091736be4bb4f9fcd54",
+      "target": "valid_task_completion",
+      "result": {
+        "status": "error",
+        "code": "CONSTRUCTION_UNAVAILABLE",
+        "path": "#/properties/telemetry_tags",
+        "message": "Nonfinite uniqueness/matching constructor pending"
+      },
+      "exit_code": 1,
+      "seconds": 1.0236556660092901
+    },
+    {
+      "id": "T14",
+      "schema_sha256": "0093d1f3aae875395b4aece72fa68f921305aff6cbccada3e6ae6bc54a578bbc",
+      "target": "valid_task_completion",
+      "result": {
+        "status": "compiled"
+      },
+      "exit_code": 0,
+      "artifact_bytes": 181906,
+      "artifact_sha256": "173a9dcbea7970e825d4a36839a1131dd9f769b43b69508268aea71169656e1f",
+      "seconds": 0.8022539590019733
+    },
+    {
+      "id": "T19",
+      "schema_sha256": "0e7875b1d7ba5f705fbf1f78e440b892079bb0fd35c4127c6f34047cd2b7a45c",
+      "target": "valid_task_completion",
+      "result": {
+        "status": "compiled"
+      },
+      "exit_code": 0,
+      "artifact_bytes": 211512,
+      "artifact_sha256": "1a984c264ac16e813c1a0c94b324f012983912b190fa76d88cdf58933e5dda91",
+      "seconds": 0.40680120800971054
+    }
+  ],
+  "compiler_sha256": "6b7a6710bde6321c001147dd49a91339836f7e680ddb312448f708ca6b07dd01"
+}

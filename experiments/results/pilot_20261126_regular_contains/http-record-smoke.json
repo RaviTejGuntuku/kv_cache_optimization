@@ -1,0 +1,81 @@
+{
+  "url": "http://127.0.0.1:8773",
+  "schema": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "properties": {
+        "tag": {
+          "type": "string"
+        },
+        "payload": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tag",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "contains": {
+      "properties": {
+        "tag": {
+          "pattern": "^primary_"
+        }
+      },
+      "required": [
+        "tag"
+      ]
+    },
+    "minItems": 2,
+    "maxItems": 2,
+    "minContains": 1,
+    "maxContains": 1
+  },
+  "trace": [
+    {
+      "restrictions": {
+        "matching_schema": {
+          "pattern": "^primary_"
+        },
+        "instruction": "Choose whether this record should have its named field satisfy the matching condition. The engine will ask for its fields next.",
+        "matching_field": "tag"
+      }
+    },
+    {
+      "status": "need_input",
+      "role": null
+    },
+    {
+      "status": "need_input",
+      "role": null
+    },
+    {
+      "status": "need_input",
+      "role": null
+    },
+    {
+      "status": "need_input",
+      "role": null
+    },
+    {
+      "status": "success",
+      "role": null
+    }
+  ],
+  "result": {
+    "status": "success",
+    "value": [
+      {
+        "tag": "primary_a",
+        "payload": "x"
+      },
+      {
+        "tag": "other",
+        "payload": "y"
+      }
+    ],
+    "output_bytes": 65
+  }
+}

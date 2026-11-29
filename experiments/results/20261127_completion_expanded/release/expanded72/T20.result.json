@@ -1,0 +1,45 @@
+{
+  "suite": "expanded72",
+  "id": "T20",
+  "benchmark": "mdonigian",
+  "upstream_id": "eval-476",
+  "target": "valid_task_completion",
+  "schema_sha256": "a10ef1fbf1b76cdd55ae4ef6ca87eb404a8e9a33d88b0803a0770332847e311e",
+  "profile": {
+    "max_output_bytes": 32768,
+    "numeric_profile": {
+      "significant_digits": 16,
+      "min_order": -12,
+      "max_order": 12
+    },
+    "max_recursive_calls": 128
+  },
+  "result": {
+    "status": "error",
+    "code": "UNSUPPORTED_COMBINATION",
+    "path": "#/properties/hives",
+    "message": "Unique item domains containing arrays are outside the initial policy"
+  },
+  "compiled": false,
+  "seconds": 0.010296416003257036,
+  "exit_code": 1,
+  "stdout_sha256": "3bc0f15b84b53f4c285e1940d8b18a28325d547ae8da4c0abe26d37bc928ff28",
+  "stdout_bytes": 161,
+  "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+  "stderr": "",
+  "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/T20.schema.json",
+  "comparison": {
+    "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+    "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+    "schema_and_numeric_byte_profile_match": true,
+    "prior_compile_status": "rejected",
+    "prior_result": {
+      "status": "error",
+      "code": "UNSUPPORTED_COMBINATION",
+      "path": "#/properties/hives",
+      "message": "Unique item domains containing arrays are outside the initial policy"
+    },
+    "transition": "rejected -> rejected"
+  },
+  "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/T20.response.json.gz"
+}

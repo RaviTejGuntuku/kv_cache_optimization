@@ -1,0 +1,116 @@
+{
+  "scope": "Native fixture steering, not learned generation",
+  "probes": [
+    {
+      "instance": {
+        "name": "city-data",
+        "license": {
+          "type": "MIT",
+          "url": "https://example.org/license"
+        },
+        "contributors": [
+          "Ada",
+          {
+            "name": "Lin"
+          }
+        ],
+        "resources": [
+          {
+            "name": "readings",
+            "path": "data/readings.csv",
+            "mediatype": "text/csv",
+            "bytes": 1000,
+            "hash": "sha256:ab12",
+            "sources": [
+              {
+                "name": "City Office"
+              }
+            ],
+            "licence": "MIT"
+          }
+        ]
+      },
+      "expected_valid": true,
+      "result": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 58
+      }
+    },
+    {
+      "instance": {
+        "name": "city-data",
+        "license": {
+          "type": "MIT",
+          "url": "https://example.org/license"
+        },
+        "contributors": [
+          "Ada",
+          {
+            "name": "Lin"
+          }
+        ],
+        "resources": [
+          {
+            "name": "readings",
+            "path": "data/readings.csv",
+            "mediatype": "text/csv",
+            "bytes": 1000,
+            "hash": "sha256:zz",
+            "sources": [
+              {
+                "name": "City Office"
+              }
+            ],
+            "licence": "MIT"
+          }
+        ]
+      },
+      "expected_valid": false,
+      "result": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_OUTPUT_INVALID",
+        "holes": 40
+      }
+    },
+    {
+      "instance": {
+        "name": "city-data",
+        "license": {
+          "type": "MIT",
+          "url": "https://example.org/license"
+        },
+        "contributors": [
+          "Ada",
+          {
+            "name": "Lin"
+          }
+        ],
+        "resources": [
+          {
+            "name": "readings",
+            "path": "data/readings.csv",
+            "mediatype": "csv",
+            "bytes": 1000,
+            "hash": "sha256:ab12",
+            "sources": [
+              {
+                "name": "City Office"
+              }
+            ],
+            "licence": "MIT"
+          }
+        ]
+      },
+      "expected_valid": false,
+      "result": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_OUTPUT_INVALID",
+        "holes": 35
+      }
+    }
+  ]
+}

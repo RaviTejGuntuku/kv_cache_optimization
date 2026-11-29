@@ -1,0 +1,1170 @@
+From a641b5fd3a576d8e45fad67757473b07fd9b6bc6 Mon Sep 17 00:00:00 2001
+From: RaviTejGuntuku <tej.guntuku@gmail.com>
+Date: Mon, 21 Sep 2026 15:24:08 -0500
+Subject: [PATCH 1/4] feat: trace HiCache prefetch timing
+
+---
+ .../sglang/srt/managers/cache_controller.py   | 142 +++++++++++-
+ python/sglang/srt/mem_cache/hiradix_cache.py  |  17 +-
+ .../hybrid_cache/hybrid_cache_controller.py   |  14 +-
+ python/sglang/srt/models/qwen2.py             |  19 ++
+ .../srt/observability/asap_prefetch_trace.py  | 214 ++++++++++++++++++
+ test/srt/test_asap_prefetch_trace.py          |  53 +++++
+ 6 files changed, 451 insertions(+), 8 deletions(-)
+ create mode 100644 python/sglang/srt/observability/asap_prefetch_trace.py
+ create mode 100644 test/srt/test_asap_prefetch_trace.py
+
+diff --git a/python/sglang/srt/managers/cache_controller.py b/python/sglang/srt/managers/cache_controller.py
+index a78e4059d6..108dbd393c 100644
+--- a/python/sglang/srt/managers/cache_controller.py
++++ b/python/sglang/srt/managers/cache_controller.py
+@@ -41,6 +41,7 @@ from sglang.srt.layers.dp_attention import (
+     is_dp_attention_enabled,
+ )
+ from sglang.srt.mem_cache.memory_pool import MLATokenToKVPool
++from sglang.srt.observability.asap_prefetch_trace import get_asap_prefetch_trace
+ from sglang.srt.utils import get_device_module
+
+ logger = logging.getLogger(__name__)
+@@ -53,13 +54,77 @@ class LayerLoadingEvent:
+         self._num_layers = num_layers
+-        self.load_events = [device_module.Event() for _ in range(num_layers)]
++        self.load_events = [
++            device_module.Event(enable_timing=True) for _ in range(num_layers)
++        ]
+         self.start_event = device_module.Event()  # start event on controller stream
++        self.layer_bytes = [0 for _ in range(num_layers)]
++        self.layer_contexts = [[] for _ in range(num_layers)]
++        self.transfer_ids = [-1 for _ in range(num_layers)]
++        self.consumed = [False for _ in range(num_layers)]
+
+-    def complete(self, layer_index: int):
++    def complete(
++        self,
++        layer_index: int,
++        *,
++        layer_bytes: int = 0,
++        contexts: Optional[list[dict]] = None,
++        transfer_id: int = -1,
++    ):
+         assert 0 <= layer_index < self._num_layers
+         self.load_events[layer_index].record()
++        self.layer_bytes[layer_index] = layer_bytes
++        self.layer_contexts[layer_index] = contexts or []
++        self.transfer_ids[layer_index] = transfer_id
++        self.consumed[layer_index] = False
++        trace = get_asap_prefetch_trace()
++        trace.cuda_event(
++            "read_buffer_delta",
++            self.load_events[layer_index],
++            layer=layer_index,
++            state="IN_FLIGHT_H2D",
++            delta_bytes=-layer_bytes,
++            transfer_id=transfer_id,
++            contexts=contexts or [],
++        )
++        trace.cuda_event(
++            "read_buffer_delta",
++            self.load_events[layer_index],
++            layer=layer_index,
++            state="READY_NOT_CONSUMED",
++            delta_bytes=layer_bytes,
++            transfer_id=transfer_id,
++            contexts=contexts or [],
++        )
+
+     def wait(self, layer_index: int):
+-        device_module.current_stream().wait_event(self.load_events[layer_index])
++        stream = device_module.current_stream()
++        trace = get_asap_prefetch_trace()
++        if trace.enabled and not self.consumed[layer_index]:
++            demand_event = device_module.Event(enable_timing=True)
++            resume_event = device_module.Event(enable_timing=True)
++            demand_event.record(stream)
++            stream.wait_event(self.load_events[layer_index])
++            resume_event.record(stream)
++            trace.cuda_interval(
++                "kv_arrival_stall",
++                demand_event,
++                resume_event,
++                layer=layer_index,
++                bytes=self.layer_bytes[layer_index],
++                transfer_id=self.transfer_ids[layer_index],
++                contexts=self.layer_contexts[layer_index],
++            )
++            trace.cuda_event(
++                "read_buffer_delta",
++                resume_event,
++                layer=layer_index,
++                state="READY_NOT_CONSUMED",
++                delta_bytes=-self.layer_bytes[layer_index],
++                transfer_id=self.transfer_ids[layer_index],
++                contexts=self.layer_contexts[layer_index],
++            )
++            self.consumed[layer_index] = True
++        else:
++            stream.wait_event(self.load_events[layer_index])
+
+     @property
+     def finish_event(self):
+@@ -107,6 +170,7 @@ class CacheOperation:
+         device_indices: torch.Tensor,
+         node_id: int,
+         priority: Optional[int] = None,
++        trace_context: Optional[dict] = None,
+     ):
+         self.host_indices = host_indices
+         self.device_indices = device_indices
+@@ -117,6 +181,7 @@ class CacheOperation:
+         CacheOperation.counter += 1
+         # default priority is the order of creation
+         self.priority = priority if priority is not None else self.id
++        self.trace_contexts = [trace_context] if trace_context else []
+
+     @staticmethod
+     def merge_ops(ops: List[CacheOperation]) -> CacheOperation:
+@@ -132,6 +197,9 @@ class CacheOperation:
+             node_ids.extend(op.node_ids)
+         merged_op = CacheOperation(host_indices, device_indices, -1, priority)
+         merged_op.node_ids = node_ids
++        merged_op.trace_contexts = [
++            context for op in ops for context in op.trace_contexts
++        ]
+         return merged_op
+
+     def __lt__(self, other: CacheOperation):
+@@ -686,8 +754,8 @@ class HiCacheController:
+         host_indices, device_indices = self.move_indices(op)
+         self.write_queue.clear()
+ 
+-        start_event = device_module.Event()
+-        finish_event = device_module.Event()
++        start_event = device_module.Event(enable_timing=True)
++        finish_event = device_module.Event(enable_timing=True)
+ 
+         start_event.record()
+         with device_module.stream(self.write_stream):
+@@ -704,6 +772,16 @@ class HiCacheController:
+             if device_indices.is_cuda:
+                 device_indices.record_stream(self.write_stream)
+
++        total_bytes = self._trace_transfer_bytes(len(device_indices), self.layer_num)
++        get_asap_prefetch_trace().cuda_interval(
++            "d2h_transfer",
++            start_event,
++            finish_event,
++            bytes=total_bytes,
++            node_ids=op.node_ids,
++            contexts=op.trace_contexts,
++        )
++
+         self.ack_write_queue.append(HiCacheAck(start_event, finish_event, op.node_ids))
+
+     def load(
+@@ -711,6 +789,7 @@ class HiCacheController:
+         host_indices: torch.Tensor,
+         priority: Optional[int] = None,
+         node_id: int = -1,
++        trace_context: Optional[dict] = None,
+     ) -> Optional[torch.Tensor]:
+         """
+         Load KV caches from host memory to device memory.
+@@ -718,11 +797,28 @@ class HiCacheController:
+         device_indices = self.mem_pool_device_allocator.alloc(len(host_indices))
+         if device_indices is None:
+             return None
+-        self.load_queue.append(
+-            CacheOperation(host_indices, device_indices, node_id, priority)
++        operation = CacheOperation(
++            host_indices,
++            device_indices,
++            node_id,
++            priority,
++            trace_context=trace_context,
++        )
++        self.load_queue.append(operation)
++        total_bytes = self._trace_transfer_bytes(len(host_indices), self.layer_num)
++        get_asap_prefetch_trace().cpu_event(
++            "read_buffer_delta",
++            state="RESERVED",
++            delta_bytes=total_bytes,
++            transfer_id=operation.id,
++            contexts=operation.trace_contexts,
+         )
+         return device_indices
+
++    def _trace_transfer_bytes(self, num_tokens: int, num_layers: int = 1) -> int:
++        token_stride = int(getattr(self.mem_pool_host, "token_stride_size", 0))
++        return int(num_tokens) * num_layers * token_stride * 2
++
+     def move_indices(self, op: CacheOperation):
+         host_indices, device_indices = op.host_indices, op.device_indices
+         # move indices to GPU if using kernels, to host if using direct indexing
+@@ -760,6 +856,28 @@ class HiCacheController:
+         with device_module.stream(self.load_stream):
+             producer_event.start_event.wait(self.load_stream)
+             for i in range(self.layer_num):
++                layer_bytes = self._trace_transfer_bytes(len(host_indices))
++                transfer_start = device_module.Event(enable_timing=True)
++                transfer_start.record(self.load_stream)
++                trace = get_asap_prefetch_trace()
++                trace.cuda_event(
++                    "read_buffer_delta",
++                    transfer_start,
++                    layer=i,
++                    state="RESERVED",
++                    delta_bytes=-layer_bytes,
++                    transfer_id=op.id,
++                    contexts=op.trace_contexts,
++                )
++                trace.cuda_event(
++                    "read_buffer_delta",
++                    transfer_start,
++                    layer=i,
++                    state="IN_FLIGHT_H2D",
++                    delta_bytes=layer_bytes,
++                    transfer_id=op.id,
++                    contexts=op.trace_contexts,
++                )
+                 self.mem_pool_host.load_to_device_per_layer(
+                     self.mem_pool_device,
+                     host_indices,
+@@ -767,7 +885,21 @@ class HiCacheController:
+                     i,
+                     self.io_backend,
+                 )
+-                producer_event.complete(i)
++                producer_event.complete(
++                    i,
++                    layer_bytes=layer_bytes,
++                    contexts=op.trace_contexts,
++                    transfer_id=op.id,
++                )
++                trace.cuda_interval(
++                    "h2d_transfer",
++                    transfer_start,
++                    producer_event.load_events[i],
++                    layer=i,
++                    bytes=layer_bytes,
++                    transfer_id=op.id,
++                    contexts=op.trace_contexts,
++                )
+             # NOTE: We must save the host indices and device indices here,
+             # this is because we need to guarantee that these tensors are
+             # still alive when the load stream is executing.
+diff --git a/python/sglang/srt/mem_cache/hiradix_cache.py b/python/sglang/srt/mem_cache/hiradix_cache.py
+index f9ecc0e690..c2ac186eef 100644
+--- a/python/sglang/srt/mem_cache/hiradix_cache.py
++++ b/python/sglang/srt/mem_cache/hiradix_cache.py
+@@ -54,6 +54,7 @@ from sglang.srt.mem_cache.radix_cache import (
+ )
+ from sglang.srt.mem_cache.utils import convert_to_bigram_key
+ from sglang.srt.observability.metrics_collector import StorageMetricsCollector
++from sglang.srt.observability.asap_prefetch_trace import parse_request_id
+
+ if TYPE_CHECKING:
+     from sglang.srt.mem_cache.cache_init_params import CacheInitParams
+@@ -938,7 +939,10 @@ class HiRadixCache(RadixCache):
+                 heapq.heappush(eviction_heap, (new_priority, x.parent))
+
+     def load_back(
+-        self, node: TreeNode, mem_quota: Optional[int] = None
++        self,
++        node: TreeNode,
++        mem_quota: Optional[int] = None,
++        trace_context: Optional[dict] = None,
+     ) -> Optional[torch.Tensor]:
+
+         start_time = time.perf_counter()
+@@ -969,6 +973,7 @@ class HiRadixCache(RadixCache):
+         device_indices = self.cache_controller.load(
+             host_indices=host_indices,
+             node_id=last_hit_node.id,
++            trace_context=trace_context,
+             **self._get_extra_pools(),
+         )
+         if device_indices is None:
+@@ -976,6 +981,7 @@ class HiRadixCache(RadixCache):
+             device_indices = self.cache_controller.load(
+                 host_indices=host_indices,
+                 node_id=last_hit_node.id,
++                trace_context=trace_context,
+                 **self._get_extra_pools(),
+             )
+         self.dec_lock_ref(ancester_node)
+@@ -1012,8 +1018,15 @@ class HiRadixCache(RadixCache):
+     ):
+         last_node = params.last_host_node
+         mem_quota = params.mem_quota
++        trace_context = (
++            parse_request_id(params.req.rid)
++            if params.req is not None and params.req.rid is not None
++            else None
++        )
+         if last_node.evicted:
+-            loading_values = self.load_back(last_node, mem_quota)
++            loading_values = self.load_back(
++                last_node, mem_quota, trace_context=trace_context
++            )
+             if loading_values is not None:
+                 logger.debug(
+                     f"loading back {len(loading_values)} tokens for node {last_node.id}"
+diff --git a/python/sglang/srt/mem_cache/hybrid_cache/hybrid_cache_controller.py b/python/sglang/srt/mem_cache/hybrid_cache/hybrid_cache_controller.py
+index 7fd9580b26..054ffe3ef8 100644
+--- a/python/sglang/srt/mem_cache/hybrid_cache/hybrid_cache_controller.py
++++ b/python/sglang/srt/mem_cache/hybrid_cache/hybrid_cache_controller.py
+@@ -44,8 +44,15 @@ class CacheOperation(BaseCacheOperation):
+         node_id: int,
+         priority: Optional[int] = None,
+         pool_transfers: Optional[list[PoolTransfer]] = None,
++        trace_context: Optional[dict] = None,
+     ):
+-        super().__init__(host_indices, device_indices, node_id, priority)
++        super().__init__(
++            host_indices,
++            device_indices,
++            node_id,
++            priority,
++            trace_context=trace_context,
++        )
+         self.pool_transfers = pool_transfers
+
+     @staticmethod
+@@ -91,6 +98,9 @@ class CacheOperation(BaseCacheOperation):
+             pool_transfers=CacheOperation.merge_pool_transfers(ops),
+         )
+         merged.node_ids = node_ids
++        merged.trace_contexts = [
++            context for op in ops for context in op.trace_contexts
++        ]
+         return merged
+
+
+@@ -284,6 +294,7 @@ class HybridCacheController(BaseHiCacheController):
+         priority: Optional[int] = None,
+         node_id: int = -1,
+         extra_pools: Optional[list[PoolTransfer]] = None,
++        trace_context: Optional[dict] = None,
+     ) -> Optional[torch.Tensor]:
+         need_load_kv = host_indices.numel() > 0
+         if need_load_kv:
+@@ -311,6 +322,7 @@ class HybridCacheController(BaseHiCacheController):
+                 node_id,
+                 priority,
+                 pool_transfers=pool_transfers or None,
++                trace_context=trace_context,
+             )
+         )
+         return device_indices
+diff --git a/python/sglang/srt/models/qwen2.py b/python/sglang/srt/models/qwen2.py
+index 55659586d4..01bed26765 100644
+--- a/python/sglang/srt/models/qwen2.py
++++ b/python/sglang/srt/models/qwen2.py
+@@ -46,6 +46,7 @@ from sglang.srt.layers.vocab_parallel_embedding import (
+     VocabParallelEmbedding,
+ )
+ from sglang.srt.model_executor.forward_batch_info import ForwardBatch, PPProxyTensors
++from sglang.srt.observability.asap_prefetch_trace import get_asap_prefetch_trace
+ from sglang.srt.model_loader.weight_utils import (
+     default_weight_loader,
+     kv_cache_scales_loader,
+@@ -202,6 +203,7 @@ class Qwen2DecoderLayer(nn.Module):
+     ) -> None:
+         super().__init__()
+         self.hidden_size = config.hidden_size
++        self.layer_id = layer_id
+         rope_theta, rope_scaling = get_rope_config(config)
+         max_position_embeddings = getattr(config, "max_position_embeddings", 32768)
+         head_dim = getattr(config, "head_dim", None)
+@@ -240,6 +242,14 @@ class Qwen2DecoderLayer(nn.Module):
+         forward_batch: ForwardBatch,
+         residual: Optional[torch.Tensor],
+     ) -> Tuple[torch.Tensor, torch.Tensor]:
++        trace = get_asap_prefetch_trace()
++        trace_this_layer = trace.enabled and forward_batch.forward_mode.is_extend()
++        if trace_this_layer:
++            trace.set_context(forward_batch.rids)
++            compute_start = torch.cuda.Event(enable_timing=True)
++            compute_end = torch.cuda.Event(enable_timing=True)
++            compute_start.record()
++
+         # Self Attention
+         if residual is None:
+             residual = hidden_states
+@@ -255,6 +265,15 @@ class Qwen2DecoderLayer(nn.Module):
+         # Fully Connected
+         hidden_states, residual = self.post_attention_layernorm(hidden_states, residual)
+         hidden_states = self.mlp(hidden_states)
++        if trace_this_layer:
++            compute_end.record()
++            trace.cuda_interval(
++                "layer_compute",
++                compute_start,
++                compute_end,
++                layer=self.layer_id,
++            )
++            trace.clear_context()
+         return hidden_states, residual
+
+
+diff --git a/python/sglang/srt/observability/asap_prefetch_trace.py b/python/sglang/srt/observability/asap_prefetch_trace.py
+new file mode 100644
+index 0000000000..56a1c9f753
+--- /dev/null
++++ b/python/sglang/srt/observability/asap_prefetch_trace.py
+@@ -0,0 +1,214 @@
++from __future__ import annotations
++
++import atexit
++import json
++import os
++import threading
++import time
++from pathlib import Path
++from typing import Any, Optional
++
++
++TRACE_ENV = "SGLANG_ASAP_TRACE_PATH"
++
++
++def parse_request_id(request_id: str) -> dict[str, Any]:
++    if not request_id.startswith("asap|"):
++        return {"request_id": request_id}
++    result: dict[str, Any] = {"request_id": request_id}
++    for item in request_id.split("|")[1:]:
++        if "=" not in item:
++            continue
++        key, value = item.split("=", 1)
++        if key in {"b", "k", "rep", "lane", "ordinal"}:
++            result[key] = int(value)
++        else:
++            result[key] = value
++    return result
++
++
++class AsapPrefetchTrace:
++    def __init__(self, path: Optional[str] = None):
++        self.path = Path(path or os.environ.get(TRACE_ENV, "")) if (
++            path or os.environ.get(TRACE_ENV)
++        ) else None
++        self.enabled = self.path is not None
++        self._lock = threading.Lock()
++        self._pending: list[dict[str, Any]] = []
++        self._stop = threading.Event()
++        self._thread_local = threading.local()
++        self._origin_event = None
++        self._origin_cpu_ns = 0
++        self._fh = None
++        self._thread = None
++        if not self.enabled:
++            return
++
++        self.path.parent.mkdir(parents=True, exist_ok=True)
++        self._fh = self.path.open("a", encoding="utf-8")
++        self._thread = threading.Thread(
++            target=self._collector, name="asap-prefetch-trace", daemon=True
++        )
++        self._thread.start()
++        atexit.register(self.close)
++
++    def set_context(self, request_ids: Optional[list[str]]) -> None:
++        parsed = [parse_request_id(value) for value in request_ids or []]
++        context: dict[str, Any] = {"request_ids": request_ids or []}
++        if parsed:
++            for source, target in (
++                ("sweep", "sweep"),
++                ("b", "B"),
++                ("k", "K"),
++                ("rep", "repetition"),
++                ("server", "server"),
++            ):
++                values = {item.get(source) for item in parsed if source in item}
++                if len(values) == 1:
++                    context[target] = values.pop()
++        self._thread_local.context = context
++
++    def clear_context(self) -> None:
++        self._thread_local.context = {}
++
++    def context(self) -> dict[str, Any]:
++        return dict(getattr(self._thread_local, "context", {}) or {})
++
++    def cpu_event(self, event: str, **fields: Any) -> None:
++        if not self.enabled:
++            return
++        self._write(
++            {
++                "schema_version": "asap_prefetch_event.v1",
++                "clock": "cpu_monotonic",
++                "timestamp_ns": time.monotonic_ns(),
++                "event": event,
++                **self.context(),
++                **fields,
++            }
++        )
++
++    def cuda_event(self, event: str, marker, **fields: Any) -> None:
++        if not self.enabled:
++            return
++        self._ensure_origin()
++        with self._lock:
++            self._pending.append(
++                {
++                    "kind": "event",
++                    "event": event,
++                    "marker": marker,
++                    "fields": {**self.context(), **fields},
++                }
++            )
++
++    def cuda_interval(self, event: str, start, end, **fields: Any) -> None:
++        if not self.enabled:
++            return
++        self._ensure_origin()
++        with self._lock:
++            self._pending.append(
++                {
++                    "kind": "interval",
++                    "event": event,
++                    "start": start,
++                    "end": end,
++                    "fields": {**self.context(), **fields},
++                }
++            )
++
++    def _ensure_origin(self) -> None:
++        if self._origin_event is not None:
++            return
++        import torch
++
++        with self._lock:
++            if self._origin_event is not None:
++                return
++            self._origin_event = torch.cuda.Event(enable_timing=True)
++            self._origin_event.record()
++            self._origin_event.synchronize()
++            self._origin_cpu_ns = time.monotonic_ns()
++
++    def _gpu_timestamp_ns(self, marker) -> int:
++        return self._origin_cpu_ns + int(
++            self._origin_event.elapsed_time(marker) * 1_000_000
++        )
++
++    def _collector(self) -> None:
++        while not self._stop.wait(0.01):
++            self.flush_ready()
++
++    def flush_ready(self) -> None:
++        if not self.enabled:
++            return
++        ready: list[dict[str, Any]] = []
++        with self._lock:
++            remaining = []
++            for item in self._pending:
++                marker = (
++                    item["marker"] if item["kind"] == "event" else item["end"]
++                )
++                if marker.query():
++                    ready.append(item)
++                else:
++                    remaining.append(item)
++            self._pending = remaining
++        for item in ready:
++            fields = item["fields"]
++            if item["kind"] == "event":
++                row = {
++                    "schema_version": "asap_prefetch_event.v1",
++                    "clock": "cuda",
++                    "timestamp_ns": self._gpu_timestamp_ns(item["marker"]),
++                    "event": item["event"],
++                    **fields,
++                }
++            else:
++                start_ns = self._gpu_timestamp_ns(item["start"])
++                end_ns = self._gpu_timestamp_ns(item["end"])
++                row = {
++                    "schema_version": "asap_prefetch_event.v1",
++                    "clock": "cuda",
++                    "timestamp_ns": start_ns,
++                    "end_timestamp_ns": end_ns,
++                    "duration_ms": (end_ns - start_ns) / 1_000_000,
++                    "event": item["event"],
++                    **fields,
++                }
++            self._write(row)
++
++    def _write(self, row: dict[str, Any]) -> None:
++        with self._lock:
++            self._fh.write(json.dumps(row, sort_keys=True) + "\n")
++            self._fh.flush()
++
++    def close(self) -> None:
++        if not self.enabled or self._fh is None:
++            return
++        self._stop.set()
++        if self._thread is not None and self._thread is not threading.current_thread():
++            self._thread.join(timeout=2)
++        try:
++            import torch
++
++            if torch.cuda.is_available():
++                torch.cuda.synchronize()
++        except Exception:
++            pass
++        self.flush_ready()
++        with self._lock:
++            pending = len(self._pending)
++        if pending:
++            self.cpu_event("trace_error", pending_cuda_events=pending)
++        with self._lock:
++            self._fh.close()
++            self._fh = None
++        self.enabled = False
++
++
++_TRACE = AsapPrefetchTrace()
++
++
++def get_asap_prefetch_trace() -> AsapPrefetchTrace:
++    return _TRACE
+diff --git a/test/srt/test_asap_prefetch_trace.py b/test/srt/test_asap_prefetch_trace.py
+new file mode 100644
+index 0000000000..6ede94e11d
+--- /dev/null
++++ b/test/srt/test_asap_prefetch_trace.py
+@@ -0,0 +1,53 @@
++import json
++import importlib.util
++import tempfile
++import unittest
++from pathlib import Path
++
++MODULE_PATH = (
++    Path(__file__).parents[2]
++    / "python/sglang/srt/observability/asap_prefetch_trace.py"
++)
++SPEC = importlib.util.spec_from_file_location("asap_prefetch_trace", MODULE_PATH)
++MODULE = importlib.util.module_from_spec(SPEC)
++assert SPEC.loader is not None
++SPEC.loader.exec_module(MODULE)
++AsapPrefetchTrace = MODULE.AsapPrefetchTrace
++parse_request_id = MODULE.parse_request_id
++
++
++class TestAsapPrefetchTrace(unittest.TestCase):
++    def test_parse_study_request_id(self):
++        parsed = parse_request_id(
++            "asap|server=stock_sglang_hicache|sweep=fast|b=4|k=32|rep=2|lane=3"
++        )
++        self.assertEqual(parsed["server"], "stock_sglang_hicache")
++        self.assertEqual(parsed["sweep"], "fast")
++        self.assertEqual(parsed["b"], 4)
++        self.assertEqual(parsed["k"], 32)
++        self.assertEqual(parsed["rep"], 2)
++        self.assertEqual(parsed["lane"], 3)
++
++    def test_cpu_event_inherits_uniform_batch_context(self):
++        with tempfile.TemporaryDirectory() as temp_dir:
++            path = Path(temp_dir) / "events.jsonl"
++            trace = AsapPrefetchTrace(str(path))
++            trace.set_context(
++                [
++                    "asap|server=hbm_oracle|sweep=medium|b=2|k=8|rep=1|lane=0",
++                    "asap|server=hbm_oracle|sweep=medium|b=2|k=8|rep=1|lane=1",
++                ]
++            )
++            trace.cpu_event("decision", queue_depth=3)
++            trace.close()
++
++            row = json.loads(path.read_text().splitlines()[0])
++            self.assertEqual(row["event"], "decision")
++            self.assertEqual(row["server"], "hbm_oracle")
++            self.assertEqual(row["B"], 2)
++            self.assertEqual(row["K"], 8)
++            self.assertEqual(row["queue_depth"], 3)
++
++
++if __name__ == "__main__":
++    unittest.main()
+--
+2.50.1 (Apple Git-155)
+
+
+From 66ec5879a16b31eff28a3eb43bf25e29b4b87411 Mon Sep 17 00:00:00 2001
+From: RaviTejGuntuku <tej.guntuku@gmail.com>
+Date: Mon, 21 Sep 2026 15:42:15 -0500
+Subject: [PATCH 2/4] feat: record prefetch decision overhead
+
+---
+ .../sglang/srt/managers/cache_controller.py   | 23 ++++++++++++++++++-
+ .../srt/observability/asap_prefetch_trace.py  | 19 +++++++++++++++
+ test/srt/test_asap_prefetch_trace.py          |  5 ++--
+ 3 files changed, 44 insertions(+), 3 deletions(-)
+
+diff --git a/python/sglang/srt/managers/cache_controller.py b/python/sglang/srt/managers/cache_controller.py
+index 108dbd393c..adbc461a61 100644
+--- a/python/sglang/srt/managers/cache_controller.py
++++ b/python/sglang/srt/managers/cache_controller.py
+@@ -794,8 +794,16 @@ class HiCacheController:
+         """
+         Load KV caches from host memory to device memory.
+         """
++        submit_start_ns = time.monotonic_ns()
+         device_indices = self.mem_pool_device_allocator.alloc(len(host_indices))
+         if device_indices is None:
++            get_asap_prefetch_trace().cpu_event(
++                "prefetch_deferred",
++                reason="insufficient_hbm",
++                requested_tokens=len(host_indices),
++                load_queue_depth=len(self.load_queue),
++                trace_context=trace_context,
++            )
+             return None
+         operation = CacheOperation(
+             host_indices,
+@@ -806,13 +814,26 @@ class HiCacheController:
+         )
+         self.load_queue.append(operation)
+         total_bytes = self._trace_transfer_bytes(len(host_indices), self.layer_num)
+-        get_asap_prefetch_trace().cpu_event(
++        trace = get_asap_prefetch_trace()
++        trace.cpu_event(
+             "read_buffer_delta",
+             state="RESERVED",
+             delta_bytes=total_bytes,
+             transfer_id=operation.id,
+             contexts=operation.trace_contexts,
+         )
++        submit_end_ns = time.monotonic_ns()
++        trace.cpu_interval(
++            "controller_submit",
++            submit_start_ns,
++            submit_end_ns,
++            transfer_id=operation.id,
++            requested_tokens=len(host_indices),
++            requested_bytes=total_bytes,
++            load_queue_depth=len(self.load_queue),
++            free_hbm_tokens=self.mem_pool_device_allocator.available_size(),
++            contexts=operation.trace_contexts,
++        )
+         return device_indices
+
+     def _trace_transfer_bytes(self, num_tokens: int, num_layers: int = 1) -> int:
+diff --git a/python/sglang/srt/observability/asap_prefetch_trace.py b/python/sglang/srt/observability/asap_prefetch_trace.py
+index 56a1c9f753..d385f48c24 100644
+--- a/python/sglang/srt/observability/asap_prefetch_trace.py
++++ b/python/sglang/srt/observability/asap_prefetch_trace.py
+@@ -62,6 +62,7 @@ class AsapPrefetchTrace:
+                 ("k", "K"),
+                 ("rep", "repetition"),
+                 ("server", "server"),
++                ("phase", "phase"),
+             ):
+                 values = {item.get(source) for item in parsed if source in item}
+                 if len(values) == 1:
+@@ -88,6 +89,24 @@ class AsapPrefetchTrace:
+             }
+         )
+
++    def cpu_interval(
++        self, event: str, start_ns: int, end_ns: int, **fields: Any
++    ) -> None:
++        if not self.enabled:
++            return
++        self._write(
++            {
++                "schema_version": "asap_prefetch_event.v1",
++                "clock": "cpu_monotonic",
++                "timestamp_ns": start_ns,
++                "end_timestamp_ns": end_ns,
++                "duration_ms": (end_ns - start_ns) / 1_000_000,
++                "event": event,
++                **self.context(),
++                **fields,
++            }
++        )
++
+     def cuda_event(self, event: str, marker, **fields: Any) -> None:
+         if not self.enabled:
+             return
+diff --git a/test/srt/test_asap_prefetch_trace.py b/test/srt/test_asap_prefetch_trace.py
+index 6ede94e11d..bde8e59995 100644
+--- a/test/srt/test_asap_prefetch_trace.py
++++ b/test/srt/test_asap_prefetch_trace.py
+@@ -34,8 +34,8 @@ class TestAsapPrefetchTrace(unittest.TestCase):
+             trace = AsapPrefetchTrace(str(path))
+             trace.set_context(
+                 [
+-                    "asap|server=hbm_oracle|sweep=medium|b=2|k=8|rep=1|lane=0",
+-                    "asap|server=hbm_oracle|sweep=medium|b=2|k=8|rep=1|lane=1",
++                    "asap|server=hbm_oracle|sweep=medium|b=2|k=8|rep=1|lane=0|phase=reuse",
++                    "asap|server=hbm_oracle|sweep=medium|b=2|k=8|rep=1|lane=1|phase=reuse",
+                 ]
+             )
+             trace.cpu_event("decision", queue_depth=3)
+@@ -46,6 +46,7 @@ class TestAsapPrefetchTrace(unittest.TestCase):
+             self.assertEqual(row["server"], "hbm_oracle")
+             self.assertEqual(row["B"], 2)
+             self.assertEqual(row["K"], 8)
++            self.assertEqual(row["phase"], "reuse")
+             self.assertEqual(row["queue_depth"], 3)
+
+
+--
+2.50.1 (Apple Git-155)
+
+
+From aa6bc53d3ea5dbd99e44325cd4693f1709115432 Mon Sep 17 00:00:00 2001
+From: RaviTejGuntuku <tej.guntuku@gmail.com>
+Date: Mon, 21 Sep 2026 20:13:03 -0500
+Subject: [PATCH 3/4] feat: trace transition workload positions
+
+---
+ python/sglang/srt/observability/asap_prefetch_trace.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/python/sglang/srt/observability/asap_prefetch_trace.py b/python/sglang/srt/observability/asap_prefetch_trace.py
+index d385f48c24..6ffb709fd0 100644
+--- a/python/sglang/srt/observability/asap_prefetch_trace.py
++++ b/python/sglang/srt/observability/asap_prefetch_trace.py
+@@ -20,7 +20,7 @@ def parse_request_id(request_id: str) -> dict[str, Any]:
+         if "=" not in item:
+             continue
+         key, value = item.split("=", 1)
+-        if key in {"b", "k", "rep", "lane", "ordinal"}:
++        if key in {"b", "k", "rep", "lane", "ordinal", "position"}:
+             result[key] = int(value)
+         else:
+             result[key] = value
+@@ -63,6 +63,7 @@ class AsapPrefetchTrace:
+                 ("rep", "repetition"),
+                 ("server", "server"),
+                 ("phase", "phase"),
++                ("position", "sequence_position"),
+             ):
+                 values = {item.get(source) for item in parsed if source in item}
+                 if len(values) == 1:
+--
+2.50.1 (Apple Git-155)
+
+
+From 288f91bad858fe9372ec46055cd569636f02f9ed Mon Sep 17 00:00:00 2001
+From: RaviTejGuntuku <tej.guntuku@gmail.com>
+Date: Mon, 21 Sep 2026 20:50:41 -0500
+Subject: [PATCH 4/4] feat: trace LMCache layerwise retrievals
+
+---
+ .../storage/lmcache/lmc_radix_cache.py        | 242 +++++++++++++++++-
+ 1 file changed, 241 insertions(+), 1 deletion(-)
+
+diff --git a/python/sglang/srt/mem_cache/storage/lmcache/lmc_radix_cache.py b/python/sglang/srt/mem_cache/storage/lmcache/lmc_radix_cache.py
+index 9a82aa31f4..a04729884b 100644
+--- a/python/sglang/srt/mem_cache/storage/lmcache/lmc_radix_cache.py
++++ b/python/sglang/srt/mem_cache/storage/lmcache/lmc_radix_cache.py
+@@ -1,11 +1,18 @@
+ from __future__ import annotations
+
+ import logging
++import os
+ import threading
++import time
+ from typing import TYPE_CHECKING, Optional
+
+ import torch
+
++from sglang.srt.observability.asap_prefetch_trace import (
++    get_asap_prefetch_trace,
++    parse_request_id,
++)
++
+ from sglang.srt.mem_cache.base_prefix_cache import (
+     EvictParams,
+     EvictResult,
+@@ -52,12 +59,127 @@ class LayerTransferCounter:
+         self.num_layers = num_layers
+         self.load_stream = load_stream
+         self.lmc_connector = lmc_connector
++        self.load_stream = load_stream
++        self.active_transfers: list[dict] = []
++        self.last_waited_layer = -1
++
++    def register_transfer(
++        self,
++        *,
++        context: dict,
++        tokens: int,
++        bytes_per_token_per_layer: int,
++        transfer_id: int,
++    ) -> None:
++        traced_context = {**context, "transfer_id": transfer_id}
++        traced_context["trace_bytes"] = tokens * bytes_per_token_per_layer
++        self.active_transfers.append(
++            {
++                "context": traced_context,
++                "layer_bytes": tokens * bytes_per_token_per_layer,
++                "transfer_id": transfer_id,
++            }
++        )
+
+     def wait_until(self, layer_id: int):
+-        # Ensure ordering of the async loads wrt compute stream(s).
++        # Some attention backends request K and V separately. Treat the second
++        # accessor as the same consumer boundary, not a second layer advance.
++        if layer_id == self.last_waited_layer:
++            return
++        if layer_id < self.last_waited_layer:
++            self.last_waited_layer = -1
++        self.last_waited_layer = layer_id
++        trace = get_asap_prefetch_trace()
++        contexts = [item["context"] for item in self.active_transfers]
++        layer_bytes = sum(item["layer_bytes"] for item in self.active_transfers)
++        transfer_id = min(
++            (item["transfer_id"] for item in self.active_transfers), default=-1
++        )
++        stall_start_ns = time.monotonic_ns()
++        # Ensure the consumer layer cannot observe an incomplete async load.
+         self.load_stream.synchronize()
++        stall_end_ns = time.monotonic_ns()
++        if contexts:
++            trace.cpu_interval(
++                "kv_arrival_stall",
++                stall_start_ns,
++                stall_end_ns,
++                layer=layer_id,
++                bytes=layer_bytes,
++                transfer_id=transfer_id,
++                backend="lmcache",
++                contexts=contexts,
++            )
++            trace.cpu_event(
++                "read_buffer_delta",
++                layer=layer_id,
++                state="READY_NOT_CONSUMED",
++                delta_bytes=-layer_bytes,
++                transfer_id=transfer_id,
++                backend="lmcache",
++                contexts=contexts,
++            )
++        if layer_id + 1 >= self.num_layers:
++            self.active_transfers.clear()
++            return
+         with self.load_stream:
++            transfer_start = torch.cuda.Event(enable_timing=True)
++            transfer_end = torch.cuda.Event(enable_timing=True)
++            transfer_start.record(self.load_stream)
++            if contexts:
++                trace.cuda_event(
++                    "read_buffer_delta",
++                    transfer_start,
++                    layer=layer_id + 1,
++                    state="RESERVED",
++                    delta_bytes=-layer_bytes,
++                    transfer_id=transfer_id,
++                    backend="lmcache",
++                    contexts=contexts,
++                )
++                trace.cuda_event(
++                    "read_buffer_delta",
++                    transfer_start,
++                    layer=layer_id + 1,
++                    state="IN_FLIGHT_H2D",
++                    delta_bytes=layer_bytes,
++                    transfer_id=transfer_id,
++                    backend="lmcache",
++                    contexts=contexts,
++                )
+             self.lmc_connector.load_kv_layerwise(layer_id)
++            transfer_end.record(self.load_stream)
++            if contexts:
++                trace.cuda_event(
++                    "read_buffer_delta",
++                    transfer_end,
++                    layer=layer_id + 1,
++                    state="IN_FLIGHT_H2D",
++                    delta_bytes=-layer_bytes,
++                    transfer_id=transfer_id,
++                    backend="lmcache",
++                    contexts=contexts,
++                )
++                trace.cuda_event(
++                    "read_buffer_delta",
++                    transfer_end,
++                    layer=layer_id + 1,
++                    state="READY_NOT_CONSUMED",
++                    delta_bytes=layer_bytes,
++                    transfer_id=transfer_id,
++                    backend="lmcache",
++                    contexts=contexts,
++                )
++                trace.cuda_interval(
++                    "h2d_transfer",
++                    transfer_start,
++                    transfer_end,
++                    layer=layer_id + 1,
++                    bytes=layer_bytes,
++                    transfer_id=transfer_id,
++                    backend="lmcache",
++                    contexts=contexts,
++                )
+
+
+ class LMCRadixCache(RadixCache):
+@@ -100,9 +222,14 @@ class LMCRadixCache(RadixCache):
+                 "v_buffer",
+                 getattr(self.token_to_kv_pool_allocator._kvcache, "v_buffer"),
+             ),
+             tp_group=tp_group.device_group if tp_group is not None else None,
+         )
+
++        self._trace_bytes_per_token_per_layer = (
++            kvcache.k_buffer[0][0].numel() * kvcache.k_buffer[0].element_size()
++            + kvcache.v_buffer[0][0].numel() * kvcache.v_buffer[0].element_size()
++        )
++
+         self.load_stream = torch.cuda.Stream()
+         self.store_stream = torch.cuda.Stream()
+
+@@ -169,7 +297,31 @@ class LMCRadixCache(RadixCache):
+             ]
+         )
+
++        trace = get_asap_prefetch_trace()
++        trace_context = (
++            parse_request_id(params.req.rid)
++            if params.req is not None and params.req.rid is not None
++            else {"request_id": "lmcache-unattributed"}
++        )
++        transfer_id = time.monotonic_ns()
++        expected_total_bytes = (
++            uncached_len
++            * self._trace_bytes_per_token_per_layer
++            * self.layer_done_executor.num_layers
++        )
++        trace.cpu_event(
++            "read_buffer_delta",
++            state="RESERVED",
++            delta_bytes=expected_total_bytes,
++            transfer_id=transfer_id,
++            backend="lmcache",
++            contexts=[trace_context],
++        )
++        lookup_start_ns = time.monotonic_ns()
+         with torch.cuda.stream(self.load_stream):
++            transfer_start = torch.cuda.Event(enable_timing=True)
++            transfer_end = torch.cuda.Event(enable_timing=True)
++            transfer_start.record(self.load_stream)
+             num_retrieved = self.lmcache_connector.start_load_kv(
+                 LoadMetadata(
+                     token_ids=key.token_ids,  # full page-aligned key
+@@ -177,6 +329,18 @@ class LMCRadixCache(RadixCache):
+                     offset=value.numel() - prefix_pad,  # LMCache offset convention
+                 )
+             )
++            transfer_end.record(self.load_stream)
++        lookup_end_ns = time.monotonic_ns()
++        trace.cpu_interval(
++            "controller_submit",
++            lookup_start_ns,
++            lookup_end_ns,
++            requested_tokens=uncached_len,
++            requested_bytes=expected_total_bytes,
++            transfer_id=transfer_id,
++            backend="lmcache",
++            contexts=[trace_context],
++        )
+         logger.debug("num_retrieved_tokens: %s", num_retrieved)
+
+         if num_retrieved > 0:
+@@ -188,6 +352,73 @@ class LMCRadixCache(RadixCache):
+
+         if num_retrieved > 0:
+             fetched = num_retrieved - prefix_pad
++            actual_layer_bytes = fetched * self._trace_bytes_per_token_per_layer
++            actual_total_bytes = actual_layer_bytes * self.layer_done_executor.num_layers
++            if actual_total_bytes != expected_total_bytes:
++                trace.cpu_event(
++                    "read_buffer_delta",
++                    state="RESERVED",
++                    delta_bytes=actual_total_bytes - expected_total_bytes,
++                    transfer_id=transfer_id,
++                    backend="lmcache",
++                    contexts=[trace_context],
++                )
++            trace.cuda_event(
++                "read_buffer_delta",
++                transfer_start,
++                layer=0,
++                state="RESERVED",
++                delta_bytes=-actual_layer_bytes,
++                transfer_id=transfer_id,
++                backend="lmcache",
++                contexts=[trace_context],
++            )
++            trace.cuda_event(
++                "read_buffer_delta",
++                transfer_start,
++                layer=0,
++                state="IN_FLIGHT_H2D",
++                delta_bytes=actual_layer_bytes,
++                transfer_id=transfer_id,
++                backend="lmcache",
++                contexts=[trace_context],
++            )
++            trace.cuda_event(
++                "read_buffer_delta",
++                transfer_end,
++                layer=0,
++                state="IN_FLIGHT_H2D",
++                delta_bytes=-actual_layer_bytes,
++                transfer_id=transfer_id,
++                backend="lmcache",
++                contexts=[trace_context],
++            )
++            trace.cuda_event(
++                "read_buffer_delta",
++                transfer_end,
++                layer=0,
++                state="READY_NOT_CONSUMED",
++                delta_bytes=actual_layer_bytes,
++                transfer_id=transfer_id,
++                backend="lmcache",
++                contexts=[trace_context],
++            )
++            trace.cuda_interval(
++                "h2d_transfer",
++                transfer_start,
++                transfer_end,
++                layer=0,
++                bytes=actual_layer_bytes,
++                transfer_id=transfer_id,
++                backend="lmcache",
++                contexts=[trace_context],
++            )
++            self.layer_done_executor.register_transfer(
++                context=trace_context,
++                tokens=fetched,
++                bytes_per_token_per_layer=self._trace_bytes_per_token_per_layer,
++                transfer_id=transfer_id,
++            )
+             new_node = TreeNode(priority=last_node.priority)
+             start = value.numel()
+             end = start + fetched
+@@ -207,8 +438,16 @@ class LMCRadixCache(RadixCache):
+                 device_indices=value,
+                 last_device_node=last_node,
+                 last_host_node=last_node,
+             )
+
++        trace.cpu_event(
++            "read_buffer_delta",
++            state="RESERVED",
++            delta_bytes=-expected_total_bytes,
++            transfer_id=transfer_id,
++            backend="lmcache",
++            contexts=[trace_context],
++        )
+         return base_res
+
+     def cache_finished_req(self, req: Req, is_insert: bool = True) -> None:  # type: ignore[override]
+--
+2.50.1 (Apple Git-155)

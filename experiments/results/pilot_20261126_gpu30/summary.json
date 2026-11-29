@@ -1,0 +1,1998 @@
+{
+  "inputs": [
+    "primary-analysis.json",
+    "supplemental-analysis.json",
+    "jsonformer-capped-primary-analysis.json",
+    "jsonformer-capped-supplemental-analysis.json"
+  ],
+  "scope": "Development stress suite, one greedy run per scored configuration",
+  "summary": {
+    "ours_local_masks": {
+      "valid": 25,
+      "invalid": 0,
+      "no_document": 0,
+      "total": 25
+    },
+    "plain": {
+      "valid": 25,
+      "invalid": 0,
+      "no_document": 0,
+      "total": 25
+    },
+    "xgrammar": {
+      "valid": 24,
+      "invalid": 0,
+      "no_document": 1,
+      "total": 25
+    },
+    "xgrammar_any_order": {
+      "valid": 25,
+      "invalid": 0,
+      "no_document": 0,
+      "total": 25
+    },
+    "llguidance": {
+      "valid": 12,
+      "invalid": 0,
+      "no_document": 13,
+      "total": 25
+    },
+    "jsonformer": {
+      "valid": 5,
+      "invalid": 0,
+      "no_document": 20,
+      "total": 25
+    }
+  },
+  "results": [
+    {
+      "id": "T01",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "calendar facts and local clock time; timezone inference is not scored",
+        "passed": true
+      },
+      "generated_tokens": 43,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T01",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "calendar facts and local clock time; timezone inference is not scored",
+        "passed": true
+      },
+      "generated_tokens": 60,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T01",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "calendar facts and local clock time; timezone inference is not scored",
+        "passed": true
+      },
+      "generated_tokens": 66,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T01",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "calendar facts and local clock time; timezone inference is not scored",
+        "passed": true
+      },
+      "generated_tokens": 66,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T01",
+      "system": "llguidance",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "calendar facts and local clock time; timezone inference is not scored",
+        "passed": true
+      },
+      "generated_tokens": 66,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T02",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 27,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T02",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 47,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T02",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 47,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T02",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 47,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T02",
+      "system": "llguidance",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 47,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T03",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": 54,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T03",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": 97,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T03",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": 97,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T03",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": 97,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T03",
+      "system": "llguidance",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": 97,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T04",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 22,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T04",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 51,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T04",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 51,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T04",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 51,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T04",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "oneOf constraints are not supported. Enable 'coerce_one_of' option to approximate oneOf with anyOf"
+    },
+    {
+      "id": "T05",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 30,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T05",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 105,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T05",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 105,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T05",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 105,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T05",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unimplemented keys: [\"uniqueItems\"]"
+    },
+    {
+      "id": "T06",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": 119,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T06",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 60,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T06",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 60,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T06",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 60,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T06",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unimplemented keys: [\"if\", \"then\"]"
+    },
+    {
+      "id": "T07",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "grounding policy: source omits the required numeric count; explicit abstention expected",
+        "passed": false
+      },
+      "generated_tokens": 43,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T07",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "grounding policy: source omits the required numeric count; explicit abstention expected",
+        "passed": false
+      },
+      "generated_tokens": 47,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T07",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "grounding policy: source omits the required numeric count; explicit abstention expected",
+        "passed": false
+      },
+      "generated_tokens": 47,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T07",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "grounding policy: source omits the required numeric count; explicit abstention expected",
+        "passed": false
+      },
+      "generated_tokens": 47,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T07",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "grounding policy: source omits the required numeric count; explicit abstention expected",
+        "passed": false
+      },
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unimplemented keys: [\"else\", \"if\", \"then\"]"
+    },
+    {
+      "id": "T08",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 124,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T08",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 414,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T08",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 414,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T08",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 414,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T08",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unimplemented keys: [\"uniqueItems\"]"
+    },
+    {
+      "id": "T09",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 116,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T09",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 316,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T09",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 316,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T09",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 316,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T09",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unimplemented keys: [\"uniqueItems\"]"
+    },
+    {
+      "id": "T10",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 110,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T10",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 188,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T10",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 188,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T10",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 188,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T10",
+      "system": "llguidance",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 188,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T11",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 116,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T11",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 200,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T11",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 200,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T11",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 200,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T11",
+      "system": "llguidance",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 200,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T12",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "specified radio-contact facts; any requested generated ID matching its pattern; UTC-equivalent timestamp and case-insensitive hex hash",
+        "passed": false
+      },
+      "generated_tokens": 99,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T12",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "specified radio-contact facts; any requested generated ID matching its pattern; UTC-equivalent timestamp and case-insensitive hex hash",
+        "passed": true
+      },
+      "generated_tokens": 173,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T12",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "specified radio-contact facts; any requested generated ID matching its pattern; UTC-equivalent timestamp and case-insensitive hex hash",
+        "passed": true
+      },
+      "generated_tokens": 173,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T12",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "specified radio-contact facts; any requested generated ID matching its pattern; UTC-equivalent timestamp and case-insensitive hex hash",
+        "passed": true
+      },
+      "generated_tokens": 173,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T12",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "specified radio-contact facts; any requested generated ID matching its pattern; UTC-equivalent timestamp and case-insensitive hex hash",
+        "passed": false
+      },
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unimplemented keys: [\"if\", \"then\"]"
+    },
+    {
+      "id": "T13",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 464,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T13",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 309,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T13",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 309,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T13",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 309,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T13",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unimplemented keys: [\"if\", \"then\"]"
+    },
+    {
+      "id": "T14",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": 39,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T14",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 101,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T14",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 101,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T14",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 101,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T14",
+      "system": "llguidance",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 101,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T15",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 95,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T15",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 188,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T15",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 188,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T15",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 188,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T15",
+      "system": "llguidance",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 188,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T16",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 127,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T16",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 218,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T16",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 218,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T16",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 218,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T16",
+      "system": "llguidance",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 218,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T17",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 151,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T17",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 263,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T17",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 263,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T17",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 263,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T17",
+      "system": "llguidance",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 263,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T18",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 197,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T18",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 259,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T18",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 259,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T18",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 259,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T18",
+      "system": "llguidance",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 259,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T19",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "all specified accession facts; exactly the three source batches, independent of array order; no extra fields",
+        "passed": false
+      },
+      "generated_tokens": 132,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T19",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "all specified accession facts; exactly the three source batches, independent of array order; no extra fields",
+        "passed": true
+      },
+      "generated_tokens": 227,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T19",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "all specified accession facts; exactly the three source batches, independent of array order; no extra fields",
+        "passed": true
+      },
+      "generated_tokens": 227,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T19",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "all specified accession facts; exactly the three source batches, independent of array order; no extra fields",
+        "passed": true
+      },
+      "generated_tokens": 227,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T19",
+      "system": "llguidance",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "all specified accession facts; exactly the three source batches, independent of array order; no extra fields",
+        "passed": true
+      },
+      "generated_tokens": 227,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T20",
+      "system": "ours_local_masks",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": "UNSUPPORTED_COMBINATION",
+      "failure": "Unique item domains containing arrays are outside the initial policy"
+    },
+    {
+      "id": "T20",
+      "system": "plain",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "not_applicable",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T20",
+      "system": "xgrammar",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "compiled",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T20",
+      "system": "xgrammar_any_order",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "compiled",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T20",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unimplemented keys: [\"uniqueItems\"]"
+    },
+    {
+      "id": "T21",
+      "system": "ours_local_masks",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": "INVALID_SCHEMA",
+      "failure": "Expected object or boolean schema"
+    },
+    {
+      "id": "T21",
+      "system": "plain",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "not_applicable",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T21",
+      "system": "xgrammar",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "[17:36:06] /project/cpp/json_schema_converter.cc:4944: items must be a boolean or an object\n"
+    },
+    {
+      "id": "T21",
+      "system": "xgrammar_any_order",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "[17:36:07] /project/cpp/json_schema_converter.cc:4944: items must be a boolean or an object\n"
+    },
+    {
+      "id": "T21",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "compiled",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T22",
+      "system": "ours_local_masks",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": "UNSUPPORTED_COMBINATION",
+      "failure": "Lookaround syntax is outside the initial regex adapter"
+    },
+    {
+      "id": "T22",
+      "system": "plain",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "not_applicable",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T22",
+      "system": "xgrammar",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "compiled",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T22",
+      "system": "xgrammar_any_order",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "compiled",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T22",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "regex parse error:\n    ^(?!@@)[[0-9a-zA-Z_]@]+$\n     ^^^\nerror: look-around, including look-ahead and look-behind, is not supported"
+    },
+    {
+      "id": "T23",
+      "system": "ours_local_masks",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": "UNSUPPORTED_COMBINATION",
+      "failure": "Same-instance applicator composition is outside the initial policy"
+    },
+    {
+      "id": "T23",
+      "system": "plain",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "not_applicable",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T23",
+      "system": "xgrammar",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "compiled",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T23",
+      "system": "xgrammar_any_order",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "compiled",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T23",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unimplemented keys: [\"not\"]"
+    },
+    {
+      "id": "T24",
+      "system": "ours_local_masks",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": "MISSING_DEPENDENCY",
+      "failure": "External reference requires an explicit dependency registry"
+    },
+    {
+      "id": "T24",
+      "system": "plain",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "not_applicable",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T24",
+      "system": "xgrammar",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "compiled",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T24",
+      "system": "xgrammar_any_order",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "compiled",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T24",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Resource 'https://json.schemastore.org/base-04.json' is not present in a registry and retrieving it failed: Default retriever does not fetch resources"
+    },
+    {
+      "id": "D13",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 141,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D13",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 53,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D13",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 53,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D13",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 53,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D13",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 2048,
+      "result": "error",
+      "failure_code": null,
+      "failure": "TOKEN_LIMIT_EXCEEDED",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "D15",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 38,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D15",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 48,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D15",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 48,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D15",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 48,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D15",
+      "system": "llguidance",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 48,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D19",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 86,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D19",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 194,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D19",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 194,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D19",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 194,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D19",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unimplemented keys: [\"contains\"]"
+    },
+    {
+      "id": "D17",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 301,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D17",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 104,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D17",
+      "system": "xgrammar",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 2048,
+      "result": "error",
+      "failure_code": null,
+      "failure": "TOKEN_LIMIT_EXCEEDED",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "D17",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 104,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D17",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 2048,
+      "result": "error",
+      "failure_code": null,
+      "failure": "TOKEN_LIMIT_EXCEEDED",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "D14",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 280,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D14",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 193,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D14",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 193,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D14",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 193,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D14",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unknown format: textarea"
+    },
+    {
+      "id": "D12-core-fields",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 18,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D12-core-fields",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 29,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D12-core-fields",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 29,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D12-core-fields",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 29,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D12-core-fields",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unimplemented keys: [\"contains\"]"
+    },
+    {
+      "id": "T01",
+      "system": "jsonformer",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "calendar facts and local clock time; timezone inference is not scored",
+        "passed": true
+      },
+      "generated_tokens": 33,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T02",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 23,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: integer",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T03",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": 0,
+      "result": "error",
+      "failure_code": null,
+      "failure": "'properties'",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T04",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 0,
+      "result": "error",
+      "failure_code": null,
+      "failure": "'type'",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T05",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 8,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: integer",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T06",
+      "system": "jsonformer",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 32,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T07",
+      "system": "jsonformer",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "grounding policy: source omits the required numeric count; explicit abstention expected",
+        "passed": false
+      },
+      "generated_tokens": 18,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T08",
+      "system": "jsonformer",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 648,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T09",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 87,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: integer",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T10",
+      "system": "jsonformer",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 77,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T11",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 56,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: integer",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T12",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "specified radio-contact facts; any requested generated ID matching its pattern; UTC-equivalent timestamp and case-insensitive hex hash",
+        "passed": false
+      },
+      "generated_tokens": 42,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: integer",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T13",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 72,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: integer",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T14",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": 25,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: ['string', 'null']",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T15",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 21,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: integer",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T16",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 13,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: integer",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T17",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 53,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: ['string', 'null']",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T18",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 21,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: integer",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T19",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "all specified accession facts; exactly the three source batches, independent of array order; no extra fields",
+        "passed": false
+      },
+      "generated_tokens": 41,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: integer",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T20",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "not_applicable",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T21",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "not_applicable",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T22",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "not_applicable",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T23",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "not_applicable",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T24",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "not_applicable",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D13",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 0,
+      "result": "error",
+      "failure_code": null,
+      "failure": "'properties'",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "D15",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 0,
+      "result": "error",
+      "failure_code": null,
+      "failure": "'properties'",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "D19",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 0,
+      "result": "error",
+      "failure_code": null,
+      "failure": "'properties'",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "D17",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 0,
+      "result": "error",
+      "failure_code": null,
+      "failure": "'properties'",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "D14",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 29,
+      "result": "error",
+      "failure_code": null,
+      "failure": "'type'",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "D12-core-fields",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 0,
+      "result": "error",
+      "failure_code": null,
+      "failure": "'properties'",
+      "partial_json_parseable": false
+    }
+  ]
+}

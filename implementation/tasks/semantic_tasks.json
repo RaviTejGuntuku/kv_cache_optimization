@@ -1,0 +1,625 @@
+{
+  "note": "Scripted integration fixtures, not measured model semantic accuracy. Schemas/tasks explicitly labeled as authored or derivatives.",
+  "cases": [
+    {
+      "id": "calendar_extract",
+      "origin": "Benchson generate_calendar_event_ede388c2 source/reference unchanged; schema derivative adds additionalProperties:false; not original-schema coverage",
+      "schema": {
+        "properties": {
+          "event_date": {
+            "description": "The date of the event",
+            "format": "date",
+            "type": "string"
+          },
+          "event_location": {
+            "description": "The location of the event",
+            "type": "string"
+          },
+          "event_time": {
+            "description": "The time of the event",
+            "format": "time",
+            "type": "string"
+          },
+          "event_title": {
+            "description": "The title of the event",
+            "type": "string"
+          }
+        },
+        "required": [
+          "event_title",
+          "event_date",
+          "event_time",
+          "event_location"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "task": "Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.",
+      "source": "Dear colleagues,\n\nWe are pleased to announce that the **Annual Tech Innovation Conference** will take place on **2026-09-15**. The opening session is scheduled to begin at **09:30:00** in **San Francisco Convention Center, Hall A**. Please mark your calendars and plan to join us for a day of insightful presentations and networking opportunities.",
+      "max_output_bytes": 1024,
+      "script": [
+        {
+          "path": "/event_date",
+          "kind": "VALUE",
+          "response": "2026-09-15"
+        },
+        {
+          "path": "/event_location",
+          "kind": "VALUE",
+          "response": "San Francisco Convention Center, Hall A"
+        },
+        {
+          "path": "/event_time",
+          "kind": "VALUE",
+          "response": "09:30:00"
+        },
+        {
+          "path": "/event_title",
+          "kind": "VALUE",
+          "response": "Annual Tech Innovation Conference"
+        }
+      ],
+      "expected": {
+        "status": "success",
+        "value": {
+          "event_title": "Annual Tech Innovation Conference",
+          "event_date": "2026-09-15",
+          "event_time": "09:30:00",
+          "event_location": "San Francisco Convention Center, Hall A"
+        }
+      }
+    },
+    {
+      "id": "shipping_deadline",
+      "origin": "authored development task",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "address": {
+            "type": "string",
+            "minLength": 1
+          },
+          "method": {
+            "enum": [
+              "ground",
+              "air"
+            ],
+            "description": "Choose the service that meets the deadline using the supplied service policy."
+          },
+          "insulated": {
+            "const": true
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "method",
+          "note"
+        ],
+        "if": {
+          "properties": {
+            "method": {
+              "const": "air"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "address",
+            "insulated"
+          ]
+        }
+      },
+      "task": "Choose the shipping method that meets the requested deadline; copy the destination exactly. Set note to the requested handling instruction. Omit any optional field not needed.",
+      "source": {
+        "request": "Send the glass vase to 18 River Rd, Boston. It must arrive tomorrow. Handling instruction: Keep upright.",
+        "policy": "Ground takes 3–5 days. Air arrives tomorrow. Air shipments require insulated packaging."
+      },
+      "max_output_bytes": 1024,
+      "script": [
+        {
+          "path": "/method",
+          "kind": "CHOICE",
+          "response": 1
+        },
+        {
+          "path": "/address",
+          "kind": "VALUE",
+          "response": "18 River Rd, Boston"
+        },
+        {
+          "path": "/note",
+          "kind": "VALUE",
+          "response": "Keep upright."
+        }
+      ],
+      "expected": {
+        "status": "success",
+        "value": {
+          "method": "air",
+          "address": "18 River Rd, Boston",
+          "insulated": true,
+          "note": "Keep upright."
+        }
+      }
+    },
+    {
+      "id": "shipping_ground",
+      "origin": "authored development task",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "address": {
+            "type": "string",
+            "minLength": 1
+          },
+          "method": {
+            "enum": [
+              "ground",
+              "air"
+            ],
+            "description": "Choose the service that meets the deadline using the supplied service policy."
+          },
+          "insulated": {
+            "const": true
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "method",
+          "note"
+        ],
+        "if": {
+          "properties": {
+            "method": {
+              "const": "air"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "address",
+            "insulated"
+          ]
+        }
+      },
+      "task": "Use the explicitly requested method and copy the handling instruction into note. Omit address and insulation when not required; this is a service selection, not a delivery booking.",
+      "source": "Use ground service. Handling instruction: No rush.",
+      "max_output_bytes": 1024,
+      "script": [
+        {
+          "path": "/method",
+          "kind": "CHOICE",
+          "response": 0
+        },
+        {
+          "path": "/note",
+          "kind": "VALUE",
+          "response": "No rush."
+        },
+        {
+          "path": "/address",
+          "kind": "PRESENCE",
+          "response": 0
+        },
+        {
+          "path": "/insulated",
+          "kind": "PRESENCE",
+          "response": 0
+        }
+      ],
+      "expected": {
+        "status": "success",
+        "value": {
+          "method": "ground",
+          "note": "No rush."
+        }
+      }
+    },
+    {
+      "id": "ticket_classify",
+      "origin": "authored development task",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "category": {
+            "enum": [
+              "request",
+              "incident"
+            ]
+          },
+          "service": {
+            "enum": [
+              "payments",
+              "search",
+              "accounts"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 140
+          }
+        },
+        "required": [
+          "summary",
+          "category",
+          "reason"
+        ],
+        "if": {
+          "properties": {
+            "category": {
+              "const": "incident"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "service"
+          ]
+        }
+      },
+      "task": "Classify the report using the policy, identify the affected service, and explain the decision. Copy the supplied short summary exactly.",
+      "source": "Report: Customers can search products and sign in, but every checkout payment fails. Short summary: Checkout payments are failing. Policy: An interruption of existing functionality is an incident; a desired new capability is a request.",
+      "max_output_bytes": 1024,
+      "script": [
+        {
+          "path": "/category",
+          "kind": "CHOICE",
+          "response": 1
+        },
+        {
+          "path": "/summary",
+          "kind": "VALUE",
+          "response": "Checkout payments are failing."
+        },
+        {
+          "path": "/service",
+          "kind": "CHOICE",
+          "response": 0
+        },
+        {
+          "path": "/reason",
+          "kind": "VALUE",
+          "response": "Existing payment functionality is interrupted."
+        }
+      ],
+      "expected": {
+        "status": "success",
+        "value": {
+          "category": "incident",
+          "summary": "Checkout payments are failing.",
+          "service": "payments",
+          "reason": "Existing payment functionality is interrupted."
+        }
+      }
+    },
+    {
+      "id": "calendar_missing_location",
+      "origin": "Authored missing-evidence derivative of Benchson calendar task",
+      "schema": {
+        "properties": {
+          "event_date": {
+            "description": "The date of the event",
+            "format": "date",
+            "type": "string"
+          },
+          "event_location": {
+            "description": "The location of the event",
+            "type": "string"
+          },
+          "event_time": {
+            "description": "The time of the event",
+            "format": "time",
+            "type": "string"
+          },
+          "event_title": {
+            "description": "The title of the event",
+            "type": "string"
+          }
+        },
+        "required": [
+          "event_title",
+          "event_date",
+          "event_time",
+          "event_location"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "task": "Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.",
+      "source": "Annual Tech Innovation Conference, 2026-09-15, 09:30:00. Venue has not been decided.",
+      "max_output_bytes": 1024,
+      "script": [
+        {
+          "path": "/event_date",
+          "kind": "VALUE",
+          "response": "2026-09-15"
+        },
+        {
+          "path": "/event_location",
+          "kind": "VALUE",
+          "response": {
+            "failure": "EVIDENCE_MISSING"
+          }
+        }
+      ],
+      "expected": {
+        "status": "error",
+        "code": "EVIDENCE_MISSING"
+      }
+    },
+    {
+      "id": "shipping_schema_conflict",
+      "origin": "authored development task",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "address": {
+            "type": "string",
+            "minLength": 1
+          },
+          "method": {
+            "enum": [
+              "ground",
+              "air"
+            ],
+            "description": "Choose the service that meets the deadline using the supplied service policy."
+          },
+          "insulated": {
+            "const": true
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "method",
+          "note"
+        ],
+        "if": {
+          "properties": {
+            "method": {
+              "const": "air"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "address",
+            "insulated"
+          ]
+        }
+      },
+      "task": "Copy the explicitly requested service exactly; substitutions are forbidden.",
+      "source": "Use drone service. Do not use air or ground.",
+      "max_output_bytes": 1024,
+      "script": [
+        {
+          "path": "/method",
+          "kind": "CHOICE",
+          "response": {
+            "failure": "SOURCE_SCHEMA_CONFLICT"
+          }
+        }
+      ],
+      "expected": {
+        "status": "error",
+        "code": "SOURCE_SCHEMA_CONFLICT"
+      }
+    },
+    {
+      "id": "ticket_wrong_but_valid",
+      "origin": "Adversarial scripted response; must be schema-valid but fail semantic comparison, not detected as a schema error",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "category": {
+            "enum": [
+              "request",
+              "incident"
+            ]
+          },
+          "service": {
+            "enum": [
+              "payments",
+              "search",
+              "accounts"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 140
+          }
+        },
+        "required": [
+          "summary",
+          "category",
+          "reason"
+        ],
+        "if": {
+          "properties": {
+            "category": {
+              "const": "incident"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "service"
+          ]
+        }
+      },
+      "task": "Classify the report using the policy, identify the affected service, and explain the decision. Copy the supplied short summary exactly.",
+      "source": "Report: Customers can search products and sign in, but every checkout payment fails. Short summary: Checkout payments are failing. Policy: An interruption of existing functionality is an incident; a desired new capability is a request.",
+      "max_output_bytes": 1024,
+      "script": [
+        {
+          "path": "/category",
+          "kind": "CHOICE",
+          "response": 1
+        },
+        {
+          "path": "/summary",
+          "kind": "VALUE",
+          "response": "Checkout payments are failing."
+        },
+        {
+          "path": "/service",
+          "kind": "CHOICE",
+          "response": 1
+        },
+        {
+          "path": "/reason",
+          "kind": "VALUE",
+          "response": "Existing payment functionality is interrupted."
+        }
+      ],
+      "expected": {
+        "status": "success",
+        "value": {
+          "category": "incident",
+          "summary": "Checkout payments are failing.",
+          "service": "search",
+          "reason": "Existing payment functionality is interrupted."
+        },
+        "semantic_match": false
+      },
+      "semantic_reference": {
+        "category": "incident",
+        "summary": "Checkout payments are failing.",
+        "service": "payments",
+        "reason": "Existing payment functionality is interrupted."
+      }
+    },
+    {
+      "id": "calendar_compile_budget_failure",
+      "origin": "Benchson generate_calendar_event_ede388c2 source/reference unchanged; schema derivative adds additionalProperties:false; not original-schema coverage",
+      "schema": {
+        "properties": {
+          "event_date": {
+            "description": "The date of the event",
+            "format": "date",
+            "type": "string"
+          },
+          "event_location": {
+            "description": "The location of the event",
+            "type": "string"
+          },
+          "event_time": {
+            "description": "The time of the event",
+            "format": "time",
+            "type": "string"
+          },
+          "event_title": {
+            "description": "The title of the event",
+            "type": "string"
+          }
+        },
+        "required": [
+          "event_title",
+          "event_date",
+          "event_time",
+          "event_location"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "task": "Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.",
+      "source": "Dear colleagues,\n\nWe are pleased to announce that the **Annual Tech Innovation Conference** will take place on **2026-09-15**. The opening session is scheduled to begin at **09:30:00** in **San Francisco Convention Center, Hall A**. Please mark your calendars and plan to join us for a day of insightful presentations and networking opportunities.",
+      "max_output_bytes": 5,
+      "script": [],
+      "expected": {
+        "status": "error",
+        "code": "NO_INSTANCE_WITHIN_LIMITS"
+      }
+    },
+    {
+      "id": "calendar_answer_outside_limits",
+      "origin": "Authored deployment-limit derivative; original string schema itself permits this title",
+      "schema": {
+        "properties": {
+          "event_date": {
+            "description": "The date of the event",
+            "format": "date",
+            "type": "string"
+          },
+          "event_location": {
+            "description": "The location of the event",
+            "type": "string"
+          },
+          "event_time": {
+            "description": "The time of the event",
+            "format": "time",
+            "type": "string"
+          },
+          "event_title": {
+            "description": "The title of the event",
+            "type": "string"
+          }
+        },
+        "required": [
+          "event_title",
+          "event_date",
+          "event_time",
+          "event_location"
+        ],
+        "type": "object",
+        "additionalProperties": false
+      },
+      "task": "Extract the event details exactly from the announcement. Do not invent missing values. Return the four required fields.",
+      "source": "Event title: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA. Date: 2026-09-15. Time: 09:30:00. Location: San Francisco Convention Center, Hall A.",
+      "max_output_bytes": 200,
+      "script": [
+        {
+          "path": "/event_date",
+          "kind": "VALUE",
+          "response": "2026-09-15"
+        },
+        {
+          "path": "/event_location",
+          "kind": "VALUE",
+          "response": "San Francisco Convention Center, Hall A"
+        },
+        {
+          "path": "/event_time",
+          "kind": "VALUE",
+          "response": "09:30:00"
+        },
+        {
+          "path": "/event_title",
+          "kind": "VALUE",
+          "response": {
+            "failure": "ANSWER_OUTSIDE_LIMITS"
+          }
+        }
+      ],
+      "expected": {
+        "status": "error",
+        "code": "ANSWER_OUTSIDE_LIMITS"
+      }
+    }
+  ]
+}

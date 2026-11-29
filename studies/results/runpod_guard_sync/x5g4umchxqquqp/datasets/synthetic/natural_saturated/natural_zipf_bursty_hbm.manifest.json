@@ -1,0 +1,58 @@
+{
+  "description": "Skewed popularity with wave-like arrivals. This approximates heavy-head, long-tail traffic where popular reusable prefixes arrive in bursts.",
+  "family": "zipf-bursty",
+  "gpu_kv_capacity_blocks": 16000,
+  "name": "natural_zipf_bursty_hbm",
+  "page_size": 16,
+  "per_request_full_blocks_estimate": 256,
+  "pressure_by_concurrency": [
+    {
+      "concurrency": 32,
+      "estimated_full_request_pressure": 0.512
+    },
+    {
+      "concurrency": 48,
+      "estimated_full_request_pressure": 0.768
+    },
+    {
+      "concurrency": 64,
+      "estimated_full_request_pressure": 1.024
+    },
+    {
+      "concurrency": 72,
+      "estimated_full_request_pressure": 1.152
+    },
+    {
+      "concurrency": 80,
+      "estimated_full_request_pressure": 1.28
+    },
+    {
+      "concurrency": 96,
+      "estimated_full_request_pressure": 1.536
+    },
+    {
+      "concurrency": 128,
+      "estimated_full_request_pressure": 2.048
+    },
+    {
+      "concurrency": 160,
+      "estimated_full_request_pressure": 2.56
+    }
+  ],
+  "recommended_concurrency": 64,
+  "recommended_concurrency_pressure": 1.024,
+  "selected_requests": 246,
+  "spec": {
+    "branches_per_family": 12,
+    "description": "Skewed popularity with wave-like arrivals. This approximates heavy-head, long-tail traffic where popular reusable prefixes arrive in bursts.",
+    "family": "zipf-bursty",
+    "hot_set_size": 3,
+    "interference_per_round": 0,
+    "name": "natural_zipf_bursty_hbm",
+    "num_families": 12,
+    "output_len": 256,
+    "prefix_tokens": 3584,
+    "rounds": 6,
+    "suffix_tokens": 256
+  }
+}

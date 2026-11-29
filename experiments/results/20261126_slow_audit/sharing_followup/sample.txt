@@ -1,0 +1,280 @@
+Analysis of sampling compile.exe (pid 57562) every 1 millisecond
+Process:         compile.exe [57562]
+Path:            /Users/USER/*/compile.exe
+Load Address:    0x102d28000
+Identifier:      compile.exe
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  time [57561]
+Target Type:     live task
+
+Date/Time:       2026-11-26 22:52:21.527 -0600
+Launch Time:     2026-11-26 22:52:01.756 -0600
+OS Version:      macOS 26.4 (25E246)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         5.3G
+Physical footprint (peak):  5.3G
+Idle exit:                  untracked
+----
+
+Call graph:
+    830 Thread_12056770   DispatchQueue_1: com.apple.main-thread  (serial)
+      788 start  (in dyld) + 6992  [0x1878e7da4]
+      + 788 main  (in compile.exe) + 16  [0x102e40ca8]
+      +   788 caml_main  (in compile.exe) + 16  [0x102e5746c]
+      +     788 caml_startup_common  (in compile.exe) + 260  [0x102e57408]
+      +       372 camlJson$to_raw_602  (in compile.exe) + 692  [0x102d2fa6c]
+      +       ! 372 caml_call_gc  (in compile.exe) + 168  [0x102e57e68]
+      +       !   372 caml_alloc_small_dispatch  (in compile.exe) + 84  [0x102e49fe0]
+      +       !     372 caml_do_pending_actions_res  (in compile.exe) + 16  [0x102e50538]
+      +       !       346 caml_poll_gc_work  (in compile.exe) + 396  [0x102e2ef04]
+      +       !       : 346 caml_major_collection_slice  (in compile.exe) + 76  [0x102e421fc]
+      +       !       :   346 major_collection_slice  (in compile.exe) + 432  [0x102e41850]
+      +       !       :     345 caml_sweep  (in compile.exe) + 128  [0x102e4e8e8]
+      +       !       :     | 345 pool_sweep  (in compile.exe) + 44,168,...  [0x102e4ebcc,0x102e4ec48,...]
+      +       !       :     1 pool_sweep  (in compile.exe) + 580  [0x102e4ede4]
+      +       !       26 caml_poll_gc_work  (in compile.exe) + 360  [0x102e2eee0]
+      +       !         26 caml_empty_minor_heaps_once  (in compile.exe) + 104  [0x102e49f68]
+      +       !           26 caml_try_run_on_all_domains_with_spin_work  (in compile.exe) + 584  [0x102e2eac8]
+      +       !             14 caml_stw_empty_minor_heap_no_major_slice  (in compile.exe) + 872  [0x102e49a7c]
+      +       !             | 10 oldify_mopup  (in compile.exe) + 256  [0x102e4a90c]
+      +       !             | + 5 oldify_one  (in compile.exe) + 244  [0x102e4a3f4]
+      +       !             | + ! 5 caml_shared_try_alloc  (in compile.exe) + 1116,16,...  [0x102e4e77c,0x102e4e330,...]
+      +       !             | + 3 oldify_one  (in compile.exe) + 140,152,...  [0x102e4a38c,0x102e4a398,...]
+      +       !             | + 2 oldify_one  (in compile.exe) + 1012  [0x102e4a6f4]
+      +       !             | +   1 alloc_shared  (in compile.exe) + 32  [0x102e4aa40]
+      +       !             | +   : 1 caml_shared_try_alloc  (in compile.exe) + 1116  [0x102e4e77c]
+      +       !             | +   1 caml_shared_try_alloc  (in compile.exe) + 1284  [0x102e4e824]
+      +       !             | 4 oldify_mopup  (in compile.exe) + 176  [0x102e4a8bc]
+      +       !             |   3 try_update_object_header  (in compile.exe) + 332,328  [0x102e4abd0,0x102e4abcc]
+      +       !             |   1 oldify_one  (in compile.exe) + 244  [0x102e4a3f4]
+      +       !             |     1 caml_shared_try_alloc  (in compile.exe) + 740  [0x102e4e604]
+      +       !             12 caml_stw_empty_minor_heap_no_major_slice  (in compile.exe) + 736  [0x102e499f4]
+      +       !               8 oldify_mopup  (in compile.exe) + 176  [0x102e4a8bc]
+      +       !               + 5 oldify_one  (in compile.exe) + 244  [0x102e4a3f4]
+      +       !               + ! 5 caml_shared_try_alloc  (in compile.exe) + 1116,12,...  [0x102e4e77c,0x102e4e32c,...]
+      +       !               + 2 try_update_object_header  (in compile.exe) + 324,332  [0x102e4abc8,0x102e4abd0]
+      +       !               + 1 oldify_one  (in compile.exe) + 324  [0x102e4a444]
+      +       !               3 oldify_mopup  (in compile.exe) + 256  [0x102e4a90c]
+      +       !               + 3 oldify_one  (in compile.exe) + 1012  [0x102e4a6f4]
+      +       !               +   3 alloc_shared  (in compile.exe) + 32  [0x102e4aa40]
+      +       !               +     3 caml_shared_try_alloc  (in compile.exe) + 740,1116,...  [0x102e4e604,0x102e4e77c,...]
+      +       !               1 oldify_one  (in compile.exe) + 96  [0x102e4a360]
+      +       208 camlStdlib__List$map_dps_1331  (in compile.exe) + 376  [0x102dcc798]
+      +       ! 208 caml_call_gc  (in compile.exe) + 168  [0x102e57e68]
+      +       !   208 caml_alloc_small_dispatch  (in compile.exe) + 84  [0x102e49fe0]
+      +       !     208 caml_do_pending_actions_res  (in compile.exe) + 16  [0x102e50538]
+      +       !       198 caml_poll_gc_work  (in compile.exe) + 396  [0x102e2ef04]
+      +       !       : 198 caml_major_collection_slice  (in compile.exe) + 76  [0x102e421fc]
+      +       !       :   198 major_collection_slice  (in compile.exe) + 432  [0x102e41850]
+      +       !       :     198 caml_sweep  (in compile.exe) + 128  [0x102e4e8e8]
+      +       !       :       198 pool_sweep  (in compile.exe) + 44,168,...  [0x102e4ebcc,0x102e4ec48,...]
+      +       !       10 caml_poll_gc_work  (in compile.exe) + 360  [0x102e2eee0]
+      +       !         10 caml_empty_minor_heaps_once  (in compile.exe) + 104  [0x102e49f68]
+      +       !           10 caml_try_run_on_all_domains_with_spin_work  (in compile.exe) + 584  [0x102e2eac8]
+      +       !             6 caml_stw_empty_minor_heap_no_major_slice  (in compile.exe) + 736  [0x102e499f4]
+      +       !             | 4 oldify_mopup  (in compile.exe) + 256  [0x102e4a90c]
+      +       !             | + 2 oldify_one  (in compile.exe) + 244  [0x102e4a3f4]
+      +       !             | + ! 2 caml_shared_try_alloc  (in compile.exe) + 1116  [0x102e4e77c]
+      +       !             | + 1 oldify_one  (in compile.exe) + 1012  [0x102e4a6f4]
+      +       !             | + ! 1 alloc_shared  (in compile.exe) + 32  [0x102e4aa40]
+      +       !             | + !   1 caml_shared_try_alloc  (in compile.exe) + 1116  [0x102e4e77c]
+      +       !             | + 1 oldify_one  (in compile.exe) + 20  [0x102e4a314]
+      +       !             | 1 oldify_mopup  (in compile.exe) + 176  [0x102e4a8bc]
+      +       !             | + 1 oldify_one  (in compile.exe) + 244  [0x102e4a3f4]
+      +       !             | +   1 caml_shared_try_alloc  (in compile.exe) + 1160  [0x102e4e7a8]
+      +       !             | 1 oldify_mopup  (in compile.exe) + 136  [0x102e4a894]
+      +       !             4 caml_stw_empty_minor_heap_no_major_slice  (in compile.exe) + 872  [0x102e49a7c]
+      +       !               2 oldify_mopup  (in compile.exe) + 256  [0x102e4a90c]
+      +       !               + 1 oldify_one  (in compile.exe) + 244  [0x102e4a3f4]
+      +       !               + ! 1 caml_shared_try_alloc  (in compile.exe) + 1116  [0x102e4e77c]
+      +       !               + 1 oldify_one  (in compile.exe) + 1012  [0x102e4a6f4]
+      +       !               +   1 alloc_shared  (in compile.exe) + 32  [0x102e4aa40]
+      +       !               +     1 caml_shared_try_alloc  (in compile.exe) + 1160  [0x102e4e7a8]
+      +       !               1 oldify_mopup  (in compile.exe) + 176  [0x102e4a8bc]
+      +       !               + 1 oldify_one  (in compile.exe) + 320  [0x102e4a440]
+      +       !               +   1 try_update_object_header  (in compile.exe) + 8  [0x102e4aa8c]
+      +       !               1 oldify_mopup  (in compile.exe) + 204  [0x102e4a8d8]
+      +       201 camlStdlib$string_of_int_175  (in compile.exe) + 32  [0x102dbdce8]
+      +       ! 199 caml_c_call  (in compile.exe) + 52  [0x102e57f78]
+      +       ! : 196 caml_format_int  (in compile.exe) + 208  [0x102e3bb2c]
+      +       ! : | 142 caml_alloc_sprintf  (in compile.exe) + 100  [0x102e526a8]
+      +       ! : | + 138 caml_alloc_initialized_string  (in compile.exe) + 28  [0x102e25030]
+      +       ! : | + ! 135 caml_alloc_string  (in compile.exe) + 116  [0x102e24fbc]
+      +       ! : | + ! : 135 caml_alloc_small_dispatch  (in compile.exe) + 76  [0x102e49fd8]
+      +       ! : | + ! :   122 caml_poll_gc_work  (in compile.exe) + 396  [0x102e2ef04]
+      +       ! : | + ! :   | 122 caml_major_collection_slice  (in compile.exe) + 76  [0x102e421fc]
+      +       ! : | + ! :   |   122 major_collection_slice  (in compile.exe) + 432  [0x102e41850]
+      +       ! : | + ! :   |     122 caml_sweep  (in compile.exe) + 128  [0x102e4e8e8]
+      +       ! : | + ! :   |       122 pool_sweep  (in compile.exe) + 44,168,...  [0x102e4ebcc,0x102e4ec48,...]
+      +       ! : | + ! :   13 caml_poll_gc_work  (in compile.exe) + 360  [0x102e2eee0]
+      +       ! : | + ! :     13 caml_empty_minor_heaps_once  (in compile.exe) + 104  [0x102e49f68]
+      +       ! : | + ! :       13 caml_try_run_on_all_domains_with_spin_work  (in compile.exe) + 584  [0x102e2eac8]
+      +       ! : | + ! :         11 caml_stw_empty_minor_heap_no_major_slice  (in compile.exe) + 736  [0x102e499f4]
+      +       ! : | + ! :         + 8 oldify_mopup  (in compile.exe) + 256  [0x102e4a90c]
+      +       ! : | + ! :         + ! 3 oldify_one  (in compile.exe) + 244  [0x102e4a3f4]
+      +       ! : | + ! :         + ! : 3 caml_shared_try_alloc  (in compile.exe) + 1116,740  [0x102e4e77c,0x102e4e604]
+      +       ! : | + ! :         + ! 3 oldify_one  (in compile.exe) + 1056,140  [0x102e4a720,0x102e4a38c]
+      +       ! : | + ! :         + ! 2 oldify_one  (in compile.exe) + 1012  [0x102e4a6f4]
+      +       ! : | + ! :         + !   1 alloc_shared  (in compile.exe) + 32  [0x102e4aa40]
+      +       ! : | + ! :         + !   | 1 caml_shared_try_alloc  (in compile.exe) + 1116  [0x102e4e77c]
+      +       ! : | + ! :         + !   1 alloc_shared  (in compile.exe) + 68  [0x102e4aa64]
+      +       ! : | + ! :         + 3 oldify_mopup  (in compile.exe) + 176  [0x102e4a8bc]
+      +       ! : | + ! :         +   2 try_update_object_header  (in compile.exe) + 324,332  [0x102e4abc8,0x102e4abd0]
+      +       ! : | + ! :         +   1 oldify_one  (in compile.exe) + 244  [0x102e4a3f4]
+      +       ! : | + ! :         +     1 caml_shared_try_alloc  (in compile.exe) + 48  [0x102e4e350]
+      +       ! : | + ! :         2 caml_stw_empty_minor_heap_no_major_slice  (in compile.exe) + 872  [0x102e49a7c]
+      +       ! : | + ! :           1 oldify_mopup  (in compile.exe) + 256  [0x102e4a90c]
+      +       ! : | + ! :           ! 1 oldify_one  (in compile.exe) + 244  [0x102e4a3f4]
+      +       ! : | + ! :           !   1 caml_shared_try_alloc  (in compile.exe) + 1116  [0x102e4e77c]
+      +       ! : | + ! :           1 oldify_one  (in compile.exe) + 96  [0x102e4a360]
+      +       ! : | + ! 3 caml_alloc_string  (in compile.exe) + 52,180  [0x102e24f7c,0x102e24ffc]
+      +       ! : | + 3 caml_alloc_initialized_string  (in compile.exe) + 44  [0x102e25040]
+      +       ! : | + ! 2 _platform_memmove  (in libsystem_platform.dylib) + 436,444  [0x187cad574,0x187cad57c]
+      +       ! : | + ! 1 DYLD-STUB$$memcpy  (in compile.exe) + 4  [0x102e58a4c]
+      +       ! : | + 1 caml_alloc_string  (in compile.exe) + 192  [0x102e25008]
+      +       ! : | 51 caml_alloc_sprintf  (in compile.exe) + 68  [0x102e52688]
+      +       ! : | + 47 _vsnprintf  (in libsystem_c.dylib) + 212  [0x187b5f824]
+      +       ! : | + ! 22 __vfprintf  (in libsystem_c.dylib) + 336,560,...  [0x187b33b98,0x187b33c78,...]
+      +       ! : | + ! 7 __vfprintf  (in libsystem_c.dylib) + 5608  [0x187b35030]
+      +       ! : | + ! : 7 __ultoa  (in libsystem_c.dylib) + 224,8,...  [0x187b370d8,0x187b37000,...]
+      +       ! : | + ! 6 __vfprintf  (in libsystem_c.dylib) + 11568  [0x187b36778]
+      +       ! : | + ! : 4 __sfvwrite  (in libsystem_c.dylib) + 348  [0x187b36d38]
+      +       ! : | + ! : | 4 __sfvwrite  (in libsystem_c.dylib) + 476,140,...  [0x187b36db8,0x187b36c68,...]
+      +       ! : | + ! : 2 __sfvwrite  (in libsystem_c.dylib) + 0,928  [0x187b36bdc,0x187b36f7c]
+      +       ! : | + ! 5 __v2printf  (in libsystem_c.dylib) + 216,0,...  [0x187b3378c,0x187b336b4,...]
+      +       ! : | + ! 3 localeconv_l  (in libsystem_c.dylib) + 324  [0x187b36b8c]
+      +       ! : | + ! 2 __vfprintf  (in libsystem_c.dylib) + 168  [0x187b33af0]
+      +       ! : | + ! : 1 localeconv_l  (in libsystem_c.dylib) + 60  [0x187b36a84]
+      +       ! : | + ! : | 1 os_unfair_lock_lock  (in libsystem_platform.dylib) + 16  [0x187caac18]
+      +       ! : | + ! : 1 localeconv_l  (in libsystem_c.dylib) + 308  [0x187b36b7c]
+      +       ! : | + ! 2 __vfprintf  (in libsystem_c.dylib) + 11740  [0x187b36824]
+      +       ! : | + !   2 _free  (in libsystem_malloc.dylib) + 0  [0x187ad0c4c]
+      +       ! : | + 3 DYLD-STUB$$vsnprintf  (in compile.exe) + 4  [0x102e58d34]
+      +       ! : | + 1 _vsnprintf  (in libsystem_c.dylib) + 72  [0x187b5f798]
+      +       ! : | 2 caml_alloc_sprintf  (in compile.exe) + 36,72  [0x102e52668,0x102e5268c]
+      +       ! : | 1 caml_alloc_initialized_string  (in compile.exe) + 56  [0x102e2504c]
+      +       ! : 1 caml_alloc_sprintf  (in compile.exe) + 200  [0x102e5270c]
+      +       ! : 1 caml_format_int  (in compile.exe) + 48  [0x102e3ba8c]
+      +       ! : | 1 caml_string_length  (in compile.exe) + 16  [0x102e51a18]
+      +       ! : 1 caml_format_int  (in compile.exe) + 88  [0x102e3bab4]
+      +       ! :   1 DYLD-STUB$$__memmove_chk  (in compile.exe) + 4  [0x102e58788]
+      +       ! 2 caml_c_call  (in compile.exe) + 20,44  [0x102e57f58,0x102e57f70]
+      +       5 camlJson$to_raw_602  (in compile.exe) + 708  [0x102d2fa7c]
+      +       ! 5 caml_call_gc  (in compile.exe) + 168  [0x102e57e68]
+      +       !   5 caml_alloc_small_dispatch  (in compile.exe) + 84  [0x102e49fe0]
+      +       !     5 caml_do_pending_actions_res  (in compile.exe) + 16  [0x102e50538]
+      +       !       5 caml_poll_gc_work  (in compile.exe) + 396  [0x102e2ef04]
+      +       !         5 caml_major_collection_slice  (in compile.exe) + 76  [0x102e421fc]
+      +       !           5 major_collection_slice  (in compile.exe) + 432  [0x102e41850]
+      +       !             5 caml_sweep  (in compile.exe) + 128  [0x102e4e8e8]
+      +       !               5 pool_sweep  (in compile.exe) + 44,188  [0x102e4ebcc,0x102e4ec5c]
+      +       2 camlStdlib__Buffer$create_281  (in compile.exe) + 64  [0x102de57f0]
+      +         2 caml_c_call  (in compile.exe) + 52  [0x102e57f78]
+      +           2 caml_alloc_string  (in compile.exe) + 116  [0x102e24fbc]
+      +             2 caml_alloc_small_dispatch  (in compile.exe) + 76  [0x102e49fd8]
+      +               2 caml_poll_gc_work  (in compile.exe) + 360  [0x102e2eee0]
+      +                 2 caml_empty_minor_heaps_once  (in compile.exe) + 104  [0x102e49f68]
+      +                   2 caml_try_run_on_all_domains_with_spin_work  (in compile.exe) + 584  [0x102e2eac8]
+      +                     1 caml_stw_empty_minor_heap_no_major_slice  (in compile.exe) + 736  [0x102e499f4]
+      +                     : 1 oldify_mopup  (in compile.exe) + 136  [0x102e4a894]
+      +                     1 caml_stw_empty_minor_heap_no_major_slice  (in compile.exe) + 812  [0x102e49a40]
+      +                       1 caml_scan_stack  (in compile.exe) + 200  [0x102e33148]
+      +                         1 caml_find_frame_descr  (in compile.exe) + 12  [0x102e572dc]
+      31 camlJson$39  (in compile.exe) + 24  [0x102e9ee88]
+      + 31 camlJson$to_raw_602  (in compile.exe) + 252  [0x102d2f8b4]
+      +   31 camlStdlib__List$map_340  (in compile.exe) + 48  [0x102dcc7e8]
+      6 camlStdlib__List$map_dps_1331  (in compile.exe) + 220  [0x102dcc6fc]
+      + 3 camlJson$to_raw_602  (in compile.exe) + 52,0  [0x102d2f7ec,0x102d2f7b8]
+      + 2 camlJson$to_raw_602  (in compile.exe) + 252  [0x102d2f8b4]
+      + ! 2 camlStdlib__List$map_340  (in compile.exe) + 240  [0x102dcc8a8]
+      + !   2 camlStdlib__List$map_dps_1331  (in compile.exe) + 344  [0x102dcc778]
+      + !     1 DYLD-STUB$$caml_initialize  (in compile.exe) + 4  [0x102e5880c]
+      + !     1 caml_initialize  (in compile.exe) + 44  [0x102e44e58]
+      + 1 camlStdlib$string_of_int_175  (in compile.exe) + 32  [0x102dbdce8]
+      +   1 camlStdlib$string_of_int_175  (in compile.exe) + 36  [0x102dbdcec]
+      2 camlStdlib__List$map_dps_1331  (in compile.exe) + 244  [0x102dcc714]
+      + 1 camlJson$to_raw_602  (in compile.exe) + 16  [0x102d2f7c8]
+      + 1 camlStdlib__List$map_dps_1331  (in compile.exe) + 308  [0x102dcc754]
+      1 ???  (in <unknown binary>)  [0x1744fc0f0]
+      + 1 camlJson$to_raw_602  (in compile.exe) + 396  [0x102d2f944]
+      +   1 camlJson$to_raw_602  (in compile.exe) + 448  [0x102d2f978]
+      1 ???  (in <unknown binary>)  [0x176d232e0]
+      + 1 camlJson$to_raw_602  (in compile.exe) + 396  [0x102d2f944]
+      +   1 camlJson$to_raw_602  (in compile.exe) + 448  [0x102d2f978]
+      1 camlStdlib__List$map_dps_1331  (in compile.exe) + 344  [0x102dcc778]
+        1 camlStdlib__List$map_dps_1331  (in compile.exe) + 36  [0x102dcc644]
+
+Total number in stack (recursive counted multiple, when >=5):
+        15       caml_shared_try_alloc  (in compile.exe) + 0  [0x102e4e320]
+        9       oldify_one  (in compile.exe) + 244  [0x102e4a3f4]
+        6       oldify_mopup  (in compile.exe) + 256  [0x102e4a90c]
+        6       oldify_one  (in compile.exe) + 0  [0x102e4a300]
+        5       alloc_shared  (in compile.exe) + 32  [0x102e4aa40]
+        5       oldify_mopup  (in compile.exe) + 176  [0x102e4a8bc]
+        5       oldify_one  (in compile.exe) + 1012  [0x102e4a6f4]
+        5       pool_sweep  (in compile.exe) + 0  [0x102e4eba0]
+
+Sort by top of stack, same collapsed (when >= 5):
+        pool_sweep  (in compile.exe)        671
+        camlStdlib__List$map_340  (in compile.exe)        31
+        caml_shared_try_alloc  (in compile.exe)        28
+        __vfprintf  (in libsystem_c.dylib)        22
+        oldify_one  (in compile.exe)        10
+        try_update_object_header  (in compile.exe)        8
+        __ultoa  (in libsystem_c.dylib)        7
+        __sfvwrite  (in libsystem_c.dylib)        6
+        camlJson$to_raw_602  (in compile.exe)        6
+        __v2printf  (in libsystem_c.dylib)        5
+
+Binary Images:
+       0x102d28000 -        0x102e91ba7 +compile.exe (0) <B70A0EB3-561A-322D-99E0-56BF90F73567> /Users/*/compile.exe
+       0x1030a8000 -        0x1030fffff +libgmp.10.dylib (0) <F6A7B957-4314-3EA5-AC52-39A649BD3A58> /opt/homebrew/*/libgmp.10.dylib
+       0x187840000 -        0x187892b4b  libobjc.A.dylib (951.7) <2E858E25-1FF6-3DA6-84F6-911630620512> /usr/lib/libobjc.A.dylib
+       0x187893000 -        0x1878c7b34  libdyld.dylib (1376.6) <2C3C5F75-3686-39A1-9202-BD4D2133379D> /usr/lib/system/libdyld.dylib
+       0x1878c8000 -        0x18796dec7  dyld (1.0.0 - 1376.6) <9F682DCF-340C-3BFA-BCDD-DD702F30313E> /usr/lib/dyld
+       0x18796e000 -        0x187971228  libsystem_blocks.dylib (96) <2EA73169-CF76-3DD1-9869-F23C8B338022> /usr/lib/system/libsystem_blocks.dylib
+       0x187972000 -        0x1879c651f  libxpc.dylib (3102.100.102) <618039C8-9965-3782-A7D2-90FD4C3DD66F> /usr/lib/system/libxpc.dylib
+       0x1879c7000 -        0x1879e79bf  libsystem_trace.dylib (1861.100.19) <08629650-54FC-3AA6-910E-EACA563804D0> /usr/lib/system/libsystem_trace.dylib
+       0x1879e8000 -        0x187a95daf  libcorecrypto.dylib (1922.101.2) <D1EC203E-9B2E-391B-8DE3-7C58F0589437> /usr/lib/system/libcorecrypto.dylib
+       0x187a96000 -        0x187ae61d7  libsystem_malloc.dylib (812.100.31) <2AD21BE3-FFDB-31D5-A3D7-2F7F672D6E92> /usr/lib/system/libsystem_malloc.dylib
+       0x187ae7000 -        0x187b2e23f  libdispatch.dylib (1542.100.32) <E17AA23F-DB2A-3302-B14C-F6B08C540FCF> /usr/lib/system/libdispatch.dylib
+       0x187b2f000 -        0x187b31ffb  libsystem_featureflags.dylib (103) <0DE01F76-4B36-35A2-98F9-43DD147EDD95> /usr/lib/system/libsystem_featureflags.dylib
+       0x187b32000 -        0x187bb2ef7  libsystem_c.dylib (1752.100.10) <66EBD321-6899-3863-BA24-5CFC3076A0CB> /usr/lib/system/libsystem_c.dylib
+       0x187bb3000 -        0x187c43ae7  libc++.1.dylib (2100.43) <1E9541EC-C564-38CB-BED6-46F708E8D863> /usr/lib/libc++.1.dylib
+       0x187c44000 -        0x187c5e75f  libc++abi.dylib (2100.43) <E8D325ED-3B97-325E-B494-B1B0FF93D133> /usr/lib/libc++abi.dylib
+       0x187c5f000 -        0x187c9c28f  libsystem_kernel.dylib (12377.101.15) <51565B39-F595-3E96-A217-FEF29815057A> /usr/lib/system/libsystem_kernel.dylib
+       0x187c9d000 -        0x187ca9b3b  libsystem_pthread.dylib (539.100.4) <E7A73008-0C09-31E3-9DD9-0C61652F0E85> /usr/lib/system/libsystem_pthread.dylib
+       0x187caa000 -        0x187cb28f3  libsystem_platform.dylib (375.100.10) <D93EC420-F465-3A3A-916D-A04AF9B023EB> /usr/lib/system/libsystem_platform.dylib
+       0x187cb3000 -        0x187ce26eb  libsystem_info.dylib (600) <201FD67C-3DF6-3788-B132-A69CAA2AA3D7> /usr/lib/system/libsystem_info.dylib
+       0x18bc78000 -        0x18bc81e5f  libsystem_darwin.dylib (1752.100.10) <D5BA0CAB-F283-3620-AAA9-1EEB718E1BA8> /usr/lib/system/libsystem_darwin.dylib
+       0x18c0e3000 -        0x18c0f4f5b  libsystem_notify.dylib (348.100.7) <9F46F30B-B7C0-3DD7-AC38-57B78C7971FF> /usr/lib/system/libsystem_notify.dylib
+       0x18e3ad000 -        0x18e3c7f5b  libsystem_networkextension.dylib (2226.101.1) <85169C7B-48DD-3542-AD38-F1B88EA2A95A> /usr/lib/system/libsystem_networkextension.dylib
+       0x18e44a000 -        0x18e461fdf  libsystem_asl.dylib (406) <6427D987-7938-3278-8C14-10FB9C06BBD5> /usr/lib/system/libsystem_asl.dylib
+       0x190005000 -        0x19000d387  libsystem_symptoms.dylib (2169.100.30) <28B6E34E-9C7D-3437-A3F1-A3C979DE579A> /usr/lib/system/libsystem_symptoms.dylib
+       0x1942a0000 -        0x1942d825f  libsystem_containermanager.dylib (725.100.37) <14750F95-BB3A-3654-8610-A05A454643A8> /usr/lib/system/libsystem_containermanager.dylib
+       0x1956b0000 -        0x1956b45d7  libsystem_configuration.dylib (1405.100.8) <634F597D-F8BD-3C00-B967-86047FC15D14> /usr/lib/system/libsystem_configuration.dylib
+       0x1956b5000 -        0x1956bb8cf  libsystem_sandbox.dylib (2680.100.174) <AF76231D-EADC-3399-9414-6AD90FB4EA89> /usr/lib/system/libsystem_sandbox.dylib
+       0x196cfb000 -        0x196cfe1fb  libquarantine.dylib (196.100.8) <268FEB6E-A237-3050-BFFF-AE3A66B7EAD4> /usr/lib/system/libquarantine.dylib
+       0x19749a000 -        0x1974a0d03  libsystem_coreservices.dylib (191.4.5) <7129349D-04F9-3C3C-BF37-3082C1468654> /usr/lib/system/libsystem_coreservices.dylib
+       0x197a1f000 -        0x197a5ca77  libsystem_m.dylib (3312.100.1) <83B173CD-7F32-3901-8E67-C0B2676BE015> /usr/lib/system/libsystem_m.dylib
+       0x197a5e000 -        0x197a61527  libmacho.dylib (1376.6) <9729ECEA-0A08-32E3-8BDB-B42FC15FF258> /usr/lib/system/libmacho.dylib
+       0x197a7b000 -        0x197a883a7  libcommonCrypto.dylib (600035) <710EC5FA-F77C-3646-A9E3-C037C42E1539> /usr/lib/system/libcommonCrypto.dylib
+       0x197a89000 -        0x197a92ca3  libunwind.dylib (2100.2) <FB0518B9-DF0F-3A03-A74B-AF1B21C26F8B> /usr/lib/system/libunwind.dylib
+       0x197a9b000 -        0x197aa57ff  libcopyfile.dylib (240) <0B7FF027-5579-3CBF-A12B-68A4FD36641C> /usr/lib/system/libcopyfile.dylib
+       0x197aa6000 -        0x197aa9987  libcompiler_rt.dylib (103.3) <65E29E6E-7042-3F73-A1D2-F2C4EBCD7524> /usr/lib/system/libcompiler_rt.dylib
+       0x197aaa000 -        0x197aae78b  libsystem_collections.dylib (1752.100.10) <B81193DE-3BEC-3340-86D0-DB7F3683D135> /usr/lib/system/libsystem_collections.dylib
+       0x197aaf000 -        0x197ab24cf  libsystem_secinit.dylib (168.100.7) <A6B77B36-195D-33F8-8058-FE0B5BFA9D37> /usr/lib/system/libsystem_secinit.dylib
+       0x197ab3000 -        0x197ab5bf7  libremovefile.dylib (85.100.6) <BD89B1A3-0D06-3881-B5E1-EFC6CFBDFCC1> /usr/lib/system/libremovefile.dylib
+       0x197ab6000 -        0x197ab6f27  libkeymgr.dylib (31) <DE8F8219-0072-35C2-8932-C065491ED15D> /usr/lib/system/libkeymgr.dylib
+       0x197ab7000 -        0x197abfe3f  libsystem_dnssd.dylib (2881.100.56.0.1) <DEC8BDD2-366C-3BF9-A123-35744DB06354> /usr/lib/system/libsystem_dnssd.dylib
+       0x197ac0000 -        0x197ac509b  libcache.dylib (95) <4D6833A3-C910-3A76-AA8A-303F698B36BF> /usr/lib/system/libcache.dylib
+       0x197ac6000 -        0x197ac7ce3  libSystem.B.dylib (1356) <E05F5341-06B7-365E-8014-E9CD64C352FE> /usr/lib/libSystem.B.dylib
+       0x28a3a9000 -        0x28a3b0349  libRosetta.dylib (367.5) <2FC1EF06-04C4-35FC-8DC3-BEA1E9FBD63F> /usr/lib/libRosetta.dylib
+       0x28c086000 -        0x28c089a4b  libsystem_darwindirectory.dylib (122) <CCAA2170-32DD-34BD-A927-32DF30893969> /usr/lib/system/libsystem_darwindirectory.dylib
+       0x28c08a000 -        0x28c0935a7  libsystem_eligibility.dylib (319.101.1) <2D19994A-87BB-34B8-A343-CB8DD47FF110> /usr/lib/system/libsystem_eligibility.dylib
+       0x28c094000 -        0x28c09b8db  libsystem_sanitizers.dylib (26) <FCB93D2F-4437-3089-A43F-A19BC23DD65B> /usr/lib/system/libsystem_sanitizers.dylib
+       0x28c09c000 -        0x28c09cbb7  libsystem_trial.dylib (474.2.18) <5BB81430-4E33-3160-94D2-1FFB2B614DB2> /usr/lib/system/libsystem_trial.dylib

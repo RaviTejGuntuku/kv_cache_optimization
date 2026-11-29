@@ -1,54 +1,48 @@
-# JSON Schema Conformance Research
+# JSON Schema Structured Generation
 
-A hybrid model–parser architecture for generating structured application data conforming to a precisely defined subset of **JSON Schema Draft 2020-12**.
+The active project studies context-aware JSON generation under rich JSON Schema
+constraints: fixed structure, model-selected branches and values, and faithful
+constraint enforcement. Earlier KV-cache prefetching, eviction and headroom work
+is preserved in [archive/kv-cache](archive/kv-cache/).
 
-**Status:** research proposal and baseline coverage audit. The proposed compiler, runtime, formal guarantees, and performance improvements are not yet implemented or established. The system name is undecided (`<NAME>`). Historical cache-management code and experiments have been removed from this revision; earlier revisions remain in Git history.
+## Start here
 
-## Abstract
+- [Supported features](docs/JSON_features_to_support.docx)
+- [Structured-generation study](experiments/specs/structured_generation_headroom/EXPERIMENT.md)
+- [24 stress schemas](experiments/specs/20261108__schema_stress_24/README.md)
+- [First-attempt evaluation protocol](docs/schema_benchmark_first_attempt_experiment.md)
+- [Results viewer](tools/grammar_headroom_viewer/README.md)
 
-The following is the proposed abstract. Its guarantee describes the intended design contract, not a completed verification result. Baseline observations concern the audited versions and workloads, not every current decoder or schema.
+## Working directories
 
-Agentic AI workloads often require transforming natural-language intent and reasoning into actions and state (e.g., API calls, inter-agent requests, database records) that must conform to a formal schema (generally in JSON format). However, LLM models struggle to conform to JSON schema specifications, creating issues for these workflows. XGrammar and llguidance use token masks to enforce schema compatibility, but these approaches only support restricted subsets of JSON schemas, sometimes produce schema-violating output, and often do not ensure completion in a finite token budget.
+| Directory | Contents |
+| --- | --- |
+| `benchmarking/grammar_headroom/` | Schema generation, parsers, constraints, evaluation, analysis and tests |
+| `benchmarking/setup/` | Shared schema runtime checks, model downloads, result verification and Vista sync |
+| `experiments/specs/` | JSON Schema and structured-generation protocols and frozen inputs |
+| `experiments/data/` | Schema corpus caches and prepared inputs |
+| `experiments/results/` | Schema study results, logs and provenance |
+| `docs/` | Schema project notes and shared remote-access/lifecycle instructions |
+| `scripts/`, `containers/` | Schema study launchers and container configuration |
+| `tools/grammar_headroom_viewer/`, `sites/json-attention-study/` | Results viewers and exported site |
+| `archive/` | Inactive research, preserved without deleting its data |
 
-We propose &lt;NAME&gt;, a hybrid model-parser architecture for generating output that conforms to a subset of JSON Schema Draft 2020-12, including conditional field rules, field dependencies and exclusions, scoped uniqueness, bounded matching-item requirements, and compatible overlapping key constraints. A schema compiler produces executable generation plans that separate deterministic structure from semantic choices. The parser executes these deterministic plan to create a schema-satisfying outline, and the learned generator resolves semantic choices and fills in the holes left in the schema-satisfying outline. This design guarantees schema conformance by construction, with unsupported combinations rejected during schema compilation. Evaluation will measure coverage, schema conformance, semantic quality, and serving efficiency against constrained decoding.
+Existing schema paths and experiment names are retained so imports, source
+snapshots, checksums and result links keep their meaning. Earlier JSON attention
+and compaction studies remain available as provenance for the schema project;
+their names and historical results are not rewritten.
 
-## Architecture
+## Local checks
 
-```mermaid
-flowchart LR
-    S[JSON Schema Draft 2020-12] --> C[Profile check and schema compiler]
-    B[Explicit generation limits] --> C
-    C -->|Unsupported combination| E[Compilation error]
-    C -->|Accepted| P[Executable generation plan]
-    P --> R[Parser-guided symbolic runtime]
-    R --> D[Deterministic structure]
-    R --> G[Learned generator]
-    G -->|Semantic choices and constrained values| R
-    D --> O[Completed JSON instance]
-    R --> O
+```bash
+.venv-grammar/bin/python -m unittest \
+  benchmarking.grammar_headroom.test_schema_stress \
+  benchmarking.grammar_headroom.test_schema_stress_results \
+  benchmarking.grammar_headroom.test_study_catalog \
+  benchmarking.grammar_headroom.test_structured_generation_protocol \
+  benchmarking.grammar_headroom.test_headroom44 \
+  benchmarking.setup.test_finalize_headroom_results \
+  benchmarking.setup.test_sync_to_vista
 ```
 
-The plan is the interface between schema semantics, learned generation, and serving. It exposes fixed structure, permitted choices, value holes, and scoped state. The learned component may be an existing autoregressive model or an architecture designed for structured infilling. A partial outline must retain a valid completion; it is not itself necessarily a complete schema-valid JSON value.
-
-## Read the proposal
-
-- [Architecture and proof obligations](docs/architecture.md): compiler, runtime, learned interface, serving, and completion guarantees.
-- [Proposed generation profile](docs/generation-profile.md): feature scope and excluded combinations.
-- [Baseline coverage](docs/coverage.md): XGrammar, llguidance, and JSONformer with pinned source references.
-- [Illustrative schemas and instances](docs/examples.md): 29 numbered examples with valid and invalid instances.
-- [Evaluation and evidence](docs/evaluation.md): retained studies, limitations, metrics, and baselines.
-- [Feature-support document](docs/JSON_features_to_support.docx): the original five pages plus eleven appended pages covering classification, compile-time/runtime complexity, and separating examples. Website links require the local study viewer; [portable feature examples](docs/feature-examples.md) are also available.
-
-## Research contribution
-
-The proposed contribution is a compiler–runtime contract joining richer structural coverage, provable conformance, and efficient execution. Fixed-token insertion, constrained generation, parsing theory, and batching are established techniques; their use alone is not a novelty claim. The design must establish a concrete advantage over [JSONformer](https://github.com/1rgs/jsonformer), [Guidance](https://github.com/guidance-ai/guidance), [SGLang](https://arxiv.org/abs/2312.07104), and [SchemaFill](https://arxiv.org/abs/2610.07086), as well as the audited decoder baselines.
-
-## Repository contents
-
-| Path | Contents |
-|---|---|
-| `docs/` | Proposal, architecture diagrams, profile, coverage, and examples |
-| `experiments/specs/` | Frozen baseline schemas, instances, and suite selection metadata |
-| `experiments/results/` | Selected saved compiler/probe records and completion analysis |
-
-The retained directory names are provenance identifiers from the original studies. This publication contains selected evidence, not a complete runnable experiment environment or all raw generation traces.
+These are local checks and do not launch GPU jobs.

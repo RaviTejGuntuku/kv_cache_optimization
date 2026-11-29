@@ -1,0 +1,322 @@
+STAGE dependencies
+Hit:1 https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64  InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu jammy InRelease
+Hit:3 http://security.ubuntu.com/ubuntu jammy-security InRelease
+Hit:4 https://ppa.launchpadcontent.net/deadsnakes/ppa/ubuntu jammy InRelease
+Hit:5 http://archive.ubuntu.com/ubuntu jammy-updates InRelease
+Hit:6 http://archive.ubuntu.com/ubuntu jammy-backports InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+build-essential is already the newest version (12.9ubuntu3).
+libgmp-dev is already the newest version (2:6.2.1+dfsg-3ubuntu1).
+pkg-config is already the newest version (0.29.2-1ubuntu3).
+ocaml is already the newest version (4.13.1-3ubuntu1).
+cmake is already the newest version (3.22.1-1ubuntu1.22.04.2).
+curl is already the newest version (7.81.0-1ubuntu1.30).
+opam is already the newest version (2.1.2-1+deb12u1build0.22.04.1).
+0 upgraded, 0 newly installed, 0 to remove and 8 not upgraded.
+Requirement already satisfied: transformers==4.57.1 in /usr/local/lib/python3.11/dist-packages (4.57.1)
+Collecting xgrammar==0.2.8
+  Using cached xgrammar-0.2.8-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (10 kB)
+Requirement already satisfied: llguidance==1.9.1 in /usr/local/lib/python3.11/dist-packages (1.9.1)
+Collecting jsonschema==4.25.1
+  Using cached jsonschema-4.25.1-py3-none-any.whl.metadata (7.6 kB)
+Requirement already satisfied: jsonformer==0.12.0 in /usr/local/lib/python3.11/dist-packages (0.12.0)
+Requirement already satisfied: requests in /usr/local/lib/python3.11/dist-packages (2.32.3)
+Requirement already satisfied: sentencepiece in /usr/local/lib/python3.11/dist-packages (0.2.3)
+Requirement already satisfied: filelock in /usr/local/lib/python3.11/dist-packages (from transformers==4.57.1) (3.16.1)
+Requirement already satisfied: huggingface-hub<1.0,>=0.34.0 in /usr/local/lib/python3.11/dist-packages (from transformers==4.57.1) (0.36.2)
+Requirement already satisfied: numpy>=1.17 in /usr/local/lib/python3.11/dist-packages (from transformers==4.57.1) (2.1.2)
+Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.11/dist-packages (from transformers==4.57.1) (24.2)
+Requirement already satisfied: pyyaml>=5.1 in /usr/local/lib/python3.11/dist-packages (from transformers==4.57.1) (6.0.2)
+Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.11/dist-packages (from transformers==4.57.1) (2026.11.25)
+Requirement already satisfied: tokenizers<=0.23.0,>=0.22.0 in /usr/local/lib/python3.11/dist-packages (from transformers==4.57.1) (0.22.2)
+Requirement already satisfied: safetensors>=0.4.3 in /usr/local/lib/python3.11/dist-packages (from transformers==4.57.1) (0.8.0)
+Requirement already satisfied: tqdm>=4.27 in /usr/local/lib/python3.11/dist-packages (from transformers==4.57.1) (4.70.1)
+Requirement already satisfied: apache-tvm-ffi>=0.1.11 in /usr/local/lib/python3.11/dist-packages (from xgrammar==0.2.8) (0.1.16)
+Requirement already satisfied: pydantic in /usr/local/lib/python3.11/dist-packages (from xgrammar==0.2.8) (2.14.4)
+Requirement already satisfied: torch>=1.10.0 in /usr/local/lib/python3.11/dist-packages (from xgrammar==0.2.8) (2.8.0.dev20250319+cu128)
+Requirement already satisfied: triton in /usr/local/lib/python3.11/dist-packages (from xgrammar==0.2.8) (3.9.0)
+Requirement already satisfied: typing-extensions>=4.9.0 in /usr/local/lib/python3.11/dist-packages (from xgrammar==0.2.8) (4.16.0)
+Requirement already satisfied: attrs>=22.2.0 in /usr/local/lib/python3.11/dist-packages (from jsonschema==4.25.1) (25.3.0)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in /usr/local/lib/python3.11/dist-packages (from jsonschema==4.25.1) (2024.10.1)
+Requirement already satisfied: referencing>=0.28.4 in /usr/local/lib/python3.11/dist-packages (from jsonschema==4.25.1) (0.36.2)
+Requirement already satisfied: rpds-py>=0.7.1 in /usr/local/lib/python3.11/dist-packages (from jsonschema==4.25.1) (0.23.1)
+Requirement already satisfied: termcolor<3.0.0,>=2.3.0 in /usr/local/lib/python3.11/dist-packages (from jsonformer==0.12.0) (2.5.0)
+Requirement already satisfied: charset-normalizer<4,>=2 in /usr/local/lib/python3.11/dist-packages (from requests) (3.4.1)
+Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.11/dist-packages (from requests) (3.10)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/local/lib/python3.11/dist-packages (from requests) (2.3.0)
+Requirement already satisfied: certifi>=2017.4.17 in /usr/local/lib/python3.11/dist-packages (from requests) (2025.1.31)
+Requirement already satisfied: fsspec>=2023.5.0 in /usr/local/lib/python3.11/dist-packages (from huggingface-hub<1.0,>=0.34.0->transformers==4.57.1) (2024.10.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.1.3 in /usr/local/lib/python3.11/dist-packages (from huggingface-hub<1.0,>=0.34.0->transformers==4.57.1) (1.8.0)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.11/dist-packages (from torch>=1.10.0->xgrammar==0.2.8) (1.13.3)
+Requirement already satisfied: networkx in /usr/local/lib/python3.11/dist-packages (from torch>=1.10.0->xgrammar==0.2.8) (3.4.2)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.11/dist-packages (from torch>=1.10.0->xgrammar==0.2.8) (3.1.4)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.8.61 in /usr/local/lib/python3.11/dist-packages (from torch>=1.10.0->xgrammar==0.2.8) (12.8.61)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.8.57 in /usr/local/lib/python3.11/dist-packages (from torch>=1.10.0->xgrammar==0.2.8) (12.8.57)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.8.57 in /usr/local/lib/python3.11/dist-packages (from torch>=1.10.0->xgrammar==0.2.8) (12.8.57)
+Requirement already satisfied: nvidia-cudnn-cu12==9.8.0.87 in /usr/local/lib/python3.11/dist-packages (from torch>=1.10.0->xgrammar==0.2.8) (9.8.0.87)
+Requirement already satisfied: nvidia-cublas-cu12==12.8.3.14 in /usr/local/lib/python3.11/dist-packages (from torch>=1.10.0->xgrammar==0.2.8) (12.8.3.14)
+Requirement already satisfied: nvidia-cufft-cu12==11.3.3.41 in /usr/local/lib/python3.11/dist-packages (from torch>=1.10.0->xgrammar==0.2.8) (11.3.3.41)
+Requirement already satisfied: nvidia-curand-cu12==10.3.9.55 in /usr/local/lib/python3.11/dist-packages (from torch>=1.10.0->xgrammar==0.2.8) (10.3.9.55)
+Requirement already satisfied: nvidia-cusolver-cu12==11.7.2.55 in /usr/local/lib/python3.11/dist-packages (from torch>=1.10.0->xgrammar==0.2.8) (11.7.2.55)
+Requirement already satisfied: nvidia-cusparse-cu12==12.5.7.53 in /usr/local/lib/python3.11/dist-packages (from torch>=1.10.0->xgrammar==0.2.8) (12.5.7.53)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.6.3 in /usr/local/lib/python3.11/dist-packages (from torch>=1.10.0->xgrammar==0.2.8) (0.6.3)
+Requirement already satisfied: nvidia-nccl-cu12==2.25.1 in /usr/local/lib/python3.11/dist-packages (from torch>=1.10.0->xgrammar==0.2.8) (2.25.1)
+Requirement already satisfied: nvidia-nvtx-cu12==12.8.55 in /usr/local/lib/python3.11/dist-packages (from torch>=1.10.0->xgrammar==0.2.8) (12.8.55)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.8.61 in /usr/local/lib/python3.11/dist-packages (from torch>=1.10.0->xgrammar==0.2.8) (12.8.61)
+Requirement already satisfied: nvidia-cufile-cu12==1.13.0.11 in /usr/local/lib/python3.11/dist-packages (from torch>=1.10.0->xgrammar==0.2.8) (1.13.0.11)
+Requirement already satisfied: pytorch-triton==3.3.0+git96316ce5 in /usr/local/lib/python3.11/dist-packages (from torch>=1.10.0->xgrammar==0.2.8) (3.3.0+git96316ce5)
+Requirement already satisfied: setuptools>=40.8.0 in /usr/local/lib/python3.11/dist-packages (from pytorch-triton==3.3.0+git96316ce5->torch>=1.10.0->xgrammar==0.2.8) (77.0.1)
+Requirement already satisfied: annotated-types>=0.6.0 in /usr/local/lib/python3.11/dist-packages (from pydantic->xgrammar==0.2.8) (0.8.0)
+Requirement already satisfied: pydantic-core==2.50.5 in /usr/local/lib/python3.11/dist-packages (from pydantic->xgrammar==0.2.8) (2.50.5)
+Requirement already satisfied: typing-inspection>=0.4.4 in /usr/local/lib/python3.11/dist-packages (from pydantic->xgrammar==0.2.8) (0.4.5)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.11/dist-packages (from sympy>=1.13.3->torch>=1.10.0->xgrammar==0.2.8) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.11/dist-packages (from jinja2->torch>=1.10.0->xgrammar==0.2.8) (2.1.5)
+Using cached xgrammar-0.2.8-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (1.3 MB)
+Using cached jsonschema-4.25.1-py3-none-any.whl (90 kB)
+Installing collected packages: jsonschema, xgrammar
+  Attempting uninstall: jsonschema
+    Found existing installation: jsonschema 4.23.0
+    Uninstalling jsonschema-4.23.0:
+      Successfully uninstalled jsonschema-4.23.0
+Successfully installed jsonschema-4.25.1 xgrammar-0.2.8
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+STAGE compiler toolchain
+No configuration file found, using built-in defaults.
+Checking for available remotes: rsync and local, git, mercurial, darcs. Perfect!
+
+<><> Fetching repository information ><><><><><><><><><><><><><><><><><><><><><>
+[default] Initialised
+default (at https://opam.ocaml.org): 
+    [INFO] opam is out-of-date. Please consider updating (https://opam.ocaml.org/doc/Install.html)
+
+default (at https://opam.ocaml.org): 
+    [INFO] please ensure to have GNU patch installed as `patch`. Otherwise update may fail silently (since it can't remove files).
+
+default (at https://opam.ocaml.org): 
+    [WARNING] opam >= 2.5.2 includes important security fixes; please consider upgrading (https://opam.ocaml.org/doc/Install.html)
+
+
+<><> Required setup - please read <><><><><><><><><><><><><><><><><><><><><><><>
+
+  In normal operation, opam only alters files within ~/.opam.
+
+  However, to best integrate with your system, some environment variables
+  should be set. If you allow it to, this initialisation step will update
+  your bash configuration by adding the following line to ~/.profile:
+
+    test -r /root/.opam/opam-init/init.sh && . /root/.opam/opam-init/init.sh > /dev/null 2> /dev/null || true
+
+  Otherwise, every time you want to access your opam installation, you will
+  need to run:
+
+    eval $(opam env)
+
+  You can always re-run this setup with 'opam init' later.
+
+[WARNING] Shell not updated in non-interactive mode: use --shell-setup
+
+<><> Installing new switch packages <><><><><><><><><><><><><><><><><><><><><><>
+Switch invariant: ["ocaml-system"]
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+∗ installed base-bigarray.base
+∗ installed base-threads.base
+∗ installed base-unix.base
+⬇ retrieved ocaml-system.4.13.1  (https://opam.ocaml.org/cache)
+∗ installed ocaml-system.4.13.1
+⬇ retrieved ocaml-config.2  (2 extra sources)
+∗ installed ocaml-config.2
+∗ installed ocaml.4.13.1
+Done.
+# Run eval $(opam env --switch=default) to update the current shell environment
+The following actions will be performed:
+  ∗ install conf-pkg-config 5      [required by zarith]
+  ∗ install ocamlbuild      0.16.1 [required by uutf]
+  ∗ install dune            3.20.2
+  ∗ install conf-gmp        5      [required by zarith]
+  ∗ install ocamlfind       1.9.8  [required by uutf, zarith]
+  ∗ install yojson          3.0.0
+  ∗ install zarith          1.14
+  ∗ install topkg           1.1.1  [required by uutf]
+  ∗ install uutf            1.0.4
+===== ∗ 9 =====
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+⬇ retrieved conf-gmp.5  (https://opam.ocaml.org/cache)
+⬇ retrieved conf-pkg-config.5  (2 extra sources)
+∗ installed conf-gmp.5
+⬇ retrieved ocamlbuild.0.16.1  (https://opam.ocaml.org/cache)
+∗ installed conf-pkg-config.5
+⬇ retrieved ocamlfind.1.9.8  (https://opam.ocaml.org/cache)
+⬇ retrieved topkg.1.1.1  (https://opam.ocaml.org/cache)
+⬇ retrieved uutf.1.0.4  (https://opam.ocaml.org/cache)
+⬇ retrieved dune.3.20.2  (https://opam.ocaml.org/cache)
+∗ installed ocamlbuild.0.16.1
+⬇ retrieved zarith.1.14  (https://opam.ocaml.org/cache)
+⬇ retrieved yojson.3.0.0  (https://opam.ocaml.org/cache)
+∗ installed ocamlfind.1.9.8
+∗ installed zarith.1.14
+∗ installed topkg.1.1.1
+∗ installed uutf.1.0.4
+∗ installed dune.3.20.2
+∗ installed yojson.3.0.0
+Done.
+# Run eval $(opam env) to update the current shell environment
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Using the multi-header code from /tmp/json312/include/
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/json312/build
+-- Install configuration: ""
+-- Up-to-date: /usr/local/include
+-- Installing: /usr/local/include/nlohmann
+-- Installing: /usr/local/include/nlohmann/adl_serializer.hpp
+-- Installing: /usr/local/include/nlohmann/byte_container_with_subtype.hpp
+-- Installing: /usr/local/include/nlohmann/detail
+-- Installing: /usr/local/include/nlohmann/detail/abi_macros.hpp
+-- Installing: /usr/local/include/nlohmann/detail/conversions
+-- Installing: /usr/local/include/nlohmann/detail/conversions/from_json.hpp
+-- Installing: /usr/local/include/nlohmann/detail/conversions/to_chars.hpp
+-- Installing: /usr/local/include/nlohmann/detail/conversions/to_json.hpp
+-- Installing: /usr/local/include/nlohmann/detail/exceptions.hpp
+-- Installing: /usr/local/include/nlohmann/detail/hash.hpp
+-- Installing: /usr/local/include/nlohmann/detail/input
+-- Installing: /usr/local/include/nlohmann/detail/input/binary_reader.hpp
+-- Installing: /usr/local/include/nlohmann/detail/input/input_adapters.hpp
+-- Installing: /usr/local/include/nlohmann/detail/input/json_sax.hpp
+-- Installing: /usr/local/include/nlohmann/detail/input/lexer.hpp
+-- Installing: /usr/local/include/nlohmann/detail/input/parser.hpp
+-- Installing: /usr/local/include/nlohmann/detail/input/position_t.hpp
+-- Installing: /usr/local/include/nlohmann/detail/iterators
+-- Installing: /usr/local/include/nlohmann/detail/iterators/internal_iterator.hpp
+-- Installing: /usr/local/include/nlohmann/detail/iterators/iter_impl.hpp
+-- Installing: /usr/local/include/nlohmann/detail/iterators/iteration_proxy.hpp
+-- Installing: /usr/local/include/nlohmann/detail/iterators/iterator_traits.hpp
+-- Installing: /usr/local/include/nlohmann/detail/iterators/json_reverse_iterator.hpp
+-- Installing: /usr/local/include/nlohmann/detail/iterators/primitive_iterator.hpp
+-- Installing: /usr/local/include/nlohmann/detail/json_custom_base_class.hpp
+-- Installing: /usr/local/include/nlohmann/detail/json_pointer.hpp
+-- Installing: /usr/local/include/nlohmann/detail/json_ref.hpp
+-- Installing: /usr/local/include/nlohmann/detail/macro_scope.hpp
+-- Installing: /usr/local/include/nlohmann/detail/macro_unscope.hpp
+-- Installing: /usr/local/include/nlohmann/detail/meta
+-- Installing: /usr/local/include/nlohmann/detail/meta/call_std
+-- Installing: /usr/local/include/nlohmann/detail/meta/call_std/begin.hpp
+-- Installing: /usr/local/include/nlohmann/detail/meta/call_std/end.hpp
+-- Installing: /usr/local/include/nlohmann/detail/meta/cpp_future.hpp
+-- Installing: /usr/local/include/nlohmann/detail/meta/detected.hpp
+-- Installing: /usr/local/include/nlohmann/detail/meta/identity_tag.hpp
+-- Installing: /usr/local/include/nlohmann/detail/meta/is_sax.hpp
+-- Installing: /usr/local/include/nlohmann/detail/meta/std_fs.hpp
+-- Installing: /usr/local/include/nlohmann/detail/meta/type_traits.hpp
+-- Installing: /usr/local/include/nlohmann/detail/meta/void_t.hpp
+-- Installing: /usr/local/include/nlohmann/detail/output
+-- Installing: /usr/local/include/nlohmann/detail/output/binary_writer.hpp
+-- Installing: /usr/local/include/nlohmann/detail/output/output_adapters.hpp
+-- Installing: /usr/local/include/nlohmann/detail/output/serializer.hpp
+-- Installing: /usr/local/include/nlohmann/detail/string_concat.hpp
+-- Installing: /usr/local/include/nlohmann/detail/string_escape.hpp
+-- Installing: /usr/local/include/nlohmann/detail/string_utils.hpp
+-- Installing: /usr/local/include/nlohmann/detail/value_t.hpp
+-- Installing: /usr/local/include/nlohmann/json.hpp
+-- Installing: /usr/local/include/nlohmann/json_fwd.hpp
+-- Installing: /usr/local/include/nlohmann/ordered_map.hpp
+-- Installing: /usr/local/include/nlohmann/thirdparty
+-- Installing: /usr/local/include/nlohmann/thirdparty/hedley
+-- Installing: /usr/local/include/nlohmann/thirdparty/hedley/hedley.hpp
+-- Installing: /usr/local/include/nlohmann/thirdparty/hedley/hedley_undef.hpp
+-- Installing: /usr/local/share/cmake/nlohmann_json/nlohmann_jsonConfig.cmake
+-- Installing: /usr/local/share/cmake/nlohmann_json/nlohmann_jsonConfigVersion.cmake
+-- Installing: /usr/local/share/cmake/nlohmann_json/nlohmann_jsonTargets.cmake
+-- Installing: /usr/local/share/pkgconfig/nlohmann_json.pc
+STAGE frozen build
+Entering directory '/workspace/schema-comparison30/source/implementation'
+Leaving directory '/workspace/schema-comparison30/source/implementation'
+Entering directory '/workspace/schema-comparison30/source/implementation'
+Leaving directory '/workspace/schema-comparison30/source/implementation'
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found nlohmann_json: /usr/local/share/cmake/nlohmann_json/nlohmann_jsonConfig.cmake (found suitable version "3.12.0", minimum required is "3.12") 
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/schema-comparison30/source/implementation/build-linux
+[ 50%] Building CXX object CMakeFiles/schema-runtime.dir/runtime/main.cpp.o
+In file included from /workspace/schema-comparison30/source/implementation/runtime/main.cpp:7:
+/workspace/schema-comparison30/source/implementation/runtime/raw_json.hpp: In lambda function:
+/workspace/schema-comparison30/source/implementation/runtime/raw_json.hpp:53:17: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   53 |                 if(!digit()) bad(); while(digit()) ++pos;
+      |                 ^~
+/workspace/schema-comparison30/source/implementation/runtime/raw_json.hpp:53:37: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   53 |                 if(!digit()) bad(); while(digit()) ++pos;
+      |                                     ^~~~~
+/workspace/schema-comparison30/source/implementation/runtime/raw_json.hpp: In function ‘RawObject parse_raw_json(const string&, bool)’:
+/workspace/schema-comparison30/source/implementation/runtime/raw_json.hpp:72:17: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   72 |                 if(c!=':') bad(); ++pos; output.compact+=':'; frame.state=2;
+      |                 ^~
+/workspace/schema-comparison30/source/implementation/runtime/raw_json.hpp:72:35: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   72 |                 if(c!=':') bad(); ++pos; output.compact+=':'; frame.state=2;
+      |                                   ^~
+In file included from /workspace/schema-comparison30/source/implementation/runtime/main.cpp:9:
+/workspace/schema-comparison30/source/implementation/runtime/string_prefix.hpp: In member function ‘bool StringPrefix::step(unsigned char)’:
+/workspace/schema-comparison30/source/implementation/runtime/string_prefix.hpp:59:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   59 |             if(c=='b') return emit('\b'); if(c=='f') return emit('\f');
+      |             ^~
+/workspace/schema-comparison30/source/implementation/runtime/string_prefix.hpp:59:43: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   59 |             if(c=='b') return emit('\b'); if(c=='f') return emit('\f');
+      |                                           ^~
+/workspace/schema-comparison30/source/implementation/runtime/string_prefix.hpp:60:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   60 |             if(c=='n') return emit('\n'); if(c=='r') return emit('\r'); if(c=='t') return emit('\t');
+      |             ^~
+/workspace/schema-comparison30/source/implementation/runtime/string_prefix.hpp:60:43: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   60 |             if(c=='n') return emit('\n'); if(c=='r') return emit('\r'); if(c=='t') return emit('\t');
+      |                                           ^~
+/workspace/schema-comparison30/source/implementation/runtime/main.cpp: In member function ‘std::string Executor::run_plan(const J&, size_t, const string&, size_t)’:
+/workspace/schema-comparison30/source/implementation/runtime/main.cpp:486:17: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  486 |                 if(i) body+=',';body+=wire;
+      |                 ^~
+/workspace/schema-comparison30/source/implementation/runtime/main.cpp:486:33: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  486 |                 if(i) body+=',';body+=wire;
+      |                                 ^~~~
+/workspace/schema-comparison30/source/implementation/runtime/main.cpp:550:17: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  550 |                 if(i) body+=',';body+=wire;matches=future_matches;
+      |                 ^~
+/workspace/schema-comparison30/source/implementation/runtime/main.cpp:550:33: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  550 |                 if(i) body+=',';body+=wire;matches=future_matches;
+      |                                 ^~~~
+[100%] Linking CXX executable schema-runtime
+[100%] Built target schema-runtime
+[ 50%] Building CXX object CMakeFiles/mask-server.dir/runtime/mask_server.cpp.o
+In file included from /workspace/schema-comparison30/source/implementation/runtime/mask_session.hpp:14,
+                 from /workspace/schema-comparison30/source/implementation/runtime/mask_server.cpp:4:
+/workspace/schema-comparison30/source/implementation/runtime/table_dfa_mask.hpp: In member function ‘size_t TableDfaMask::initial_state(size_t) const’:
+/workspace/schema-comparison30/source/implementation/runtime/table_dfa_mask.hpp:68:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   68 |         if(bytes>limit) throw std::invalid_argument("Budget exceeds compiled DFA byte table");return limit-bytes;
+      |         ^~
+/workspace/schema-comparison30/source/implementation/runtime/table_dfa_mask.hpp:68:95: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   68 |         if(bytes>limit) throw std::invalid_argument("Budget exceeds compiled DFA byte table");return limit-bytes;
+      |                                                                                               ^~~~~~
+[100%] Linking CXX executable mask-server
+[100%] Built target mask-server
+STAGE CPU smoke and preflight
+{"passed": true, "tasks": 24, "probes": 77}
+{"passed": true, "tasks": 6, "probes": 14}
+STAGE one-task GPU pilot
+STAGE primary 24 GPU tasks
+STAGE supplemental six GPU tasks
+DONE comparison

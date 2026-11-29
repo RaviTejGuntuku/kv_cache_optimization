@@ -1,0 +1,3786 @@
+{
+  "scope": "Potential adjacent-hole prompt-prefix reuse only. No context deleted. No KV engine support, GPU latency, cache residency, or numerical-equivalence claim.",
+  "policy": "Within each task, retain only the immediately preceding hole input-token sequence. Reset between tasks; first hole gets no reuse. Longest common token prefix is capped at current input length minus one. Previous generated answer tokens are not included.",
+  "raw_path": "experiments/results/20261126_gpu_checkpoint/gpu-replacement/optimized-15.json",
+  "raw_sha256": "0058132183a3ff984cb6841f1b6403bfd325726489a2b3a48f745dae3f2139d1",
+  "tokenizer_path": "implementation/build/tokenizers/qwen3-4b",
+  "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "renderer_sha256": "95fd51a05603936e156a2ecff3a915ffbc561527bcd5210b972ddee442e573af",
+  "chat_template": "single user message, add_generation_prompt=True, enable_thinking=False",
+  "rows": [
+    {
+      "id": "D13",
+      "holes": 11,
+      "renderers": {
+        "full": {
+          "total_input_tokens": 10072,
+          "reusable_prefix_tokens": 2883,
+          "remaining_input_tokens": 7189,
+          "reuse_fraction": 0.28623907863383635,
+          "holes": [
+            {
+              "index": 0,
+              "target": "",
+              "input_tokens": 5317,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 5317
+            },
+            {
+              "index": 1,
+              "target": "/builder",
+              "input_tokens": 445,
+              "reusable_prefix_tokens": 286,
+              "remaining_input_tokens": 159
+            },
+            {
+              "index": 2,
+              "target": "/id",
+              "input_tokens": 428,
+              "reusable_prefix_tokens": 287,
+              "remaining_input_tokens": 141
+            },
+            {
+              "index": 3,
+              "target": "/target",
+              "input_tokens": 429,
+              "reusable_prefix_tokens": 287,
+              "remaining_input_tokens": 142
+            },
+            {
+              "index": 4,
+              "target": "/current",
+              "input_tokens": 429,
+              "reusable_prefix_tokens": 287,
+              "remaining_input_tokens": 142
+            },
+            {
+              "index": 5,
+              "target": "/current",
+              "input_tokens": 453,
+              "reusable_prefix_tokens": 292,
+              "remaining_input_tokens": 161
+            },
+            {
+              "index": 6,
+              "target": "/status",
+              "input_tokens": 453,
+              "reusable_prefix_tokens": 287,
+              "remaining_input_tokens": 166
+            },
+            {
+              "index": 7,
+              "target": "/status",
+              "input_tokens": 454,
+              "reusable_prefix_tokens": 292,
+              "remaining_input_tokens": 162
+            },
+            {
+              "index": 8,
+              "target": "/total",
+              "input_tokens": 464,
+              "reusable_prefix_tokens": 287,
+              "remaining_input_tokens": 177
+            },
+            {
+              "index": 9,
+              "target": "/total",
+              "input_tokens": 488,
+              "reusable_prefix_tokens": 292,
+              "remaining_input_tokens": 196
+            },
+            {
+              "index": 10,
+              "target": "",
+              "input_tokens": 712,
+              "reusable_prefix_tokens": 286,
+              "remaining_input_tokens": 426
+            }
+          ]
+        },
+        "local": {
+          "total_input_tokens": 8133,
+          "reusable_prefix_tokens": 1103,
+          "remaining_input_tokens": 7030,
+          "reuse_fraction": 0.13562031230788146,
+          "holes": [
+            {
+              "index": 0,
+              "target": "",
+              "input_tokens": 5152,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 5152
+            },
+            {
+              "index": 1,
+              "target": "/builder",
+              "input_tokens": 280,
+              "reusable_prefix_tokens": 108,
+              "remaining_input_tokens": 172
+            },
+            {
+              "index": 2,
+              "target": "/id",
+              "input_tokens": 260,
+              "reusable_prefix_tokens": 109,
+              "remaining_input_tokens": 151
+            },
+            {
+              "index": 3,
+              "target": "/target",
+              "input_tokens": 253,
+              "reusable_prefix_tokens": 109,
+              "remaining_input_tokens": 144
+            },
+            {
+              "index": 4,
+              "target": "/current",
+              "input_tokens": 253,
+              "reusable_prefix_tokens": 109,
+              "remaining_input_tokens": 144
+            },
+            {
+              "index": 5,
+              "target": "/current",
+              "input_tokens": 277,
+              "reusable_prefix_tokens": 114,
+              "remaining_input_tokens": 163
+            },
+            {
+              "index": 6,
+              "target": "/status",
+              "input_tokens": 274,
+              "reusable_prefix_tokens": 109,
+              "remaining_input_tokens": 165
+            },
+            {
+              "index": 7,
+              "target": "/status",
+              "input_tokens": 275,
+              "reusable_prefix_tokens": 114,
+              "remaining_input_tokens": 161
+            },
+            {
+              "index": 8,
+              "target": "/total",
+              "input_tokens": 280,
+              "reusable_prefix_tokens": 109,
+              "remaining_input_tokens": 171
+            },
+            {
+              "index": 9,
+              "target": "/total",
+              "input_tokens": 304,
+              "reusable_prefix_tokens": 114,
+              "remaining_input_tokens": 190
+            },
+            {
+              "index": 10,
+              "target": "",
+              "input_tokens": 525,
+              "reusable_prefix_tokens": 108,
+              "remaining_input_tokens": 417
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "benchmark-control-04",
+      "holes": 7,
+      "renderers": {
+        "full": {
+          "total_input_tokens": 2844,
+          "reusable_prefix_tokens": 1391,
+          "remaining_input_tokens": 1453,
+          "reuse_fraction": 0.4890998593530239,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/shape",
+              "input_tokens": 386,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 386
+            },
+            {
+              "index": 1,
+              "target": "/base",
+              "input_tokens": 385,
+              "reusable_prefix_tokens": 232,
+              "remaining_input_tokens": 153
+            },
+            {
+              "index": 2,
+              "target": "/height",
+              "input_tokens": 385,
+              "reusable_prefix_tokens": 232,
+              "remaining_input_tokens": 153
+            },
+            {
+              "index": 3,
+              "target": "/length",
+              "input_tokens": 385,
+              "reusable_prefix_tokens": 232,
+              "remaining_input_tokens": 153
+            },
+            {
+              "index": 4,
+              "target": "/radius",
+              "input_tokens": 385,
+              "reusable_prefix_tokens": 232,
+              "remaining_input_tokens": 153
+            },
+            {
+              "index": 5,
+              "target": "/width",
+              "input_tokens": 385,
+              "reusable_prefix_tokens": 232,
+              "remaining_input_tokens": 153
+            },
+            {
+              "index": 6,
+              "target": "",
+              "input_tokens": 533,
+              "reusable_prefix_tokens": 231,
+              "remaining_input_tokens": 302
+            }
+          ]
+        },
+        "local": {
+          "total_input_tokens": 2681,
+          "reusable_prefix_tokens": 605,
+          "remaining_input_tokens": 2076,
+          "reuse_fraction": 0.22566206639313688,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/shape",
+              "input_tokens": 367,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 367
+            },
+            {
+              "index": 1,
+              "target": "/base",
+              "input_tokens": 361,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 260
+            },
+            {
+              "index": 2,
+              "target": "/height",
+              "input_tokens": 361,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 260
+            },
+            {
+              "index": 3,
+              "target": "/length",
+              "input_tokens": 361,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 260
+            },
+            {
+              "index": 4,
+              "target": "/radius",
+              "input_tokens": 361,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 260
+            },
+            {
+              "index": 5,
+              "target": "/width",
+              "input_tokens": 361,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 260
+            },
+            {
+              "index": 6,
+              "target": "",
+              "input_tokens": 509,
+              "reusable_prefix_tokens": 100,
+              "remaining_input_tokens": 409
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "benchmark-stress-35",
+      "holes": 11,
+      "renderers": {
+        "full": {
+          "total_input_tokens": 15462,
+          "reusable_prefix_tokens": 7968,
+          "remaining_input_tokens": 7494,
+          "reuse_fraction": 0.5153279006596818,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/emitEvent",
+              "input_tokens": 933,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 933
+            },
+            {
+              "index": 1,
+              "target": "/enabled",
+              "input_tokens": 934,
+              "reusable_prefix_tokens": 794,
+              "remaining_input_tokens": 140
+            },
+            {
+              "index": 2,
+              "target": "/name",
+              "input_tokens": 969,
+              "reusable_prefix_tokens": 794,
+              "remaining_input_tokens": 175
+            },
+            {
+              "index": 3,
+              "target": "/parameters/pii",
+              "input_tokens": 1303,
+              "reusable_prefix_tokens": 794,
+              "remaining_input_tokens": 509
+            },
+            {
+              "index": 4,
+              "target": "/parameters/pii/0",
+              "input_tokens": 1316,
+              "reusable_prefix_tokens": 797,
+              "remaining_input_tokens": 519
+            },
+            {
+              "index": 5,
+              "target": "/parameters/pii/0/json/field",
+              "input_tokens": 982,
+              "reusable_prefix_tokens": 799,
+              "remaining_input_tokens": 183
+            },
+            {
+              "index": 6,
+              "target": "/parameters/pii/0/json/jsonPath",
+              "input_tokens": 985,
+              "reusable_prefix_tokens": 800,
+              "remaining_input_tokens": 185
+            },
+            {
+              "index": 7,
+              "target": "/parameters/pii/0/json/schemaCriterion",
+              "input_tokens": 1075,
+              "reusable_prefix_tokens": 800,
+              "remaining_input_tokens": 275
+            },
+            {
+              "index": 8,
+              "target": "/parameters/strategy/pseudonymize/hashFunction",
+              "input_tokens": 2208,
+              "reusable_prefix_tokens": 795,
+              "remaining_input_tokens": 1413
+            },
+            {
+              "index": 9,
+              "target": "/parameters/strategy/pseudonymize/salt",
+              "input_tokens": 2167,
+              "reusable_prefix_tokens": 801,
+              "remaining_input_tokens": 1366
+            },
+            {
+              "index": 10,
+              "target": "/vendor",
+              "input_tokens": 2590,
+              "reusable_prefix_tokens": 794,
+              "remaining_input_tokens": 1796
+            }
+          ]
+        },
+        "local": {
+          "total_input_tokens": 11630,
+          "reusable_prefix_tokens": 1038,
+          "remaining_input_tokens": 10592,
+          "reuse_fraction": 0.08925193465176268,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/emitEvent",
+              "input_tokens": 607,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 607
+            },
+            {
+              "index": 1,
+              "target": "/enabled",
+              "input_tokens": 605,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 504
+            },
+            {
+              "index": 2,
+              "target": "/name",
+              "input_tokens": 637,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 536
+            },
+            {
+              "index": 3,
+              "target": "/parameters/pii",
+              "input_tokens": 966,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 865
+            },
+            {
+              "index": 4,
+              "target": "/parameters/pii/0",
+              "input_tokens": 979,
+              "reusable_prefix_tokens": 104,
+              "remaining_input_tokens": 875
+            },
+            {
+              "index": 5,
+              "target": "/parameters/pii/0/json/field",
+              "input_tokens": 645,
+              "reusable_prefix_tokens": 106,
+              "remaining_input_tokens": 539
+            },
+            {
+              "index": 6,
+              "target": "/parameters/pii/0/json/jsonPath",
+              "input_tokens": 643,
+              "reusable_prefix_tokens": 107,
+              "remaining_input_tokens": 536
+            },
+            {
+              "index": 7,
+              "target": "/parameters/pii/0/json/schemaCriterion",
+              "input_tokens": 728,
+              "reusable_prefix_tokens": 107,
+              "remaining_input_tokens": 621
+            },
+            {
+              "index": 8,
+              "target": "/parameters/strategy/pseudonymize/hashFunction",
+              "input_tokens": 1838,
+              "reusable_prefix_tokens": 102,
+              "remaining_input_tokens": 1736
+            },
+            {
+              "index": 9,
+              "target": "/parameters/strategy/pseudonymize/salt",
+              "input_tokens": 1792,
+              "reusable_prefix_tokens": 108,
+              "remaining_input_tokens": 1684
+            },
+            {
+              "index": 10,
+              "target": "/vendor",
+              "input_tokens": 2190,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 2089
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "benchmark-control-13",
+      "holes": 9,
+      "renderers": {
+        "full": {
+          "total_input_tokens": 3322,
+          "reusable_prefix_tokens": 1588,
+          "remaining_input_tokens": 1734,
+          "reuse_fraction": 0.4780252859723058,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/name",
+              "input_tokens": 315,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 315
+            },
+            {
+              "index": 1,
+              "target": "/podSelector",
+              "input_tokens": 330,
+              "reusable_prefix_tokens": 197,
+              "remaining_input_tokens": 133
+            },
+            {
+              "index": 2,
+              "target": "/targetPort",
+              "input_tokens": 335,
+              "reusable_prefix_tokens": 197,
+              "remaining_input_tokens": 138
+            },
+            {
+              "index": 3,
+              "target": "/namespace",
+              "input_tokens": 352,
+              "reusable_prefix_tokens": 197,
+              "remaining_input_tokens": 155
+            },
+            {
+              "index": 4,
+              "target": "/servicePort",
+              "input_tokens": 359,
+              "reusable_prefix_tokens": 197,
+              "remaining_input_tokens": 162
+            },
+            {
+              "index": 5,
+              "target": "/servicePort",
+              "input_tokens": 350,
+              "reusable_prefix_tokens": 203,
+              "remaining_input_tokens": 147
+            },
+            {
+              "index": 6,
+              "target": "/serviceType",
+              "input_tokens": 380,
+              "reusable_prefix_tokens": 198,
+              "remaining_input_tokens": 182
+            },
+            {
+              "index": 7,
+              "target": "/serviceType",
+              "input_tokens": 386,
+              "reusable_prefix_tokens": 203,
+              "remaining_input_tokens": 183
+            },
+            {
+              "index": 8,
+              "target": "",
+              "input_tokens": 515,
+              "reusable_prefix_tokens": 196,
+              "remaining_input_tokens": 319
+            }
+          ]
+        },
+        "local": {
+          "total_input_tokens": 2351,
+          "reusable_prefix_tokens": 820,
+          "remaining_input_tokens": 1531,
+          "reuse_fraction": 0.3487877498936623,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/name",
+              "input_tokens": 219,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 219
+            },
+            {
+              "index": 1,
+              "target": "/podSelector",
+              "input_tokens": 229,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 128
+            },
+            {
+              "index": 2,
+              "target": "/targetPort",
+              "input_tokens": 229,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 128
+            },
+            {
+              "index": 3,
+              "target": "/namespace",
+              "input_tokens": 243,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 142
+            },
+            {
+              "index": 4,
+              "target": "/servicePort",
+              "input_tokens": 250,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 149
+            },
+            {
+              "index": 5,
+              "target": "/servicePort",
+              "input_tokens": 241,
+              "reusable_prefix_tokens": 107,
+              "remaining_input_tokens": 134
+            },
+            {
+              "index": 6,
+              "target": "/serviceType",
+              "input_tokens": 268,
+              "reusable_prefix_tokens": 102,
+              "remaining_input_tokens": 166
+            },
+            {
+              "index": 7,
+              "target": "/serviceType",
+              "input_tokens": 274,
+              "reusable_prefix_tokens": 107,
+              "remaining_input_tokens": 167
+            },
+            {
+              "index": 8,
+              "target": "",
+              "input_tokens": 398,
+              "reusable_prefix_tokens": 100,
+              "remaining_input_tokens": 298
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "benchmark-stress-12",
+      "holes": 57,
+      "renderers": {
+        "full": {
+          "total_input_tokens": 414472,
+          "reusable_prefix_tokens": 315441,
+          "remaining_input_tokens": 99031,
+          "reuse_fraction": 0.7610670925900905,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/forsendelse/meldingsId",
+              "input_tokens": 5808,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 5808
+            },
+            {
+              "index": 1,
+              "target": "/forsendelse/sendtTid",
+              "input_tokens": 5801,
+              "reusable_prefix_tokens": 5624,
+              "remaining_input_tokens": 177
+            },
+            {
+              "index": 2,
+              "target": "/forsendelse/avsender/organisasjon/organisasjonsnummer",
+              "input_tokens": 5865,
+              "reusable_prefix_tokens": 5624,
+              "remaining_input_tokens": 241
+            },
+            {
+              "index": 3,
+              "target": "/forsendelse/avsender/organisasjon/navn",
+              "input_tokens": 5880,
+              "reusable_prefix_tokens": 5631,
+              "remaining_input_tokens": 249
+            },
+            {
+              "index": 4,
+              "target": "/forsendelse/avsender/person",
+              "input_tokens": 5905,
+              "reusable_prefix_tokens": 5627,
+              "remaining_input_tokens": 278
+            },
+            {
+              "index": 5,
+              "target": "/forsendelse/mottaker/organisasjon/organisasjonsnummer",
+              "input_tokens": 5969,
+              "reusable_prefix_tokens": 5624,
+              "remaining_input_tokens": 345
+            },
+            {
+              "index": 6,
+              "target": "/forsendelse/mottaker/organisasjon/navn",
+              "input_tokens": 5984,
+              "reusable_prefix_tokens": 5631,
+              "remaining_input_tokens": 353
+            },
+            {
+              "index": 7,
+              "target": "/aktoerer/dommer/etternavn",
+              "input_tokens": 6173,
+              "reusable_prefix_tokens": 5620,
+              "remaining_input_tokens": 553
+            },
+            {
+              "index": 8,
+              "target": "/aktoerer/dommer/fornavn",
+              "input_tokens": 6192,
+              "reusable_prefix_tokens": 5625,
+              "remaining_input_tokens": 567
+            },
+            {
+              "index": 9,
+              "target": "/aktoerer/dommer/tittel",
+              "input_tokens": 6207,
+              "reusable_prefix_tokens": 5625,
+              "remaining_input_tokens": 582
+            },
+            {
+              "index": 10,
+              "target": "/aktoerer/dommer/kontakt",
+              "input_tokens": 6225,
+              "reusable_prefix_tokens": 5625,
+              "remaining_input_tokens": 600
+            },
+            {
+              "index": 11,
+              "target": "/aktoerer/saksbehandler/etternavn",
+              "input_tokens": 6266,
+              "reusable_prefix_tokens": 5623,
+              "remaining_input_tokens": 643
+            },
+            {
+              "index": 12,
+              "target": "/aktoerer/saksbehandler/fornavn",
+              "input_tokens": 6284,
+              "reusable_prefix_tokens": 5627,
+              "remaining_input_tokens": 657
+            },
+            {
+              "index": 13,
+              "target": "/aktoerer/saksbehandler/tittel",
+              "input_tokens": 6301,
+              "reusable_prefix_tokens": 5627,
+              "remaining_input_tokens": 674
+            },
+            {
+              "index": 14,
+              "target": "/aktoerer/saksbehandler/kontakt",
+              "input_tokens": 6323,
+              "reusable_prefix_tokens": 5627,
+              "remaining_input_tokens": 696
+            },
+            {
+              "index": 15,
+              "target": "/dokumenter",
+              "input_tokens": 6426,
+              "reusable_prefix_tokens": 5620,
+              "remaining_input_tokens": 806
+            },
+            {
+              "index": 16,
+              "target": "/dokumenter/0/internId",
+              "input_tokens": 6434,
+              "reusable_prefix_tokens": 5624,
+              "remaining_input_tokens": 810
+            },
+            {
+              "index": 17,
+              "target": "/dokumenter/0/forsendelse/mimeType",
+              "input_tokens": 6462,
+              "reusable_prefix_tokens": 5626,
+              "remaining_input_tokens": 836
+            },
+            {
+              "index": 18,
+              "target": "/dokumenter/0/forsendelse/sjekksum",
+              "input_tokens": 6490,
+              "reusable_prefix_tokens": 5630,
+              "remaining_input_tokens": 860
+            },
+            {
+              "index": 19,
+              "target": "/dokumenter/0/forsendelse/uri",
+              "input_tokens": 6518,
+              "reusable_prefix_tokens": 5630,
+              "remaining_input_tokens": 888
+            },
+            {
+              "index": 20,
+              "target": "/dokumenter/0/overskrift",
+              "input_tokens": 6596,
+              "reusable_prefix_tokens": 5626,
+              "remaining_input_tokens": 970
+            },
+            {
+              "index": 21,
+              "target": "/dokumenter/0/kategori/kode",
+              "input_tokens": 6622,
+              "reusable_prefix_tokens": 5626,
+              "remaining_input_tokens": 996
+            },
+            {
+              "index": 22,
+              "target": "/dokumenter/0/kategori/navn",
+              "input_tokens": 6642,
+              "reusable_prefix_tokens": 5628,
+              "remaining_input_tokens": 1014
+            },
+            {
+              "index": 23,
+              "target": "/dokumenter/0/skrevetDato",
+              "input_tokens": 6668,
+              "reusable_prefix_tokens": 5626,
+              "remaining_input_tokens": 1042
+            },
+            {
+              "index": 24,
+              "target": "/saksInformasjon/saksnummer",
+              "input_tokens": 6847,
+              "reusable_prefix_tokens": 5620,
+              "remaining_input_tokens": 1227
+            },
+            {
+              "index": 25,
+              "target": "/saksInformasjon/straffesaksnummer",
+              "input_tokens": 6882,
+              "reusable_prefix_tokens": 5624,
+              "remaining_input_tokens": 1258
+            },
+            {
+              "index": 26,
+              "target": "/saksInformasjon/rettsmoeter",
+              "input_tokens": 6902,
+              "reusable_prefix_tokens": 5625,
+              "remaining_input_tokens": 1277
+            },
+            {
+              "index": 27,
+              "target": "/avgjoerelse/avgjoerelseId",
+              "input_tokens": 7039,
+              "reusable_prefix_tokens": 5620,
+              "remaining_input_tokens": 1419
+            },
+            {
+              "index": 28,
+              "target": "/avgjoerelse/avsagtDato",
+              "input_tokens": 7032,
+              "reusable_prefix_tokens": 5625,
+              "remaining_input_tokens": 1407
+            },
+            {
+              "index": 29,
+              "target": "/avgjoerelse/opprinneligKravId",
+              "input_tokens": 7130,
+              "reusable_prefix_tokens": 5624,
+              "remaining_input_tokens": 1506
+            },
+            {
+              "index": 30,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt",
+              "input_tokens": 7134,
+              "reusable_prefix_tokens": 5624,
+              "remaining_input_tokens": 1510
+            },
+            {
+              "index": 31,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak",
+              "input_tokens": 12535,
+              "reusable_prefix_tokens": 5636,
+              "remaining_input_tokens": 6899
+            },
+            {
+              "index": 32,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak/person/internId",
+              "input_tokens": 7183,
+              "reusable_prefix_tokens": 5642,
+              "remaining_input_tokens": 1541
+            },
+            {
+              "index": 33,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak/person/etternavn",
+              "input_tokens": 7224,
+              "reusable_prefix_tokens": 5643,
+              "remaining_input_tokens": 1581
+            },
+            {
+              "index": 34,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak/person/identitetsnummer/idType",
+              "input_tokens": 7278,
+              "reusable_prefix_tokens": 5644,
+              "remaining_input_tokens": 1634
+            },
+            {
+              "index": 35,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak/person/identitetsnummer/verdi",
+              "input_tokens": 7339,
+              "reusable_prefix_tokens": 5648,
+              "remaining_input_tokens": 1691
+            },
+            {
+              "index": 36,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak/person/tilleggsId",
+              "input_tokens": 7416,
+              "reusable_prefix_tokens": 5644,
+              "remaining_input_tokens": 1772
+            },
+            {
+              "index": 37,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak/person/tilleggsId/0/idType",
+              "input_tokens": 7471,
+              "reusable_prefix_tokens": 5648,
+              "remaining_input_tokens": 1823
+            },
+            {
+              "index": 38,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak/person/tilleggsId/0/verdi",
+              "input_tokens": 7534,
+              "reusable_prefix_tokens": 5650,
+              "remaining_input_tokens": 1884
+            },
+            {
+              "index": 39,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak/person/statsborgerskap",
+              "input_tokens": 7671,
+              "reusable_prefix_tokens": 5643,
+              "remaining_input_tokens": 2028
+            },
+            {
+              "index": 40,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak/person/fornavn",
+              "input_tokens": 7736,
+              "reusable_prefix_tokens": 5643,
+              "remaining_input_tokens": 2093
+            },
+            {
+              "index": 41,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak/person/foedselsdato",
+              "input_tokens": 7740,
+              "reusable_prefix_tokens": 5643,
+              "remaining_input_tokens": 2097
+            },
+            {
+              "index": 42,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak/person/kjoenn",
+              "input_tokens": 7736,
+              "reusable_prefix_tokens": 5643,
+              "remaining_input_tokens": 2093
+            },
+            {
+              "index": 43,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/resultat",
+              "input_tokens": 7969,
+              "reusable_prefix_tokens": 5638,
+              "remaining_input_tokens": 2331
+            },
+            {
+              "index": 44,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/resultat/0/lovbudKombinert/lovbud",
+              "input_tokens": 8018,
+              "reusable_prefix_tokens": 5640,
+              "remaining_input_tokens": 2378
+            },
+            {
+              "index": 45,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/resultat/0/lovbudKombinert/lovbud/0",
+              "input_tokens": 8646,
+              "reusable_prefix_tokens": 5652,
+              "remaining_input_tokens": 2994
+            },
+            {
+              "index": 46,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/resultat/0/lovbudKombinert/lovbud/0/lovbudId",
+              "input_tokens": 8076,
+              "reusable_prefix_tokens": 5654,
+              "remaining_input_tokens": 2422
+            },
+            {
+              "index": 47,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/resultat/0/grunnlagstekst",
+              "input_tokens": 8374,
+              "reusable_prefix_tokens": 5642,
+              "remaining_input_tokens": 2732
+            },
+            {
+              "index": 48,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/resultat/0/resultatType",
+              "input_tokens": 8436,
+              "reusable_prefix_tokens": 5642,
+              "remaining_input_tokens": 2794
+            },
+            {
+              "index": 49,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/resultat/0/basissakId",
+              "input_tokens": 8464,
+              "reusable_prefix_tokens": 5642,
+              "remaining_input_tokens": 2822
+            },
+            {
+              "index": 50,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/forkynning/forkynt",
+              "input_tokens": 8699,
+              "reusable_prefix_tokens": 5638,
+              "remaining_input_tokens": 3061
+            },
+            {
+              "index": 51,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/forkynning/kommentar",
+              "input_tokens": 8736,
+              "reusable_prefix_tokens": 5642,
+              "remaining_input_tokens": 3094
+            },
+            {
+              "index": 52,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/forkynning/erklaeringsType",
+              "input_tokens": 8740,
+              "reusable_prefix_tokens": 5642,
+              "remaining_input_tokens": 3098
+            },
+            {
+              "index": 53,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/reaksjoner",
+              "input_tokens": 8763,
+              "reusable_prefix_tokens": 5638,
+              "remaining_input_tokens": 3125
+            },
+            {
+              "index": 54,
+              "target": "/avgjoerelse/avgjoerelseIdForrigeInstans",
+              "input_tokens": 9217,
+              "reusable_prefix_tokens": 5629,
+              "remaining_input_tokens": 3588
+            },
+            {
+              "index": 55,
+              "target": "/avgjoerelse/kravId",
+              "input_tokens": 9203,
+              "reusable_prefix_tokens": 5625,
+              "remaining_input_tokens": 3578
+            },
+            {
+              "index": 56,
+              "target": "/avgjoerelse/kravId",
+              "input_tokens": 9261,
+              "reusable_prefix_tokens": 5632,
+              "remaining_input_tokens": 3629
+            }
+          ]
+        },
+        "local": {
+          "total_input_tokens": 274071,
+          "reusable_prefix_tokens": 6377,
+          "remaining_input_tokens": 267694,
+          "reuse_fraction": 0.023267693407912547,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/forsendelse/meldingsId",
+              "input_tokens": 3514,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 3514
+            },
+            {
+              "index": 1,
+              "target": "/forsendelse/sendtTid",
+              "input_tokens": 3502,
+              "reusable_prefix_tokens": 105,
+              "remaining_input_tokens": 3397
+            },
+            {
+              "index": 2,
+              "target": "/forsendelse/avsender/organisasjon/organisasjonsnummer",
+              "input_tokens": 3561,
+              "reusable_prefix_tokens": 105,
+              "remaining_input_tokens": 3456
+            },
+            {
+              "index": 3,
+              "target": "/forsendelse/avsender/organisasjon/navn",
+              "input_tokens": 3571,
+              "reusable_prefix_tokens": 112,
+              "remaining_input_tokens": 3459
+            },
+            {
+              "index": 4,
+              "target": "/forsendelse/avsender/person",
+              "input_tokens": 3590,
+              "reusable_prefix_tokens": 108,
+              "remaining_input_tokens": 3482
+            },
+            {
+              "index": 5,
+              "target": "/forsendelse/mottaker/organisasjon/organisasjonsnummer",
+              "input_tokens": 3649,
+              "reusable_prefix_tokens": 105,
+              "remaining_input_tokens": 3544
+            },
+            {
+              "index": 6,
+              "target": "/forsendelse/mottaker/organisasjon/navn",
+              "input_tokens": 3659,
+              "reusable_prefix_tokens": 112,
+              "remaining_input_tokens": 3547
+            },
+            {
+              "index": 7,
+              "target": "/aktoerer/dommer/etternavn",
+              "input_tokens": 3831,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 3730
+            },
+            {
+              "index": 8,
+              "target": "/aktoerer/dommer/fornavn",
+              "input_tokens": 3845,
+              "reusable_prefix_tokens": 106,
+              "remaining_input_tokens": 3739
+            },
+            {
+              "index": 9,
+              "target": "/aktoerer/dommer/tittel",
+              "input_tokens": 3855,
+              "reusable_prefix_tokens": 106,
+              "remaining_input_tokens": 3749
+            },
+            {
+              "index": 10,
+              "target": "/aktoerer/dommer/kontakt",
+              "input_tokens": 3868,
+              "reusable_prefix_tokens": 106,
+              "remaining_input_tokens": 3762
+            },
+            {
+              "index": 11,
+              "target": "/aktoerer/saksbehandler/etternavn",
+              "input_tokens": 3903,
+              "reusable_prefix_tokens": 104,
+              "remaining_input_tokens": 3799
+            },
+            {
+              "index": 12,
+              "target": "/aktoerer/saksbehandler/fornavn",
+              "input_tokens": 3916,
+              "reusable_prefix_tokens": 108,
+              "remaining_input_tokens": 3808
+            },
+            {
+              "index": 13,
+              "target": "/aktoerer/saksbehandler/tittel",
+              "input_tokens": 3928,
+              "reusable_prefix_tokens": 108,
+              "remaining_input_tokens": 3820
+            },
+            {
+              "index": 14,
+              "target": "/aktoerer/saksbehandler/kontakt",
+              "input_tokens": 3945,
+              "reusable_prefix_tokens": 108,
+              "remaining_input_tokens": 3837
+            },
+            {
+              "index": 15,
+              "target": "/dokumenter",
+              "input_tokens": 4035,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 3934
+            },
+            {
+              "index": 16,
+              "target": "/dokumenter/0/internId",
+              "input_tokens": 4043,
+              "reusable_prefix_tokens": 105,
+              "remaining_input_tokens": 3938
+            },
+            {
+              "index": 17,
+              "target": "/dokumenter/0/forsendelse/mimeType",
+              "input_tokens": 4066,
+              "reusable_prefix_tokens": 107,
+              "remaining_input_tokens": 3959
+            },
+            {
+              "index": 18,
+              "target": "/dokumenter/0/forsendelse/sjekksum",
+              "input_tokens": 4089,
+              "reusable_prefix_tokens": 111,
+              "remaining_input_tokens": 3978
+            },
+            {
+              "index": 19,
+              "target": "/dokumenter/0/forsendelse/uri",
+              "input_tokens": 4112,
+              "reusable_prefix_tokens": 111,
+              "remaining_input_tokens": 4001
+            },
+            {
+              "index": 20,
+              "target": "/dokumenter/0/overskrift",
+              "input_tokens": 4179,
+              "reusable_prefix_tokens": 107,
+              "remaining_input_tokens": 4072
+            },
+            {
+              "index": 21,
+              "target": "/dokumenter/0/kategori/kode",
+              "input_tokens": 4200,
+              "reusable_prefix_tokens": 107,
+              "remaining_input_tokens": 4093
+            },
+            {
+              "index": 22,
+              "target": "/dokumenter/0/kategori/navn",
+              "input_tokens": 4215,
+              "reusable_prefix_tokens": 109,
+              "remaining_input_tokens": 4106
+            },
+            {
+              "index": 23,
+              "target": "/dokumenter/0/skrevetDato",
+              "input_tokens": 4235,
+              "reusable_prefix_tokens": 107,
+              "remaining_input_tokens": 4128
+            },
+            {
+              "index": 24,
+              "target": "/saksInformasjon/saksnummer",
+              "input_tokens": 4398,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 4297
+            },
+            {
+              "index": 25,
+              "target": "/saksInformasjon/straffesaksnummer",
+              "input_tokens": 4428,
+              "reusable_prefix_tokens": 105,
+              "remaining_input_tokens": 4323
+            },
+            {
+              "index": 26,
+              "target": "/saksInformasjon/rettsmoeter",
+              "input_tokens": 4443,
+              "reusable_prefix_tokens": 106,
+              "remaining_input_tokens": 4337
+            },
+            {
+              "index": 27,
+              "target": "/avgjoerelse/avgjoerelseId",
+              "input_tokens": 4572,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 4471
+            },
+            {
+              "index": 28,
+              "target": "/avgjoerelse/avsagtDato",
+              "input_tokens": 4560,
+              "reusable_prefix_tokens": 106,
+              "remaining_input_tokens": 4454
+            },
+            {
+              "index": 29,
+              "target": "/avgjoerelse/opprinneligKravId",
+              "input_tokens": 4653,
+              "reusable_prefix_tokens": 105,
+              "remaining_input_tokens": 4548
+            },
+            {
+              "index": 30,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt",
+              "input_tokens": 4652,
+              "reusable_prefix_tokens": 105,
+              "remaining_input_tokens": 4547
+            },
+            {
+              "index": 31,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak",
+              "input_tokens": 10053,
+              "reusable_prefix_tokens": 117,
+              "remaining_input_tokens": 9936
+            },
+            {
+              "index": 32,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak/person/internId",
+              "input_tokens": 4701,
+              "reusable_prefix_tokens": 123,
+              "remaining_input_tokens": 4578
+            },
+            {
+              "index": 33,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak/person/etternavn",
+              "input_tokens": 4737,
+              "reusable_prefix_tokens": 124,
+              "remaining_input_tokens": 4613
+            },
+            {
+              "index": 34,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak/person/identitetsnummer/idType",
+              "input_tokens": 4786,
+              "reusable_prefix_tokens": 125,
+              "remaining_input_tokens": 4661
+            },
+            {
+              "index": 35,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak/person/identitetsnummer/verdi",
+              "input_tokens": 4842,
+              "reusable_prefix_tokens": 129,
+              "remaining_input_tokens": 4713
+            },
+            {
+              "index": 36,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak/person/tilleggsId",
+              "input_tokens": 4908,
+              "reusable_prefix_tokens": 125,
+              "remaining_input_tokens": 4783
+            },
+            {
+              "index": 37,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak/person/tilleggsId/0/idType",
+              "input_tokens": 4963,
+              "reusable_prefix_tokens": 129,
+              "remaining_input_tokens": 4834
+            },
+            {
+              "index": 38,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak/person/tilleggsId/0/verdi",
+              "input_tokens": 5021,
+              "reusable_prefix_tokens": 131,
+              "remaining_input_tokens": 4890
+            },
+            {
+              "index": 39,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak/person/statsborgerskap",
+              "input_tokens": 5141,
+              "reusable_prefix_tokens": 124,
+              "remaining_input_tokens": 5017
+            },
+            {
+              "index": 40,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak/person/fornavn",
+              "input_tokens": 5203,
+              "reusable_prefix_tokens": 124,
+              "remaining_input_tokens": 5079
+            },
+            {
+              "index": 41,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak/person/foedselsdato",
+              "input_tokens": 5207,
+              "reusable_prefix_tokens": 124,
+              "remaining_input_tokens": 5083
+            },
+            {
+              "index": 42,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/personForetak/person/kjoenn",
+              "input_tokens": 5203,
+              "reusable_prefix_tokens": 124,
+              "remaining_input_tokens": 5079
+            },
+            {
+              "index": 43,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/resultat",
+              "input_tokens": 5417,
+              "reusable_prefix_tokens": 119,
+              "remaining_input_tokens": 5298
+            },
+            {
+              "index": 44,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/resultat/0/lovbudKombinert/lovbud",
+              "input_tokens": 5466,
+              "reusable_prefix_tokens": 121,
+              "remaining_input_tokens": 5345
+            },
+            {
+              "index": 45,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/resultat/0/lovbudKombinert/lovbud/0",
+              "input_tokens": 6094,
+              "reusable_prefix_tokens": 133,
+              "remaining_input_tokens": 5961
+            },
+            {
+              "index": 46,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/resultat/0/lovbudKombinert/lovbud/0/lovbudId",
+              "input_tokens": 5524,
+              "reusable_prefix_tokens": 135,
+              "remaining_input_tokens": 5389
+            },
+            {
+              "index": 47,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/resultat/0/grunnlagstekst",
+              "input_tokens": 5798,
+              "reusable_prefix_tokens": 123,
+              "remaining_input_tokens": 5675
+            },
+            {
+              "index": 48,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/resultat/0/resultatType",
+              "input_tokens": 5855,
+              "reusable_prefix_tokens": 123,
+              "remaining_input_tokens": 5732
+            },
+            {
+              "index": 49,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/resultat/0/basissakId",
+              "input_tokens": 5878,
+              "reusable_prefix_tokens": 123,
+              "remaining_input_tokens": 5755
+            },
+            {
+              "index": 50,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/forkynning/forkynt",
+              "input_tokens": 6095,
+              "reusable_prefix_tokens": 119,
+              "remaining_input_tokens": 5976
+            },
+            {
+              "index": 51,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/forkynning/kommentar",
+              "input_tokens": 6129,
+              "reusable_prefix_tokens": 123,
+              "remaining_input_tokens": 6006
+            },
+            {
+              "index": 52,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/forkynning/erklaeringsType",
+              "input_tokens": 6133,
+              "reusable_prefix_tokens": 123,
+              "remaining_input_tokens": 6010
+            },
+            {
+              "index": 53,
+              "target": "/avgjoerelse/avgjoerelsePrSiktetTiltalt/0/reaksjoner",
+              "input_tokens": 6151,
+              "reusable_prefix_tokens": 119,
+              "remaining_input_tokens": 6032
+            },
+            {
+              "index": 54,
+              "target": "/avgjoerelse/avgjoerelseIdForrigeInstans",
+              "input_tokens": 6573,
+              "reusable_prefix_tokens": 110,
+              "remaining_input_tokens": 6463
+            },
+            {
+              "index": 55,
+              "target": "/avgjoerelse/kravId",
+              "input_tokens": 6559,
+              "reusable_prefix_tokens": 106,
+              "remaining_input_tokens": 6453
+            },
+            {
+              "index": 56,
+              "target": "/avgjoerelse/kravId",
+              "input_tokens": 6617,
+              "reusable_prefix_tokens": 113,
+              "remaining_input_tokens": 6504
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "benchmark-control-03",
+      "holes": 4,
+      "renderers": {
+        "full": {
+          "total_input_tokens": 1131,
+          "reusable_prefix_tokens": 407,
+          "remaining_input_tokens": 724,
+          "reuse_fraction": 0.3598585322723254,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/name",
+              "input_tokens": 248,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 248
+            },
+            {
+              "index": 1,
+              "target": "/version",
+              "input_tokens": 259,
+              "reusable_prefix_tokens": 136,
+              "remaining_input_tokens": 123
+            },
+            {
+              "index": 2,
+              "target": "/comment",
+              "input_tokens": 277,
+              "reusable_prefix_tokens": 136,
+              "remaining_input_tokens": 141
+            },
+            {
+              "index": 3,
+              "target": "",
+              "input_tokens": 347,
+              "reusable_prefix_tokens": 135,
+              "remaining_input_tokens": 212
+            }
+          ]
+        },
+        "local": {
+          "total_input_tokens": 966,
+          "reusable_prefix_tokens": 302,
+          "remaining_input_tokens": 664,
+          "reuse_fraction": 0.31262939958592134,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/name",
+              "input_tokens": 213,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 213
+            },
+            {
+              "index": 1,
+              "target": "/version",
+              "input_tokens": 219,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 118
+            },
+            {
+              "index": 2,
+              "target": "/comment",
+              "input_tokens": 232,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 131
+            },
+            {
+              "index": 3,
+              "target": "",
+              "input_tokens": 302,
+              "reusable_prefix_tokens": 100,
+              "remaining_input_tokens": 202
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "benchmark-control-09",
+      "holes": 41,
+      "renderers": {
+        "full": {
+          "total_input_tokens": 34207,
+          "reusable_prefix_tokens": 13115,
+          "remaining_input_tokens": 21092,
+          "reuse_fraction": 0.38340105826292864,
+          "holes": [
+            {
+              "index": 0,
+              "target": "",
+              "input_tokens": 1295,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 1295
+            },
+            {
+              "index": 1,
+              "target": "/name",
+              "input_tokens": 438,
+              "reusable_prefix_tokens": 325,
+              "remaining_input_tokens": 113
+            },
+            {
+              "index": 2,
+              "target": "/owner",
+              "input_tokens": 449,
+              "reusable_prefix_tokens": 326,
+              "remaining_input_tokens": 123
+            },
+            {
+              "index": 3,
+              "target": "/resources",
+              "input_tokens": 529,
+              "reusable_prefix_tokens": 326,
+              "remaining_input_tokens": 203
+            },
+            {
+              "index": 4,
+              "target": "/resources/0",
+              "input_tokens": 643,
+              "reusable_prefix_tokens": 327,
+              "remaining_input_tokens": 316
+            },
+            {
+              "index": 5,
+              "target": "/resources/1",
+              "input_tokens": 655,
+              "reusable_prefix_tokens": 328,
+              "remaining_input_tokens": 327
+            },
+            {
+              "index": 6,
+              "target": "/resources/2",
+              "input_tokens": 667,
+              "reusable_prefix_tokens": 328,
+              "remaining_input_tokens": 339
+            },
+            {
+              "index": 7,
+              "target": "/resources/3",
+              "input_tokens": 683,
+              "reusable_prefix_tokens": 328,
+              "remaining_input_tokens": 355
+            },
+            {
+              "index": 8,
+              "target": "/resources/4",
+              "input_tokens": 699,
+              "reusable_prefix_tokens": 328,
+              "remaining_input_tokens": 371
+            },
+            {
+              "index": 9,
+              "target": "/resources/5",
+              "input_tokens": 715,
+              "reusable_prefix_tokens": 328,
+              "remaining_input_tokens": 387
+            },
+            {
+              "index": 10,
+              "target": "/resources/6",
+              "input_tokens": 731,
+              "reusable_prefix_tokens": 328,
+              "remaining_input_tokens": 403
+            },
+            {
+              "index": 11,
+              "target": "/resources/7",
+              "input_tokens": 747,
+              "reusable_prefix_tokens": 328,
+              "remaining_input_tokens": 419
+            },
+            {
+              "index": 12,
+              "target": "/resources/8",
+              "input_tokens": 763,
+              "reusable_prefix_tokens": 328,
+              "remaining_input_tokens": 435
+            },
+            {
+              "index": 13,
+              "target": "/resources/9",
+              "input_tokens": 779,
+              "reusable_prefix_tokens": 328,
+              "remaining_input_tokens": 451
+            },
+            {
+              "index": 14,
+              "target": "/resources/10",
+              "input_tokens": 797,
+              "reusable_prefix_tokens": 328,
+              "remaining_input_tokens": 469
+            },
+            {
+              "index": 15,
+              "target": "/resources/11",
+              "input_tokens": 814,
+              "reusable_prefix_tokens": 329,
+              "remaining_input_tokens": 485
+            },
+            {
+              "index": 16,
+              "target": "/resources/12",
+              "input_tokens": 829,
+              "reusable_prefix_tokens": 329,
+              "remaining_input_tokens": 500
+            },
+            {
+              "index": 17,
+              "target": "/resources/13",
+              "input_tokens": 845,
+              "reusable_prefix_tokens": 329,
+              "remaining_input_tokens": 516
+            },
+            {
+              "index": 18,
+              "target": "/resources/14",
+              "input_tokens": 861,
+              "reusable_prefix_tokens": 329,
+              "remaining_input_tokens": 532
+            },
+            {
+              "index": 19,
+              "target": "/resources/15",
+              "input_tokens": 875,
+              "reusable_prefix_tokens": 329,
+              "remaining_input_tokens": 546
+            },
+            {
+              "index": 20,
+              "target": "/url",
+              "input_tokens": 804,
+              "reusable_prefix_tokens": 326,
+              "remaining_input_tokens": 478
+            },
+            {
+              "index": 21,
+              "target": "/description",
+              "input_tokens": 817,
+              "reusable_prefix_tokens": 326,
+              "remaining_input_tokens": 491
+            },
+            {
+              "index": 22,
+              "target": "/tags",
+              "input_tokens": 823,
+              "reusable_prefix_tokens": 326,
+              "remaining_input_tokens": 497
+            },
+            {
+              "index": 23,
+              "target": "/tags",
+              "input_tokens": 824,
+              "reusable_prefix_tokens": 331,
+              "remaining_input_tokens": 493
+            },
+            {
+              "index": 24,
+              "target": "/tags/0",
+              "input_tokens": 822,
+              "reusable_prefix_tokens": 327,
+              "remaining_input_tokens": 495
+            },
+            {
+              "index": 25,
+              "target": "/tags/1",
+              "input_tokens": 835,
+              "reusable_prefix_tokens": 328,
+              "remaining_input_tokens": 507
+            },
+            {
+              "index": 26,
+              "target": "/tags/2",
+              "input_tokens": 848,
+              "reusable_prefix_tokens": 328,
+              "remaining_input_tokens": 520
+            },
+            {
+              "index": 27,
+              "target": "/tags/3",
+              "input_tokens": 861,
+              "reusable_prefix_tokens": 328,
+              "remaining_input_tokens": 533
+            },
+            {
+              "index": 28,
+              "target": "/tags/4",
+              "input_tokens": 874,
+              "reusable_prefix_tokens": 328,
+              "remaining_input_tokens": 546
+            },
+            {
+              "index": 29,
+              "target": "/tags/5",
+              "input_tokens": 887,
+              "reusable_prefix_tokens": 328,
+              "remaining_input_tokens": 559
+            },
+            {
+              "index": 30,
+              "target": "/tags/6",
+              "input_tokens": 900,
+              "reusable_prefix_tokens": 328,
+              "remaining_input_tokens": 572
+            },
+            {
+              "index": 31,
+              "target": "/tags/7",
+              "input_tokens": 913,
+              "reusable_prefix_tokens": 328,
+              "remaining_input_tokens": 585
+            },
+            {
+              "index": 32,
+              "target": "/tags/8",
+              "input_tokens": 926,
+              "reusable_prefix_tokens": 328,
+              "remaining_input_tokens": 598
+            },
+            {
+              "index": 33,
+              "target": "/tags/9",
+              "input_tokens": 939,
+              "reusable_prefix_tokens": 328,
+              "remaining_input_tokens": 611
+            },
+            {
+              "index": 34,
+              "target": "/tags/10",
+              "input_tokens": 954,
+              "reusable_prefix_tokens": 328,
+              "remaining_input_tokens": 626
+            },
+            {
+              "index": 35,
+              "target": "/tags/11",
+              "input_tokens": 968,
+              "reusable_prefix_tokens": 329,
+              "remaining_input_tokens": 639
+            },
+            {
+              "index": 36,
+              "target": "/tags/12",
+              "input_tokens": 983,
+              "reusable_prefix_tokens": 329,
+              "remaining_input_tokens": 654
+            },
+            {
+              "index": 37,
+              "target": "/tags/13",
+              "input_tokens": 999,
+              "reusable_prefix_tokens": 329,
+              "remaining_input_tokens": 670
+            },
+            {
+              "index": 38,
+              "target": "/tags/14",
+              "input_tokens": 1015,
+              "reusable_prefix_tokens": 329,
+              "remaining_input_tokens": 686
+            },
+            {
+              "index": 39,
+              "target": "/tags/15",
+              "input_tokens": 1029,
+              "reusable_prefix_tokens": 329,
+              "remaining_input_tokens": 700
+            },
+            {
+              "index": 40,
+              "target": "",
+              "input_tokens": 1372,
+              "reusable_prefix_tokens": 325,
+              "remaining_input_tokens": 1047
+            }
+          ]
+        },
+        "local": {
+          "total_input_tokens": 21405,
+          "reusable_prefix_tokens": 4115,
+          "remaining_input_tokens": 17290,
+          "reuse_fraction": 0.19224480261621116,
+          "holes": [
+            {
+              "index": 0,
+              "target": "",
+              "input_tokens": 1070,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 1070
+            },
+            {
+              "index": 1,
+              "target": "/name",
+              "input_tokens": 213,
+              "reusable_prefix_tokens": 100,
+              "remaining_input_tokens": 113
+            },
+            {
+              "index": 2,
+              "target": "/owner",
+              "input_tokens": 219,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 118
+            },
+            {
+              "index": 3,
+              "target": "/resources",
+              "input_tokens": 294,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 193
+            },
+            {
+              "index": 4,
+              "target": "/resources/0",
+              "input_tokens": 408,
+              "reusable_prefix_tokens": 102,
+              "remaining_input_tokens": 306
+            },
+            {
+              "index": 5,
+              "target": "/resources/1",
+              "input_tokens": 415,
+              "reusable_prefix_tokens": 103,
+              "remaining_input_tokens": 312
+            },
+            {
+              "index": 6,
+              "target": "/resources/2",
+              "input_tokens": 422,
+              "reusable_prefix_tokens": 103,
+              "remaining_input_tokens": 319
+            },
+            {
+              "index": 7,
+              "target": "/resources/3",
+              "input_tokens": 433,
+              "reusable_prefix_tokens": 103,
+              "remaining_input_tokens": 330
+            },
+            {
+              "index": 8,
+              "target": "/resources/4",
+              "input_tokens": 444,
+              "reusable_prefix_tokens": 103,
+              "remaining_input_tokens": 341
+            },
+            {
+              "index": 9,
+              "target": "/resources/5",
+              "input_tokens": 455,
+              "reusable_prefix_tokens": 103,
+              "remaining_input_tokens": 352
+            },
+            {
+              "index": 10,
+              "target": "/resources/6",
+              "input_tokens": 466,
+              "reusable_prefix_tokens": 103,
+              "remaining_input_tokens": 363
+            },
+            {
+              "index": 11,
+              "target": "/resources/7",
+              "input_tokens": 477,
+              "reusable_prefix_tokens": 103,
+              "remaining_input_tokens": 374
+            },
+            {
+              "index": 12,
+              "target": "/resources/8",
+              "input_tokens": 488,
+              "reusable_prefix_tokens": 103,
+              "remaining_input_tokens": 385
+            },
+            {
+              "index": 13,
+              "target": "/resources/9",
+              "input_tokens": 499,
+              "reusable_prefix_tokens": 103,
+              "remaining_input_tokens": 396
+            },
+            {
+              "index": 14,
+              "target": "/resources/10",
+              "input_tokens": 512,
+              "reusable_prefix_tokens": 103,
+              "remaining_input_tokens": 409
+            },
+            {
+              "index": 15,
+              "target": "/resources/11",
+              "input_tokens": 524,
+              "reusable_prefix_tokens": 104,
+              "remaining_input_tokens": 420
+            },
+            {
+              "index": 16,
+              "target": "/resources/12",
+              "input_tokens": 534,
+              "reusable_prefix_tokens": 104,
+              "remaining_input_tokens": 430
+            },
+            {
+              "index": 17,
+              "target": "/resources/13",
+              "input_tokens": 545,
+              "reusable_prefix_tokens": 104,
+              "remaining_input_tokens": 441
+            },
+            {
+              "index": 18,
+              "target": "/resources/14",
+              "input_tokens": 556,
+              "reusable_prefix_tokens": 104,
+              "remaining_input_tokens": 452
+            },
+            {
+              "index": 19,
+              "target": "/resources/15",
+              "input_tokens": 565,
+              "reusable_prefix_tokens": 104,
+              "remaining_input_tokens": 461
+            },
+            {
+              "index": 20,
+              "target": "/url",
+              "input_tokens": 483,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 382
+            },
+            {
+              "index": 21,
+              "target": "/description",
+              "input_tokens": 491,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 390
+            },
+            {
+              "index": 22,
+              "target": "/tags",
+              "input_tokens": 497,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 396
+            },
+            {
+              "index": 23,
+              "target": "/tags",
+              "input_tokens": 498,
+              "reusable_prefix_tokens": 106,
+              "remaining_input_tokens": 392
+            },
+            {
+              "index": 24,
+              "target": "/tags/0",
+              "input_tokens": 496,
+              "reusable_prefix_tokens": 102,
+              "remaining_input_tokens": 394
+            },
+            {
+              "index": 25,
+              "target": "/tags/1",
+              "input_tokens": 504,
+              "reusable_prefix_tokens": 103,
+              "remaining_input_tokens": 401
+            },
+            {
+              "index": 26,
+              "target": "/tags/2",
+              "input_tokens": 512,
+              "reusable_prefix_tokens": 103,
+              "remaining_input_tokens": 409
+            },
+            {
+              "index": 27,
+              "target": "/tags/3",
+              "input_tokens": 520,
+              "reusable_prefix_tokens": 103,
+              "remaining_input_tokens": 417
+            },
+            {
+              "index": 28,
+              "target": "/tags/4",
+              "input_tokens": 528,
+              "reusable_prefix_tokens": 103,
+              "remaining_input_tokens": 425
+            },
+            {
+              "index": 29,
+              "target": "/tags/5",
+              "input_tokens": 536,
+              "reusable_prefix_tokens": 103,
+              "remaining_input_tokens": 433
+            },
+            {
+              "index": 30,
+              "target": "/tags/6",
+              "input_tokens": 544,
+              "reusable_prefix_tokens": 103,
+              "remaining_input_tokens": 441
+            },
+            {
+              "index": 31,
+              "target": "/tags/7",
+              "input_tokens": 552,
+              "reusable_prefix_tokens": 103,
+              "remaining_input_tokens": 449
+            },
+            {
+              "index": 32,
+              "target": "/tags/8",
+              "input_tokens": 560,
+              "reusable_prefix_tokens": 103,
+              "remaining_input_tokens": 457
+            },
+            {
+              "index": 33,
+              "target": "/tags/9",
+              "input_tokens": 568,
+              "reusable_prefix_tokens": 103,
+              "remaining_input_tokens": 465
+            },
+            {
+              "index": 34,
+              "target": "/tags/10",
+              "input_tokens": 578,
+              "reusable_prefix_tokens": 103,
+              "remaining_input_tokens": 475
+            },
+            {
+              "index": 35,
+              "target": "/tags/11",
+              "input_tokens": 587,
+              "reusable_prefix_tokens": 104,
+              "remaining_input_tokens": 483
+            },
+            {
+              "index": 36,
+              "target": "/tags/12",
+              "input_tokens": 597,
+              "reusable_prefix_tokens": 104,
+              "remaining_input_tokens": 493
+            },
+            {
+              "index": 37,
+              "target": "/tags/13",
+              "input_tokens": 608,
+              "reusable_prefix_tokens": 104,
+              "remaining_input_tokens": 504
+            },
+            {
+              "index": 38,
+              "target": "/tags/14",
+              "input_tokens": 619,
+              "reusable_prefix_tokens": 104,
+              "remaining_input_tokens": 515
+            },
+            {
+              "index": 39,
+              "target": "/tags/15",
+              "input_tokens": 628,
+              "reusable_prefix_tokens": 104,
+              "remaining_input_tokens": 524
+            },
+            {
+              "index": 40,
+              "target": "",
+              "input_tokens": 960,
+              "reusable_prefix_tokens": 100,
+              "remaining_input_tokens": 860
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "benchmark-stress-26",
+      "holes": 12,
+      "renderers": {
+        "full": {
+          "total_input_tokens": 11843,
+          "reusable_prefix_tokens": 8237,
+          "remaining_input_tokens": 3606,
+          "reuse_fraction": 0.6955163387655154,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/accounts/discourse",
+              "input_tokens": 921,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 921
+            },
+            {
+              "index": 1,
+              "target": "/accounts/github",
+              "input_tokens": 911,
+              "reusable_prefix_tokens": 748,
+              "remaining_input_tokens": 163
+            },
+            {
+              "index": 2,
+              "target": "/accounts/mastodon",
+              "input_tokens": 916,
+              "reusable_prefix_tokens": 748,
+              "remaining_input_tokens": 168
+            },
+            {
+              "index": 3,
+              "target": "/accounts/twitter",
+              "input_tokens": 933,
+              "reusable_prefix_tokens": 748,
+              "remaining_input_tokens": 185
+            },
+            {
+              "index": 4,
+              "target": "/accounts",
+              "input_tokens": 1149,
+              "reusable_prefix_tokens": 748,
+              "remaining_input_tokens": 401
+            },
+            {
+              "index": 5,
+              "target": "/boards",
+              "input_tokens": 1220,
+              "reusable_prefix_tokens": 747,
+              "remaining_input_tokens": 473
+            },
+            {
+              "index": 6,
+              "target": "/boards/0/githubAccount",
+              "input_tokens": 902,
+              "reusable_prefix_tokens": 748,
+              "remaining_input_tokens": 154
+            },
+            {
+              "index": 7,
+              "target": "/boards/0/projectName",
+              "input_tokens": 902,
+              "reusable_prefix_tokens": 750,
+              "remaining_input_tokens": 152
+            },
+            {
+              "index": 8,
+              "target": "/boards/0/repo",
+              "input_tokens": 923,
+              "reusable_prefix_tokens": 750,
+              "remaining_input_tokens": 173
+            },
+            {
+              "index": 9,
+              "target": "/boards/0/labels",
+              "input_tokens": 1006,
+              "reusable_prefix_tokens": 750,
+              "remaining_input_tokens": 256
+            },
+            {
+              "index": 10,
+              "target": "/boards/0/schedulingTime",
+              "input_tokens": 1062,
+              "reusable_prefix_tokens": 750,
+              "remaining_input_tokens": 312
+            },
+            {
+              "index": 11,
+              "target": "/boards/0/sources",
+              "input_tokens": 998,
+              "reusable_prefix_tokens": 750,
+              "remaining_input_tokens": 248
+            }
+          ]
+        },
+        "local": {
+          "total_input_tokens": 6650,
+          "reusable_prefix_tokens": 1131,
+          "remaining_input_tokens": 5519,
+          "reuse_fraction": 0.17007518796992482,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/accounts/discourse",
+              "input_tokens": 495,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 495
+            },
+            {
+              "index": 1,
+              "target": "/accounts/github",
+              "input_tokens": 485,
+              "reusable_prefix_tokens": 102,
+              "remaining_input_tokens": 383
+            },
+            {
+              "index": 2,
+              "target": "/accounts/mastodon",
+              "input_tokens": 490,
+              "reusable_prefix_tokens": 102,
+              "remaining_input_tokens": 388
+            },
+            {
+              "index": 3,
+              "target": "/accounts/twitter",
+              "input_tokens": 507,
+              "reusable_prefix_tokens": 102,
+              "remaining_input_tokens": 405
+            },
+            {
+              "index": 4,
+              "target": "/accounts",
+              "input_tokens": 723,
+              "reusable_prefix_tokens": 102,
+              "remaining_input_tokens": 621
+            },
+            {
+              "index": 5,
+              "target": "/boards",
+              "input_tokens": 791,
+              "reusable_prefix_tokens": 101,
+              "remaining_input_tokens": 690
+            },
+            {
+              "index": 6,
+              "target": "/boards/0/githubAccount",
+              "input_tokens": 473,
+              "reusable_prefix_tokens": 102,
+              "remaining_input_tokens": 371
+            },
+            {
+              "index": 7,
+              "target": "/boards/0/projectName",
+              "input_tokens": 468,
+              "reusable_prefix_tokens": 104,
+              "remaining_input_tokens": 364
+            },
+            {
+              "index": 8,
+              "target": "/boards/0/repo",
+              "input_tokens": 484,
+              "reusable_prefix_tokens": 104,
+              "remaining_input_tokens": 380
+            },
+            {
+              "index": 9,
+              "target": "/boards/0/labels",
+              "input_tokens": 562,
+              "reusable_prefix_tokens": 104,
+              "remaining_input_tokens": 458
+            },
+            {
+              "index": 10,
+              "target": "/boards/0/schedulingTime",
+              "input_tokens": 618,
+              "reusable_prefix_tokens": 104,
+              "remaining_input_tokens": 514
+            },
+            {
+              "index": 11,
+              "target": "/boards/0/sources",
+              "input_tokens": 554,
+              "reusable_prefix_tokens": 104,
+              "remaining_input_tokens": 450
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T02",
+      "holes": 7,
+      "renderers": {
+        "full": {
+          "total_input_tokens": 3025,
+          "reusable_prefix_tokens": 1514,
+          "remaining_input_tokens": 1511,
+          "reuse_fraction": 0.500495867768595,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/apogee_m",
+              "input_tokens": 366,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 366
+            },
+            {
+              "index": 1,
+              "target": "/wing_loading_kgm2",
+              "input_tokens": 404,
+              "reusable_prefix_tokens": 250,
+              "remaining_input_tokens": 154
+            },
+            {
+              "index": 2,
+              "target": "/wing_loading_kgm2",
+              "input_tokens": 395,
+              "reusable_prefix_tokens": 259,
+              "remaining_input_tokens": 136
+            },
+            {
+              "index": 3,
+              "target": "/lift_ratio",
+              "input_tokens": 426,
+              "reusable_prefix_tokens": 250,
+              "remaining_input_tokens": 176
+            },
+            {
+              "index": 4,
+              "target": "/lift_ratio",
+              "input_tokens": 417,
+              "reusable_prefix_tokens": 256,
+              "remaining_input_tokens": 161
+            },
+            {
+              "index": 5,
+              "target": "/thermals_encountered_count",
+              "input_tokens": 461,
+              "reusable_prefix_tokens": 250,
+              "remaining_input_tokens": 211
+            },
+            {
+              "index": 6,
+              "target": "",
+              "input_tokens": 556,
+              "reusable_prefix_tokens": 249,
+              "remaining_input_tokens": 307
+            }
+          ]
+        },
+        "local": {
+          "total_input_tokens": 2597,
+          "reusable_prefix_tokens": 1178,
+          "remaining_input_tokens": 1419,
+          "reuse_fraction": 0.4536003080477474,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/apogee_m",
+              "input_tokens": 310,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 310
+            },
+            {
+              "index": 1,
+              "target": "/wing_loading_kgm2",
+              "input_tokens": 345,
+              "reusable_prefix_tokens": 194,
+              "remaining_input_tokens": 151
+            },
+            {
+              "index": 2,
+              "target": "/wing_loading_kgm2",
+              "input_tokens": 336,
+              "reusable_prefix_tokens": 203,
+              "remaining_input_tokens": 133
+            },
+            {
+              "index": 3,
+              "target": "/lift_ratio",
+              "input_tokens": 364,
+              "reusable_prefix_tokens": 194,
+              "remaining_input_tokens": 170
+            },
+            {
+              "index": 4,
+              "target": "/lift_ratio",
+              "input_tokens": 355,
+              "reusable_prefix_tokens": 200,
+              "remaining_input_tokens": 155
+            },
+            {
+              "index": 5,
+              "target": "/thermals_encountered_count",
+              "input_tokens": 396,
+              "reusable_prefix_tokens": 194,
+              "remaining_input_tokens": 202
+            },
+            {
+              "index": 6,
+              "target": "",
+              "input_tokens": 491,
+              "reusable_prefix_tokens": 193,
+              "remaining_input_tokens": 298
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T05",
+      "holes": 8,
+      "renderers": {
+        "full": {
+          "total_input_tokens": 6150,
+          "reusable_prefix_tokens": 3954,
+          "remaining_input_tokens": 2196,
+          "reuse_fraction": 0.6429268292682927,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/falcon_id_ring",
+              "input_tokens": 700,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 700
+            },
+            {
+              "index": 1,
+              "target": "/molt_cycle_days",
+              "input_tokens": 704,
+              "reusable_prefix_tokens": 565,
+              "remaining_input_tokens": 139
+            },
+            {
+              "index": 2,
+              "target": "/lure_retrieval_success_rate",
+              "input_tokens": 725,
+              "reusable_prefix_tokens": 565,
+              "remaining_input_tokens": 160
+            },
+            {
+              "index": 3,
+              "target": "/breeding_season_code",
+              "input_tokens": 753,
+              "reusable_prefix_tokens": 565,
+              "remaining_input_tokens": 188
+            },
+            {
+              "index": 4,
+              "target": "/hooding_hours_per_day",
+              "input_tokens": 761,
+              "reusable_prefix_tokens": 565,
+              "remaining_input_tokens": 196
+            },
+            {
+              "index": 5,
+              "target": "/wing_span_cm",
+              "input_tokens": 752,
+              "reusable_prefix_tokens": 565,
+              "remaining_input_tokens": 187
+            },
+            {
+              "index": 6,
+              "target": "/telemetry_tags",
+              "input_tokens": 768,
+              "reusable_prefix_tokens": 565,
+              "remaining_input_tokens": 203
+            },
+            {
+              "index": 7,
+              "target": "",
+              "input_tokens": 987,
+              "reusable_prefix_tokens": 564,
+              "remaining_input_tokens": 423
+            }
+          ]
+        },
+        "local": {
+          "total_input_tokens": 4646,
+          "reusable_prefix_tokens": 2715,
+          "remaining_input_tokens": 1931,
+          "reuse_fraction": 0.58437365475678,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/falcon_id_ring",
+              "input_tokens": 523,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 523
+            },
+            {
+              "index": 1,
+              "target": "/molt_cycle_days",
+              "input_tokens": 522,
+              "reusable_prefix_tokens": 388,
+              "remaining_input_tokens": 134
+            },
+            {
+              "index": 2,
+              "target": "/lure_retrieval_success_rate",
+              "input_tokens": 540,
+              "reusable_prefix_tokens": 388,
+              "remaining_input_tokens": 152
+            },
+            {
+              "index": 3,
+              "target": "/breeding_season_code",
+              "input_tokens": 565,
+              "reusable_prefix_tokens": 388,
+              "remaining_input_tokens": 177
+            },
+            {
+              "index": 4,
+              "target": "/hooding_hours_per_day",
+              "input_tokens": 568,
+              "reusable_prefix_tokens": 388,
+              "remaining_input_tokens": 180
+            },
+            {
+              "index": 5,
+              "target": "/wing_span_cm",
+              "input_tokens": 559,
+              "reusable_prefix_tokens": 388,
+              "remaining_input_tokens": 171
+            },
+            {
+              "index": 6,
+              "target": "/telemetry_tags",
+              "input_tokens": 575,
+              "reusable_prefix_tokens": 388,
+              "remaining_input_tokens": 187
+            },
+            {
+              "index": 7,
+              "target": "",
+              "input_tokens": 794,
+              "reusable_prefix_tokens": 387,
+              "remaining_input_tokens": 407
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T06",
+      "holes": 5,
+      "renderers": {
+        "full": {
+          "total_input_tokens": 3423,
+          "reusable_prefix_tokens": 2003,
+          "remaining_input_tokens": 1420,
+          "reuse_fraction": 0.5851592170610576,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/rind_microlattice",
+              "input_tokens": 647,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 647
+            },
+            {
+              "index": 1,
+              "target": "/cave_aisle",
+              "input_tokens": 634,
+              "reusable_prefix_tokens": 501,
+              "remaining_input_tokens": 133
+            },
+            {
+              "index": 2,
+              "target": "/affinage_weeks",
+              "input_tokens": 649,
+              "reusable_prefix_tokens": 501,
+              "remaining_input_tokens": 148
+            },
+            {
+              "index": 3,
+              "target": "/culture_lineage",
+              "input_tokens": 660,
+              "reusable_prefix_tokens": 501,
+              "remaining_input_tokens": 159
+            },
+            {
+              "index": 4,
+              "target": "",
+              "input_tokens": 833,
+              "reusable_prefix_tokens": 500,
+              "remaining_input_tokens": 333
+            }
+          ]
+        },
+        "local": {
+          "total_input_tokens": 2940,
+          "reusable_prefix_tokens": 1647,
+          "remaining_input_tokens": 1293,
+          "reuse_fraction": 0.560204081632653,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/rind_microlattice",
+              "input_tokens": 558,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 558
+            },
+            {
+              "index": 1,
+              "target": "/cave_aisle",
+              "input_tokens": 542,
+              "reusable_prefix_tokens": 412,
+              "remaining_input_tokens": 130
+            },
+            {
+              "index": 2,
+              "target": "/affinage_weeks",
+              "input_tokens": 552,
+              "reusable_prefix_tokens": 412,
+              "remaining_input_tokens": 140
+            },
+            {
+              "index": 3,
+              "target": "/culture_lineage",
+              "input_tokens": 560,
+              "reusable_prefix_tokens": 412,
+              "remaining_input_tokens": 148
+            },
+            {
+              "index": 4,
+              "target": "",
+              "input_tokens": 728,
+              "reusable_prefix_tokens": 411,
+              "remaining_input_tokens": 317
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T08",
+      "holes": 14,
+      "renderers": {
+        "full": {
+          "total_input_tokens": 24698,
+          "reusable_prefix_tokens": 18911,
+          "remaining_input_tokens": 5787,
+          "reuse_fraction": 0.76568952951656,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/sample_id",
+              "input_tokens": 1580,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 1580
+            },
+            {
+              "index": 1,
+              "target": "/collection_datetime",
+              "input_tokens": 1589,
+              "reusable_prefix_tokens": 1452,
+              "remaining_input_tokens": 137
+            },
+            {
+              "index": 2,
+              "target": "/tephra_layer/tephra_layer_id",
+              "input_tokens": 1643,
+              "reusable_prefix_tokens": 1452,
+              "remaining_input_tokens": 191
+            },
+            {
+              "index": 3,
+              "target": "/tephra_layer/tephra_grain_size_microns",
+              "input_tokens": 1669,
+              "reusable_prefix_tokens": 1460,
+              "remaining_input_tokens": 209
+            },
+            {
+              "index": 4,
+              "target": "/tephra_layer/layer_thickness_mm",
+              "input_tokens": 1683,
+              "reusable_prefix_tokens": 1457,
+              "remaining_input_tokens": 226
+            },
+            {
+              "index": 5,
+              "target": "/tephra_layer/layer_thickness_mm",
+              "input_tokens": 1674,
+              "reusable_prefix_tokens": 1464,
+              "remaining_input_tokens": 210
+            },
+            {
+              "index": 6,
+              "target": "/composition",
+              "input_tokens": 1814,
+              "reusable_prefix_tokens": 1452,
+              "remaining_input_tokens": 362
+            },
+            {
+              "index": 7,
+              "target": "/composition/0",
+              "input_tokens": 1809,
+              "reusable_prefix_tokens": 1453,
+              "remaining_input_tokens": 356
+            },
+            {
+              "index": 8,
+              "target": "/fissure_coordinates/latitude",
+              "input_tokens": 1812,
+              "reusable_prefix_tokens": 1452,
+              "remaining_input_tokens": 360
+            },
+            {
+              "index": 9,
+              "target": "/fissure_coordinates/longitude",
+              "input_tokens": 1830,
+              "reusable_prefix_tokens": 1457,
+              "remaining_input_tokens": 373
+            },
+            {
+              "index": 10,
+              "target": "/fissure_coordinates/elevation_m",
+              "input_tokens": 1847,
+              "reusable_prefix_tokens": 1456,
+              "remaining_input_tokens": 391
+            },
+            {
+              "index": 11,
+              "target": "/lab_analysis",
+              "input_tokens": 1939,
+              "reusable_prefix_tokens": 1452,
+              "remaining_input_tokens": 487
+            },
+            {
+              "index": 12,
+              "target": "/thin_section_images",
+              "input_tokens": 1938,
+              "reusable_prefix_tokens": 1452,
+              "remaining_input_tokens": 486
+            },
+            {
+              "index": 13,
+              "target": "/field_notes",
+              "input_tokens": 1871,
+              "reusable_prefix_tokens": 1452,
+              "remaining_input_tokens": 419
+            }
+          ]
+        },
+        "local": {
+          "total_input_tokens": 17198,
+          "reusable_prefix_tokens": 12307,
+          "remaining_input_tokens": 4891,
+          "reuse_fraction": 0.7156064658681242,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/sample_id",
+              "input_tokens": 1072,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 1072
+            },
+            {
+              "index": 1,
+              "target": "/collection_datetime",
+              "input_tokens": 1076,
+              "reusable_prefix_tokens": 944,
+              "remaining_input_tokens": 132
+            },
+            {
+              "index": 2,
+              "target": "/tephra_layer/tephra_layer_id",
+              "input_tokens": 1125,
+              "reusable_prefix_tokens": 944,
+              "remaining_input_tokens": 181
+            },
+            {
+              "index": 3,
+              "target": "/tephra_layer/tephra_grain_size_microns",
+              "input_tokens": 1146,
+              "reusable_prefix_tokens": 952,
+              "remaining_input_tokens": 194
+            },
+            {
+              "index": 4,
+              "target": "/tephra_layer/layer_thickness_mm",
+              "input_tokens": 1157,
+              "reusable_prefix_tokens": 949,
+              "remaining_input_tokens": 208
+            },
+            {
+              "index": 5,
+              "target": "/tephra_layer/layer_thickness_mm",
+              "input_tokens": 1148,
+              "reusable_prefix_tokens": 956,
+              "remaining_input_tokens": 192
+            },
+            {
+              "index": 6,
+              "target": "/composition",
+              "input_tokens": 1280,
+              "reusable_prefix_tokens": 944,
+              "remaining_input_tokens": 336
+            },
+            {
+              "index": 7,
+              "target": "/composition/0",
+              "input_tokens": 1275,
+              "reusable_prefix_tokens": 945,
+              "remaining_input_tokens": 330
+            },
+            {
+              "index": 8,
+              "target": "/fissure_coordinates/latitude",
+              "input_tokens": 1268,
+              "reusable_prefix_tokens": 944,
+              "remaining_input_tokens": 324
+            },
+            {
+              "index": 9,
+              "target": "/fissure_coordinates/longitude",
+              "input_tokens": 1282,
+              "reusable_prefix_tokens": 949,
+              "remaining_input_tokens": 333
+            },
+            {
+              "index": 10,
+              "target": "/fissure_coordinates/elevation_m",
+              "input_tokens": 1295,
+              "reusable_prefix_tokens": 948,
+              "remaining_input_tokens": 347
+            },
+            {
+              "index": 11,
+              "target": "/lab_analysis",
+              "input_tokens": 1381,
+              "reusable_prefix_tokens": 944,
+              "remaining_input_tokens": 437
+            },
+            {
+              "index": 12,
+              "target": "/thin_section_images",
+              "input_tokens": 1380,
+              "reusable_prefix_tokens": 944,
+              "remaining_input_tokens": 436
+            },
+            {
+              "index": 13,
+              "target": "/field_notes",
+              "input_tokens": 1313,
+              "reusable_prefix_tokens": 944,
+              "remaining_input_tokens": 369
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T10",
+      "holes": 19,
+      "renderers": {
+        "full": {
+          "total_input_tokens": 29541,
+          "reusable_prefix_tokens": 20738,
+          "remaining_input_tokens": 8803,
+          "reuse_fraction": 0.7020073795741512,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/tank_identifier",
+              "input_tokens": 1275,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 1275
+            },
+            {
+              "index": 1,
+              "target": "/monitoring_event/sample_time",
+              "input_tokens": 1288,
+              "reusable_prefix_tokens": 1148,
+              "remaining_input_tokens": 140
+            },
+            {
+              "index": 2,
+              "target": "/monitoring_event/analyte_panel/turbidity_ntu",
+              "input_tokens": 1332,
+              "reusable_prefix_tokens": 1151,
+              "remaining_input_tokens": 181
+            },
+            {
+              "index": 3,
+              "target": "/monitoring_event/analyte_panel/nitrate_mg_L",
+              "input_tokens": 1355,
+              "reusable_prefix_tokens": 1155,
+              "remaining_input_tokens": 200
+            },
+            {
+              "index": 4,
+              "target": "/monitoring_event/analyte_panel/phosphate_mg_L",
+              "input_tokens": 1384,
+              "reusable_prefix_tokens": 1155,
+              "remaining_input_tokens": 229
+            },
+            {
+              "index": 5,
+              "target": "/monitoring_event/analyte_panel/phosphate_mg_L",
+              "input_tokens": 1375,
+              "reusable_prefix_tokens": 1164,
+              "remaining_input_tokens": 211
+            },
+            {
+              "index": 6,
+              "target": "/monitoring_event/analyte_panel",
+              "input_tokens": 1510,
+              "reusable_prefix_tokens": 1155,
+              "remaining_input_tokens": 355
+            },
+            {
+              "index": 7,
+              "target": "/monitoring_event",
+              "input_tokens": 1569,
+              "reusable_prefix_tokens": 1151,
+              "remaining_input_tokens": 418
+            },
+            {
+              "index": 8,
+              "target": "/filtration_config/flow_rate_L_min",
+              "input_tokens": 1503,
+              "reusable_prefix_tokens": 1148,
+              "remaining_input_tokens": 355
+            },
+            {
+              "index": 9,
+              "target": "/filtration_config/media_bed/media_type",
+              "input_tokens": 1571,
+              "reusable_prefix_tokens": 1151,
+              "remaining_input_tokens": 420
+            },
+            {
+              "index": 10,
+              "target": "/filtration_config/media_bed/depth_mm",
+              "input_tokens": 1555,
+              "reusable_prefix_tokens": 1153,
+              "remaining_input_tokens": 402
+            },
+            {
+              "index": 11,
+              "target": "/filtration_config/media_bed",
+              "input_tokens": 1666,
+              "reusable_prefix_tokens": 1153,
+              "remaining_input_tokens": 513
+            },
+            {
+              "index": 12,
+              "target": "/filtration_config",
+              "input_tokens": 1726,
+              "reusable_prefix_tokens": 1151,
+              "remaining_input_tokens": 575
+            },
+            {
+              "index": 13,
+              "target": "/preferred_bioload_index",
+              "input_tokens": 1645,
+              "reusable_prefix_tokens": 1148,
+              "remaining_input_tokens": 497
+            },
+            {
+              "index": 14,
+              "target": "/heterotroph_ratio",
+              "input_tokens": 1675,
+              "reusable_prefix_tokens": 1148,
+              "remaining_input_tokens": 527
+            },
+            {
+              "index": 15,
+              "target": "/heterotroph_ratio",
+              "input_tokens": 1668,
+              "reusable_prefix_tokens": 1157,
+              "remaining_input_tokens": 511
+            },
+            {
+              "index": 16,
+              "target": "/aquarium_type",
+              "input_tokens": 1692,
+              "reusable_prefix_tokens": 1148,
+              "remaining_input_tokens": 544
+            },
+            {
+              "index": 17,
+              "target": "/aquarium_type",
+              "input_tokens": 1706,
+              "reusable_prefix_tokens": 1155,
+              "remaining_input_tokens": 551
+            },
+            {
+              "index": 18,
+              "target": "",
+              "input_tokens": 2046,
+              "reusable_prefix_tokens": 1147,
+              "remaining_input_tokens": 899
+            }
+          ]
+        },
+        "local": {
+          "total_input_tokens": 23142,
+          "reusable_prefix_tokens": 15248,
+          "remaining_input_tokens": 7894,
+          "reuse_fraction": 0.6588886008123758,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/tank_identifier",
+              "input_tokens": 970,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 970
+            },
+            {
+              "index": 1,
+              "target": "/monitoring_event/sample_time",
+              "input_tokens": 978,
+              "reusable_prefix_tokens": 843,
+              "remaining_input_tokens": 135
+            },
+            {
+              "index": 2,
+              "target": "/monitoring_event/analyte_panel/turbidity_ntu",
+              "input_tokens": 1017,
+              "reusable_prefix_tokens": 846,
+              "remaining_input_tokens": 171
+            },
+            {
+              "index": 3,
+              "target": "/monitoring_event/analyte_panel/nitrate_mg_L",
+              "input_tokens": 1037,
+              "reusable_prefix_tokens": 850,
+              "remaining_input_tokens": 187
+            },
+            {
+              "index": 4,
+              "target": "/monitoring_event/analyte_panel/phosphate_mg_L",
+              "input_tokens": 1063,
+              "reusable_prefix_tokens": 850,
+              "remaining_input_tokens": 213
+            },
+            {
+              "index": 5,
+              "target": "/monitoring_event/analyte_panel/phosphate_mg_L",
+              "input_tokens": 1054,
+              "reusable_prefix_tokens": 859,
+              "remaining_input_tokens": 195
+            },
+            {
+              "index": 6,
+              "target": "/monitoring_event/analyte_panel",
+              "input_tokens": 1186,
+              "reusable_prefix_tokens": 850,
+              "remaining_input_tokens": 336
+            },
+            {
+              "index": 7,
+              "target": "/monitoring_event",
+              "input_tokens": 1240,
+              "reusable_prefix_tokens": 846,
+              "remaining_input_tokens": 394
+            },
+            {
+              "index": 8,
+              "target": "/filtration_config/flow_rate_L_min",
+              "input_tokens": 1170,
+              "reusable_prefix_tokens": 843,
+              "remaining_input_tokens": 327
+            },
+            {
+              "index": 9,
+              "target": "/filtration_config/media_bed/media_type",
+              "input_tokens": 1235,
+              "reusable_prefix_tokens": 846,
+              "remaining_input_tokens": 389
+            },
+            {
+              "index": 10,
+              "target": "/filtration_config/media_bed/depth_mm",
+              "input_tokens": 1214,
+              "reusable_prefix_tokens": 848,
+              "remaining_input_tokens": 366
+            },
+            {
+              "index": 11,
+              "target": "/filtration_config/media_bed",
+              "input_tokens": 1322,
+              "reusable_prefix_tokens": 848,
+              "remaining_input_tokens": 474
+            },
+            {
+              "index": 12,
+              "target": "/filtration_config",
+              "input_tokens": 1377,
+              "reusable_prefix_tokens": 846,
+              "remaining_input_tokens": 531
+            },
+            {
+              "index": 13,
+              "target": "/preferred_bioload_index",
+              "input_tokens": 1292,
+              "reusable_prefix_tokens": 843,
+              "remaining_input_tokens": 449
+            },
+            {
+              "index": 14,
+              "target": "/heterotroph_ratio",
+              "input_tokens": 1319,
+              "reusable_prefix_tokens": 843,
+              "remaining_input_tokens": 476
+            },
+            {
+              "index": 15,
+              "target": "/heterotroph_ratio",
+              "input_tokens": 1312,
+              "reusable_prefix_tokens": 852,
+              "remaining_input_tokens": 460
+            },
+            {
+              "index": 16,
+              "target": "/aquarium_type",
+              "input_tokens": 1331,
+              "reusable_prefix_tokens": 843,
+              "remaining_input_tokens": 488
+            },
+            {
+              "index": 17,
+              "target": "/aquarium_type",
+              "input_tokens": 1345,
+              "reusable_prefix_tokens": 850,
+              "remaining_input_tokens": 495
+            },
+            {
+              "index": 18,
+              "target": "",
+              "input_tokens": 1680,
+              "reusable_prefix_tokens": 842,
+              "remaining_input_tokens": 838
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T11",
+      "holes": 18,
+      "renderers": {
+        "full": {
+          "total_input_tokens": 27299,
+          "reusable_prefix_tokens": 19141,
+          "remaining_input_tokens": 8158,
+          "reuse_fraction": 0.701161214696509,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/harvest_plan_id",
+              "input_tokens": 1252,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 1252
+            },
+            {
+              "index": 1,
+              "target": "/coupe_geometry/boundary_ref",
+              "input_tokens": 1271,
+              "reusable_prefix_tokens": 1123,
+              "remaining_input_tokens": 148
+            },
+            {
+              "index": 2,
+              "target": "/coupe_geometry/boundary/centroid/lat",
+              "input_tokens": 1300,
+              "reusable_prefix_tokens": 1128,
+              "remaining_input_tokens": 172
+            },
+            {
+              "index": 3,
+              "target": "/coupe_geometry/boundary/centroid/lon",
+              "input_tokens": 1326,
+              "reusable_prefix_tokens": 1131,
+              "remaining_input_tokens": 195
+            },
+            {
+              "index": 4,
+              "target": "/coupe_geometry/boundary/centroid",
+              "input_tokens": 1433,
+              "reusable_prefix_tokens": 1130,
+              "remaining_input_tokens": 303
+            },
+            {
+              "index": 5,
+              "target": "/coupe_geometry/boundary/area_ha",
+              "input_tokens": 1387,
+              "reusable_prefix_tokens": 1129,
+              "remaining_input_tokens": 258
+            },
+            {
+              "index": 6,
+              "target": "/coupe_geometry/boundary",
+              "input_tokens": 1523,
+              "reusable_prefix_tokens": 1128,
+              "remaining_input_tokens": 395
+            },
+            {
+              "index": 7,
+              "target": "/coupe_geometry",
+              "input_tokens": 1597,
+              "reusable_prefix_tokens": 1126,
+              "remaining_input_tokens": 471
+            },
+            {
+              "index": 8,
+              "target": "/harvest_method",
+              "input_tokens": 1532,
+              "reusable_prefix_tokens": 1123,
+              "remaining_input_tokens": 409
+            },
+            {
+              "index": 9,
+              "target": "/dbh_distribution/min_dbh_cm",
+              "input_tokens": 1521,
+              "reusable_prefix_tokens": 1123,
+              "remaining_input_tokens": 398
+            },
+            {
+              "index": 10,
+              "target": "/dbh_distribution/max_dbh_cm",
+              "input_tokens": 1535,
+              "reusable_prefix_tokens": 1125,
+              "remaining_input_tokens": 410
+            },
+            {
+              "index": 11,
+              "target": "/dbh_distribution/classes",
+              "input_tokens": 1564,
+              "reusable_prefix_tokens": 1125,
+              "remaining_input_tokens": 439
+            },
+            {
+              "index": 12,
+              "target": "/dbh_distribution/classes/0",
+              "input_tokens": 1556,
+              "reusable_prefix_tokens": 1126,
+              "remaining_input_tokens": 430
+            },
+            {
+              "index": 13,
+              "target": "/dbh_distribution/classes/1",
+              "input_tokens": 1569,
+              "reusable_prefix_tokens": 1127,
+              "remaining_input_tokens": 442
+            },
+            {
+              "index": 14,
+              "target": "/dbh_distribution/classes/2",
+              "input_tokens": 1582,
+              "reusable_prefix_tokens": 1127,
+              "remaining_input_tokens": 455
+            },
+            {
+              "index": 15,
+              "target": "/dbh_distribution",
+              "input_tokens": 1730,
+              "reusable_prefix_tokens": 1125,
+              "remaining_input_tokens": 605
+            },
+            {
+              "index": 16,
+              "target": "/slope_percent",
+              "input_tokens": 1654,
+              "reusable_prefix_tokens": 1123,
+              "remaining_input_tokens": 531
+            },
+            {
+              "index": 17,
+              "target": "",
+              "input_tokens": 1967,
+              "reusable_prefix_tokens": 1122,
+              "remaining_input_tokens": 845
+            }
+          ]
+        },
+        "local": {
+          "total_input_tokens": 21753,
+          "reusable_prefix_tokens": 14534,
+          "remaining_input_tokens": 7219,
+          "reuse_fraction": 0.6681377281294534,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/harvest_plan_id",
+              "input_tokens": 981,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 981
+            },
+            {
+              "index": 1,
+              "target": "/coupe_geometry/boundary_ref",
+              "input_tokens": 995,
+              "reusable_prefix_tokens": 852,
+              "remaining_input_tokens": 143
+            },
+            {
+              "index": 2,
+              "target": "/coupe_geometry/boundary/centroid/lat",
+              "input_tokens": 1019,
+              "reusable_prefix_tokens": 857,
+              "remaining_input_tokens": 162
+            },
+            {
+              "index": 3,
+              "target": "/coupe_geometry/boundary/centroid/lon",
+              "input_tokens": 1042,
+              "reusable_prefix_tokens": 860,
+              "remaining_input_tokens": 182
+            },
+            {
+              "index": 4,
+              "target": "/coupe_geometry/boundary/centroid",
+              "input_tokens": 1145,
+              "reusable_prefix_tokens": 859,
+              "remaining_input_tokens": 286
+            },
+            {
+              "index": 5,
+              "target": "/coupe_geometry/boundary/area_ha",
+              "input_tokens": 1093,
+              "reusable_prefix_tokens": 858,
+              "remaining_input_tokens": 235
+            },
+            {
+              "index": 6,
+              "target": "/coupe_geometry/boundary",
+              "input_tokens": 1226,
+              "reusable_prefix_tokens": 857,
+              "remaining_input_tokens": 369
+            },
+            {
+              "index": 7,
+              "target": "/coupe_geometry",
+              "input_tokens": 1293,
+              "reusable_prefix_tokens": 855,
+              "remaining_input_tokens": 438
+            },
+            {
+              "index": 8,
+              "target": "/harvest_method",
+              "input_tokens": 1222,
+              "reusable_prefix_tokens": 852,
+              "remaining_input_tokens": 370
+            },
+            {
+              "index": 9,
+              "target": "/dbh_distribution/min_dbh_cm",
+              "input_tokens": 1206,
+              "reusable_prefix_tokens": 852,
+              "remaining_input_tokens": 354
+            },
+            {
+              "index": 10,
+              "target": "/dbh_distribution/max_dbh_cm",
+              "input_tokens": 1217,
+              "reusable_prefix_tokens": 854,
+              "remaining_input_tokens": 363
+            },
+            {
+              "index": 11,
+              "target": "/dbh_distribution/classes",
+              "input_tokens": 1243,
+              "reusable_prefix_tokens": 854,
+              "remaining_input_tokens": 389
+            },
+            {
+              "index": 12,
+              "target": "/dbh_distribution/classes/0",
+              "input_tokens": 1235,
+              "reusable_prefix_tokens": 855,
+              "remaining_input_tokens": 380
+            },
+            {
+              "index": 13,
+              "target": "/dbh_distribution/classes/1",
+              "input_tokens": 1245,
+              "reusable_prefix_tokens": 856,
+              "remaining_input_tokens": 389
+            },
+            {
+              "index": 14,
+              "target": "/dbh_distribution/classes/2",
+              "input_tokens": 1255,
+              "reusable_prefix_tokens": 856,
+              "remaining_input_tokens": 399
+            },
+            {
+              "index": 15,
+              "target": "/dbh_distribution",
+              "input_tokens": 1395,
+              "reusable_prefix_tokens": 854,
+              "remaining_input_tokens": 541
+            },
+            {
+              "index": 16,
+              "target": "/slope_percent",
+              "input_tokens": 1314,
+              "reusable_prefix_tokens": 852,
+              "remaining_input_tokens": 462
+            },
+            {
+              "index": 17,
+              "target": "",
+              "input_tokens": 1627,
+              "reusable_prefix_tokens": 851,
+              "remaining_input_tokens": 776
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "T18",
+      "holes": 22,
+      "renderers": {
+        "full": {
+          "total_input_tokens": 37049,
+          "reusable_prefix_tokens": 28274,
+          "remaining_input_tokens": 8775,
+          "reuse_fraction": 0.7631515020648331,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/cheese_batch_id",
+              "input_tokens": 1478,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 1478
+            },
+            {
+              "index": 1,
+              "target": "/aging_cellar_id",
+              "input_tokens": 1489,
+              "reusable_prefix_tokens": 1343,
+              "remaining_input_tokens": 146
+            },
+            {
+              "index": 2,
+              "target": "/cell_config/shelves",
+              "input_tokens": 1499,
+              "reusable_prefix_tokens": 1343,
+              "remaining_input_tokens": 156
+            },
+            {
+              "index": 3,
+              "target": "/cell_config/thermostat/setpoint_c",
+              "input_tokens": 1518,
+              "reusable_prefix_tokens": 1345,
+              "remaining_input_tokens": 173
+            },
+            {
+              "index": 4,
+              "target": "/cell_config/thermostat/deadband_c",
+              "input_tokens": 1547,
+              "reusable_prefix_tokens": 1348,
+              "remaining_input_tokens": 199
+            },
+            {
+              "index": 5,
+              "target": "/cell_config/ventilation_cfm",
+              "input_tokens": 1566,
+              "reusable_prefix_tokens": 1346,
+              "remaining_input_tokens": 220
+            },
+            {
+              "index": 6,
+              "target": "/cell_config/ventilation_cfm",
+              "input_tokens": 1557,
+              "reusable_prefix_tokens": 1354,
+              "remaining_input_tokens": 203
+            },
+            {
+              "index": 7,
+              "target": "/cloth_wrap/origin_varietal",
+              "input_tokens": 1619,
+              "reusable_prefix_tokens": 1343,
+              "remaining_input_tokens": 276
+            },
+            {
+              "index": 8,
+              "target": "/cloth_wrap/wash_schedule_days",
+              "input_tokens": 1623,
+              "reusable_prefix_tokens": 1345,
+              "remaining_input_tokens": 278
+            },
+            {
+              "index": 9,
+              "target": "/cloth_wrap/salt_gradient_pct",
+              "input_tokens": 1652,
+              "reusable_prefix_tokens": 1345,
+              "remaining_input_tokens": 307
+            },
+            {
+              "index": 10,
+              "target": "/cloth_wrap/salt_gradient_pct",
+              "input_tokens": 1643,
+              "reusable_prefix_tokens": 1353,
+              "remaining_input_tokens": 290
+            },
+            {
+              "index": 11,
+              "target": "/microbial_tests",
+              "input_tokens": 1780,
+              "reusable_prefix_tokens": 1343,
+              "remaining_input_tokens": 437
+            },
+            {
+              "index": 12,
+              "target": "/microbial_tests/0/test_date",
+              "input_tokens": 1709,
+              "reusable_prefix_tokens": 1346,
+              "remaining_input_tokens": 363
+            },
+            {
+              "index": 13,
+              "target": "/microbial_tests/0/colony_count_cfu_g",
+              "input_tokens": 1729,
+              "reusable_prefix_tokens": 1348,
+              "remaining_input_tokens": 381
+            },
+            {
+              "index": 14,
+              "target": "/microbial_tests/0/dominant_species",
+              "input_tokens": 1767,
+              "reusable_prefix_tokens": 1348,
+              "remaining_input_tokens": 419
+            },
+            {
+              "index": 15,
+              "target": "/relative_humidity_pct",
+              "input_tokens": 1826,
+              "reusable_prefix_tokens": 1343,
+              "remaining_input_tokens": 483
+            },
+            {
+              "index": 16,
+              "target": "/relative_humidity_pct",
+              "input_tokens": 1817,
+              "reusable_prefix_tokens": 1351,
+              "remaining_input_tokens": 466
+            },
+            {
+              "index": 17,
+              "target": "/type",
+              "input_tokens": 1851,
+              "reusable_prefix_tokens": 1343,
+              "remaining_input_tokens": 508
+            },
+            {
+              "index": 18,
+              "target": "/type",
+              "input_tokens": 1853,
+              "reusable_prefix_tokens": 1348,
+              "remaining_input_tokens": 505
+            },
+            {
+              "index": 19,
+              "target": "/type",
+              "input_tokens": 1841,
+              "reusable_prefix_tokens": 1348,
+              "remaining_input_tokens": 493
+            },
+            {
+              "index": 20,
+              "target": "/required",
+              "input_tokens": 1846,
+              "reusable_prefix_tokens": 1343,
+              "remaining_input_tokens": 503
+            },
+            {
+              "index": 21,
+              "target": "/required",
+              "input_tokens": 1839,
+              "reusable_prefix_tokens": 1348,
+              "remaining_input_tokens": 491
+            }
+          ]
+        },
+        "local": {
+          "total_input_tokens": 26951,
+          "reusable_prefix_tokens": 19496,
+          "remaining_input_tokens": 7455,
+          "reuse_fraction": 0.7233868873140143,
+          "holes": [
+            {
+              "index": 0,
+              "target": "/cheese_batch_id",
+              "input_tokens": 1060,
+              "reusable_prefix_tokens": 0,
+              "remaining_input_tokens": 1060
+            },
+            {
+              "index": 1,
+              "target": "/aging_cellar_id",
+              "input_tokens": 1066,
+              "reusable_prefix_tokens": 925,
+              "remaining_input_tokens": 141
+            },
+            {
+              "index": 2,
+              "target": "/cell_config/shelves",
+              "input_tokens": 1071,
+              "reusable_prefix_tokens": 925,
+              "remaining_input_tokens": 146
+            },
+            {
+              "index": 3,
+              "target": "/cell_config/thermostat/setpoint_c",
+              "input_tokens": 1087,
+              "reusable_prefix_tokens": 927,
+              "remaining_input_tokens": 160
+            },
+            {
+              "index": 4,
+              "target": "/cell_config/thermostat/deadband_c",
+              "input_tokens": 1113,
+              "reusable_prefix_tokens": 930,
+              "remaining_input_tokens": 183
+            },
+            {
+              "index": 5,
+              "target": "/cell_config/ventilation_cfm",
+              "input_tokens": 1127,
+              "reusable_prefix_tokens": 928,
+              "remaining_input_tokens": 199
+            },
+            {
+              "index": 6,
+              "target": "/cell_config/ventilation_cfm",
+              "input_tokens": 1118,
+              "reusable_prefix_tokens": 936,
+              "remaining_input_tokens": 182
+            },
+            {
+              "index": 7,
+              "target": "/cloth_wrap/origin_varietal",
+              "input_tokens": 1171,
+              "reusable_prefix_tokens": 925,
+              "remaining_input_tokens": 246
+            },
+            {
+              "index": 8,
+              "target": "/cloth_wrap/wash_schedule_days",
+              "input_tokens": 1170,
+              "reusable_prefix_tokens": 927,
+              "remaining_input_tokens": 243
+            },
+            {
+              "index": 9,
+              "target": "/cloth_wrap/salt_gradient_pct",
+              "input_tokens": 1196,
+              "reusable_prefix_tokens": 927,
+              "remaining_input_tokens": 269
+            },
+            {
+              "index": 10,
+              "target": "/cloth_wrap/salt_gradient_pct",
+              "input_tokens": 1187,
+              "reusable_prefix_tokens": 935,
+              "remaining_input_tokens": 252
+            },
+            {
+              "index": 11,
+              "target": "/microbial_tests",
+              "input_tokens": 1316,
+              "reusable_prefix_tokens": 925,
+              "remaining_input_tokens": 391
+            },
+            {
+              "index": 12,
+              "target": "/microbial_tests/0/test_date",
+              "input_tokens": 1245,
+              "reusable_prefix_tokens": 928,
+              "remaining_input_tokens": 317
+            },
+            {
+              "index": 13,
+              "target": "/microbial_tests/0/colony_count_cfu_g",
+              "input_tokens": 1260,
+              "reusable_prefix_tokens": 930,
+              "remaining_input_tokens": 330
+            },
+            {
+              "index": 14,
+              "target": "/microbial_tests/0/dominant_species",
+              "input_tokens": 1295,
+              "reusable_prefix_tokens": 930,
+              "remaining_input_tokens": 365
+            },
+            {
+              "index": 15,
+              "target": "/relative_humidity_pct",
+              "input_tokens": 1344,
+              "reusable_prefix_tokens": 925,
+              "remaining_input_tokens": 419
+            },
+            {
+              "index": 16,
+              "target": "/relative_humidity_pct",
+              "input_tokens": 1335,
+              "reusable_prefix_tokens": 933,
+              "remaining_input_tokens": 402
+            },
+            {
+              "index": 17,
+              "target": "/type",
+              "input_tokens": 1365,
+              "reusable_prefix_tokens": 925,
+              "remaining_input_tokens": 440
+            },
+            {
+              "index": 18,
+              "target": "/type",
+              "input_tokens": 1367,
+              "reusable_prefix_tokens": 930,
+              "remaining_input_tokens": 437
+            },
+            {
+              "index": 19,
+              "target": "/type",
+              "input_tokens": 1355,
+              "reusable_prefix_tokens": 930,
+              "remaining_input_tokens": 425
+            },
+            {
+              "index": 20,
+              "target": "/required",
+              "input_tokens": 1355,
+              "reusable_prefix_tokens": 925,
+              "remaining_input_tokens": 430
+            },
+            {
+              "index": 21,
+              "target": "/required",
+              "input_tokens": 1348,
+              "reusable_prefix_tokens": 930,
+              "remaining_input_tokens": 418
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "totals": {
+    "full": {
+      "total_input_tokens": 624538,
+      "reusable_prefix_tokens": 445565,
+      "remaining_input_tokens": 178973,
+      "reuse_fraction": 0.7134313684675713
+    },
+    "local": {
+      "total_input_tokens": 427114,
+      "reusable_prefix_tokens": 82616,
+      "remaining_input_tokens": 344498,
+      "reuse_fraction": 0.19342845235698197
+    }
+  }
+}

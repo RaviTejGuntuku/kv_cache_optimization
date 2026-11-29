@@ -1,0 +1,25 @@
+{
+  "state": "stopped",
+  "pod_state": "stopped",
+  "observed_at": "2026-11-27T23:54:45Z",
+  "reason": "All 511 continuation attempts and all seven separate concise-context reruns finished. GPU pod stopped after verified backups. Four historical interrupted attempts remain unmeasured and were not retried.",
+  "source": "Maintained lifecycle tool verified zero backup differences and stopped pod at 2026-11-27T23:54:35Z; follow-up guard check confirmed stopped state.",
+  "interrupted_reason": "Worker stopped during independent scoring; no immutable final record exists. This is not a model-validity result.",
+  "interrupted_attempt_ids": [
+    "30c7a72fda03c0094d8f79f3",
+    "987f1a7a11152bf6330d916e",
+    "e8e2f67a740b3a5a6b5739fe",
+    "fcdd2237a9e0a97fa66525e3"
+  ],
+  "pod_id": "87ruyvjs2j2wdh",
+  "gpu": "NVIDIA H100 SXM",
+  "gpu_count": 4,
+  "hourly_compute_usd": 17.56,
+  "session_started_at": "2026-11-27T21:53:20Z",
+  "safety_deadline_utc": "2026-11-28T00:53:20Z",
+  "guard_enabled": true,
+  "continuation_manifest": "continuation-20261127/pending-manifest.json",
+  "compiler_cohort": "Repaired current compiler; separate from original protected attempts",
+  "stage": "completed",
+  "active_workers": 0
+}

@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KV Workload Lab</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172026;
+      --muted: #5f6b73;
+      --line: #d7dee2;
+      --panel: #ffffff;
+      --bg: #f4f6f7;
+      --hbm: #1f8a70;
+      --dram: #c77914;
+      --ssd: #7c5aa6;
+      --miss: #b42318;
+      --hit: #216e4e;
+      --accent: #2457a6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      letter-spacing: 0;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfcfc;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    h1 { font-size: 20px; margin: 0; font-weight: 720; }
+    h2 { font-size: 15px; margin: 0 0 10px; }
+    label { font-size: 12px; color: var(--muted); font-weight: 650; }
+    input[type="file"], input, select {
+      max-width: 100%;
+      font: inherit;
+      font-size: 13px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 7px;
+      background: white;
+      min-height: 34px;
+    }
+    input[type="file"] { height: 34px; }
+    button {
+      min-height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button:hover { background: #edf4fb; }
+    .shell {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      min-height: calc(100vh - 58px);
+    }
+    aside {
+      padding: 16px;
+      border-right: 1px solid var(--line);
+      background: #fbfcfc;
+    }
+    main { padding: 16px; }
+    .stack { display: grid; gap: 12px; }
+    .control {
+      display: grid;
+      gap: 6px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px;
+      align-items: center;
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .field { display: grid; gap: 4px; }
+    .field.wide { grid-column: 1 / -1; }
+    .primary {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+    .primary:hover { background: #1f4c91; }
+    .grid {
+      display: grid;
+      gap: 12px;
+    }
+    .summary {
+      grid-template-columns: repeat(6, minmax(120px, 1fr));
+    }
+    .layout {
+      grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr);
+      align-items: start;
+    }
+    section, .metric {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .metric b { display: block; font-size: 19px; line-height: 1.2; overflow-wrap: anywhere; }
+    .metric span { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 7px 6px; vertical-align: top; }
+    th { color: var(--muted); font-size: 12px; font-weight: 720; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; overflow-wrap: anywhere; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 22px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #eef2f4;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 650;
+    }
+    .warn { color: var(--miss); font-weight: 720; }
+    .ok { color: var(--hit); font-weight: 720; }
+    canvas {
+      width: 100%;
+      height: 220px;
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: white;
+    }
+    .heatmap-wrap {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: white;
+      padding: 10px;
+      max-height: 420px;
+      overflow: auto;
+    }
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(18px, 1fr));
+      gap: 4px;
+      align-items: start;
+    }
+    .block-tile {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      min-height: 18px;
+      border: 1px solid rgba(23, 32, 38, 0.22);
+      border-radius: 3px;
+      padding: 0;
+      display: block;
+      cursor: pointer;
+    }
+    .block-tile:hover {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .block-tile.selected {
+      outline: 3px solid #172026;
+      outline-offset: 1px;
+      border-color: #172026;
+    }
+    .legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .legend-bar {
+      flex: 1;
+      height: 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fff5f0, #fcbba1, #fb6a4a, #a50f15);
+    }
+    .request-list {
+      max-height: 360px;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+    .request-row {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: white;
+      text-align: left;
+      padding: 8px 10px;
+      display: grid;
+      gap: 3px;
+      cursor: pointer;
+      font: inherit;
+    }
+    .request-row:hover, .request-row.active { background: #edf4fb; }
+    .segments {
+      display: grid;
+      gap: 8px;
+      max-height: 460px;
+      overflow: auto;
+    }
+    .segment {
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--accent);
+      border-radius: 6px;
+      padding: 8px;
+      background: white;
+    }
+    .segment.unique { border-left-color: var(--miss); }
+    .segment.reuse { border-left-color: var(--hit); }
+    .segment p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      max-height: 52px;
+      overflow: hidden;
+    }
+    .block-detail {
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .detail {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    .detail span { display: block; color: var(--muted); font-size: 12px; }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-height: 180px;
+      overflow: auto;
+      margin: 0;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fbfcfc;
+      font-size: 12px;
+    }
+    .empty {
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      color: var(--muted);
+      background: white;
+    }
+    @media (max-width: 980px) {
+      .shell, .layout { grid-template-columns: 1fr; }
+      aside { border-right: 0; border-bottom: 1px solid var(--line); }
+      .summary { grid-template-columns: repeat(2, minmax(120px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>KV Workload Lab</h1>
+    <span class="pill" id="status">No workload loaded</span>
+  </header>
+  <div class="shell">
+    <aside class="stack">
+      <div class="control" id="runDbPanel">
+        <label for="runSelect">Run DB</label>
+        <div class="row">
+          <select id="runSelect"></select>
+          <button id="refreshRuns" type="button">Refresh</button>
+        </div>
+      </div>
+      <form class="control" id="createForm">
+        <label for="sourceMode">Create Workload</label>
+        <div class="field-grid">
+          <div class="field">
+            <label for="sourceMode">Mode</label>
+            <select id="sourceMode" name="source_mode">
+              <option value="synthetic">Synthetic</option>
+              <option value="trace_sample">Raw trace sample</option>
+              <option value="empirical_bundle">Empirical bundle</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="workloadId">Workload ID</label>
+            <input id="workloadId" name="workload_id" value="ui_workload">
+          </div>
+          <div class="field wide">
+            <label for="traceUpload">Raw trace upload</label>
+            <input id="traceUpload" name="trace_upload" type="file" accept=".json,.jsonl,.txt,application/json">
+          </div>
+          <div class="field wide">
+            <label for="sourcePath">Local trace path or bundle root</label>
+            <input id="sourcePath" name="source_path" placeholder="datasets/raw/sharegpt_raw.json">
+          </div>
+          <div class="field wide">
+            <label for="outputRoot">Output root</label>
+            <input id="outputRoot" name="output_root" placeholder="generated/workload_lab/ui_workload">
+          </div>
+          <div class="field">
+            <label for="requestCount">Requests</label>
+            <input id="requestCount" name="request_count" type="number" value="64" min="1">
+          </div>
+          <div class="field">
+            <label for="tenants">Tenants</label>
+            <input id="tenants" name="tenants" type="number" value="4" min="1">
+          </div>
+          <div class="field">
+            <label for="arrivalRate">Arrival rate</label>
+            <input id="arrivalRate" name="arrival_rate" type="number" value="8" min="0" step="0.1">
+          </div>
+          <div class="field">
+            <label for="concurrency">Concurrency</label>
+            <input id="concurrency" name="concurrency" type="number" value="8" min="1">
+          </div>
+          <div class="field">
+            <label for="pageTokens">Page tokens</label>
+            <input id="pageTokens" name="page_tokens" type="number" value="256" min="1">
+          </div>
+          <div class="field">
+            <label for="targetReuse">Target reuse pages</label>
+            <input id="targetReuse" name="target_reuse_distance_pages" type="number" placeholder="256">
+          </div>
+          <div class="field">
+            <label for="maxReuse">Max reuse pages</label>
+            <input id="maxReuse" name="max_reuse_distance_pages" type="number" placeholder="1024">
+          </div>
+          <div class="field">
+            <label for="hbmGib">HBM GiB</label>
+            <input id="hbmGib" name="hbm_gib" type="number" value="24" min="0" step="0.1">
+          </div>
+          <div class="field">
+            <label for="dramGib">DRAM GiB</label>
+            <input id="dramGib" name="dram_gib" type="number" value="128" min="0" step="0.1">
+          </div>
+          <div class="field">
+            <label for="ssdGib">SSD GiB</label>
+            <input id="ssdGib" name="ssd_gib" type="number" value="512" min="0" step="0.1">
+          </div>
+          <div class="field">
+            <label for="hbmKvFraction">HBM KV frac</label>
+            <input id="hbmKvFraction" name="hbm_kv_fraction" type="number" value="0.70" min="0" max="1" step="0.01">
+          </div>
+          <div class="field">
+            <label for="dramKvFraction">DRAM KV frac</label>
+            <input id="dramKvFraction" name="dram_kv_fraction" type="number" value="0.60" min="0" max="1" step="0.01">
+          </div>
+          <div class="field">
+            <label for="ssdKvFraction">SSD KV frac</label>
+            <input id="ssdKvFraction" name="ssd_kv_fraction" type="number" value="0.50" min="0" max="1" step="0.01">
+          </div>
+          <div class="field">
+            <label for="objectPages">Object pages</label>
+            <input id="objectPages" name="object_pages" type="number" value="4" min="1">
+          </div>
+          <div class="field">
+            <label for="objectsPerRequest">Objects/request</label>
+            <input id="objectsPerRequest" name="objects_per_request" type="number" value="3" min="0">
+          </div>
+          <div class="field">
+            <label for="uniquePages">Unique pages/request</label>
+            <input id="uniquePages" name="unique_pages_per_request" type="number" value="1" min="0">
+          </div>
+          <div class="field">
+            <label for="seed">Seed</label>
+            <input id="seed" name="seed" type="number" value="7">
+          </div>
+        </div>
+        <button class="primary" id="createButton" type="submit">Create and Register</button>
+      </form>
+      <div class="control">
+        <label for="policySelect">Policy</label>
+        <select id="policySelect"></select>
+      </div>
+    </aside>
+    <main class="stack">
+      <div id="empty" class="empty">Load a workload-lab export to inspect request order, reusable pages, reuse distance, and cache-policy behavior.</div>
+      <div id="app" class="stack" hidden>
+        <div class="grid summary" id="summary"></div>
+        <div class="grid layout">
+          <section>
+            <h2>Tier Capacity</h2>
+            <table id="tiers"></table>
+          </section>
+        </div>
+        <div class="grid layout">
+          <section>
+            <h2>Reuse Distance</h2>
+            <canvas id="reuseCanvas" width="900" height="260"></canvas>
+          </section>
+          <section>
+            <h2>Policy Results</h2>
+            <table id="policy"></table>
+          </section>
+        </div>
+        <div class="grid layout">
+          <section>
+            <div class="row">
+              <h2>Page Reuse Heatmap</h2>
+            </div>
+            <div class="heatmap-wrap">
+              <div class="tile-grid" id="blockHeatmap" aria-label="KV block frequency heatmap"></div>
+              <div class="legend-row">
+                <span>cold</span>
+                <div class="legend-bar"></div>
+                <span>hot</span>
+              </div>
+            </div>
+          </section>
+          <section>
+            <h2>Selected Block</h2>
+            <div class="block-detail" id="blockDetail"></div>
+          </section>
+        </div>
+        <div class="grid layout">
+          <section>
+            <h2>Hot Pages</h2>
+            <table id="hotPages"></table>
+          </section>
+          <section>
+            <h2>Selected Page History</h2>
+            <table id="pageHistory"></table>
+          </section>
+        </div>
+        <div class="grid layout">
+          <section>
+            <h2>Requests</h2>
+            <div class="request-list" id="requestList"></div>
+          </section>
+          <section>
+            <h2>Segments</h2>
+            <div class="segments" id="segments"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const state = {
+      manifest: null,
+      requests: [],
+      objects: [],
+      trace: [],
+      audit: null,
+      run: null,
+      selectedRequest: 0,
+      selectedAccess: null,
+      runs: [],
+      heatPages: []
+    };
+    document.getElementById("policySelect").addEventListener("change", renderPolicy);
+    document.getElementById("createForm").addEventListener("submit", createWorkload);
+    document.getElementById("refreshRuns").addEventListener("click", loadRuns);
+    document.getElementById("runSelect").addEventListener("change", async (event) => {
+      if (event.target.value) await loadRun(event.target.value);
+    });
+    loadRuns();
+
+    async function loadRuns() {
+      const panel = document.getElementById("runDbPanel");
+      try {
+        const response = await fetch("/api/runs");
+        if (!response.ok) throw new Error(`run db unavailable: ${response.status}`);
+        state.runs = await response.json();
+        panel.hidden = false;
+        renderRunSelect();
+        if (!state.manifest && state.runs[0]) await loadRun(state.runs[0].run_id);
+      } catch (_) {
+        state.runs = [];
+        panel.hidden = location.protocol === "file:";
+        renderRunSelect();
+      }
+    }
+    function renderRunSelect() {
+      const select = document.getElementById("runSelect");
+      if (!state.runs.length) {
+        select.innerHTML = `<option value="">No registered runs</option>`;
+        return;
+      }
+      select.innerHTML = state.runs.map(run => {
+        const label = `${run.workload_id} (${run.source_mode}, ${run.num_requests} req)`;
+        const selected = state.run?.run_id === run.run_id ? " selected" : "";
+        return `<option value="${escapeHtml(run.run_id)}"${selected}>${escapeHtml(label)}</option>`;
+      }).join("");
+    }
+    async function loadRun(runId) {
+      const response = await fetch(`/api/runs/${encodeURIComponent(runId)}`);
+      if (!response.ok) throw new Error(`failed to load run ${runId}: ${response.status}`);
+      const payload = await response.json();
+      state.manifest = payload.manifest;
+      state.requests = payload.requests || [];
+      state.objects = payload.objects || [];
+      state.trace = payload.trace || [];
+      state.audit = payload.audit;
+      state.run = payload.run;
+      state.selectedRequest = 0;
+      state.selectedAccess = null;
+      renderRunSelect();
+      render();
+    }
+    async function createWorkload(event) {
+      event.preventDefault();
+      const button = document.getElementById("createButton");
+      const form = event.currentTarget;
+      const values = Object.fromEntries(new FormData(form).entries());
+      delete values.trace_upload;
+      values.source_mode = values.source_mode || "synthetic";
+      const traceFile = document.getElementById("traceUpload").files[0];
+      if (values.source_mode === "trace_sample" && traceFile) {
+        values.trace_filename = traceFile.name;
+        values.trace_content = await traceFile.text();
+      }
+      if (values.source_mode === "trace_sample") {
+        values.source_path = values.source_path || document.getElementById("sourcePath").value;
+      }
+      if (values.source_mode === "empirical_bundle") {
+        values.bundle_root = values.source_path || document.getElementById("sourcePath").value;
+      }
+      for (const key of [
+        "request_count",
+        "tenants",
+        "concurrency",
+        "page_tokens",
+        "target_reuse_distance_pages",
+        "max_reuse_distance_pages",
+        "object_pages",
+        "objects_per_request",
+        "unique_pages_per_request",
+        "seed"
+      ]) {
+        if (values[key] === "") delete values[key]; else values[key] = Number(values[key]);
+      }
+      for (const key of ["arrival_rate", "hbm_gib", "dram_gib", "ssd_gib", "hbm_kv_fraction", "dram_kv_fraction", "ssd_kv_fraction"]) {
+        if (values[key] === "") delete values[key]; else values[key] = Number(values[key]);
+      }
+      button.disabled = true;
+      button.textContent = "Creating...";
+      try {
+        const response = await fetch("/api/workloads", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(values)
+        });
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error || `create failed: ${response.status}`);
+        state.manifest = payload.workload.manifest;
+        state.requests = payload.workload.requests || [];
+        state.objects = payload.workload.objects || [];
+        state.trace = payload.workload.trace || [];
+        state.audit = payload.workload.audit;
+        state.run = payload.run;
+        state.selectedRequest = 0;
+        state.selectedAccess = null;
+        await loadRuns();
+        render();
+      } catch (error) {
+        alert(error.message);
+      } finally {
+        button.disabled = false;
+        button.textContent = "Create and Register";
+      }
+    }
+    function fmtBytes(value) {
+      if (!Number.isFinite(value)) return "0 B";
+      const units = ["B", "KiB", "MiB", "GiB", "TiB"];
+      let v = value, idx = 0;
+      while (v >= 1024 && idx < units.length - 1) { v /= 1024; idx++; }
+      return `${v.toFixed(idx ? 2 : 0)} ${units[idx]}`;
+    }
+    function metric(label, value) {
+      return `<div class="metric"><b>${value}</b><span>${label}</span></div>`;
+    }
+    function table(head, rows) {
+      return `<thead><tr>${head.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(x => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody>`;
+    }
+    function render() {
+      const ready = state.manifest && state.requests.length && state.trace.length;
+      document.getElementById("empty").hidden = ready;
+      document.getElementById("app").hidden = !ready;
+      document.getElementById("status").textContent = ready
+        ? (state.run ? `${state.manifest.workload_id} from run DB` : state.manifest.workload_id)
+        : "No workload loaded";
+      if (!ready) return;
+      const m = state.manifest;
+      const uniquePages = new Set(state.trace.map(row => row.page_id)).size;
+      const reusableSegments = state.requests.flatMap(req => req.segments || []).filter(seg => seg.cache_candidate).length;
+      const maxDistance = Math.max(0, ...state.trace.map(row => row.reuse_distance_pages || 0));
+      document.getElementById("summary").innerHTML = [
+        metric("Requests", m.num_requests ?? state.requests.length),
+        metric("Reusable Objects", m.num_objects ?? state.objects.length),
+        metric("Page Accesses", m.num_page_accesses ?? state.trace.length),
+        metric("Unique Pages", uniquePages),
+        metric("Page Size", `${m.page_tokens} tokens / ${fmtBytes(m.page_bytes)}`),
+        metric("Max Reuse Distance", `${maxDistance} pages`)
+      ].join("");
+      renderTiers();
+      renderReuseChart();
+      renderHeatmap();
+      renderPolicyOptions();
+      renderPolicy();
+      renderHotPages();
+      renderRequests();
+      renderBlockDetail();
+      renderPageHistory();
+    }
+    function renderTiers() {
+      const tiers = state.manifest.tiers || [];
+      document.getElementById("tiers").innerHTML = table(
+        ["Tier", "KV Fraction", "KV Bytes", "KV Pages"],
+        tiers.map(t => [`<span class="mono">${t.name}</span>`, t.kv_fraction, fmtBytes(t.kv_bytes), t.kv_pages])
+      );
+    }
+    function renderPolicyOptions() {
+      const select = document.getElementById("policySelect");
+      const results = state.audit?.achieved?.policy_results || {};
+      const names = Object.keys(results);
+      select.innerHTML = names.map(name => `<option value="${name}">${name}</option>`).join("");
+    }
+    function renderPolicy() {
+      const results = state.audit?.achieved?.policy_results || {};
+      const rows = Object.entries(results).map(([name, row]) => [
+        `<span class="mono">${name}</span>`,
+        `${((row.hit_rate || 0) * 100).toFixed(1)}%`,
+        row.misses ?? 0,
+        Object.entries(row.tier_hits || {}).map(([k, v]) => `${k}:${v}`).join(" ")
+      ]);
+      document.getElementById("policy").innerHTML = rows.length
+        ? table(["Policy", "Hit Rate", "Misses", "Tier Hits"], rows)
+        : table(["Policy", "Status"], [["-", "Run CLI export with simulation enabled"]]);
+    }
+    function renderHotPages() {
+      const counts = new Map();
+      const objectByPage = new Map();
+      for (const row of state.trace) {
+        counts.set(row.page_id, (counts.get(row.page_id) || 0) + 1);
+        if (row.object_id) objectByPage.set(row.page_id, row.object_id);
+      }
+      const rows = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([page, count]) => [
+        `<span class="mono">${page}</span>`, count, `<span class="mono">${objectByPage.get(page) || ""}</span>`
+      ]);
+      document.getElementById("hotPages").innerHTML = table(["Page", "Touches", "Object"], rows);
+    }
+    function renderRequests() {
+      const list = document.getElementById("requestList");
+      list.innerHTML = state.requests.map((req, idx) => {
+        const klass = idx === state.selectedRequest ? "request-row active" : "request-row";
+        const segments = (req.segments || []).filter(seg => seg.cache_candidate).length;
+        return `<button class="${klass}" data-idx="${idx}"><b class="mono">${req.request_id}</b><span>${req.prompt_tokens} tokens, ${segments} reusable spans</span></button>`;
+      }).join("");
+      list.querySelectorAll("button").forEach(button => button.addEventListener("click", () => {
+        state.selectedRequest = Number(button.dataset.idx);
+        renderRequests();
+        renderSegments();
+      }));
+      renderSegments();
+    }
+    function renderSegments() {
+      const req = state.requests[state.selectedRequest];
+      if (!req) return;
+      document.getElementById("segments").innerHTML = (req.segments || []).map(seg => {
+        const klass = seg.cache_candidate ? "segment reuse" : "segment unique";
+        return `<div class="${klass}">
+          <div><b class="mono">${seg.segment_id}</b> <span class="pill">${seg.kind}</span></div>
+          <div class="mono">${seg.object_id || "unique"} | tokens ${seg.token_start}-${seg.token_end} | pages ${(seg.page_ids || []).length}</div>
+          <p>${escapeHtml(seg.text || "")}</p>
+        </div>`;
+      }).join("");
+    }
+    function renderReuseChart() {
+      const canvas = document.getElementById("reuseCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const distances = state.trace.map(row => row.reuse_distance_pages).filter(v => Number.isFinite(v));
+      if (!distances.length) return;
+      const bins = 24;
+      const max = Math.max(1, ...distances);
+      const counts = new Array(bins).fill(0);
+      for (const d of distances) counts[Math.min(bins - 1, Math.floor((d / max) * bins))]++;
+      drawBars(ctx, counts, canvas.width, canvas.height, "#2457a6");
+    }
+    function renderHeatmap() {
+      const root = document.getElementById("blockHeatmap");
+      const pageRows = blockSummaries();
+      state.heatPages = pageRows;
+      if (!pageRows.length) {
+        root.innerHTML = `<div class="empty">No page accesses available.</div>`;
+        return;
+      }
+      const maxTouches = Math.max(1, ...pageRows.map(row => row.touches));
+      root.innerHTML = pageRows.map((row, idx) => {
+        const selected = state.selectedAccess?.page_id === row.page_id ? " selected" : "";
+        const label = `${row.page_id}: ${row.touches} touches, ${row.reuse_count} reuses`;
+        return `<button class="block-tile${selected}" data-page-idx="${idx}" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}" style="background:${tileColor(row.touches, maxTouches)}"></button>`;
+      }).join("");
+      root.querySelectorAll(".block-tile").forEach(tile => {
+        tile.addEventListener("click", () => selectBlock(Number(tile.dataset.pageIdx)));
+      });
+    }
+    function blockSummaries() {
+      const pages = new Map();
+      for (const access of state.trace) {
+        let row = pages.get(access.page_id);
+        if (!row) {
+          row = { page_id: access.page_id, touches: 0, reuse_count: 0, accesses: [], hot_access: access };
+          pages.set(access.page_id, row);
+        }
+        row.touches += 1;
+        if (!access.first_touch) row.reuse_count += 1;
+        row.accesses.push(access);
+        if (!access.first_touch) row.hot_access = access;
+      }
+      return [...pages.values()].sort((a, b) => {
+        if (b.touches !== a.touches) return b.touches - a.touches;
+        if (b.reuse_count !== a.reuse_count) return b.reuse_count - a.reuse_count;
+        return a.page_id.localeCompare(b.page_id);
+      });
+    }
+    function tileColor(touches, maxTouches) {
+      const t = Math.max(0, Math.min(1, touches / maxTouches));
+      const stops = [
+        [255, 245, 240],
+        [252, 187, 161],
+        [251, 106, 74],
+        [165, 15, 21]
+      ];
+      const scaled = t * (stops.length - 1);
+      const idx = Math.min(stops.length - 2, Math.floor(scaled));
+      const local = scaled - idx;
+      const rgb = stops[idx].map((value, channel) => Math.round(value + (stops[idx + 1][channel] - value) * local));
+      return `rgb(${rgb.join(",")})`;
+    }
+    function selectBlock(pageIndex) {
+      const page = state.heatPages[pageIndex];
+      if (!page) return;
+      state.selectedAccess = page.hot_access || page.accesses[0];
+      const reqIdx = state.requests.findIndex(req => req.request_id === state.selectedAccess.request_id);
+      if (reqIdx >= 0) state.selectedRequest = reqIdx;
+      renderHeatmap();
+      renderRequests();
+      renderBlockDetail();
+      renderPageHistory();
+    }
+    function renderBlockDetail() {
+      const root = document.getElementById("blockDetail");
+      const row = state.selectedAccess || state.trace[0];
+      if (!row) {
+        root.innerHTML = `<div class="empty">Click a heatmap block to inspect it.</div>`;
+        return;
+      }
+      const m = row.metadata || {};
+      const text = m.block_text || m.segment_text_excerpt || "";
+      const pageSummary = state.heatPages.find(page => page.page_id === row.page_id);
+      root.innerHTML = `
+        <div class="detail-grid">
+          ${detail("Page", `<span class="mono">${escapeHtml(row.page_id)}</span>`)}
+          ${detail("Touches", pageSummary?.touches ?? 1)}
+          ${detail("Reuse events", pageSummary?.reuse_count ?? 0)}
+          ${detail("Selected access", row.access_index)}
+          ${detail("Request", `<span class="mono">${escapeHtml(row.request_id)}</span>`)}
+          ${detail("Object", `<span class="mono">${escapeHtml(row.object_id || "unique")}</span>`)}
+          ${detail("Reuse blocks", row.reuse_distance_pages ?? "first touch")}
+          ${detail("Reuse requests", m.reuse_distance_requests ?? "first touch")}
+          ${detail("Intervening accesses", m.reuse_distance_accesses ?? "first touch")}
+          ${detail("Previous request", `<span class="mono">${escapeHtml(m.previous_request_id || "none")}</span>`)}
+          ${detail("Segment", `<span class="mono">${escapeHtml(row.segment_id)}</span>`)}
+          ${detail("Tokens", `${m.token_start ?? "?"}-${m.token_end ?? "?"}`)}
+        </div>
+        <pre>${escapeHtml(text)}</pre>
+      `;
+    }
+    function detail(label, value) {
+      return `<div class="detail"><span>${label}</span><b>${value}</b></div>`;
+    }
+    function renderPageHistory() {
+      const row = state.selectedAccess || state.trace[0];
+      if (!row) {
+        document.getElementById("pageHistory").innerHTML = table(["Page", "History"], [["-", "Click a block"]]);
+        return;
+      }
+      const rows = state.trace
+        .filter(item => item.page_id === row.page_id)
+        .slice(0, 16)
+        .map(item => [
+          item.access_index,
+          `<span class="mono">${escapeHtml(item.request_id)}</span>`,
+          item.metadata?.reuse_distance_requests ?? "first",
+          item.reuse_distance_pages ?? "first"
+        ]);
+      document.getElementById("pageHistory").innerHTML = table(["Access", "Request", "Req Dist", "Block Dist"], rows);
+    }
+    function drawBars(ctx, counts, width, height, color) {
+      const pad = 24;
+      const max = Math.max(1, ...counts);
+      ctx.strokeStyle = "#d7dee2";
+      ctx.beginPath();
+      ctx.moveTo(pad, pad);
+      ctx.lineTo(pad, height - pad);
+      ctx.lineTo(width - pad, height - pad);
+      ctx.stroke();
+      const barW = (width - pad * 2) / counts.length;
+      counts.forEach((count, idx) => {
+        const h = (height - pad * 2) * (count / max);
+        ctx.fillStyle = color;
+        ctx.fillRect(pad + idx * barW + 2, height - pad - h, Math.max(2, barW - 4), h);
+      });
+    }
+    function escapeHtml(text) {
+      return text.replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[ch]));
+    }
+  </script>
+</body>
+</html>

@@ -1,13 +1,12 @@
-# JSON Schema research documentation
+# JSON Schema Documentation
 
-1. [Project abstract](../README.md#abstract)
-2. [Architecture and guarantees](architecture.md)
-3. [Proposed generation profile](generation-profile.md)
-4. [Baseline coverage](coverage.md)
-5. [Illustrative examples](examples.md)
-6. [Evaluation and retained evidence](evaluation.md)
+- [JSON generation design](json_generation_design.md): target benchmarks,
+  composition restrictions, and compile-time SAT/SMT planning.
+- `JSON_features_to_support.docx`: schema feature scope.
+- `schema_benchmark_first_attempt_experiment.md`: evaluation protocol.
+- `cfg-json-attention-correlation.md` and `grammar_aware_compaction.md`: earlier
+  JSON research notes.
+- `vista_ssh_setup.md` and `runpod_idle_guard.md`: shared execution infrastructure.
 
-The [Word coverage report](JSON_features_to_support.docx) retains its original numbering and local website links. The Markdown coverage and examples are the portable GitHub reading path. All proposed support and guarantees are research targets, distinct from measured baseline behavior.
-
-7. [Extended feature inventory and complexity](feature-inventory.md)
-8. [Highlighted-feature examples and separating cases](feature-examples.md)
+Older KV-cache plans, papers and container setup notes are preserved under
+[archive/kv-cache/docs](../archive/kv-cache/docs/).

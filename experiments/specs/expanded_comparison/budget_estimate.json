@@ -1,0 +1,25 @@
+{
+  "source": "experiments/results/20261126_warm_gpu/full-8192.json",
+  "measured_tasks": 15,
+  "measured_repetitions": 3,
+  "measured_methods": 6,
+  "summed_request_seconds": 3010.0090634797234,
+  "projected_72_one_repetition_seconds": 4816.014501567557,
+  "projected_72_three_repetitions_seconds": 14448.043504702673,
+  "generation_limits": {
+    "document_tokens": 8192,
+    "hole_tokens": 1024,
+    "output_bytes": 32768,
+    "holes": 128,
+    "context_tokens": 32768
+  },
+  "caveat": "Linear planning extrapolation only; excludes model setup and assumes same task cost distribution. New tasks are larger/different, so runtime may exceed this. No GPU execution authorized/started by builder.",
+  "proposed_methods": [
+    "ours_local_masks",
+    "plain",
+    "xgrammar",
+    "xgrammar_any_order",
+    "llguidance",
+    "jsonformer"
+  ]
+}

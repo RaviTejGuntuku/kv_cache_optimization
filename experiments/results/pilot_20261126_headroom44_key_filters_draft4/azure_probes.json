@@ -1,0 +1,209 @@
+{
+  "schema_path": "experiments/specs/20261108__schema_stress_24/schemas/benchmark-stress-10.schema.json",
+  "schema_sha256": "803825703bb051f7766f46d3ceb78ada18f07ccbb3a60c404834b03c855d27f1",
+  "method": "Authored whole-schema instance reachability; scripted provider, no model inference",
+  "probes": [
+    {
+      "name": "object_route",
+      "instance": {
+        "modulesContent": {
+          "$edgeAgent": {
+            "properties.desired": {
+              "modules": {},
+              "runtime": {
+                "settings": {},
+                "type": "docker"
+              },
+              "schemaVersion": "",
+              "systemModules": {
+                "edgeAgent": {
+                  "settings": {
+                    "image": ""
+                  },
+                  "type": "docker"
+                },
+                "edgeHub": {
+                  "restartPolicy": "never",
+                  "settings": {
+                    "image": ""
+                  },
+                  "status": "running",
+                  "type": "docker"
+                }
+              }
+            }
+          },
+          "$edgeHub": {
+            "properties.desired": {
+              "routes": {
+                "route1": {
+                  "route": "FROM /* INTO $upstream",
+                  "priority": 3,
+                  "timeToLiveSecs": 1000
+                }
+              },
+              "schemaVersion": ""
+            }
+          }
+        }
+      },
+      "oracle_valid": true,
+      "result": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 28
+      }
+    },
+    {
+      "name": "string_route",
+      "instance": {
+        "modulesContent": {
+          "$edgeAgent": {
+            "properties.desired": {
+              "modules": {},
+              "runtime": {
+                "settings": {},
+                "type": "docker"
+              },
+              "schemaVersion": "",
+              "systemModules": {
+                "edgeAgent": {
+                  "settings": {
+                    "image": ""
+                  },
+                  "type": "docker"
+                },
+                "edgeHub": {
+                  "restartPolicy": "never",
+                  "settings": {
+                    "image": ""
+                  },
+                  "status": "running",
+                  "type": "docker"
+                }
+              }
+            }
+          },
+          "$edgeHub": {
+            "properties.desired": {
+              "routes": {
+                "route1": "FROM /* INTO $upstream"
+              },
+              "schemaVersion": ""
+            }
+          }
+        }
+      },
+      "oracle_valid": true,
+      "result": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 24
+      }
+    },
+    {
+      "name": "bad_priority",
+      "instance": {
+        "modulesContent": {
+          "$edgeAgent": {
+            "properties.desired": {
+              "modules": {},
+              "runtime": {
+                "settings": {},
+                "type": "docker"
+              },
+              "schemaVersion": "",
+              "systemModules": {
+                "edgeAgent": {
+                  "settings": {
+                    "image": ""
+                  },
+                  "type": "docker"
+                },
+                "edgeHub": {
+                  "restartPolicy": "never",
+                  "settings": {
+                    "image": ""
+                  },
+                  "status": "running",
+                  "type": "docker"
+                }
+              }
+            }
+          },
+          "$edgeHub": {
+            "properties.desired": {
+              "routes": {
+                "route1": {
+                  "route": "x",
+                  "priority": 10
+                }
+              },
+              "schemaVersion": ""
+            }
+          }
+        }
+      },
+      "oracle_valid": false,
+      "result": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_BACKEND_ERROR",
+        "holes": 19
+      }
+    },
+    {
+      "name": "fractional_priority",
+      "instance": {
+        "modulesContent": {
+          "$edgeAgent": {
+            "properties.desired": {
+              "modules": {},
+              "runtime": {
+                "settings": {},
+                "type": "docker"
+              },
+              "schemaVersion": "",
+              "systemModules": {
+                "edgeAgent": {
+                  "settings": {
+                    "image": ""
+                  },
+                  "type": "docker"
+                },
+                "edgeHub": {
+                  "restartPolicy": "never",
+                  "settings": {
+                    "image": ""
+                  },
+                  "status": "running",
+                  "type": "docker"
+                }
+              }
+            }
+          },
+          "$edgeHub": {
+            "properties.desired": {
+              "routes": {
+                "route1": {
+                  "route": "x",
+                  "priority": 1.5
+                }
+              },
+              "schemaVersion": ""
+            }
+          }
+        }
+      },
+      "oracle_valid": false,
+      "result": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_BACKEND_ERROR",
+        "holes": 19
+      }
+    }
+  ]
+}

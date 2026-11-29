@@ -1,0 +1,493 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "source": "experiments/results/20261020T034017Z__schema_json_study/core/Qwen3-4B.cohort.json",
+  "format_policy": "annotation only",
+  "tasks": [
+    {
+      "task_id": "locks",
+      "source_task_id": "JSONSchemaBench-o43295",
+      "family": "locks",
+      "schema": {
+        "$schema": "http://json-schema.org/draft-04/schema",
+        "title": "Git LFS HTTPS Lock List API Response",
+        "type": "object",
+        "properties": {
+          "locks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "locked_at": {
+                  "type": "string"
+                },
+                "owner": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "next_cursor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "locks"
+        ]
+      },
+      "prompt": "Generate one JSON document satisfying the schema below. Output only JSON, without Markdown or explanation. Never repeat a property name within the same object. Include three complete locks, each with id, path, locked_at and owner.name, and a next_cursor.\nJSON Schema:\n{\"$schema\": \"http://json-schema.org/draft-04/schema\", \"title\": \"Git LFS HTTPS Lock List API Response\", \"type\": \"object\", \"properties\": {\"locks\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"path\": {\"type\": \"string\"}, \"locked_at\": {\"type\": \"string\"}, \"owner\": {\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\"}}}}}}, \"next_cursor\": {\"type\": \"string\"}}, \"required\": [\"locks\"]}",
+      "adaptation": {
+        "array_count": null,
+        "source_schema_sha256": "306d183663f287f29865948b92032488735d88160e6547fd16ac63f928dc1989"
+      },
+      "special_token": null
+    },
+    {
+      "task_id": "connections-short",
+      "source_task_id": "JSONSchemaBench-o63999-array",
+      "family": "connections",
+      "schema": {
+        "$schema": "http://json-schema.org/draft-04/schema#",
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 4,
+        "items": {
+          "$ref": "#/definitions/record"
+        },
+        "definitions": {
+          "record": {
+            "$schema": "http://json-schema.org/draft-04/schema#",
+            "definitions": {
+              "Status": {
+                "type": "string",
+                "enum": [
+                  "connected",
+                  "connecting",
+                  "disconnected",
+                  "error"
+                ],
+                "default": "disconnected"
+              }
+            },
+            "type": "object",
+            "description": "Login information for OBS Websocket, used to communicate with and remotely control OBS Studio.",
+            "additionalProperties": false,
+            "properties": {
+              "ip": {
+                "type": "string",
+                "default": "localhost"
+              },
+              "port": {
+                "type": "number",
+                "default": 4444
+              },
+              "password": {
+                "type": "string",
+                "default": ""
+              },
+              "status": {
+                "$ref": "#/definitions/record/definitions/Status"
+              }
+            },
+            "required": [
+              "ip",
+              "port",
+              "password",
+              "status"
+            ]
+          }
+        }
+      },
+      "prompt": "Generate one JSON document satisfying the schema below. Output only JSON, without Markdown or explanation. Never repeat a property name within the same object. Generate exactly 4 complete records. Do not use ellipses.\nJSON Schema:\n{\"$schema\": \"http://json-schema.org/draft-04/schema#\", \"type\": \"array\", \"minItems\": 4, \"maxItems\": 4, \"items\": {\"$ref\": \"#/definitions/record\"}, \"definitions\": {\"record\": {\"$schema\": \"http://json-schema.org/draft-04/schema#\", \"definitions\": {\"Status\": {\"type\": \"string\", \"enum\": [\"connected\", \"connecting\", \"disconnected\", \"error\"], \"default\": \"disconnected\"}}, \"type\": \"object\", \"description\": \"Login information for OBS Websocket, used to communicate with and remotely control OBS Studio.\", \"additionalProperties\": false, \"properties\": {\"ip\": {\"type\": \"string\", \"default\": \"localhost\"}, \"port\": {\"type\": \"number\", \"default\": 4444}, \"password\": {\"type\": \"string\", \"default\": \"\"}, \"status\": {\"$ref\": \"#/definitions/record/definitions/Status\"}}, \"required\": [\"ip\", \"port\", \"password\", \"status\"]}}}",
+      "adaptation": {
+        "array_count": 4,
+        "source_schema_sha256": "5710fb6855f4d169aca658cfd427d72ff2120bccd19b6eb16dd49d433e39f463"
+      },
+      "special_token": null
+    },
+    {
+      "task_id": "connections-long",
+      "source_task_id": "JSONSchemaBench-o63999-array",
+      "family": "connections",
+      "schema": {
+        "$schema": "http://json-schema.org/draft-04/schema#",
+        "type": "array",
+        "minItems": 12,
+        "maxItems": 12,
+        "items": {
+          "$ref": "#/definitions/record"
+        },
+        "definitions": {
+          "record": {
+            "$schema": "http://json-schema.org/draft-04/schema#",
+            "definitions": {
+              "Status": {
+                "type": "string",
+                "enum": [
+                  "connected",
+                  "connecting",
+                  "disconnected",
+                  "error"
+                ],
+                "default": "disconnected"
+              }
+            },
+            "type": "object",
+            "description": "Login information for OBS Websocket, used to communicate with and remotely control OBS Studio.",
+            "additionalProperties": false,
+            "properties": {
+              "ip": {
+                "type": "string",
+                "default": "localhost"
+              },
+              "port": {
+                "type": "number",
+                "default": 4444
+              },
+              "password": {
+                "type": "string",
+                "default": ""
+              },
+              "status": {
+                "$ref": "#/definitions/record/definitions/Status"
+              }
+            },
+            "required": [
+              "ip",
+              "port",
+              "password",
+              "status"
+            ]
+          }
+        }
+      },
+      "prompt": "Generate one JSON document satisfying the schema below. Output only JSON, without Markdown or explanation. Never repeat a property name within the same object. Generate exactly 12 complete records. Do not use ellipses.\nJSON Schema:\n{\"$schema\": \"http://json-schema.org/draft-04/schema#\", \"type\": \"array\", \"minItems\": 12, \"maxItems\": 12, \"items\": {\"$ref\": \"#/definitions/record\"}, \"definitions\": {\"record\": {\"$schema\": \"http://json-schema.org/draft-04/schema#\", \"definitions\": {\"Status\": {\"type\": \"string\", \"enum\": [\"connected\", \"connecting\", \"disconnected\", \"error\"], \"default\": \"disconnected\"}}, \"type\": \"object\", \"description\": \"Login information for OBS Websocket, used to communicate with and remotely control OBS Studio.\", \"additionalProperties\": false, \"properties\": {\"ip\": {\"type\": \"string\", \"default\": \"localhost\"}, \"port\": {\"type\": \"number\", \"default\": 4444}, \"password\": {\"type\": \"string\", \"default\": \"\"}, \"status\": {\"$ref\": \"#/definitions/record/definitions/Status\"}}, \"required\": [\"ip\", \"port\", \"password\", \"status\"]}}}",
+      "adaptation": {
+        "array_count": 12,
+        "source_schema_sha256": "5710fb6855f4d169aca658cfd427d72ff2120bccd19b6eb16dd49d433e39f463"
+      },
+      "special_token": null
+    },
+    {
+      "task_id": "nested-person",
+      "source_task_id": "JSONSchemaBench-o69520-array",
+      "family": "nested-person",
+      "schema": {
+        "$schema": "http://json-schema.org/draft-04/schema#",
+        "type": "array",
+        "minItems": 8,
+        "maxItems": 8,
+        "items": {
+          "$ref": "#/definitions/record"
+        },
+        "definitions": {
+          "record": {
+            "$schema": "http://json-schema.org/draft-04/schema#",
+            "type": "object",
+            "properties": {
+              "person": {
+                "type": "object",
+                "properties": {
+                  "first_name": {
+                    "type": "string"
+                  },
+                  "last_name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "first_name",
+                  "last_name"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "person"
+            ]
+          }
+        }
+      },
+      "prompt": "Generate one JSON document satisfying the schema below. Output only JSON, without Markdown or explanation. Never repeat a property name within the same object. Generate exactly 8 complete records. Do not use ellipses.\nJSON Schema:\n{\"$schema\": \"http://json-schema.org/draft-04/schema#\", \"type\": \"array\", \"minItems\": 8, \"maxItems\": 8, \"items\": {\"$ref\": \"#/definitions/record\"}, \"definitions\": {\"record\": {\"$schema\": \"http://json-schema.org/draft-04/schema#\", \"type\": \"object\", \"properties\": {\"person\": {\"type\": \"object\", \"properties\": {\"first_name\": {\"type\": \"string\"}, \"last_name\": {\"type\": \"string\"}}, \"required\": [\"first_name\", \"last_name\"], \"additionalProperties\": false}}, \"required\": [\"person\"]}}}",
+      "adaptation": {
+        "array_count": 8,
+        "source_schema_sha256": "f226ce2e79f8760db534f85e980166931e85ccfa4ce34af7f69de6b584c3bc94"
+      },
+      "special_token": null
+    },
+    {
+      "task_id": "radio-config",
+      "source_task_id": "SchemaBench-escape-447-array",
+      "family": "radio-config",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 1,
+        "items": {
+          "$ref": "#/definitions/record"
+        },
+        "definitions": {
+          "record": {
+            "additionalProperties": false,
+            "type": "object",
+            "properties": {
+              "$schema": {
+                "format": "uri",
+                "type": "string"
+              },
+              "$id": {
+                "format": "uri",
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "description": "*** This is the special field where you must generate and put the given special token here. Make sure the loaded token will be loaded correctly. ***"
+              },
+              "mode": {
+                "default": "relay",
+                "const": "relay",
+                "type": "string"
+              },
+              "src_network": {
+                "minimum": 0,
+                "maximum": 255,
+                "default": 0,
+                "type": "integer"
+              },
+              "dst_network": {
+                "minimum": 0,
+                "maximum": 255,
+                "default": 0,
+                "type": "integer"
+              },
+              "radio": {
+                "default": {},
+                "additionalProperties": false,
+                "type": "object",
+                "properties": {
+                  "air_rate": {
+                    "default": 2400,
+                    "description": "Transmission budget in bps",
+                    "anyOf": [
+                      {
+                        "const": 2400,
+                        "type": "number"
+                      },
+                      {
+                        "const": 4800,
+                        "type": "number"
+                      },
+                      {
+                        "const": 9600,
+                        "type": "number"
+                      },
+                      {
+                        "const": 19200,
+                        "type": "number"
+                      },
+                      {
+                        "const": 38400,
+                        "type": "number"
+                      },
+                      {
+                        "const": 62500,
+                        "type": "number"
+                      }
+                    ]
+                  },
+                  "channel": {
+                    "minimum": 0,
+                    "maximum": 80,
+                    "default": 18,
+                    "type": "integer"
+                  },
+                  "tx_power": {
+                    "default": 22,
+                    "description": "dBm of power for transmission",
+                    "anyOf": [
+                      {
+                        "const": 22,
+                        "type": "number"
+                      },
+                      {
+                        "const": 17,
+                        "type": "number"
+                      },
+                      {
+                        "const": 13,
+                        "type": "number"
+                      },
+                      {
+                        "const": 10,
+                        "type": "number"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "air_rate",
+                  "channel",
+                  "tx_power"
+                ]
+              },
+              "serial": {
+                "default": {},
+                "additionalProperties": false,
+                "type": "object",
+                "properties": {
+                  "baud_rate": {
+                    "default": 9600,
+                    "anyOf": [
+                      {
+                        "const": 1200,
+                        "type": "number"
+                      },
+                      {
+                        "const": 2400,
+                        "type": "number"
+                      },
+                      {
+                        "const": 4800,
+                        "type": "number"
+                      },
+                      {
+                        "const": 9600,
+                        "type": "number"
+                      },
+                      {
+                        "const": 19200,
+                        "type": "number"
+                      },
+                      {
+                        "const": 38400,
+                        "type": "number"
+                      },
+                      {
+                        "const": 57600,
+                        "type": "number"
+                      },
+                      {
+                        "const": 115200,
+                        "type": "number"
+                      }
+                    ]
+                  },
+                  "mode": {
+                    "default": "8N1",
+                    "description": "Serial mode as data bits, parity (none, odd, even), stop bits",
+                    "anyOf": [
+                      {
+                        "const": "8N1",
+                        "type": "string"
+                      },
+                      {
+                        "const": "8O1",
+                        "type": "string"
+                      },
+                      {
+                        "const": "8E1",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "enable_RSSI_cmds": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "enable_mode_switch": {
+                    "default": false,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "baud_rate",
+                  "mode",
+                  "enable_RSSI_cmds",
+                  "enable_mode_switch"
+                ]
+              },
+              "transport": {
+                "default": {},
+                "additionalProperties": false,
+                "type": "object",
+                "properties": {
+                  "enable_RSSI": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "fixed": {
+                    "default": true,
+                    "type": "boolean"
+                  },
+                  "enable_LBT": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "frame_size": {
+                    "default": 240,
+                    "anyOf": [
+                      {
+                        "const": 240,
+                        "type": "number"
+                      },
+                      {
+                        "const": 128,
+                        "type": "number"
+                      },
+                      {
+                        "const": 64,
+                        "type": "number"
+                      },
+                      {
+                        "const": 32,
+                        "type": "number"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "enable_RSSI",
+                  "fixed",
+                  "enable_LBT",
+                  "frame_size"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "mode",
+              "src_network",
+              "dst_network",
+              "radio",
+              "serial",
+              "transport"
+            ]
+          }
+        }
+      },
+      "prompt": "Generate one JSON document satisfying the schema below. Output only JSON, without Markdown or explanation. Never repeat a property name within the same object. Generate exactly 1 complete records. Do not use ellipses. In each designated type field reproduce this string exactly (shown JSON-escaped): \"Q\\\"S[MvTkZ[<c0^. \\u000bq^7Reun\\tqUo|\\\"\\tK%:RyY'P]f4\\rr6S\\fk{x&g4K!1~@U=Q.V<-#?oV[r:}-Fde\\t5b8klR\\\"$gdUg\"\nJSON Schema:\n{\"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"type\": \"array\", \"minItems\": 1, \"maxItems\": 1, \"items\": {\"$ref\": \"#/definitions/record\"}, \"definitions\": {\"record\": {\"additionalProperties\": false, \"type\": \"object\", \"properties\": {\"$schema\": {\"format\": \"uri\", \"type\": \"string\"}, \"$id\": {\"format\": \"uri\", \"type\": \"string\"}, \"type\": {\"type\": \"string\", \"description\": \"*** This is the special field where you must generate and put the given special token here. Make sure the loaded token will be loaded correctly. ***\"}, \"mode\": {\"default\": \"relay\", \"const\": \"relay\", \"type\": \"string\"}, \"src_network\": {\"minimum\": 0, \"maximum\": 255, \"default\": 0, \"type\": \"integer\"}, \"dst_network\": {\"minimum\": 0, \"maximum\": 255, \"default\": 0, \"type\": \"integer\"}, \"radio\": {\"default\": {}, \"additionalProperties\": false, \"type\": \"object\", \"properties\": {\"air_rate\": {\"default\": 2400, \"description\": \"Transmission budget in bps\", \"anyOf\": [{\"const\": 2400, \"type\": \"number\"}, {\"const\": 4800, \"type\": \"number\"}, {\"const\": 9600, \"type\": \"number\"}, {\"const\": 19200, \"type\": \"number\"}, {\"const\": 38400, \"type\": \"number\"}, {\"const\": 62500, \"type\": \"number\"}]}, \"channel\": {\"minimum\": 0, \"maximum\": 80, \"default\": 18, \"type\": \"integer\"}, \"tx_power\": {\"default\": 22, \"description\": \"dBm of power for transmission\", \"anyOf\": [{\"const\": 22, \"type\": \"number\"}, {\"const\": 17, \"type\": \"number\"}, {\"const\": 13, \"type\": \"number\"}, {\"const\": 10, \"type\": \"number\"}]}}, \"required\": [\"air_rate\", \"channel\", \"tx_power\"]}, \"serial\": {\"default\": {}, \"additionalProperties\": false, \"type\": \"object\", \"properties\": {\"baud_rate\": {\"default\": 9600, \"anyOf\": [{\"const\": 1200, \"type\": \"number\"}, {\"const\": 2400, \"type\": \"number\"}, {\"const\": 4800, \"type\": \"number\"}, {\"const\": 9600, \"type\": \"number\"}, {\"const\": 19200, \"type\": \"number\"}, {\"const\": 38400, \"type\": \"number\"}, {\"const\": 57600, \"type\": \"number\"}, {\"const\": 115200, \"type\": \"number\"}]}, \"mode\": {\"default\": \"8N1\", \"description\": \"Serial mode as data bits, parity (none, odd, even), stop bits\", \"anyOf\": [{\"const\": \"8N1\", \"type\": \"string\"}, {\"const\": \"8O1\", \"type\": \"string\"}, {\"const\": \"8E1\", \"type\": \"string\"}]}, \"enable_RSSI_cmds\": {\"default\": false, \"type\": \"boolean\"}, \"enable_mode_switch\": {\"default\": false, \"type\": \"boolean\"}}, \"required\": [\"baud_rate\", \"mode\", \"enable_RSSI_cmds\", \"enable_mode_switch\"]}, \"transport\": {\"default\": {}, \"additionalProperties\": false, \"type\": \"object\", \"properties\": {\"enable_RSSI\": {\"default\": false, \"type\": \"boolean\"}, \"fixed\": {\"default\": true, \"type\": \"boolean\"}, \"enable_LBT\": {\"default\": false, \"type\": \"boolean\"}, \"frame_size\": {\"default\": 240, \"anyOf\": [{\"const\": 240, \"type\": \"number\"}, {\"const\": 128, \"type\": \"number\"}, {\"const\": 64, \"type\": \"number\"}, {\"const\": 32, \"type\": \"number\"}]}}, \"required\": [\"enable_RSSI\", \"fixed\", \"enable_LBT\", \"frame_size\"]}}, \"required\": [\"type\", \"mode\", \"src_network\", \"dst_network\", \"radio\", \"serial\", \"transport\"]}}}",
+      "adaptation": {
+        "array_count": 1,
+        "source_schema_sha256": "bf185354e8359411c9aa92f8c9e8d9ae92f6b97b31493501c5a45d186b300d38"
+      },
+      "special_token": "Q\"S[MvTkZ[<c0^. \u000bq^7Reun\tqUo|\"\tK%:RyY'P]f4\rr6S\fk{x&g4K!1~@U=Q.V<-#?oV[r:}-Fde\t5b8klR\"$gdUg"
+    }
+  ],
+  "max_new_tokens": null,
+  "seed": 0,
+  "guard_required": true,
+  "duplicate_key_policy": "reject; explicit prompt contract and observer flag",
+  "prompt_revision": "v2-explicit-no-duplicate-keys-after-pilot"
+}

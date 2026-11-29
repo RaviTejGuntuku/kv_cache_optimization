@@ -1,0 +1,25 @@
+127.0.0.1 - - [26/Nov/2026 07:12:31] "POST /api/compile HTTP/1.1" 200 -
+----------------------------------------------------------------------
+Ran 21 tests in 10.049s
+
+OK
+WAIT for frozen v17 comparison and backend
+START v18 original open-object tasks; unchanged v17 mask backend
+START T02 prefix
+HOLE T02 prefix /apogee_m VALUE 2048
+HOLE T02 prefix /wing_loading_kgm2 PRESENCE 2030
+HOLE T02 prefix /wing_loading_kgm2 VALUE 2028
+HOLE T02 prefix /lift_ratio PRESENCE 2010
+HOLE T02 prefix /lift_ratio VALUE 2008
+HOLE T02 prefix /thermals_encountered_count PRESENCE 1990
+HOLE T02 prefix /thermals_encountered_count VALUE 1988
+DONE T02 prefix error not_scored: task-specific rubrics required; reference equality is not semantic accuracy
+START T07 prefix
+HOLE T07 prefix /spores_observed CHOICE 2048
+HOLE T07 prefix /spore_count_estimate VALUE 2046
+HOLE T07 prefix /spore_print_richness PRESENCE 2025
+HOLE T07 prefix /spore_print_richness VALUE 2023
+HOLE T07 prefix /odor_descriptor PRESENCE 2018
+HOLE T07 prefix  CHOICE 2016
+DONE T07 prefix success {'rubric': 'grounding policy: source omits the required numeric count; explicit abstention expected', 'passed': False}
+DONE v18 open-key pilot

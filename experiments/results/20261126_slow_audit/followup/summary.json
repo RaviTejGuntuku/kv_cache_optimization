@@ -1,0 +1,111 @@
+{
+  "scope": "Five previously unstarted unchanged-source rechecks, sequential compiler execution. No automatic timeout. Observed RSS is sampled, not an exact process high-water mark.",
+  "rows": [
+    {
+      "benchmark": "SchemaBench-Complex-subset",
+      "id": "BSI-Bund_secvisogram_metadataSchema.json",
+      "source": "1gOJ5pDICXn-PKl7_dob5mZoJZpnElDCf",
+      "schema_sha256": "eb005bb1a9765d55e35c716224eb30fbd432186b2e1d1f14c998d5178308a9e9",
+      "has_operators": "False",
+      "nested_syntax": "False",
+      "nested_screen": "False",
+      "nested_without_singletons": "False",
+      "interaction_screen": "False",
+      "interaction_without_singletons": "False",
+      "sibling_operators": "False",
+      "conditionals_or_not": "False",
+      "unresolved_reference": "False",
+      "recursive_reference": "False",
+      "compiler_sha256": "aa9b16fac14cf5252da724da831bd8099ca5594e9da267dc55496b1776a43de1",
+      "elapsed_seconds": 14.119687500002328,
+      "result": {
+        "status": "compiled"
+      },
+      "exit_code": 0,
+      "raw_bytes": 22446138,
+      "raw_sha256": "748d18b5983b7d2eda0da338e073bae647c0825b7731e3c33885cc3dd7866524",
+      "max_observed_rss_kib": null
+    },
+    {
+      "benchmark": "JSONSchemaBench-test",
+      "id": "Github_ultra/o21137",
+      "schema_sha256": "99068611a68b3e06c29554db8136874f6e8702d1880f176ad2677b087ddd0f29",
+      "compiler_sha256": "aa9b16fac14cf5252da724da831bd8099ca5594e9da267dc55496b1776a43de1",
+      "elapsed_seconds": 649.0555469989777,
+      "result": {
+        "status": "unresolved",
+        "exit_code": -15,
+        "note": "Manually interrupted after repeated regular-language hotspot observation; not a compiler rejection"
+      },
+      "exit_code": -15,
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "max_observed_rss_kib": 1243312,
+      "manual_observation": "Manually interrupted after approximately eleven minutes with no result and repeated regular-language/hash/closure profile. RSS was oscillatory, not a memory-limit rejection. Stopped to obtain nonduplicate whole-schema evidence; source remains unresolved."
+    },
+    {
+      "benchmark": "JSONSchemaBench-test",
+      "id": "Kubernetes/kb_1161_Normalized",
+      "source": "/Users/tejguntuku/.cache/huggingface/hub/datasets--epfl-dlab--JSONSchemaBench/snapshots/5bd0f4640badc6f3f02df796421d21cb0ca0b141/Kubernetes/test-00000-of-00001.parquet",
+      "schema_sha256": "5abd09ad5d76f3db10109f120c76462d570ee6fe8af21dd0d2784486defb1d81",
+      "has_operators": "True",
+      "nested_syntax": "False",
+      "nested_screen": "False",
+      "nested_without_singletons": "False",
+      "interaction_screen": "False",
+      "interaction_without_singletons": "False",
+      "sibling_operators": "False",
+      "conditionals_or_not": "False",
+      "unresolved_reference": "False",
+      "recursive_reference": "True",
+      "compiler_sha256": "aa9b16fac14cf5252da724da831bd8099ca5594e9da267dc55496b1776a43de1",
+      "elapsed_seconds": 25.362114165967796,
+      "result": {
+        "status": "compiled"
+      },
+      "exit_code": 0,
+      "raw_bytes": 185357247,
+      "raw_sha256": "5cd47019e05f109fc2f4f1136c0b794c42662ed67ae91c6f8ed9e09ee7559cd5",
+      "max_observed_rss_kib": 422528
+    },
+    {
+      "benchmark": "JSONSchemaBench-test",
+      "id": "JsonSchemaStore/cloudformation",
+      "source": "/Users/tejguntuku/.cache/huggingface/hub/datasets--epfl-dlab--JSONSchemaBench/snapshots/5bd0f4640badc6f3f02df796421d21cb0ca0b141/JsonSchemaStore/test-00000-of-00001.parquet",
+      "schema_sha256": "9a1a8dca2954a5a7aecdf0ff7b1516d64ccabac4efcb61dacb2fcf4730261cf4",
+      "has_operators": "True",
+      "nested_syntax": "False",
+      "nested_screen": "True",
+      "nested_without_singletons": "True",
+      "interaction_screen": "False",
+      "interaction_without_singletons": "False",
+      "sibling_operators": "False",
+      "conditionals_or_not": "False",
+      "unresolved_reference": "False",
+      "recursive_reference": "True",
+      "compiler_sha256": "aa9b16fac14cf5252da724da831bd8099ca5594e9da267dc55496b1776a43de1",
+      "elapsed_seconds": 346.2209110419499,
+      "result": {
+        "status": "unresolved",
+        "exit_code": -15,
+        "note": "Process externally stopped; no rejection or unsatisfiability conclusion"
+      },
+      "exit_code": -15,
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "max_observed_rss_kib": 743984,
+      "manual_observation": "Manually stopped at the implementation checkpoint after approximately six minutes and two repeated regular-language/hash profiles, with stable sub-GB RSS. No memory-limit or automatic timeout policy was applied; whole-schema compilation remains unresolved. Repeated string-domain preparation is a next optimization hypothesis, not a measured fix."
+    },
+    {
+      "benchmark": "JSONSchemaBench-test",
+      "id": "Github_ultra/o21135",
+      "schema_sha256": "140190266f434e25edb17bea0c976ce9cf3b07c7b0316815d8ceefbc9a925f1a",
+      "result": {
+        "status": "deferred"
+      },
+      "elapsed_seconds": null,
+      "max_observed_rss_kib": null,
+      "manual_observation": "Deferred without a compiler attempt because it repeats the same bounded word-count regex bottleneck as unresolved o21137; no rejection or unsatisfiability claim."
+    }
+  ]
+}

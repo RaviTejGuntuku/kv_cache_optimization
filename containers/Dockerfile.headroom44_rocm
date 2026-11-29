@@ -1,0 +1,15 @@
+# User builds/publishes this image; agents do not publish container images.
+# AMD's documented ROCm 7.0.2 / PyTorch 2.8 image supports gfx950.
+ARG BASE_IMAGE=rocm/pytorch:rocm7.0.2_ubuntu24.04_py3.12_pytorch_release_2.8.0
+FROM ${BASE_IMAGE}
+COPY experiments/specs/structured_generation_headroom/requirements-smoke.txt /tmp/headroom-requirements.txt
+RUN python -c 'import importlib.metadata as m;print("torch=="+m.version("torch"))' > /tmp/torch-constraint.txt \
+ && python -m pip install --no-cache-dir -r /tmp/headroom-requirements.txt -c /tmp/torch-constraint.txt \
+ && python -m pip check
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=8 \
+ HF_HOME=/experiment/data/hf_home HF_HUB_CACHE=/experiment/data/hf_home/hub \
+ HF_HUB_DISABLE_XET=1 PYTHONPATH=/experiment/src HOME=/experiment/data \
+ TORCHINDUCTOR_CACHE_DIR=/experiment/data/inductor TRITON_CACHE_DIR=/experiment/data/triton
+WORKDIR /experiment/src
+ENTRYPOINT ["python"]
+CMD ["-m", "benchmarking.grammar_headroom.national_compute.smoke"]

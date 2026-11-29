@@ -1,0 +1,155 @@
+{
+  "baseline_batch_timing_audit": {
+    "cohorts_with_shared_prefill": 4,
+    "cohorts_with_shared_ttft": 4,
+    "examples": [
+      {
+        "cohort_request_ids": [
+          "group_00__req_00",
+          "group_03__req_00",
+          "group_04__req_00",
+          "group_08__req_00"
+        ],
+        "prefill_values_ms": [
+          293.93596621230245,
+          293.93596621230245,
+          293.93596621230245,
+          293.93596621230245
+        ],
+        "ttft_values_ms": [
+          542.6123142242432,
+          542.6123142242432,
+          542.6123142242432,
+          542.6123142242432
+        ]
+      },
+      {
+        "cohort_request_ids": [
+          "group_02__req_00",
+          "group_06__req_00",
+          "group_10__req_00",
+          "group_01__req_00"
+        ],
+        "prefill_values_ms": [
+          201.6642987728119,
+          201.6642987728119,
+          201.6642987728119,
+          201.6642987728119
+        ],
+        "ttft_values_ms": [
+          256.6130757331848,
+          256.6130757331848,
+          256.6130757331848,
+          256.6130757331848
+        ]
+      },
+      {
+        "cohort_request_ids": [
+          "group_09__req_00",
+          "group_16__req_00",
+          "group_11__req_00",
+          "group_18__req_00"
+        ],
+        "prefill_values_ms": [
+          190.52582327276468,
+          190.52582327276468,
+          190.52582327276468,
+          190.52582327276468
+        ],
+        "ttft_values_ms": [
+          244.04054880142212,
+          244.04054880142212,
+          244.04054880142212,
+          244.04054880142212
+        ]
+      }
+    ],
+    "has_batch_shared_prefill": true,
+    "has_batch_shared_ttft": true,
+    "multi_request_cohorts": 4
+  },
+  "case_root": "studies/results/oracle0_headroom_remote_sync/oracle0_headroom_hbm030_conc4_20260701T200714Z/prefix_sharegpt_vllm_apc",
+  "concurrency": 4,
+  "mean_baseline_cached_tokens": 0.0,
+  "mean_oracle_cached_tokens": 3639.0,
+  "mean_prefill_gap_ms": 196.7009458458051,
+  "mean_prompt_tokens": 3690.0,
+  "mean_reusable_tokens": 3645.75,
+  "mean_ttft_gap_ms": 276.2236148118973,
+  "negative_prefill_gap_rows": 0,
+  "negative_ttft_gap_rows": 0,
+  "oracle_batch_timing_audit": {
+    "cohorts_with_shared_prefill": 4,
+    "cohorts_with_shared_ttft": 4,
+    "examples": [
+      {
+        "cohort_request_ids": [
+          "group_00__req_00",
+          "group_03__req_00",
+          "group_04__req_00",
+          "group_08__req_00"
+        ],
+        "prefill_values_ms": [
+          23.43772305175662,
+          23.43772305175662,
+          23.43772305175662,
+          23.43772305175662
+        ],
+        "ttft_values_ms": [
+          52.642226219177246,
+          52.642226219177246,
+          52.642226219177246,
+          52.642226219177246
+        ]
+      },
+      {
+        "cohort_request_ids": [
+          "group_02__req_00",
+          "group_06__req_00",
+          "group_10__req_00",
+          "group_01__req_00"
+        ],
+        "prefill_values_ms": [
+          19.30131856352091,
+          19.30131856352091,
+          19.30131856352091,
+          19.30131856352091
+        ],
+        "ttft_values_ms": [
+          40.687382221221924,
+          40.687382221221924,
+          40.687382221221924,
+          40.687382221221924
+        ]
+      },
+      {
+        "cohort_request_ids": [
+          "group_09__req_00",
+          "group_16__req_00",
+          "group_11__req_00",
+          "group_18__req_00"
+        ],
+        "prefill_values_ms": [
+          12.842975556850433,
+          12.842975556850433,
+          12.842975556850433,
+          12.842975556850433
+        ],
+        "ttft_values_ms": [
+          34.37304496765137,
+          34.37304496765137,
+          34.37304496765137,
+          34.37304496765137
+        ]
+      }
+    ],
+    "has_batch_shared_prefill": true,
+    "has_batch_shared_ttft": true,
+    "multi_request_cohorts": 4
+  },
+  "paired_request_count": 16,
+  "system": "vllm_apc",
+  "valid_for_request_level_headroom": true,
+  "validity_errors": [],
+  "validity_warnings": []
+}

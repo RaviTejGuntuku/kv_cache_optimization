@@ -1,0 +1,56 @@
+{
+  "arrival_rate_rps": 8.0,
+  "concurrency": 8,
+  "metadata": {
+    "active_working_set_pages": 288,
+    "admission_constraint": "active working set must fit within 384 HBM pages",
+    "arrival_pattern": "steady",
+    "burst_size": 1,
+    "experiment_role": "online_queue_prefetch_opportunity",
+    "pressure_target": "hbm"
+  },
+  "model": {
+    "dtype_bytes": 2,
+    "head_dim": 128,
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.2",
+    "num_kv_heads": 8,
+    "num_layers": 32
+  },
+  "num_objects": 32,
+  "num_page_accesses": 2304,
+  "num_requests": 64,
+  "page_bytes": 2097152,
+  "page_tokens": 16,
+  "page_unit": {
+    "invariant": "1 LMCache chunk == 1 vLLM KV page",
+    "lmcache_chunk_tokens": 16,
+    "vllm_block_tokens": 16
+  },
+  "schema_version": "workload_lab.v1",
+  "seed": 7,
+  "source_mode": "synthetic",
+  "tiers": [
+    {
+      "kv_bytes": 805306368,
+      "kv_fraction": 1.0,
+      "kv_pages": 384,
+      "name": "HBM",
+      "total_bytes": 805306368
+    },
+    {
+      "kv_bytes": 6442450944,
+      "kv_fraction": 1.0,
+      "kv_pages": 3072,
+      "name": "DRAM",
+      "total_bytes": 6442450944
+    },
+    {
+      "kv_bytes": 25769803776,
+      "kv_fraction": 1.0,
+      "kv_pages": 12288,
+      "name": "SSD",
+      "total_bytes": 25769803776
+    }
+  ],
+  "workload_id": "prefetch_queue_hbm_pressure_steady_v1"
+}

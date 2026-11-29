@@ -1,0 +1,171 @@
+{
+  "args": {
+    "assumed_analysis_seconds": 20.0,
+    "assumed_output_throughput_toks_per_s": 90.0,
+    "assumed_server_startup_seconds": 90.0,
+    "bench_seed": 1,
+    "candidate_concurrencies": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64,
+      96,
+      128,
+      160,
+      192,
+      256,
+      384,
+      512
+    ],
+    "data_root": "data/synthetic/natural_saturated",
+    "dry_run": true,
+    "gpu_kv_capacity_blocks": 16000,
+    "mem_fraction_static": "0.7",
+    "model_path": "Qwen/Qwen2.5-7B-Instruct",
+    "num_concurrency_points": 1,
+    "num_prompts_override": null,
+    "num_shards": 1,
+    "output_root": "runs/experiments/natural-saturated__plan-preview",
+    "page_size": 16,
+    "request_rate": "inf",
+    "resume": false,
+    "schedule_policies": [
+      "fcfs",
+      "prefix-coverage"
+    ],
+    "server_extra_args": "",
+    "shard_index": 0,
+    "single_concurrency_strategy": "closest-to-one",
+    "target_pressures": [
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5
+    ],
+    "workload_filter": null
+  },
+  "estimated_serial_seconds_all_runs": 12372.977777777778,
+  "estimated_serial_seconds_selected_runs": 12372.977777777778,
+  "num_selected_runs": 6,
+  "num_total_runs": 6,
+  "runs": [
+    {
+      "dataset_path": "data/synthetic/natural_saturated/natural_bursty_return_hbm.jsonl",
+      "estimated_run_seconds": 2020.4444444444443,
+      "max_concurrency": 64,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 3328.0,
+      "num_prompts": 320,
+      "pressure_estimate": {
+        "concurrency": 64.0,
+        "full_request_blocks": 14336.0,
+        "full_request_pressure": 0.896,
+        "prompt_only_blocks": 13312.0,
+        "prompt_only_pressure": 0.832
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "natural-bursty-return-hbm"
+    },
+    {
+      "dataset_path": "data/synthetic/natural_saturated/natural_bursty_return_hbm.jsonl",
+      "estimated_run_seconds": 2020.4444444444443,
+      "max_concurrency": 64,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 3328.0,
+      "num_prompts": 320,
+      "pressure_estimate": {
+        "concurrency": 64.0,
+        "full_request_blocks": 14336.0,
+        "full_request_pressure": 0.896,
+        "prompt_only_blocks": 13312.0,
+        "prompt_only_pressure": 0.832
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "natural-bursty-return-hbm"
+    },
+    {
+      "dataset_path": "data/synthetic/natural_saturated/natural_hotset_one_shot_hbm.jsonl",
+      "estimated_run_seconds": 2566.5777777777776,
+      "max_concurrency": 64,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 3328.0,
+      "num_prompts": 416,
+      "pressure_estimate": {
+        "concurrency": 64.0,
+        "full_request_blocks": 14336.0,
+        "full_request_pressure": 0.896,
+        "prompt_only_blocks": 13312.0,
+        "prompt_only_pressure": 0.832
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "natural-hotset-one-shot-hbm"
+    },
+    {
+      "dataset_path": "data/synthetic/natural_saturated/natural_hotset_one_shot_hbm.jsonl",
+      "estimated_run_seconds": 2566.5777777777776,
+      "max_concurrency": 64,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 3328.0,
+      "num_prompts": 416,
+      "pressure_estimate": {
+        "concurrency": 64.0,
+        "full_request_blocks": 14336.0,
+        "full_request_pressure": 0.896,
+        "prompt_only_blocks": 13312.0,
+        "prompt_only_pressure": 0.832
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "natural-hotset-one-shot-hbm"
+    },
+    {
+      "dataset_path": "data/synthetic/natural_saturated/natural_zipf_bursty_hbm.jsonl",
+      "estimated_run_seconds": 1599.4666666666667,
+      "max_concurrency": 64,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 3840.0,
+      "num_prompts": 246,
+      "pressure_estimate": {
+        "concurrency": 64.0,
+        "full_request_blocks": 16384.0,
+        "full_request_pressure": 1.024,
+        "prompt_only_blocks": 15360.0,
+        "prompt_only_pressure": 0.96
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "natural-zipf-bursty-hbm"
+    },
+    {
+      "dataset_path": "data/synthetic/natural_saturated/natural_zipf_bursty_hbm.jsonl",
+      "estimated_run_seconds": 1599.4666666666667,
+      "max_concurrency": 64,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 3840.0,
+      "num_prompts": 246,
+      "pressure_estimate": {
+        "concurrency": 64.0,
+        "full_request_blocks": 16384.0,
+        "full_request_pressure": 1.024,
+        "prompt_only_blocks": 15360.0,
+        "prompt_only_pressure": 0.96
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "natural-zipf-bursty-hbm"
+    }
+  ],
+  "selected_workloads": [
+    "natural-bursty-return-hbm",
+    "natural-hotset-one-shot-hbm",
+    "natural-zipf-bursty-hbm"
+  ]
+}

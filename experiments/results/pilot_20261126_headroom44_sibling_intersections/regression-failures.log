@@ -1,0 +1,108 @@
+======================================================================
+FAIL: test_all_field_subsets_and_byte_boundaries (implementation.tests.test_presence_alternatives.PresenceAlternatives.test_all_field_subsets_and_byte_boundaries) (keyword='oneOf', value={'b': True}, budget=10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/implementation/tests/test_presence_alternatives.py", line 29, in test_all_field_subsets_and_byte_boundaries
+    self.assertEqual(probe(case, value)['accepted_value'],
+AssertionError: False != True
+
+======================================================================
+FAIL: test_all_field_subsets_and_byte_boundaries (implementation.tests.test_presence_alternatives.PresenceAlternatives.test_all_field_subsets_and_byte_boundaries) (keyword='oneOf', value={'b': True}, budget=100)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/implementation/tests/test_presence_alternatives.py", line 29, in test_all_field_subsets_and_byte_boundaries
+    self.assertEqual(probe(case, value)['accepted_value'],
+AssertionError: False != True
+
+======================================================================
+FAIL: test_all_field_subsets_and_byte_boundaries (implementation.tests.test_presence_alternatives.PresenceAlternatives.test_all_field_subsets_and_byte_boundaries) (keyword='oneOf', value={'b': True, 'other': True}, budget=23)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/implementation/tests/test_presence_alternatives.py", line 29, in test_all_field_subsets_and_byte_boundaries
+    self.assertEqual(probe(case, value)['accepted_value'],
+AssertionError: False != True
+
+======================================================================
+FAIL: test_all_field_subsets_and_byte_boundaries (implementation.tests.test_presence_alternatives.PresenceAlternatives.test_all_field_subsets_and_byte_boundaries) (keyword='oneOf', value={'b': True, 'other': True}, budget=100)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/implementation/tests/test_presence_alternatives.py", line 29, in test_all_field_subsets_and_byte_boundaries
+    self.assertEqual(probe(case, value)['accepted_value'],
+AssertionError: False != True
+
+======================================================================
+FAIL: test_all_field_subsets_and_byte_boundaries (implementation.tests.test_presence_alternatives.PresenceAlternatives.test_all_field_subsets_and_byte_boundaries) (keyword='oneOf', value={'a': True}, budget=10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/implementation/tests/test_presence_alternatives.py", line 29, in test_all_field_subsets_and_byte_boundaries
+    self.assertEqual(probe(case, value)['accepted_value'],
+AssertionError: False != True
+
+======================================================================
+FAIL: test_all_field_subsets_and_byte_boundaries (implementation.tests.test_presence_alternatives.PresenceAlternatives.test_all_field_subsets_and_byte_boundaries) (keyword='oneOf', value={'a': True}, budget=100)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/implementation/tests/test_presence_alternatives.py", line 29, in test_all_field_subsets_and_byte_boundaries
+    self.assertEqual(probe(case, value)['accepted_value'],
+AssertionError: False != True
+
+======================================================================
+FAIL: test_all_field_subsets_and_byte_boundaries (implementation.tests.test_presence_alternatives.PresenceAlternatives.test_all_field_subsets_and_byte_boundaries) (keyword='oneOf', value={'a': True, 'other': True}, budget=23)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/implementation/tests/test_presence_alternatives.py", line 29, in test_all_field_subsets_and_byte_boundaries
+    self.assertEqual(probe(case, value)['accepted_value'],
+AssertionError: False != True
+
+======================================================================
+FAIL: test_all_field_subsets_and_byte_boundaries (implementation.tests.test_presence_alternatives.PresenceAlternatives.test_all_field_subsets_and_byte_boundaries) (keyword='oneOf', value={'a': True, 'other': True}, budget=100)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/implementation/tests/test_presence_alternatives.py", line 29, in test_all_field_subsets_and_byte_boundaries
+    self.assertEqual(probe(case, value)['accepted_value'],
+AssertionError: False != True
+
+======================================================================
+FAIL: test_duplicate_branches_count_separately_for_oneof (implementation.tests.test_presence_alternatives.PresenceAlternatives.test_duplicate_branches_count_separately_for_oneof)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/implementation/tests/test_presence_alternatives.py", line 38, in test_duplicate_branches_count_separately_for_oneof
+    self.assertEqual(probe(case, value)['accepted_value'], Draft202012Validator(schema).is_valid(value))
+AssertionError: False != True
+
+======================================================================
+FAIL: test_original_codeship_schema_with_authored_instance_probes (implementation.tests.test_presence_alternatives.PresenceAlternatives.test_original_codeship_schema_with_authored_instance_probes) (value={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/implementation/tests/test_presence_alternatives.py", line 69, in test_original_codeship_schema_with_authored_instance_probes
+    self.assertEqual(probe(case, value)['accepted_value'], expected)
+AssertionError: False != True
+
+======================================================================
+FAIL: test_original_codeship_schema_with_authored_instance_probes (implementation.tests.test_presence_alternatives.PresenceAlternatives.test_original_codeship_schema_with_authored_instance_probes) (value={'web': {'image': 'nginx'}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/implementation/tests/test_presence_alternatives.py", line 69, in test_original_codeship_schema_with_authored_instance_probes
+    self.assertEqual(probe(case, value)['accepted_value'], expected)
+AssertionError: False != True
+
+======================================================================
+FAIL: test_original_codeship_schema_with_authored_instance_probes (implementation.tests.test_presence_alternatives.PresenceAlternatives.test_original_codeship_schema_with_authored_instance_probes) (value={'web': {'build': '.'}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/implementation/tests/test_presence_alternatives.py", line 69, in test_original_codeship_schema_with_authored_instance_probes
+    self.assertEqual(probe(case, value)['accepted_value'], expected)
+AssertionError: False != True
+
+======================================================================
+FAIL: test_undeclared_names_obey_additional_property_scope (implementation.tests.test_presence_alternatives.PresenceAlternatives.test_undeclared_names_obey_additional_property_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/implementation/tests/test_presence_alternatives.py", line 47, in test_undeclared_names_obey_additional_property_scope
+    self.assertEqual(probe(case, value)['accepted_value'], Draft202012Validator(schema).is_valid(value))
+AssertionError: False != True
+
+----------------------------------------------------------------------
+Ran 29 tests in 24.572s
+
+FAILED (failures=13)

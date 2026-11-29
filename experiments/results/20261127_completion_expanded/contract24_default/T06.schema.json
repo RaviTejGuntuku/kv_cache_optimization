@@ -1,0 +1,1 @@
+{"type": "object", "properties": {"cave_aisle": {"type": "string"}, "affinage_weeks": {"type": "number"}, "rind_microlattice": {"type": "boolean"}, "culture_lineage": {"type": "string"}}, "required": ["cave_aisle", "affinage_weeks"], "if": {"properties": {"rind_microlattice": {"const": true}}}, "then": {"required": ["culture_lineage"]}}

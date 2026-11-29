@@ -1,0 +1,25 @@
+{
+  "scope": "Unchanged whole CloudFormation source, new compiler only; old whole-source run was interrupted, so no completed before/after speedup claim",
+  "compiler_sha256": "86a50b232f0f80b8ae8fa4b41648ca6250ccaed38727bf8347a12b0a37bb6845",
+  "source_sha256": "9a1a8dca2954a5a7aecdf0ff7b1516d64ccabac4efcb61dacb2fcf4730261cf4",
+  "max_output_bytes": 8192,
+  "max_recursive_calls": 128,
+  "numeric_profile": {
+    "significant_digits": 16,
+    "min_order": -12,
+    "max_order": 12
+  },
+  "real_seconds": 7.28,
+  "user_seconds": 5.46,
+  "system_seconds": 1.09,
+  "max_resident_bytes": 877871104,
+  "peak_footprint_bytes": 1324598616,
+  "result": {
+    "status": "error",
+    "code": "UNSUPPORTED_COMBINATION",
+    "path": "#/properties/Transform",
+    "message": "oneOf branches lack a proved type, required-tag or closed-key partition"
+  },
+  "classification": "implementation_gap: singleton type-array obscures an otherwise disjoint string/array partition",
+  "previous_interrupted_seconds": 346.2209110419499
+}

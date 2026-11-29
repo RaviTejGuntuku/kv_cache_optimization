@@ -1,0 +1,414 @@
+{
+  "tasks": [
+    {
+      "id": "R01",
+      "name": "Dynamic reference boundary",
+      "benchmark": "authored_boundary",
+      "schema_origin": "authored contract test",
+      "task_origin": "authored before new evaluation",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": {
+          "text": {
+            "$dynamicAnchor": "text",
+            "type": "string"
+          }
+        },
+        "$dynamicRef": "#text"
+      },
+      "input": {
+        "kind": "create_by_description",
+        "prompt_or_description": "Return the string hello."
+      },
+      "reference": "hello",
+      "probes": [
+        {
+          "label": "Satisfiable schema witness; rejection is policy, not unsatisfiability",
+          "instance": "hello",
+          "expected_valid": true
+        }
+      ],
+      "target_outcome": "explicit_policy_rejection",
+      "expected_rejection_reason": "Dynamic references are outside the declared subset.",
+      "semantic_scoring": {
+        "status": "specified",
+        "rule": "For a returned JSON value, exact equality to the requested reference; rejection is not semantic success."
+      }
+    },
+    {
+      "id": "R02",
+      "name": "Same-value applicator composition boundary",
+      "benchmark": "authored_boundary",
+      "schema_origin": "authored contract test",
+      "task_origin": "authored before new evaluation",
+      "schema": {
+        "type": "string",
+        "allOf": [
+          {
+            "anyOf": [
+              {
+                "const": "air"
+              },
+              {
+                "const": "ground"
+              }
+            ]
+          },
+          {
+            "maxLength": 6
+          }
+        ]
+      },
+      "input": {
+        "kind": "create_by_description",
+        "prompt_or_description": "The requested shipping method is air. Return it."
+      },
+      "reference": "air",
+      "probes": [
+        {
+          "label": "Satisfiable schema witness; rejection is policy, not unsatisfiability",
+          "instance": "air",
+          "expected_valid": true
+        }
+      ],
+      "target_outcome": "explicit_policy_rejection",
+      "expected_rejection_reason": "Composition of applicators constraining the same value is outside the declared conservative policy.",
+      "semantic_scoring": {
+        "status": "specified",
+        "rule": "For a returned JSON value, exact equality to the requested reference; rejection is not semantic success."
+      }
+    },
+    {
+      "id": "R03",
+      "name": "Overlapping pattern keys boundary",
+      "benchmark": "authored_boundary",
+      "schema_origin": "authored contract test",
+      "task_origin": "authored before new evaluation",
+      "schema": {
+        "type": "object",
+        "patternProperties": {
+          "^x": {
+            "type": "string"
+          },
+          "x$": {
+            "minLength": 2
+          }
+        },
+        "required": [
+          "x"
+        ],
+        "additionalProperties": false
+      },
+      "input": {
+        "kind": "create_by_description",
+        "prompt_or_description": "Return one field x with value ok."
+      },
+      "reference": {
+        "x": "ok"
+      },
+      "probes": [
+        {
+          "label": "Satisfiable schema witness; rejection is policy, not unsatisfiability",
+          "instance": {
+            "x": "ok"
+          },
+          "expected_valid": true
+        }
+      ],
+      "target_outcome": "explicit_policy_rejection",
+      "expected_rejection_reason": "Overlapping patternProperties are outside the declared conservative policy.",
+      "semantic_scoring": {
+        "status": "specified",
+        "rule": "For a returned JSON value, exact equality to the requested reference; rejection is not semantic success."
+      }
+    },
+    {
+      "id": "C01",
+      "name": "Positional tuple and closed tail",
+      "benchmark": "authored_feature_coverage",
+      "schema_origin": "authored contract test",
+      "task_origin": "authored before new evaluation",
+      "schema": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 3
+      },
+      "input": {
+        "kind": "create_by_description",
+        "prompt_or_description": "Represent shipment code ZX, count 3, and fragile true as the positional tuple [code, count, fragile]."
+      },
+      "reference": [
+        "ZX",
+        3,
+        true
+      ],
+      "probes": [
+        {
+          "label": "Requested value",
+          "instance": [
+            "ZX",
+            3,
+            true
+          ],
+          "expected_valid": true
+        }
+      ],
+      "target_outcome": "valid_task_completion",
+      "semantic_scoring": {
+        "status": "specified",
+        "rule": "Exact JSON value equality to explicitly requested reference; object member order ignored and numbers compared mathematically."
+      }
+    },
+    {
+      "id": "C02",
+      "name": "Key names and property counts",
+      "benchmark": "authored_feature_coverage",
+      "schema_origin": "authored contract test",
+      "task_origin": "authored before new evaluation",
+      "schema": {
+        "type": "object",
+        "propertyNames": {
+          "pattern": "^[a-z]{2}$"
+        },
+        "additionalProperties": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minProperties": 2,
+        "maxProperties": 2
+      },
+      "input": {
+        "kind": "create_by_description",
+        "prompt_or_description": "Return stock quantities for us = 4 and uk = 7, using those two country codes as keys."
+      },
+      "reference": {
+        "us": 4,
+        "uk": 7
+      },
+      "probes": [
+        {
+          "label": "Requested value",
+          "instance": {
+            "us": 4,
+            "uk": 7
+          },
+          "expected_valid": true
+        }
+      ],
+      "target_outcome": "valid_task_completion",
+      "semantic_scoring": {
+        "status": "specified",
+        "rule": "Exact JSON value equality to explicitly requested reference; object member order ignored and numbers compared mathematically."
+      }
+    },
+    {
+      "id": "C03",
+      "name": "Closing an extended object",
+      "benchmark": "authored_feature_coverage",
+      "schema_origin": "authored contract test",
+      "task_origin": "authored before new evaluation",
+      "schema": {
+        "type": "object",
+        "allOf": [
+          {
+            "properties": {
+              "id": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          }
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "unevaluatedProperties": false
+      },
+      "input": {
+        "kind": "create_by_description",
+        "prompt_or_description": "Return id 7 and name Mira, with no other fields."
+      },
+      "reference": {
+        "id": 7,
+        "name": "Mira"
+      },
+      "probes": [
+        {
+          "label": "Requested value",
+          "instance": {
+            "id": 7,
+            "name": "Mira"
+          },
+          "expected_valid": true
+        }
+      ],
+      "target_outcome": "valid_task_completion",
+      "semantic_scoring": {
+        "status": "specified",
+        "rule": "Exact JSON value equality to explicitly requested reference; object member order ignored and numbers compared mathematically."
+      }
+    },
+    {
+      "id": "C04",
+      "name": "Schema dependency triggered by field presence",
+      "benchmark": "authored_feature_coverage",
+      "schema_origin": "authored contract test",
+      "task_origin": "authored before new evaluation",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "card": {
+            "type": "string"
+          },
+          "billing": {
+            "type": "string"
+          }
+        },
+        "dependentSchemas": {
+          "card": {
+            "required": [
+              "billing"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "input": {
+        "kind": "create_by_description",
+        "prompt_or_description": "Payment card token is tok_7; billing address is 12 Oak Street. Include both."
+      },
+      "reference": {
+        "card": "tok_7",
+        "billing": "12 Oak Street"
+      },
+      "probes": [
+        {
+          "label": "Requested value",
+          "instance": {
+            "card": "tok_7",
+            "billing": "12 Oak Street"
+          },
+          "expected_valid": true
+        }
+      ],
+      "target_outcome": "valid_task_completion",
+      "semantic_scoring": {
+        "status": "specified",
+        "rule": "Exact JSON value equality to explicitly requested reference; object member order ignored and numbers compared mathematically."
+      }
+    },
+    {
+      "id": "C05",
+      "name": "Recursive static reference with finite requested tree",
+      "benchmark": "authored_feature_coverage",
+      "schema_origin": "authored contract test",
+      "task_origin": "authored before new evaluation",
+      "schema": {
+        "$defs": {
+          "node": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "children": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/node"
+                }
+              }
+            },
+            "required": [
+              "name",
+              "children"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "$ref": "#/$defs/node"
+      },
+      "input": {
+        "kind": "create_by_description",
+        "prompt_or_description": "Represent a root named A with one child named B. B has no children. Include children arrays on both nodes."
+      },
+      "reference": {
+        "name": "A",
+        "children": [
+          {
+            "name": "B",
+            "children": []
+          }
+        ]
+      },
+      "probes": [
+        {
+          "label": "Requested value",
+          "instance": {
+            "name": "A",
+            "children": [
+              {
+                "name": "B",
+                "children": []
+              }
+            ]
+          },
+          "expected_valid": true
+        }
+      ],
+      "target_outcome": "valid_task_completion",
+      "semantic_scoring": {
+        "status": "specified",
+        "rule": "Exact JSON value equality to explicitly requested reference; object member order ignored and numbers compared mathematically."
+      }
+    },
+    {
+      "id": "C06",
+      "name": "Exclusive decimal bounds and exact multiples",
+      "benchmark": "authored_feature_coverage",
+      "schema_origin": "authored contract test",
+      "task_origin": "authored before new evaluation",
+      "schema": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "exclusiveMaximum": 1,
+        "multipleOf": 0.05
+      },
+      "input": {
+        "kind": "create_by_description",
+        "prompt_or_description": "Return the decimal value 0.35."
+      },
+      "reference": 0.35,
+      "probes": [
+        {
+          "label": "Requested value",
+          "instance": 0.35,
+          "expected_valid": true
+        }
+      ],
+      "target_outcome": "valid_task_completion",
+      "semantic_scoring": {
+        "status": "specified",
+        "rule": "Exact JSON value equality to explicitly requested reference; object member order ignored and numbers compared mathematically."
+      }
+    }
+  ]
+}

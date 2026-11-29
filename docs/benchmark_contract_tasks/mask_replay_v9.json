@@ -1,0 +1,2482 @@
+{
+  "mode": "cpu_token_mask_replay",
+  "model_inference": false,
+  "original_schemas": true,
+  "compiler_sha256": "85953b2a49d7e4746a6a096744ce24edb289090c5de1e541825645470714c203",
+  "runtime_sha256": "7ea3716e69e714b913e9d7af5fe8dd00eff2ff0067ebfe73364db14b66a80a26",
+  "versions": {
+    "xgrammar": "0.2.8",
+    "llguidance": "1.9.1",
+    "transformers": "4.57.1",
+    "jsonschema": "4.25.1"
+  },
+  "settings": {
+    "xgrammar": {
+      "strict_mode": false,
+      "any_order": false
+    },
+    "xgrammar_any_order": {
+      "strict_mode": false,
+      "any_order": true
+    },
+    "llguidance": {
+      "lenient": false,
+      "coerce_one_of": false
+    }
+  },
+  "tasks": [
+    {
+      "id": "T01",
+      "schema_sha256": "3b22a05a13f97defa0c4d0effddae786818a8dac94aa0817fca308722d36981f",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "compiled",
+          "code": null,
+          "compile_seconds": 0.05672779199085198,
+          "scope": "scripted value reachability; not model accuracy",
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 5
+            },
+            {
+              "label": "remove required field /event_title",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 3
+            },
+            {
+              "label": "remove required field /event_date",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 0
+            },
+            {
+              "label": "remove required field /event_time",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 2
+            }
+          ],
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"event_date\":\"2026-09-15\",\"event_location\":\"San Francisco Convention Center, Hall A\",\"event_time\":\"09:30:00\",\"event_title\":\"Annual Tech Innovation Conference\"}",
+              "accepted_including_eos": false,
+              "tokens": 47
+            },
+            {
+              "label": "remove required field /event_title",
+              "oracle_valid": false,
+              "wire": "{\"event_date\":\"2026-09-15\",\"event_location\":\"San Francisco Convention Center, Hall A\",\"event_time\":\"09:30:00\"}",
+              "accepted_including_eos": false,
+              "tokens": 39
+            },
+            {
+              "label": "remove required field /event_date",
+              "oracle_valid": false,
+              "wire": "{\"event_location\":\"San Francisco Convention Center, Hall A\",\"event_time\":\"09:30:00\",\"event_title\":\"Annual Tech Innovation Conference\"}",
+              "accepted_including_eos": false,
+              "tokens": 33
+            },
+            {
+              "label": "remove required field /event_time",
+              "oracle_valid": false,
+              "wire": "{\"event_date\":\"2026-09-15\",\"event_location\":\"San Francisco Convention Center, Hall A\",\"event_title\":\"Annual Tech Innovation Conference\"}",
+              "accepted_including_eos": false,
+              "tokens": 35
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.5262817080074456,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 1,
+          "total_seconds": 0.7434505000128411
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"event_title\":\"Annual Tech Innovation Conference\",\"event_date\":\"2026-09-15\",\"event_time\":\"09:30:00\",\"event_location\":\"San Francisco Convention Center, Hall A\"}",
+              "accepted_including_eos": false,
+              "tokens": 47
+            },
+            {
+              "label": "remove required field /event_title",
+              "oracle_valid": false,
+              "wire": "{\"event_date\":\"2026-09-15\",\"event_time\":\"09:30:00\",\"event_location\":\"San Francisco Convention Center, Hall A\"}",
+              "accepted_including_eos": false,
+              "tokens": 39
+            },
+            {
+              "label": "remove required field /event_date",
+              "oracle_valid": false,
+              "wire": "{\"event_title\":\"Annual Tech Innovation Conference\",\"event_time\":\"09:30:00\",\"event_location\":\"San Francisco Convention Center, Hall A\"}",
+              "accepted_including_eos": false,
+              "tokens": 33
+            },
+            {
+              "label": "remove required field /event_time",
+              "oracle_valid": false,
+              "wire": "{\"event_title\":\"Annual Tech Innovation Conference\",\"event_date\":\"2026-09-15\",\"event_location\":\"San Francisco Convention Center, Hall A\"}",
+              "accepted_including_eos": false,
+              "tokens": 35
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.4681833749928046,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 1,
+          "total_seconds": 0.471452625002712
+        },
+        "llguidance": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"event_title\":\"Annual Tech Innovation Conference\",\"event_date\":\"2026-09-15\",\"event_time\":\"09:30:00\",\"event_location\":\"San Francisco Convention Center, Hall A\"}",
+              "accepted_including_eos": false,
+              "tokens": 47
+            },
+            {
+              "label": "remove required field /event_title",
+              "oracle_valid": false,
+              "wire": "{\"event_date\":\"2026-09-15\",\"event_time\":\"09:30:00\",\"event_location\":\"San Francisco Convention Center, Hall A\"}",
+              "accepted_including_eos": false,
+              "tokens": 39
+            },
+            {
+              "label": "remove required field /event_date",
+              "oracle_valid": false,
+              "wire": "{\"event_title\":\"Annual Tech Innovation Conference\",\"event_time\":\"09:30:00\",\"event_location\":\"San Francisco Convention Center, Hall A\"}",
+              "accepted_including_eos": false,
+              "tokens": 33
+            },
+            {
+              "label": "remove required field /event_time",
+              "oracle_valid": false,
+              "wire": "{\"event_title\":\"Annual Tech Innovation Conference\",\"event_date\":\"2026-09-15\",\"event_location\":\"San Francisco Convention Center, Hall A\"}",
+              "accepted_including_eos": false,
+              "tokens": 35
+            }
+          ],
+          "warnings": [],
+          "status": "compiled",
+          "compile_seconds": 0.006606209004530683,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 1,
+          "total_seconds": 0.013949459011200815
+        }
+      }
+    },
+    {
+      "id": "T02",
+      "schema_sha256": "bea5ae6e6ef26c291970609179c5123a017c120d92d6971d8df24de8adb4aa8d",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "compiled",
+          "code": null,
+          "compile_seconds": 0.012125250010285527,
+          "scope": "scripted value reachability; not model accuracy",
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 8
+            },
+            {
+              "label": "remove required field /apogee_m",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 0
+            }
+          ],
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"apogee_m\":312.5,\"wing_loading_kgm2\":18.3,\"lift_ratio\":14.7,\"thermals_encountered_count\":3}",
+              "accepted_including_eos": true,
+              "tokens": 42
+            },
+            {
+              "label": "remove required field /apogee_m",
+              "oracle_valid": false,
+              "wire": "{\"wing_loading_kgm2\":18.3,\"lift_ratio\":14.7,\"thermals_encountered_count\":3}",
+              "accepted_including_eos": false,
+              "tokens": 31
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 1.0192403339897282,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 1.0211969589872751
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"apogee_m\":312.5,\"wing_loading_kgm2\":18.3,\"lift_ratio\":14.7,\"thermals_encountered_count\":3}",
+              "accepted_including_eos": true,
+              "tokens": 42
+            },
+            {
+              "label": "remove required field /apogee_m",
+              "oracle_valid": false,
+              "wire": "{\"wing_loading_kgm2\":18.3,\"lift_ratio\":14.7,\"thermals_encountered_count\":3}",
+              "accepted_including_eos": true,
+              "tokens": 31
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 1.1057169160048943,
+          "invalid_probes_accepted": 1,
+          "valid_probes_blocked": 0,
+          "total_seconds": 1.1090763329993933
+        },
+        "llguidance": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"apogee_m\":312.5,\"wing_loading_kgm2\":18.3,\"lift_ratio\":14.7,\"thermals_encountered_count\":3}",
+              "accepted_including_eos": true,
+              "tokens": 42
+            },
+            {
+              "label": "remove required field /apogee_m",
+              "oracle_valid": false,
+              "wire": "{\"wing_loading_kgm2\":18.3,\"lift_ratio\":14.7,\"thermals_encountered_count\":3}",
+              "accepted_including_eos": false,
+              "tokens": 31
+            }
+          ],
+          "warnings": [],
+          "status": "compiled",
+          "compile_seconds": 0.003024792007636279,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.010384583991253749
+        }
+      }
+    },
+    {
+      "id": "T03",
+      "schema_sha256": "b21c8d5c46474d93e87910b7f735fb2b18d9337802b9754fc0047f6de6ed1568",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "compiled",
+          "code": null,
+          "compile_seconds": 0.00966229199548252,
+          "scope": "scripted value reachability; not model accuracy",
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 12
+            },
+            {
+              "label": "remove required field /0/score",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 1
+            },
+            {
+              "label": "remove required field /0/userId",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 2
+            },
+            {
+              "label": "remove required field /1/score",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 5
+            }
+          ],
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "[{\"role\":\"admin\",\"score\":92.5,\"userId\":\"user_001\"},{\"role\":\"member\",\"score\":78,\"userId\":\"user_002\"},{\"score\":84.3,\"userId\":\"user_003\"}]",
+              "accepted_including_eos": true,
+              "tokens": 55
+            },
+            {
+              "label": "remove required field /0/score",
+              "oracle_valid": false,
+              "wire": "[{\"role\":\"admin\",\"userId\":\"user_001\"},{\"role\":\"member\",\"score\":78,\"userId\":\"user_002\"},{\"score\":84.3,\"userId\":\"user_003\"}]",
+              "accepted_including_eos": false,
+              "tokens": 48
+            },
+            {
+              "label": "remove required field /0/userId",
+              "oracle_valid": false,
+              "wire": "[{\"role\":\"admin\",\"score\":92.5},{\"role\":\"member\",\"score\":78,\"userId\":\"user_002\"},{\"score\":84.3,\"userId\":\"user_003\"}]",
+              "accepted_including_eos": false,
+              "tokens": 47
+            },
+            {
+              "label": "remove required field /1/score",
+              "oracle_valid": false,
+              "wire": "[{\"role\":\"admin\",\"score\":92.5,\"userId\":\"user_001\"},{\"role\":\"member\",\"userId\":\"user_002\"},{\"score\":84.3,\"userId\":\"user_003\"}]",
+              "accepted_including_eos": false,
+              "tokens": 50
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.013644000020576641,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.018339791015023366
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "[{\"userId\":\"user_001\",\"score\":92.5,\"role\":\"admin\"},{\"userId\":\"user_002\",\"score\":78,\"role\":\"member\"},{\"userId\":\"user_003\",\"score\":84.3}]",
+              "accepted_including_eos": true,
+              "tokens": 54
+            },
+            {
+              "label": "remove required field /0/score",
+              "oracle_valid": false,
+              "wire": "[{\"userId\":\"user_001\",\"role\":\"admin\"},{\"userId\":\"user_002\",\"score\":78,\"role\":\"member\"},{\"userId\":\"user_003\",\"score\":84.3}]",
+              "accepted_including_eos": true,
+              "tokens": 47
+            },
+            {
+              "label": "remove required field /0/userId",
+              "oracle_valid": false,
+              "wire": "[{\"score\":92.5,\"role\":\"admin\"},{\"userId\":\"user_002\",\"score\":78,\"role\":\"member\"},{\"userId\":\"user_003\",\"score\":84.3}]",
+              "accepted_including_eos": true,
+              "tokens": 46
+            },
+            {
+              "label": "remove required field /1/score",
+              "oracle_valid": false,
+              "wire": "[{\"userId\":\"user_001\",\"score\":92.5,\"role\":\"admin\"},{\"userId\":\"user_002\",\"role\":\"member\"},{\"userId\":\"user_003\",\"score\":84.3}]",
+              "accepted_including_eos": true,
+              "tokens": 49
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.012085791007848457,
+          "invalid_probes_accepted": 3,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.015322999999625608
+        },
+        "llguidance": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "[{\"userId\":\"user_001\",\"score\":92.5,\"role\":\"admin\"},{\"userId\":\"user_002\",\"score\":78,\"role\":\"member\"},{\"userId\":\"user_003\",\"score\":84.3}]",
+              "accepted_including_eos": false,
+              "tokens": 54
+            },
+            {
+              "label": "remove required field /0/score",
+              "oracle_valid": false,
+              "wire": "[{\"userId\":\"user_001\",\"role\":\"admin\"},{\"userId\":\"user_002\",\"score\":78,\"role\":\"member\"},{\"userId\":\"user_003\",\"score\":84.3}]",
+              "accepted_including_eos": false,
+              "tokens": 47
+            },
+            {
+              "label": "remove required field /0/userId",
+              "oracle_valid": false,
+              "wire": "[{\"score\":92.5,\"role\":\"admin\"},{\"userId\":\"user_002\",\"score\":78,\"role\":\"member\"},{\"userId\":\"user_003\",\"score\":84.3}]",
+              "accepted_including_eos": false,
+              "tokens": 46
+            },
+            {
+              "label": "remove required field /1/score",
+              "oracle_valid": false,
+              "wire": "[{\"userId\":\"user_001\",\"score\":92.5,\"role\":\"admin\"},{\"userId\":\"user_002\",\"role\":\"member\"},{\"userId\":\"user_003\",\"score\":84.3}]",
+              "accepted_including_eos": false,
+              "tokens": 49
+            }
+          ],
+          "warnings": [],
+          "status": "compiled",
+          "compile_seconds": 0.0005320420023053885,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 1,
+          "total_seconds": 0.003703209018567577
+        }
+      }
+    },
+    {
+      "id": "T04",
+      "schema_sha256": "bb9206fb9e52eff2e35876301de6f7b91babd87197ec245e2195493e25f39f94",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "error",
+          "code": "UNSUPPORTED_DIALECT",
+          "compile_seconds": 0.007753457990474999,
+          "scope": "compiler only; generation tested separately"
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"select\":[\"SECURITY\",\"CODEQL5\",\"LINT\"],\"ignore\":{\"CODEQL5\":\"False positive in generated code\",\"SECURITY\":\"Legacy system not covered\"}}",
+              "accepted_including_eos": true,
+              "tokens": 34
+            },
+            {
+              "label": "invalid pattern key through referenced oneOf",
+              "oracle_valid": false,
+              "wire": "{\"ignore\":{\"invalid_lowercase_key\":\"reason\"}}",
+              "accepted_including_eos": false,
+              "tokens": 10
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.015848209004616365,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.01978037500521168
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"select\":[\"SECURITY\",\"CODEQL5\",\"LINT\"],\"ignore\":{\"CODEQL5\":\"False positive in generated code\",\"SECURITY\":\"Legacy system not covered\"}}",
+              "accepted_including_eos": true,
+              "tokens": 34
+            },
+            {
+              "label": "invalid pattern key through referenced oneOf",
+              "oracle_valid": false,
+              "wire": "{\"ignore\":{\"invalid_lowercase_key\":\"reason\"}}",
+              "accepted_including_eos": false,
+              "tokens": 10
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.013328040979104117,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.014318790985271335
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "error",
+          "error": "oneOf constraints are not supported. Enable 'coerce_one_of' option to approximate oneOf with anyOf",
+          "total_seconds": 0.00250716699520126
+        }
+      }
+    },
+    {
+      "id": "T05",
+      "schema_sha256": "265ce299bade334b8d87934f06fdd640c9d151b94d462091736be4bb4f9fcd54",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "error",
+          "code": "CONSTRUCTION_UNAVAILABLE",
+          "compile_seconds": 0.010171333007747307,
+          "scope": "compiler only; generation tested separately"
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"falcon_id_ring\":\"FR-1234A\",\"molt_cycle_days\":45,\"lure_retrieval_success_rate\":0.85,\"hooding_hours_per_day\":4.5,\"breeding_season_code\":\"B2\",\"wing_span_cm\":98.3,\"telemetry_tags\":[101,202]}",
+              "accepted_including_eos": true,
+              "tokens": 75
+            },
+            {
+              "label": "duplicate entire item /telemetry_tags",
+              "oracle_valid": false,
+              "wire": "{\"falcon_id_ring\":\"FR-1234A\",\"molt_cycle_days\":45,\"lure_retrieval_success_rate\":0.85,\"hooding_hours_per_day\":4.5,\"breeding_season_code\":\"B2\",\"wing_span_cm\":98.3,\"telemetry_tags\":[101,101]}",
+              "accepted_including_eos": true,
+              "tokens": 75
+            },
+            {
+              "label": "below minimum /telemetry_tags/0",
+              "oracle_valid": false,
+              "wire": "{\"falcon_id_ring\":\"FR-1234A\",\"molt_cycle_days\":45,\"lure_retrieval_success_rate\":0.85,\"hooding_hours_per_day\":4.5,\"breeding_season_code\":\"B2\",\"wing_span_cm\":98.3,\"telemetry_tags\":[0,202]}",
+              "accepted_including_eos": false,
+              "tokens": 73
+            },
+            {
+              "label": "below minimum /telemetry_tags/1",
+              "oracle_valid": false,
+              "wire": "{\"falcon_id_ring\":\"FR-1234A\",\"molt_cycle_days\":45,\"lure_retrieval_success_rate\":0.85,\"hooding_hours_per_day\":4.5,\"breeding_season_code\":\"B2\",\"wing_span_cm\":98.3,\"telemetry_tags\":[101,0]}",
+              "accepted_including_eos": false,
+              "tokens": 73
+            },
+            {
+              "label": "replace target field with separating witness",
+              "oracle_valid": true,
+              "wire": "{\"falcon_id_ring\":\"FR-1234A\",\"molt_cycle_days\":45,\"lure_retrieval_success_rate\":0.85,\"hooding_hours_per_day\":4.5,\"breeding_season_code\":\"B2\",\"wing_span_cm\":98.3,\"telemetry_tags\":[1,2,7]}",
+              "accepted_including_eos": true,
+              "tokens": 73
+            },
+            {
+              "label": "replace target field with separating witness",
+              "oracle_valid": false,
+              "wire": "{\"falcon_id_ring\":\"FR-1234A\",\"molt_cycle_days\":45,\"lure_retrieval_success_rate\":0.85,\"hooding_hours_per_day\":4.5,\"breeding_season_code\":\"B2\",\"wing_span_cm\":98.3,\"telemetry_tags\":[1,1]}",
+              "accepted_including_eos": true,
+              "tokens": 71
+            },
+            {
+              "label": "replace target field with separating witness",
+              "oracle_valid": false,
+              "wire": "{\"falcon_id_ring\":\"FR-1234A\",\"molt_cycle_days\":45,\"lure_retrieval_success_rate\":0.85,\"hooding_hours_per_day\":4.5,\"breeding_season_code\":\"B2\",\"wing_span_cm\":98.3,\"telemetry_tags\":[0]}",
+              "accepted_including_eos": false,
+              "tokens": 69
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 2.1783790409972426,
+          "invalid_probes_accepted": 2,
+          "valid_probes_blocked": 0,
+          "total_seconds": 2.229581000021426
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"falcon_id_ring\":\"FR-1234A\",\"molt_cycle_days\":45,\"lure_retrieval_success_rate\":0.85,\"hooding_hours_per_day\":4.5,\"breeding_season_code\":\"B2\",\"wing_span_cm\":98.3,\"telemetry_tags\":[101,202]}",
+              "accepted_including_eos": true,
+              "tokens": 75
+            },
+            {
+              "label": "duplicate entire item /telemetry_tags",
+              "oracle_valid": false,
+              "wire": "{\"falcon_id_ring\":\"FR-1234A\",\"molt_cycle_days\":45,\"lure_retrieval_success_rate\":0.85,\"hooding_hours_per_day\":4.5,\"breeding_season_code\":\"B2\",\"wing_span_cm\":98.3,\"telemetry_tags\":[101,101]}",
+              "accepted_including_eos": true,
+              "tokens": 75
+            },
+            {
+              "label": "below minimum /telemetry_tags/0",
+              "oracle_valid": false,
+              "wire": "{\"falcon_id_ring\":\"FR-1234A\",\"molt_cycle_days\":45,\"lure_retrieval_success_rate\":0.85,\"hooding_hours_per_day\":4.5,\"breeding_season_code\":\"B2\",\"wing_span_cm\":98.3,\"telemetry_tags\":[0,202]}",
+              "accepted_including_eos": false,
+              "tokens": 73
+            },
+            {
+              "label": "below minimum /telemetry_tags/1",
+              "oracle_valid": false,
+              "wire": "{\"falcon_id_ring\":\"FR-1234A\",\"molt_cycle_days\":45,\"lure_retrieval_success_rate\":0.85,\"hooding_hours_per_day\":4.5,\"breeding_season_code\":\"B2\",\"wing_span_cm\":98.3,\"telemetry_tags\":[101,0]}",
+              "accepted_including_eos": false,
+              "tokens": 73
+            },
+            {
+              "label": "replace target field with separating witness",
+              "oracle_valid": true,
+              "wire": "{\"falcon_id_ring\":\"FR-1234A\",\"molt_cycle_days\":45,\"lure_retrieval_success_rate\":0.85,\"hooding_hours_per_day\":4.5,\"breeding_season_code\":\"B2\",\"wing_span_cm\":98.3,\"telemetry_tags\":[1,2,7]}",
+              "accepted_including_eos": true,
+              "tokens": 73
+            },
+            {
+              "label": "replace target field with separating witness",
+              "oracle_valid": false,
+              "wire": "{\"falcon_id_ring\":\"FR-1234A\",\"molt_cycle_days\":45,\"lure_retrieval_success_rate\":0.85,\"hooding_hours_per_day\":4.5,\"breeding_season_code\":\"B2\",\"wing_span_cm\":98.3,\"telemetry_tags\":[1,1]}",
+              "accepted_including_eos": true,
+              "tokens": 71
+            },
+            {
+              "label": "replace target field with separating witness",
+              "oracle_valid": false,
+              "wire": "{\"falcon_id_ring\":\"FR-1234A\",\"molt_cycle_days\":45,\"lure_retrieval_success_rate\":0.85,\"hooding_hours_per_day\":4.5,\"breeding_season_code\":\"B2\",\"wing_span_cm\":98.3,\"telemetry_tags\":[0]}",
+              "accepted_including_eos": false,
+              "tokens": 69
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 2.1966786670091096,
+          "invalid_probes_accepted": 2,
+          "valid_probes_blocked": 0,
+          "total_seconds": 2.210200083005475
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "error",
+          "error": "Unimplemented keys: [\"uniqueItems\"]",
+          "total_seconds": 0.006690875015920028
+        }
+      }
+    },
+    {
+      "id": "T06",
+      "schema_sha256": "438442f4809f7e190753f93a149a70077b4a89639df7a13ad36eaa9f86183573",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "compiled",
+          "code": null,
+          "compile_seconds": 0.057001042005140334,
+          "scope": "scripted value reachability; not model accuracy",
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 5
+            },
+            {
+              "label": "remove required field /cave_aisle",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 1
+            },
+            {
+              "label": "remove required field /affinage_weeks",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 2
+            },
+            {
+              "label": "absence still triggers guard; missing lineage invalid",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 3
+            }
+          ],
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"cave_aisle\":\"North Passage 3\",\"affinage_weeks\":16,\"rind_microlattice\":true,\"culture_lineage\":\"Lactococcus lactis subsp. cremoris - Alpine strain CL-17\"}",
+              "accepted_including_eos": true,
+              "tokens": 54
+            },
+            {
+              "label": "remove required field /cave_aisle",
+              "oracle_valid": false,
+              "wire": "{\"affinage_weeks\":16,\"rind_microlattice\":true,\"culture_lineage\":\"Lactococcus lactis subsp. cremoris - Alpine strain CL-17\"}",
+              "accepted_including_eos": false,
+              "tokens": 43
+            },
+            {
+              "label": "remove required field /affinage_weeks",
+              "oracle_valid": false,
+              "wire": "{\"cave_aisle\":\"North Passage 3\",\"rind_microlattice\":true,\"culture_lineage\":\"Lactococcus lactis subsp. cremoris - Alpine strain CL-17\"}",
+              "accepted_including_eos": false,
+              "tokens": 45
+            },
+            {
+              "label": "absence still triggers guard; missing lineage invalid",
+              "oracle_valid": false,
+              "wire": "{\"cave_aisle\":\"North Passage 3\",\"affinage_weeks\":16}",
+              "accepted_including_eos": true,
+              "tokens": 22
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.9462606669985689,
+          "invalid_probes_accepted": 1,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.9503500830032863
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"cave_aisle\":\"North Passage 3\",\"affinage_weeks\":16,\"rind_microlattice\":true,\"culture_lineage\":\"Lactococcus lactis subsp. cremoris - Alpine strain CL-17\"}",
+              "accepted_including_eos": true,
+              "tokens": 54
+            },
+            {
+              "label": "remove required field /cave_aisle",
+              "oracle_valid": false,
+              "wire": "{\"affinage_weeks\":16,\"rind_microlattice\":true,\"culture_lineage\":\"Lactococcus lactis subsp. cremoris - Alpine strain CL-17\"}",
+              "accepted_including_eos": true,
+              "tokens": 43
+            },
+            {
+              "label": "remove required field /affinage_weeks",
+              "oracle_valid": false,
+              "wire": "{\"cave_aisle\":\"North Passage 3\",\"rind_microlattice\":true,\"culture_lineage\":\"Lactococcus lactis subsp. cremoris - Alpine strain CL-17\"}",
+              "accepted_including_eos": true,
+              "tokens": 45
+            },
+            {
+              "label": "absence still triggers guard; missing lineage invalid",
+              "oracle_valid": false,
+              "wire": "{\"cave_aisle\":\"North Passage 3\",\"affinage_weeks\":16}",
+              "accepted_including_eos": true,
+              "tokens": 22
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.9583674169844016,
+          "invalid_probes_accepted": 3,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.9644902919826563
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "error",
+          "error": "Unimplemented keys: [\"if\", \"then\"]",
+          "total_seconds": 0.0006318329833447933
+        }
+      }
+    },
+    {
+      "id": "T07",
+      "schema_sha256": "e2b9f691b2500c185cc54534a55db623eda17f75ee730ef8cc18bf0a4ec6f51a",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "compiled",
+          "code": null,
+          "compile_seconds": 0.014835582987871021,
+          "scope": "scripted value reachability; not model accuracy",
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 6
+            },
+            {
+              "label": "remove required field /spores_observed",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 0
+            }
+          ],
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"spores_observed\":true,\"spore_print_richness\":\"moderate\",\"spore_count_estimate\":15000}",
+              "accepted_including_eos": true,
+              "tokens": 30
+            },
+            {
+              "label": "remove required field /spores_observed",
+              "oracle_valid": false,
+              "wire": "{\"spore_print_richness\":\"moderate\",\"spore_count_estimate\":15000}",
+              "accepted_including_eos": false,
+              "tokens": 23
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 1.1578489580133464,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 1.1611815420037601
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"spores_observed\":true,\"spore_print_richness\":\"moderate\",\"spore_count_estimate\":15000}",
+              "accepted_including_eos": true,
+              "tokens": 30
+            },
+            {
+              "label": "remove required field /spores_observed",
+              "oracle_valid": false,
+              "wire": "{\"spore_print_richness\":\"moderate\",\"spore_count_estimate\":15000}",
+              "accepted_including_eos": true,
+              "tokens": 23
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 1.0116529160004575,
+          "invalid_probes_accepted": 1,
+          "valid_probes_blocked": 0,
+          "total_seconds": 1.0137235410220455
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "error",
+          "error": "Unimplemented keys: [\"else\", \"if\", \"then\"]",
+          "total_seconds": 0.0002461250114720315
+        }
+      }
+    },
+    {
+      "id": "T08",
+      "schema_sha256": "c066030b65ba4d818b6f5c37c858ca0188eacdd8820e055eb4c500a31bf9f0a8",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "error",
+          "code": "CONSTRUCTION_UNAVAILABLE",
+          "compile_seconds": 0.011710417020367458,
+          "scope": "compiler only; generation tested separately"
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"sample_id\":\"VA-TS-ABC123\",\"collection_datetime\":\"2026-03-12T12:00:00Z\",\"tephra_layer\":{\"tephra_layer_id\":\"AB-01\",\"tephra_grain_size_microns\":125},\"composition\":[{\"component_code\":\"QZ-1\",\"percent_by_mass\":60}],\"fissure_coordinates\":{\"latitude\":45.1234,\"longitude\":-122.1234}}",
+              "accepted_including_eos": true,
+              "tokens": 112
+            },
+            {
+              "label": "duplicate entire item /composition",
+              "oracle_valid": false,
+              "wire": "{\"sample_id\":\"VA-TS-ABC123\",\"collection_datetime\":\"2026-03-12T12:00:00Z\",\"tephra_layer\":{\"tephra_layer_id\":\"AB-01\",\"tephra_grain_size_microns\":125},\"composition\":[{\"component_code\":\"QZ-1\",\"percent_by_mass\":60},{\"component_code\":\"QZ-1\",\"percent_by_mass\":60}],\"fissure_coordinates\":{\"latitude\":45.1234,\"longitude\":-122.1234}}",
+              "accepted_including_eos": true,
+              "tokens": 127
+            },
+            {
+              "label": "remove required field /composition/0/component_code",
+              "oracle_valid": false,
+              "wire": "{\"sample_id\":\"VA-TS-ABC123\",\"collection_datetime\":\"2026-03-12T12:00:00Z\",\"tephra_layer\":{\"tephra_layer_id\":\"AB-01\",\"tephra_grain_size_microns\":125},\"composition\":[{\"percent_by_mass\":60}],\"fissure_coordinates\":{\"latitude\":45.1234,\"longitude\":-122.1234}}",
+              "accepted_including_eos": false,
+              "tokens": 104
+            },
+            {
+              "label": "remove required field /composition/0/percent_by_mass",
+              "oracle_valid": false,
+              "wire": "{\"sample_id\":\"VA-TS-ABC123\",\"collection_datetime\":\"2026-03-12T12:00:00Z\",\"tephra_layer\":{\"tephra_layer_id\":\"AB-01\",\"tephra_grain_size_microns\":125},\"composition\":[{\"component_code\":\"QZ-1\"}],\"fissure_coordinates\":{\"latitude\":45.1234,\"longitude\":-122.1234}}",
+              "accepted_including_eos": false,
+              "tokens": 105
+            },
+            {
+              "label": "replace target field with separating witness",
+              "oracle_valid": true,
+              "wire": "{\"sample_id\":\"VA-TS-ABC123\",\"collection_datetime\":\"2026-03-12T12:00:00Z\",\"tephra_layer\":{\"tephra_layer_id\":\"AB-01\",\"tephra_grain_size_microns\":125},\"composition\":[{\"component_code\":\"A-1\",\"percent_by_mass\":10},{\"component_code\":\"A-1\",\"percent_by_mass\":20}],\"fissure_coordinates\":{\"latitude\":45.1234,\"longitude\":-122.1234}}",
+              "accepted_including_eos": true,
+              "tokens": 125
+            },
+            {
+              "label": "replace target field with separating witness",
+              "oracle_valid": false,
+              "wire": "{\"sample_id\":\"VA-TS-ABC123\",\"collection_datetime\":\"2026-03-12T12:00:00Z\",\"tephra_layer\":{\"tephra_layer_id\":\"AB-01\",\"tephra_grain_size_microns\":125},\"composition\":[{\"component_code\":\"A-1\",\"percent_by_mass\":10},{\"component_code\":\"A-1\",\"percent_by_mass\":10}],\"fissure_coordinates\":{\"latitude\":45.1234,\"longitude\":-122.1234}}",
+              "accepted_including_eos": true,
+              "tokens": 125
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 3.9969055830151774,
+          "invalid_probes_accepted": 2,
+          "valid_probes_blocked": 0,
+          "total_seconds": 4.058217042009346
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"sample_id\":\"VA-TS-ABC123\",\"collection_datetime\":\"2026-03-12T12:00:00Z\",\"tephra_layer\":{\"tephra_layer_id\":\"AB-01\",\"tephra_grain_size_microns\":125},\"composition\":[{\"component_code\":\"QZ-1\",\"percent_by_mass\":60}],\"fissure_coordinates\":{\"latitude\":45.1234,\"longitude\":-122.1234}}",
+              "accepted_including_eos": true,
+              "tokens": 112
+            },
+            {
+              "label": "duplicate entire item /composition",
+              "oracle_valid": false,
+              "wire": "{\"sample_id\":\"VA-TS-ABC123\",\"collection_datetime\":\"2026-03-12T12:00:00Z\",\"tephra_layer\":{\"tephra_layer_id\":\"AB-01\",\"tephra_grain_size_microns\":125},\"composition\":[{\"component_code\":\"QZ-1\",\"percent_by_mass\":60},{\"component_code\":\"QZ-1\",\"percent_by_mass\":60}],\"fissure_coordinates\":{\"latitude\":45.1234,\"longitude\":-122.1234}}",
+              "accepted_including_eos": true,
+              "tokens": 127
+            },
+            {
+              "label": "remove required field /composition/0/component_code",
+              "oracle_valid": false,
+              "wire": "{\"sample_id\":\"VA-TS-ABC123\",\"collection_datetime\":\"2026-03-12T12:00:00Z\",\"tephra_layer\":{\"tephra_layer_id\":\"AB-01\",\"tephra_grain_size_microns\":125},\"composition\":[{\"percent_by_mass\":60}],\"fissure_coordinates\":{\"latitude\":45.1234,\"longitude\":-122.1234}}",
+              "accepted_including_eos": false,
+              "tokens": 104
+            },
+            {
+              "label": "remove required field /composition/0/percent_by_mass",
+              "oracle_valid": false,
+              "wire": "{\"sample_id\":\"VA-TS-ABC123\",\"collection_datetime\":\"2026-03-12T12:00:00Z\",\"tephra_layer\":{\"tephra_layer_id\":\"AB-01\",\"tephra_grain_size_microns\":125},\"composition\":[{\"component_code\":\"QZ-1\"}],\"fissure_coordinates\":{\"latitude\":45.1234,\"longitude\":-122.1234}}",
+              "accepted_including_eos": false,
+              "tokens": 105
+            },
+            {
+              "label": "replace target field with separating witness",
+              "oracle_valid": true,
+              "wire": "{\"sample_id\":\"VA-TS-ABC123\",\"collection_datetime\":\"2026-03-12T12:00:00Z\",\"tephra_layer\":{\"tephra_layer_id\":\"AB-01\",\"tephra_grain_size_microns\":125},\"composition\":[{\"component_code\":\"A-1\",\"percent_by_mass\":10},{\"component_code\":\"A-1\",\"percent_by_mass\":20}],\"fissure_coordinates\":{\"latitude\":45.1234,\"longitude\":-122.1234}}",
+              "accepted_including_eos": true,
+              "tokens": 125
+            },
+            {
+              "label": "replace target field with separating witness",
+              "oracle_valid": false,
+              "wire": "{\"sample_id\":\"VA-TS-ABC123\",\"collection_datetime\":\"2026-03-12T12:00:00Z\",\"tephra_layer\":{\"tephra_layer_id\":\"AB-01\",\"tephra_grain_size_microns\":125},\"composition\":[{\"component_code\":\"A-1\",\"percent_by_mass\":10},{\"component_code\":\"A-1\",\"percent_by_mass\":10}],\"fissure_coordinates\":{\"latitude\":45.1234,\"longitude\":-122.1234}}",
+              "accepted_including_eos": true,
+              "tokens": 125
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 3.902761792007368,
+          "invalid_probes_accepted": 2,
+          "valid_probes_blocked": 0,
+          "total_seconds": 3.9079263329913374
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "error",
+          "error": "Unimplemented keys: [\"uniqueItems\"]",
+          "total_seconds": 0.008085375011432916
+        }
+      }
+    },
+    {
+      "id": "T09",
+      "schema_sha256": "4ca17e9ae50a9b07295cf37038202dad29025b9bdd058057f2f21ffecf25fdb9",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "error",
+          "code": "CONSTRUCTION_UNAVAILABLE",
+          "compile_seconds": 0.07006333299796097,
+          "scope": "compiler only; generation tested separately"
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"harvest_block_code\":\"HB-OL-123\",\"yield_estimate\":{\"merchantable_m3\":254.3,\"decay_factor_percent\":5,\"confidence_score\":0.92},\"cut_units\":[{\"unit_id\":\"CU-01\",\"unit_area_ha\":12.5,\"retention_type\":\"riparian_buffer\",\"slopes\":{\"average_percent\":12.5,\"max_percent\":22}},{\"unit_id\":\"CU-02\",\"unit_area_ha\":8.0,\"retention_type\":\"patch_retention\",\"slopes\":{\"average_percent\":8,\"max_percent\":15}},{\"unit_id\":\"CU-03\",\"unit_area_ha\":4.75,\"retention_type\":\"single_tree\",\"slopes\":{\"average_percent\":5,\"max_percent\":10}}],\"regeneration_window_years\":5,\"silvicultural_prescription\":\"shelterwood\",\"slope_azimuth_deg\":135,\"type\":\"FOREST_UNIT\",\"required\":true}",
+              "accepted_including_eos": true,
+              "tokens": 210
+            },
+            {
+              "label": "duplicate entire item /cut_units",
+              "oracle_valid": false,
+              "wire": "{\"harvest_block_code\":\"HB-OL-123\",\"yield_estimate\":{\"merchantable_m3\":254.3,\"decay_factor_percent\":5,\"confidence_score\":0.92},\"cut_units\":[{\"unit_id\":\"CU-01\",\"unit_area_ha\":12.5,\"retention_type\":\"riparian_buffer\",\"slopes\":{\"average_percent\":12.5,\"max_percent\":22}},{\"unit_id\":\"CU-01\",\"unit_area_ha\":12.5,\"retention_type\":\"riparian_buffer\",\"slopes\":{\"average_percent\":12.5,\"max_percent\":22}}],\"regeneration_window_years\":5,\"silvicultural_prescription\":\"shelterwood\",\"slope_azimuth_deg\":135,\"type\":\"FOREST_UNIT\",\"required\":true}",
+              "accepted_including_eos": true,
+              "tokens": 174
+            },
+            {
+              "label": "remove required field /cut_units/0/slopes/average_percent",
+              "oracle_valid": false,
+              "wire": "{\"harvest_block_code\":\"HB-OL-123\",\"yield_estimate\":{\"merchantable_m3\":254.3,\"decay_factor_percent\":5,\"confidence_score\":0.92},\"cut_units\":[{\"unit_id\":\"CU-01\",\"unit_area_ha\":12.5,\"retention_type\":\"riparian_buffer\",\"slopes\":{\"max_percent\":22}},{\"unit_id\":\"CU-02\",\"unit_area_ha\":8.0,\"retention_type\":\"patch_retention\",\"slopes\":{\"average_percent\":8,\"max_percent\":15}},{\"unit_id\":\"CU-03\",\"unit_area_ha\":4.75,\"retention_type\":\"single_tree\",\"slopes\":{\"average_percent\":5,\"max_percent\":10}}],\"regeneration_window_years\":5,\"silvicultural_prescription\":\"shelterwood\",\"slope_azimuth_deg\":135,\"type\":\"FOREST_UNIT\",\"required\":true}",
+              "accepted_including_eos": false,
+              "tokens": 202
+            },
+            {
+              "label": "below minimum /cut_units/0/slopes/average_percent",
+              "oracle_valid": false,
+              "wire": "{\"harvest_block_code\":\"HB-OL-123\",\"yield_estimate\":{\"merchantable_m3\":254.3,\"decay_factor_percent\":5,\"confidence_score\":0.92},\"cut_units\":[{\"unit_id\":\"CU-01\",\"unit_area_ha\":12.5,\"retention_type\":\"riparian_buffer\",\"slopes\":{\"average_percent\":-0.9,\"max_percent\":22}},{\"unit_id\":\"CU-02\",\"unit_area_ha\":8.0,\"retention_type\":\"patch_retention\",\"slopes\":{\"average_percent\":8,\"max_percent\":15}},{\"unit_id\":\"CU-03\",\"unit_area_ha\":4.75,\"retention_type\":\"single_tree\",\"slopes\":{\"average_percent\":5,\"max_percent\":10}}],\"regeneration_window_years\":5,\"silvicultural_prescription\":\"shelterwood\",\"slope_azimuth_deg\":135,\"type\":\"FOREST_UNIT\",\"required\":true}",
+              "accepted_including_eos": false,
+              "tokens": 209
+            },
+            {
+              "label": "replace target field with separating witness",
+              "oracle_valid": true,
+              "wire": "{\"harvest_block_code\":\"HB-OL-123\",\"yield_estimate\":{\"merchantable_m3\":254.3,\"decay_factor_percent\":5,\"confidence_score\":0.92},\"cut_units\":[{\"unit_id\":\"CU-01\",\"unit_area_ha\":1},{\"unit_id\":\"CU-01\",\"unit_area_ha\":1,\"slopes\":{\"average_percent\":2}}],\"regeneration_window_years\":5,\"silvicultural_prescription\":\"shelterwood\",\"slope_azimuth_deg\":135,\"type\":\"FOREST_UNIT\",\"required\":true}",
+              "accepted_including_eos": true,
+              "tokens": 122
+            },
+            {
+              "label": "replace target field with separating witness",
+              "oracle_valid": false,
+              "wire": "{\"harvest_block_code\":\"HB-OL-123\",\"yield_estimate\":{\"merchantable_m3\":254.3,\"decay_factor_percent\":5,\"confidence_score\":0.92},\"cut_units\":[{\"unit_id\":\"CU-01\",\"unit_area_ha\":1},{\"unit_id\":\"CU-01\",\"unit_area_ha\":1}],\"regeneration_window_years\":5,\"silvicultural_prescription\":\"shelterwood\",\"slope_azimuth_deg\":135,\"type\":\"FOREST_UNIT\",\"required\":true}",
+              "accepted_including_eos": true,
+              "tokens": 113
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.014837249997071922,
+          "invalid_probes_accepted": 2,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.02173783301259391
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"harvest_block_code\":\"HB-OL-123\",\"yield_estimate\":{\"merchantable_m3\":254.3,\"decay_factor_percent\":5,\"confidence_score\":0.92},\"cut_units\":[{\"unit_id\":\"CU-01\",\"unit_area_ha\":12.5,\"retention_type\":\"riparian_buffer\",\"slopes\":{\"average_percent\":12.5,\"max_percent\":22}},{\"unit_id\":\"CU-02\",\"unit_area_ha\":8.0,\"retention_type\":\"patch_retention\",\"slopes\":{\"average_percent\":8,\"max_percent\":15}},{\"unit_id\":\"CU-03\",\"unit_area_ha\":4.75,\"retention_type\":\"single_tree\",\"slopes\":{\"average_percent\":5,\"max_percent\":10}}],\"regeneration_window_years\":5,\"silvicultural_prescription\":\"shelterwood\",\"slope_azimuth_deg\":135,\"type\":\"FOREST_UNIT\",\"required\":true}",
+              "accepted_including_eos": true,
+              "tokens": 210
+            },
+            {
+              "label": "duplicate entire item /cut_units",
+              "oracle_valid": false,
+              "wire": "{\"harvest_block_code\":\"HB-OL-123\",\"yield_estimate\":{\"merchantable_m3\":254.3,\"decay_factor_percent\":5,\"confidence_score\":0.92},\"cut_units\":[{\"unit_id\":\"CU-01\",\"unit_area_ha\":12.5,\"retention_type\":\"riparian_buffer\",\"slopes\":{\"average_percent\":12.5,\"max_percent\":22}},{\"unit_id\":\"CU-01\",\"unit_area_ha\":12.5,\"retention_type\":\"riparian_buffer\",\"slopes\":{\"average_percent\":12.5,\"max_percent\":22}}],\"regeneration_window_years\":5,\"silvicultural_prescription\":\"shelterwood\",\"slope_azimuth_deg\":135,\"type\":\"FOREST_UNIT\",\"required\":true}",
+              "accepted_including_eos": true,
+              "tokens": 174
+            },
+            {
+              "label": "remove required field /cut_units/0/slopes/average_percent",
+              "oracle_valid": false,
+              "wire": "{\"harvest_block_code\":\"HB-OL-123\",\"yield_estimate\":{\"merchantable_m3\":254.3,\"decay_factor_percent\":5,\"confidence_score\":0.92},\"cut_units\":[{\"unit_id\":\"CU-01\",\"unit_area_ha\":12.5,\"retention_type\":\"riparian_buffer\",\"slopes\":{\"max_percent\":22}},{\"unit_id\":\"CU-02\",\"unit_area_ha\":8.0,\"retention_type\":\"patch_retention\",\"slopes\":{\"average_percent\":8,\"max_percent\":15}},{\"unit_id\":\"CU-03\",\"unit_area_ha\":4.75,\"retention_type\":\"single_tree\",\"slopes\":{\"average_percent\":5,\"max_percent\":10}}],\"regeneration_window_years\":5,\"silvicultural_prescription\":\"shelterwood\",\"slope_azimuth_deg\":135,\"type\":\"FOREST_UNIT\",\"required\":true}",
+              "accepted_including_eos": true,
+              "tokens": 202
+            },
+            {
+              "label": "below minimum /cut_units/0/slopes/average_percent",
+              "oracle_valid": false,
+              "wire": "{\"harvest_block_code\":\"HB-OL-123\",\"yield_estimate\":{\"merchantable_m3\":254.3,\"decay_factor_percent\":5,\"confidence_score\":0.92},\"cut_units\":[{\"unit_id\":\"CU-01\",\"unit_area_ha\":12.5,\"retention_type\":\"riparian_buffer\",\"slopes\":{\"average_percent\":-0.9,\"max_percent\":22}},{\"unit_id\":\"CU-02\",\"unit_area_ha\":8.0,\"retention_type\":\"patch_retention\",\"slopes\":{\"average_percent\":8,\"max_percent\":15}},{\"unit_id\":\"CU-03\",\"unit_area_ha\":4.75,\"retention_type\":\"single_tree\",\"slopes\":{\"average_percent\":5,\"max_percent\":10}}],\"regeneration_window_years\":5,\"silvicultural_prescription\":\"shelterwood\",\"slope_azimuth_deg\":135,\"type\":\"FOREST_UNIT\",\"required\":true}",
+              "accepted_including_eos": false,
+              "tokens": 209
+            },
+            {
+              "label": "replace target field with separating witness",
+              "oracle_valid": true,
+              "wire": "{\"harvest_block_code\":\"HB-OL-123\",\"yield_estimate\":{\"merchantable_m3\":254.3,\"decay_factor_percent\":5,\"confidence_score\":0.92},\"cut_units\":[{\"unit_id\":\"CU-01\",\"unit_area_ha\":1},{\"unit_id\":\"CU-01\",\"unit_area_ha\":1,\"slopes\":{\"average_percent\":2}}],\"regeneration_window_years\":5,\"silvicultural_prescription\":\"shelterwood\",\"slope_azimuth_deg\":135,\"type\":\"FOREST_UNIT\",\"required\":true}",
+              "accepted_including_eos": true,
+              "tokens": 122
+            },
+            {
+              "label": "replace target field with separating witness",
+              "oracle_valid": false,
+              "wire": "{\"harvest_block_code\":\"HB-OL-123\",\"yield_estimate\":{\"merchantable_m3\":254.3,\"decay_factor_percent\":5,\"confidence_score\":0.92},\"cut_units\":[{\"unit_id\":\"CU-01\",\"unit_area_ha\":1},{\"unit_id\":\"CU-01\",\"unit_area_ha\":1}],\"regeneration_window_years\":5,\"silvicultural_prescription\":\"shelterwood\",\"slope_azimuth_deg\":135,\"type\":\"FOREST_UNIT\",\"required\":true}",
+              "accepted_including_eos": true,
+              "tokens": 113
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.013569375005317852,
+          "invalid_probes_accepted": 3,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.018842000019503757
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "error",
+          "error": "Unimplemented keys: [\"uniqueItems\"]",
+          "total_seconds": 0.00019262501155026257
+        }
+      }
+    },
+    {
+      "id": "T10",
+      "schema_sha256": "74863de3ea09b70993d818ba2ea1700707fabc725c2846f221ea4d2d5dab2647",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "error",
+          "code": "CONSTRUCTION_UNAVAILABLE",
+          "compile_seconds": 0.006463625002652407,
+          "scope": "compiler only; generation tested separately"
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"tank_identifier\":\"TANK-A1B\",\"monitoring_event\":{\"sample_time\":\"2026-03-12T09:15:00Z\",\"analyte_panel\":{\"turbidity_ntu\":0.7,\"nitrate_mg_L\":5.2,\"phosphate_mg_L\":0.03}},\"filtration_config\":{\"flow_rate_L_min\":15.0,\"media_bed\":{\"media_type\":\"sintered-glass\",\"depth_mm\":120}},\"preferred_bioload_index\":1.8,\"heterotroph_ratio\":\"4:1\",\"aquarium_type\":\"reef\"}",
+              "accepted_including_eos": true,
+              "tokens": 136
+            },
+            {
+              "label": "remove required field /monitoring_event/analyte_panel/turbidity_ntu",
+              "oracle_valid": false,
+              "wire": "{\"tank_identifier\":\"TANK-A1B\",\"monitoring_event\":{\"sample_time\":\"2026-03-12T09:15:00Z\",\"analyte_panel\":{\"nitrate_mg_L\":5.2,\"phosphate_mg_L\":0.03}},\"filtration_config\":{\"flow_rate_L_min\":15.0,\"media_bed\":{\"media_type\":\"sintered-glass\",\"depth_mm\":120}},\"preferred_bioload_index\":1.8,\"heterotroph_ratio\":\"4:1\",\"aquarium_type\":\"reef\"}",
+              "accepted_including_eos": false,
+              "tokens": 126
+            },
+            {
+              "label": "remove required field /monitoring_event/analyte_panel/nitrate_mg_L",
+              "oracle_valid": false,
+              "wire": "{\"tank_identifier\":\"TANK-A1B\",\"monitoring_event\":{\"sample_time\":\"2026-03-12T09:15:00Z\",\"analyte_panel\":{\"turbidity_ntu\":0.7,\"phosphate_mg_L\":0.03}},\"filtration_config\":{\"flow_rate_L_min\":15.0,\"media_bed\":{\"media_type\":\"sintered-glass\",\"depth_mm\":120}},\"preferred_bioload_index\":1.8,\"heterotroph_ratio\":\"4:1\",\"aquarium_type\":\"reef\"}",
+              "accepted_including_eos": false,
+              "tokens": 126
+            },
+            {
+              "label": "below minimum /monitoring_event/analyte_panel/turbidity_ntu",
+              "oracle_valid": false,
+              "wire": "{\"tank_identifier\":\"TANK-A1B\",\"monitoring_event\":{\"sample_time\":\"2026-03-12T09:15:00Z\",\"analyte_panel\":{\"turbidity_ntu\":-1,\"nitrate_mg_L\":5.2,\"phosphate_mg_L\":0.03}},\"filtration_config\":{\"flow_rate_L_min\":15.0,\"media_bed\":{\"media_type\":\"sintered-glass\",\"depth_mm\":120}},\"preferred_bioload_index\":1.8,\"heterotroph_ratio\":\"4:1\",\"aquarium_type\":\"reef\"}",
+              "accepted_including_eos": false,
+              "tokens": 134
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 3.5140432920015883,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 3.521037541999249
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"tank_identifier\":\"TANK-A1B\",\"monitoring_event\":{\"sample_time\":\"2026-03-12T09:15:00Z\",\"analyte_panel\":{\"turbidity_ntu\":0.7,\"nitrate_mg_L\":5.2,\"phosphate_mg_L\":0.03}},\"filtration_config\":{\"flow_rate_L_min\":15.0,\"media_bed\":{\"media_type\":\"sintered-glass\",\"depth_mm\":120}},\"preferred_bioload_index\":1.8,\"heterotroph_ratio\":\"4:1\",\"aquarium_type\":\"reef\"}",
+              "accepted_including_eos": true,
+              "tokens": 136
+            },
+            {
+              "label": "remove required field /monitoring_event/analyte_panel/turbidity_ntu",
+              "oracle_valid": false,
+              "wire": "{\"tank_identifier\":\"TANK-A1B\",\"monitoring_event\":{\"sample_time\":\"2026-03-12T09:15:00Z\",\"analyte_panel\":{\"nitrate_mg_L\":5.2,\"phosphate_mg_L\":0.03}},\"filtration_config\":{\"flow_rate_L_min\":15.0,\"media_bed\":{\"media_type\":\"sintered-glass\",\"depth_mm\":120}},\"preferred_bioload_index\":1.8,\"heterotroph_ratio\":\"4:1\",\"aquarium_type\":\"reef\"}",
+              "accepted_including_eos": true,
+              "tokens": 126
+            },
+            {
+              "label": "remove required field /monitoring_event/analyte_panel/nitrate_mg_L",
+              "oracle_valid": false,
+              "wire": "{\"tank_identifier\":\"TANK-A1B\",\"monitoring_event\":{\"sample_time\":\"2026-03-12T09:15:00Z\",\"analyte_panel\":{\"turbidity_ntu\":0.7,\"phosphate_mg_L\":0.03}},\"filtration_config\":{\"flow_rate_L_min\":15.0,\"media_bed\":{\"media_type\":\"sintered-glass\",\"depth_mm\":120}},\"preferred_bioload_index\":1.8,\"heterotroph_ratio\":\"4:1\",\"aquarium_type\":\"reef\"}",
+              "accepted_including_eos": true,
+              "tokens": 126
+            },
+            {
+              "label": "below minimum /monitoring_event/analyte_panel/turbidity_ntu",
+              "oracle_valid": false,
+              "wire": "{\"tank_identifier\":\"TANK-A1B\",\"monitoring_event\":{\"sample_time\":\"2026-03-12T09:15:00Z\",\"analyte_panel\":{\"turbidity_ntu\":-1,\"nitrate_mg_L\":5.2,\"phosphate_mg_L\":0.03}},\"filtration_config\":{\"flow_rate_L_min\":15.0,\"media_bed\":{\"media_type\":\"sintered-glass\",\"depth_mm\":120}},\"preferred_bioload_index\":1.8,\"heterotroph_ratio\":\"4:1\",\"aquarium_type\":\"reef\"}",
+              "accepted_including_eos": false,
+              "tokens": 134
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 3.4784006669942755,
+          "invalid_probes_accepted": 2,
+          "valid_probes_blocked": 0,
+          "total_seconds": 3.489480124990223
+        },
+        "llguidance": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"tank_identifier\":\"TANK-A1B\",\"monitoring_event\":{\"sample_time\":\"2026-03-12T09:15:00Z\",\"analyte_panel\":{\"turbidity_ntu\":0.7,\"nitrate_mg_L\":5.2,\"phosphate_mg_L\":0.03}},\"filtration_config\":{\"flow_rate_L_min\":15.0,\"media_bed\":{\"media_type\":\"sintered-glass\",\"depth_mm\":120}},\"preferred_bioload_index\":1.8,\"heterotroph_ratio\":\"4:1\",\"aquarium_type\":\"reef\"}",
+              "accepted_including_eos": true,
+              "tokens": 136
+            },
+            {
+              "label": "remove required field /monitoring_event/analyte_panel/turbidity_ntu",
+              "oracle_valid": false,
+              "wire": "{\"tank_identifier\":\"TANK-A1B\",\"monitoring_event\":{\"sample_time\":\"2026-03-12T09:15:00Z\",\"analyte_panel\":{\"nitrate_mg_L\":5.2,\"phosphate_mg_L\":0.03}},\"filtration_config\":{\"flow_rate_L_min\":15.0,\"media_bed\":{\"media_type\":\"sintered-glass\",\"depth_mm\":120}},\"preferred_bioload_index\":1.8,\"heterotroph_ratio\":\"4:1\",\"aquarium_type\":\"reef\"}",
+              "accepted_including_eos": false,
+              "tokens": 126
+            },
+            {
+              "label": "remove required field /monitoring_event/analyte_panel/nitrate_mg_L",
+              "oracle_valid": false,
+              "wire": "{\"tank_identifier\":\"TANK-A1B\",\"monitoring_event\":{\"sample_time\":\"2026-03-12T09:15:00Z\",\"analyte_panel\":{\"turbidity_ntu\":0.7,\"phosphate_mg_L\":0.03}},\"filtration_config\":{\"flow_rate_L_min\":15.0,\"media_bed\":{\"media_type\":\"sintered-glass\",\"depth_mm\":120}},\"preferred_bioload_index\":1.8,\"heterotroph_ratio\":\"4:1\",\"aquarium_type\":\"reef\"}",
+              "accepted_including_eos": false,
+              "tokens": 126
+            },
+            {
+              "label": "below minimum /monitoring_event/analyte_panel/turbidity_ntu",
+              "oracle_valid": false,
+              "wire": "{\"tank_identifier\":\"TANK-A1B\",\"monitoring_event\":{\"sample_time\":\"2026-03-12T09:15:00Z\",\"analyte_panel\":{\"turbidity_ntu\":-1,\"nitrate_mg_L\":5.2,\"phosphate_mg_L\":0.03}},\"filtration_config\":{\"flow_rate_L_min\":15.0,\"media_bed\":{\"media_type\":\"sintered-glass\",\"depth_mm\":120}},\"preferred_bioload_index\":1.8,\"heterotroph_ratio\":\"4:1\",\"aquarium_type\":\"reef\"}",
+              "accepted_including_eos": false,
+              "tokens": 134
+            }
+          ],
+          "warnings": [],
+          "status": "compiled",
+          "compile_seconds": 0.010876334010390565,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.03242812500684522
+        }
+      }
+    },
+    {
+      "id": "T11",
+      "schema_sha256": "093d986ee19f04a6d7da3047219880a1368f8a14e063680232e4d4b224c9dbf5",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "error",
+          "code": "CONSTRUCTION_UNAVAILABLE",
+          "compile_seconds": 0.0888674580201041,
+          "scope": "compiler only; generation tested separately"
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"harvest_plan_id\":\"FTH-042581\",\"coupe_geometry\":{\"boundary_ref\":\"CPE-042581\",\"boundary\":{\"centroid\":{\"lat\":48.275416,\"lon\":-123.456789},\"area_ha\":15.3}},\"harvest_method\":\"shelterwood\",\"dbh_distribution\":{\"min_dbh_cm\":10,\"max_dbh_cm\":60,\"classes\":[10,20,30,40,50,60]},\"slope_percent\":14.2}",
+              "accepted_including_eos": true,
+              "tokens": 129
+            },
+            {
+              "label": "remove required field /coupe_geometry/boundary/centroid/lat",
+              "oracle_valid": false,
+              "wire": "{\"harvest_plan_id\":\"FTH-042581\",\"coupe_geometry\":{\"boundary_ref\":\"CPE-042581\",\"boundary\":{\"centroid\":{\"lon\":-123.456789},\"area_ha\":15.3}},\"harvest_method\":\"shelterwood\",\"dbh_distribution\":{\"min_dbh_cm\":10,\"max_dbh_cm\":60,\"classes\":[10,20,30,40,50,60]},\"slope_percent\":14.2}",
+              "accepted_including_eos": false,
+              "tokens": 117
+            },
+            {
+              "label": "remove required field /coupe_geometry/boundary/centroid/lon",
+              "oracle_valid": false,
+              "wire": "{\"harvest_plan_id\":\"FTH-042581\",\"coupe_geometry\":{\"boundary_ref\":\"CPE-042581\",\"boundary\":{\"centroid\":{\"lat\":48.275416},\"area_ha\":15.3}},\"harvest_method\":\"shelterwood\",\"dbh_distribution\":{\"min_dbh_cm\":10,\"max_dbh_cm\":60,\"classes\":[10,20,30,40,50,60]},\"slope_percent\":14.2}",
+              "accepted_including_eos": false,
+              "tokens": 116
+            },
+            {
+              "label": "below minimum /coupe_geometry/boundary/centroid/lat",
+              "oracle_valid": false,
+              "wire": "{\"harvest_plan_id\":\"FTH-042581\",\"coupe_geometry\":{\"boundary_ref\":\"CPE-042581\",\"boundary\":{\"centroid\":{\"lat\":-91,\"lon\":-123.456789},\"area_ha\":15.3}},\"harvest_method\":\"shelterwood\",\"dbh_distribution\":{\"min_dbh_cm\":10,\"max_dbh_cm\":60,\"classes\":[10,20,30,40,50,60]},\"slope_percent\":14.2}",
+              "accepted_including_eos": false,
+              "tokens": 122
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 2.177429332979955,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 2.1902286659751553
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"harvest_plan_id\":\"FTH-042581\",\"coupe_geometry\":{\"boundary_ref\":\"CPE-042581\",\"boundary\":{\"centroid\":{\"lat\":48.275416,\"lon\":-123.456789},\"area_ha\":15.3}},\"harvest_method\":\"shelterwood\",\"dbh_distribution\":{\"min_dbh_cm\":10,\"max_dbh_cm\":60,\"classes\":[10,20,30,40,50,60]},\"slope_percent\":14.2}",
+              "accepted_including_eos": true,
+              "tokens": 129
+            },
+            {
+              "label": "remove required field /coupe_geometry/boundary/centroid/lat",
+              "oracle_valid": false,
+              "wire": "{\"harvest_plan_id\":\"FTH-042581\",\"coupe_geometry\":{\"boundary_ref\":\"CPE-042581\",\"boundary\":{\"centroid\":{\"lon\":-123.456789},\"area_ha\":15.3}},\"harvest_method\":\"shelterwood\",\"dbh_distribution\":{\"min_dbh_cm\":10,\"max_dbh_cm\":60,\"classes\":[10,20,30,40,50,60]},\"slope_percent\":14.2}",
+              "accepted_including_eos": false,
+              "tokens": 117
+            },
+            {
+              "label": "remove required field /coupe_geometry/boundary/centroid/lon",
+              "oracle_valid": false,
+              "wire": "{\"harvest_plan_id\":\"FTH-042581\",\"coupe_geometry\":{\"boundary_ref\":\"CPE-042581\",\"boundary\":{\"centroid\":{\"lat\":48.275416},\"area_ha\":15.3}},\"harvest_method\":\"shelterwood\",\"dbh_distribution\":{\"min_dbh_cm\":10,\"max_dbh_cm\":60,\"classes\":[10,20,30,40,50,60]},\"slope_percent\":14.2}",
+              "accepted_including_eos": false,
+              "tokens": 116
+            },
+            {
+              "label": "below minimum /coupe_geometry/boundary/centroid/lat",
+              "oracle_valid": false,
+              "wire": "{\"harvest_plan_id\":\"FTH-042581\",\"coupe_geometry\":{\"boundary_ref\":\"CPE-042581\",\"boundary\":{\"centroid\":{\"lat\":-91,\"lon\":-123.456789},\"area_ha\":15.3}},\"harvest_method\":\"shelterwood\",\"dbh_distribution\":{\"min_dbh_cm\":10,\"max_dbh_cm\":60,\"classes\":[10,20,30,40,50,60]},\"slope_percent\":14.2}",
+              "accepted_including_eos": false,
+              "tokens": 122
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 2.216665207990445,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 2.2367578329867683
+        },
+        "llguidance": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"harvest_plan_id\":\"FTH-042581\",\"coupe_geometry\":{\"boundary_ref\":\"CPE-042581\",\"boundary\":{\"centroid\":{\"lat\":48.275416,\"lon\":-123.456789},\"area_ha\":15.3}},\"harvest_method\":\"shelterwood\",\"dbh_distribution\":{\"min_dbh_cm\":10,\"max_dbh_cm\":60,\"classes\":[10,20,30,40,50,60]},\"slope_percent\":14.2}",
+              "accepted_including_eos": true,
+              "tokens": 129
+            },
+            {
+              "label": "remove required field /coupe_geometry/boundary/centroid/lat",
+              "oracle_valid": false,
+              "wire": "{\"harvest_plan_id\":\"FTH-042581\",\"coupe_geometry\":{\"boundary_ref\":\"CPE-042581\",\"boundary\":{\"centroid\":{\"lon\":-123.456789},\"area_ha\":15.3}},\"harvest_method\":\"shelterwood\",\"dbh_distribution\":{\"min_dbh_cm\":10,\"max_dbh_cm\":60,\"classes\":[10,20,30,40,50,60]},\"slope_percent\":14.2}",
+              "accepted_including_eos": false,
+              "tokens": 117
+            },
+            {
+              "label": "remove required field /coupe_geometry/boundary/centroid/lon",
+              "oracle_valid": false,
+              "wire": "{\"harvest_plan_id\":\"FTH-042581\",\"coupe_geometry\":{\"boundary_ref\":\"CPE-042581\",\"boundary\":{\"centroid\":{\"lat\":48.275416},\"area_ha\":15.3}},\"harvest_method\":\"shelterwood\",\"dbh_distribution\":{\"min_dbh_cm\":10,\"max_dbh_cm\":60,\"classes\":[10,20,30,40,50,60]},\"slope_percent\":14.2}",
+              "accepted_including_eos": false,
+              "tokens": 116
+            },
+            {
+              "label": "below minimum /coupe_geometry/boundary/centroid/lat",
+              "oracle_valid": false,
+              "wire": "{\"harvest_plan_id\":\"FTH-042581\",\"coupe_geometry\":{\"boundary_ref\":\"CPE-042581\",\"boundary\":{\"centroid\":{\"lat\":-91,\"lon\":-123.456789},\"area_ha\":15.3}},\"harvest_method\":\"shelterwood\",\"dbh_distribution\":{\"min_dbh_cm\":10,\"max_dbh_cm\":60,\"classes\":[10,20,30,40,50,60]},\"slope_percent\":14.2}",
+              "accepted_including_eos": false,
+              "tokens": 122
+            }
+          ],
+          "warnings": [],
+          "status": "compiled",
+          "compile_seconds": 0.012889167002867907,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.03659616698860191
+        }
+      }
+    },
+    {
+      "id": "T12",
+      "schema_sha256": "beaf3fd159201be18123df7811c98d21c41876eb6e109a3073105de538f47474",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "error",
+          "code": "CONSTRUCTION_UNAVAILABLE",
+          "compile_seconds": 0.08427700001630001,
+          "scope": "compiler only; generation tested separately"
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"log_entry_id\":\"AR-ABC123\",\"utc_timestamp\":\"2026-03-12T14:22:00Z\",\"callsign_prefix\":\"K1\",\"full_callsign\":\"K1ABC\",\"grid_locator\":\"FN31TX\",\"frequency_hz\":7074000,\"mode\":\"FT8\",\"reports\":{\"rx_report\":\"59\",\"tx_report\":\"59\"},\"qsl_confirmed\":true,\"ft8_sequence\":{\"frame_number\":123,\"decoded_hash\":\"a1b2c3d4e5f67890\"}}",
+              "accepted_including_eos": true,
+              "tokens": 128
+            },
+            {
+              "label": "remove required field /reports/rx_report",
+              "oracle_valid": false,
+              "wire": "{\"log_entry_id\":\"AR-ABC123\",\"utc_timestamp\":\"2026-03-12T14:22:00Z\",\"callsign_prefix\":\"K1\",\"full_callsign\":\"K1ABC\",\"grid_locator\":\"FN31TX\",\"frequency_hz\":7074000,\"mode\":\"FT8\",\"reports\":{\"tx_report\":\"59\"},\"qsl_confirmed\":true,\"ft8_sequence\":{\"frame_number\":123,\"decoded_hash\":\"a1b2c3d4e5f67890\"}}",
+              "accepted_including_eos": false,
+              "tokens": 122
+            },
+            {
+              "label": "remove required field /reports/tx_report",
+              "oracle_valid": false,
+              "wire": "{\"log_entry_id\":\"AR-ABC123\",\"utc_timestamp\":\"2026-03-12T14:22:00Z\",\"callsign_prefix\":\"K1\",\"full_callsign\":\"K1ABC\",\"grid_locator\":\"FN31TX\",\"frequency_hz\":7074000,\"mode\":\"FT8\",\"reports\":{\"rx_report\":\"59\"},\"qsl_confirmed\":true,\"ft8_sequence\":{\"frame_number\":123,\"decoded_hash\":\"a1b2c3d4e5f67890\"}}",
+              "accepted_including_eos": false,
+              "tokens": 122
+            },
+            {
+              "label": "violate pattern /reports/rx_report",
+              "oracle_valid": false,
+              "wire": "{\"log_entry_id\":\"AR-ABC123\",\"utc_timestamp\":\"2026-03-12T14:22:00Z\",\"callsign_prefix\":\"K1\",\"full_callsign\":\"K1ABC\",\"grid_locator\":\"FN31TX\",\"frequency_hz\":7074000,\"mode\":\"FT8\",\"reports\":{\"rx_report\":\"!\",\"tx_report\":\"59\"},\"qsl_confirmed\":true,\"ft8_sequence\":{\"frame_number\":123,\"decoded_hash\":\"a1b2c3d4e5f67890\"}}",
+              "accepted_including_eos": false,
+              "tokens": 127
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.010702166007831693,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.01436908301548101
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"log_entry_id\":\"AR-ABC123\",\"utc_timestamp\":\"2026-03-12T14:22:00Z\",\"callsign_prefix\":\"K1\",\"full_callsign\":\"K1ABC\",\"grid_locator\":\"FN31TX\",\"frequency_hz\":7074000,\"mode\":\"FT8\",\"reports\":{\"rx_report\":\"59\",\"tx_report\":\"59\"},\"qsl_confirmed\":true,\"ft8_sequence\":{\"frame_number\":123,\"decoded_hash\":\"a1b2c3d4e5f67890\"}}",
+              "accepted_including_eos": true,
+              "tokens": 128
+            },
+            {
+              "label": "remove required field /reports/rx_report",
+              "oracle_valid": false,
+              "wire": "{\"log_entry_id\":\"AR-ABC123\",\"utc_timestamp\":\"2026-03-12T14:22:00Z\",\"callsign_prefix\":\"K1\",\"full_callsign\":\"K1ABC\",\"grid_locator\":\"FN31TX\",\"frequency_hz\":7074000,\"mode\":\"FT8\",\"reports\":{\"tx_report\":\"59\"},\"qsl_confirmed\":true,\"ft8_sequence\":{\"frame_number\":123,\"decoded_hash\":\"a1b2c3d4e5f67890\"}}",
+              "accepted_including_eos": false,
+              "tokens": 122
+            },
+            {
+              "label": "remove required field /reports/tx_report",
+              "oracle_valid": false,
+              "wire": "{\"log_entry_id\":\"AR-ABC123\",\"utc_timestamp\":\"2026-03-12T14:22:00Z\",\"callsign_prefix\":\"K1\",\"full_callsign\":\"K1ABC\",\"grid_locator\":\"FN31TX\",\"frequency_hz\":7074000,\"mode\":\"FT8\",\"reports\":{\"rx_report\":\"59\"},\"qsl_confirmed\":true,\"ft8_sequence\":{\"frame_number\":123,\"decoded_hash\":\"a1b2c3d4e5f67890\"}}",
+              "accepted_including_eos": false,
+              "tokens": 122
+            },
+            {
+              "label": "violate pattern /reports/rx_report",
+              "oracle_valid": false,
+              "wire": "{\"log_entry_id\":\"AR-ABC123\",\"utc_timestamp\":\"2026-03-12T14:22:00Z\",\"callsign_prefix\":\"K1\",\"full_callsign\":\"K1ABC\",\"grid_locator\":\"FN31TX\",\"frequency_hz\":7074000,\"mode\":\"FT8\",\"reports\":{\"rx_report\":\"!\",\"tx_report\":\"59\"},\"qsl_confirmed\":true,\"ft8_sequence\":{\"frame_number\":123,\"decoded_hash\":\"a1b2c3d4e5f67890\"}}",
+              "accepted_including_eos": false,
+              "tokens": 127
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.009018832992296666,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.011635082977591082
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "error",
+          "error": "Unimplemented keys: [\"if\", \"then\"]",
+          "total_seconds": 0.0002062499988824129
+        }
+      }
+    },
+    {
+      "id": "T13",
+      "schema_sha256": "4dfde23b85be863fde8beb2d65aca7b585e10e00d52f0e34b83a24ad1def2cfd",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "error",
+          "code": "CONSTRUCTION_UNAVAILABLE",
+          "compile_seconds": 0.006900624983245507,
+          "scope": "compiler only; generation tested separately"
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"loft_registry\":\"LOFT-NPA01\",\"race_identifier\":\"RACE-260312\",\"race_type\":\"long_distance\",\"release_coordinates\":{\"latitude\":34.0522,\"longitude\":-118.2437},\"pigeons\":[{\"band_code\":\"PB-1024-A\",\"arrival_timestamp\":\"2026-03-12T09:12:45Z\",\"velocity_m_per_min\":623.5,\"wing_span_mm\":320,\"photograph_reference\":\"photos/PB-1024-A.jpg\"},{\"band_code\":\"RC-2048-B\",\"arrival_timestamp\":\"2026-03-12T09:18:10Z\",\"velocity_m_per_min\":615.2,\"wing_span_mm\":305,\"photograph_reference\":null},{\"band_code\":\"LS-0001-C\",\"arrival_timestamp\":\"2026-03-12T09:25:05Z\",\"velocity_m_per_min\":598.0,\"wing_span_mm\":290,\"photograph_reference\":\"photos/LS-0001-C.jpg\"}],\"mandatory_checkpoint\":{\"checkpoint_id\":\"CP-007\",\"checkpoint_timestamp\":\"2026-03-11T22:00:00Z\"},\"disqualified_reason\":null}",
+              "accepted_including_eos": true,
+              "tokens": 301
+            },
+            {
+              "label": "remove required field /pigeons/0/band_code",
+              "oracle_valid": false,
+              "wire": "{\"loft_registry\":\"LOFT-NPA01\",\"race_identifier\":\"RACE-260312\",\"race_type\":\"long_distance\",\"release_coordinates\":{\"latitude\":34.0522,\"longitude\":-118.2437},\"pigeons\":[{\"arrival_timestamp\":\"2026-03-12T09:12:45Z\",\"velocity_m_per_min\":623.5,\"wing_span_mm\":320,\"photograph_reference\":\"photos/PB-1024-A.jpg\"},{\"band_code\":\"RC-2048-B\",\"arrival_timestamp\":\"2026-03-12T09:18:10Z\",\"velocity_m_per_min\":615.2,\"wing_span_mm\":305,\"photograph_reference\":null},{\"band_code\":\"LS-0001-C\",\"arrival_timestamp\":\"2026-03-12T09:25:05Z\",\"velocity_m_per_min\":598.0,\"wing_span_mm\":290,\"photograph_reference\":\"photos/LS-0001-C.jpg\"}],\"mandatory_checkpoint\":{\"checkpoint_id\":\"CP-007\",\"checkpoint_timestamp\":\"2026-03-11T22:00:00Z\"},\"disqualified_reason\":null}",
+              "accepted_including_eos": false,
+              "tokens": 290
+            },
+            {
+              "label": "remove required field /pigeons/0/arrival_timestamp",
+              "oracle_valid": false,
+              "wire": "{\"loft_registry\":\"LOFT-NPA01\",\"race_identifier\":\"RACE-260312\",\"race_type\":\"long_distance\",\"release_coordinates\":{\"latitude\":34.0522,\"longitude\":-118.2437},\"pigeons\":[{\"band_code\":\"PB-1024-A\",\"velocity_m_per_min\":623.5,\"wing_span_mm\":320,\"photograph_reference\":\"photos/PB-1024-A.jpg\"},{\"band_code\":\"RC-2048-B\",\"arrival_timestamp\":\"2026-03-12T09:18:10Z\",\"velocity_m_per_min\":615.2,\"wing_span_mm\":305,\"photograph_reference\":null},{\"band_code\":\"LS-0001-C\",\"arrival_timestamp\":\"2026-03-12T09:25:05Z\",\"velocity_m_per_min\":598.0,\"wing_span_mm\":290,\"photograph_reference\":\"photos/LS-0001-C.jpg\"}],\"mandatory_checkpoint\":{\"checkpoint_id\":\"CP-007\",\"checkpoint_timestamp\":\"2026-03-11T22:00:00Z\"},\"disqualified_reason\":null}",
+              "accepted_including_eos": false,
+              "tokens": 277
+            },
+            {
+              "label": "remove required field /pigeons/0/velocity_m_per_min",
+              "oracle_valid": false,
+              "wire": "{\"loft_registry\":\"LOFT-NPA01\",\"race_identifier\":\"RACE-260312\",\"race_type\":\"long_distance\",\"release_coordinates\":{\"latitude\":34.0522,\"longitude\":-118.2437},\"pigeons\":[{\"band_code\":\"PB-1024-A\",\"arrival_timestamp\":\"2026-03-12T09:12:45Z\",\"wing_span_mm\":320,\"photograph_reference\":\"photos/PB-1024-A.jpg\"},{\"band_code\":\"RC-2048-B\",\"arrival_timestamp\":\"2026-03-12T09:18:10Z\",\"velocity_m_per_min\":615.2,\"wing_span_mm\":305,\"photograph_reference\":null},{\"band_code\":\"LS-0001-C\",\"arrival_timestamp\":\"2026-03-12T09:25:05Z\",\"velocity_m_per_min\":598.0,\"wing_span_mm\":290,\"photograph_reference\":\"photos/LS-0001-C.jpg\"}],\"mandatory_checkpoint\":{\"checkpoint_id\":\"CP-007\",\"checkpoint_timestamp\":\"2026-03-11T22:00:00Z\"},\"disqualified_reason\":null}",
+              "accepted_including_eos": false,
+              "tokens": 290
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.03416745801223442,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.04769679100718349
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"loft_registry\":\"LOFT-NPA01\",\"race_identifier\":\"RACE-260312\",\"race_type\":\"long_distance\",\"release_coordinates\":{\"latitude\":34.0522,\"longitude\":-118.2437},\"pigeons\":[{\"band_code\":\"PB-1024-A\",\"arrival_timestamp\":\"2026-03-12T09:12:45Z\",\"velocity_m_per_min\":623.5,\"wing_span_mm\":320,\"photograph_reference\":\"photos/PB-1024-A.jpg\"},{\"band_code\":\"RC-2048-B\",\"arrival_timestamp\":\"2026-03-12T09:18:10Z\",\"velocity_m_per_min\":615.2,\"wing_span_mm\":305,\"photograph_reference\":null},{\"band_code\":\"LS-0001-C\",\"arrival_timestamp\":\"2026-03-12T09:25:05Z\",\"velocity_m_per_min\":598.0,\"wing_span_mm\":290,\"photograph_reference\":\"photos/LS-0001-C.jpg\"}],\"mandatory_checkpoint\":{\"checkpoint_id\":\"CP-007\",\"checkpoint_timestamp\":\"2026-03-11T22:00:00Z\"},\"disqualified_reason\":null}",
+              "accepted_including_eos": true,
+              "tokens": 301
+            },
+            {
+              "label": "remove required field /pigeons/0/band_code",
+              "oracle_valid": false,
+              "wire": "{\"loft_registry\":\"LOFT-NPA01\",\"race_identifier\":\"RACE-260312\",\"race_type\":\"long_distance\",\"release_coordinates\":{\"latitude\":34.0522,\"longitude\":-118.2437},\"pigeons\":[{\"arrival_timestamp\":\"2026-03-12T09:12:45Z\",\"velocity_m_per_min\":623.5,\"wing_span_mm\":320,\"photograph_reference\":\"photos/PB-1024-A.jpg\"},{\"band_code\":\"RC-2048-B\",\"arrival_timestamp\":\"2026-03-12T09:18:10Z\",\"velocity_m_per_min\":615.2,\"wing_span_mm\":305,\"photograph_reference\":null},{\"band_code\":\"LS-0001-C\",\"arrival_timestamp\":\"2026-03-12T09:25:05Z\",\"velocity_m_per_min\":598.0,\"wing_span_mm\":290,\"photograph_reference\":\"photos/LS-0001-C.jpg\"}],\"mandatory_checkpoint\":{\"checkpoint_id\":\"CP-007\",\"checkpoint_timestamp\":\"2026-03-11T22:00:00Z\"},\"disqualified_reason\":null}",
+              "accepted_including_eos": false,
+              "tokens": 290
+            },
+            {
+              "label": "remove required field /pigeons/0/arrival_timestamp",
+              "oracle_valid": false,
+              "wire": "{\"loft_registry\":\"LOFT-NPA01\",\"race_identifier\":\"RACE-260312\",\"race_type\":\"long_distance\",\"release_coordinates\":{\"latitude\":34.0522,\"longitude\":-118.2437},\"pigeons\":[{\"band_code\":\"PB-1024-A\",\"velocity_m_per_min\":623.5,\"wing_span_mm\":320,\"photograph_reference\":\"photos/PB-1024-A.jpg\"},{\"band_code\":\"RC-2048-B\",\"arrival_timestamp\":\"2026-03-12T09:18:10Z\",\"velocity_m_per_min\":615.2,\"wing_span_mm\":305,\"photograph_reference\":null},{\"band_code\":\"LS-0001-C\",\"arrival_timestamp\":\"2026-03-12T09:25:05Z\",\"velocity_m_per_min\":598.0,\"wing_span_mm\":290,\"photograph_reference\":\"photos/LS-0001-C.jpg\"}],\"mandatory_checkpoint\":{\"checkpoint_id\":\"CP-007\",\"checkpoint_timestamp\":\"2026-03-11T22:00:00Z\"},\"disqualified_reason\":null}",
+              "accepted_including_eos": false,
+              "tokens": 277
+            },
+            {
+              "label": "remove required field /pigeons/0/velocity_m_per_min",
+              "oracle_valid": false,
+              "wire": "{\"loft_registry\":\"LOFT-NPA01\",\"race_identifier\":\"RACE-260312\",\"race_type\":\"long_distance\",\"release_coordinates\":{\"latitude\":34.0522,\"longitude\":-118.2437},\"pigeons\":[{\"band_code\":\"PB-1024-A\",\"arrival_timestamp\":\"2026-03-12T09:12:45Z\",\"wing_span_mm\":320,\"photograph_reference\":\"photos/PB-1024-A.jpg\"},{\"band_code\":\"RC-2048-B\",\"arrival_timestamp\":\"2026-03-12T09:18:10Z\",\"velocity_m_per_min\":615.2,\"wing_span_mm\":305,\"photograph_reference\":null},{\"band_code\":\"LS-0001-C\",\"arrival_timestamp\":\"2026-03-12T09:25:05Z\",\"velocity_m_per_min\":598.0,\"wing_span_mm\":290,\"photograph_reference\":\"photos/LS-0001-C.jpg\"}],\"mandatory_checkpoint\":{\"checkpoint_id\":\"CP-007\",\"checkpoint_timestamp\":\"2026-03-11T22:00:00Z\"},\"disqualified_reason\":null}",
+              "accepted_including_eos": false,
+              "tokens": 290
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.19065662502544,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.2226814170135185
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "error",
+          "error": "Unimplemented keys: [\"if\", \"then\"]",
+          "total_seconds": 0.0001974159968085587
+        }
+      }
+    },
+    {
+      "id": "T14",
+      "schema_sha256": "0093d1f3aae875395b4aece72fa68f921305aff6cbccada3e6ae6bc54a578bbc",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "error",
+          "code": "CONSTRUCTION_UNAVAILABLE",
+          "compile_seconds": 0.03746220900211483,
+          "scope": "compiler only; generation tested separately"
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"tank_code\":\"RS-T12\",\"turbidity_ntu\":2.8,\"sedimentation_rate_mg_per_l\":0.012,\"measurements\":{\"nitrate_mg_per_l\":1.1,\"phosphate_mg_per_l\":0.0005,\"pH\":\"7.2\"},\"required\":\"weekly\"}",
+              "accepted_including_eos": true,
+              "tokens": 74
+            },
+            {
+              "label": "remove required field /measurements/nitrate_mg_per_l",
+              "oracle_valid": false,
+              "wire": "{\"tank_code\":\"RS-T12\",\"turbidity_ntu\":2.8,\"sedimentation_rate_mg_per_l\":0.012,\"measurements\":{\"phosphate_mg_per_l\":0.0005,\"pH\":\"7.2\"},\"required\":\"weekly\"}",
+              "accepted_including_eos": false,
+              "tokens": 63
+            },
+            {
+              "label": "remove required field /measurements/phosphate_mg_per_l",
+              "oracle_valid": false,
+              "wire": "{\"tank_code\":\"RS-T12\",\"turbidity_ntu\":2.8,\"sedimentation_rate_mg_per_l\":0.012,\"measurements\":{\"nitrate_mg_per_l\":1.1,\"pH\":\"7.2\"},\"required\":\"weekly\"}",
+              "accepted_including_eos": false,
+              "tokens": 60
+            },
+            {
+              "label": "below minimum /measurements/nitrate_mg_per_l",
+              "oracle_valid": false,
+              "wire": "{\"tank_code\":\"RS-T12\",\"turbidity_ntu\":2.8,\"sedimentation_rate_mg_per_l\":0.012,\"measurements\":{\"nitrate_mg_per_l\":-0.999,\"phosphate_mg_per_l\":0.0005,\"pH\":\"7.2\"},\"required\":\"weekly\"}",
+              "accepted_including_eos": false,
+              "tokens": 76
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.004541083006188273,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.006443125021178275
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"tank_code\":\"RS-T12\",\"turbidity_ntu\":2.8,\"sedimentation_rate_mg_per_l\":0.012,\"measurements\":{\"nitrate_mg_per_l\":1.1,\"phosphate_mg_per_l\":0.0005,\"pH\":\"7.2\"},\"required\":\"weekly\"}",
+              "accepted_including_eos": true,
+              "tokens": 74
+            },
+            {
+              "label": "remove required field /measurements/nitrate_mg_per_l",
+              "oracle_valid": false,
+              "wire": "{\"tank_code\":\"RS-T12\",\"turbidity_ntu\":2.8,\"sedimentation_rate_mg_per_l\":0.012,\"measurements\":{\"phosphate_mg_per_l\":0.0005,\"pH\":\"7.2\"},\"required\":\"weekly\"}",
+              "accepted_including_eos": true,
+              "tokens": 63
+            },
+            {
+              "label": "remove required field /measurements/phosphate_mg_per_l",
+              "oracle_valid": false,
+              "wire": "{\"tank_code\":\"RS-T12\",\"turbidity_ntu\":2.8,\"sedimentation_rate_mg_per_l\":0.012,\"measurements\":{\"nitrate_mg_per_l\":1.1,\"pH\":\"7.2\"},\"required\":\"weekly\"}",
+              "accepted_including_eos": true,
+              "tokens": 60
+            },
+            {
+              "label": "below minimum /measurements/nitrate_mg_per_l",
+              "oracle_valid": false,
+              "wire": "{\"tank_code\":\"RS-T12\",\"turbidity_ntu\":2.8,\"sedimentation_rate_mg_per_l\":0.012,\"measurements\":{\"nitrate_mg_per_l\":-0.999,\"phosphate_mg_per_l\":0.0005,\"pH\":\"7.2\"},\"required\":\"weekly\"}",
+              "accepted_including_eos": false,
+              "tokens": 76
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.002609999995911494,
+          "invalid_probes_accepted": 2,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.0039025419973768294
+        },
+        "llguidance": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"tank_code\":\"RS-T12\",\"turbidity_ntu\":2.8,\"sedimentation_rate_mg_per_l\":0.012,\"measurements\":{\"nitrate_mg_per_l\":1.1,\"phosphate_mg_per_l\":0.0005,\"pH\":\"7.2\"},\"required\":\"weekly\"}",
+              "accepted_including_eos": true,
+              "tokens": 74
+            },
+            {
+              "label": "remove required field /measurements/nitrate_mg_per_l",
+              "oracle_valid": false,
+              "wire": "{\"tank_code\":\"RS-T12\",\"turbidity_ntu\":2.8,\"sedimentation_rate_mg_per_l\":0.012,\"measurements\":{\"phosphate_mg_per_l\":0.0005,\"pH\":\"7.2\"},\"required\":\"weekly\"}",
+              "accepted_including_eos": false,
+              "tokens": 63
+            },
+            {
+              "label": "remove required field /measurements/phosphate_mg_per_l",
+              "oracle_valid": false,
+              "wire": "{\"tank_code\":\"RS-T12\",\"turbidity_ntu\":2.8,\"sedimentation_rate_mg_per_l\":0.012,\"measurements\":{\"nitrate_mg_per_l\":1.1,\"pH\":\"7.2\"},\"required\":\"weekly\"}",
+              "accepted_including_eos": false,
+              "tokens": 60
+            },
+            {
+              "label": "below minimum /measurements/nitrate_mg_per_l",
+              "oracle_valid": false,
+              "wire": "{\"tank_code\":\"RS-T12\",\"turbidity_ntu\":2.8,\"sedimentation_rate_mg_per_l\":0.012,\"measurements\":{\"nitrate_mg_per_l\":-0.999,\"phosphate_mg_per_l\":0.0005,\"pH\":\"7.2\"},\"required\":\"weekly\"}",
+              "accepted_including_eos": false,
+              "tokens": 76
+            }
+          ],
+          "warnings": [],
+          "status": "compiled",
+          "compile_seconds": 0.0016214589995797724,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.011790624994318932
+        }
+      }
+    },
+    {
+      "id": "T15",
+      "schema_sha256": "bbdc4406a3677a80f4b244df31d3d91bd49c15a7e47c99d284a523639b1dedcb",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "error",
+          "code": "CONSTRUCTION_UNAVAILABLE",
+          "compile_seconds": 0.01281091701821424,
+          "scope": "compiler only; generation tested separately"
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"site_grid_ref\":\"WR042A\",\"stratum_code\":\"STR-7\",\"excavation_date\":\"2026-03-12\",\"coordinates\":{\"grid_easting\":450123,\"grid_northing\":137894,\"zone\":\"33N\"},\"finds\":[{\"specimen_tag\":\"FT-00047\",\"depth_cm\":142.5,\"conservation_state\":\"fragmentary\",\"laboratory_notes\":\"Partial femur fragment recovered in situ. Cortical surface well-preserved with minor abrasion on the medial shaft. Matrix adhering to posterior face; sample bagged and labeled for transport.\"}],\"lead_researcher_call\":\"DRS-04\",\"type\":\"vertebrate\"}",
+              "accepted_including_eos": true,
+              "tokens": 160
+            },
+            {
+              "label": "remove required field /finds/0/specimen_tag",
+              "oracle_valid": false,
+              "wire": "{\"site_grid_ref\":\"WR042A\",\"stratum_code\":\"STR-7\",\"excavation_date\":\"2026-03-12\",\"coordinates\":{\"grid_easting\":450123,\"grid_northing\":137894,\"zone\":\"33N\"},\"finds\":[{\"depth_cm\":142.5,\"conservation_state\":\"fragmentary\",\"laboratory_notes\":\"Partial femur fragment recovered in situ. Cortical surface well-preserved with minor abrasion on the medial shaft. Matrix adhering to posterior face; sample bagged and labeled for transport.\"}],\"lead_researcher_call\":\"DRS-04\",\"type\":\"vertebrate\"}",
+              "accepted_including_eos": false,
+              "tokens": 148
+            },
+            {
+              "label": "remove required field /finds/0/depth_cm",
+              "oracle_valid": false,
+              "wire": "{\"site_grid_ref\":\"WR042A\",\"stratum_code\":\"STR-7\",\"excavation_date\":\"2026-03-12\",\"coordinates\":{\"grid_easting\":450123,\"grid_northing\":137894,\"zone\":\"33N\"},\"finds\":[{\"specimen_tag\":\"FT-00047\",\"conservation_state\":\"fragmentary\",\"laboratory_notes\":\"Partial femur fragment recovered in situ. Cortical surface well-preserved with minor abrasion on the medial shaft. Matrix adhering to posterior face; sample bagged and labeled for transport.\"}],\"lead_researcher_call\":\"DRS-04\",\"type\":\"vertebrate\"}",
+              "accepted_including_eos": false,
+              "tokens": 151
+            },
+            {
+              "label": "violate pattern /finds/0/specimen_tag",
+              "oracle_valid": false,
+              "wire": "{\"site_grid_ref\":\"WR042A\",\"stratum_code\":\"STR-7\",\"excavation_date\":\"2026-03-12\",\"coordinates\":{\"grid_easting\":450123,\"grid_northing\":137894,\"zone\":\"33N\"},\"finds\":[{\"specimen_tag\":\"!\",\"depth_cm\":142.5,\"conservation_state\":\"fragmentary\",\"laboratory_notes\":\"Partial femur fragment recovered in situ. Cortical surface well-preserved with minor abrasion on the medial shaft. Matrix adhering to posterior face; sample bagged and labeled for transport.\"}],\"lead_researcher_call\":\"DRS-04\",\"type\":\"vertebrate\"}",
+              "accepted_including_eos": false,
+              "tokens": 154
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 3.9077337499766145,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 3.937309582979651
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"site_grid_ref\":\"WR042A\",\"stratum_code\":\"STR-7\",\"excavation_date\":\"2026-03-12\",\"coordinates\":{\"grid_easting\":450123,\"grid_northing\":137894,\"zone\":\"33N\"},\"finds\":[{\"specimen_tag\":\"FT-00047\",\"depth_cm\":142.5,\"conservation_state\":\"fragmentary\",\"laboratory_notes\":\"Partial femur fragment recovered in situ. Cortical surface well-preserved with minor abrasion on the medial shaft. Matrix adhering to posterior face; sample bagged and labeled for transport.\"}],\"lead_researcher_call\":\"DRS-04\",\"type\":\"vertebrate\"}",
+              "accepted_including_eos": true,
+              "tokens": 160
+            },
+            {
+              "label": "remove required field /finds/0/specimen_tag",
+              "oracle_valid": false,
+              "wire": "{\"site_grid_ref\":\"WR042A\",\"stratum_code\":\"STR-7\",\"excavation_date\":\"2026-03-12\",\"coordinates\":{\"grid_easting\":450123,\"grid_northing\":137894,\"zone\":\"33N\"},\"finds\":[{\"depth_cm\":142.5,\"conservation_state\":\"fragmentary\",\"laboratory_notes\":\"Partial femur fragment recovered in situ. Cortical surface well-preserved with minor abrasion on the medial shaft. Matrix adhering to posterior face; sample bagged and labeled for transport.\"}],\"lead_researcher_call\":\"DRS-04\",\"type\":\"vertebrate\"}",
+              "accepted_including_eos": true,
+              "tokens": 148
+            },
+            {
+              "label": "remove required field /finds/0/depth_cm",
+              "oracle_valid": false,
+              "wire": "{\"site_grid_ref\":\"WR042A\",\"stratum_code\":\"STR-7\",\"excavation_date\":\"2026-03-12\",\"coordinates\":{\"grid_easting\":450123,\"grid_northing\":137894,\"zone\":\"33N\"},\"finds\":[{\"specimen_tag\":\"FT-00047\",\"conservation_state\":\"fragmentary\",\"laboratory_notes\":\"Partial femur fragment recovered in situ. Cortical surface well-preserved with minor abrasion on the medial shaft. Matrix adhering to posterior face; sample bagged and labeled for transport.\"}],\"lead_researcher_call\":\"DRS-04\",\"type\":\"vertebrate\"}",
+              "accepted_including_eos": true,
+              "tokens": 151
+            },
+            {
+              "label": "violate pattern /finds/0/specimen_tag",
+              "oracle_valid": false,
+              "wire": "{\"site_grid_ref\":\"WR042A\",\"stratum_code\":\"STR-7\",\"excavation_date\":\"2026-03-12\",\"coordinates\":{\"grid_easting\":450123,\"grid_northing\":137894,\"zone\":\"33N\"},\"finds\":[{\"specimen_tag\":\"!\",\"depth_cm\":142.5,\"conservation_state\":\"fragmentary\",\"laboratory_notes\":\"Partial femur fragment recovered in situ. Cortical surface well-preserved with minor abrasion on the medial shaft. Matrix adhering to posterior face; sample bagged and labeled for transport.\"}],\"lead_researcher_call\":\"DRS-04\",\"type\":\"vertebrate\"}",
+              "accepted_including_eos": false,
+              "tokens": 154
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 3.8052888750098646,
+          "invalid_probes_accepted": 2,
+          "valid_probes_blocked": 0,
+          "total_seconds": 3.8566161660128273
+        },
+        "llguidance": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"site_grid_ref\":\"WR042A\",\"stratum_code\":\"STR-7\",\"excavation_date\":\"2026-03-12\",\"coordinates\":{\"grid_easting\":450123,\"grid_northing\":137894,\"zone\":\"33N\"},\"finds\":[{\"specimen_tag\":\"FT-00047\",\"depth_cm\":142.5,\"conservation_state\":\"fragmentary\",\"laboratory_notes\":\"Partial femur fragment recovered in situ. Cortical surface well-preserved with minor abrasion on the medial shaft. Matrix adhering to posterior face; sample bagged and labeled for transport.\"}],\"lead_researcher_call\":\"DRS-04\",\"type\":\"vertebrate\"}",
+              "accepted_including_eos": true,
+              "tokens": 160
+            },
+            {
+              "label": "remove required field /finds/0/specimen_tag",
+              "oracle_valid": false,
+              "wire": "{\"site_grid_ref\":\"WR042A\",\"stratum_code\":\"STR-7\",\"excavation_date\":\"2026-03-12\",\"coordinates\":{\"grid_easting\":450123,\"grid_northing\":137894,\"zone\":\"33N\"},\"finds\":[{\"depth_cm\":142.5,\"conservation_state\":\"fragmentary\",\"laboratory_notes\":\"Partial femur fragment recovered in situ. Cortical surface well-preserved with minor abrasion on the medial shaft. Matrix adhering to posterior face; sample bagged and labeled for transport.\"}],\"lead_researcher_call\":\"DRS-04\",\"type\":\"vertebrate\"}",
+              "accepted_including_eos": false,
+              "tokens": 148
+            },
+            {
+              "label": "remove required field /finds/0/depth_cm",
+              "oracle_valid": false,
+              "wire": "{\"site_grid_ref\":\"WR042A\",\"stratum_code\":\"STR-7\",\"excavation_date\":\"2026-03-12\",\"coordinates\":{\"grid_easting\":450123,\"grid_northing\":137894,\"zone\":\"33N\"},\"finds\":[{\"specimen_tag\":\"FT-00047\",\"conservation_state\":\"fragmentary\",\"laboratory_notes\":\"Partial femur fragment recovered in situ. Cortical surface well-preserved with minor abrasion on the medial shaft. Matrix adhering to posterior face; sample bagged and labeled for transport.\"}],\"lead_researcher_call\":\"DRS-04\",\"type\":\"vertebrate\"}",
+              "accepted_including_eos": false,
+              "tokens": 151
+            },
+            {
+              "label": "violate pattern /finds/0/specimen_tag",
+              "oracle_valid": false,
+              "wire": "{\"site_grid_ref\":\"WR042A\",\"stratum_code\":\"STR-7\",\"excavation_date\":\"2026-03-12\",\"coordinates\":{\"grid_easting\":450123,\"grid_northing\":137894,\"zone\":\"33N\"},\"finds\":[{\"specimen_tag\":\"!\",\"depth_cm\":142.5,\"conservation_state\":\"fragmentary\",\"laboratory_notes\":\"Partial femur fragment recovered in situ. Cortical surface well-preserved with minor abrasion on the medial shaft. Matrix adhering to posterior face; sample bagged and labeled for transport.\"}],\"lead_researcher_call\":\"DRS-04\",\"type\":\"vertebrate\"}",
+              "accepted_including_eos": false,
+              "tokens": 154
+            }
+          ],
+          "warnings": [],
+          "status": "compiled",
+          "compile_seconds": 0.0010751670051831752,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.021779125003376976
+        }
+      }
+    },
+    {
+      "id": "T16",
+      "schema_sha256": "6168db9acd7967f35cef0c45815677c82da4c90691f90d664d12880656ee1ed3",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "error",
+          "code": "CONSTRUCTION_UNAVAILABLE",
+          "compile_seconds": 0.010109582974109799,
+          "scope": "compiler only; generation tested separately"
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"turbidity_ntu\":2.34,\"salinity_psu\":35.0,\"biofilm_index\":7,\"sensor_id\":\"RIV-0421\",\"calibration\":{\"cal_date\":\"2026-03-11T14:15:00Z\",\"offset_mV\":0.125,\"coefficients\":[1.001,-0.0002,3e-05]},\"readings\":[{\"ts\":\"2026-03-12T06:00:00Z\",\"nitrate_mg_l\":0.25,\"ammonia_mg_l\":0.02,\"probe_status\":\"OK\"},{\"ts\":\"2026-03-12T07:00:00Z\",\"nitrate_mg_l\":0.21,\"ammonia_mg_l\":0.01,\"probe_status\":\"WARN\"},{\"ts\":\"2026-03-12T08:00:00Z\",\"nitrate_mg_l\":0.195,\"ammonia_mg_l\":0.0,\"probe_status\":\"OK\"}],\"type\":\"sonde\",\"required\":\"v2\"}",
+              "accepted_including_eos": true,
+              "tokens": 267
+            },
+            {
+              "label": "remove required field /readings/0/ts",
+              "oracle_valid": false,
+              "wire": "{\"turbidity_ntu\":2.34,\"salinity_psu\":35.0,\"biofilm_index\":7,\"sensor_id\":\"RIV-0421\",\"calibration\":{\"cal_date\":\"2026-03-11T14:15:00Z\",\"offset_mV\":0.125,\"coefficients\":[1.001,-0.0002,3e-05]},\"readings\":[{\"nitrate_mg_l\":0.25,\"ammonia_mg_l\":0.02,\"probe_status\":\"OK\"},{\"ts\":\"2026-03-12T07:00:00Z\",\"nitrate_mg_l\":0.21,\"ammonia_mg_l\":0.01,\"probe_status\":\"WARN\"},{\"ts\":\"2026-03-12T08:00:00Z\",\"nitrate_mg_l\":0.195,\"ammonia_mg_l\":0.0,\"probe_status\":\"OK\"}],\"type\":\"sonde\",\"required\":\"v2\"}",
+              "accepted_including_eos": false,
+              "tokens": 244
+            },
+            {
+              "label": "remove required field /readings/0/nitrate_mg_l",
+              "oracle_valid": false,
+              "wire": "{\"turbidity_ntu\":2.34,\"salinity_psu\":35.0,\"biofilm_index\":7,\"sensor_id\":\"RIV-0421\",\"calibration\":{\"cal_date\":\"2026-03-11T14:15:00Z\",\"offset_mV\":0.125,\"coefficients\":[1.001,-0.0002,3e-05]},\"readings\":[{\"ts\":\"2026-03-12T06:00:00Z\",\"ammonia_mg_l\":0.02,\"probe_status\":\"OK\"},{\"ts\":\"2026-03-12T07:00:00Z\",\"nitrate_mg_l\":0.21,\"ammonia_mg_l\":0.01,\"probe_status\":\"WARN\"},{\"ts\":\"2026-03-12T08:00:00Z\",\"nitrate_mg_l\":0.195,\"ammonia_mg_l\":0.0,\"probe_status\":\"OK\"}],\"type\":\"sonde\",\"required\":\"v2\"}",
+              "accepted_including_eos": false,
+              "tokens": 256
+            },
+            {
+              "label": "violate pattern /readings/0/ts",
+              "oracle_valid": false,
+              "wire": "{\"turbidity_ntu\":2.34,\"salinity_psu\":35.0,\"biofilm_index\":7,\"sensor_id\":\"RIV-0421\",\"calibration\":{\"cal_date\":\"2026-03-11T14:15:00Z\",\"offset_mV\":0.125,\"coefficients\":[1.001,-0.0002,3e-05]},\"readings\":[{\"ts\":\"!\",\"nitrate_mg_l\":0.25,\"ammonia_mg_l\":0.02,\"probe_status\":\"OK\"},{\"ts\":\"2026-03-12T07:00:00Z\",\"nitrate_mg_l\":0.21,\"ammonia_mg_l\":0.01,\"probe_status\":\"WARN\"},{\"ts\":\"2026-03-12T08:00:00Z\",\"nitrate_mg_l\":0.195,\"ammonia_mg_l\":0.0,\"probe_status\":\"OK\"}],\"type\":\"sonde\",\"required\":\"v2\"}",
+              "accepted_including_eos": false,
+              "tokens": 248
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.0069602909788955,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.013445958000374958
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"turbidity_ntu\":2.34,\"salinity_psu\":35.0,\"biofilm_index\":7,\"sensor_id\":\"RIV-0421\",\"calibration\":{\"cal_date\":\"2026-03-11T14:15:00Z\",\"offset_mV\":0.125,\"coefficients\":[1.001,-0.0002,3e-05]},\"readings\":[{\"ts\":\"2026-03-12T06:00:00Z\",\"nitrate_mg_l\":0.25,\"ammonia_mg_l\":0.02,\"probe_status\":\"OK\"},{\"ts\":\"2026-03-12T07:00:00Z\",\"nitrate_mg_l\":0.21,\"ammonia_mg_l\":0.01,\"probe_status\":\"WARN\"},{\"ts\":\"2026-03-12T08:00:00Z\",\"nitrate_mg_l\":0.195,\"ammonia_mg_l\":0.0,\"probe_status\":\"OK\"}],\"type\":\"sonde\",\"required\":\"v2\"}",
+              "accepted_including_eos": true,
+              "tokens": 267
+            },
+            {
+              "label": "remove required field /readings/0/ts",
+              "oracle_valid": false,
+              "wire": "{\"turbidity_ntu\":2.34,\"salinity_psu\":35.0,\"biofilm_index\":7,\"sensor_id\":\"RIV-0421\",\"calibration\":{\"cal_date\":\"2026-03-11T14:15:00Z\",\"offset_mV\":0.125,\"coefficients\":[1.001,-0.0002,3e-05]},\"readings\":[{\"nitrate_mg_l\":0.25,\"ammonia_mg_l\":0.02,\"probe_status\":\"OK\"},{\"ts\":\"2026-03-12T07:00:00Z\",\"nitrate_mg_l\":0.21,\"ammonia_mg_l\":0.01,\"probe_status\":\"WARN\"},{\"ts\":\"2026-03-12T08:00:00Z\",\"nitrate_mg_l\":0.195,\"ammonia_mg_l\":0.0,\"probe_status\":\"OK\"}],\"type\":\"sonde\",\"required\":\"v2\"}",
+              "accepted_including_eos": true,
+              "tokens": 244
+            },
+            {
+              "label": "remove required field /readings/0/nitrate_mg_l",
+              "oracle_valid": false,
+              "wire": "{\"turbidity_ntu\":2.34,\"salinity_psu\":35.0,\"biofilm_index\":7,\"sensor_id\":\"RIV-0421\",\"calibration\":{\"cal_date\":\"2026-03-11T14:15:00Z\",\"offset_mV\":0.125,\"coefficients\":[1.001,-0.0002,3e-05]},\"readings\":[{\"ts\":\"2026-03-12T06:00:00Z\",\"ammonia_mg_l\":0.02,\"probe_status\":\"OK\"},{\"ts\":\"2026-03-12T07:00:00Z\",\"nitrate_mg_l\":0.21,\"ammonia_mg_l\":0.01,\"probe_status\":\"WARN\"},{\"ts\":\"2026-03-12T08:00:00Z\",\"nitrate_mg_l\":0.195,\"ammonia_mg_l\":0.0,\"probe_status\":\"OK\"}],\"type\":\"sonde\",\"required\":\"v2\"}",
+              "accepted_including_eos": true,
+              "tokens": 256
+            },
+            {
+              "label": "violate pattern /readings/0/ts",
+              "oracle_valid": false,
+              "wire": "{\"turbidity_ntu\":2.34,\"salinity_psu\":35.0,\"biofilm_index\":7,\"sensor_id\":\"RIV-0421\",\"calibration\":{\"cal_date\":\"2026-03-11T14:15:00Z\",\"offset_mV\":0.125,\"coefficients\":[1.001,-0.0002,3e-05]},\"readings\":[{\"ts\":\"!\",\"nitrate_mg_l\":0.25,\"ammonia_mg_l\":0.02,\"probe_status\":\"OK\"},{\"ts\":\"2026-03-12T07:00:00Z\",\"nitrate_mg_l\":0.21,\"ammonia_mg_l\":0.01,\"probe_status\":\"WARN\"},{\"ts\":\"2026-03-12T08:00:00Z\",\"nitrate_mg_l\":0.195,\"ammonia_mg_l\":0.0,\"probe_status\":\"OK\"}],\"type\":\"sonde\",\"required\":\"v2\"}",
+              "accepted_including_eos": false,
+              "tokens": 248
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.004153332993155345,
+          "invalid_probes_accepted": 2,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.008645875001093373
+        },
+        "llguidance": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"turbidity_ntu\":2.34,\"salinity_psu\":35.0,\"biofilm_index\":7,\"sensor_id\":\"RIV-0421\",\"calibration\":{\"cal_date\":\"2026-03-11T14:15:00Z\",\"offset_mV\":0.125,\"coefficients\":[1.001,-0.0002,3e-05]},\"readings\":[{\"ts\":\"2026-03-12T06:00:00Z\",\"nitrate_mg_l\":0.25,\"ammonia_mg_l\":0.02,\"probe_status\":\"OK\"},{\"ts\":\"2026-03-12T07:00:00Z\",\"nitrate_mg_l\":0.21,\"ammonia_mg_l\":0.01,\"probe_status\":\"WARN\"},{\"ts\":\"2026-03-12T08:00:00Z\",\"nitrate_mg_l\":0.195,\"ammonia_mg_l\":0.0,\"probe_status\":\"OK\"}],\"type\":\"sonde\",\"required\":\"v2\"}",
+              "accepted_including_eos": true,
+              "tokens": 267
+            },
+            {
+              "label": "remove required field /readings/0/ts",
+              "oracle_valid": false,
+              "wire": "{\"turbidity_ntu\":2.34,\"salinity_psu\":35.0,\"biofilm_index\":7,\"sensor_id\":\"RIV-0421\",\"calibration\":{\"cal_date\":\"2026-03-11T14:15:00Z\",\"offset_mV\":0.125,\"coefficients\":[1.001,-0.0002,3e-05]},\"readings\":[{\"nitrate_mg_l\":0.25,\"ammonia_mg_l\":0.02,\"probe_status\":\"OK\"},{\"ts\":\"2026-03-12T07:00:00Z\",\"nitrate_mg_l\":0.21,\"ammonia_mg_l\":0.01,\"probe_status\":\"WARN\"},{\"ts\":\"2026-03-12T08:00:00Z\",\"nitrate_mg_l\":0.195,\"ammonia_mg_l\":0.0,\"probe_status\":\"OK\"}],\"type\":\"sonde\",\"required\":\"v2\"}",
+              "accepted_including_eos": false,
+              "tokens": 244
+            },
+            {
+              "label": "remove required field /readings/0/nitrate_mg_l",
+              "oracle_valid": false,
+              "wire": "{\"turbidity_ntu\":2.34,\"salinity_psu\":35.0,\"biofilm_index\":7,\"sensor_id\":\"RIV-0421\",\"calibration\":{\"cal_date\":\"2026-03-11T14:15:00Z\",\"offset_mV\":0.125,\"coefficients\":[1.001,-0.0002,3e-05]},\"readings\":[{\"ts\":\"2026-03-12T06:00:00Z\",\"ammonia_mg_l\":0.02,\"probe_status\":\"OK\"},{\"ts\":\"2026-03-12T07:00:00Z\",\"nitrate_mg_l\":0.21,\"ammonia_mg_l\":0.01,\"probe_status\":\"WARN\"},{\"ts\":\"2026-03-12T08:00:00Z\",\"nitrate_mg_l\":0.195,\"ammonia_mg_l\":0.0,\"probe_status\":\"OK\"}],\"type\":\"sonde\",\"required\":\"v2\"}",
+              "accepted_including_eos": false,
+              "tokens": 256
+            },
+            {
+              "label": "violate pattern /readings/0/ts",
+              "oracle_valid": false,
+              "wire": "{\"turbidity_ntu\":2.34,\"salinity_psu\":35.0,\"biofilm_index\":7,\"sensor_id\":\"RIV-0421\",\"calibration\":{\"cal_date\":\"2026-03-11T14:15:00Z\",\"offset_mV\":0.125,\"coefficients\":[1.001,-0.0002,3e-05]},\"readings\":[{\"ts\":\"!\",\"nitrate_mg_l\":0.25,\"ammonia_mg_l\":0.02,\"probe_status\":\"OK\"},{\"ts\":\"2026-03-12T07:00:00Z\",\"nitrate_mg_l\":0.21,\"ammonia_mg_l\":0.01,\"probe_status\":\"WARN\"},{\"ts\":\"2026-03-12T08:00:00Z\",\"nitrate_mg_l\":0.195,\"ammonia_mg_l\":0.0,\"probe_status\":\"OK\"}],\"type\":\"sonde\",\"required\":\"v2\"}",
+              "accepted_including_eos": false,
+              "tokens": 248
+            }
+          ],
+          "warnings": [],
+          "status": "compiled",
+          "compile_seconds": 0.0012178330216556787,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.026667750003980473
+        }
+      }
+    },
+    {
+      "id": "T17",
+      "schema_sha256": "5728ab8b00d18d2e00b5b717dd445784f82195c9ac9d96576f069e2c31598521",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "error",
+          "code": "CONSTRUCTION_UNAVAILABLE",
+          "compile_seconds": 0.011954874993534759,
+          "scope": "compiler only; generation tested separately"
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"tank_id\":\"TK-042\",\"type\":\"freshwater\",\"sample_events\":[{\"collected_at\":\"2026-03-11T09:30:00Z\",\"phys_chem\":{\"turbidity_ntu\":2.3,\"nitrate_mg_per_l\":1.45,\"ph\":7.6},\"sensor_id\":\"A3F9B2\",\"notes\":\"Routine morning sample; water clear.\"},{\"collected_at\":\"2026-03-04T16:15:00Z\",\"phys_chem\":{\"turbidity_ntu\":0.12,\"nitrate_mg_per_l\":0.75,\"ph\":7.4},\"sensor_id\":\"0A1B2C\",\"notes\":null}],\"sensor_fw_version\":\"v2.5.1\",\"required\":\"sample_events\",\"maintenance_interval_days\":30}",
+              "accepted_including_eos": true,
+              "tokens": 192
+            },
+            {
+              "label": "remove required field /sample_events/0/phys_chem/turbidity_ntu",
+              "oracle_valid": false,
+              "wire": "{\"tank_id\":\"TK-042\",\"type\":\"freshwater\",\"sample_events\":[{\"collected_at\":\"2026-03-11T09:30:00Z\",\"phys_chem\":{\"nitrate_mg_per_l\":1.45,\"ph\":7.6},\"sensor_id\":\"A3F9B2\",\"notes\":\"Routine morning sample; water clear.\"},{\"collected_at\":\"2026-03-04T16:15:00Z\",\"phys_chem\":{\"turbidity_ntu\":0.12,\"nitrate_mg_per_l\":0.75,\"ph\":7.4},\"sensor_id\":\"0A1B2C\",\"notes\":null}],\"sensor_fw_version\":\"v2.5.1\",\"required\":\"sample_events\",\"maintenance_interval_days\":30}",
+              "accepted_including_eos": false,
+              "tokens": 182
+            },
+            {
+              "label": "remove required field /sample_events/0/phys_chem/nitrate_mg_per_l",
+              "oracle_valid": false,
+              "wire": "{\"tank_id\":\"TK-042\",\"type\":\"freshwater\",\"sample_events\":[{\"collected_at\":\"2026-03-11T09:30:00Z\",\"phys_chem\":{\"turbidity_ntu\":2.3,\"ph\":7.6},\"sensor_id\":\"A3F9B2\",\"notes\":\"Routine morning sample; water clear.\"},{\"collected_at\":\"2026-03-04T16:15:00Z\",\"phys_chem\":{\"turbidity_ntu\":0.12,\"nitrate_mg_per_l\":0.75,\"ph\":7.4},\"sensor_id\":\"0A1B2C\",\"notes\":null}],\"sensor_fw_version\":\"v2.5.1\",\"required\":\"sample_events\",\"maintenance_interval_days\":30}",
+              "accepted_including_eos": false,
+              "tokens": 180
+            },
+            {
+              "label": "remove required field /sample_events/0/phys_chem/ph",
+              "oracle_valid": false,
+              "wire": "{\"tank_id\":\"TK-042\",\"type\":\"freshwater\",\"sample_events\":[{\"collected_at\":\"2026-03-11T09:30:00Z\",\"phys_chem\":{\"turbidity_ntu\":2.3,\"nitrate_mg_per_l\":1.45},\"sensor_id\":\"A3F9B2\",\"notes\":\"Routine morning sample; water clear.\"},{\"collected_at\":\"2026-03-04T16:15:00Z\",\"phys_chem\":{\"turbidity_ntu\":0.12,\"nitrate_mg_per_l\":0.75,\"ph\":7.4},\"sensor_id\":\"0A1B2C\",\"notes\":null}],\"sensor_fw_version\":\"v2.5.1\",\"required\":\"sample_events\",\"maintenance_interval_days\":30}",
+              "accepted_including_eos": false,
+              "tokens": 186
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.017478750000009313,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.02141883401782252
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"tank_id\":\"TK-042\",\"type\":\"freshwater\",\"sample_events\":[{\"collected_at\":\"2026-03-11T09:30:00Z\",\"phys_chem\":{\"turbidity_ntu\":2.3,\"nitrate_mg_per_l\":1.45,\"ph\":7.6},\"sensor_id\":\"A3F9B2\",\"notes\":\"Routine morning sample; water clear.\"},{\"collected_at\":\"2026-03-04T16:15:00Z\",\"phys_chem\":{\"turbidity_ntu\":0.12,\"nitrate_mg_per_l\":0.75,\"ph\":7.4},\"sensor_id\":\"0A1B2C\",\"notes\":null}],\"sensor_fw_version\":\"v2.5.1\",\"required\":\"sample_events\",\"maintenance_interval_days\":30}",
+              "accepted_including_eos": true,
+              "tokens": 192
+            },
+            {
+              "label": "remove required field /sample_events/0/phys_chem/turbidity_ntu",
+              "oracle_valid": false,
+              "wire": "{\"tank_id\":\"TK-042\",\"type\":\"freshwater\",\"sample_events\":[{\"collected_at\":\"2026-03-11T09:30:00Z\",\"phys_chem\":{\"nitrate_mg_per_l\":1.45,\"ph\":7.6},\"sensor_id\":\"A3F9B2\",\"notes\":\"Routine morning sample; water clear.\"},{\"collected_at\":\"2026-03-04T16:15:00Z\",\"phys_chem\":{\"turbidity_ntu\":0.12,\"nitrate_mg_per_l\":0.75,\"ph\":7.4},\"sensor_id\":\"0A1B2C\",\"notes\":null}],\"sensor_fw_version\":\"v2.5.1\",\"required\":\"sample_events\",\"maintenance_interval_days\":30}",
+              "accepted_including_eos": false,
+              "tokens": 182
+            },
+            {
+              "label": "remove required field /sample_events/0/phys_chem/nitrate_mg_per_l",
+              "oracle_valid": false,
+              "wire": "{\"tank_id\":\"TK-042\",\"type\":\"freshwater\",\"sample_events\":[{\"collected_at\":\"2026-03-11T09:30:00Z\",\"phys_chem\":{\"turbidity_ntu\":2.3,\"ph\":7.6},\"sensor_id\":\"A3F9B2\",\"notes\":\"Routine morning sample; water clear.\"},{\"collected_at\":\"2026-03-04T16:15:00Z\",\"phys_chem\":{\"turbidity_ntu\":0.12,\"nitrate_mg_per_l\":0.75,\"ph\":7.4},\"sensor_id\":\"0A1B2C\",\"notes\":null}],\"sensor_fw_version\":\"v2.5.1\",\"required\":\"sample_events\",\"maintenance_interval_days\":30}",
+              "accepted_including_eos": false,
+              "tokens": 180
+            },
+            {
+              "label": "remove required field /sample_events/0/phys_chem/ph",
+              "oracle_valid": false,
+              "wire": "{\"tank_id\":\"TK-042\",\"type\":\"freshwater\",\"sample_events\":[{\"collected_at\":\"2026-03-11T09:30:00Z\",\"phys_chem\":{\"turbidity_ntu\":2.3,\"nitrate_mg_per_l\":1.45},\"sensor_id\":\"A3F9B2\",\"notes\":\"Routine morning sample; water clear.\"},{\"collected_at\":\"2026-03-04T16:15:00Z\",\"phys_chem\":{\"turbidity_ntu\":0.12,\"nitrate_mg_per_l\":0.75,\"ph\":7.4},\"sensor_id\":\"0A1B2C\",\"notes\":null}],\"sensor_fw_version\":\"v2.5.1\",\"required\":\"sample_events\",\"maintenance_interval_days\":30}",
+              "accepted_including_eos": false,
+              "tokens": 186
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.01527712499955669,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.017966165993129835
+        },
+        "llguidance": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"tank_id\":\"TK-042\",\"type\":\"freshwater\",\"sample_events\":[{\"collected_at\":\"2026-03-11T09:30:00Z\",\"phys_chem\":{\"turbidity_ntu\":2.3,\"nitrate_mg_per_l\":1.45,\"ph\":7.6},\"sensor_id\":\"A3F9B2\",\"notes\":\"Routine morning sample; water clear.\"},{\"collected_at\":\"2026-03-04T16:15:00Z\",\"phys_chem\":{\"turbidity_ntu\":0.12,\"nitrate_mg_per_l\":0.75,\"ph\":7.4},\"sensor_id\":\"0A1B2C\",\"notes\":null}],\"sensor_fw_version\":\"v2.5.1\",\"required\":\"sample_events\",\"maintenance_interval_days\":30}",
+              "accepted_including_eos": true,
+              "tokens": 192
+            },
+            {
+              "label": "remove required field /sample_events/0/phys_chem/turbidity_ntu",
+              "oracle_valid": false,
+              "wire": "{\"tank_id\":\"TK-042\",\"type\":\"freshwater\",\"sample_events\":[{\"collected_at\":\"2026-03-11T09:30:00Z\",\"phys_chem\":{\"nitrate_mg_per_l\":1.45,\"ph\":7.6},\"sensor_id\":\"A3F9B2\",\"notes\":\"Routine morning sample; water clear.\"},{\"collected_at\":\"2026-03-04T16:15:00Z\",\"phys_chem\":{\"turbidity_ntu\":0.12,\"nitrate_mg_per_l\":0.75,\"ph\":7.4},\"sensor_id\":\"0A1B2C\",\"notes\":null}],\"sensor_fw_version\":\"v2.5.1\",\"required\":\"sample_events\",\"maintenance_interval_days\":30}",
+              "accepted_including_eos": false,
+              "tokens": 182
+            },
+            {
+              "label": "remove required field /sample_events/0/phys_chem/nitrate_mg_per_l",
+              "oracle_valid": false,
+              "wire": "{\"tank_id\":\"TK-042\",\"type\":\"freshwater\",\"sample_events\":[{\"collected_at\":\"2026-03-11T09:30:00Z\",\"phys_chem\":{\"turbidity_ntu\":2.3,\"ph\":7.6},\"sensor_id\":\"A3F9B2\",\"notes\":\"Routine morning sample; water clear.\"},{\"collected_at\":\"2026-03-04T16:15:00Z\",\"phys_chem\":{\"turbidity_ntu\":0.12,\"nitrate_mg_per_l\":0.75,\"ph\":7.4},\"sensor_id\":\"0A1B2C\",\"notes\":null}],\"sensor_fw_version\":\"v2.5.1\",\"required\":\"sample_events\",\"maintenance_interval_days\":30}",
+              "accepted_including_eos": false,
+              "tokens": 180
+            },
+            {
+              "label": "remove required field /sample_events/0/phys_chem/ph",
+              "oracle_valid": false,
+              "wire": "{\"tank_id\":\"TK-042\",\"type\":\"freshwater\",\"sample_events\":[{\"collected_at\":\"2026-03-11T09:30:00Z\",\"phys_chem\":{\"turbidity_ntu\":2.3,\"nitrate_mg_per_l\":1.45},\"sensor_id\":\"A3F9B2\",\"notes\":\"Routine morning sample; water clear.\"},{\"collected_at\":\"2026-03-04T16:15:00Z\",\"phys_chem\":{\"turbidity_ntu\":0.12,\"nitrate_mg_per_l\":0.75,\"ph\":7.4},\"sensor_id\":\"0A1B2C\",\"notes\":null}],\"sensor_fw_version\":\"v2.5.1\",\"required\":\"sample_events\",\"maintenance_interval_days\":30}",
+              "accepted_including_eos": false,
+              "tokens": 186
+            }
+          ],
+          "warnings": [],
+          "status": "compiled",
+          "compile_seconds": 0.0011067079904023558,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.013845957990270108
+        }
+      }
+    },
+    {
+      "id": "T18",
+      "schema_sha256": "1950a3c3b0945fa13102a96761e31c2ce24baffff6aafe0cfe11f199dd69f63a",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "error",
+          "code": "CONSTRUCTION_UNAVAILABLE",
+          "compile_seconds": 0.012770125002134591,
+          "scope": "compiler only; generation tested separately"
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"cheese_batch_id\":\"GS-BATCH-2026\",\"aging_cellar_id\":\"CELL-07\",\"relative_humidity_pct\":88.5,\"cell_config\":{\"shelves\":6,\"ventilation_cfm\":12.5,\"thermostat\":{\"setpoint_c\":12.0,\"deadband_c\":1.5}},\"cloth_wrap\":{\"origin_varietal\":\"Somerset Cloth\",\"wash_schedule_days\":7,\"salt_gradient_pct\":3.2},\"microbial_tests\":[{\"test_date\":\"2026-02-14\",\"colony_count_cfu_g\":1200,\"dominant_species\":\"Geotrichum candidum\"},{\"test_date\":\"2026-03-01\",\"colony_count_cfu_g\":450,\"dominant_species\":\"Brevibacterium linens\"}],\"type\":\"washed\",\"required\":\"QC complete\"}",
+              "accepted_including_eos": true,
+              "tokens": 190
+            },
+            {
+              "label": "remove required field /cell_config/thermostat/setpoint_c",
+              "oracle_valid": false,
+              "wire": "{\"cheese_batch_id\":\"GS-BATCH-2026\",\"aging_cellar_id\":\"CELL-07\",\"relative_humidity_pct\":88.5,\"cell_config\":{\"shelves\":6,\"ventilation_cfm\":12.5,\"thermostat\":{\"deadband_c\":1.5}},\"cloth_wrap\":{\"origin_varietal\":\"Somerset Cloth\",\"wash_schedule_days\":7,\"salt_gradient_pct\":3.2},\"microbial_tests\":[{\"test_date\":\"2026-02-14\",\"colony_count_cfu_g\":1200,\"dominant_species\":\"Geotrichum candidum\"},{\"test_date\":\"2026-03-01\",\"colony_count_cfu_g\":450,\"dominant_species\":\"Brevibacterium linens\"}],\"type\":\"washed\",\"required\":\"QC complete\"}",
+              "accepted_including_eos": false,
+              "tokens": 181
+            },
+            {
+              "label": "below minimum /cell_config/thermostat/setpoint_c",
+              "oracle_valid": false,
+              "wire": "{\"cheese_batch_id\":\"GS-BATCH-2026\",\"aging_cellar_id\":\"CELL-07\",\"relative_humidity_pct\":88.5,\"cell_config\":{\"shelves\":6,\"ventilation_cfm\":12.5,\"thermostat\":{\"setpoint_c\":0,\"deadband_c\":1.5}},\"cloth_wrap\":{\"origin_varietal\":\"Somerset Cloth\",\"wash_schedule_days\":7,\"salt_gradient_pct\":3.2},\"microbial_tests\":[{\"test_date\":\"2026-02-14\",\"colony_count_cfu_g\":1200,\"dominant_species\":\"Geotrichum candidum\"},{\"test_date\":\"2026-03-01\",\"colony_count_cfu_g\":450,\"dominant_species\":\"Brevibacterium linens\"}],\"type\":\"washed\",\"required\":\"QC complete\"}",
+              "accepted_including_eos": false,
+              "tokens": 187
+            },
+            {
+              "label": "below minimum /cell_config/thermostat/deadband_c",
+              "oracle_valid": false,
+              "wire": "{\"cheese_batch_id\":\"GS-BATCH-2026\",\"aging_cellar_id\":\"CELL-07\",\"relative_humidity_pct\":88.5,\"cell_config\":{\"shelves\":6,\"ventilation_cfm\":12.5,\"thermostat\":{\"setpoint_c\":12.0,\"deadband_c\":-1}},\"cloth_wrap\":{\"origin_varietal\":\"Somerset Cloth\",\"wash_schedule_days\":7,\"salt_gradient_pct\":3.2},\"microbial_tests\":[{\"test_date\":\"2026-02-14\",\"colony_count_cfu_g\":1200,\"dominant_species\":\"Geotrichum candidum\"},{\"test_date\":\"2026-03-01\",\"colony_count_cfu_g\":450,\"dominant_species\":\"Brevibacterium linens\"}],\"type\":\"washed\",\"required\":\"QC complete\"}",
+              "accepted_including_eos": false,
+              "tokens": 188
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.6533669580239803,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.657708041020669
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"cheese_batch_id\":\"GS-BATCH-2026\",\"aging_cellar_id\":\"CELL-07\",\"relative_humidity_pct\":88.5,\"cell_config\":{\"shelves\":6,\"ventilation_cfm\":12.5,\"thermostat\":{\"setpoint_c\":12.0,\"deadband_c\":1.5}},\"cloth_wrap\":{\"origin_varietal\":\"Somerset Cloth\",\"wash_schedule_days\":7,\"salt_gradient_pct\":3.2},\"microbial_tests\":[{\"test_date\":\"2026-02-14\",\"colony_count_cfu_g\":1200,\"dominant_species\":\"Geotrichum candidum\"},{\"test_date\":\"2026-03-01\",\"colony_count_cfu_g\":450,\"dominant_species\":\"Brevibacterium linens\"}],\"type\":\"washed\",\"required\":\"QC complete\"}",
+              "accepted_including_eos": true,
+              "tokens": 190
+            },
+            {
+              "label": "remove required field /cell_config/thermostat/setpoint_c",
+              "oracle_valid": false,
+              "wire": "{\"cheese_batch_id\":\"GS-BATCH-2026\",\"aging_cellar_id\":\"CELL-07\",\"relative_humidity_pct\":88.5,\"cell_config\":{\"shelves\":6,\"ventilation_cfm\":12.5,\"thermostat\":{\"deadband_c\":1.5}},\"cloth_wrap\":{\"origin_varietal\":\"Somerset Cloth\",\"wash_schedule_days\":7,\"salt_gradient_pct\":3.2},\"microbial_tests\":[{\"test_date\":\"2026-02-14\",\"colony_count_cfu_g\":1200,\"dominant_species\":\"Geotrichum candidum\"},{\"test_date\":\"2026-03-01\",\"colony_count_cfu_g\":450,\"dominant_species\":\"Brevibacterium linens\"}],\"type\":\"washed\",\"required\":\"QC complete\"}",
+              "accepted_including_eos": true,
+              "tokens": 181
+            },
+            {
+              "label": "below minimum /cell_config/thermostat/setpoint_c",
+              "oracle_valid": false,
+              "wire": "{\"cheese_batch_id\":\"GS-BATCH-2026\",\"aging_cellar_id\":\"CELL-07\",\"relative_humidity_pct\":88.5,\"cell_config\":{\"shelves\":6,\"ventilation_cfm\":12.5,\"thermostat\":{\"setpoint_c\":0,\"deadband_c\":1.5}},\"cloth_wrap\":{\"origin_varietal\":\"Somerset Cloth\",\"wash_schedule_days\":7,\"salt_gradient_pct\":3.2},\"microbial_tests\":[{\"test_date\":\"2026-02-14\",\"colony_count_cfu_g\":1200,\"dominant_species\":\"Geotrichum candidum\"},{\"test_date\":\"2026-03-01\",\"colony_count_cfu_g\":450,\"dominant_species\":\"Brevibacterium linens\"}],\"type\":\"washed\",\"required\":\"QC complete\"}",
+              "accepted_including_eos": false,
+              "tokens": 187
+            },
+            {
+              "label": "below minimum /cell_config/thermostat/deadband_c",
+              "oracle_valid": false,
+              "wire": "{\"cheese_batch_id\":\"GS-BATCH-2026\",\"aging_cellar_id\":\"CELL-07\",\"relative_humidity_pct\":88.5,\"cell_config\":{\"shelves\":6,\"ventilation_cfm\":12.5,\"thermostat\":{\"setpoint_c\":12.0,\"deadband_c\":-1}},\"cloth_wrap\":{\"origin_varietal\":\"Somerset Cloth\",\"wash_schedule_days\":7,\"salt_gradient_pct\":3.2},\"microbial_tests\":[{\"test_date\":\"2026-02-14\",\"colony_count_cfu_g\":1200,\"dominant_species\":\"Geotrichum candidum\"},{\"test_date\":\"2026-03-01\",\"colony_count_cfu_g\":450,\"dominant_species\":\"Brevibacterium linens\"}],\"type\":\"washed\",\"required\":\"QC complete\"}",
+              "accepted_including_eos": false,
+              "tokens": 188
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.6519524579925928,
+          "invalid_probes_accepted": 1,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.6556372920167632
+        },
+        "llguidance": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"cheese_batch_id\":\"GS-BATCH-2026\",\"aging_cellar_id\":\"CELL-07\",\"relative_humidity_pct\":88.5,\"cell_config\":{\"shelves\":6,\"ventilation_cfm\":12.5,\"thermostat\":{\"setpoint_c\":12.0,\"deadband_c\":1.5}},\"cloth_wrap\":{\"origin_varietal\":\"Somerset Cloth\",\"wash_schedule_days\":7,\"salt_gradient_pct\":3.2},\"microbial_tests\":[{\"test_date\":\"2026-02-14\",\"colony_count_cfu_g\":1200,\"dominant_species\":\"Geotrichum candidum\"},{\"test_date\":\"2026-03-01\",\"colony_count_cfu_g\":450,\"dominant_species\":\"Brevibacterium linens\"}],\"type\":\"washed\",\"required\":\"QC complete\"}",
+              "accepted_including_eos": true,
+              "tokens": 190
+            },
+            {
+              "label": "remove required field /cell_config/thermostat/setpoint_c",
+              "oracle_valid": false,
+              "wire": "{\"cheese_batch_id\":\"GS-BATCH-2026\",\"aging_cellar_id\":\"CELL-07\",\"relative_humidity_pct\":88.5,\"cell_config\":{\"shelves\":6,\"ventilation_cfm\":12.5,\"thermostat\":{\"deadband_c\":1.5}},\"cloth_wrap\":{\"origin_varietal\":\"Somerset Cloth\",\"wash_schedule_days\":7,\"salt_gradient_pct\":3.2},\"microbial_tests\":[{\"test_date\":\"2026-02-14\",\"colony_count_cfu_g\":1200,\"dominant_species\":\"Geotrichum candidum\"},{\"test_date\":\"2026-03-01\",\"colony_count_cfu_g\":450,\"dominant_species\":\"Brevibacterium linens\"}],\"type\":\"washed\",\"required\":\"QC complete\"}",
+              "accepted_including_eos": false,
+              "tokens": 181
+            },
+            {
+              "label": "below minimum /cell_config/thermostat/setpoint_c",
+              "oracle_valid": false,
+              "wire": "{\"cheese_batch_id\":\"GS-BATCH-2026\",\"aging_cellar_id\":\"CELL-07\",\"relative_humidity_pct\":88.5,\"cell_config\":{\"shelves\":6,\"ventilation_cfm\":12.5,\"thermostat\":{\"setpoint_c\":0,\"deadband_c\":1.5}},\"cloth_wrap\":{\"origin_varietal\":\"Somerset Cloth\",\"wash_schedule_days\":7,\"salt_gradient_pct\":3.2},\"microbial_tests\":[{\"test_date\":\"2026-02-14\",\"colony_count_cfu_g\":1200,\"dominant_species\":\"Geotrichum candidum\"},{\"test_date\":\"2026-03-01\",\"colony_count_cfu_g\":450,\"dominant_species\":\"Brevibacterium linens\"}],\"type\":\"washed\",\"required\":\"QC complete\"}",
+              "accepted_including_eos": false,
+              "tokens": 187
+            },
+            {
+              "label": "below minimum /cell_config/thermostat/deadband_c",
+              "oracle_valid": false,
+              "wire": "{\"cheese_batch_id\":\"GS-BATCH-2026\",\"aging_cellar_id\":\"CELL-07\",\"relative_humidity_pct\":88.5,\"cell_config\":{\"shelves\":6,\"ventilation_cfm\":12.5,\"thermostat\":{\"setpoint_c\":12.0,\"deadband_c\":-1}},\"cloth_wrap\":{\"origin_varietal\":\"Somerset Cloth\",\"wash_schedule_days\":7,\"salt_gradient_pct\":3.2},\"microbial_tests\":[{\"test_date\":\"2026-02-14\",\"colony_count_cfu_g\":1200,\"dominant_species\":\"Geotrichum candidum\"},{\"test_date\":\"2026-03-01\",\"colony_count_cfu_g\":450,\"dominant_species\":\"Brevibacterium linens\"}],\"type\":\"washed\",\"required\":\"QC complete\"}",
+              "accepted_including_eos": false,
+              "tokens": 188
+            }
+          ],
+          "warnings": [],
+          "status": "compiled",
+          "compile_seconds": 0.0014241249882616103,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.03380808400106616
+        }
+      }
+    },
+    {
+      "id": "T19",
+      "schema_sha256": "0e7875b1d7ba5f705fbf1f78e440b892079bb0fd35c4127c6f34047cd2b7a45c",
+      "target_outcome": "valid_task_completion",
+      "systems": {
+        "ours": {
+          "status": "error",
+          "code": "CONSTRUCTION_UNAVAILABLE",
+          "compile_seconds": 0.006194042012793943,
+          "scope": "compiler only; generation tested separately"
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"accession_id\":\"HS-04217\",\"varietal_lineage_code\":\"ML-3A7B\",\"germination_rate_percent\":87.5,\"storage_conditions\":{\"temperature_c\":-18,\"humidity_percent\":12},\"accession_batches\":[{\"batch_id\":\"BATCH-001\",\"sample_count\":120,\"collection_year\":1998,\"seed_physiology\":\"orthodox\"},{\"batch_id\":\"BATCH-045\",\"sample_count\":60,\"collection_year\":2012,\"seed_physiology\":\"intermediate\"},{\"batch_id\":\"BATCH-219\",\"sample_count\":10,\"collection_year\":2020,\"seed_physiology\":\"recalcitrant\"}]}",
+              "accepted_including_eos": true,
+              "tokens": 154
+            },
+            {
+              "label": "remove required field /accession_batches/0/batch_id",
+              "oracle_valid": false,
+              "wire": "{\"accession_id\":\"HS-04217\",\"varietal_lineage_code\":\"ML-3A7B\",\"germination_rate_percent\":87.5,\"storage_conditions\":{\"temperature_c\":-18,\"humidity_percent\":12},\"accession_batches\":[{\"sample_count\":120,\"collection_year\":1998,\"seed_physiology\":\"orthodox\"},{\"batch_id\":\"BATCH-045\",\"sample_count\":60,\"collection_year\":2012,\"seed_physiology\":\"intermediate\"},{\"batch_id\":\"BATCH-219\",\"sample_count\":10,\"collection_year\":2020,\"seed_physiology\":\"recalcitrant\"}]}",
+              "accepted_including_eos": false,
+              "tokens": 144
+            },
+            {
+              "label": "remove required field /accession_batches/0/sample_count",
+              "oracle_valid": false,
+              "wire": "{\"accession_id\":\"HS-04217\",\"varietal_lineage_code\":\"ML-3A7B\",\"germination_rate_percent\":87.5,\"storage_conditions\":{\"temperature_c\":-18,\"humidity_percent\":12},\"accession_batches\":[{\"batch_id\":\"BATCH-001\",\"collection_year\":1998,\"seed_physiology\":\"orthodox\"},{\"batch_id\":\"BATCH-045\",\"sample_count\":60,\"collection_year\":2012,\"seed_physiology\":\"intermediate\"},{\"batch_id\":\"BATCH-219\",\"sample_count\":10,\"collection_year\":2020,\"seed_physiology\":\"recalcitrant\"}]}",
+              "accepted_including_eos": false,
+              "tokens": 147
+            },
+            {
+              "label": "violate pattern /accession_batches/0/batch_id",
+              "oracle_valid": false,
+              "wire": "{\"accession_id\":\"HS-04217\",\"varietal_lineage_code\":\"ML-3A7B\",\"germination_rate_percent\":87.5,\"storage_conditions\":{\"temperature_c\":-18,\"humidity_percent\":12},\"accession_batches\":[{\"batch_id\":\"!\",\"sample_count\":120,\"collection_year\":1998,\"seed_physiology\":\"orthodox\"},{\"batch_id\":\"BATCH-045\",\"sample_count\":60,\"collection_year\":2012,\"seed_physiology\":\"intermediate\"},{\"batch_id\":\"BATCH-219\",\"sample_count\":10,\"collection_year\":2020,\"seed_physiology\":\"recalcitrant\"}]}",
+              "accepted_including_eos": false,
+              "tokens": 149
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 2.7539150830125436,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 2.769481708004605
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"accession_id\":\"HS-04217\",\"varietal_lineage_code\":\"ML-3A7B\",\"germination_rate_percent\":87.5,\"storage_conditions\":{\"temperature_c\":-18,\"humidity_percent\":12},\"accession_batches\":[{\"batch_id\":\"BATCH-001\",\"sample_count\":120,\"collection_year\":1998,\"seed_physiology\":\"orthodox\"},{\"batch_id\":\"BATCH-045\",\"sample_count\":60,\"collection_year\":2012,\"seed_physiology\":\"intermediate\"},{\"batch_id\":\"BATCH-219\",\"sample_count\":10,\"collection_year\":2020,\"seed_physiology\":\"recalcitrant\"}]}",
+              "accepted_including_eos": true,
+              "tokens": 154
+            },
+            {
+              "label": "remove required field /accession_batches/0/batch_id",
+              "oracle_valid": false,
+              "wire": "{\"accession_id\":\"HS-04217\",\"varietal_lineage_code\":\"ML-3A7B\",\"germination_rate_percent\":87.5,\"storage_conditions\":{\"temperature_c\":-18,\"humidity_percent\":12},\"accession_batches\":[{\"sample_count\":120,\"collection_year\":1998,\"seed_physiology\":\"orthodox\"},{\"batch_id\":\"BATCH-045\",\"sample_count\":60,\"collection_year\":2012,\"seed_physiology\":\"intermediate\"},{\"batch_id\":\"BATCH-219\",\"sample_count\":10,\"collection_year\":2020,\"seed_physiology\":\"recalcitrant\"}]}",
+              "accepted_including_eos": true,
+              "tokens": 144
+            },
+            {
+              "label": "remove required field /accession_batches/0/sample_count",
+              "oracle_valid": false,
+              "wire": "{\"accession_id\":\"HS-04217\",\"varietal_lineage_code\":\"ML-3A7B\",\"germination_rate_percent\":87.5,\"storage_conditions\":{\"temperature_c\":-18,\"humidity_percent\":12},\"accession_batches\":[{\"batch_id\":\"BATCH-001\",\"collection_year\":1998,\"seed_physiology\":\"orthodox\"},{\"batch_id\":\"BATCH-045\",\"sample_count\":60,\"collection_year\":2012,\"seed_physiology\":\"intermediate\"},{\"batch_id\":\"BATCH-219\",\"sample_count\":10,\"collection_year\":2020,\"seed_physiology\":\"recalcitrant\"}]}",
+              "accepted_including_eos": true,
+              "tokens": 147
+            },
+            {
+              "label": "violate pattern /accession_batches/0/batch_id",
+              "oracle_valid": false,
+              "wire": "{\"accession_id\":\"HS-04217\",\"varietal_lineage_code\":\"ML-3A7B\",\"germination_rate_percent\":87.5,\"storage_conditions\":{\"temperature_c\":-18,\"humidity_percent\":12},\"accession_batches\":[{\"batch_id\":\"!\",\"sample_count\":120,\"collection_year\":1998,\"seed_physiology\":\"orthodox\"},{\"batch_id\":\"BATCH-045\",\"sample_count\":60,\"collection_year\":2012,\"seed_physiology\":\"intermediate\"},{\"batch_id\":\"BATCH-219\",\"sample_count\":10,\"collection_year\":2020,\"seed_physiology\":\"recalcitrant\"}]}",
+              "accepted_including_eos": false,
+              "tokens": 149
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 2.7416239159938414,
+          "invalid_probes_accepted": 2,
+          "valid_probes_blocked": 0,
+          "total_seconds": 2.779165040992666
+        },
+        "llguidance": {
+          "probes": [
+            {
+              "label": "unchanged upstream reference",
+              "oracle_valid": true,
+              "wire": "{\"accession_id\":\"HS-04217\",\"varietal_lineage_code\":\"ML-3A7B\",\"germination_rate_percent\":87.5,\"storage_conditions\":{\"temperature_c\":-18,\"humidity_percent\":12},\"accession_batches\":[{\"batch_id\":\"BATCH-001\",\"sample_count\":120,\"collection_year\":1998,\"seed_physiology\":\"orthodox\"},{\"batch_id\":\"BATCH-045\",\"sample_count\":60,\"collection_year\":2012,\"seed_physiology\":\"intermediate\"},{\"batch_id\":\"BATCH-219\",\"sample_count\":10,\"collection_year\":2020,\"seed_physiology\":\"recalcitrant\"}]}",
+              "accepted_including_eos": true,
+              "tokens": 154
+            },
+            {
+              "label": "remove required field /accession_batches/0/batch_id",
+              "oracle_valid": false,
+              "wire": "{\"accession_id\":\"HS-04217\",\"varietal_lineage_code\":\"ML-3A7B\",\"germination_rate_percent\":87.5,\"storage_conditions\":{\"temperature_c\":-18,\"humidity_percent\":12},\"accession_batches\":[{\"sample_count\":120,\"collection_year\":1998,\"seed_physiology\":\"orthodox\"},{\"batch_id\":\"BATCH-045\",\"sample_count\":60,\"collection_year\":2012,\"seed_physiology\":\"intermediate\"},{\"batch_id\":\"BATCH-219\",\"sample_count\":10,\"collection_year\":2020,\"seed_physiology\":\"recalcitrant\"}]}",
+              "accepted_including_eos": false,
+              "tokens": 144
+            },
+            {
+              "label": "remove required field /accession_batches/0/sample_count",
+              "oracle_valid": false,
+              "wire": "{\"accession_id\":\"HS-04217\",\"varietal_lineage_code\":\"ML-3A7B\",\"germination_rate_percent\":87.5,\"storage_conditions\":{\"temperature_c\":-18,\"humidity_percent\":12},\"accession_batches\":[{\"batch_id\":\"BATCH-001\",\"collection_year\":1998,\"seed_physiology\":\"orthodox\"},{\"batch_id\":\"BATCH-045\",\"sample_count\":60,\"collection_year\":2012,\"seed_physiology\":\"intermediate\"},{\"batch_id\":\"BATCH-219\",\"sample_count\":10,\"collection_year\":2020,\"seed_physiology\":\"recalcitrant\"}]}",
+              "accepted_including_eos": false,
+              "tokens": 147
+            },
+            {
+              "label": "violate pattern /accession_batches/0/batch_id",
+              "oracle_valid": false,
+              "wire": "{\"accession_id\":\"HS-04217\",\"varietal_lineage_code\":\"ML-3A7B\",\"germination_rate_percent\":87.5,\"storage_conditions\":{\"temperature_c\":-18,\"humidity_percent\":12},\"accession_batches\":[{\"batch_id\":\"!\",\"sample_count\":120,\"collection_year\":1998,\"seed_physiology\":\"orthodox\"},{\"batch_id\":\"BATCH-045\",\"sample_count\":60,\"collection_year\":2012,\"seed_physiology\":\"intermediate\"},{\"batch_id\":\"BATCH-219\",\"sample_count\":10,\"collection_year\":2020,\"seed_physiology\":\"recalcitrant\"}]}",
+              "accepted_including_eos": false,
+              "tokens": 149
+            }
+          ],
+          "warnings": [],
+          "status": "compiled",
+          "compile_seconds": 0.008372042007977143,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.029202917008660734
+        }
+      }
+    },
+    {
+      "id": "T20",
+      "schema_sha256": "a10ef1fbf1b76cdd55ae4ef6ca87eb404a8e9a33d88b0803a0770332847e311e",
+      "target_outcome": "UNSUPPORTED_COMBINATION",
+      "systems": {
+        "ours": {
+          "status": "error",
+          "code": "UNSUPPORTED_COMBINATION",
+          "compile_seconds": 0.07589420801377855,
+          "scope": "compiler only; generation tested separately"
+        },
+        "xgrammar": {
+          "probes": [],
+          "status": "compiled",
+          "compile_seconds": 3.895042457996169,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 3.8950979159853887
+        },
+        "xgrammar_any_order": {
+          "probes": [],
+          "status": "compiled",
+          "compile_seconds": 3.8300105829839595,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 3.830019874993013
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "error",
+          "error": "Unimplemented keys: [\"uniqueItems\"]",
+          "total_seconds": 0.008415624994086102
+        }
+      }
+    },
+    {
+      "id": "T21",
+      "schema_sha256": "7330fe504fb0ad2ce7560c750fb8e8b677064680fb7df7d2254d86bff03f1e8e",
+      "target_outcome": "INVALID_SCHEMA",
+      "systems": {
+        "ours": {
+          "status": "error",
+          "code": "INVALID_SCHEMA",
+          "compile_seconds": 0.06713283399585634,
+          "scope": "compiler only; generation tested separately"
+        },
+        "xgrammar": {
+          "probes": [],
+          "status": "error",
+          "error": "[18:53:18] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:4944: items must be a boolean or an object\n",
+          "total_seconds": 0.0033283749944530427
+        },
+        "xgrammar_any_order": {
+          "probes": [],
+          "status": "error",
+          "error": "[18:53:18] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:4944: items must be a boolean or an object\n",
+          "total_seconds": 0.00010187498992308974
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "compiled",
+          "compile_seconds": 0.0034840409934986383,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.0034879159939009696
+        }
+      }
+    },
+    {
+      "id": "T22",
+      "schema_sha256": "e33428adc5152c540f1a9651088883cf0d450f0d4f0f8a3ed55d877e98639104",
+      "target_outcome": "UNSUPPORTED_COMBINATION",
+      "systems": {
+        "ours": {
+          "status": "error",
+          "code": "UNSUPPORTED_COMBINATION",
+          "compile_seconds": 0.005863250000402331,
+          "scope": "compiler only; generation tested separately"
+        },
+        "xgrammar": {
+          "probes": [],
+          "status": "compiled",
+          "compile_seconds": 0.7663029169780202,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.7663145829865243
+        },
+        "xgrammar_any_order": {
+          "probes": [],
+          "status": "compiled",
+          "compile_seconds": 0.7665746250131633,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.766583292017458
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "error",
+          "error": "regex parse error:\n    ^(?!@@)[[0-9a-zA-Z_]@]+$\n     ^^^\nerror: look-around, including look-ahead and look-behind, is not supported",
+          "total_seconds": 0.00047558400547131896
+        }
+      }
+    },
+    {
+      "id": "T23",
+      "schema_sha256": "5f2cbd7813690d94ecce2a39f36a9d0ad658ba55a88cc11ec926069e026c3792",
+      "target_outcome": "UNSUPPORTED_COMBINATION",
+      "systems": {
+        "ours": {
+          "status": "error",
+          "code": "UNSUPPORTED_COMBINATION",
+          "compile_seconds": 0.0061547910154331475,
+          "scope": "compiler only; generation tested separately"
+        },
+        "xgrammar": {
+          "probes": [],
+          "status": "compiled",
+          "compile_seconds": 3.0674995410081465,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 3.0681699159904383
+        },
+        "xgrammar_any_order": {
+          "probes": [],
+          "status": "compiled",
+          "compile_seconds": 3.050810124987038,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 3.0508304169925395
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "error",
+          "error": "Unimplemented keys: [\"not\"]",
+          "total_seconds": 0.007167667004978284
+        }
+      }
+    },
+    {
+      "id": "T24",
+      "schema_sha256": "6583fc5f63358f78807b27cb7290277313102ad10a36c716aed17fc61d4c64fa",
+      "target_outcome": "MISSING_DEPENDENCY",
+      "systems": {
+        "ours": {
+          "status": "error",
+          "code": "MISSING_DEPENDENCY",
+          "compile_seconds": 0.06130895798560232,
+          "scope": "compiler only; generation tested separately"
+        },
+        "xgrammar": {
+          "probes": [],
+          "status": "compiled",
+          "compile_seconds": 1.9137182090198621,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 1.9137625000148546
+        },
+        "xgrammar_any_order": {
+          "probes": [],
+          "status": "compiled",
+          "compile_seconds": 1.9769348329864442,
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0,
+          "total_seconds": 1.9770677910128143
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "error",
+          "error": "Resource 'https://json.schemastore.org/base-04.json' is not present in a registry and retrieving it failed: Default retriever does not fetch resources",
+          "total_seconds": 0.015040374972159043
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "trip_id": {
+      "type": "string",
+      "pattern": "^TRIP-[A-Z]{2}-\\d{3}$"
+    },
+    "mycologist_callsign": {
+      "type": "string",
+      "pattern": "^[a-z]{3}\\d{1,2}$"
+    },
+    "collection_sites": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "site_id": {
+            "type": "string",
+            "pattern": "^SITE-[A-Z0-9]{4}$"
+          },
+          "gps_point": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "latitude": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              }
+            },
+            "required": [
+              "latitude",
+              "longitude"
+            ]
+          },
+          "substrates": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "substrate_id": {
+                  "type": "string",
+                  "pattern": "^SUB-[A-Z0-9]{5}$"
+                },
+                "species_identified": {
+                  "type": "string",
+                  "enum": [
+                    "Amanita muscaria",
+                    "Cantharellus cibarius",
+                    "Morchella esculenta",
+                    "Cortinarius anomalus",
+                    "Gymnopus peronatus"
+                  ]
+                },
+                "cap_diameter_mm": {
+                  "type": "number",
+                  "minimum": 0.5
+                },
+                "stipe_length_mm": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "spore_print_color": {
+                  "type": "string",
+                  "enum": [
+                    "white",
+                    "cream",
+                    "pink",
+                    "brown",
+                    "black",
+                    "yellow"
+                  ]
+                },
+                "edibility": {
+                  "type": "string",
+                  "enum": [
+                    "edible",
+                    "poisonous",
+                    "unknown",
+                    "medicinal"
+                  ]
+                },
+                "lab_analysis": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "active_compounds": {
+                  "type": "array",
+                  "minItems": 0,
+                  "maxItems": 6,
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "substrate_id",
+                "species_identified",
+                "cap_diameter_mm",
+                "stipe_length_mm",
+                "spore_print_color",
+                "edibility",
+                "lab_analysis",
+                "active_compounds"
+              ]
+            }
+          }
+        },
+        "required": [
+          "site_id",
+          "gps_point",
+          "substrates"
+        ]
+      }
+    }
+  },
+  "required": [
+    "trip_id",
+    "mycologist_callsign",
+    "collection_sites"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "collection_sites": {
+            "type": "array",
+            "contains": {
+              "type": "object",
+              "properties": {
+                "substrates": {
+                  "type": "array",
+                  "contains": {
+                    "type": "object",
+                    "properties": {
+                      "edibility": {
+                        "const": "unknown"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "collection_sites": {}
+        }
+      }
+    }
+  ]
+}

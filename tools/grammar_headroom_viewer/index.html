@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schema &amp; KV headroom</title>
+  <style>
+    :root { --ink:#16202c; --muted:#5b6672; --rule:#d7dce3; --accent:#1f4e79; font:14px/1.45 system-ui,sans-serif; color:var(--ink); background:#fff; }
+    * { box-sizing:border-box; } [hidden] { display:none!important; }
+    body { margin:0; height:100vh; display:flex; flex-direction:column; }
+    header { padding:12px 18px; border-bottom:1px solid var(--rule); display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+    header h1 { font-size:17px; margin:0; } header input { display:none; } header label { cursor:pointer; }
+    button,select,header label { font:inherit; font-size:12px; padding:7px 10px; border:1px solid var(--rule); border-radius:6px; background:white; color:var(--ink); }
+    button { cursor:pointer; } button:hover { border-color:var(--accent); } button:disabled { opacity:.4; cursor:default; }
+    button:focus-visible,select:focus-visible,input:focus-visible { outline:2px solid #0072b2; outline-offset:2px; }
+    button.primary,nav button[aria-pressed=true] { background:var(--accent); color:white; } nav { display:flex; gap:5px; }
+    .status { font-size:12px; color:var(--muted); flex:1; } main { display:grid; grid-template-columns:220px minmax(0,1fr); flex:1; min-height:0; }
+    aside { border-right:1px solid var(--rule); padding:12px; background:#f7f8fa; overflow:auto; } aside h2 { font-size:13px; margin:0 0 10px; } aside select { width:100%; margin-bottom:10px; }
+    .task { display:block; width:100%; text-align:left; margin:5px 0; padding:10px; } .task.active { border-color:var(--accent); background:#eaf3fb; } .task small { display:block; color:var(--muted); margin-top:3px; }
+    #content { overflow:auto; min-width:0; } article { padding:18px; min-width:0; } .summary { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px; } .summary h2 { margin:0; font-size:18px; }
+    .badge { background:#eaf3fb; border-radius:12px; padding:3px 9px; font-size:12px; } .badge.fail { background:#fff3d8; color:#755000; }
+    .grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr); gap:12px; align-items:start; }
+    section,.disclosure { background:#fff; border:1px solid var(--rule); border-radius:7px; padding:13px; min-width:0; } section h2 { margin:0 0 10px; font-size:14px; } .wide { grid-column:1/-1; }
+    .run-bar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px; } .run-bar select { max-width:100%; }
+    .controls { display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding:9px; background:#f7f8fa; border:1px solid var(--rule); border-radius:6px; margin-bottom:10px; } .controls input[type=range] { flex:1; min-width:100px; accent-color:var(--accent); } .controls label { font-size:12px; } .step-label { min-width:90px; font-variant-numeric:tabular-nums; font-size:12px; }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:0; max-height:320px; overflow:auto; background:#f7f8fa; padding:10px; border-radius:4px; font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace; }
+    #prefix { height:340px; max-height:340px; } .mapped { cursor:pointer; border-bottom:1px solid #afd0df; } .mapped:hover { background:#eaf3fb; } .mapped.selected { background:#fff0bd; border-bottom-color:#bd8500; }
+    .production { border-left:3px solid transparent; padding:4px 8px; font:12px/1.5 ui-monospace,monospace; overflow-wrap:anywhere; cursor:pointer; } .production.active { border-color:#009e73; background:#eef7ef; } .production.selected { background:#fff3d8; border-color:#e69f00; }
+    .grammar-list { max-height:320px; overflow:auto; } .muted { color:var(--muted); font-size:12px; } .meta { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:7px; font-size:12px; } .meta strong { font-weight:600; }
+    table { width:100%; border-collapse:collapse; font-size:12px; } th,td { text-align:left; border-bottom:1px solid #e4e8ec; padding:7px; vertical-align:top; } th { background:#f7f8fa; position:sticky; top:0; } .table-scroll { max-height:300px; overflow:auto; }
+    details summary { cursor:pointer; font-size:12px; font-weight:600; } details[open]>summary { margin-bottom:10px; } .empty { padding:25px; color:var(--muted); }
+    .chart-toolbar,.chart-legend { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:12px 0; font-size:12px; } .chart-legend label { padding:5px 8px; background:#f7f8fa; border-radius:5px; cursor:pointer; } .chart-legend input { margin-right:5px; }
+    .chart-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:14px 0; } .chart-card h3 { margin:0; font-size:14px; } .chart-card svg { display:block; width:100%; } .chart-card details p { font-size:11px; margin:5px 0; }
+    .research-note { background:#f7f8fa; margin:14px 0; } .research-note p { max-width:100ch; } a { color:var(--accent); } .downloads { display:flex; gap:14px; font-size:12px; margin:12px 0; }
+    @media(min-width:1450px) { .chart-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media(max-width:850px) { body { height:auto; } main { grid-template-columns:1fr; } aside { max-height:220px; border-bottom:1px solid var(--rule); } #content { overflow:visible; } .grid,.chart-grid { grid-template-columns:1fr; } .wide { grid-column:auto; } header { gap:8px; } .status { flex-basis:100%; } }
+  </style>
+</head>
+<body>
+  <p style="margin:0;padding:10px 18px;background:#eaf3fb">This earlier study uses prompt-plus-budget conditions. <a href="http://127.0.0.1:8769/">Open model → task → compression × decoder comparisons for the newer study</a>.</p>
+  <header>
+    <h1>Schema &amp; KV headroom</h1>
+    <nav aria-label="View"><button id="showOverview" aria-pressed="true">Results table</button><button id="showExplorer" aria-pressed="false">Decode explorer</button><a href="/experiment.html">Planned experiment &amp; outcomes</a></nav>
+    <label>Load trace JSON <input id="file" type="file" accept=".json,application/json" multiple></label>
+    <span id="loadStatus" class="status">No measured traces loaded</span>
+  </header>
+  <main>
+    <aside>
+      <h2>Tasks</h2>
+      <select id="benchmark" aria-label="Prompt length band"><option value="">All benchmarks</option></select>
+      <div id="taskList"></div>
+    </aside>
+    <div id="content"><article id="overview"></article><article id="viewer" hidden><div class="empty">Load a trace bundle to inspect a task. This viewer does not invent generation, parser, or eviction events.</div></article></div>
+  </main>
+  <script src="summary.js"></script>
+  <script src="curves.js"></script>
+  <script src="study.js"></script>
+  <script>
+    'use strict';
+    let tasks = [], taskIndex = -1, runIndex = 0, stepIndex = 0, selectedProduction = null;
+    const $ = id => document.getElementById(id);
+    const el = (tag, cls, value) => { const node = document.createElement(tag); if (cls) node.className = cls; if (value !== undefined) node.textContent = String(value); return node; };
+    const missing = (label) => el('span', 'muted', `${label}: not measured`);
+    const str = value => value === undefined || value === null ? 'not measured' : String(value);
+    const validTask = task => task && typeof task.benchmark === 'string' && typeof task.task_id === 'string' && Array.isArray(task.runs);
+    const studyGrid = {benchmarks:[], context_limits:[8192,16384], preservation_fractions:[.25,.5,.75], policies:['full_kv','random','h2o'], decoding_modes:['unconstrained']};
+    let liveCases = -1, playing = false, playbackTimer = null, pace = 2, evictionLayer = '0';
+    function pausePlayback() { playing=false;clearTimeout(playbackTimer); }
+    function showView(explorer) { if(!explorer)pausePlayback(); $('overview').hidden=explorer;$('viewer').hidden=!explorer;$('showOverview').setAttribute('aria-pressed',!explorer);$('showExplorer').setAttribute('aria-pressed',explorer);render(); }
+    $('showOverview').onclick=()=>{history.replaceState(null,'',location.pathname);showView(false);};$('showExplorer').onclick=()=>showView(true);
+    function schedulePlayback() { clearTimeout(playbackTimer);if(!playing)return;playbackTimer=setTimeout(()=>{
+      const count=tasks[taskIndex]?.runs[runIndex]?.steps?.length || 0;
+      if(stepIndex<count-1)stepIndex++;if(stepIndex>=count-1)pausePlayback();render();schedulePlayback();
+    },1000/pace); }
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){pausePlayback();render();}});
+    async function refreshLive() {
+      if (!['http:','https:'].includes(location.protocol)) return;
+      try {
+        const response = await fetch('/data/latest.json', {cache:'no-store'});
+        if (!response.ok) return;
+        const bundle = await response.json();
+        if ((bundle.study?.completed_records ?? bundle.study?.completed_unique_cases) === liveCases) return;
+        const oldTask=tasks[taskIndex]?.task_id, oldRun=tasks[taskIndex]?.runs[runIndex]?.run_id;
+        const loaded=new Map(tasks.flatMap(t=>t.runs.filter(r=>r.steps).map(r=>[r.trace_url,r.steps])));
+        for(const task of bundle.tasks) for(const run of task.runs) if(loaded.has(run.trace_url)) run.steps=loaded.get(run.trace_url);
+        tasks=bundle.tasks;liveCases=bundle.study.completed_records ?? bundle.study.completed_unique_cases;
+        taskIndex=Math.max(0,tasks.findIndex(t=>t.task_id===oldTask));
+        runIndex=Math.max(0,(tasks[taskIndex]?.runs || []).findIndex(r=>r.run_id===oldRun));
+        const selected=$('benchmark').value;fillBenchmarks();$('benchmark').value=selected;
+        renderTasks();renderOverview();openTraceLink();render();
+        $('loadStatus').textContent=`${bundle.study.is_fixture?'LOCAL TEST FIXTURE — NOT GPU RESULTS':bundle.study.completed_unique_cases+' verified GPU cases'} · ${bundle.study.reused_unpressured_cases || 0} reused unpressured controls · ${new Date().toLocaleTimeString()} · aliases share measurements`;
+      } catch(error) { $('loadStatus').textContent='Live update unavailable: '+error.message; }
+    }
+    async function loadSteps(run) {
+      if (!run.trace_url || run.steps || run.loading || !/^[\w.-]+\.trace\.json(?:\.gz)?$/.test(run.trace_url)) return;
+      run.loading=true;
+      try { const r=await fetch('/data/'+run.trace_url);if(!r.ok)throw new Error(r.status);run.steps=(await r.json()).run.steps; }
+      catch(error) {run.trace_error=String(error);}
+      run.loading=false;
+      if(tasks[taskIndex]?.runs[runIndex]===run)render();
+    }
+    function openTraceLink() {
+      const params=new URLSearchParams(location.hash.slice(1));
+      const ti=tasks.findIndex(t=>t.task_id===params.get('task'));
+      if(ti<0)return;
+      const ri=tasks[ti].runs.findIndex(r=>r.run_id===params.get('run'));
+      if(ri<0)return;
+      pausePlayback();taskIndex=ti;runIndex=ri;stepIndex=0;selectedProduction=null;
+      renderTasks();showView(true);
+    }
+    window.addEventListener('hashchange',openTraceLink);
+    function renderOverview() {
+      const root=$('overview');root.replaceChildren();
+      const box=section('Measured results by model, task, and context',true);root.append(box);
+      const plan=el('p','muted','Historical measurements only. The 400-task, cross-family compression study is planned, not run. ');const planLink=el('a','','View design and outcome definitions →');planLink.href='/experiment.html';plan.append(planLink);box.append(plan);
+      const relevant=visibleTasks();
+      if(tasks.some(t=>t.runs.some(r=>r.provenance?.attempt==='retry')))box.append(el('p','muted','Six FULL attempts use longer retry time budgets. Eviction results retain their original time budgets; reused controls are not independent generations.'));
+      box.append(el('p','muted','FULL retains all KV tokens. P + B retains the prompt length plus B KV tokens. Incomplete attempts are unscored, not grammar violations. Select a trace to inspect output, diagnostics, productions, and eviction events.'));
+      const count=relevant.reduce((n,t)=>n+t.runs.length,0);
+      box.append(el('p','',`${count} results · ${new Set(relevant.map(t=>t.model)).size} models`));
+      const scroll=el('div');scroll.style.overflowX='auto';box.append(scroll);
+      const table=el('table');table.style.width='100%';scroll.append(table);
+      const head=el('thead'),hr=el('tr');
+      ['Model','Task / prompt','Context (KV tokens)','Policy','Result','Stop reason','Attempt','Trace'].forEach(h=>hr.append(el('th','',h)));head.append(hr);table.append(head);
+      const body=el('tbody');table.append(body);
+      for(const task of relevant)for(const run of task.runs){
+        const row=el('tr'),p=run.parameters||{};
+        const context=run.policy==='full_kv'?'FULL':p.capacity_mode==='prompt_plus_budget'?`P + ${p.decode_budget} = ${run.capacity ?? (task.prompt_tokens+p.decode_budget)}`:String(run.capacity??p.context_limit??'Unknown');
+        const labels={pass:'Pass',wrong_result:'Schema violation',syntactic_failure:'JSON syntax violation',output_contract_failure:'Output-contract failure',infrastructure_failure:run.finish_reason==='deadline'?'Incomplete (unscored)':'Infrastructure failure'};
+        const values=[(task.model||'Unknown').split('/').pop(),task.source_task_id||task.task_id,context,run.policy,labels[run.outcome]||run.outcome,run.finish_reason==='deadline'?`Time limit (${Math.round(run.elapsed_seconds/60)} min)`:run.finish_reason||'Unknown',run.reused_from?'Original · reused control':run.provenance?.attempt||'Original'];
+        values.forEach((v,i)=>{
+          const cell=el('td','',v);
+          if(i===1){
+            cell.style.minWidth='300px';cell.style.maxWidth='480px';
+            const prompt=task.input||'';
+            const instruction=prompt.split('JSON Schema:')[0].replace(/<\|im_start\|>user\s*/, '').trim();
+            cell.append(el('p','muted',instruction));
+            const schema=task.schema||{},record=schema.definitions?.record||schema;
+            const description=record.title||record.description;
+            if(description)cell.append(el('p','',description));
+            if(task.adaptation?.count)cell.append(el('p','muted',`Adapted task: generate exactly ${task.adaptation.count} records.`));
+            const details=el('details');details.append(el('summary','','Full prompt + schema'));
+            const pre=el('pre','',prompt);pre.style.maxHeight='360px';pre.style.overflow='auto';pre.style.whiteSpace='pre-wrap';pre.style.overflowWrap='anywhere';
+            details.append(el('p','muted','Exact recorded model input, including chat-template tokens.'),pre);cell.append(details);
+          }
+          if(i===4)cell.style.color=run.outcome==='pass'?'#13734c':run.finish_reason==='deadline'?'#875800':'#a52727';
+          row.append(cell);
+        });
+        const cell=el('td'),link=el('a','','View trace →');
+        link.href='#'+new URLSearchParams({task:task.task_id,run:run.run_id});
+        link.setAttribute('aria-label',`View trace: ${task.task_id}, ${context}, ${run.policy}`);
+        cell.append(link);row.append(cell);body.append(row);
+      }
+      if(!count)box.append(el('p','muted','No results loaded.'));
+      const download=el('a','','Download results CSV');download.href='/data/cases.csv';download.download='cases.csv';box.append(download);
+    }
+    function renderPlots() {
+      const root = $('overview'); root.replaceChildren();
+      const box = section('Retained KV: accuracy and failure modes', true);
+      root.append(box);
+      if (!tasks.length) { box.append(el('p','muted','No GPU results yet. Planned comparison: full KV, random eviction, H2O. Model and one-hour coverage await a measured runtime pilot.')); return; }
+      const relevant = visibleTasks();
+      if(relevant.some(t=>t.capacity_mode==='prompt_plus_budget'||t.runs.some(r=>r.parameters?.capacity_mode==='prompt_plus_budget'))){renderStudyOverview(box,relevant);return;}
+      const grid = {...studyGrid, benchmarks:[...new Set(relevant.map(t=>t.benchmark))]};
+      let cells;
+      try { cells = summarizeHeadroom(relevant,grid); } catch(error) { box.append(el('p','',`Cannot summarize: ${error.message}`)); return; }
+      const legacy = relevant.flatMap(t=>t.runs).filter(r=>!r.parameters).length;
+      const plots=el('div');box.append(plots);renderOutcomeCharts(plots,buildOutcomeCurves(relevant,grid));
+      const downloads=el('div','downloads');for(const [file,label] of [['outcome-curves.png','Download all-task plots (PNG)'],['outcome-curves.pdf','PDF'],['cases.csv','Case CSV']]){const link=el('a','',label);link.href='/data/'+file;link.download=file;downloads.append(link);}box.append(downloads);
+      const matrix=el('details');matrix.append(el('summary','','Detailed counts and paired transitions'));box.append(matrix);
+      matrix.append(el('p','muted',`Preservation is the target KV byte budget / full KV at the configured context limit. Actual eviction may differ. ${legacy} run(s) without experiment parameters excluded. Missing measurements are not zero accuracy. Infrastructure errors are excluded from accuracy.`));
+      const table = el('table'); const head = el('tr');
+      ['Benchmark / mode','Policy','Context limit','Preserved','N scored','Pass','Grammar violation','Cut off','Contract','JSON syntax subtype','Schema subtype','Paired pass→fail','Unscorable / pending'].forEach(h=>head.append(el('th','',h)));
+      table.append(head);
+      for (const c of cells) {
+        const row = el('tr');
+        const rate = n => c.n ? `${(100*n/c.n).toFixed(1)}% (${n})` : 'not run';
+        const values = [`${c.benchmark} / ${c.decoding_mode}`,c.policy,c.context_limit,`${100*c.preservation_fraction}%`,c.n,
+          rate(c.outcomes.pass),rate(c.grammar_violations),rate(c.outcomes.generation_cut_off),rate(c.outcomes.output_contract_failure),rate(c.outcomes.syntactic_failure),rate(c.outcomes.wrong_result),`${c.pass_to_fail} / ${c.paired_n}`,`${c.unscorable} / ${c.pending}`];
+        values.forEach((v,i)=>{const td=el('td','',v); if(i===5 && c.n) td.style.background=`hsl(${120*c.accuracy} 45% 88%)`; row.append(td);});
+        table.append(row);
+      }
+      const scroll=el('div');scroll.style.overflow='auto';scroll.style.maxHeight='370px';scroll.append(table);matrix.append(scroll);
+      const research=section("What schema awareness could improve");research.classList.add("research-note");research.innerHTML+=`<p>Schema violations count as failures and research headroom. This pilot tests KV policies only; it does not measure a schema-aware intervention or constrained decoding.</p><p><strong>Next comparison:</strong> generic JSON syntax masking, schema-constrained decoding, schema-aware KV retention or a compact constraint state, and validator-guided repair—at matched memory and total generation budgets. Report compliance, completed outputs, latency, and supported constraints. Training with schema-validator rewards is another established direction.</p><p>A JSON parser alone does not check allowed property names, enums, or string patterns. Schema-aware state could preserve these requirements, but whether it outperforms masking is an untested hypothesis here. A validator can prevent accepting an invalid output; rejection alone does not produce a valid answer.</p><p class="muted">Primary sources: <a href="https://arxiv.org/abs/2502.18878">Schema Reinforcement Learning</a> · <a href="https://arxiv.org/abs/2501.10868">JSONSchemaBench: coverage, efficiency and quality</a>.</p>`;box.append(research);
+    }
+
+    $('file').addEventListener('change', async event => {
+      const files = Array.from(event.target.files);
+      const loaded = [], errors = [];
+      for (const file of files) {
+        try {
+          const parsed = JSON.parse(await file.text());
+          const incoming = Array.isArray(parsed.tasks) ? parsed.tasks : [parsed];
+          if (!incoming.every(validTask)) throw new Error('Expected a task or {"tasks":[...]} with benchmark, task_id, and runs');
+          loaded.push(...incoming);
+        } catch (error) { errors.push(`${file.name}: ${error.message}`); }
+      }
+      if (loaded.length) { pausePlayback(); tasks = loaded; taskIndex = 0; runIndex = 0; stepIndex = 0; selectedProduction = null; fillBenchmarks(); renderTasks(); renderOverview(); render(); }
+      $('loadStatus').textContent = errors.length ? errors.join(' | ') : `${tasks.length} task(s) loaded from ${files.length} file(s)`;
+    });
+    $('benchmark').addEventListener('change', () => { pausePlayback(); const visible = visibleTasks(); taskIndex = visible.length ? tasks.indexOf(visible[0]) : -1; runIndex = 0; stepIndex = 0; renderTasks(); renderOverview(); render(); });
+    function visibleTasks() { return tasks.filter(t => !$('benchmark').value || t.benchmark === $('benchmark').value); }
+    function fillBenchmarks() {
+      $('benchmark').replaceChildren(el('option', '', 'All benchmarks'));
+      $('benchmark').firstChild.value = '';
+      for (const name of [...new Set(tasks.map(t => t.benchmark))].sort()) { const option = el('option', '', name); option.value = name; $('benchmark').append(option); }
+    }
+    function renderTasks() {
+      $('taskList').replaceChildren();
+      for (const task of visibleTasks()) {
+        const button = el('button', `task${tasks.indexOf(task) === taskIndex ? ' active' : ''}`, task.task_id);
+        button.append(el('small', '', `${task.benchmark} · ${new Set(task.runs.map(r=>r.measurement_id || r.run_id)).size} conditions`));
+        button.onclick = () => { pausePlayback();taskIndex = tasks.indexOf(task); runIndex = 0; stepIndex = 0; selectedProduction = null; renderTasks(); showView(true); };
+        $('taskList').append(button);
+      }
+    }
+    function section(title, wide = false) { const box = el('section', wide ? 'wide' : ''); box.append(el('h2', '', title)); return box; }
+    function field(box, label, value) { const row = el('div', 'meta'); row.append(el('strong', '', `${label}:`), el('span', '', str(value))); box.append(row); }
+    function render() {
+      if ($('viewer').hidden) return;
+      const root = $('viewer'); root.replaceChildren();
+      if (taskIndex < 0) { root.append(el('div', 'empty', 'No task selected.')); return; }
+      const task = tasks[taskIndex], run = task.runs[runIndex];
+      const heading = el('div', 'summary'); heading.append(el('h2', '', `${task.benchmark} / ${task.task_id}`), el('span', 'badge', task.language || 'language unknown'));
+      if(task.model)heading.append(el('span','badge',task.model));
+      if(task.adaptation)heading.append(el('span','badge','Adapted array workload'));
+      if (run) heading.append(el('span', `badge${run.outcome && run.outcome !== 'pass' ? ' fail' : ''}`, ['syntactic_failure','wrong_result'].includes(run.outcome)?`Grammar violation · ${run.outcome==='wrong_result'?'schema constraint':'JSON syntax'}`:outcomeLabels[run.outcome] || run.outcome || 'outcome not measured'));
+      root.append(heading);
+      if (!run) { root.append(el('div', 'empty', 'Prepared task — no GPU run recorded.'));const preview=section('Prepared input and schema',true);preview.append(el('pre','',task.input||''));root.append(preview);return; }
+      if (!run.steps && !run.trace_error) loadSteps(run);
+      const steps = Array.isArray(run.steps) ? run.steps : [];
+      stepIndex = Math.max(0, Math.min(stepIndex, steps.length - 1));
+      const runbar=el('div','run-bar'),runSelect=el('select');runSelect.setAttribute('aria-label','Policy and budget');
+      task.runs.forEach((r,i)=>{const p=r.parameters,o=el('option','',p?.capacity_mode==='prompt_plus_budget'?`${r.policy} · ${p.decode_budget==null?'FULL':'P + '+p.decode_budget}${r.reused_from?' · reused control':''}`:`${r.policy} · MAX_CTX ${p?.context_limit} · ${Math.round(100*(1-(p?.preservation_fraction || 1)))}% target eviction${r.reused_from?' · reused control':''}`);o.value=i;runSelect.append(o);});
+      runSelect.value=runIndex;runSelect.onchange=()=>{pausePlayback();runIndex=Number(runSelect.value);stepIndex=0;selectedProduction=null;render();};
+      runbar.append(runSelect,el('span','muted',`${task.prompt_tokens?.toLocaleString()} prompt tokens · ${run.capacity?.toLocaleString() || 'full'} KV cap`));root.append(runbar);
+      const grid=el('div','grid');root.append(grid);const step=steps[stepIndex];
+      const output=section('Generated JSON · decode timeline');output.id='decode-area';
+      const controls=el('div','controls');controls.setAttribute('aria-label','Decode playback');
+      const button=(label,action,disabled=false)=>{const b=el('button','',label);b.disabled=disabled;b.onclick=action;controls.append(b);return b;};
+      button('Reset',()=>{pausePlayback();stepIndex=0;render();},!steps.length);
+      button('← Previous',()=>{pausePlayback();stepIndex--;selectedProduction=null;render();},stepIndex<=0);
+      const play=button(playing?'Pause':'Play',()=>{playing?pausePlayback():(playing=true);render();schedulePlayback();},!steps.length || stepIndex>=steps.length-1);play.className=playing?'primary':'';play.setAttribute('aria-pressed',playing);
+      button('Next →',()=>{pausePlayback();stepIndex++;selectedProduction=null;render();},!steps.length || stepIndex>=steps.length-1);
+      const speed=el('select');speed.setAttribute('aria-label','Playback speed');for(const n of [1,2,5,10]){const o=el('option','',`${n} steps/s`);o.value=n;speed.append(o);}speed.value=pace;speed.onchange=()=>{pace=Number(speed.value);schedulePlayback();};controls.append(speed);
+      const slider=el('input');slider.type='range';slider.setAttribute('aria-label','Decode step');slider.min=0;slider.max=Math.max(0,steps.length-1);slider.value=stepIndex;slider.disabled=!steps.length;slider.oninput=()=>pausePlayback();slider.onchange=()=>{stepIndex=Number(slider.value);selectedProduction=null;render();};
+      controls.append(slider,el('span','step-label',steps.length?`${stepIndex} / ${steps.length-1} tokens`:'Loading trace…'));output.append(controls);
+      if(step){
+        const meta=el('div','meta');meta.append(el('span','badge',step.parse_status),el('span','',`Token: ${JSON.stringify(step.token || '')}`));output.append(meta);
+        const prefix=el('pre');prefix.id='prefix';renderMappedPrefix(prefix,step.prefix,step.spans);output.append(prefix);
+        if(playing)requestAnimationFrame(()=>{prefix.scrollTop=prefix.scrollHeight;});
+      }else output.append(el('p','muted',run.trace_error || 'Loading recorded steps…'));
+      output.append(el('p','muted','Evictions affect the next forward pass, not logits already computed. Step 0 removals first affect output token 2. Click a text span or production to highlight its grammar role.'));
+      grid.append(output);
+      const grammar = section('JSON syntax productions');
+      if (task.grammar?.source) field(grammar, 'Source', task.grammar.source);
+      const productions = task.grammar?.productions;
+      const rules=el('div','grammar-list');grammar.append(rules);
+      if (Array.isArray(productions) && productions.length) {
+        for (const p of productions) {
+          const active = step?.active_productions?.includes(p.id);
+          const item = el('div', `production${active ? ' active' : ''}${selectedProduction === p.id ? ' selected' : ''}`, `${p.id}: ${p.rule}`);
+          item.onclick = () => { selectedProduction = selectedProduction === p.id ? null : p.id; render(); };
+          rules.append(item);
+        }
+      } else grammar.append(missing('Grammar productions'));
+      const parser = el('div');parser.append(el('h2','','Parser state'));
+      field(parser, 'Active productions', step ? step.active_productions?.join(', ') || 'None — complete document' : undefined); field(parser, 'Open constituents', step ? step.open_constituents?.join(', ') || 'None' : undefined);
+      field(parser, 'First invalid position', step ? step.first_invalid_position ?? 'None in observed prefix' : undefined);
+      grammar.append(parser);grid.append(grammar);
+      const schemaGrammar=section('Schema-derived formal grammar',true);
+      const sg=task.schema_grammar, sr=run.schema_grammar_result;
+      if(sg){
+        field(schemaGrammar,'Formalism',sg.formalism);
+        schemaGrammar.append(el('p','muted',sg.coverage));
+        if(sg.guarded_start)schemaGrammar.append(el('pre','',sg.guarded_start));
+        for(const limitation of sg.limitations || [])schemaGrammar.append(el('p','muted',limitation));
+        if(sg.matcher_error)field(schemaGrammar,'Matcher unavailable',sg.matcher_error);
+        if(sr && sr.status!=='unavailable' && step && typeof run.output==='string' && run.output.startsWith(step.prefix)){
+          const rejected=sr.first_rejected_character;
+          const reached=rejected!==null && Array.from(step.prefix).length>rejected;
+          field(schemaGrammar,'Compiled grammar at this step',reached?'Rejected prefix':stepIndex===steps.length-1?sr.status:'No observed rejection yet');
+          if(reached)field(schemaGrammar,'First rejected character (zero-based)',rejected);
+        }
+        if(sg.ebnf){const rules=el('details');rules.append(el('summary','','Schema-specific EBNF productions'),el('pre','',sg.ebnf));schemaGrammar.append(rules);}
+        const guards=el('details');guards.append(el('summary','','Final semantic guard violations (includes future tokens)'));
+        if(sr?.guard_violations===null)guards.append(el('p','','Document incomplete or invalid JSON; full schema guards cannot yet be evaluated.'));
+        else for(const error of sr?.guard_violations || [])guards.append(el('pre','',`${error.instance_path} → ${error.schema_path} [${error.keyword}]\n${error.message}`));
+        if(sr?.guard_violations?.length===0)guards.append(el('p','','All JSON Schema guards passed.'));
+        schemaGrammar.append(guards);
+      }else schemaGrammar.append(el('p','muted','Schema grammar has not been compiled for this task.'));
+      schemaGrammar.append(el('p','muted','The highlighted text above maps to JSON syntax productions. Schema-grammar derivation spans are not recorded; these are not claimed to be schema-specific highlights.'));
+      grid.append(schemaGrammar);
+      const eviction = section('KV state and eviction decisions',true);
+      field(eviction, 'Retained KV bytes', step?.retained_kv_bytes); field(eviction, 'KV byte cap', step?.kv_byte_cap);
+      field(eviction,'Auxiliary metadata bytes',step?.metadata_bytes);
+      if (!step || !Array.isArray(step.evictions)) eviction.append(missing('Per-step eviction events'));
+      else if (!step.evictions.length) eviction.append(el('p', 'muted', 'No eviction event at this step.'));
+      else {
+        const layer=el('select');layer.setAttribute('aria-label','Eviction layer');for(const n of ['all',...new Set(step.evictions.map(e=>String(e.layer)))]){const o=el('option','',n==='all'?'All layers':`Layer ${n}`);o.value=n;layer.append(o);}layer.value=evictionLayer;layer.onchange=()=>{evictionLayer=layer.value;render();};eviction.append(layer,el('p','muted',`${step.evictions.reduce((n,e)=>n+(e.positions?.length || 1),0).toLocaleString()} KV entries removed across ${step.evictions.length} layer/head groups. Expand positions to inspect original token indices.`));
+        const table = el('table'); const head = el('tr');
+        for (const h of ['Action', 'Layer', 'KV head', 'Position', 'Bytes', 'Policy score']) head.append(el('th', '', h));
+        table.append(head);
+        for (const e of step.evictions.filter(e=>evictionLayer==='all' || String(e.layer)===evictionLayer)) { const row = el('tr'); for (const key of ['action', 'layer', 'kv_head', 'position', 'bytes', 'score']) {
+          const td=el('td');
+          if(key==='position' && Array.isArray(e.positions)) {
+            const d=el('details');d.append(el('summary','',`${e.positions.length} removed positions`));
+            d.ontoggle=()=>{if(d.open && !d.querySelector('pre')) d.append(el('pre','',e.positions.map(p=>{
+              const piece=p<(task.prompt_tokens || 0)?task.input_token_pieces?.[p]:steps[p-(task.prompt_tokens || 0)+1]?.token;
+              return `${p}\t${piece===undefined?'token text unavailable':JSON.stringify(piece)}`;
+            }).join('\n')));};td.append(d);
+          }
+          else td.textContent=str(e[key]);row.append(td);
+        } table.append(row); }
+        const scroll=el('div','table-scroll');scroll.append(table);eviction.append(scroll);
+      }
+      grid.append(eviction);
+      const result=section('Grammar compliance and final outcome');field(result,'Outcome',outcomeLabels[run.outcome] || run.outcome);field(result,'Grammar definition','JSON syntax + task-specific schema constraints (format annotations off)');field(result,'Grammar violation',['syntactic_failure','wrong_result'].includes(run.outcome)?'Yes':run.outcome==='pass'?'No':'Not classified for cutoff, contract error, or interruption');field(result,'Validator diagnostic',run.diagnostic);
+      for(const [name,value] of Object.entries(run.scores || {}))field(result,name.replaceAll('_',' '),value);
+      if(run.reused_from)field(result,'Reused full-KV control',run.reused_from);if(run.trace_note)field(result,'Provenance',run.trace_note);
+      field(result,'GPU peak bytes',run.peak_hbm_bytes);field(result,'Elapsed seconds',run.elapsed_seconds);
+      grid.append(result);
+      if(run.source_diagnostics){const diagnostics=section('Source diagnostics',true);renderSourceDiagnostics(diagnostics,run,n=>{pausePlayback();stepIndex=n;render();});grid.append(diagnostics);}
+      const input=el('details','disclosure');input.append(el('summary','','Exact input / user schema'),el('pre','',task.input ?? 'not recorded'));grid.append(input);
+      const final=el('details','disclosure wide');final.append(el('summary','','Final raw output (includes future tokens)'),el('pre','',run.output ?? 'not recorded'));grid.append(final);
+    }
+    function renderMappedPrefix(target, prefix, spans) {
+      if (typeof prefix !== 'string') { target.append(missing('Generated prefix')); return; }
+      const chars = Array.from(prefix);
+      if (!Array.isArray(spans) || !spans.length) { target.append(el('span', '', prefix), el('span', 'muted', '\nProduction spans: not measured')); return; }
+      const usable = spans.filter(s => Number.isInteger(s.start) && Number.isInteger(s.end) && s.start >= 0 && s.end <= chars.length && s.end > s.start && Array.isArray(s.production_ids));
+      const cuts = [...new Set([0, chars.length, ...usable.flatMap(s => [s.start, s.end])])].sort((a, b) => a - b);
+      for (let i = 0; i < cuts.length - 1; i++) {
+        const a = cuts[i], b = cuts[i + 1], ids = [...new Set(usable.filter(s => s.start <= a && s.end >= b).flatMap(s => s.production_ids))];
+        const segment = el('span', ids.length ? `mapped${selectedProduction && ids.includes(selectedProduction) ? ' selected' : ''}` : '', chars.slice(a, b).join(''));
+        if (ids.length) { segment.title = ids.join(', '); segment.onclick = () => { selectedProduction = ids[ids.length - 1]; render(); }; }
+        target.append(segment);
+      }
+    }
+    document.addEventListener('keydown', event => {
+      if ($('viewer').hidden || ['INPUT','SELECT','BUTTON'].includes(event.target.tagName)) return;
+      if (event.key === 'ArrowLeft' && stepIndex > 0) { event.preventDefault();pausePlayback();stepIndex--; selectedProduction = null; render(); }
+      if (event.key === 'ArrowRight' && taskIndex >= 0 && stepIndex < (tasks[taskIndex].runs[runIndex].steps?.length ?? 0) - 1) { event.preventDefault();pausePlayback();stepIndex++; selectedProduction = null; render(); }
+    });
+    renderOverview();
+    refreshLive();setInterval(refreshLive,10000);
+  </script>
+</body>
+</html>

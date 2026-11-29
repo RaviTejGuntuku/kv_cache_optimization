@@ -1,0 +1,45 @@
+{
+  "suite": "expanded72",
+  "id": "benchmark-stress-40",
+  "benchmark": "original_headroom44",
+  "upstream_id": "NVIDIA-AI-Blueprints_vulnerability-analysis_config.schema.json",
+  "target": "valid_task_completion",
+  "schema_sha256": "148102f5ef97b567058c89c0e73b7255f4e4efd6c1a9be4f207157eb28994e6a",
+  "profile": {
+    "max_output_bytes": 32768,
+    "numeric_profile": {
+      "significant_digits": 16,
+      "min_order": -12,
+      "max_order": 12
+    },
+    "max_recursive_calls": 128
+  },
+  "result": {
+    "status": "error",
+    "code": "UNSUPPORTED_COMBINATION",
+    "path": "#/properties/input/oneOf/0/properties/message/properties/image/properties/sbom_info",
+    "message": "oneOf branches lack a proved type, required-tag or closed-key partition"
+  },
+  "compiled": false,
+  "seconds": 0.5551144999917597,
+  "exit_code": 1,
+  "stdout_sha256": "1a58153425c94eb65e47e385e74363b0bf209953ffbc57fe08aeca234022cfb5",
+  "stdout_bytes": 229,
+  "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+  "stderr": "",
+  "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-stress-40.schema.json",
+  "comparison": {
+    "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+    "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+    "schema_and_numeric_byte_profile_match": true,
+    "prior_compile_status": "rejected",
+    "prior_result": {
+      "status": "error",
+      "code": "UNSUPPORTED_COMBINATION",
+      "path": "#/properties/input/oneOf/0/properties/message/properties/image/properties/sbom_info",
+      "message": "oneOf branches lack a proved type, required-tag or closed-key partition"
+    },
+    "transition": "rejected -> rejected"
+  },
+  "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-stress-40.response.json.gz"
+}

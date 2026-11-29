@@ -1,0 +1,34 @@
+{
+  "scope": "Scripted probe cannot choose an unavailable key set; no model call",
+  "decision": {
+    "path": "/parameters/pii/0",
+    "kind": "CHOICE",
+    "options": [
+      {
+        "schema_json": "{\"type\":\"object\",\"required\":[\"json\"],\"properties\":{\"pojo\":false}}"
+      },
+      {
+        "schema_json": "{\"type\":\"object\",\"required\":[\"pojo\"],\"properties\":{\"json\":false}}"
+      }
+    ],
+    "status": "need_input",
+    "answer_index": 4,
+    "committed": {
+      "/emitEvent": {
+        "serialized_json": "false"
+      },
+      "/enabled": {
+        "serialized_json": "true"
+      },
+      "/name": {
+        "serialized_json": "\"pii_enrichment_config\""
+      },
+      "/parameters/pii/@count": 1
+    }
+  },
+  "result": {
+    "status": "error",
+    "code": "MODEL_BACKEND_ERROR",
+    "message": "CANDIDATE_OUTSIDE_AVAILABLE_OPTIONS"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "unit": "attempts, not unique schemas",
+  "total": 53,
+  "likely_persistent_repetition": 46,
+  "confident_near_completion": 0,
+  "indeterminate": 7,
+  "assessment": "Qualitative forecast from saved generation history, not a measured continuation outcome or calibrated probability.",
+  "best_candidates_for_ordinary_truncation": "Three Qwen3-8B stress-32 reasoning attempts: drafting the third planned year. Even here, no evidence establishes successful termination within a few additional tokens.",
+  "observational_limits": [
+    "The full generated history is available, not just its final few characters.",
+    "Parser replay and manually constructed completion establish legal possibilities, not model choices.",
+    "Same parser state with repeated whitespace is not the same full model state; growing context changes model probabilities.",
+    "Greedy decoding is deterministic but a repeated suffix does not prove its hidden state repeats or that it will loop forever.",
+    "Establishing budget-only failures requires resuming saved prefixes with original model/settings and measuring additional tokens to successful completion."
+  ]
+}

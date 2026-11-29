@@ -1,0 +1,15 @@
+{
+  "profile": "ECMAScript Unicode (uy), unchanged scoring profile",
+  "schema_count": 44,
+  "pattern_count": 131,
+  "affected_schema_count": 1,
+  "issues": [
+    {
+      "task_id": "benchmark-stress-39",
+      "path": "#/$defs/smiles/pattern",
+      "pattern": "^[\\[\\]a-zA-Z0-9\\@()=\\/\\\\#+.%*-]+$",
+      "status": "oracle_regex_incompatible",
+      "error": "SyntaxError: Invalid regular expression: /^[\\[\\]a-zA-Z0-9\\@()=\\/\\\\#+.%*-]+$/uy: Invalid escape"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "dataset": "data/sharegpt_subset.jsonl",
+  "gpu_kv_capacity_blocks": 12000,
+  "max_full_blocks": 5207,
+  "max_prompt_blocks": 5196,
+  "mean_full_blocks": 146.83866666666665,
+  "mean_prompt_blocks": 134.67666666666668,
+  "num_requests": 1500,
+  "page_size": 16,
+  "pressure_by_concurrency": [
+    {
+      "concurrency": 32,
+      "full_request_blocks": 38058,
+      "full_request_pressure": 3.1715,
+      "prompt_only_blocks": 37640,
+      "prompt_only_pressure": 3.1366666666666667
+    },
+    {
+      "concurrency": 64,
+      "full_request_blocks": 49990,
+      "full_request_pressure": 4.1658333333333335,
+      "prompt_only_blocks": 48729,
+      "prompt_only_pressure": 4.06075
+    },
+    {
+      "concurrency": 128,
+      "full_request_blocks": 65958,
+      "full_request_pressure": 5.4965,
+      "prompt_only_blocks": 63557,
+      "prompt_only_pressure": 5.2964166666666666
+    },
+    {
+      "concurrency": 256,
+      "full_request_blocks": 94037,
+      "full_request_pressure": 7.836416666666667,
+      "prompt_only_blocks": 89514,
+      "prompt_only_pressure": 7.4595
+    },
+    {
+      "concurrency": 512,
+      "full_request_blocks": 141359,
+      "full_request_pressure": 11.779916666666667,
+      "prompt_only_blocks": 132186,
+      "prompt_only_pressure": 11.0155
+    }
+  ]
+}

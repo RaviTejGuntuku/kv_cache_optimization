@@ -1,0 +1,78 @@
+{
+  "gpu_used": false,
+  "lmql_commit": "fc8edd4457dc5a5e4e595302166bec797582bf53",
+  "raw_artifact": "raw/17a840eecd6881fbe07b3d91/final.json",
+  "raw_sha256": "41f263c048ee1e2ea6fbbf7a747aee3de90fa3af87dae52e912777fc208bb07d",
+  "program_sha256": "590529b89780e283bf0551f10d49784011ddd4e15f2c610ab056241f0a78bddb",
+  "patterns_sha256": "de3ac950950b8cb56cef865cbfce3a12e2912805717deff2a16a7a38afb6a71a",
+  "native_source_sha256": {
+    "src/lmql/ops/regex.py": "0d3014db5ff967287d8ee63ea4dfcb511c8fc88d332236511e828a8bf73c74be",
+    "src/lmql/ops/token_set.py": "fc0731a087346ed9a4322aa5c669977c8dffbc49c25f2e0564331355b33a59b0",
+    "src/lmql/ops/ops.py": "e15b297237f759eb21c78d3f34b3314dfd5c448b9de8796c863fa402dc9c0ea6"
+  },
+  "branch": {
+    "saved_pattern": "\"(pojo|json)\"",
+    "intended_allowed_values": [
+      "\"pojo\"",
+      "\"json\""
+    ],
+    "call_index_including_reasoning": 6,
+    "first_proposed_token_id": 3014,
+    "hf_decoded_token": "\"\"",
+    "native_vocabulary_token": "\"\"",
+    "native_initial_mask_allows_token": true,
+    "native_is_prefix": true,
+    "native_derivative": "",
+    "native_fullmatch": false,
+    "stdlib_fullmatch": false,
+    "call6_input_suffix": "schema, so I need to include that with the correct format, name, vendor, and version.\n</think>{\"emitEvent\":true,\"enabled\":true,\"name\":\"pii_enrichment_config\",\"parameters\":{\"pii\":[{",
+    "call6_output_ids": [
+      3014,
+      3014,
+      3014,
+      3014,
+      3014,
+      3014,
+      3014,
+      3014,
+      3014,
+      3014,
+      3014,
+      3014,
+      3014,
+      3014,
+      3014,
+      3014
+    ],
+    "call7_input_suffix": " need to include that with the correct format, name, vendor, and version.\n</think>{\"emitEvent\":true,\"enabled\":true,\"name\":\"pii_enrichment_config\",\"parameters\":{\"pii\":[{\"\":{\"field\":",
+    "verbose_native_derivative_trace": "[(LITERAL, 34), (SUBPATTERN, (1, 0, 0, [(BRANCH, (None, [[(LITERAL, 112), (LITERAL, 111), (LITERAL, 106), (LITERAL, 111)], [(LITERAL, 106), (LITERAL, 115), (LITERAL, 111), (LITERAL, 110)]]))])), (LITERAL, 34)] -34-> Operator LITERAL-> [(SUBPATTERN, (1, 0, 0, [(BRANCH, (None, [[(LITERAL, 112), (LITERAL, 111), (LITERAL, 106), (LITERAL, 111)], [(LITERAL, 106), (LITERAL, 115), (LITERAL, 111), (LITERAL, 110)]]))])), (LITERAL, 34)](True)\n[(SUBPATTERN, (1, 0, 0, [(BRANCH, (None, [[(LITERAL, 112), (LITERAL, 111), (LITERAL, 106), (LITERAL, 111)], [(LITERAL, 106), (LITERAL, 115), (LITERAL, 111), (LITERAL, 110)]]))])), (LITERAL, 34)] -34-> Operator SUBPATTERN  [(BRANCH, (None, [[(LITERAL, 112), (LITERAL, 111), (LITERAL, 106), (LITERAL, 111)], [(LITERAL, 106), (LITERAL, 115), (LITERAL, 111), (LITERAL, 110)]]))] -34-> Operator BRANCH    [(LITERAL, 112), (LITERAL, 111), (LITERAL, 106), (LITERAL, 111)] -34-> Operator LITERAL-> None(False)\n    [(LITERAL, 106), (LITERAL, 115), (LITERAL, 111), (LITERAL, 110)] -34-> Operator LITERAL-> None(False)\n-> None(False)\n  [(LITERAL, 34)] -34-> Operator LITERAL-> [](True)\n",
+    "controls": {
+      "\"(pojo)\"": {
+        "native_is_prefix": true,
+        "native_derivative": "",
+        "stdlib_fullmatch": false
+      },
+      "\"pojo\"": {
+        "native_is_prefix": false,
+        "native_derivative": null,
+        "stdlib_fullmatch": false
+      }
+    }
+  },
+  "criterion": {
+    "slash_count": 2,
+    "fragment_characters": 3844,
+    "strict_stdlib_regex_accepts_fragment_plus_slash_version_closequote": true,
+    "extension_used": "/1-0-0\"",
+    "tail_start_call_index": 19,
+    "tail_calls": 239,
+    "tail_model_generated_tokens": 3820,
+    "all_next_tail_input_ids_append_entire_previous_proposal": true
+  },
+  "classification": {
+    "recorded_status": "incomplete",
+    "secondary_observation": "native_constraint_violation: committed BRANCH is a quoted empty string outside its declared enum",
+    "bridge_attribution": "The native prefix consumer and native vocabulary-mask constructor independently admit the bad first token; bridge/EOS/chunk faults are not needed to explain this event. This does not certify every other transport path.",
+    "manual_input_attribution": "The saved handwritten regex states exactly the two required branch names; no enum relaxation in the authoring input."
+  }
+}

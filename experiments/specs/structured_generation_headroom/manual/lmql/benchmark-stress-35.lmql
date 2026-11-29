@@ -1,0 +1,34 @@
+sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+    # Handwritten for the Snowplow PII schema, not compiler output.
+    # Whole JSON string tokens, including quotes, remain model choices.
+    STRING = PATTERNS['STRING']
+    # Canonical JSON spellings preserve the decoded values admitted by ^\$.*$.
+    # Newline can occur only at the end because the schema uses dot without DOTALL.
+    # Other controls and surrogate code units retain JSON escape spellings.
+    PATH_BODY = PATTERNS['PATH_BODY']
+    IGLU = PATTERNS['IGLU']
+    "{PREFIX}"
+    '{{"emitEvent":[EMIT]' where REGEX(EMIT, PATTERNS['BOOLEAN'])
+    ',"enabled":[ENABLED]' where REGEX(ENABLED, PATTERNS['BOOLEAN'])
+    ',"name":[NAME]' where REGEX(NAME, STRING)
+    ',"parameters":{{"pii":[['
+    "[START]" where REGEX(START, PATTERNS['START'])
+    if START == '{':
+        while True:
+            "[BRANCH]" where REGEX(BRANCH, PATTERNS['BRANCH'])
+            ":"
+            if BRANCH == '"pojo"':
+                '{{"field":[POJO]}}}}' where REGEX(POJO, PATTERNS['POJO'])
+            else:
+                '{{"field":[FIELD]' where REGEX(FIELD, PATTERNS['FIELD'])
+                ',"jsonPath":"$[PATHBODY]' where REGEX(PATHBODY, PATH_BODY)
+                "[PATHEND]" where REGEX(PATHEND, PATTERNS['PATH_END'])
+                ',"schemaCriterion":[CRITERION]}}}}' where REGEX(CRITERION, IGLU)
+            "[TAIL]" where REGEX(TAIL, PATTERNS['TAIL'])
+            if TAIL == ']':
+                break
+            "{{"
+    ',"strategy":{{"pseudonymize":{{"hashFunction":[HASH]' where REGEX(HASH, PATTERNS['HASH'])
+    ',"salt":[SALT]}}}}}}' where REGEX(SALT, STRING)
+    ',"vendor":[VENDOR]}}' where REGEX(VENDOR, STRING)
+    return context.prompt[len(PREFIX):]

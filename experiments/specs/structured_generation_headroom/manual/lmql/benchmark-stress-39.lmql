@@ -1,0 +1,20 @@
+from benchmarking.grammar_headroom.manual_lmql_primitives import json_array, json_object, JSON_PATTERNS
+from benchmarking.grammar_headroom.manual_lmql_checks_c import check39_changelog, check39_cluster
+from benchmarking.grammar_headroom.structured_generation_session import ManualConstraintDeadEnd
+sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+    "{PREFIX}"
+    '{{"changelog":'
+    CHANGELOG = json_array(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{CHANGELOG}"
+    if not check39_changelog(CHANGELOG):
+        raise ManualConstraintDeadEnd('manual_lmql39', ['changelog'], 'Completed changelog violates handwritten closed-record assertions')
+    ',"cluster":'
+    CLUSTER = json_object(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{CLUSTER}"
+    if not check39_cluster(CLUSTER):
+        raise ManualConstraintDeadEnd('manual_lmql39', ['cluster'], 'Completed cluster violates handwritten biological-record assertions')
+    '[TAIL]' where REGEX(TAIL,PATTERNS['TAIL'])
+    if TAIL != '}':
+        '[COMMENTS]' where REGEX(COMMENTS,JSON_PATTERNS['STRING'])
+        '}}'
+    return context.prompt[len(PREFIX):]

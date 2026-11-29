@@ -1,0 +1,126 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project_code": {
+      "type": "string",
+      "pattern": "^SGR-[A-Z]{3}-\\d{3}$"
+    },
+    "conservator_callsign": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}\\d{2}$"
+    },
+    "lead_came_profile": {
+      "type": "string",
+      "enum": [
+        "H-profile",
+        "T-profile",
+        "Flat",
+        "Oval"
+      ]
+    },
+    "materials_inventory": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "stock_id": {
+            "type": "string",
+            "pattern": "^MAT-\\d{4}$"
+          },
+          "material_type": {
+            "type": "string",
+            "enum": [
+              "lead_came",
+              "solder",
+              "putty",
+              "coating"
+            ]
+          },
+          "quantity_units": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "stock_id",
+          "material_type",
+          "quantity_units"
+        ]
+      }
+    },
+    "window_panels": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "panel_id": {
+            "type": "string",
+            "pattern": "^PNL-[A-Z0-9]{3}$"
+          },
+          "dimensions_mm": {
+            "type": "object"
+          },
+          "panes": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "panel_id",
+          "dimensions_mm",
+          "panes"
+        ]
+      }
+    },
+    "patina_test_result": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "project_code",
+    "conservator_callsign",
+    "lead_came_profile",
+    "materials_inventory",
+    "window_panels"
+  ],
+  "definitions": {},
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "window_panels": {
+            "type": "array",
+            "contains": {
+              "type": "object",
+              "properties": {
+                "panes": {
+                  "type": "array",
+                  "contains": {
+                    "type": "object",
+                    "properties": {
+                      "glass_type": {
+                        "const": "antique"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {}
+    }
+  ]
+}

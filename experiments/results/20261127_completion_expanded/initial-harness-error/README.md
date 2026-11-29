@@ -1,0 +1,1 @@
+The initial CPU audit stopped after the second compilation because one task lacks optional upstream_id metadata. Compiler outputs are preserved here. No GPU/model attempt occurred. The corrected complete audit accepts missing upstream_id metadata; source schemas and compiler are unchanged.

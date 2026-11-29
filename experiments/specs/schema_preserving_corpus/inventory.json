@@ -1,0 +1,64 @@
+{
+  "inventory_count": 2391,
+  "materialized_count": 2386,
+  "source_missing_count": 5,
+  "by_benchmark": {
+    "benchson": 60,
+    "mdonigian": 500,
+    "JSONSchemaBench-test": 1382,
+    "SchemaBench-Complex-subset": 229,
+    "SchemaBench-Escape-local": 215
+  },
+  "expected_statuses": {
+    "feature_candidate": 2174,
+    "outside_initial_profile": 173,
+    "invalid_schema": 2,
+    "construction_certificate_required": 29,
+    "dependency_error": 8
+  },
+  "recoveries": {
+    "exact_schema_hash_in_pinned_parquet": 1442,
+    "relocated_pinned_source_verified_by_schema_hash": 500,
+    "original_source": 444
+  },
+  "inventory_sha256": "470c2b6bf7f0b0fdb0a40a4e1666913c9c8cb2ca934165062443fb391571e8e6",
+  "manifest_sha256": "17c85639af079a9f1c83053d6b61c394ed7a316ca654adb7a93c9c2a3df1c0ad",
+  "missing": [
+    {
+      "benchmark": "ExtractBench",
+      "id": "research",
+      "schema_sha256": "249aa8711e02bbc694651c6776fc15c66e79c0470e2bce47d80e0660d1c516d2",
+      "original_source": "/tmp/schema-design-audit/research.json",
+      "reason": "source_missing"
+    },
+    {
+      "benchmark": "ExtractBench",
+      "id": "10kq",
+      "schema_sha256": "2ca2c921bde5f3749f777f808deb37542521e273bca90ec36b37ee13551a24f7",
+      "original_source": "/tmp/schema-design-audit/10kq.json",
+      "reason": "source_missing"
+    },
+    {
+      "benchmark": "ExtractBench",
+      "id": "credit_agreement",
+      "schema_sha256": "e2a608f3cde784e522b46787d1f8ced32bc502acfe04f8e9607cbf4d95cc17f8",
+      "original_source": "/tmp/schema-design-audit/credit_agreement.json",
+      "reason": "source_missing"
+    },
+    {
+      "benchmark": "ExtractBench",
+      "id": "resume",
+      "schema_sha256": "581f8d7fd7ef47df4c4d3a200db72cec9a3284dfe27a7c91a9dc6f4f1814165d",
+      "original_source": "/tmp/schema-design-audit/resume.json",
+      "reason": "source_missing"
+    },
+    {
+      "benchmark": "ExtractBench",
+      "id": "swimming",
+      "schema_sha256": "6f5563909f4999296f048a897bc8d66b12914693529f9561a481357553f191e1",
+      "original_source": "/tmp/schema-design-audit/swimming.json",
+      "reason": "source_missing"
+    }
+  ],
+  "interpretation": "Independent feature eligibility, not proof of satisfiability or expected unconditional compilation success. No compiler outcomes used."
+}

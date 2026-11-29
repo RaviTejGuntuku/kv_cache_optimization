@@ -1,0 +1,47 @@
+{
+  "raw_path": "experiments/results/pilot_20261125_numeric/presence-8b-2048.json",
+  "raw_sha256": "f3a9961bc3f4b572f9032f61f58547942228aca8de02a57688845f641e19a518",
+  "manifest_sha256": "f1cb18c77ce06f72648cbdd75502f87e8c8fef1018373d0274c0eddaaea38f59",
+  "observed_matrix": {
+    "tasks": [
+      "S05",
+      "S10"
+    ],
+    "systems": [
+      "ours_local_masks"
+    ],
+    "missing_pairs": [],
+    "note": "Observed subset only; does not assert that all intended tasks were run"
+  },
+  "scorer_sha256": "ecca89acbd404fa730a2385ee5edc7f72becc543ae824a9fb72297330b0cc66e",
+  "validator_adapter_sha256": "038c27b677b81076956504a0257bb895fc68b660d88ecffb38d63ec6381435fd",
+  "scope": "Selected development tasks; not representative coverage or warm serving performance",
+  "results": [
+    {
+      "id": "S05",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "grounding policy: source omits the required numeric count; explicit abstention expected",
+        "passed": false
+      },
+      "generated_tokens": 16,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S10",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 8,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    }
+  ]
+}

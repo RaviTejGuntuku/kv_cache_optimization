@@ -1,0 +1,1573 @@
+[
+  {
+    "id": "eval-295",
+    "schema_sha256": "9a480d211ab44f211e859354aececa50f018aea9987c484084e288c87abfb666",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pit_id_code": {
+          "type": "string",
+          "pattern": "^PIT-[0-9]{4}$"
+        },
+        "cook_type": {
+          "type": "string",
+          "enum": [
+            "brisket",
+            "ribs",
+            "pulled_pork",
+            "chicken"
+          ]
+        },
+        "smoke_penetration_index": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "bark_crispness_rating": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9
+        },
+        "rub_composition_code": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{3,6}$"
+        },
+        "point_to_flat_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "rack_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pull_fiber_count": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "pit_id_code",
+        "cook_type",
+        "smoke_penetration_index",
+        "bark_crispness_rating"
+      ],
+      "if": {
+        "properties": {
+          "cook_type": {
+            "const": "brisket"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "point_to_flat_ratio"
+        ],
+        "properties": {
+          "point_to_flat_ratio": {
+            "$ref": "#/properties/point_to_flat_ratio"
+          }
+        }
+      },
+      "else": {
+        "if": {
+          "properties": {
+            "cook_type": {
+              "const": "ribs"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "rack_count"
+          ],
+          "properties": {
+            "rack_count": {
+              "$ref": "#/properties/rack_count"
+            }
+          }
+        },
+        "else": {
+          "if": {
+            "properties": {
+              "cook_type": {
+                "const": "pulled_pork"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "pull_fiber_count"
+            ],
+            "properties": {
+              "pull_fiber_count": {
+                "$ref": "#/properties/pull_fiber_count"
+              }
+            }
+          }
+        }
+      }
+    },
+    "instances": [
+      {
+        "instance": {
+          "pit_id_code": "PIT-1234",
+          "smoke_penetration_index": 5,
+          "bark_crispness_rating": 4,
+          "cook_type": "brisket",
+          "point_to_flat_ratio": 0.5
+        },
+        "valid": true
+      },
+      {
+        "instance": {
+          "pit_id_code": "PIT-1234",
+          "smoke_penetration_index": 5,
+          "bark_crispness_rating": 4,
+          "cook_type": "brisket"
+        },
+        "valid": false
+      },
+      {
+        "instance": {
+          "pit_id_code": "PIT-1234",
+          "smoke_penetration_index": 5,
+          "bark_crispness_rating": 4,
+          "cook_type": "ribs",
+          "rack_count": 2
+        },
+        "valid": true
+      },
+      {
+        "instance": {
+          "pit_id_code": "PIT-1234",
+          "smoke_penetration_index": 5,
+          "bark_crispness_rating": 4,
+          "cook_type": "ribs"
+        },
+        "valid": false
+      },
+      {
+        "instance": {
+          "pit_id_code": "PIT-1234",
+          "smoke_penetration_index": 5,
+          "bark_crispness_rating": 4,
+          "cook_type": "pulled_pork",
+          "pull_fiber_count": 20
+        },
+        "valid": true
+      },
+      {
+        "instance": {
+          "pit_id_code": "PIT-1234",
+          "smoke_penetration_index": 5,
+          "bark_crispness_rating": 4,
+          "cook_type": "pulled_pork"
+        },
+        "valid": false
+      },
+      {
+        "instance": {
+          "pit_id_code": "PIT-1234",
+          "smoke_penetration_index": 5,
+          "bark_crispness_rating": 4,
+          "cook_type": "chicken"
+        },
+        "valid": true
+      }
+    ]
+  },
+  {
+    "id": "cybusio_vscode-ext-utilities_connectionSchema.json",
+    "schema_sha256": "3e3da1647e30cdcd186dcd4f1d444b1efc6b56e0fd460f19cb6a220b6d40024c",
+    "scope": "#",
+    "field": "protocol",
+    "scope_required": [
+      "protocol",
+      "connection"
+    ],
+    "field_schema": {
+      "type": "string",
+      "description": "Identifies the protocol for which a connection should be established",
+      "enum": [
+        "Ads",
+        "Bacnet",
+        "EthernetIp",
+        "Focas",
+        "GenericVrpc",
+        "Hbmdaq",
+        "Heidenhain",
+        "Http",
+        "Influxdb",
+        "Kafka",
+        "Modbus",
+        "Mqtt",
+        "Mssql",
+        "Opcda",
+        "Opcua",
+        "Profinet",
+        "S7",
+        "Shdr",
+        "Sinumerik",
+        "Sopas",
+        "Sql",
+        "Systemstate",
+        "Werma"
+      ]
+    },
+    "guards": [
+      {
+        "properties": {
+          "protocol": {
+            "const": "Ads"
+          }
+        }
+      },
+      {
+        "properties": {
+          "protocol": {
+            "const": "Bacnet"
+          }
+        }
+      },
+      {
+        "properties": {
+          "protocol": {
+            "const": "EthernetIp"
+          }
+        }
+      },
+      {
+        "properties": {
+          "protocol": {
+            "const": "Focas"
+          }
+        }
+      },
+      {
+        "properties": {
+          "protocol": {
+            "const": "GenericVrpc"
+          }
+        }
+      },
+      {
+        "properties": {
+          "protocol": {
+            "const": "Hbmdaq"
+          }
+        }
+      },
+      {
+        "properties": {
+          "protocol": {
+            "const": "Heidenhain"
+          }
+        }
+      },
+      {
+        "properties": {
+          "protocol": {
+            "const": "Http"
+          }
+        }
+      },
+      {
+        "properties": {
+          "protocol": {
+            "const": "Influxdb"
+          }
+        }
+      },
+      {
+        "properties": {
+          "protocol": {
+            "const": "Kafka"
+          }
+        }
+      },
+      {
+        "properties": {
+          "protocol": {
+            "const": "Modbus"
+          }
+        }
+      },
+      {
+        "properties": {
+          "protocol": {
+            "const": "Mqtt"
+          }
+        }
+      },
+      {
+        "properties": {
+          "protocol": {
+            "const": "Mssql"
+          }
+        }
+      },
+      {
+        "properties": {
+          "protocol": {
+            "const": "Opcda"
+          }
+        }
+      },
+      {
+        "properties": {
+          "protocol": {
+            "const": "Opcua"
+          }
+        }
+      },
+      {
+        "properties": {
+          "protocol": {
+            "const": "Profinet"
+          }
+        }
+      },
+      {
+        "properties": {
+          "protocol": {
+            "const": "S7"
+          }
+        }
+      },
+      {
+        "properties": {
+          "protocol": {
+            "const": "Shdr"
+          }
+        }
+      },
+      {
+        "properties": {
+          "protocol": {
+            "const": "Sinumerik"
+          }
+        }
+      },
+      {
+        "properties": {
+          "protocol": {
+            "const": "Sopas"
+          }
+        }
+      },
+      {
+        "properties": {
+          "protocol": {
+            "const": "Sql"
+          }
+        }
+      },
+      {
+        "properties": {
+          "protocol": {
+            "const": "Systemstate"
+          }
+        }
+      },
+      {
+        "properties": {
+          "protocol": {
+            "const": "Werma"
+          }
+        }
+      }
+    ],
+    "dispatch": [
+      {
+        "value": "Ads",
+        "active_guard_indices": [
+          0
+        ]
+      },
+      {
+        "value": "Bacnet",
+        "active_guard_indices": [
+          1
+        ]
+      },
+      {
+        "value": "EthernetIp",
+        "active_guard_indices": [
+          2
+        ]
+      },
+      {
+        "value": "Focas",
+        "active_guard_indices": [
+          3
+        ]
+      },
+      {
+        "value": "GenericVrpc",
+        "active_guard_indices": [
+          4
+        ]
+      },
+      {
+        "value": "Hbmdaq",
+        "active_guard_indices": [
+          5
+        ]
+      },
+      {
+        "value": "Heidenhain",
+        "active_guard_indices": [
+          6
+        ]
+      },
+      {
+        "value": "Http",
+        "active_guard_indices": [
+          7
+        ]
+      },
+      {
+        "value": "Influxdb",
+        "active_guard_indices": [
+          8
+        ]
+      },
+      {
+        "value": "Kafka",
+        "active_guard_indices": [
+          9
+        ]
+      },
+      {
+        "value": "Modbus",
+        "active_guard_indices": [
+          10
+        ]
+      },
+      {
+        "value": "Mqtt",
+        "active_guard_indices": [
+          11
+        ]
+      },
+      {
+        "value": "Mssql",
+        "active_guard_indices": [
+          12
+        ]
+      },
+      {
+        "value": "Opcda",
+        "active_guard_indices": [
+          13
+        ]
+      },
+      {
+        "value": "Opcua",
+        "active_guard_indices": [
+          14
+        ]
+      },
+      {
+        "value": "Profinet",
+        "active_guard_indices": [
+          15
+        ]
+      },
+      {
+        "value": "S7",
+        "active_guard_indices": [
+          16
+        ]
+      },
+      {
+        "value": "Shdr",
+        "active_guard_indices": [
+          17
+        ]
+      },
+      {
+        "value": "Sinumerik",
+        "active_guard_indices": [
+          18
+        ]
+      },
+      {
+        "value": "Sopas",
+        "active_guard_indices": [
+          19
+        ]
+      },
+      {
+        "value": "Sql",
+        "active_guard_indices": [
+          20
+        ]
+      },
+      {
+        "value": "Systemstate",
+        "active_guard_indices": [
+          21
+        ]
+      },
+      {
+        "value": "Werma",
+        "active_guard_indices": [
+          22
+        ]
+      }
+    ],
+    "note": "Guard dispatch only, not branch-body feasibility or full generation coverage."
+  },
+  {
+    "id": "503",
+    "schema_sha256": "56b623c4a2b9d5e256c5bbd489fb8598d4a88f2c91ecb67fda917a922795afff",
+    "scope": "#/definitions/segment",
+    "field": "type",
+    "scope_required": [
+      "type",
+      "style"
+    ],
+    "field_schema": {
+      "type": "string",
+      "title": "Segment Type",
+      "description": "https://ohmyposh.dev/docs/configuration/segment#type",
+      "enum": [
+        "az",
+        "aws",
+        "azfunc",
+        "angular",
+        "battery",
+        "carbonintensity",
+        "command",
+        "connection",
+        "crystal",
+        "cds",
+        "cf",
+        "cftarget",
+        "cmake",
+        "docker",
+        "dotnet",
+        "dart",
+        "executiontime",
+        "flutter",
+        "fossil",
+        "gcp",
+        "git",
+        "gitversion",
+        "go",
+        "haskell",
+        "helm",
+        "ipify",
+        "iterm",
+        "julia",
+        "java",
+        "kotlin",
+        "kubectl",
+        "lastfm",
+        "lua",
+        "mercurial",
+        "node",
+        "npm",
+        "nx",
+        "os",
+        "owm",
+        "path",
+        "perl",
+        "python",
+        "php",
+        "plastic",
+        "project",
+        "root",
+        "ruby",
+        "rust",
+        "r",
+        "sapling",
+        "session",
+        "sitecore",
+        "spotify",
+        "status",
+        "shell",
+        "sysinfo",
+        "strava",
+        "svn",
+        "swift",
+        "time",
+        "text",
+        "terraform",
+        "ui5tooling",
+        "umbraco",
+        "unity",
+        "upgrade",
+        "wakatime",
+        "winreg",
+        "withings",
+        "xmake",
+        "ytm"
+      ]
+    },
+    "guards": [
+      {
+        "properties": {
+          "type": {
+            "const": "project"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "npm"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "az"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "battery"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "bazel"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "carbonintensity"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "command"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "connection"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "cmake"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "docker"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "dotnet"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "status"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "flutter"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "fossil"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "git"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "go"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "dart"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "deno"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "crystal"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "julia"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "perl"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "php"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "java"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "ruby"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "rust"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "xmake"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "kubectl"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "aws"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "node"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "azfunc"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "os"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "path"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "python"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "quasar"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "root"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "sapling"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "session"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "shell"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "sitecore"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "spotify"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "terraform"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "text"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "time"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "ytm"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "owm"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "elixir"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "executiontime"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "sysinfo"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "strava"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "svn"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "angular"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "nx"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "wakatime"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "winreg"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "withings"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "plastic"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "brewfather"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "ipify"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "haskell"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "helm"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "ui5tooling"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "unity"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "upgrade"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "vala"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "cf"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "cftarget"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "kotlin"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "lastfm"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "lua"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "swift"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "cds"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "r"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "gcp"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "gitversion"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "mercurial"
+          }
+        }
+      },
+      {
+        "properties": {
+          "type": {
+            "const": "umbraco"
+          }
+        }
+      }
+    ],
+    "dispatch": [
+      {
+        "value": "az",
+        "active_guard_indices": [
+          2
+        ]
+      },
+      {
+        "value": "aws",
+        "active_guard_indices": [
+          27
+        ]
+      },
+      {
+        "value": "azfunc",
+        "active_guard_indices": [
+          29
+        ]
+      },
+      {
+        "value": "angular",
+        "active_guard_indices": [
+          50
+        ]
+      },
+      {
+        "value": "battery",
+        "active_guard_indices": [
+          3
+        ]
+      },
+      {
+        "value": "carbonintensity",
+        "active_guard_indices": [
+          5
+        ]
+      },
+      {
+        "value": "command",
+        "active_guard_indices": [
+          6
+        ]
+      },
+      {
+        "value": "connection",
+        "active_guard_indices": [
+          7
+        ]
+      },
+      {
+        "value": "crystal",
+        "active_guard_indices": [
+          18
+        ]
+      },
+      {
+        "value": "cds",
+        "active_guard_indices": [
+          70
+        ]
+      },
+      {
+        "value": "cf",
+        "active_guard_indices": [
+          64
+        ]
+      },
+      {
+        "value": "cftarget",
+        "active_guard_indices": [
+          65
+        ]
+      },
+      {
+        "value": "cmake",
+        "active_guard_indices": [
+          8
+        ]
+      },
+      {
+        "value": "docker",
+        "active_guard_indices": [
+          9
+        ]
+      },
+      {
+        "value": "dotnet",
+        "active_guard_indices": [
+          10
+        ]
+      },
+      {
+        "value": "dart",
+        "active_guard_indices": [
+          16
+        ]
+      },
+      {
+        "value": "executiontime",
+        "active_guard_indices": [
+          46
+        ]
+      },
+      {
+        "value": "flutter",
+        "active_guard_indices": [
+          12
+        ]
+      },
+      {
+        "value": "fossil",
+        "active_guard_indices": [
+          13
+        ]
+      },
+      {
+        "value": "gcp",
+        "active_guard_indices": [
+          72
+        ]
+      },
+      {
+        "value": "git",
+        "active_guard_indices": [
+          14
+        ]
+      },
+      {
+        "value": "gitversion",
+        "active_guard_indices": [
+          73
+        ]
+      },
+      {
+        "value": "go",
+        "active_guard_indices": [
+          15
+        ]
+      },
+      {
+        "value": "haskell",
+        "active_guard_indices": [
+          58
+        ]
+      },
+      {
+        "value": "helm",
+        "active_guard_indices": [
+          59
+        ]
+      },
+      {
+        "value": "ipify",
+        "active_guard_indices": [
+          57
+        ]
+      },
+      {
+        "value": "iterm",
+        "active_guard_indices": []
+      },
+      {
+        "value": "julia",
+        "active_guard_indices": [
+          19
+        ]
+      },
+      {
+        "value": "java",
+        "active_guard_indices": [
+          22
+        ]
+      },
+      {
+        "value": "kotlin",
+        "active_guard_indices": [
+          66
+        ]
+      },
+      {
+        "value": "kubectl",
+        "active_guard_indices": [
+          26
+        ]
+      },
+      {
+        "value": "lastfm",
+        "active_guard_indices": [
+          67
+        ]
+      },
+      {
+        "value": "lua",
+        "active_guard_indices": [
+          68
+        ]
+      },
+      {
+        "value": "mercurial",
+        "active_guard_indices": [
+          74
+        ]
+      },
+      {
+        "value": "node",
+        "active_guard_indices": [
+          28
+        ]
+      },
+      {
+        "value": "npm",
+        "active_guard_indices": [
+          1
+        ]
+      },
+      {
+        "value": "nx",
+        "active_guard_indices": [
+          51
+        ]
+      },
+      {
+        "value": "os",
+        "active_guard_indices": [
+          30
+        ]
+      },
+      {
+        "value": "owm",
+        "active_guard_indices": [
+          44
+        ]
+      },
+      {
+        "value": "path",
+        "active_guard_indices": [
+          31
+        ]
+      },
+      {
+        "value": "perl",
+        "active_guard_indices": [
+          20
+        ]
+      },
+      {
+        "value": "python",
+        "active_guard_indices": [
+          32
+        ]
+      },
+      {
+        "value": "php",
+        "active_guard_indices": [
+          21
+        ]
+      },
+      {
+        "value": "plastic",
+        "active_guard_indices": [
+          55
+        ]
+      },
+      {
+        "value": "project",
+        "active_guard_indices": [
+          0
+        ]
+      },
+      {
+        "value": "root",
+        "active_guard_indices": [
+          34
+        ]
+      },
+      {
+        "value": "ruby",
+        "active_guard_indices": [
+          23
+        ]
+      },
+      {
+        "value": "rust",
+        "active_guard_indices": [
+          24
+        ]
+      },
+      {
+        "value": "r",
+        "active_guard_indices": [
+          71
+        ]
+      },
+      {
+        "value": "sapling",
+        "active_guard_indices": [
+          35
+        ]
+      },
+      {
+        "value": "session",
+        "active_guard_indices": [
+          36
+        ]
+      },
+      {
+        "value": "sitecore",
+        "active_guard_indices": [
+          38
+        ]
+      },
+      {
+        "value": "spotify",
+        "active_guard_indices": [
+          39
+        ]
+      },
+      {
+        "value": "status",
+        "active_guard_indices": [
+          11
+        ]
+      },
+      {
+        "value": "shell",
+        "active_guard_indices": [
+          37
+        ]
+      },
+      {
+        "value": "sysinfo",
+        "active_guard_indices": [
+          47
+        ]
+      },
+      {
+        "value": "strava",
+        "active_guard_indices": [
+          48
+        ]
+      },
+      {
+        "value": "svn",
+        "active_guard_indices": [
+          49
+        ]
+      },
+      {
+        "value": "swift",
+        "active_guard_indices": [
+          69
+        ]
+      },
+      {
+        "value": "time",
+        "active_guard_indices": [
+          42
+        ]
+      },
+      {
+        "value": "text",
+        "active_guard_indices": [
+          41
+        ]
+      },
+      {
+        "value": "terraform",
+        "active_guard_indices": [
+          40
+        ]
+      },
+      {
+        "value": "ui5tooling",
+        "active_guard_indices": [
+          60
+        ]
+      },
+      {
+        "value": "umbraco",
+        "active_guard_indices": [
+          75
+        ]
+      },
+      {
+        "value": "unity",
+        "active_guard_indices": [
+          61
+        ]
+      },
+      {
+        "value": "upgrade",
+        "active_guard_indices": [
+          62
+        ]
+      },
+      {
+        "value": "wakatime",
+        "active_guard_indices": [
+          52
+        ]
+      },
+      {
+        "value": "winreg",
+        "active_guard_indices": [
+          53
+        ]
+      },
+      {
+        "value": "withings",
+        "active_guard_indices": [
+          54
+        ]
+      },
+      {
+        "value": "xmake",
+        "active_guard_indices": [
+          25
+        ]
+      },
+      {
+        "value": "ytm",
+        "active_guard_indices": [
+          43
+        ]
+      }
+    ],
+    "note": "Guard dispatch only, not branch-body feasibility or full generation coverage."
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "H1",
+    "file": "H1_parser_return_causal_reuse.pdf",
+    "title": "Does returning from a nested structure revive old KV usefulness?",
+    "status": "Conditional empirical candidate; no direct matched experiment found in the checked corpus. High prior-art risk.",
+    "question": "At a parser return boundary, does the relation between the current parse frontier and older token spans predict future causal KV usefulness beyond creation-time roles, age and observed attention history?",
+    "distinction": "PASK already uses parser transitions for retention [S32]. The candidate is the incremental value of an evolving relation to OLD tokens after their creation. LazyEviction [S33], CodeComp [S34], role-conditional allocation [S44] and dynamic rescoring [S45] are required comparisons. Generic reactivation is not new.",
+    "hypothesis": "Old spans related to the resumed parent have more later causal influence than equally old, equally attended unrelated spans. A practical controller could exploit this only if that influence can be captured without retaining everything elsewhere.",
+    "inputs": "Use the already-synced October 20 nested JSON traces to validate parse/token alignment only. They contain five deterministic tasks, not adequate statistical evidence. A future independently authorized intervention study would need at least 100 held-out task instances across three grammar families, with shallow/flat controls and explicit parent-value dependencies. Freeze task split before looking at interventions.",
+    "design": "For each eligible return boundary, match old parent-related and unrelated spans by age, span length, token class, recent attention and position. At the same teacher-forced prefix, randomly ablate or quantize one matched span and compare each arm with untouched full KV. Follow for 32 and 128 generated tokens and to task completion. Separate fixed-prefix local influence from free-running task outcomes. The experimental unit is the task instance, never an attention head or token.",
+    "estimand": "Primary: the within-task difference in semantic failure probability caused by perturbing a parent-related versus matched unrelated span. Secondary: incremental held-out prediction of perturbation damage over frozen PASK-style birth tags plus age/attention/recurrence. Positive attention mass is a screening proxy, not this causal estimand.",
+    "baselines": "Full KV; age/window; recent-attention/recurrence and dynamic-rescoring baselines; independently calibrated birth-tag and coarse-role policies with equal training budget; and an offline future-utility oracle at equal physical memory. Reproduce PASK or honestly name a substitute PASK-style. Match representation, layer/head selection and calibration data.",
+    "controls": "Reparse equivalent grammars with identical tokenizer-aware legal sets; compare semantic-span relationships, not arbitrary helper-rule stack depth. Include grammar-family holdouts, value dependencies and decoy nesting. Never equate parser returns with execution of generated source code. Do not select spans using future tokens. Cluster uncertainty by task and separate correctness from latency.",
+    "kill": "Screening rule chosen here, not a literature constant: stop if alignment/equivalent-grammar checks fail. In a future pilot, stop if the upper bound of a task-clustered 95% interval on the incremental causal contrast is below 2 percentage points, or if the effect disappears after age/attention matching. With an inconclusive interval, expand only the CPU/task design; claim no headroom. Advance to a systems proposal only if an equal-quality frontier shows at least 10% lower peak allocated HBM, with a lower 95% bound above zero.",
+    "cost": "Count page allocation, high-precision backing copies, metadata, transient conversion buffers and restoration traffic. A copy retained in DRAM is not free, and discarded KV cannot be recovered by a parser signal. If the best-case oracle cannot reach the 10% memory target, stop before controller implementation.",
+    "smallest": "No GPU required: validate online token/span alignment and equivalent-grammar invariance on saved outputs; recompute age-matched predictive screens from saved attention where available. This only establishes whether the signal is worth an intervention. No new model run has been performed. The causal test above requires separate future GPU authorization.",
+    "verdict": "Worth a cheap alignment and matching screen. Not yet a demonstrated research gap or an implementation recommendation.",
+    "refs": [
+      "S32",
+      "S33",
+      "S34",
+      "S44",
+      "S45"
+    ]
+  },
+  {
+    "id": "H2",
+    "file": "H2_mask_slack_delayed_semantic_damage.pdf",
+    "title": "Does a grammar mask hide KV damage until a later semantic choice?",
+    "status": "Conditional empirical candidate; no direct matched experiment found in the checked corpus. Moderate-to-high prior-art risk.",
+    "question": "When compressed KV leaves the current masked token unchanged, how often does damage emerge later at the first meaningful choice among legal tokens, and does that delayed damage erase any extra compression tolerance attributed to constraints?",
+    "distinction": "PASK evaluates structural retention and task accuracy [S32]; ExactKV and executable benchmarks already examine margins and functional errors [S37,S38]. The proposed measurement is the interaction between legality restriction, a controlled KV perturbation, and the time of later semantic divergence. A new metric alone is not the contribution.",
+    "hypothesis": "A mask can remove an immediate illegal winner without restoring corrupted hidden state. Apparent token-level robustness can therefore overstate the safe memory reduction at task completion. The opposite outcome, genuine equal-quality compression headroom, is also falsifiable.",
+    "inputs": "Begin with stored logits and packed legality masks from the five October 20 Qwen3-4B tasks. The CPU audit validates 1,312 emitted tokens against their masks; these runs have no KV perturbation. A future intervention set should include at least 100 task instances, three schema families, enums/value dependencies and free-form transitions, with separate held-out calibration and evaluation.",
+    "design": "At identical saved prefixes, use a 2 x 2 design: full versus a fixed KV perturbation, each with the same legality mask enabled or disabled. Keep a teacher-forced branch to isolate the immediate logit effect, then roll out paired branches from the perturbation point to measure delayed effects. For off-mask rollouts, report invalid outputs as failures; never discard them. Also compare perturbation effects within masked runs so that mask benefits are not confused with baseline syntax repair.",
+    "estimand": "Primary: additional executable/semantic failure from perturbation under masking, especially among runs with unchanged immediate masked winner. Secondary: time to first later multi-legal semantic divergence and the interaction in the memory-versus-task-success frontier between masked and unmasked arms. Conditioned subsets are descriptive unless selection is fixed using the unperturbed reference.",
+    "baselines": "Full KV with and without the mask; fixed-budget quantization and eviction; independently calibrated PASK or honestly named PASK-style retention; raw margin and legal margin screens; executable task validator. Keep decoding deterministic first, then use shared random variates for a separately reported sampled-decoding check.",
+    "controls": "Classify semantic decisions with a predeclared task checker, not legal-set size alone: many tokenizations may represent one value. Forced tokens still require correct hidden-state/KV computation. Hold tokenizer, grammar, quantizer, budget, prefix and intervention fixed. Cluster by task; track all failures. One hundred tasks is a screening pilot, not enough to certify a 1-point quality margin; size confirmation from the observed task-level uncertainty.",
+    "kill": "Predeclared design targets: stop if the CPU screen shows no meaningful legal-margin change on held-out tasks and cannot identify enough nontrivial semantic branches. In a future intervention pilot, stop the positive-headroom claim if the upper task-clustered 95% bound on equal-quality memory savings from masking is below 10%, or delayed semantic failure exceeds a 1 percentage-point non-inferiority margin. If uncertainty spans either threshold, report inconclusive and do not build a controller. These are project decisions, not established universal thresholds.",
+    "cost": "Measure allocated pages, quantization scales, temporary full-precision buffers, parser/mask overhead and end-to-end task latency. A reduction in resident KV elements without a lower allocated-memory frontier is insufficient. Report syntax validity and executable success separately.",
+    "smallest": "The completed CPU audit unpacks existing 32-bit masks, checks emitted-token legality, and computes raw and legal margins. No GPU or model execution. Its result cannot establish compression robustness: zero raw winning tokens were excluded and no compressed branches exist. A future intervention test requires separately authorized GPU work.",
+    "verdict": "A useful way to falsify the current grammar-compression intuition. It may produce a negative result rather than a serving technique.",
+    "refs": [
+      "S32",
+      "S35",
+      "S36",
+      "S37",
+      "S38"
+    ]
+  }
+]

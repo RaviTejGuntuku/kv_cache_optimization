@@ -1,0 +1,25 @@
+{
+  "bundle_name": "hotpotqa_rag_reuse_pilot_8req",
+  "description": "Eight-request HotpotQA RAG reuse pilot with same-order, partial, and full document permutations.",
+  "metadata": {
+    "align_requests_to": 256,
+    "chunk_token_budget": 256,
+    "dataset": "hotpot_qa/distractor validation",
+    "deterministic_selection": true,
+    "examples_count": 16,
+    "expected_document_reuse_eligible_requests": 6,
+    "first_touch_seed_requests": [
+      "rag_req_0000",
+      "rag_req_0004"
+    ],
+    "output_len": 1,
+    "requests_per_group": 4,
+    "reuse_groups": 2,
+    "reuse_pilot": true,
+    "top_k": 3
+  },
+  "model_hint": null,
+  "num_objects": 7,
+  "num_requests": 8,
+  "track": "broad"
+}

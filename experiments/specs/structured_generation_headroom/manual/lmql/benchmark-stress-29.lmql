@@ -1,0 +1,179 @@
+from benchmarking.grammar_headroom.manual_lmql_primitives import json_value
+import json
+sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+    # Handwritten native subqueries. Closed records use explicit field dispatch.
+    @lmql.query
+    async def monitor(PREFIX, PAIRS):
+        '''lmql
+        sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+            "{PREFIX}"
+            P = dict(PAIRS)
+            '"protocol":[PROTOCOL]' where REGEX(PROTOCOL, P['PROTOCOL'])
+            fields = ['interval','send','timeout']
+            while True:
+                pattern = '(}|,' + '|,'.join('"'+f+'":' for f in fields) + ')' if fields else '}'
+                "[NEXT]" where REGEX(NEXT, pattern)
+                if NEXT == '}':
+                    break
+                key = NEXT[2:-2]
+                fields.remove(key)
+                if key == 'send':
+                    "[VALUE]" where REGEX(VALUE, P['NONEMPTY'])
+                else:
+                    "[VALUE]" where REGEX(VALUE, P['SECONDS'])
+            return context.prompt[len(PREFIX):]
+        '''
+    @lmql.query
+    async def stringmap(PREFIX, PAIRS):
+        '''lmql
+        sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+            "{PREFIX}"
+            P = dict(PAIRS)
+            "{{"
+            keys = set()
+            "[HEAD]" where REGEX(HEAD, P['MAP_HEAD'])
+            while HEAD != '}':
+                key = json.loads(HEAD[:-1])
+                assert key not in keys
+                keys.add(key)
+                "[VALUE]" where REGEX(VALUE, P['NONEMPTY'])
+                "[TAIL]" where REGEX(TAIL, P['OBJECT_TAIL'])
+                if TAIL == '}':
+                    break
+                forbidden = [json.dumps(k)+':' for k in keys]
+                "[HEAD]" where REGEX(HEAD, P['MAP_KEY']) and not HEAD in forbidden
+            return context.prompt[len(PREFIX):]
+        '''
+    @lmql.query
+    async def table(PREFIX, PAIRS):
+        '''lmql
+        sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+            "{PREFIX}"
+            P = dict(PAIRS)
+            '{{"columns":[[[COLUMN]' where REGEX(COLUMN, P['NONEMPTY'])
+            while True:
+                "[TAIL]" where REGEX(TAIL, P['ARRAY_TAIL'])
+                if TAIL == ']':
+                    break
+                "[COLUMN]" where REGEX(COLUMN, P['NONEMPTY'])
+            ',"rows":[['
+            "[START]" where REGEX(START, P['ARRAY_START'])
+            while START != ']':
+                "[CELLSTART]" where REGEX(CELLSTART, P['CELL_START'])
+                if CELLSTART != ']':
+                    while True:
+                        "[CELLTAIL]" where REGEX(CELLTAIL, P['ARRAY_TAIL'])
+                        if CELLTAIL == ']':
+                            break
+                        "[CELL]" where REGEX(CELL, P['STRING'])
+                "[ROWTAIL]" where REGEX(ROWTAIL, P['ARRAY_TAIL'])
+                if ROWTAIL == ']':
+                    break
+                "[["
+            "}}"
+            return context.prompt[len(PREFIX):]
+        '''
+    @lmql.query
+    async def tables(PREFIX, PAIRS):
+        '''lmql
+        sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+            "{PREFIX}"
+            P = dict(PAIRS)
+            "{{"
+            keys = set()
+            "[HEAD]" where REGEX(HEAD, P['MAP_HEAD'])
+            while HEAD != '}':
+                key = json.loads(HEAD[:-1])
+                assert key not in keys
+                keys.add(key)
+                TABLE = table(context.prompt, tuple(P.items()), model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                "{TABLE}"
+                "[TAIL]" where REGEX(TAIL, P['OBJECT_TAIL'])
+                if TAIL == '}':
+                    break
+                forbidden = [json.dumps(k)+':' for k in keys]
+                "[HEAD]" where REGEX(HEAD, P['MAP_KEY']) and not HEAD in forbidden
+            return context.prompt[len(PREFIX):]
+        '''
+    @lmql.query
+    async def columns(PREFIX, PAIRS):
+        '''lmql
+        sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+            "{PREFIX}"
+            P = dict(PAIRS)
+            "[["
+            "[START]" where REGEX(START, P['OBJECT_ARRAY_START'])
+            while START != ']':
+                '"name":[NAME]' where REGEX(NAME, P['NONEMPTY'])
+                "[FIELD]" where REGEX(FIELD, P['COLUMN_FIELD'])
+                if FIELD == ',"value":':
+                    "[VALUE]" where REGEX(VALUE, P['NONEMPTY'])
+                else:
+                    "[KIND]" where REGEX(KIND, P['COLUMN_KIND'])
+                "}}"
+                "[TAIL]" where REGEX(TAIL, P['ARRAY_TAIL'])
+                if TAIL == ']':
+                    break
+                "{{"
+            return context.prompt[len(PREFIX):]
+        '''
+    "{PREFIX}"
+    '{{"virtualServer":{{"backend":{{"serviceName":[SERVICE]' where REGEX(SERVICE, PATTERNS['NONEMPTY'])
+    ',"servicePort":[PORT]' where REGEX(PORT, PATTERNS['PORT'])
+    "[HEALTH]" where REGEX(HEALTH, PATTERNS['HEALTH'])
+    if HEALTH != '}':
+        "[START]" where REGEX(START, PATTERNS['MONITOR_START'])
+        if START != ']':
+            MONITOR = monitor(context.prompt, tuple(PATTERNS.items()), model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+            "{MONITOR}"
+            while True:
+                "[TAIL]" where REGEX(TAIL, PATTERNS['ARRAY_TAIL'])
+                if TAIL == ']':
+                    break
+                "{{"
+                MONITOR = monitor(context.prompt, tuple(PATTERNS.items()), model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                "{MONITOR}"
+        "}}"
+    ',"frontend":{{"partition":[PARTITION]' where REGEX(PARTITION, PATTERNS['NONEMPTY'])
+    "[BRANCH]" where REGEX(BRANCH, PATTERNS['FRONTEND_BRANCH'])
+    if BRANCH == ',"iapp":':
+        "[IAPP]" where REGEX(IAPP, PATTERNS['NONEMPTY'])
+        ',"iappOptions":'
+        OPTIONS = stringmap(context.prompt, tuple(PATTERNS.items()), model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+        "{OPTIONS}"
+        ',"iappVariables":'
+        VARIABLES = stringmap(context.prompt, tuple(PATTERNS.items()), model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+        "{VARIABLES}"
+        ',"iappPoolMemberTable":{{"name":[NAME]' where REGEX(NAME, PATTERNS['NONEMPTY'])
+        ',"columns":'
+        COLUMNS = columns(context.prompt, tuple(PATTERNS.items()), model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+        "{COLUMNS}"
+        '}}'
+        "[EXTRA]" where REGEX(EXTRA, PATTERNS['IAPP_TABLES'])
+        if EXTRA != '}':
+            TABLES = tables(context.prompt, tuple(PATTERNS.items()), model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+            "{TABLES}"
+            "}}"
+    else:
+        # bindAddr has only nonasserting formats: every JSON value is legal.
+        '"port":[VPORT]' where REGEX(VPORT, PATTERNS['PORT'])
+        ',"bindAddr":'
+        ADDRESS = json_value(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+        "{ADDRESS}"
+        '}}'
+        fields = ['balance','mode','sslProfile']
+        while True:
+            pattern = '(}|,' + '|,'.join('"'+f+'":' for f in fields) + ')' if fields else '}'
+            "[NEXT]" where REGEX(NEXT, pattern)
+            if NEXT == '}':
+                break
+            key = NEXT[2:-2]
+            fields.remove(key)
+            if key == 'balance':
+                "[BALANCE]" where REGEX(BALANCE, PATTERNS['BALANCE'])
+            elif key == 'mode':
+                "[MODE]" where REGEX(MODE, PATTERNS['PROTOCOL'])
+            else:
+                '{{"f5ProfileName":[SSL]}}' where REGEX(SSL, PATTERNS['NONEMPTY'])
+    "}}}}"
+    return context.prompt[len(PREFIX):]

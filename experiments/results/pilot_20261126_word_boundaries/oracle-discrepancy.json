@@ -1,0 +1,35 @@
+{
+  "node_version": "v25.2.1",
+  "cases": [
+    {
+      "pattern": "\\B",
+      "value": "a😀a",
+      "native_unanchored_match": [
+        ""
+      ],
+      "codepoint_search": false
+    },
+    {
+      "pattern": "\\B",
+      "value": "aéa",
+      "native_unanchored_match": null,
+      "codepoint_search": false
+    },
+    {
+      "pattern": "\\B",
+      "value": "aa",
+      "native_unanchored_match": [
+        ""
+      ],
+      "codepoint_search": true
+    },
+    {
+      "pattern": "\\bcat\\b",
+      "value": "écaté",
+      "native_unanchored_match": [
+        "cat"
+      ],
+      "codepoint_search": true
+    }
+  ]
+}

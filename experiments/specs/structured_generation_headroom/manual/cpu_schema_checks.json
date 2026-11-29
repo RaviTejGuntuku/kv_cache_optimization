@@ -1,0 +1,618 @@
+{
+  "kind": "CPU-only checks; no generated accuracy or GPU timing",
+  "packages": {
+    "xgrammar": "0.2.8",
+    "llguidance": "1.9.1",
+    "jsonschema": "4.25.1",
+    "lmql": "0.999999"
+  },
+  "tasks": [
+    {
+      "task_id": "benchmark-stress-20",
+      "original_sha256": "caae32bacd479f4bf8d15225e86a93791614bb40129b3345c43f428ff37f1898",
+      "manual_input_sha256": "2194687eefd5a592a4726ff6787afff7b3d371586e56ba2b6db44bf518b8ba92",
+      "oracle_equivalence_checks": [
+        {
+          "label": "valid-0",
+          "valid": true
+        },
+        {
+          "label": "invalid-0",
+          "valid": false
+        },
+        {
+          "label": "invalid-1",
+          "valid": false
+        },
+        {
+          "label": "invalid-2",
+          "valid": false
+        },
+        {
+          "label": "invalid-3",
+          "valid": false
+        },
+        {
+          "label": "trivial-0",
+          "valid": false
+        },
+        {
+          "label": "trivial-1",
+          "valid": false
+        },
+        {
+          "label": "trivial-2",
+          "valid": false
+        },
+        {
+          "label": "trivial-3",
+          "valid": false
+        },
+        {
+          "label": "trivial-4",
+          "valid": false
+        },
+        {
+          "label": "trivial-5",
+          "valid": false
+        },
+        {
+          "label": "transient-duration-absent",
+          "valid": true
+        },
+        {
+          "label": "transient-duration-48",
+          "valid": true
+        },
+        {
+          "label": "transient-wrong-duration",
+          "valid": false
+        },
+        {
+          "label": "continuous-curve-absent",
+          "valid": false
+        },
+        {
+          "label": "continuous-curve-present",
+          "valid": true
+        },
+        {
+          "label": "continuous-negative-frequency",
+          "valid": false
+        }
+      ],
+      "backends": {
+        "xgrammar": {
+          "warnings": [],
+          "probes": [
+            {
+              "label": "valid-0",
+              "oracle_valid": true,
+              "accepted": true
+            },
+            {
+              "label": "invalid-0",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 1,
+              "blocked_token_id": 15760
+            },
+            {
+              "label": "invalid-1",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 3,
+              "blocked_token_id": 2921
+            },
+            {
+              "label": "invalid-2",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 4,
+              "blocked_token_id": 52052
+            },
+            {
+              "label": "invalid-3",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 10,
+              "blocked_token_id": 1125
+            },
+            {
+              "label": "trivial-0",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 6257
+            },
+            {
+              "label": "trivial-1",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 1294
+            },
+            {
+              "label": "trivial-2",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 2921
+            },
+            {
+              "label": "trivial-3",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 3014
+            },
+            {
+              "label": "trivial-4",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 15
+            },
+            {
+              "label": "trivial-5",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 3849
+            },
+            {
+              "label": "transient-duration-absent",
+              "oracle_valid": true,
+              "accepted": true
+            },
+            {
+              "label": "transient-duration-48",
+              "oracle_valid": true,
+              "accepted": true
+            },
+            {
+              "label": "transient-wrong-duration",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 25,
+              "blocked_token_id": 22
+            },
+            {
+              "label": "continuous-curve-absent",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 37,
+              "blocked_token_id": 52052
+            },
+            {
+              "label": "continuous-curve-present",
+              "oracle_valid": true,
+              "accepted": true
+            },
+            {
+              "label": "continuous-negative-frequency",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 37,
+              "blocked_token_id": 52052
+            }
+          ]
+        },
+        "llguidance": {
+          "warnings": [],
+          "probes": [
+            {
+              "label": "valid-0",
+              "oracle_valid": true,
+              "accepted": false,
+              "blocked_token_offset": 225,
+              "blocked_token_id": 24
+            },
+            {
+              "label": "invalid-0",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 1,
+              "blocked_token_id": 15760
+            },
+            {
+              "label": "invalid-1",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 3,
+              "blocked_token_id": 2921
+            },
+            {
+              "label": "invalid-2",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 4,
+              "blocked_token_id": 52052
+            },
+            {
+              "label": "invalid-3",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 10,
+              "blocked_token_id": 1125
+            },
+            {
+              "label": "trivial-0",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 6257
+            },
+            {
+              "label": "trivial-1",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 1294
+            },
+            {
+              "label": "trivial-2",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 2921
+            },
+            {
+              "label": "trivial-3",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 3014
+            },
+            {
+              "label": "trivial-4",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 15
+            },
+            {
+              "label": "trivial-5",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 3849
+            },
+            {
+              "label": "transient-duration-absent",
+              "oracle_valid": true,
+              "accepted": true
+            },
+            {
+              "label": "transient-duration-48",
+              "oracle_valid": true,
+              "accepted": true
+            },
+            {
+              "label": "transient-wrong-duration",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 25,
+              "blocked_token_id": 22
+            },
+            {
+              "label": "continuous-curve-absent",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 37,
+              "blocked_token_id": 52052
+            },
+            {
+              "label": "continuous-curve-present",
+              "oracle_valid": true,
+              "accepted": true
+            },
+            {
+              "label": "continuous-negative-frequency",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 37,
+              "blocked_token_id": 52052
+            }
+          ]
+        }
+      },
+      "alternate_serialization_probe": [
+        {
+          "ensure_ascii": true,
+          "accepted": false,
+          "blocked_token_offset": 225,
+          "blocked_token_id": 24,
+          "context": "eb\\udb9c\\udcf0\":{\"\\u009a\\u00aeu\\ud8",
+          "blocked_text": "9"
+        },
+        {
+          "ensure_ascii": false,
+          "accepted": false,
+          "blocked_token_offset": 327,
+          "blocked_token_id": 221,
+          "context": "\ufffd\ufffd\ufffd\u0080\u00dc\ud8c7\uddca\u0088\uda4f\udf53\u007f\ud923\udfb1\uc040\u009b\u00df",
+          "blocked_text": "\u007f"
+        },
+        {
+          "serialization": "literal Unicode, JSON controls escaped, DEL escaped",
+          "same_decoded_value": true,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "task_id": "benchmark-stress-35",
+      "original_sha256": "5f1b442af28b50a91c62b5e087c4ecc77b617c3735c4497ab23ed9251f41f016",
+      "manual_input_sha256": "a2382cb314116193cf04f6e4f5d41c73b191b14a56113da81c93fd1a8918462e",
+      "oracle_equivalence_checks": [
+        {
+          "label": "valid-0",
+          "valid": true
+        },
+        {
+          "label": "invalid-0",
+          "valid": false
+        },
+        {
+          "label": "invalid-1",
+          "valid": false
+        },
+        {
+          "label": "invalid-2",
+          "valid": false
+        },
+        {
+          "label": "trivial-0",
+          "valid": false
+        },
+        {
+          "label": "trivial-1",
+          "valid": false
+        },
+        {
+          "label": "trivial-2",
+          "valid": false
+        },
+        {
+          "label": "trivial-3",
+          "valid": false
+        },
+        {
+          "label": "trivial-4",
+          "valid": false
+        },
+        {
+          "label": "trivial-5",
+          "valid": false
+        },
+        {
+          "label": "empty-array",
+          "valid": true
+        },
+        {
+          "label": "pojo",
+          "valid": true
+        },
+        {
+          "label": "json",
+          "valid": true
+        },
+        {
+          "label": "both-entry-keys",
+          "valid": false
+        },
+        {
+          "label": "neither-entry-key",
+          "valid": false
+        }
+      ],
+      "backends": {
+        "xgrammar": {
+          "warnings": [],
+          "probes": [
+            {
+              "label": "valid-0",
+              "oracle_valid": true,
+              "accepted": true
+            },
+            {
+              "label": "invalid-0",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 4,
+              "blocked_token_id": 2921
+            },
+            {
+              "label": "invalid-1",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 1,
+              "blocked_token_id": 15868
+            },
+            {
+              "label": "invalid-2",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 27,
+              "blocked_token_id": 2921
+            },
+            {
+              "label": "trivial-0",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 6257
+            },
+            {
+              "label": "trivial-1",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 1294
+            },
+            {
+              "label": "trivial-2",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 2921
+            },
+            {
+              "label": "trivial-3",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 3014
+            },
+            {
+              "label": "trivial-4",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 15
+            },
+            {
+              "label": "trivial-5",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 3849
+            },
+            {
+              "label": "empty-array",
+              "oracle_valid": true,
+              "accepted": true
+            },
+            {
+              "label": "pojo",
+              "oracle_valid": true,
+              "accepted": true
+            },
+            {
+              "label": "json",
+              "oracle_valid": true,
+              "accepted": true
+            },
+            {
+              "label": "both-entry-keys",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 23,
+              "blocked_token_id": 58640
+            },
+            {
+              "label": "neither-entry-key",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 16,
+              "blocked_token_id": 6257
+            }
+          ]
+        },
+        "llguidance": {
+          "warnings": [],
+          "probes": [
+            {
+              "label": "valid-0",
+              "oracle_valid": true,
+              "accepted": true
+            },
+            {
+              "label": "invalid-0",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 4,
+              "blocked_token_id": 2921
+            },
+            {
+              "label": "invalid-1",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 1,
+              "blocked_token_id": 15868
+            },
+            {
+              "label": "invalid-2",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 27,
+              "blocked_token_id": 2921
+            },
+            {
+              "label": "trivial-0",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 6257
+            },
+            {
+              "label": "trivial-1",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 1294
+            },
+            {
+              "label": "trivial-2",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 2921
+            },
+            {
+              "label": "trivial-3",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 3014
+            },
+            {
+              "label": "trivial-4",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 15
+            },
+            {
+              "label": "trivial-5",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 0,
+              "blocked_token_id": 3849
+            },
+            {
+              "label": "empty-array",
+              "oracle_valid": true,
+              "accepted": true
+            },
+            {
+              "label": "pojo",
+              "oracle_valid": true,
+              "accepted": true
+            },
+            {
+              "label": "json",
+              "oracle_valid": true,
+              "accepted": true
+            },
+            {
+              "label": "both-entry-keys",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 23,
+              "blocked_token_id": 58640
+            },
+            {
+              "label": "neither-entry-key",
+              "oracle_valid": false,
+              "accepted": false,
+              "blocked_token_offset": 16,
+              "blocked_token_id": 6257
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

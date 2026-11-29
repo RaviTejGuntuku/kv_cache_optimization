@@ -1,0 +1,133 @@
+{
+  "raw_path": "experiments/results/pilot_20261125_targeted/smoke-8b-128.json",
+  "raw_sha256": "862c8d87536ebbc5cd61507580139a5d1741759baf97ccc445a49fb61db7055c",
+  "manifest_sha256": "f1cb18c77ce06f72648cbdd75502f87e8c8fef1018373d0274c0eddaaea38f59",
+  "scorer_sha256": "6b5a2d176a8ff773278a114da728fdd8a3bc2100acc128faa92a01ef99667c24",
+  "scope": "Selected development tasks; not representative coverage or warm serving performance",
+  "results": [
+    {
+      "id": "S06",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 4,
+      "result": "success",
+      "failure": null
+    },
+    {
+      "id": "S06",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 7,
+      "result": "success",
+      "failure": null
+    },
+    {
+      "id": "S06",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 7,
+      "result": "success",
+      "failure": null
+    },
+    {
+      "id": "S06",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 7,
+      "result": "success",
+      "failure": null
+    },
+    {
+      "id": "S06",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": null,
+      "result": "error",
+      "failure": "Unimplemented keys: [\"uniqueItems\"]"
+    },
+    {
+      "id": "S11",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 2,
+      "result": "success",
+      "failure": null
+    },
+    {
+      "id": "S11",
+      "system": "plain",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": 128,
+      "result": "error",
+      "failure": "TOKEN_LIMIT_EXCEEDED",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "S11",
+      "system": "xgrammar",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": 128,
+      "result": "error",
+      "failure": "TOKEN_LIMIT_EXCEEDED",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "S11",
+      "system": "xgrammar_any_order",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": 128,
+      "result": "error",
+      "failure": "TOKEN_LIMIT_EXCEEDED",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "S11",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": 128,
+      "result": "error",
+      "failure": "TOKEN_LIMIT_EXCEEDED",
+      "partial_json_parseable": false
+    }
+  ]
+}

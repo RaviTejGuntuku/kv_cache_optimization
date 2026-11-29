@@ -1,0 +1,97 @@
+{
+  "schema": {
+    "type": "array",
+    "items": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "contains": {
+      "minimum": 2
+    },
+    "minContains": 1,
+    "maxContains": 1,
+    "minItems": 2,
+    "maxItems": 2
+  },
+  "independent_sessions": [
+    {
+      "wires": [
+        "1",
+        "2",
+        "0"
+      ],
+      "trace": [
+        {
+          "role": "contains_partition",
+          "path": "/0",
+          "options": [
+            {
+              "matches_contains": false
+            },
+            {
+              "matches_contains": true
+            }
+          ],
+          "status": "need_input"
+        },
+        {
+          "path": "/0",
+          "selected_contains_constraint": {
+            "minimum": 2
+          },
+          "status": "need_input"
+        },
+        {
+          "path": "/1",
+          "selected_contains_constraint": {
+            "not": {
+              "minimum": 2
+            }
+          },
+          "status": "need_input"
+        }
+      ],
+      "result": {
+        "status": "success",
+        "value": [
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "wires": [
+        "1",
+        "0"
+      ],
+      "trace": [
+        {
+          "role": "contains_partition",
+          "path": "/0",
+          "options": [
+            {
+              "matches_contains": false
+            },
+            {
+              "matches_contains": true
+            }
+          ],
+          "status": "need_input"
+        },
+        {
+          "path": "/0",
+          "selected_contains_constraint": {
+            "minimum": 2
+          },
+          "status": "need_input"
+        }
+      ],
+      "result": {
+        "status": "error",
+        "code": "MODEL_OUTPUT_INVALID",
+        "message": "Number violates compiled numeric language"
+      }
+    }
+  ]
+}

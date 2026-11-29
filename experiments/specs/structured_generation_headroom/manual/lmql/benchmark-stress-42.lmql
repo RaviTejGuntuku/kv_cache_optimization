@@ -1,0 +1,12 @@
+from benchmarking.grammar_headroom.manual_lmql_case42 import records42, nonempty42
+sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+    "{PREFIX}"
+    '{{"name":'
+    NAME = nonempty42(50, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{NAME}"
+    ',"items":'
+    ITEMS = records42("items", PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{ITEMS}"
+    TAIL = records42("root_tail", PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    "{TAIL}"
+    return context.prompt[len(PREFIX):]

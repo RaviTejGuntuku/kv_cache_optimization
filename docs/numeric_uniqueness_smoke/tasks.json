@@ -1,0 +1,709 @@
+{
+  "version": "targeted-contract-stress-v1",
+  "scope": "One original task and two explicitly authored extraction prompts using the unchanged original schema; development smoke only",
+  "tasks": [
+    {
+      "id": "T05",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-032",
+      "tier": "stress",
+      "focus": "Unique integer telemetry tags; regex, enums and bounds",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "falcon_id_ring": {
+            "type": "string",
+            "pattern": "^FR-\\d{4}[A-Z]$",
+            "minLength": 6
+          },
+          "molt_cycle_days": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lure_retrieval_success_rate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "hooding_hours_per_day": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 24
+          },
+          "breeding_season_code": {
+            "type": "string",
+            "enum": [
+              "B1",
+              "B2",
+              "B3"
+            ]
+          },
+          "wing_span_cm": {
+            "type": "number",
+            "minimum": 0
+          },
+          "telemetry_tags": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "falcon_id_ring",
+          "molt_cycle_days",
+          "lure_retrieval_success_rate",
+          "breeding_season_code"
+        ]
+      },
+      "schema_sha256": "265ce299bade334b8d87934f06fdd640c9d151b94d462091736be4bb4f9fcd54",
+      "upstream_record": {
+        "id": "eval-032",
+        "category": "flat_objects",
+        "difficulty": 3,
+        "style": "direct",
+        "domain": "synthetic_novel",
+        "prompt": "Produce a JSON object that conforms to the following JSON Schema. Output only the JSON object and nothing else.\n\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"falcon_id_ring\": {\n      \"type\": \"string\",\n      \"pattern\": \"^FR-\\\\d{4}[A-Z]$\",\n      \"minLength\": 6\n    },\n    \"molt_cycle_days\": {\n      \"type\": \"integer\",\n      \"minimum\": 0\n    },\n    \"lure_retrieval_success_rate\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 1\n    },\n    \"hooding_hours_per_day\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 24\n    },\n    \"breeding_season_code\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"B1\",\n        \"B2\",\n        \"B3\"\n      ]\n    },\n    \"wing_span_cm\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    },\n    \"telemetry_tags\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"integer\",\n        \"minimum\": 1\n      },\n      \"minItems\": 0,\n      \"uniqueItems\": true\n    }\n  },\n  \"required\": [\n    \"falcon_id_ring\",\n    \"molt_cycle_days\",\n    \"lure_retrieval_success_rate\",\n    \"breeding_season_code\"\n  ]\n}\n",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "falcon_id_ring": {
+              "type": "string",
+              "pattern": "^FR-\\d{4}[A-Z]$",
+              "minLength": 6
+            },
+            "molt_cycle_days": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "lure_retrieval_success_rate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "hooding_hours_per_day": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 24
+            },
+            "breeding_season_code": {
+              "type": "string",
+              "enum": [
+                "B1",
+                "B2",
+                "B3"
+              ]
+            },
+            "wing_span_cm": {
+              "type": "number",
+              "minimum": 0
+            },
+            "telemetry_tags": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "falcon_id_ring",
+            "molt_cycle_days",
+            "lure_retrieval_success_rate",
+            "breeding_season_code"
+          ]
+        },
+        "reference_output": {
+          "falcon_id_ring": "FR-1234A",
+          "molt_cycle_days": 45,
+          "lure_retrieval_success_rate": 0.85,
+          "hooding_hours_per_day": 4.5,
+          "breeding_season_code": "B2",
+          "wing_span_cm": 98.3,
+          "telemetry_tags": [
+            101,
+            202
+          ]
+        },
+        "source": "synthetic_novel"
+      },
+      "upstream_record_sha256": "9351457acd082d8b84c0ea7be13829923c353273e9a635c09fff29e0f75fdb4f",
+      "input": {
+        "kind": "direct",
+        "prompt_or_description": "Produce a JSON object that conforms to the following JSON Schema. Output only the JSON object and nothing else.\n\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"falcon_id_ring\": {\n      \"type\": \"string\",\n      \"pattern\": \"^FR-\\\\d{4}[A-Z]$\",\n      \"minLength\": 6\n    },\n    \"molt_cycle_days\": {\n      \"type\": \"integer\",\n      \"minimum\": 0\n    },\n    \"lure_retrieval_success_rate\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 1\n    },\n    \"hooding_hours_per_day\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 24\n    },\n    \"breeding_season_code\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"B1\",\n        \"B2\",\n        \"B3\"\n      ]\n    },\n    \"wing_span_cm\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    },\n    \"telemetry_tags\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"integer\",\n        \"minimum\": 1\n      },\n      \"minItems\": 0,\n      \"uniqueItems\": true\n    }\n  },\n  \"required\": [\n    \"falcon_id_ring\",\n    \"molt_cycle_days\",\n    \"lure_retrieval_success_rate\",\n    \"breeding_season_code\"\n  ]\n}\n"
+      },
+      "reference": {
+        "falcon_id_ring": "FR-1234A",
+        "molt_cycle_days": 45,
+        "lure_retrieval_success_rate": 0.85,
+        "hooding_hours_per_day": 4.5,
+        "breeding_season_code": "B2",
+        "wing_span_cm": 98.3,
+        "telemetry_tags": [
+          101,
+          202
+        ]
+      },
+      "target_outcome": "valid_task_completion",
+      "source_profile": {
+        "benchmark": "mdonigian",
+        "id": "eval-032",
+        "schema_sha256": "265ce299bade334b8d87934f06fdd640c9d151b94d462091736be4bb4f9fcd54",
+        "status": "feature_candidate",
+        "outside_reasons": [],
+        "certificate_requirements": [],
+        "reference_errors": [],
+        "dialect_status": "valid_schema"
+      },
+      "probes": [
+        {
+          "label": "unchanged upstream reference",
+          "origin": "upstream",
+          "expected_valid": true,
+          "instance": {
+            "falcon_id_ring": "FR-1234A",
+            "molt_cycle_days": 45,
+            "lure_retrieval_success_rate": 0.85,
+            "hooding_hours_per_day": 4.5,
+            "breeding_season_code": "B2",
+            "wing_span_cm": 98.3,
+            "telemetry_tags": [
+              101,
+              202
+            ]
+          }
+        },
+        {
+          "label": "duplicate entire item /telemetry_tags",
+          "origin": "authored mutation of benchmark reference",
+          "expected_valid": false,
+          "instance": {
+            "falcon_id_ring": "FR-1234A",
+            "molt_cycle_days": 45,
+            "lure_retrieval_success_rate": 0.85,
+            "hooding_hours_per_day": 4.5,
+            "breeding_season_code": "B2",
+            "wing_span_cm": 98.3,
+            "telemetry_tags": [
+              101,
+              101
+            ]
+          }
+        },
+        {
+          "label": "below minimum /telemetry_tags/0",
+          "origin": "authored mutation of benchmark reference",
+          "expected_valid": false,
+          "instance": {
+            "falcon_id_ring": "FR-1234A",
+            "molt_cycle_days": 45,
+            "lure_retrieval_success_rate": 0.85,
+            "hooding_hours_per_day": 4.5,
+            "breeding_season_code": "B2",
+            "wing_span_cm": 98.3,
+            "telemetry_tags": [
+              0,
+              202
+            ]
+          }
+        },
+        {
+          "label": "below minimum /telemetry_tags/1",
+          "origin": "authored mutation of benchmark reference",
+          "expected_valid": false,
+          "instance": {
+            "falcon_id_ring": "FR-1234A",
+            "molt_cycle_days": 45,
+            "lure_retrieval_success_rate": 0.85,
+            "hooding_hours_per_day": 4.5,
+            "breeding_season_code": "B2",
+            "wing_span_cm": 98.3,
+            "telemetry_tags": [
+              101,
+              0
+            ]
+          }
+        },
+        {
+          "label": "replace target field with separating witness",
+          "origin": "authored mutation of benchmark reference",
+          "expected_valid": true,
+          "instance": {
+            "falcon_id_ring": "FR-1234A",
+            "molt_cycle_days": 45,
+            "lure_retrieval_success_rate": 0.85,
+            "hooding_hours_per_day": 4.5,
+            "breeding_season_code": "B2",
+            "wing_span_cm": 98.3,
+            "telemetry_tags": [
+              1,
+              2,
+              7
+            ]
+          }
+        },
+        {
+          "label": "replace target field with separating witness",
+          "origin": "authored mutation of benchmark reference",
+          "expected_valid": false,
+          "instance": {
+            "falcon_id_ring": "FR-1234A",
+            "molt_cycle_days": 45,
+            "lure_retrieval_success_rate": 0.85,
+            "hooding_hours_per_day": 4.5,
+            "breeding_season_code": "B2",
+            "wing_span_cm": 98.3,
+            "telemetry_tags": [
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "label": "replace target field with separating witness",
+          "origin": "authored mutation of benchmark reference",
+          "expected_valid": false,
+          "instance": {
+            "falcon_id_ring": "FR-1234A",
+            "molt_cycle_days": 45,
+            "lure_retrieval_success_rate": 0.85,
+            "hooding_hours_per_day": 4.5,
+            "breeding_season_code": "B2",
+            "wing_span_cm": 98.3,
+            "telemetry_tags": [
+              0
+            ]
+          }
+        }
+      ],
+      "format_mode": "annotation",
+      "default_dialect": "2020-12",
+      "external_reference_registry": {},
+      "semantic_scoring": "Task assertions/manual rubric required; upstream reference is not automatically an exact-match gold for open-ended prompts.",
+      "reference_validation": "valid",
+      "current_execution": "pending compiler/adapter support; no model run",
+      "schema_origin": "original",
+      "task_origin": "original",
+      "input_sha256": "c9b46aae21060ba77cd474896dd4cd9b3796e0081e0e535c7637240ebffb7eaf"
+    },
+    {
+      "id": "N01",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-032",
+      "tier": "stress",
+      "focus": "Unique integer telemetry tags; regex, enums and bounds",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "falcon_id_ring": {
+            "type": "string",
+            "pattern": "^FR-\\d{4}[A-Z]$",
+            "minLength": 6
+          },
+          "molt_cycle_days": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lure_retrieval_success_rate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "hooding_hours_per_day": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 24
+          },
+          "breeding_season_code": {
+            "type": "string",
+            "enum": [
+              "B1",
+              "B2",
+              "B3"
+            ]
+          },
+          "wing_span_cm": {
+            "type": "number",
+            "minimum": 0
+          },
+          "telemetry_tags": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "falcon_id_ring",
+          "molt_cycle_days",
+          "lure_retrieval_success_rate",
+          "breeding_season_code"
+        ]
+      },
+      "schema_sha256": "265ce299bade334b8d87934f06fdd640c9d151b94d462091736be4bb4f9fcd54",
+      "upstream_record": {
+        "id": "eval-032",
+        "category": "flat_objects",
+        "difficulty": 3,
+        "style": "direct",
+        "domain": "synthetic_novel",
+        "prompt": "Produce a JSON object that conforms to the following JSON Schema. Output only the JSON object and nothing else.\n\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"falcon_id_ring\": {\n      \"type\": \"string\",\n      \"pattern\": \"^FR-\\\\d{4}[A-Z]$\",\n      \"minLength\": 6\n    },\n    \"molt_cycle_days\": {\n      \"type\": \"integer\",\n      \"minimum\": 0\n    },\n    \"lure_retrieval_success_rate\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 1\n    },\n    \"hooding_hours_per_day\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 24\n    },\n    \"breeding_season_code\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"B1\",\n        \"B2\",\n        \"B3\"\n      ]\n    },\n    \"wing_span_cm\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    },\n    \"telemetry_tags\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"integer\",\n        \"minimum\": 1\n      },\n      \"minItems\": 0,\n      \"uniqueItems\": true\n    }\n  },\n  \"required\": [\n    \"falcon_id_ring\",\n    \"molt_cycle_days\",\n    \"lure_retrieval_success_rate\",\n    \"breeding_season_code\"\n  ]\n}\n",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "falcon_id_ring": {
+              "type": "string",
+              "pattern": "^FR-\\d{4}[A-Z]$",
+              "minLength": 6
+            },
+            "molt_cycle_days": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "lure_retrieval_success_rate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "hooding_hours_per_day": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 24
+            },
+            "breeding_season_code": {
+              "type": "string",
+              "enum": [
+                "B1",
+                "B2",
+                "B3"
+              ]
+            },
+            "wing_span_cm": {
+              "type": "number",
+              "minimum": 0
+            },
+            "telemetry_tags": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "falcon_id_ring",
+            "molt_cycle_days",
+            "lure_retrieval_success_rate",
+            "breeding_season_code"
+          ]
+        },
+        "reference_output": {
+          "falcon_id_ring": "FR-1234A",
+          "molt_cycle_days": 45,
+          "lure_retrieval_success_rate": 0.85,
+          "hooding_hours_per_day": 4.5,
+          "breeding_season_code": "B2",
+          "wing_span_cm": 98.3,
+          "telemetry_tags": [
+            101,
+            202
+          ]
+        },
+        "source": "synthetic_novel"
+      },
+      "upstream_record_sha256": "9351457acd082d8b84c0ea7be13829923c353273e9a635c09fff29e0f75fdb4f",
+      "input": {
+        "kind": "authored_extraction",
+        "prompt_or_description": "Create the falcon record from these supplied facts. Ring ID: FR-1234A. Molt cycle: 120 days. Lure retrieval success rate: 0.85. Hooding: 4.5 hours per day. Breeding season: B2. Wing span: 68.5 cm.\nTelemetry receivers recorded tag IDs, in order: 101, 102, 101, 103. Store each distinct tag ID once in telemetry_tags, preserving its first occurrence order. The repeated reading is not a new tag. Include every supplied field and no extra fields. Return only the JSON object satisfying this schema:\n{\"type\": \"object\", \"properties\": {\"falcon_id_ring\": {\"type\": \"string\", \"pattern\": \"^FR-\\\\d{4}[A-Z]$\", \"minLength\": 6}, \"molt_cycle_days\": {\"type\": \"integer\", \"minimum\": 0}, \"lure_retrieval_success_rate\": {\"type\": \"number\", \"minimum\": 0, \"maximum\": 1}, \"hooding_hours_per_day\": {\"type\": \"number\", \"minimum\": 0, \"maximum\": 24}, \"breeding_season_code\": {\"type\": \"string\", \"enum\": [\"B1\", \"B2\", \"B3\"]}, \"wing_span_cm\": {\"type\": \"number\", \"minimum\": 0}, \"telemetry_tags\": {\"type\": \"array\", \"items\": {\"type\": \"integer\", \"minimum\": 1}, \"minItems\": 0, \"uniqueItems\": true}}, \"required\": [\"falcon_id_ring\", \"molt_cycle_days\", \"lure_retrieval_success_rate\", \"breeding_season_code\"]}"
+      },
+      "reference": {
+        "falcon_id_ring": "FR-1234A",
+        "molt_cycle_days": 120,
+        "lure_retrieval_success_rate": 0.85,
+        "hooding_hours_per_day": 4.5,
+        "breeding_season_code": "B2",
+        "wing_span_cm": 68.5,
+        "telemetry_tags": [
+          101,
+          102,
+          103
+        ]
+      },
+      "target_outcome": "valid_task_completion",
+      "source_profile": {
+        "benchmark": "mdonigian",
+        "id": "eval-032",
+        "schema_sha256": "265ce299bade334b8d87934f06fdd640c9d151b94d462091736be4bb4f9fcd54",
+        "status": "feature_candidate",
+        "outside_reasons": [],
+        "certificate_requirements": [],
+        "reference_errors": [],
+        "dialect_status": "valid_schema"
+      },
+      "probes": [
+        {
+          "label": "deduplicated source tags",
+          "instance": {
+            "falcon_id_ring": "FR-1234A",
+            "molt_cycle_days": 120,
+            "lure_retrieval_success_rate": 0.85,
+            "hooding_hours_per_day": 4.5,
+            "breeding_season_code": "B2",
+            "wing_span_cm": 68.5,
+            "telemetry_tags": [
+              101,
+              102,
+              103
+            ]
+          },
+          "expected_valid": true
+        },
+        {
+          "label": "duplicate tag",
+          "instance": {
+            "falcon_id_ring": "FR-1234A",
+            "molt_cycle_days": 120,
+            "lure_retrieval_success_rate": 0.85,
+            "hooding_hours_per_day": 4.5,
+            "breeding_season_code": "B2",
+            "wing_span_cm": 68.5,
+            "telemetry_tags": [
+              101,
+              102,
+              101,
+              103
+            ]
+          },
+          "expected_valid": false
+        }
+      ],
+      "format_mode": "annotation",
+      "default_dialect": "2020-12",
+      "external_reference_registry": {},
+      "semantic_scoring": "Task assertions/manual rubric required; upstream reference is not automatically an exact-match gold for open-ended prompts.",
+      "reference_validation": "valid",
+      "current_execution": "pending compiler/adapter support; no model run",
+      "schema_origin": "original",
+      "task_origin": "authored_prompt",
+      "input_sha256": "2043b9e944d9df9886e771092ab15b48f258dee391806a050aacc1cfc9b172bd",
+      "derived_from": "Original T05 schema unchanged; new authored extraction prompt"
+    },
+    {
+      "id": "N02",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-032",
+      "tier": "stress",
+      "focus": "Unique integer telemetry tags; regex, enums and bounds",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "falcon_id_ring": {
+            "type": "string",
+            "pattern": "^FR-\\d{4}[A-Z]$",
+            "minLength": 6
+          },
+          "molt_cycle_days": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lure_retrieval_success_rate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "hooding_hours_per_day": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 24
+          },
+          "breeding_season_code": {
+            "type": "string",
+            "enum": [
+              "B1",
+              "B2",
+              "B3"
+            ]
+          },
+          "wing_span_cm": {
+            "type": "number",
+            "minimum": 0
+          },
+          "telemetry_tags": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "falcon_id_ring",
+          "molt_cycle_days",
+          "lure_retrieval_success_rate",
+          "breeding_season_code"
+        ]
+      },
+      "schema_sha256": "265ce299bade334b8d87934f06fdd640c9d151b94d462091736be4bb4f9fcd54",
+      "upstream_record": {
+        "id": "eval-032",
+        "category": "flat_objects",
+        "difficulty": 3,
+        "style": "direct",
+        "domain": "synthetic_novel",
+        "prompt": "Produce a JSON object that conforms to the following JSON Schema. Output only the JSON object and nothing else.\n\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"falcon_id_ring\": {\n      \"type\": \"string\",\n      \"pattern\": \"^FR-\\\\d{4}[A-Z]$\",\n      \"minLength\": 6\n    },\n    \"molt_cycle_days\": {\n      \"type\": \"integer\",\n      \"minimum\": 0\n    },\n    \"lure_retrieval_success_rate\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 1\n    },\n    \"hooding_hours_per_day\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 24\n    },\n    \"breeding_season_code\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"B1\",\n        \"B2\",\n        \"B3\"\n      ]\n    },\n    \"wing_span_cm\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    },\n    \"telemetry_tags\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"integer\",\n        \"minimum\": 1\n      },\n      \"minItems\": 0,\n      \"uniqueItems\": true\n    }\n  },\n  \"required\": [\n    \"falcon_id_ring\",\n    \"molt_cycle_days\",\n    \"lure_retrieval_success_rate\",\n    \"breeding_season_code\"\n  ]\n}\n",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "falcon_id_ring": {
+              "type": "string",
+              "pattern": "^FR-\\d{4}[A-Z]$",
+              "minLength": 6
+            },
+            "molt_cycle_days": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "lure_retrieval_success_rate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "hooding_hours_per_day": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 24
+            },
+            "breeding_season_code": {
+              "type": "string",
+              "enum": [
+                "B1",
+                "B2",
+                "B3"
+              ]
+            },
+            "wing_span_cm": {
+              "type": "number",
+              "minimum": 0
+            },
+            "telemetry_tags": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "falcon_id_ring",
+            "molt_cycle_days",
+            "lure_retrieval_success_rate",
+            "breeding_season_code"
+          ]
+        },
+        "reference_output": {
+          "falcon_id_ring": "FR-1234A",
+          "molt_cycle_days": 45,
+          "lure_retrieval_success_rate": 0.85,
+          "hooding_hours_per_day": 4.5,
+          "breeding_season_code": "B2",
+          "wing_span_cm": 98.3,
+          "telemetry_tags": [
+            101,
+            202
+          ]
+        },
+        "source": "synthetic_novel"
+      },
+      "upstream_record_sha256": "9351457acd082d8b84c0ea7be13829923c353273e9a635c09fff29e0f75fdb4f",
+      "input": {
+        "kind": "authored_extraction",
+        "prompt_or_description": "Create the falcon record from these supplied facts. Ring ID: FR-1234A. Molt cycle: 120 days. Lure retrieval success rate: 0.85. Hooding: 4.5 hours per day. Breeding season: B2. Wing span: 68.5 cm.\nTelemetry receivers recorded tag IDs, in order: 1000, 1001, 1000, 1002. Store each distinct tag ID once in telemetry_tags, preserving its first occurrence order. The repeated reading is not a new tag. Include every supplied field and no extra fields. Return only the JSON object satisfying this schema:\n{\"type\": \"object\", \"properties\": {\"falcon_id_ring\": {\"type\": \"string\", \"pattern\": \"^FR-\\\\d{4}[A-Z]$\", \"minLength\": 6}, \"molt_cycle_days\": {\"type\": \"integer\", \"minimum\": 0}, \"lure_retrieval_success_rate\": {\"type\": \"number\", \"minimum\": 0, \"maximum\": 1}, \"hooding_hours_per_day\": {\"type\": \"number\", \"minimum\": 0, \"maximum\": 24}, \"breeding_season_code\": {\"type\": \"string\", \"enum\": [\"B1\", \"B2\", \"B3\"]}, \"wing_span_cm\": {\"type\": \"number\", \"minimum\": 0}, \"telemetry_tags\": {\"type\": \"array\", \"items\": {\"type\": \"integer\", \"minimum\": 1}, \"minItems\": 0, \"uniqueItems\": true}}, \"required\": [\"falcon_id_ring\", \"molt_cycle_days\", \"lure_retrieval_success_rate\", \"breeding_season_code\"]}"
+      },
+      "reference": {
+        "falcon_id_ring": "FR-1234A",
+        "molt_cycle_days": 120,
+        "lure_retrieval_success_rate": 0.85,
+        "hooding_hours_per_day": 4.5,
+        "breeding_season_code": "B2",
+        "wing_span_cm": 68.5,
+        "telemetry_tags": [
+          1000,
+          1001,
+          1002
+        ]
+      },
+      "target_outcome": "valid_task_completion",
+      "source_profile": {
+        "benchmark": "mdonigian",
+        "id": "eval-032",
+        "schema_sha256": "265ce299bade334b8d87934f06fdd640c9d151b94d462091736be4bb4f9fcd54",
+        "status": "feature_candidate",
+        "outside_reasons": [],
+        "certificate_requirements": [],
+        "reference_errors": [],
+        "dialect_status": "valid_schema"
+      },
+      "probes": [
+        {
+          "label": "deduplicated source tags",
+          "instance": {
+            "falcon_id_ring": "FR-1234A",
+            "molt_cycle_days": 120,
+            "lure_retrieval_success_rate": 0.85,
+            "hooding_hours_per_day": 4.5,
+            "breeding_season_code": "B2",
+            "wing_span_cm": 68.5,
+            "telemetry_tags": [
+              1000,
+              1001,
+              1002
+            ]
+          },
+          "expected_valid": true
+        },
+        {
+          "label": "duplicate tag",
+          "instance": {
+            "falcon_id_ring": "FR-1234A",
+            "molt_cycle_days": 120,
+            "lure_retrieval_success_rate": 0.85,
+            "hooding_hours_per_day": 4.5,
+            "breeding_season_code": "B2",
+            "wing_span_cm": 68.5,
+            "telemetry_tags": [
+              1000,
+              1001,
+              1000,
+              1002
+            ]
+          },
+          "expected_valid": false
+        }
+      ],
+      "format_mode": "annotation",
+      "default_dialect": "2020-12",
+      "external_reference_registry": {},
+      "semantic_scoring": "Task assertions/manual rubric required; upstream reference is not automatically an exact-match gold for open-ended prompts.",
+      "reference_validation": "valid",
+      "current_execution": "pending compiler/adapter support; no model run",
+      "schema_origin": "original",
+      "task_origin": "authored_prompt",
+      "input_sha256": "3bebdb7fadd0581f1c6b40c98bc90547ee8605e1b55d4e03238b81ffb5341f4c",
+      "derived_from": "Original T05 schema unchanged; new authored extraction prompt"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+[WARNING] Running as root is not recommended
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found nlohmann_json: /usr/local/share/cmake/nlohmann_json/nlohmann_jsonConfig.cmake (found suitable version "3.12.0", minimum required is "3.12")
+-- Configuring done (2.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: /root/kv_cache_research/v24-38cec031-snapshot/implementation/build-linux
+[ 12%] Building CXX object CMakeFiles/schema-runtime.dir/runtime/main.cpp.o
+[ 25%] Building CXX object CMakeFiles/finite-mask.dir/runtime/mask_cli.cpp.o
+In file included from /root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/main.cpp:7:
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/raw_json.hpp: In lambda function:
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/raw_json.hpp:53:17: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   53 |                 if(!digit()) bad(); while(digit()) ++pos;
+      |                 ^~
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/raw_json.hpp:53:37: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   53 |                 if(!digit()) bad(); while(digit()) ++pos;
+      |                                     ^~~~~
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/raw_json.hpp: In function ‘RawObject parse_raw_json(const string&, bool)’:
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/raw_json.hpp:72:17: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   72 |                 if(c!=':') bad(); ++pos; output.compact+=':'; frame.state=2;
+      |                 ^~
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/raw_json.hpp:72:35: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   72 |                 if(c!=':') bad(); ++pos; output.compact+=':'; frame.state=2;
+      |                                   ^~
+In file included from /root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/main.cpp:9:
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/string_prefix.hpp: In member function ‘bool StringPrefix::step(unsigned char)’:
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/string_prefix.hpp:59:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   59 |             if(c=='b') return emit('\b'); if(c=='f') return emit('\f');
+      |             ^~
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/string_prefix.hpp:59:43: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   59 |             if(c=='b') return emit('\b'); if(c=='f') return emit('\f');
+      |                                           ^~
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/string_prefix.hpp:60:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   60 |             if(c=='n') return emit('\n'); if(c=='r') return emit('\r'); if(c=='t') return emit('\t');
+      |             ^~
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/string_prefix.hpp:60:43: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   60 |             if(c=='n') return emit('\n'); if(c=='r') return emit('\r'); if(c=='t') return emit('\t');
+      |                                           ^~
+In file included from /root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/mask_cli.cpp:10:
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/table_dfa_mask.hpp: In member function ‘size_t TableDfaMask::initial_state(size_t) const’:
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/table_dfa_mask.hpp:68:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   68 |         if(bytes>limit) throw std::invalid_argument("Budget exceeds compiled DFA byte table");return limit-bytes;
+      |         ^~
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/table_dfa_mask.hpp:68:95: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   68 |         if(bytes>limit) throw std::invalid_argument("Budget exceeds compiled DFA byte table");return limit-bytes;
+      |                                                                                               ^~~~~~
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/main.cpp: In member function ‘std::string Executor::run_plan(const J&, size_t, const string&, size_t)’:
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/main.cpp:363:17: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  363 |                 if(i) body+=',';body+=wire;
+      |                 ^~
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/main.cpp:363:33: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  363 |                 if(i) body+=',';body+=wire;
+      |                                 ^~~~
+[ 37%] Linking CXX executable finite-mask
+[ 37%] Built target finite-mask
+[ 50%] Building CXX object CMakeFiles/string-prefix.dir/runtime/string_prefix_cli.cpp.o
+In file included from /root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/string_prefix_cli.cpp:4:
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/string_prefix.hpp: In member function ‘bool StringPrefix::step(unsigned char)’:
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/string_prefix.hpp:59:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   59 |             if(c=='b') return emit('\b'); if(c=='f') return emit('\f');
+      |             ^~
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/string_prefix.hpp:59:43: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   59 |             if(c=='b') return emit('\b'); if(c=='f') return emit('\f');
+      |                                           ^~
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/string_prefix.hpp:60:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   60 |             if(c=='n') return emit('\n'); if(c=='r') return emit('\r'); if(c=='t') return emit('\t');
+      |             ^~
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/string_prefix.hpp:60:43: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   60 |             if(c=='n') return emit('\n'); if(c=='r') return emit('\r'); if(c=='t') return emit('\t');
+      |                                           ^~
+[ 62%] Linking CXX executable schema-runtime
+[ 62%] Built target schema-runtime
+[ 75%] Building CXX object CMakeFiles/mask-server.dir/runtime/mask_server.cpp.o
+[ 87%] Linking CXX executable string-prefix
+[ 87%] Built target string-prefix
+In file included from /root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/mask_session.hpp:14,
+                 from /root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/mask_server.cpp:4:
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/table_dfa_mask.hpp: In member function ‘size_t TableDfaMask::initial_state(size_t) const’:
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/table_dfa_mask.hpp:68:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   68 |         if(bytes>limit) throw std::invalid_argument("Budget exceeds compiled DFA byte table");return limit-bytes;
+      |         ^~
+/root/kv_cache_research/v24-38cec031-snapshot/implementation/runtime/table_dfa_mask.hpp:68:95: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   68 |         if(bytes>limit) throw std::invalid_argument("Budget exceeds compiled DFA byte table");return limit-bytes;
+      |                                                                                               ^~~~~~
+[100%] Linking CXX executable mask-server
+[100%] Built target mask-server

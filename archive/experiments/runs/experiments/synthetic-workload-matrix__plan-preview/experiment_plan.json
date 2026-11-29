@@ -1,0 +1,1507 @@
+{
+  "args": {
+    "assumed_analysis_seconds": 20.0,
+    "assumed_output_throughput_toks_per_s": 90.0,
+    "assumed_server_startup_seconds": 90.0,
+    "bench_seed": 1,
+    "candidate_concurrencies": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64,
+      96,
+      128,
+      160,
+      192,
+      256,
+      384,
+      512
+    ],
+    "data_root": "data/synthetic",
+    "dry_run": true,
+    "gpu_kv_capacity_blocks": 16000,
+    "mem_fraction_static": "0.7",
+    "model_path": "Qwen/Qwen2.5-7B-Instruct",
+    "num_concurrency_points": 5,
+    "num_prompts_override": null,
+    "num_shards": 1,
+    "output_root": "runs/experiments/synthetic-workload-matrix__plan-preview",
+    "page_size": 16,
+    "request_rate": "inf",
+    "resume": false,
+    "schedule_policies": [
+      "fcfs",
+      "prefix-coverage"
+    ],
+    "server_extra_args": "",
+    "shard_index": 0,
+    "target_pressures": [
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5
+    ],
+    "workload_filter": null
+  },
+  "estimated_serial_seconds_all_runs": 253454.22222222222,
+  "estimated_serial_seconds_selected_runs": 253454.22222222222,
+  "num_selected_runs": 80,
+  "num_total_runs": 80,
+  "runs": [
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_adversarial_recency_trap.jsonl",
+      "estimated_run_seconds": 330.84444444444443,
+      "max_concurrency": 4,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 92,
+      "pressure_estimate": {
+        "concurrency": 4.0,
+        "full_request_blocks": 168.0,
+        "full_request_pressure": 0.0105,
+        "prompt_only_blocks": 152.0,
+        "prompt_only_pressure": 0.0095
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-adversarial-recency-trap"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_adversarial_recency_trap.jsonl",
+      "estimated_run_seconds": 330.84444444444443,
+      "max_concurrency": 12,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 92,
+      "pressure_estimate": {
+        "concurrency": 12.0,
+        "full_request_blocks": 504.0,
+        "full_request_pressure": 0.0315,
+        "prompt_only_blocks": 456.0,
+        "prompt_only_pressure": 0.0285
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-adversarial-recency-trap"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_adversarial_recency_trap.jsonl",
+      "estimated_run_seconds": 330.84444444444443,
+      "max_concurrency": 24,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 92,
+      "pressure_estimate": {
+        "concurrency": 24.0,
+        "full_request_blocks": 1008.0,
+        "full_request_pressure": 0.063,
+        "prompt_only_blocks": 912.0,
+        "prompt_only_pressure": 0.057
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-adversarial-recency-trap"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_adversarial_recency_trap.jsonl",
+      "estimated_run_seconds": 330.84444444444443,
+      "max_concurrency": 48,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 92,
+      "pressure_estimate": {
+        "concurrency": 48.0,
+        "full_request_blocks": 2016.0,
+        "full_request_pressure": 0.126,
+        "prompt_only_blocks": 1824.0,
+        "prompt_only_pressure": 0.114
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-adversarial-recency-trap"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_adversarial_recency_trap.jsonl",
+      "estimated_run_seconds": 330.84444444444443,
+      "max_concurrency": 92,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 92,
+      "pressure_estimate": {
+        "concurrency": 92.0,
+        "full_request_blocks": 3864.0,
+        "full_request_pressure": 0.2415,
+        "prompt_only_blocks": 3496.0,
+        "prompt_only_pressure": 0.2185
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-adversarial-recency-trap"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_adversarial_recency_trap.jsonl",
+      "estimated_run_seconds": 330.84444444444443,
+      "max_concurrency": 4,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 92,
+      "pressure_estimate": {
+        "concurrency": 4.0,
+        "full_request_blocks": 168.0,
+        "full_request_pressure": 0.0105,
+        "prompt_only_blocks": 152.0,
+        "prompt_only_pressure": 0.0095
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-adversarial-recency-trap"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_adversarial_recency_trap.jsonl",
+      "estimated_run_seconds": 330.84444444444443,
+      "max_concurrency": 12,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 92,
+      "pressure_estimate": {
+        "concurrency": 12.0,
+        "full_request_blocks": 504.0,
+        "full_request_pressure": 0.0315,
+        "prompt_only_blocks": 456.0,
+        "prompt_only_pressure": 0.0285
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-adversarial-recency-trap"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_adversarial_recency_trap.jsonl",
+      "estimated_run_seconds": 330.84444444444443,
+      "max_concurrency": 24,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 92,
+      "pressure_estimate": {
+        "concurrency": 24.0,
+        "full_request_blocks": 1008.0,
+        "full_request_pressure": 0.063,
+        "prompt_only_blocks": 912.0,
+        "prompt_only_pressure": 0.057
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-adversarial-recency-trap"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_adversarial_recency_trap.jsonl",
+      "estimated_run_seconds": 330.84444444444443,
+      "max_concurrency": 48,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 92,
+      "pressure_estimate": {
+        "concurrency": 48.0,
+        "full_request_blocks": 2016.0,
+        "full_request_pressure": 0.126,
+        "prompt_only_blocks": 1824.0,
+        "prompt_only_pressure": 0.114
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-adversarial-recency-trap"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_adversarial_recency_trap.jsonl",
+      "estimated_run_seconds": 330.84444444444443,
+      "max_concurrency": 92,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 92,
+      "pressure_estimate": {
+        "concurrency": 92.0,
+        "full_request_blocks": 3864.0,
+        "full_request_pressure": 0.2415,
+        "prompt_only_blocks": 3496.0,
+        "prompt_only_pressure": 0.2185
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-adversarial-recency-trap"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_bursty_return.jsonl",
+      "estimated_run_seconds": 268.26666666666665,
+      "max_concurrency": 4,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 48,
+      "pressure_estimate": {
+        "concurrency": 4.0,
+        "full_request_blocks": 168.0,
+        "full_request_pressure": 0.0105,
+        "prompt_only_blocks": 152.0,
+        "prompt_only_pressure": 0.0095
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-bursty-return"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_bursty_return.jsonl",
+      "estimated_run_seconds": 268.26666666666665,
+      "max_concurrency": 12,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 48,
+      "pressure_estimate": {
+        "concurrency": 12.0,
+        "full_request_blocks": 504.0,
+        "full_request_pressure": 0.0315,
+        "prompt_only_blocks": 456.0,
+        "prompt_only_pressure": 0.0285
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-bursty-return"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_bursty_return.jsonl",
+      "estimated_run_seconds": 268.26666666666665,
+      "max_concurrency": 16,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 48,
+      "pressure_estimate": {
+        "concurrency": 16.0,
+        "full_request_blocks": 672.0,
+        "full_request_pressure": 0.042,
+        "prompt_only_blocks": 608.0,
+        "prompt_only_pressure": 0.038
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-bursty-return"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_bursty_return.jsonl",
+      "estimated_run_seconds": 268.26666666666665,
+      "max_concurrency": 24,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 48,
+      "pressure_estimate": {
+        "concurrency": 24.0,
+        "full_request_blocks": 1008.0,
+        "full_request_pressure": 0.063,
+        "prompt_only_blocks": 912.0,
+        "prompt_only_pressure": 0.057
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-bursty-return"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_bursty_return.jsonl",
+      "estimated_run_seconds": 268.26666666666665,
+      "max_concurrency": 48,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 48,
+      "pressure_estimate": {
+        "concurrency": 48.0,
+        "full_request_blocks": 2016.0,
+        "full_request_pressure": 0.126,
+        "prompt_only_blocks": 1824.0,
+        "prompt_only_pressure": 0.114
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-bursty-return"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_bursty_return.jsonl",
+      "estimated_run_seconds": 268.26666666666665,
+      "max_concurrency": 4,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 48,
+      "pressure_estimate": {
+        "concurrency": 4.0,
+        "full_request_blocks": 168.0,
+        "full_request_pressure": 0.0105,
+        "prompt_only_blocks": 152.0,
+        "prompt_only_pressure": 0.0095
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-bursty-return"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_bursty_return.jsonl",
+      "estimated_run_seconds": 268.26666666666665,
+      "max_concurrency": 12,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 48,
+      "pressure_estimate": {
+        "concurrency": 12.0,
+        "full_request_blocks": 504.0,
+        "full_request_pressure": 0.0315,
+        "prompt_only_blocks": 456.0,
+        "prompt_only_pressure": 0.0285
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-bursty-return"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_bursty_return.jsonl",
+      "estimated_run_seconds": 268.26666666666665,
+      "max_concurrency": 16,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 48,
+      "pressure_estimate": {
+        "concurrency": 16.0,
+        "full_request_blocks": 672.0,
+        "full_request_pressure": 0.042,
+        "prompt_only_blocks": 608.0,
+        "prompt_only_pressure": 0.038
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-bursty-return"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_bursty_return.jsonl",
+      "estimated_run_seconds": 268.26666666666665,
+      "max_concurrency": 24,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 48,
+      "pressure_estimate": {
+        "concurrency": 24.0,
+        "full_request_blocks": 1008.0,
+        "full_request_pressure": 0.063,
+        "prompt_only_blocks": 912.0,
+        "prompt_only_pressure": 0.057
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-bursty-return"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_bursty_return.jsonl",
+      "estimated_run_seconds": 268.26666666666665,
+      "max_concurrency": 48,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 48,
+      "pressure_estimate": {
+        "concurrency": 48.0,
+        "full_request_blocks": 2016.0,
+        "full_request_pressure": 0.126,
+        "prompt_only_blocks": 1824.0,
+        "prompt_only_pressure": 0.114
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-bursty-return"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_grouped_baseline.jsonl",
+      "estimated_run_seconds": 251.2,
+      "max_concurrency": 4,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 36,
+      "pressure_estimate": {
+        "concurrency": 4.0,
+        "full_request_blocks": 168.0,
+        "full_request_pressure": 0.0105,
+        "prompt_only_blocks": 152.0,
+        "prompt_only_pressure": 0.0095
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-grouped-baseline"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_grouped_baseline.jsonl",
+      "estimated_run_seconds": 251.2,
+      "max_concurrency": 12,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 36,
+      "pressure_estimate": {
+        "concurrency": 12.0,
+        "full_request_blocks": 504.0,
+        "full_request_pressure": 0.0315,
+        "prompt_only_blocks": 456.0,
+        "prompt_only_pressure": 0.0285
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-grouped-baseline"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_grouped_baseline.jsonl",
+      "estimated_run_seconds": 251.2,
+      "max_concurrency": 16,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 36,
+      "pressure_estimate": {
+        "concurrency": 16.0,
+        "full_request_blocks": 672.0,
+        "full_request_pressure": 0.042,
+        "prompt_only_blocks": 608.0,
+        "prompt_only_pressure": 0.038
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-grouped-baseline"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_grouped_baseline.jsonl",
+      "estimated_run_seconds": 251.2,
+      "max_concurrency": 24,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 36,
+      "pressure_estimate": {
+        "concurrency": 24.0,
+        "full_request_blocks": 1008.0,
+        "full_request_pressure": 0.063,
+        "prompt_only_blocks": 912.0,
+        "prompt_only_pressure": 0.057
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-grouped-baseline"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_grouped_baseline.jsonl",
+      "estimated_run_seconds": 251.2,
+      "max_concurrency": 36,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 36,
+      "pressure_estimate": {
+        "concurrency": 36.0,
+        "full_request_blocks": 1512.0,
+        "full_request_pressure": 0.0945,
+        "prompt_only_blocks": 1368.0,
+        "prompt_only_pressure": 0.0855
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-grouped-baseline"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_grouped_baseline.jsonl",
+      "estimated_run_seconds": 251.2,
+      "max_concurrency": 4,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 36,
+      "pressure_estimate": {
+        "concurrency": 4.0,
+        "full_request_blocks": 168.0,
+        "full_request_pressure": 0.0105,
+        "prompt_only_blocks": 152.0,
+        "prompt_only_pressure": 0.0095
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-grouped-baseline"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_grouped_baseline.jsonl",
+      "estimated_run_seconds": 251.2,
+      "max_concurrency": 12,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 36,
+      "pressure_estimate": {
+        "concurrency": 12.0,
+        "full_request_blocks": 504.0,
+        "full_request_pressure": 0.0315,
+        "prompt_only_blocks": 456.0,
+        "prompt_only_pressure": 0.0285
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-grouped-baseline"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_grouped_baseline.jsonl",
+      "estimated_run_seconds": 251.2,
+      "max_concurrency": 16,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 36,
+      "pressure_estimate": {
+        "concurrency": 16.0,
+        "full_request_blocks": 672.0,
+        "full_request_pressure": 0.042,
+        "prompt_only_blocks": 608.0,
+        "prompt_only_pressure": 0.038
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-grouped-baseline"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_grouped_baseline.jsonl",
+      "estimated_run_seconds": 251.2,
+      "max_concurrency": 24,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 36,
+      "pressure_estimate": {
+        "concurrency": 24.0,
+        "full_request_blocks": 1008.0,
+        "full_request_pressure": 0.063,
+        "prompt_only_blocks": 912.0,
+        "prompt_only_pressure": 0.057
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-grouped-baseline"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_grouped_baseline.jsonl",
+      "estimated_run_seconds": 251.2,
+      "max_concurrency": 36,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 36,
+      "pressure_estimate": {
+        "concurrency": 36.0,
+        "full_request_blocks": 1512.0,
+        "full_request_pressure": 0.0945,
+        "prompt_only_blocks": 1368.0,
+        "prompt_only_pressure": 0.0855
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-grouped-baseline"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_hotset_one_shot.jsonl",
+      "estimated_run_seconds": 273.9555555555555,
+      "max_concurrency": 4,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 52,
+      "pressure_estimate": {
+        "concurrency": 4.0,
+        "full_request_blocks": 168.0,
+        "full_request_pressure": 0.0105,
+        "prompt_only_blocks": 152.0,
+        "prompt_only_pressure": 0.0095
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-hotset-one-shot"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_hotset_one_shot.jsonl",
+      "estimated_run_seconds": 273.9555555555555,
+      "max_concurrency": 12,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 52,
+      "pressure_estimate": {
+        "concurrency": 12.0,
+        "full_request_blocks": 504.0,
+        "full_request_pressure": 0.0315,
+        "prompt_only_blocks": 456.0,
+        "prompt_only_pressure": 0.0285
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-hotset-one-shot"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_hotset_one_shot.jsonl",
+      "estimated_run_seconds": 273.9555555555555,
+      "max_concurrency": 24,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 52,
+      "pressure_estimate": {
+        "concurrency": 24.0,
+        "full_request_blocks": 1008.0,
+        "full_request_pressure": 0.063,
+        "prompt_only_blocks": 912.0,
+        "prompt_only_pressure": 0.057
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-hotset-one-shot"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_hotset_one_shot.jsonl",
+      "estimated_run_seconds": 273.9555555555555,
+      "max_concurrency": 32,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 52,
+      "pressure_estimate": {
+        "concurrency": 32.0,
+        "full_request_blocks": 1344.0,
+        "full_request_pressure": 0.084,
+        "prompt_only_blocks": 1216.0,
+        "prompt_only_pressure": 0.076
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-hotset-one-shot"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_hotset_one_shot.jsonl",
+      "estimated_run_seconds": 273.9555555555555,
+      "max_concurrency": 52,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 52,
+      "pressure_estimate": {
+        "concurrency": 52.0,
+        "full_request_blocks": 2184.0,
+        "full_request_pressure": 0.1365,
+        "prompt_only_blocks": 1976.0,
+        "prompt_only_pressure": 0.1235
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-hotset-one-shot"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_hotset_one_shot.jsonl",
+      "estimated_run_seconds": 273.9555555555555,
+      "max_concurrency": 4,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 52,
+      "pressure_estimate": {
+        "concurrency": 4.0,
+        "full_request_blocks": 168.0,
+        "full_request_pressure": 0.0105,
+        "prompt_only_blocks": 152.0,
+        "prompt_only_pressure": 0.0095
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-hotset-one-shot"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_hotset_one_shot.jsonl",
+      "estimated_run_seconds": 273.9555555555555,
+      "max_concurrency": 12,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 52,
+      "pressure_estimate": {
+        "concurrency": 12.0,
+        "full_request_blocks": 504.0,
+        "full_request_pressure": 0.0315,
+        "prompt_only_blocks": 456.0,
+        "prompt_only_pressure": 0.0285
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-hotset-one-shot"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_hotset_one_shot.jsonl",
+      "estimated_run_seconds": 273.9555555555555,
+      "max_concurrency": 24,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 52,
+      "pressure_estimate": {
+        "concurrency": 24.0,
+        "full_request_blocks": 1008.0,
+        "full_request_pressure": 0.063,
+        "prompt_only_blocks": 912.0,
+        "prompt_only_pressure": 0.057
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-hotset-one-shot"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_hotset_one_shot.jsonl",
+      "estimated_run_seconds": 273.9555555555555,
+      "max_concurrency": 32,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 52,
+      "pressure_estimate": {
+        "concurrency": 32.0,
+        "full_request_blocks": 1344.0,
+        "full_request_pressure": 0.084,
+        "prompt_only_blocks": 1216.0,
+        "prompt_only_pressure": 0.076
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-hotset-one-shot"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_hotset_one_shot.jsonl",
+      "estimated_run_seconds": 273.9555555555555,
+      "max_concurrency": 52,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 52,
+      "pressure_estimate": {
+        "concurrency": 52.0,
+        "full_request_blocks": 2184.0,
+        "full_request_pressure": 0.1365,
+        "prompt_only_blocks": 1976.0,
+        "prompt_only_pressure": 0.1235
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-hotset-one-shot"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_zipf_bursty.jsonl",
+      "estimated_run_seconds": 319.4666666666667,
+      "max_concurrency": 4,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 84,
+      "pressure_estimate": {
+        "concurrency": 4.0,
+        "full_request_blocks": 168.0,
+        "full_request_pressure": 0.0105,
+        "prompt_only_blocks": 152.0,
+        "prompt_only_pressure": 0.0095
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-zipf-bursty"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_zipf_bursty.jsonl",
+      "estimated_run_seconds": 319.4666666666667,
+      "max_concurrency": 12,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 84,
+      "pressure_estimate": {
+        "concurrency": 12.0,
+        "full_request_blocks": 504.0,
+        "full_request_pressure": 0.0315,
+        "prompt_only_blocks": 456.0,
+        "prompt_only_pressure": 0.0285
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-zipf-bursty"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_zipf_bursty.jsonl",
+      "estimated_run_seconds": 319.4666666666667,
+      "max_concurrency": 24,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 84,
+      "pressure_estimate": {
+        "concurrency": 24.0,
+        "full_request_blocks": 1008.0,
+        "full_request_pressure": 0.063,
+        "prompt_only_blocks": 912.0,
+        "prompt_only_pressure": 0.057
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-zipf-bursty"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_zipf_bursty.jsonl",
+      "estimated_run_seconds": 319.4666666666667,
+      "max_concurrency": 48,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 84,
+      "pressure_estimate": {
+        "concurrency": 48.0,
+        "full_request_blocks": 2016.0,
+        "full_request_pressure": 0.126,
+        "prompt_only_blocks": 1824.0,
+        "prompt_only_pressure": 0.114
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-zipf-bursty"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_zipf_bursty.jsonl",
+      "estimated_run_seconds": 319.4666666666667,
+      "max_concurrency": 84,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 84,
+      "pressure_estimate": {
+        "concurrency": 84.0,
+        "full_request_blocks": 3528.0,
+        "full_request_pressure": 0.2205,
+        "prompt_only_blocks": 3192.0,
+        "prompt_only_pressure": 0.1995
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "recency-trap__workload-zipf-bursty"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_zipf_bursty.jsonl",
+      "estimated_run_seconds": 319.4666666666667,
+      "max_concurrency": 4,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 84,
+      "pressure_estimate": {
+        "concurrency": 4.0,
+        "full_request_blocks": 168.0,
+        "full_request_pressure": 0.0105,
+        "prompt_only_blocks": 152.0,
+        "prompt_only_pressure": 0.0095
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-zipf-bursty"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_zipf_bursty.jsonl",
+      "estimated_run_seconds": 319.4666666666667,
+      "max_concurrency": 12,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 84,
+      "pressure_estimate": {
+        "concurrency": 12.0,
+        "full_request_blocks": 504.0,
+        "full_request_pressure": 0.0315,
+        "prompt_only_blocks": 456.0,
+        "prompt_only_pressure": 0.0285
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-zipf-bursty"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_zipf_bursty.jsonl",
+      "estimated_run_seconds": 319.4666666666667,
+      "max_concurrency": 24,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 84,
+      "pressure_estimate": {
+        "concurrency": 24.0,
+        "full_request_blocks": 1008.0,
+        "full_request_pressure": 0.063,
+        "prompt_only_blocks": 912.0,
+        "prompt_only_pressure": 0.057
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-zipf-bursty"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_zipf_bursty.jsonl",
+      "estimated_run_seconds": 319.4666666666667,
+      "max_concurrency": 48,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 84,
+      "pressure_estimate": {
+        "concurrency": 48.0,
+        "full_request_blocks": 2016.0,
+        "full_request_pressure": 0.126,
+        "prompt_only_blocks": 1824.0,
+        "prompt_only_pressure": 0.114
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-zipf-bursty"
+    },
+    {
+      "dataset_path": "data/synthetic/recency_trap/workload_zipf_bursty.jsonl",
+      "estimated_run_seconds": 319.4666666666667,
+      "max_concurrency": 84,
+      "mean_output_len": 64.0,
+      "mean_prompt_len": 608.0,
+      "num_prompts": 84,
+      "pressure_estimate": {
+        "concurrency": 84.0,
+        "full_request_blocks": 3528.0,
+        "full_request_pressure": 0.2205,
+        "prompt_only_blocks": 3192.0,
+        "prompt_only_pressure": 0.1995
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "recency-trap__workload-zipf-bursty"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x16_2304_256.jsonl",
+      "estimated_run_seconds": 6025.422222222222,
+      "max_concurrency": 48,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 2304.0,
+      "num_prompts": 1024,
+      "pressure_estimate": {
+        "concurrency": 48.0,
+        "full_request_blocks": 7680.0,
+        "full_request_pressure": 0.48,
+        "prompt_only_blocks": 6912.0,
+        "prompt_only_pressure": 0.432
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x16-2304-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x16_2304_256.jsonl",
+      "estimated_run_seconds": 6025.422222222222,
+      "max_concurrency": 64,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 2304.0,
+      "num_prompts": 1024,
+      "pressure_estimate": {
+        "concurrency": 64.0,
+        "full_request_blocks": 10240.0,
+        "full_request_pressure": 0.64,
+        "prompt_only_blocks": 9216.0,
+        "prompt_only_pressure": 0.576
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x16-2304-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x16_2304_256.jsonl",
+      "estimated_run_seconds": 6025.422222222222,
+      "max_concurrency": 96,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 2304.0,
+      "num_prompts": 1024,
+      "pressure_estimate": {
+        "concurrency": 96.0,
+        "full_request_blocks": 15360.0,
+        "full_request_pressure": 0.96,
+        "prompt_only_blocks": 13824.0,
+        "prompt_only_pressure": 0.864
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x16-2304-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x16_2304_256.jsonl",
+      "estimated_run_seconds": 6025.422222222222,
+      "max_concurrency": 128,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 2304.0,
+      "num_prompts": 1024,
+      "pressure_estimate": {
+        "concurrency": 128.0,
+        "full_request_blocks": 20480.0,
+        "full_request_pressure": 1.28,
+        "prompt_only_blocks": 18432.0,
+        "prompt_only_pressure": 1.152
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x16-2304-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x16_2304_256.jsonl",
+      "estimated_run_seconds": 6025.422222222222,
+      "max_concurrency": 160,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 2304.0,
+      "num_prompts": 1024,
+      "pressure_estimate": {
+        "concurrency": 160.0,
+        "full_request_blocks": 25600.0,
+        "full_request_pressure": 1.6,
+        "prompt_only_blocks": 23040.0,
+        "prompt_only_pressure": 1.44
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x16-2304-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x16_2304_256.jsonl",
+      "estimated_run_seconds": 6025.422222222222,
+      "max_concurrency": 48,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 2304.0,
+      "num_prompts": 1024,
+      "pressure_estimate": {
+        "concurrency": 48.0,
+        "full_request_blocks": 7680.0,
+        "full_request_pressure": 0.48,
+        "prompt_only_blocks": 6912.0,
+        "prompt_only_pressure": 0.432
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x16-2304-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x16_2304_256.jsonl",
+      "estimated_run_seconds": 6025.422222222222,
+      "max_concurrency": 64,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 2304.0,
+      "num_prompts": 1024,
+      "pressure_estimate": {
+        "concurrency": 64.0,
+        "full_request_blocks": 10240.0,
+        "full_request_pressure": 0.64,
+        "prompt_only_blocks": 9216.0,
+        "prompt_only_pressure": 0.576
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x16-2304-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x16_2304_256.jsonl",
+      "estimated_run_seconds": 6025.422222222222,
+      "max_concurrency": 96,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 2304.0,
+      "num_prompts": 1024,
+      "pressure_estimate": {
+        "concurrency": 96.0,
+        "full_request_blocks": 15360.0,
+        "full_request_pressure": 0.96,
+        "prompt_only_blocks": 13824.0,
+        "prompt_only_pressure": 0.864
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x16-2304-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x16_2304_256.jsonl",
+      "estimated_run_seconds": 6025.422222222222,
+      "max_concurrency": 128,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 2304.0,
+      "num_prompts": 1024,
+      "pressure_estimate": {
+        "concurrency": 128.0,
+        "full_request_blocks": 20480.0,
+        "full_request_pressure": 1.28,
+        "prompt_only_blocks": 18432.0,
+        "prompt_only_pressure": 1.152
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x16-2304-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x16_2304_256.jsonl",
+      "estimated_run_seconds": 6025.422222222222,
+      "max_concurrency": 160,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 2304.0,
+      "num_prompts": 1024,
+      "pressure_estimate": {
+        "concurrency": 160.0,
+        "full_request_blocks": 25600.0,
+        "full_request_pressure": 1.6,
+        "prompt_only_blocks": 23040.0,
+        "prompt_only_pressure": 1.44
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x16-2304-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x16_3328_256.jsonl",
+      "estimated_run_seconds": 6025.422222222222,
+      "max_concurrency": 4,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 3328.0,
+      "num_prompts": 1024,
+      "pressure_estimate": {
+        "concurrency": 4.0,
+        "full_request_blocks": 896.0,
+        "full_request_pressure": 0.056,
+        "prompt_only_blocks": 832.0,
+        "prompt_only_pressure": 0.052
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x16-3328-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x16_3328_256.jsonl",
+      "estimated_run_seconds": 6025.422222222222,
+      "max_concurrency": 32,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 3328.0,
+      "num_prompts": 1024,
+      "pressure_estimate": {
+        "concurrency": 32.0,
+        "full_request_blocks": 7168.0,
+        "full_request_pressure": 0.448,
+        "prompt_only_blocks": 6656.0,
+        "prompt_only_pressure": 0.416
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x16-3328-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x16_3328_256.jsonl",
+      "estimated_run_seconds": 6025.422222222222,
+      "max_concurrency": 48,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 3328.0,
+      "num_prompts": 1024,
+      "pressure_estimate": {
+        "concurrency": 48.0,
+        "full_request_blocks": 10752.0,
+        "full_request_pressure": 0.672,
+        "prompt_only_blocks": 9984.0,
+        "prompt_only_pressure": 0.624
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x16-3328-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x16_3328_256.jsonl",
+      "estimated_run_seconds": 6025.422222222222,
+      "max_concurrency": 64,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 3328.0,
+      "num_prompts": 1024,
+      "pressure_estimate": {
+        "concurrency": 64.0,
+        "full_request_blocks": 14336.0,
+        "full_request_pressure": 0.896,
+        "prompt_only_blocks": 13312.0,
+        "prompt_only_pressure": 0.832
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x16-3328-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x16_3328_256.jsonl",
+      "estimated_run_seconds": 6025.422222222222,
+      "max_concurrency": 96,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 3328.0,
+      "num_prompts": 1024,
+      "pressure_estimate": {
+        "concurrency": 96.0,
+        "full_request_blocks": 21504.0,
+        "full_request_pressure": 1.344,
+        "prompt_only_blocks": 19968.0,
+        "prompt_only_pressure": 1.248
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x16-3328-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x16_3328_256.jsonl",
+      "estimated_run_seconds": 6025.422222222222,
+      "max_concurrency": 4,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 3328.0,
+      "num_prompts": 1024,
+      "pressure_estimate": {
+        "concurrency": 4.0,
+        "full_request_blocks": 896.0,
+        "full_request_pressure": 0.056,
+        "prompt_only_blocks": 832.0,
+        "prompt_only_pressure": 0.052
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x16-3328-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x16_3328_256.jsonl",
+      "estimated_run_seconds": 6025.422222222222,
+      "max_concurrency": 32,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 3328.0,
+      "num_prompts": 1024,
+      "pressure_estimate": {
+        "concurrency": 32.0,
+        "full_request_blocks": 7168.0,
+        "full_request_pressure": 0.448,
+        "prompt_only_blocks": 6656.0,
+        "prompt_only_pressure": 0.416
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x16-3328-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x16_3328_256.jsonl",
+      "estimated_run_seconds": 6025.422222222222,
+      "max_concurrency": 48,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 3328.0,
+      "num_prompts": 1024,
+      "pressure_estimate": {
+        "concurrency": 48.0,
+        "full_request_blocks": 10752.0,
+        "full_request_pressure": 0.672,
+        "prompt_only_blocks": 9984.0,
+        "prompt_only_pressure": 0.624
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x16-3328-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x16_3328_256.jsonl",
+      "estimated_run_seconds": 6025.422222222222,
+      "max_concurrency": 64,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 3328.0,
+      "num_prompts": 1024,
+      "pressure_estimate": {
+        "concurrency": 64.0,
+        "full_request_blocks": 14336.0,
+        "full_request_pressure": 0.896,
+        "prompt_only_blocks": 13312.0,
+        "prompt_only_pressure": 0.832
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x16-3328-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x16_3328_256.jsonl",
+      "estimated_run_seconds": 6025.422222222222,
+      "max_concurrency": 96,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 3328.0,
+      "num_prompts": 1024,
+      "pressure_estimate": {
+        "concurrency": 96.0,
+        "full_request_blocks": 21504.0,
+        "full_request_pressure": 1.344,
+        "prompt_only_blocks": 19968.0,
+        "prompt_only_pressure": 1.248
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x16-3328-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x32_4608_256.jsonl",
+      "estimated_run_seconds": 11850.844444444445,
+      "max_concurrency": 4,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 4608.0,
+      "num_prompts": 2048,
+      "pressure_estimate": {
+        "concurrency": 4.0,
+        "full_request_blocks": 1216.0,
+        "full_request_pressure": 0.076,
+        "prompt_only_blocks": 1152.0,
+        "prompt_only_pressure": 0.072
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x32-4608-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x32_4608_256.jsonl",
+      "estimated_run_seconds": 11850.844444444445,
+      "max_concurrency": 24,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 4608.0,
+      "num_prompts": 2048,
+      "pressure_estimate": {
+        "concurrency": 24.0,
+        "full_request_blocks": 7296.0,
+        "full_request_pressure": 0.456,
+        "prompt_only_blocks": 6912.0,
+        "prompt_only_pressure": 0.432
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x32-4608-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x32_4608_256.jsonl",
+      "estimated_run_seconds": 11850.844444444445,
+      "max_concurrency": 32,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 4608.0,
+      "num_prompts": 2048,
+      "pressure_estimate": {
+        "concurrency": 32.0,
+        "full_request_blocks": 9728.0,
+        "full_request_pressure": 0.608,
+        "prompt_only_blocks": 9216.0,
+        "prompt_only_pressure": 0.576
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x32-4608-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x32_4608_256.jsonl",
+      "estimated_run_seconds": 11850.844444444445,
+      "max_concurrency": 48,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 4608.0,
+      "num_prompts": 2048,
+      "pressure_estimate": {
+        "concurrency": 48.0,
+        "full_request_blocks": 14592.0,
+        "full_request_pressure": 0.912,
+        "prompt_only_blocks": 13824.0,
+        "prompt_only_pressure": 0.864
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x32-4608-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x32_4608_256.jsonl",
+      "estimated_run_seconds": 11850.844444444445,
+      "max_concurrency": 64,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 4608.0,
+      "num_prompts": 2048,
+      "pressure_estimate": {
+        "concurrency": 64.0,
+        "full_request_blocks": 19456.0,
+        "full_request_pressure": 1.216,
+        "prompt_only_blocks": 18432.0,
+        "prompt_only_pressure": 1.152
+      },
+      "request_rate": "inf",
+      "schedule_policy": "fcfs",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x32-4608-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x32_4608_256.jsonl",
+      "estimated_run_seconds": 11850.844444444445,
+      "max_concurrency": 4,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 4608.0,
+      "num_prompts": 2048,
+      "pressure_estimate": {
+        "concurrency": 4.0,
+        "full_request_blocks": 1216.0,
+        "full_request_pressure": 0.076,
+        "prompt_only_blocks": 1152.0,
+        "prompt_only_pressure": 0.072
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x32-4608-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x32_4608_256.jsonl",
+      "estimated_run_seconds": 11850.844444444445,
+      "max_concurrency": 24,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 4608.0,
+      "num_prompts": 2048,
+      "pressure_estimate": {
+        "concurrency": 24.0,
+        "full_request_blocks": 7296.0,
+        "full_request_pressure": 0.456,
+        "prompt_only_blocks": 6912.0,
+        "prompt_only_pressure": 0.432
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x32-4608-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x32_4608_256.jsonl",
+      "estimated_run_seconds": 11850.844444444445,
+      "max_concurrency": 32,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 4608.0,
+      "num_prompts": 2048,
+      "pressure_estimate": {
+        "concurrency": 32.0,
+        "full_request_blocks": 9728.0,
+        "full_request_pressure": 0.608,
+        "prompt_only_blocks": 9216.0,
+        "prompt_only_pressure": 0.576
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x32-4608-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x32_4608_256.jsonl",
+      "estimated_run_seconds": 11850.844444444445,
+      "max_concurrency": 48,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 4608.0,
+      "num_prompts": 2048,
+      "pressure_estimate": {
+        "concurrency": 48.0,
+        "full_request_blocks": 14592.0,
+        "full_request_pressure": 0.912,
+        "prompt_only_blocks": 13824.0,
+        "prompt_only_pressure": 0.864
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x32-4608-256"
+    },
+    {
+      "dataset_path": "data/synthetic/shared_prefix/synth_shared_prefix_64x32_4608_256.jsonl",
+      "estimated_run_seconds": 11850.844444444445,
+      "max_concurrency": 64,
+      "mean_output_len": 256.0,
+      "mean_prompt_len": 4608.0,
+      "num_prompts": 2048,
+      "pressure_estimate": {
+        "concurrency": 64.0,
+        "full_request_blocks": 19456.0,
+        "full_request_pressure": 1.216,
+        "prompt_only_blocks": 18432.0,
+        "prompt_only_pressure": 1.152
+      },
+      "request_rate": "inf",
+      "schedule_policy": "prefix-coverage",
+      "workload_name": "shared-prefix__synth-shared-prefix-64x32-4608-256"
+    }
+  ],
+  "selected_workloads": [
+    "recency-trap__workload-adversarial-recency-trap",
+    "recency-trap__workload-bursty-return",
+    "recency-trap__workload-grouped-baseline",
+    "recency-trap__workload-hotset-one-shot",
+    "recency-trap__workload-zipf-bursty",
+    "shared-prefix__synth-shared-prefix-64x16-2304-256",
+    "shared-prefix__synth-shared-prefix-64x16-3328-256",
+    "shared-prefix__synth-shared-prefix-64x32-4608-256"
+  ]
+}

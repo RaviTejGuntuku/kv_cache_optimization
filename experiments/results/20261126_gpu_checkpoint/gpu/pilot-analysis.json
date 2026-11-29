@@ -1,0 +1,295 @@
+{
+  "raw_path": "experiments/results/20261126_gpu_checkpoint/gpu/pilot-512.json",
+  "raw_sha256": "77e7dbf81a46bd486166b555d97d94905a24931eba7ae52f9dcc1af2175a433d",
+  "manifest_sha256": "274306f984956b9969bc652f3477058a9c483756ce9219f6cc322c754964231e",
+  "completion_policy": "conformance_only",
+  "conformance": {
+    "llguidance": {
+      "generation_targets": 15,
+      "valid_completions": 1,
+      "invalid_outputs": 0,
+      "no_document": 2,
+      "unmeasured_generation": [
+        "T02",
+        "T05",
+        "T06",
+        "T08",
+        "T10",
+        "T11",
+        "T18",
+        "benchmark-control-03",
+        "benchmark-control-09",
+        "benchmark-control-13",
+        "benchmark-stress-12",
+        "benchmark-stress-26"
+      ],
+      "rejection_targets": 0,
+      "matching_rejection_codes": 0,
+      "unmeasured_rejections": []
+    },
+    "ours_local_masks": {
+      "generation_targets": 15,
+      "valid_completions": 2,
+      "invalid_outputs": 0,
+      "no_document": 1,
+      "unmeasured_generation": [
+        "T02",
+        "T05",
+        "T06",
+        "T08",
+        "T10",
+        "T11",
+        "T18",
+        "benchmark-control-03",
+        "benchmark-control-09",
+        "benchmark-control-13",
+        "benchmark-stress-12",
+        "benchmark-stress-26"
+      ],
+      "rejection_targets": 0,
+      "matching_rejection_codes": 0,
+      "unmeasured_rejections": []
+    },
+    "plain": {
+      "generation_targets": 15,
+      "valid_completions": 2,
+      "invalid_outputs": 1,
+      "no_document": 0,
+      "unmeasured_generation": [
+        "T02",
+        "T05",
+        "T06",
+        "T08",
+        "T10",
+        "T11",
+        "T18",
+        "benchmark-control-03",
+        "benchmark-control-09",
+        "benchmark-control-13",
+        "benchmark-stress-12",
+        "benchmark-stress-26"
+      ],
+      "rejection_targets": 0,
+      "matching_rejection_codes": 0,
+      "unmeasured_rejections": []
+    },
+    "xgrammar": {
+      "generation_targets": 15,
+      "valid_completions": 2,
+      "invalid_outputs": 1,
+      "no_document": 0,
+      "unmeasured_generation": [
+        "T02",
+        "T05",
+        "T06",
+        "T08",
+        "T10",
+        "T11",
+        "T18",
+        "benchmark-control-03",
+        "benchmark-control-09",
+        "benchmark-control-13",
+        "benchmark-stress-12",
+        "benchmark-stress-26"
+      ],
+      "rejection_targets": 0,
+      "matching_rejection_codes": 0,
+      "unmeasured_rejections": []
+    },
+    "xgrammar_any_order": {
+      "generation_targets": 15,
+      "valid_completions": 2,
+      "invalid_outputs": 1,
+      "no_document": 0,
+      "unmeasured_generation": [
+        "T02",
+        "T05",
+        "T06",
+        "T08",
+        "T10",
+        "T11",
+        "T18",
+        "benchmark-control-03",
+        "benchmark-control-09",
+        "benchmark-control-13",
+        "benchmark-stress-12",
+        "benchmark-stress-26"
+      ],
+      "rejection_targets": 0,
+      "matching_rejection_codes": 0,
+      "unmeasured_rejections": []
+    }
+  },
+  "observed_matrix": {
+    "tasks": [
+      "D13",
+      "benchmark-control-04",
+      "benchmark-stress-35"
+    ],
+    "systems": [
+      "llguidance",
+      "ours_local_masks",
+      "plain",
+      "xgrammar",
+      "xgrammar_any_order"
+    ],
+    "missing_pairs": [],
+    "note": "Observed subset only; does not assert that all intended tasks were run"
+  },
+  "scorer_sha256": "6a850c0b463e076ffc71d73e51d3c8b098828da15388d2f1dbb777b8bfa671b4",
+  "validator_adapter_sha256": "38d1d81f5a7d2eaf8dd6fb7d9fd1b1eb772ac8b49dc5301d612c3b42decf0863",
+  "scope": "Selected development tasks; not representative coverage or warm serving performance",
+  "results": [
+    {
+      "id": "D13",
+      "system": "ours_local_masks",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 376,
+      "result": "error",
+      "failure_code": "HOLE_LIMIT_EXCEEDED",
+      "failure": null
+    },
+    {
+      "id": "D13",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 53,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D13",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 53,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D13",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 53,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "D13",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 512,
+      "result": "error",
+      "failure_code": null,
+      "failure": "TOKEN_LIMIT_EXCEEDED",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "benchmark-control-04",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 109,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "benchmark-control-04",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 19,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "benchmark-control-04",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 20,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "benchmark-control-04",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 19,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "benchmark-control-04",
+      "system": "llguidance",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 20,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "benchmark-stress-35",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 308,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "benchmark-stress-35",
+      "system": "plain",
+      "schema_valid": false,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 229,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "benchmark-stress-35",
+      "system": "xgrammar",
+      "schema_valid": false,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 168,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "benchmark-stress-35",
+      "system": "xgrammar_any_order",
+      "schema_valid": false,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 178,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "benchmark-stress-35",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "oneOf constraints are not supported. Enable 'coerce_one_of' option to approximate oneOf with anyOf"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+from benchmarking.grammar_headroom.manual_lmql_primitives import json_value, canonical_key
+sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+    # Handwritten haptic record control flow; no nested record macros.
+    P = PATTERNS
+    "{PREFIX}"
+    '{{"Metadata":{{"Version":2'
+    stack = [('tail',['Metadata','PatternList']),('patternlist',None),('literal',',"PatternList":'),('tail',['Version'])]
+    while stack:
+        state,data = stack.pop()
+        if state == 'literal':
+            "{data}"
+        elif state == 'tail':
+            seen = [canonical_key(key) for key in data]
+            while True:
+                "[OBJECT_END]" where REGEX(OBJECT_END,P['OBJECT_TAIL'])
+                if OBJECT_END == '}':
+                    break
+                "[KEY]" where REGEX(KEY,P['STRING']) and not KEY in seen
+                seen.append(KEY)
+                ':'
+                ANY = json_value(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+                '{ANY}'
+        elif state == 'patternlist':
+            "[["
+            stack.extend([('patternlist_tail',None),('pattern',None)])
+        elif state == 'patternlist_tail':
+            "[ARRAY_END]" where REGEX(ARRAY_END,P['ARRAY_TAIL'])
+            if ARRAY_END == ',':
+                stack.extend([('patternlist_tail',None),('pattern',None)])
+        elif state == 'pattern':
+            '{{"AbsoluteTime":[TIME],"Pattern":' where REGEX(TIME,P['NONNEGATIVE'])
+            stack.extend([('tail',['AbsoluteTime','Pattern']),('events',None)])
+        elif state == 'events':
+            "[["
+            stack.extend([('events_tail',1),('event',None)])
+        elif state == 'events_tail':
+            if data == 16:
+                "]"
+            else:
+                "[ARRAY_END]" where REGEX(ARRAY_END,P['ARRAY_TAIL'])
+                if ARRAY_END == ',':
+                    stack.extend([('events_tail',data+1),('event',None)])
+        elif state == 'event':
+            '{{"Type":[TYPE],"RelativeTime":[TIME]' where REGEX(TYPE,P['TYPE']) and REGEX(TIME,P['NONNEGATIVE'])
+            if TYPE == '"continuous"':
+                ',"Duration":[DURATION]' where REGEX(DURATION,P['DURATION'])
+            else:
+                "[OPTION]" where REGEX(OPTION,P['TRANSIENT_DURATION_OPTION'])
+            ',"Parameters":'
+            stack.extend([('event_finish',None),('parameters',TYPE)])
+        elif state == 'event_finish':
+            "[OPTION]" where REGEX(OPTION,P['INDEX_OPTION'])
+            if OPTION:
+                "[INDEX]" where REGEX(INDEX,P['INDEX'])
+            stack.append(('tail',['Type','RelativeTime','Duration','Parameters','Index']))
+        elif state == 'parameters':
+            '{{"Intensity":[INTENSITY],"Frequency":' where REGEX(INTENSITY,P['PERCENT'])
+            if data == '"continuous"':
+                "[FREQUENCY]" where REGEX(FREQUENCY,P['PERCENT'])
+                ',"Curve":'
+                stack.extend([('tail',['Intensity','Frequency','Curve']),('curve',None)])
+            else:
+                "[FREQUENCY]" where REGEX(FREQUENCY,P['TRANSIENT_FREQUENCY'])
+                "[OPTION]" where REGEX(OPTION,P['CURVE_OPTION'])
+                stack.append(('tail',['Intensity','Frequency','Curve']))
+                if OPTION:
+                    stack.append(('curve',None))
+        elif state == 'curve':
+            "[["
+            stack.extend([('curve_tail',1),('point',None)])
+        elif state == 'curve_tail':
+            if data == 16:
+                "]"
+            elif data < 4:
+                ","
+                stack.extend([('curve_tail',data+1),('point',None)])
+            else:
+                "[ARRAY_END]" where REGEX(ARRAY_END,P['ARRAY_TAIL'])
+                if ARRAY_END == ',':
+                    stack.extend([('curve_tail',data+1),('point',None)])
+        elif state == 'point':
+            '{{"Time":[TIME],"Intensity":[INTENSITY],"Frequency":[FREQUENCY]' where REGEX(TIME,P['NONNEGATIVE']) and REGEX(INTENSITY,P['PERCENT']) and REGEX(FREQUENCY,P['SIGNED_PERCENT'])
+            stack.append(('tail',['Time','Intensity','Frequency']))
+    return context.prompt[len(PREFIX):]

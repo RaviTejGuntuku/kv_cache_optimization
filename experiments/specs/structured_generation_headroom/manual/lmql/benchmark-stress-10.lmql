@@ -1,0 +1,30 @@
+import json
+from benchmarking.grammar_headroom.manual_lmql_primitives import json_object, object_tail
+from benchmarking.grammar_headroom.manual_lmql_case10 import module_record10, runtime_settings10, modules10, hub10, check10
+sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+    P = PATTERNS
+    "{PREFIX}"
+    '{{"modulesContent":{{"$edgeAgent":{{"properties.desired":{{"schemaVersion":[AGENT_VERSION],"runtime":{{"type":"docker","settings":' where REGEX(AGENT_VERSION,P['STRING'])
+    runtime = json_object(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{runtime}}}"
+    runtime_settings10(json.loads(runtime), ['modulesContent','$edgeAgent','properties.desired','runtime','settings'])
+    ',"systemModules":{{"edgeAgent":'
+    agent = module_record10('agent',context.prompt,model=context.interpreter.model,output_writer=context.interpreter.output_writer,max_len=context.interpreter.extra_kwargs['max_len'])
+    "{agent}"
+    ',"edgeHub":'
+    hub = module_record10('hub',context.prompt,model=context.interpreter.model,output_writer=context.interpreter.output_writer,max_len=context.interpreter.extra_kwargs['max_len'])
+    "{hub}}}"
+    ',"modules":'
+    modules = json_object(PREFIX=context.prompt,model=context.interpreter.model,output_writer=context.interpreter.output_writer,max_len=context.interpreter.extra_kwargs['max_len'])
+    "{modules}}}}},"
+    modules10(json.loads(modules), ['modulesContent','$edgeAgent','properties.desired','modules'])
+    '"$edgeHub":{{"properties.desired":{{"schemaVersion":[HUB_VERSION],"routes":' where REGEX(HUB_VERSION,P['STRING'])
+    routes = json_object(PREFIX=context.prompt,model=context.interpreter.model,output_writer=context.interpreter.output_writer,max_len=context.interpreter.extra_kwargs['max_len'])
+    "{routes}"
+    tail = object_tail(('schemaVersion','routes'),PREFIX=context.prompt,model=context.interpreter.model,output_writer=context.interpreter.output_writer,max_len=context.interpreter.extra_kwargs['max_len'])
+    "{tail}}}"
+    tail = object_tail(('$edgeAgent','$edgeHub'),PREFIX=context.prompt,model=context.interpreter.model,output_writer=context.interpreter.output_writer,max_len=context.interpreter.extra_kwargs['max_len'])
+    "{tail}}}"
+    result = context.prompt[len(PREFIX):]
+    check10(json.loads(result))
+    return result

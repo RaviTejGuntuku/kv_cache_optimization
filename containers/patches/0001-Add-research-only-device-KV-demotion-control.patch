@@ -1,0 +1,186 @@
+From 647d8414d29f100345d1a5b9cff36a12fac69e78 Mon Sep 17 00:00:00 2001
+From: KV Cache Research Build <kv-cache-build@localhost>
+Date: Mon, 28 Sep 2026 16:40:19 -0500
+Subject: [PATCH] Add research-only device KV demotion control
+
+---
+ python/sglang/srt/entrypoints/http_server.py  |  8 +++++
+ python/sglang/srt/managers/io_struct.py       | 12 +++++++
+ python/sglang/srt/managers/scheduler.py       | 34 +++++++++++++++++++
+ .../managers/tokenizer_communicator_mixin.py  | 20 +++++++++++
+ 4 files changed, 74 insertions(+)
+
+diff --git a/python/sglang/srt/entrypoints/http_server.py b/python/sglang/srt/entrypoints/http_server.py
+index aba143c83c..2771e97510 100644
+--- a/python/sglang/srt/entrypoints/http_server.py
++++ b/python/sglang/srt/entrypoints/http_server.py
+@@ -109,6 +109,7 @@ from sglang.srt.entrypoints.warmup import execute_warmups
+ from sglang.srt.environ import envs
+ from sglang.srt.function_call.function_call_parser import FunctionCallParser
+ from sglang.srt.managers.io_struct import (
++    ASAPEvictDeviceCacheReqOutput,
+     AbortReq,
+     AttachHiCacheStorageReqInput,
+     CheckWeightsReqInput,
+@@ -760,6 +761,13 @@ async def flush_cache(timeout: float = Query(0.0, ge=0.0)):
+     )
+ 
+ 
++@app.api_route("/asap_evict_device_cache", methods=["POST"])
++@auth_level(AuthLevel.ADMIN_OPTIONAL)
++async def asap_evict_device_cache(retain_device: bool = False, finalize_trace: bool = False) -> ASAPEvictDeviceCacheReqOutput:
++    """Research-only setup control for host-resident KV experiments."""
++    return await _global_state.tokenizer_manager.asap_evict_device_cache(retain_device=retain_device, finalize_trace=finalize_trace)
++
++
+ @app.post("/add_external_corpus")
+ @auth_level(AuthLevel.ADMIN_OPTIONAL)
+ async def add_external_corpus(request: Request):
+diff --git a/python/sglang/srt/managers/io_struct.py b/python/sglang/srt/managers/io_struct.py
+index f06b40c4ed..a1e221975d 100644
+--- a/python/sglang/srt/managers/io_struct.py
++++ b/python/sglang/srt/managers/io_struct.py
+@@ -1197,6 +1197,19 @@ class FlushCacheReqOutput(BaseReq):
+     message: str = ""
+ 
+ 
++@dataclass
++class ASAPEvictDeviceCacheReqInput(BaseReq):
++    retain_device: bool = False
++    finalize_trace: bool = False
++
++
++@dataclass
++class ASAPEvictDeviceCacheReqOutput(BaseReq):
++    success: bool
++    num_tokens_evicted: int = 0
++    message: str = ""
++
++
+ @dataclass
+ class AddExternalCorpusReqInput(BaseReq):
+     corpus_id: Optional[str] = None
+diff --git a/python/sglang/srt/managers/scheduler.py b/python/sglang/srt/managers/scheduler.py
+index 5297f070b0..c57f72dcde 100644
+--- a/python/sglang/srt/managers/scheduler.py
++++ b/python/sglang/srt/managers/scheduler.py
+@@ -81,6 +81,8 @@ from sglang.srt.layers.quantization.fp8_utils import initialize_fp8_gemm_config
+ from sglang.srt.lora.lora_overlap_loader import LoRAOverlapLoader
+ from sglang.srt.managers.hisparse_coordinator import HiSparseCoordinator
+ from sglang.srt.managers.io_struct import (
++    ASAPEvictDeviceCacheReqInput,
++    ASAPEvictDeviceCacheReqOutput,
+     AbortReq,
+     ActiveRanksOutput,
+     AddExternalCorpusReqInput,
+@@ -187,6 +189,7 @@ from sglang.srt.managers.scheduler_update_weights_mixin import (
+ from sglang.srt.managers.session_controller import SessionController
+ from sglang.srt.managers.utils import GenerationBatchResult, validate_input_length
+ from sglang.srt.mem_cache.cache_init_params import CacheInitParams
++from sglang.srt.mem_cache.base_prefix_cache import EvictParams
+ from sglang.srt.mem_cache.common import release_kv_cache
+ from sglang.srt.mem_cache.radix_cache import RadixCache
+ from sglang.srt.mem_cache.session_aware_cache import SessionAwareCache
+@@ -1261,6 +1264,7 @@ class Scheduler(
+                 (BatchTokenizedGenerateReqInput, self.handle_batch_generate_request),
+                 (BatchTokenizedEmbeddingReqInput, self.handle_batch_embedding_request),
+                 (FlushCacheReqInput, self.flush_cache_wrapped),
++                (ASAPEvictDeviceCacheReqInput, self.asap_evict_device_cache),
+                 (ClearHiCacheReqInput, self.clear_hicache_storage_wrapped),
+                 (AttachHiCacheStorageReqInput, self.attach_hicache_storage_wrapped),
+                 (DetachHiCacheStorageReqInput, self.detach_hicache_storage_wrapped),
+@@ -2990,6 +2994,40 @@ class Scheduler(
+         self._pending_flush = (recv_req, time.monotonic() + timeout_s)
+         return None
+ 
++    def asap_evict_device_cache(
++        self, recv_req: ASAPEvictDeviceCacheReqInput
++    ) -> ASAPEvictDeviceCacheReqOutput:
++        """Research control: retain host backing while evicting idle device KV."""
++        if not os.environ.get("SGLANG_ASAP_TRACE_PATH"):
++            return ASAPEvictDeviceCacheReqOutput(
++                success=False,
++                message="SGLANG_ASAP_TRACE_PATH is required.",
++            )
++        if not self.is_fully_idle():
++            return ASAPEvictDeviceCacheReqOutput(
++                success=False,
++                message="Device KV eviction requires an idle scheduler.",
++            )
++        if hasattr(self.tree_cache, "writing_check"):
++            self.tree_cache.writing_check(write_back=True)
++        if recv_req.retain_device:
++            if recv_req.finalize_trace:
++                get_asap_prefetch_trace().close()
++            return ASAPEvictDeviceCacheReqOutput(success=True)
++        evictable = int(self.tree_cache.evictable_size())
++        result = self.tree_cache.evict(EvictParams(num_tokens=evictable))
++        evicted = int(result.num_tokens_evicted)
++        remaining = int(self.tree_cache.evictable_size())
++        success = evicted == evictable and remaining == 0
++        return ASAPEvictDeviceCacheReqOutput(
++            success=success,
++            num_tokens_evicted=evicted,
++            message="" if success else (
++                f"Incomplete device eviction: requested={evictable} "
++                f"evicted={evicted} remaining={remaining}"
++            ),
++        )
++
+     def clear_hicache_storage_wrapped(self, recv_req: ClearHiCacheReqInput):
+         if self.enable_hierarchical_cache:
+             self.tree_cache.clear_storage_backend()
+diff --git a/python/sglang/srt/managers/tokenizer_communicator_mixin.py b/python/sglang/srt/managers/tokenizer_communicator_mixin.py
+index 8ec7ee4f67..10026e09a1 100644
+--- a/python/sglang/srt/managers/tokenizer_communicator_mixin.py
++++ b/python/sglang/srt/managers/tokenizer_communicator_mixin.py
+@@ -22,6 +22,8 @@ import fastapi
+ import zmq
+ 
+ from sglang.srt.managers.io_struct import (
++    ASAPEvictDeviceCacheReqInput,
++    ASAPEvictDeviceCacheReqOutput,
+     AddExternalCorpusReqInput,
+     AddExternalCorpusReqOutput,
+     AttachHiCacheStorageReqInput,
+@@ -210,6 +212,9 @@ class TokenizerCommunicatorMixin:
+         self.flush_cache_communicator = _Communicator(
+             self.send_to_scheduler, server_args.dp_size
+         )
++        self.asap_evict_device_cache_communicator = _Communicator(
++            self.send_to_scheduler, server_args.dp_size
++        )
+         self.add_external_corpus_communicator = _Communicator(
+             self.send_to_scheduler, server_args.dp_size
+         )
+@@ -306,6 +311,10 @@ class TokenizerCommunicatorMixin:
+                     SlowDownReqOutput,
+                     self.slow_down_communicator.handle_recv,
+                 ),
++                (
++                    ASAPEvictDeviceCacheReqOutput,
++                    self.asap_evict_device_cache_communicator.handle_recv,
++                ),
+                 (
+                     ClearHiCacheReqOutput,
+                     self.clear_hicache_storage_communicator.handle_recv,
+@@ -489,6 +498,17 @@ class TokenizerCommunicatorMixin:
+             await self.flush_cache_communicator(FlushCacheReqInput(timeout_s=timeout_s))
+         )[0]
+ 
++    async def asap_evict_device_cache(
++        self: TokenizerManager, retain_device: bool = False, finalize_trace: bool = False,
++    ) -> ASAPEvictDeviceCacheReqOutput:
++        """Evict idle device KV while retaining configured host backing stores."""
++        self.auto_create_handle_loop()
++        return (
++            await self.asap_evict_device_cache_communicator(
++                ASAPEvictDeviceCacheReqInput(retain_device=retain_device, finalize_trace=finalize_trace)
++            )
++        )[0]
++
+     async def clear_hicache_storage(self: TokenizerManager) -> ClearHiCacheReqOutput:
+         """Clear the hierarchical cache storage."""
+         self.auto_create_handle_loop()
+-- 
+2.50.1 (Apple Git-155)

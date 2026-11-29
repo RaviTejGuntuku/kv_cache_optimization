@@ -60,6 +60,31 @@ For multi-step tasks, state a brief plan:
 
 Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
 
+## 5. Work Incrementally
+
+**Validate the smallest useful slice before scaling up.**
+
+- Start with smoke tests that prove dependencies, paths, permissions, and hardware access.
+- Prefer short pilots that exercise the real measurement path before launching full experiments.
+- Increase scope one variable at a time: request count, model size, runtime, then system variants.
+- After each step, inspect concrete artifacts such as logs, summaries, metrics files, or exit codes.
+- Do not recommend a long run until the shorter run has shown the software stack and instrumentation work.
+
 ---
+
+## Canonical ASAP Vista result retrieval
+
+For ASAP prefetch runs on Vista, always use the repository helper rather than
+manual `rsync` or the older Headroom 1/2 helper:
+
+```bash
+bash scripts/pull_and_analyze_asap_prefetch_results.sh \
+  ravitejg \
+  /scratch/11504/ravitejg/asap_prefetch_results/<exact-run-directory>
+```
+
+It preserves the run basename under `experiments/results/`, verifies the raw
+checksums with `.venv-analysis/bin/python`, and generates local analysis.
+See `docs/asap_prefetch_vista_result_retrieval.md`.
 
 **These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.

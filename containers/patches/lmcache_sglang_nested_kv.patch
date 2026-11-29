@@ -1,0 +1,26 @@
+diff --git a/lmcache/v1/gpu_connector/utils.py b/lmcache/v1/gpu_connector/utils.py
+index ae73466..dd041bf 100644
+--- a/lmcache/v1/gpu_connector/utils.py
++++ b/lmcache/v1/gpu_connector/utils.py
+@@ -84,13 +84,16 @@ def permute_to_contiguous(tensor: torch.Tensor) -> torch.Tensor:
+ 
+ 
+ def permute_kv_caches_to_contiguous(
+-    kv_caches: List[torch.Tensor],
+-) -> List[torch.Tensor]:
+-    """Apply :func:`permute_to_contiguous` to each tensor in *kv_caches*.
++    kv_caches: torch.Tensor | List,
++):
++    """Apply :func:`permute_to_contiguous` recursively to tensor leaves.
+ 
+-    The returned list shares the same underlying storage as the input.
++    SGLang supplies ``[K layers, V layers]`` while vLLM supplies a flat list.
++    Every returned tensor shares storage with its input.
+     """
+-    return [permute_to_contiguous(t) for t in kv_caches]
++    if isinstance(kv_caches, torch.Tensor):
++        return permute_to_contiguous(kv_caches)
++    return [permute_kv_caches_to_contiguous(item) for item in kv_caches]
+ 
+ 
+ def assert_contiguous(tensor: torch.Tensor) -> None:

@@ -1,0 +1,58 @@
+usage: live_comparison.py [-h] --output OUTPUT [--tasks TASKS [TASKS ...]]
+                          [--systems SYSTEMS [SYSTEMS ...]]
+                          [--manifest MANIFEST]
+                          [--numeric-profile NUMERIC_PROFILE] [--reasoning]
+                          [--baseline-brevity] [--conformance-only]
+                          [--evidence-gate]
+                          [--prompt-style {prefix,concise,compact,legacy}]
+                          [--vocabulary VOCABULARY] [--max-tokens MAX_TOKENS]
+                          [--max-hole-tokens MAX_HOLE_TOKENS]
+                          [--max-output-bytes MAX_OUTPUT_BYTES]
+                          [--max-holes MAX_HOLES] [--max-context MAX_CONTEXT]
+                          [--repeats REPEATS] [--baseline-cache {off,shared}]
+                          [--mask-cache {off,shared}]
+                          [--conformance-context {full,local}]
+                          [--schema-cache {off,shared}] [--model MODEL]
+                          [--revision REVISION]
+
+Single-GPU correctness comparison on unchanged development tasks. This uses a
+transparent serial Transformers loop, not a serving throughput test. No
+retries, reference answers in prompts, or silent schema rewriting. Native-hole
+masks and unmasked holes are distinct experimental conditions.
+
+options:
+  -h, --help            show this help message and exit
+  --output OUTPUT
+  --tasks TASKS [TASKS ...]
+  --systems SYSTEMS [SYSTEMS ...]
+  --manifest MANIFEST
+  --numeric-profile NUMERIC_PROFILE
+                        Explicit numeric constructor limits:
+                        significant_digits, min_order, max_order
+  --reasoning
+  --baseline-brevity    Explicit baseline prompt ablation: request concise
+                        schema-conforming documents
+  --conformance-only    Separate policy: valid values without semantic-
+                        abstention tokens
+  --evidence-gate       Experimental separate evidence classification before
+                        VALUE/COUNT holes
+  --prompt-style {prefix,concise,compact,legacy}
+  --vocabulary VOCABULARY
+  --max-tokens MAX_TOKENS
+  --max-hole-tokens MAX_HOLE_TOKENS
+                        Per-hole cap; default 256, or 2048 with reasoning
+  --max-output-bytes MAX_OUTPUT_BYTES
+  --max-holes MAX_HOLES
+  --max-context MAX_CONTEXT
+  --repeats REPEATS     Independent sequential repetitions per task/system;
+                        not retries
+  --baseline-cache {off,shared}
+  --mask-cache {off,shared}
+  --conformance-context {full,local}
+                        local is an experimental prompt ablation, not
+                        semantic-equivalent context pruning
+  --schema-cache {off,shared}
+                        off measures compilation each request; shared reuses
+                        successful compilations
+  --model MODEL
+  --revision REVISION

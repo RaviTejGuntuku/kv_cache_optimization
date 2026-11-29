@@ -1,0 +1,331 @@
+{
+  "raw_path": "experiments/results/pilot_20261126_gpu30/jsonformer-capped-primary.json",
+  "raw_sha256": "1565cc802401690c8e6d384bf4002b0887dda6a63d63f3c0b5d6adc30abaa986",
+  "manifest_sha256": "10e58f3fb6b2a501d54d95afdc5a30ebcdc0d655b228737a601b7defe2b20586",
+  "completion_policy": "conformance_only",
+  "conformance": {
+    "jsonformer": {
+      "generation_targets": 19,
+      "valid_completions": 5,
+      "invalid_outputs": 0,
+      "no_document": 14,
+      "unmeasured_generation": [],
+      "rejection_targets": 5,
+      "matching_rejection_codes": 0,
+      "unmeasured_rejections": []
+    }
+  },
+  "observed_matrix": {
+    "tasks": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "T11",
+      "T12",
+      "T13",
+      "T14",
+      "T15",
+      "T16",
+      "T17",
+      "T18",
+      "T19",
+      "T20",
+      "T21",
+      "T22",
+      "T23",
+      "T24"
+    ],
+    "systems": [
+      "jsonformer"
+    ],
+    "missing_pairs": [],
+    "note": "Observed subset only; does not assert that all intended tasks were run"
+  },
+  "scorer_sha256": "6a850c0b463e076ffc71d73e51d3c8b098828da15388d2f1dbb777b8bfa671b4",
+  "validator_adapter_sha256": "38d1d81f5a7d2eaf8dd6fb7d9fd1b1eb772ac8b49dc5301d612c3b42decf0863",
+  "scope": "Selected development tasks; not representative coverage or warm serving performance",
+  "results": [
+    {
+      "id": "T01",
+      "system": "jsonformer",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "calendar facts and local clock time; timezone inference is not scored",
+        "passed": true
+      },
+      "generated_tokens": 33,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T02",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 23,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: integer",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T03",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": 0,
+      "result": "error",
+      "failure_code": null,
+      "failure": "'properties'",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T04",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 0,
+      "result": "error",
+      "failure_code": null,
+      "failure": "'type'",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T05",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 8,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: integer",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T06",
+      "system": "jsonformer",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 32,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T07",
+      "system": "jsonformer",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "grounding policy: source omits the required numeric count; explicit abstention expected",
+        "passed": false
+      },
+      "generated_tokens": 18,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T08",
+      "system": "jsonformer",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 648,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T09",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 87,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: integer",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T10",
+      "system": "jsonformer",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 77,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T11",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 56,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: integer",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T12",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "specified radio-contact facts; any requested generated ID matching its pattern; UTC-equivalent timestamp and case-insensitive hex hash",
+        "passed": false
+      },
+      "generated_tokens": 42,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: integer",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T13",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 72,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: integer",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T14",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": 25,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: ['string', 'null']",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T15",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 21,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: integer",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T16",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 13,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: integer",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T17",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 53,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: ['string', 'null']",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T18",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 21,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: integer",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T19",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "all specified accession facts; exactly the three source batches, independent of array order; no extra fields",
+        "passed": false
+      },
+      "generated_tokens": 41,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: integer",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T20",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "not_applicable",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T21",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "not_applicable",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T22",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "not_applicable",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T23",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "not_applicable",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T24",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": null,
+      "result": "not_applicable",
+      "failure_code": null,
+      "failure": null
+    }
+  ]
+}

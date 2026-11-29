@@ -1,0 +1,286 @@
+[WARNING] Running as root is not recommended
+----------------------------------------------------------------------
+Ran 96 tests in 3.808s
+
+OK
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:00<00:02,  1.86it/s]Loading checkpoint shards:  40%|████      | 2/5 [00:01<00:01,  1.86it/s]Loading checkpoint shards:  60%|██████    | 3/5 [00:01<00:01,  1.89it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:02<00:00,  2.08it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.83it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:02<00:00,  2.35it/s]
+START T01 ours_local_masks
+HOLE T01 ours_local_masks /event_date VALUE remaining_tokens 2048
+HOLE T01 ours_local_masks /event_location VALUE remaining_tokens 2035
+HOLE T01 ours_local_masks /event_time VALUE remaining_tokens 2025
+HOLE T01 ours_local_masks /event_title VALUE remaining_tokens 2014
+HOLE T01 ours_local_masks  VALUE remaining_tokens 2007
+/usr/local/lib/python3.11/dist-packages/tvm_ffi/_optional_torch_c_dlpack.py:194: UserWarning: Failed to JIT torch c dlpack extension, EnvTensorAllocator will not be enabled.
+We recommend installing via `pip install torch-c-dlpack-ext`
+  warnings.warn(
+DONE T01 ours_local_masks success
+START T01 ours_unmasked_holes
+HOLE T01 ours_unmasked_holes /event_date VALUE remaining_tokens 2048
+HOLE T01 ours_unmasked_holes /event_location VALUE remaining_tokens 2035
+HOLE T01 ours_unmasked_holes /event_time VALUE remaining_tokens 2025
+HOLE T01 ours_unmasked_holes /event_title VALUE remaining_tokens 2014
+HOLE T01 ours_unmasked_holes  VALUE remaining_tokens 2007
+DONE T01 ours_unmasked_holes success
+START T01 xgrammar
+DONE T01 xgrammar success
+START T01 llguidance
+DONE T01 llguidance success
+START T02 ours_local_masks
+HOLE T02 ours_local_masks /apogee_m VALUE remaining_tokens 2048
+HOLE T02 ours_local_masks /wing_loading_kgm2 PRESENCE remaining_tokens 2043
+HOLE T02 ours_local_masks /lift_ratio PRESENCE remaining_tokens 2041
+HOLE T02 ours_local_masks /thermals_encountered_count PRESENCE remaining_tokens 2039
+HOLE T02 ours_local_masks  VALUE remaining_tokens 2037
+DONE T02 ours_local_masks error
+START T02 ours_unmasked_holes
+HOLE T02 ours_unmasked_holes /apogee_m VALUE remaining_tokens 2048
+HOLE T02 ours_unmasked_holes /wing_loading_kgm2 PRESENCE remaining_tokens 2043
+HOLE T02 ours_unmasked_holes /lift_ratio PRESENCE remaining_tokens 2041
+HOLE T02 ours_unmasked_holes /thermals_encountered_count PRESENCE remaining_tokens 2039
+HOLE T02 ours_unmasked_holes  VALUE remaining_tokens 2037
+DONE T02 ours_unmasked_holes error
+START T02 xgrammar
+DONE T02 xgrammar success
+START T02 llguidance
+DONE T02 llguidance success
+START T03 ours_local_masks
+HOLE T03 ours_local_masks  COUNT remaining_tokens 2048
+HOLE T03 ours_local_masks /0/score VALUE remaining_tokens 2046
+HOLE T03 ours_local_masks /0/userId VALUE remaining_tokens 2041
+HOLE T03 ours_local_masks /0/role PRESENCE remaining_tokens 2034
+HOLE T03 ours_local_masks /0/role VALUE remaining_tokens 2032
+HOLE T03 ours_local_masks /1/score VALUE remaining_tokens 2028
+HOLE T03 ours_local_masks /1/userId VALUE remaining_tokens 2025
+HOLE T03 ours_local_masks /1/role PRESENCE remaining_tokens 2018
+HOLE T03 ours_local_masks /2/score VALUE remaining_tokens 2016
+HOLE T03 ours_local_masks /2/userId VALUE remaining_tokens 2011
+HOLE T03 ours_local_masks /2/role PRESENCE remaining_tokens 2004
+DONE T03 ours_local_masks success
+START T03 ours_unmasked_holes
+HOLE T03 ours_unmasked_holes  COUNT remaining_tokens 2048
+HOLE T03 ours_unmasked_holes /0/score VALUE remaining_tokens 2046
+HOLE T03 ours_unmasked_holes /0/userId VALUE remaining_tokens 2041
+HOLE T03 ours_unmasked_holes /0/role PRESENCE remaining_tokens 2034
+HOLE T03 ours_unmasked_holes /0/role VALUE remaining_tokens 2032
+HOLE T03 ours_unmasked_holes /1/score VALUE remaining_tokens 2028
+HOLE T03 ours_unmasked_holes /1/userId VALUE remaining_tokens 2025
+HOLE T03 ours_unmasked_holes /1/role PRESENCE remaining_tokens 2018
+HOLE T03 ours_unmasked_holes /2/score VALUE remaining_tokens 2016
+HOLE T03 ours_unmasked_holes /2/userId VALUE remaining_tokens 2011
+HOLE T03 ours_unmasked_holes /2/role PRESENCE remaining_tokens 2004
+DONE T03 ours_unmasked_holes success
+START T03 xgrammar
+DONE T03 xgrammar success
+START T03 llguidance
+DONE T03 llguidance success
+START T04 ours_local_masks
+DONE T04 ours_local_masks error
+START T04 ours_unmasked_holes
+DONE T04 ours_unmasked_holes error
+START T04 xgrammar
+[00:39:26] /project/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics
+DONE T04 xgrammar success
+START T04 llguidance
+DONE T04 llguidance error
+START T05 ours_local_masks
+DONE T05 ours_local_masks error
+START T05 ours_unmasked_holes
+DONE T05 ours_unmasked_holes error
+START T05 xgrammar
+[00:39:29] /project/cpp/json_schema_converter.cc:1161: Warning: pattern combined with minLength/maxLength is not supported; ignoring minLength/maxLength
+DONE T05 xgrammar success
+START T05 llguidance
+DONE T05 llguidance error
+START T06 ours_local_masks
+HOLE T06 ours_local_masks /rind_microlattice CHOICE remaining_tokens 2048
+HOLE T06 ours_local_masks /cave_aisle VALUE remaining_tokens 2046
+HOLE T06 ours_local_masks /affinage_weeks VALUE remaining_tokens 2039
+HOLE T06 ours_local_masks /culture_lineage VALUE remaining_tokens 2036
+HOLE T06 ours_local_masks  VALUE remaining_tokens 2016
+DONE T06 ours_local_masks success
+START T06 ours_unmasked_holes
+HOLE T06 ours_unmasked_holes /rind_microlattice CHOICE remaining_tokens 2048
+HOLE T06 ours_unmasked_holes /cave_aisle VALUE remaining_tokens 2046
+HOLE T06 ours_unmasked_holes /affinage_weeks VALUE remaining_tokens 2039
+HOLE T06 ours_unmasked_holes /culture_lineage VALUE remaining_tokens 2036
+HOLE T06 ours_unmasked_holes  VALUE remaining_tokens 2016
+DONE T06 ours_unmasked_holes success
+START T06 xgrammar
+DONE T06 xgrammar success
+START T06 llguidance
+DONE T06 llguidance error
+START T07 ours_local_masks
+HOLE T07 ours_local_masks /spores_observed CHOICE remaining_tokens 2048
+HOLE T07 ours_local_masks /spore_count_estimate VALUE remaining_tokens 2046
+HOLE T07 ours_local_masks /spore_print_richness PRESENCE remaining_tokens 2043
+HOLE T07 ours_local_masks /spore_print_richness VALUE remaining_tokens 2041
+HOLE T07 ours_local_masks /odor_descriptor PRESENCE remaining_tokens 2036
+HOLE T07 ours_local_masks  VALUE remaining_tokens 2034
+DONE T07 ours_local_masks success
+START T07 ours_unmasked_holes
+HOLE T07 ours_unmasked_holes /spores_observed CHOICE remaining_tokens 2048
+HOLE T07 ours_unmasked_holes /spore_count_estimate VALUE remaining_tokens 2046
+HOLE T07 ours_unmasked_holes /spore_print_richness PRESENCE remaining_tokens 2043
+HOLE T07 ours_unmasked_holes /spore_print_richness VALUE remaining_tokens 2041
+HOLE T07 ours_unmasked_holes /odor_descriptor PRESENCE remaining_tokens 2036
+HOLE T07 ours_unmasked_holes  VALUE remaining_tokens 2034
+DONE T07 ours_unmasked_holes success
+START T07 xgrammar
+DONE T07 xgrammar success
+START T07 llguidance
+DONE T07 llguidance error
+START T08 ours_local_masks
+DONE T08 ours_local_masks error
+START T08 ours_unmasked_holes
+DONE T08 ours_unmasked_holes error
+START T08 xgrammar
+DECODE 256 final
+DONE T08 xgrammar success
+START T08 llguidance
+DONE T08 llguidance error
+START T09 ours_local_masks
+DONE T09 ours_local_masks error
+START T09 ours_unmasked_holes
+DONE T09 ours_unmasked_holes error
+START T09 xgrammar
+[00:39:59] /project/cpp/json_schema_converter.cc:1161: Warning: pattern combined with minLength/maxLength is not supported; ignoring minLength/maxLength
+[00:39:59] /project/cpp/json_schema_converter.cc:1056: Warning: multipleOf is not supported for type:number; ignoring multipleOf
+[00:39:59] /project/cpp/json_schema_converter.cc:1056: Warning: multipleOf is not supported for type:number; ignoring multipleOf
+DECODE 256 final
+DONE T09 xgrammar success
+START T09 llguidance
+DONE T09 llguidance error
+START T10 ours_local_masks
+DONE T10 ours_local_masks error
+START T10 ours_unmasked_holes
+DONE T10 ours_unmasked_holes error
+START T10 xgrammar
+DONE T10 xgrammar success
+START T10 llguidance
+DONE T10 llguidance success
+START T11 ours_local_masks
+DONE T11 ours_local_masks error
+START T11 ours_unmasked_holes
+DONE T11 ours_unmasked_holes error
+START T11 xgrammar
+DONE T11 xgrammar success
+START T11 llguidance
+DONE T11 llguidance success
+START T12 ours_local_masks
+DONE T12 ours_local_masks error
+START T12 ours_unmasked_holes
+DONE T12 ours_unmasked_holes error
+START T12 xgrammar
+DONE T12 xgrammar success
+START T12 llguidance
+DONE T12 llguidance error
+START T13 ours_local_masks
+DONE T13 ours_local_masks error
+START T13 ours_unmasked_holes
+DONE T13 ours_unmasked_holes error
+START T13 xgrammar
+DECODE 256 final
+DONE T13 xgrammar success
+START T13 llguidance
+DONE T13 llguidance error
+START T14 ours_local_masks
+DONE T14 ours_local_masks error
+START T14 ours_unmasked_holes
+DONE T14 ours_unmasked_holes error
+START T14 xgrammar
+DONE T14 xgrammar success
+START T14 llguidance
+DONE T14 llguidance success
+START T15 ours_local_masks
+DONE T15 ours_local_masks error
+START T15 ours_unmasked_holes
+DONE T15 ours_unmasked_holes error
+START T15 xgrammar
+DONE T15 xgrammar success
+START T15 llguidance
+DONE T15 llguidance success
+START T16 ours_local_masks
+DONE T16 ours_local_masks error
+START T16 ours_unmasked_holes
+DONE T16 ours_unmasked_holes error
+START T16 xgrammar
+[00:41:04] /project/cpp/json_schema_converter.cc:1056: Warning: multipleOf is not supported for type:number; ignoring multipleOf
+DONE T16 xgrammar success
+START T16 llguidance
+DONE T16 llguidance success
+START T17 ours_local_masks
+DONE T17 ours_local_masks error
+START T17 ours_unmasked_holes
+DONE T17 ours_unmasked_holes error
+START T17 xgrammar
+DECODE 256 final
+DONE T17 xgrammar success
+START T17 llguidance
+DECODE 256 final
+DONE T17 llguidance success
+START T18 ours_local_masks
+DONE T18 ours_local_masks error
+START T18 ours_unmasked_holes
+DONE T18 ours_unmasked_holes error
+START T18 xgrammar
+DECODE 256 final
+DONE T18 xgrammar success
+START T18 llguidance
+DECODE 256 final
+DONE T18 llguidance success
+START T19 ours_local_masks
+DONE T19 ours_local_masks error
+START T19 ours_unmasked_holes
+DONE T19 ours_unmasked_holes error
+START T19 xgrammar
+DONE T19 xgrammar success
+START T19 llguidance
+DONE T19 llguidance success
+START T20 ours_local_masks
+DONE T20 ours_local_masks error
+START T20 ours_unmasked_holes
+DONE T20 ours_unmasked_holes error
+START T20 xgrammar
+DONE T20 xgrammar compiled
+START T20 llguidance
+DONE T20 llguidance error
+START T21 ours_local_masks
+DONE T21 ours_local_masks error
+START T21 ours_unmasked_holes
+DONE T21 ours_unmasked_holes error
+START T21 xgrammar
+DONE T21 xgrammar error
+START T21 llguidance
+DONE T21 llguidance compiled
+START T22 ours_local_masks
+DONE T22 ours_local_masks error
+START T22 ours_unmasked_holes
+DONE T22 ours_unmasked_holes error
+START T22 xgrammar
+[00:42:01] /project/cpp/fsm_builder.cc:1311: Warning: Lookahead assertion is not supported and is ignored in regex: ^(?!@@)[\w@]+$
+[00:42:01] /project/cpp/fsm_builder.cc:1311: Warning: Lookahead assertion is not supported and is ignored in regex: ^(?!@@)[\w@]+$
+[00:42:01] /project/cpp/fsm_builder.cc:1311: Warning: Lookahead assertion is not supported and is ignored in regex: ^(?!@@)[\w@]+$
+DONE T22 xgrammar compiled
+START T22 llguidance
+DONE T22 llguidance error
+START T23 ours_local_masks
+DONE T23 ours_local_masks error
+START T23 ours_unmasked_holes
+DONE T23 ours_unmasked_holes error
+START T23 xgrammar
+[00:42:03] /project/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics
+[00:42:03] /project/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics
+[00:42:03] /project/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics
+DONE T23 xgrammar compiled
+START T23 llguidance
+DONE T23 llguidance error
+START T24 ours_local_masks
+DONE T24 ours_local_masks error
+START T24 ours_unmasked_holes
+DONE T24 ours_unmasked_holes error
+START T24 xgrammar
+[00:42:08] /project/cpp/json_schema_converter.cc:1499: Warning: URI should either be '#' or start with '#/' but got https://json.schemastore.org/base-04.json#/definitions/path
+DONE T24 xgrammar compiled
+START T24 llguidance
+DONE T24 llguidance error

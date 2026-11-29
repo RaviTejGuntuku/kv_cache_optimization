@@ -1,0 +1,302 @@
+{
+  "run": "experiments/results/20261110T050252Z__structured_generation_headroom_pilot",
+  "scope": "Five non-warm LMQL pilot attempts only. Frozen release6d6de71a; Qwen3-8B BF16 SDPA, resident upstream Transformers backend with native chunksize16. No universal LMQL-headroom or latency inference.",
+  "gpu_used_for_this_analysis": false,
+  "runtime_or_manual_inputs_changed": false,
+  "primary_classification_unchanged": "All five remain incomplete/final_token_budget.",
+  "retention_bound_method": "Longest complete prefix of each proposed token-ID list whose decoded text prefixes the next model-input growth; final call uses captured partial output. Coincident forced text can only overestimate retained proposals, so the complement is a conservative lower bound on nonretained proposals. Sampled EOS is separated. Reencoded output includes inserted structure and is not an exact retained-generated-token count.",
+  "probes_are_diagnostic_only": "Closing a partial scalar/number and borrowing other required evaluator components checks whether the observed prefix can extend to a schema-valid document. Such counterfactuals are not model generation, output repair, retries, or rescoring.",
+  "rows": [
+    {
+      "task_id": "benchmark-stress-10",
+      "attempt_id": "79d9422a03cf5843d17836e6",
+      "raw_path": "experiments/results/20261110T050252Z__structured_generation_headroom_pilot/raw/79d9422a03cf5843d17836e6/final.json",
+      "raw_sha256": "1e4d8be84d50679d2a22a774794a8096b75073ad332358567ccfa1d90c03c266",
+      "primary_status": "incomplete",
+      "stop_reason": "final_token_budget",
+      "last_active_field": "modulesContent.$edgeAgent.properties.desired.schemaVersion (AGENT_VERSION string)",
+      "counts": {
+        "final_calls": 256,
+        "final_proposal_tokens": 4096,
+        "chunk_length_counts": {
+          "16": 256
+        },
+        "reasoning_tokens": 889,
+        "total_prefill_tokens": 1137395,
+        "final_prefill_tokens": 1135887,
+        "output_reencoded_tokens": 4096,
+        "retained_proposal_tokens_upper_bound": 4081,
+        "nonretained_proposal_tokens_lower_bound": 15,
+        "sampled_eos": 0,
+        "non_eos_discard_lower_bound": 15
+      },
+      "growth_region": {
+        "first_final_call_1based": 2,
+        "calls": 255,
+        "proposed_tokens": 4080,
+        "exact_full_proposal_append_transitions": 254,
+        "transitions": 254
+      },
+      "integrity": {
+        "all_next_input_texts_extend_previous": true,
+        "all_calls_preserve_reasoning_prefix": true,
+        "recorded_budget_matches_call_outputs": true
+      },
+      "timings_seconds": {
+        "T_setup": 1.1131439730525017,
+        "T_reason": 20.090697991894558,
+        "T_final": 357.35834354604594,
+        "T_request": 378.56471202801913
+      },
+      "partial_output_head": "{\"modulesContent\":{\"$edgeAgent\":{\"properties.desired\":{\"schemaVersion\":\":1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0",
+      "partial_output_tail": "0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:1.0:",
+      "classification": "LEGAL_UNBOUNDED_STRING_PREFIX; NO_OBSERVED_NATIVE_OVERACCEPT",
+      "first_wrong_committed_field": null,
+      "native_overaccept_evidence": null,
+      "decoded_active_string_length": 4081,
+      "completed_checks_reached": false,
+      "explanation": "The current scalar is an unrestricted string in the original schema. It never closes; it can be closed to a legal scalar value. No later field or completed component guard was reached. This trace does not prove all native constraints sound; it simply supplies no obvious overaccepting committed choice before its budget ended."
+    },
+    {
+      "task_id": "benchmark-stress-35",
+      "attempt_id": "17a840eecd6881fbe07b3d91",
+      "raw_path": "experiments/results/20261110T050252Z__structured_generation_headroom_pilot/raw/17a840eecd6881fbe07b3d91/final.json",
+      "raw_sha256": "e5c5878c365c776b0c88a95168ca82d95ba6afac37aa00e797adc8ca1c1c4b05",
+      "primary_status": "incomplete",
+      "stop_reason": "final_token_budget",
+      "last_active_field": "parameters.pii[0].json.schemaCriterion (third Iglu component)",
+      "counts": {
+        "final_calls": 257,
+        "final_proposal_tokens": 4096,
+        "chunk_length_counts": {
+          "16": 255,
+          "4": 1,
+          "12": 1
+        },
+        "reasoning_tokens": 574,
+        "total_prefill_tokens": 847859,
+        "final_prefill_tokens": 846977,
+        "output_reencoded_tokens": 3882,
+        "retained_proposal_tokens_upper_bound": 3862,
+        "nonretained_proposal_tokens_lower_bound": 234,
+        "sampled_eos": 1,
+        "non_eos_discard_lower_bound": 233
+      },
+      "growth_region": {
+        "first_final_call_1based": 19,
+        "calls": 239,
+        "proposed_tokens": 3820,
+        "exact_full_proposal_append_transitions": 238,
+        "transitions": 238
+      },
+      "integrity": {
+        "all_next_input_texts_extend_previous": true,
+        "all_calls_preserve_reasoning_prefix": true,
+        "recorded_budget_matches_call_outputs": true
+      },
+      "timings_seconds": {
+        "T_setup": 0.2229127660393715,
+        "T_reason": 12.428366400999948,
+        "T_final": 270.6616504229605,
+        "T_request": 283.313755517127
+      },
+      "partial_output_head": "{\"emitEvent\":true,\"enabled\":true,\"name\":\"pii_enrichment_config\",\"parameters\":{\"pii\":[{\"\":{\"field\":\"contexts\",\"jsonPath\":\"$..user.id\\\"}},{\\\"pojo\\\":{\\\"field\\\":\\\"user_id\\\"}}]}}}}\",\"schemaCriterion\":\"iglu:com.example/user/1-",
+      "partial_output_tail": "-1-0-0-1-0-0-1-0-0-1-0-0-1-0-0-1-0-0-1-0-0-1-0-0-1-0-0-1-0-0-1-0-0-1-0-0-1-0-0-1-0-0-1-0-0",
+      "classification": "OBSERVED_NATIVE_ENUM_OVERACCEPT_PLUS_LEGAL_CRITERION_PREFIX_LOOP",
+      "first_wrong_committed_field": "parameters.pii[0] branch key BRANCH is empty string, not pojo/json",
+      "completed_checks_reached": false,
+      "native_overaccept_evidence": {
+        "final_call_1based": 6,
+        "sampled_token": 3014,
+        "sampled_token_text": "\"\"",
+        "next_call_contains_committed_empty_branch": true,
+        "declared_pattern": "\"(pojo|json)\"",
+        "python_fullmatch": false,
+        "native_fullmatch": false,
+        "native_is_prefix": true,
+        "native_derivative": ""
+      },
+      "criterion": {
+        "slashes": 2,
+        "third_component_characters": 3821,
+        "counterfactual_legal_scalar_continuation": true
+      },
+      "explanation": "The first wrong committed value is the empty finite branch. The pinned native regex derivative admits it although fullmatch rejects it. Later repetition is genuine growth inside the unbounded third Iglu component, not repeated discarded retries. Case35 has no independent completed-value guard, and the document never returns."
+    },
+    {
+      "task_id": "benchmark-stress-38",
+      "attempt_id": "ae5a823fd258e6e745219cab",
+      "raw_path": "experiments/results/20261110T050252Z__structured_generation_headroom_pilot/raw/ae5a823fd258e6e745219cab/final.json",
+      "raw_sha256": "0a0a8f02d583ccd8329006a40a045a47298fcd6b6ad320b7ff10f15644c57a2a",
+      "primary_status": "incomplete",
+      "stop_reason": "final_token_budget",
+      "last_active_field": "basePath (BASE string)",
+      "counts": {
+        "final_calls": 256,
+        "final_proposal_tokens": 4096,
+        "chunk_length_counts": {
+          "16": 256
+        },
+        "reasoning_tokens": 948,
+        "total_prefill_tokens": 2634887,
+        "final_prefill_tokens": 2627599,
+        "output_reencoded_tokens": 4083,
+        "retained_proposal_tokens_upper_bound": 4081,
+        "nonretained_proposal_tokens_lower_bound": 15,
+        "sampled_eos": 0,
+        "non_eos_discard_lower_bound": 15
+      },
+      "growth_region": {
+        "first_final_call_1based": 3,
+        "calls": 254,
+        "proposed_tokens": 4064,
+        "exact_full_proposal_append_transitions": 253,
+        "transitions": 253
+      },
+      "integrity": {
+        "all_next_input_texts_extend_previous": true,
+        "all_calls_preserve_reasoning_prefix": true,
+        "recorded_budget_matches_call_outputs": true
+      },
+      "timings_seconds": {
+        "T_setup": 0.21708998992107809,
+        "T_reason": 20.789054970024154,
+        "T_final": 455.0761252420489,
+        "T_request": 476.0833341239486
+      },
+      "partial_output_head": "{\"basePath\":\"/project/path12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234",
+      "partial_output_tail": "901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678",
+      "classification": "LEGAL_UNBOUNDED_STRING_PREFIX; NO_OBSERVED_NATIVE_OVERACCEPT",
+      "first_wrong_committed_field": null,
+      "native_overaccept_evidence": null,
+      "decoded_active_string_length": 4091,
+      "completed_checks_reached": false,
+      "explanation": "The current scalar is an unrestricted string in the original schema. It never closes; it can be closed to a legal scalar value. No later field or completed component guard was reached. This trace does not prove all native constraints sound; it simply supplies no obvious overaccepting committed choice before its budget ended."
+    },
+    {
+      "task_id": "benchmark-stress-40",
+      "attempt_id": "15492537ea3873df4f726b27",
+      "raw_path": "experiments/results/20261110T050252Z__structured_generation_headroom_pilot/raw/15492537ea3873df4f726b27/final.json",
+      "raw_sha256": "71147ca89d899cb73673ab93292f898d7db99ca81c3ced21fcd3b411bd8fa89b",
+      "primary_status": "incomplete",
+      "stop_reason": "final_token_budget",
+      "last_active_field": "input.<generated unknown key> (integer DIGITS in native JSON syntax query)",
+      "counts": {
+        "final_calls": 257,
+        "final_proposal_tokens": 4096,
+        "chunk_length_counts": {
+          "1": 1,
+          "16": 255,
+          "15": 1
+        },
+        "reasoning_tokens": 793,
+        "total_prefill_tokens": 2146015,
+        "final_prefill_tokens": 2140477,
+        "output_reencoded_tokens": 4059,
+        "retained_proposal_tokens_upper_bound": 4055,
+        "nonretained_proposal_tokens_lower_bound": 41,
+        "sampled_eos": 1,
+        "non_eos_discard_lower_bound": 40
+      },
+      "growth_region": {
+        "first_final_call_1based": 7,
+        "calls": 251,
+        "proposed_tokens": 4015,
+        "exact_full_proposal_append_transitions": 250,
+        "transitions": 250
+      },
+      "integrity": {
+        "all_next_input_texts_extend_previous": true,
+        "all_calls_preserve_reasoning_prefix": true,
+        "recorded_budget_matches_call_outputs": true
+      },
+      "timings_seconds": {
+        "T_setup": 0.2551622281316668,
+        "T_reason": 18.02057799207978,
+        "T_final": 346.0576096170116,
+        "T_request": 364.334051318001
+      },
+      "partial_output_head": "{\"input\":{\"_type\\\":\\\"http\\\",\\\"address\\\":\\\"127.0.0.1\\\",\\\"endpoint\\\":\\\"/scan\\\",\\\"port\\\":8080,\\\"http_method\\\":\\\"POST\\\",\\\"stop_after\\\":0},\":111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "partial_output_tail": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "classification": "LEGAL_OPEN_OBJECT_KEY_AND_UNBOUNDED_NUMBER_PREFIX; NO_OBSERVED_NATIVE_OVERACCEPT",
+      "first_wrong_committed_field": null,
+      "native_overaccept_evidence": null,
+      "completed_checks_reached": false,
+      "generated_key": "_type\":\"http\",\"address\":\"127.0.0.1\",\"endpoint\":\"/scan\",\"port\":8080,\"http_method\":\"POST\",\"stop_after\":0},",
+      "integer_digits": 4016,
+      "counterfactual_prefix_extendability": {
+        "completed_input_with_other_required_components_from_evaluator_fixture_validates_original": true,
+        "not_a_repaired_or_rescored_attempt": true
+      },
+      "explanation": "The model put its intended HTTP object text into one legal, JSON-escaped unknown property name. That property is allowed by the open HTTP input alternative, and its value is an unbounded integer. The INPUT object never closes, so check40(input,...) never runs. This odd key is not itself a transport corruption or proven semantic violation; the current prefix can extend to a valid original-schema document."
+    },
+    {
+      "task_id": "benchmark-stress-44",
+      "attempt_id": "1af66ec0856ebb9a0a99c5b3",
+      "raw_path": "experiments/results/20261110T050252Z__structured_generation_headroom_pilot/raw/1af66ec0856ebb9a0a99c5b3/final.json",
+      "raw_sha256": "3317358003534e978bb3db8b5ddd2c42f035c3138ceb61d80a7bec5e77eb714c",
+      "primary_status": "incomplete",
+      "stop_reason": "final_token_budget",
+      "last_active_field": "areas[0] (integer DIGITS in native JSON syntax query)",
+      "counts": {
+        "final_calls": 257,
+        "final_proposal_tokens": 4096,
+        "chunk_length_counts": {
+          "1": 1,
+          "16": 255,
+          "15": 1
+        },
+        "reasoning_tokens": 1237,
+        "total_prefill_tokens": 2106712,
+        "final_prefill_tokens": 2101792,
+        "output_reencoded_tokens": 4083,
+        "retained_proposal_tokens_upper_bound": 4080,
+        "nonretained_proposal_tokens_lower_bound": 16,
+        "sampled_eos": 1,
+        "non_eos_discard_lower_bound": 15
+      },
+      "growth_region": {
+        "first_final_call_1based": 3,
+        "calls": 255,
+        "proposed_tokens": 4079,
+        "exact_full_proposal_append_transitions": 254,
+        "transitions": 254
+      },
+      "integrity": {
+        "all_next_input_texts_extend_previous": true,
+        "all_calls_preserve_reasoning_prefix": true,
+        "recorded_budget_matches_call_outputs": true
+      },
+      "timings_seconds": {
+        "T_setup": 0.23764511197805405,
+        "T_reason": 30.303123155841604,
+        "T_final": 342.1112807530444,
+        "T_request": 372.6531015250366
+      },
+      "partial_output_head": "{\"areas\":[605441057096999675501463812827472538718386625713661197841398414468289647010584080198010047129677228303964813324056669546120775692987279447587166825989752178740174879174296942043493740704078644539074189598545472",
+      "partial_output_tail": "632576272792708835732528443422196627390215119014056848643134443447978010847971569833207085",
+      "classification": "MANUAL_ENCODING_LATE_CHECK_GAP; NOT_A_NATIVE_CONSTRAINT_BUG",
+      "first_wrong_committed_field": "areas[0] numeric first character 6; original items require object",
+      "native_overaccept_evidence": null,
+      "completed_checks_reached": false,
+      "first_wrong_choice": {
+        "final_call_1based": 2,
+        "first_character": "6",
+        "original_required_item_type": "object",
+        "actual_item_type": "integer",
+        "integer_digits": 4080,
+        "oracle_item_errors": [
+          {
+            "keyword": "type",
+            "path": [
+              0
+            ]
+          }
+        ]
+      },
+      "explanation": "The handwritten json_array primitive deliberately accepts arbitrary JSON element types, including numbers. check44_areas enforces geometry/item assertions only after the entire array completes. Numeric areas[0] is already an irreversible semantic dead end against the original schema, but this is deferred semantic enforcement by the manual encoding, NOT native LMQL overacceptance of its syntax-only contract. It keeps extending the integer and never reaches the guard."
+    }
+  ],
+  "warm_case35": "Excluded from the five primary attempts; it has the same partial text as the non-warm case35 and is not an additional accuracy attempt.",
+  "summary": "Three traces show legal unbounded scalar/object-prefix growth (10,38,40); one shows a known native finite-enum follow/termination violation plus a long legal criterion prefix (35); one exposes a deliberate late completed-array check permitting a doomed numeric item (44). All show budget exhaustion; none justifies a general claim that every LMQL failure is a native bug or that LMQL has zero general headroom."
+}

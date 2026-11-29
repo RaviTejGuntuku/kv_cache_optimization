@@ -1,0 +1,506 @@
+diff --git a/implementation/compiler/dialect.ml b/implementation/compiler/dialect.ml
+index 15ffd523..c2bb9ae1 100644
+--- a/implementation/compiler/dialect.ml
++++ b/implementation/compiler/dialect.ml
+@@ -361,18 +361,10 @@ let rec adapt_draft4 ~integer_sensitive path = function
+              let at = path ^ "/" ^ escape key in
+              if key = "id" then (
+                match value with
+-               | `String identifier
+-                 when path = "#"
+-                      && ((String.length identifier > 8 && String.sub identifier 0 8 = "https://")
+-                          || (String.length identifier > 7 && String.sub identifier 0 7 = "http://"))
+-                      && not (String.contains identifier '#') ->
+-                   (* Local JSON Pointers still address this root resource.
+-                      Nonlocal references remain explicitly rejected by the
+-                      resolver; nested identifiers are not discarded. *)
+-                   None
+                | `String _ ->
+-                   fail Unsupported_dialect at
+-                     "Draft-04 nested, relative or fragment identifiers require scoped resolution"
++                   (* Resolution uses the original source before this adapter.
++                      Never relabel legacy id as a modern assertion. *)
++                   None
+                | _ -> fail Invalid_schema at "Identifier must be a string")
+              else if List.mem key incompatible then
+                fail Unsupported_dialect at
+diff --git a/implementation/compiler/resolve.ml b/implementation/compiler/resolve.ml
+index 01cb24ec..aa21aeff 100644
+--- a/implementation/compiler/resolve.ml
++++ b/implementation/compiler/resolve.ml
+@@ -4,244 +4,23 @@ open Schema_json
+ 
+ type applicator_context = Independent | Conjunction of int ref | Choice
+ 
+-type resolver = {
+-  target : string -> string -> string * Json.t;
+-  changes_resource : string -> (string * Json.t) list -> bool;
+-}
+-
+-(* Static resolver for document-local pointers and named anchors. It never
+-   fetches dependencies or unrolls recursion. Modern reference siblings are
+-   intersected; legacy siblings retain their dialect semantics. *)
++(* Resolve only bundled resources, preserving the source dialect's ID and
++   reference-sibling rules. The registry returns canonical source locations. *)
+ let make_resolver ~tuple_items ~draft7 ~draft4 root =
+-  if not draft4 then
+-    let resources = Static_resources.create ~legacy_ids:draft7 ~tuple_items:(tuple_items || draft7) root in
+-    { target = Static_resources.target resources; changes_resource = (fun _ _ -> false) }
+-  else
+-  let decode_fragment at reference =
+-    let hex = function
+-      | '0' .. '9' as c -> Char.code c - Char.code '0'
+-      | 'a' .. 'f' as c -> Char.code c - Char.code 'a' + 10
+-      | 'A' .. 'F' as c -> Char.code c - Char.code 'A' + 10
+-      | _ -> fail Invalid_schema at "Invalid percent escape in reference"
+-    in
+-    let decoded = Buffer.create (String.length reference) in
+-    let rec loop i =
+-      if i < String.length reference then
+-        if reference.[i] = '%' then (
+-          if i + 2 >= String.length reference then
+-            fail Invalid_schema at "Truncated percent escape in reference";
+-          Buffer.add_char decoded
+-            (Char.chr ((16 * hex reference.[i + 1]) + hex reference.[i + 2]));
+-          loop (i + 3))
+-        else (
+-          Buffer.add_char decoded reference.[i];
+-          loop (i + 1))
+-    in
+-    loop 0;
+-    let result = Buffer.contents decoded in
+-    ignore (chars at result);
+-    result
+-  in
+-  let anchors = Hashtbl.create 16 in
+-  let resource_boundaries = Hashtbl.create 16 in
+-  let valid_anchor name =
+-    let first = function 'a' .. 'z' | 'A' .. 'Z' | '_' -> true | _ -> false in
+-    let rest = function '0' .. '9' | '-' | '.' -> true | c -> first c in
+-    String.length name > 0 && first name.[0] && String.for_all rest name
+-  in
+-  let legacy_anchor path xs =
+-    if not draft7 then None
+-    else
+-      let identifier =
+-        match get "$id" xs with
+-        | None -> None
+-        | Some (`String value) -> Some value
+-        | _ -> fail Invalid_schema (path ^ "/$id") "Identifier must be a string"
+-      in
+-      if List.mem_assoc "$ref" xs then None
+-      else
+-        match identifier with
+-        | Some "#" -> None
+-        | Some id when String.length id > 0 && id.[0] = '#' ->
+-            let name = String.sub id 1 (String.length id - 1) in
+-            let letter = function
+-              | 'a' .. 'z' | 'A' .. 'Z' -> true
+-              | _ -> false
+-            in
+-            let rest = function
+-              | '0' .. '9' | '-' | '_' | ':' | '.' -> true
+-              | c -> letter c
+-            in
+-            if name <> "" && letter name.[0] && String.for_all rest name then
+-              Some name
+-            else
+-              fail Unsupported_dialect (path ^ "/$id")
+-                "Draft-07 nonempty identifier fragments outside plain-name \
+-                 syntax have undefined semantics"
+-        | Some id
+-          when String.contains id '#' && id.[String.length id - 1] <> '#' ->
+-            fail Unsupported_dialect (path ^ "/$id")
+-              "Draft-07 identifiers combining a resource URI and nonempty \
+-               fragment require an explicit compatibility rule"
+-        | None | Some _ -> None
++  let dialect =
++    if draft4 then Static_resources.Draft4
++    else if draft7 then Static_resources.Draft6_7
++    else Static_resources.Modern
+   in
+-  let changes_resource path xs =
+-    List.mem_assoc "$id" xs
+-    && legacy_anchor path xs = None
+-    && not (draft7 && List.mem_assoc "$ref" xs)
+-  in
+-  (* Index only schema-valued locations. Annotation/instance payloads cannot
+-     declare anchors, and a nested resource has its own anchor namespace. *)
+-  let rec index path schema =
+-    match schema with
+-    | `Assoc xs when path <> "#" && changes_resource path xs ->
+-        Hashtbl.replace resource_boundaries path ()
+-    | `Assoc xs when path = "#" || not (changes_resource path xs) ->
+-        let legacy = legacy_anchor path xs in
+-        (match
+-           if draft7 then Option.map (fun name -> `String name) legacy
+-           else if draft4 then None
+-           else get "$anchor" xs
+-         with
+-        | None -> ()
+-        | Some (`String name) when legacy <> None || valid_anchor name ->
+-            if Hashtbl.mem anchors name then
+-              fail Invalid_schema
+-                (path ^ if draft7 then "/$id" else "/$anchor")
+-                "Duplicate resource anchor";
+-            Hashtbl.add anchors name (path, schema)
+-        | _ -> fail Invalid_schema (path ^ "/$anchor") "Invalid anchor name");
+-        List.iter
+-          (fun (key, value) ->
+-            let at = path ^ "/" ^ escape key in
+-            if
+-              ((draft7 || draft4) && key = "definitions")
+-              || (not (draft7 || draft4))
+-                 && List.mem key [ "$defs"; "dependentSchemas" ]
+-              || List.mem key [ "properties"; "patternProperties" ]
+-            then
+-              List.iter
+-                (fun (name, child) -> index (at ^ "/" ^ escape name) child)
+-                (fields at value)
+-            else if (draft7 || draft4 || tuple_items) && key = "items"
+-                    && (match value with `List _ -> true | _ -> false) then
+-              List.iteri (fun i child -> index (at ^ "/" ^ string_of_int i) child)
+-                (to_list value)
+-            else if (draft7 || draft4 || tuple_items) && key = "additionalItems"
+-                    && (match get "items" xs with Some (`List _) -> true | _ -> false) then
+-              index at value
+-            else if List.mem key [ "allOf"; "anyOf"; "oneOf"; "prefixItems" ]
+-            then
+-              List.iteri
+-                (fun i child -> index (at ^ "/" ^ string_of_int i) child)
+-                (to_list value)
+-            else if
+-              List.mem key
+-                [
+-                  "items";
+-                  "additionalProperties";
+-                  "unevaluatedProperties";
+-                  "unevaluatedItems";
+-                  "contains";
+-                  "propertyNames";
+-                  "if";
+-                  "then";
+-                  "else";
+-                  "not";
+-                ]
+-            then index at value)
+-          xs
+-    | _ -> ()
+-  in
+-  index "#" root;
+-  let decode at token =
+-    let b = Buffer.create (String.length token) in
+-    let rec loop i =
+-      if i < String.length token then
+-        if token.[i] = '~' then (
+-          if
+-            i + 1 >= String.length token
+-            || not (List.mem token.[i + 1] [ '0'; '1' ])
+-          then fail Invalid_schema at "Invalid JSON Pointer escape";
+-          Buffer.add_char b (if token.[i + 1] = '0' then '~' else '/');
+-          loop (i + 2))
+-        else (
+-          Buffer.add_char b token.[i];
+-          loop (i + 1))
+-    in
+-    loop 0;
+-    Buffer.contents b
+-  in
+-  let resolve at reference =
+-    if reference = "" || reference = "#" then ("#", root)
+-    else if
+-      String.length reference > 1 && reference.[0] = '#' && reference.[1] <> '/'
+-    then
+-      if draft4 then
+-        fail Construction_unavailable at
+-          "Legacy fragment identifiers require the legacy resolver"
+-      else
+-        let name = String.sub reference 1 (String.length reference - 1) in
+-        match Hashtbl.find_opt anchors name with
+-        | Some schema -> schema
+-        | None -> fail Missing_dependency at "Local anchor target not found"
+-    else if String.length reference < 2 || String.sub reference 0 2 <> "#/" then
+-      fail Missing_dependency at
+-        "Nonlocal reference is not in the supported legacy dependency registry"
+-    else
+-      let pointer_path = ref "#" in
+-      let target =
+-        List.fold_left
+-          (fun node token ->
+-            let key = decode at token in
+-            pointer_path := !pointer_path ^ "/" ^ escape key;
+-            if Hashtbl.mem resource_boundaries !pointer_path then
+-              fail Construction_unavailable at
+-                "Pointer crosses a nested schema resource; scoped resolution \
+-                 pending";
+-            match node with
+-            | `Assoc xs -> (
+-                match get key xs with
+-                | Some v -> v
+-                | None ->
+-                    fail Missing_dependency at
+-                      "Local reference target not found")
+-            | `List xs -> (
+-                try
+-                  let i = int_of_string key in
+-                  if i < 0 || string_of_int i <> key then raise Not_found;
+-                  List.nth xs i
+-                with _ ->
+-                  fail Missing_dependency at
+-                    "Local reference array target not found")
+-            | _ -> fail Missing_dependency at "Local reference target not found")
+-          root
+-          (String.split_on_char '/'
+-             (String.sub reference 2 (String.length reference - 2)))
+-      in
+-      (!pointer_path, target)
+-  in
+-  {
+-    target =
+-      (fun path reference ->
+-        resolve path (decode_fragment (path ^ "/$ref") reference));
+-    changes_resource;
+-  }
++  Static_resources.create ~dialect ~tuple_items:(tuple_items || draft7 || draft4) root
+ 
+ let reference_graph ?(draft7 = false) ?(draft4 = false) ?(tuple_items = false) root =
+   let resolver = make_resolver ~tuple_items ~draft7 ~draft4 root in
+-  let check path = function
+-    | `Assoc fields when path <> "#" && resolver.changes_resource path fields ->
+-        fail Construction_unavailable path
+-          "Nested schema resources require the full resolver"
+-    | _ -> ()
+-  in
+-  Reference_graph.build ~tuple_items ~legacy:(draft4 || draft7) ~check
+-    ~resolve:resolver.target root
++  Reference_graph.build ~tuple_items ~legacy:(draft4 || draft7) ~check:(fun _ _ -> ())
++    ~resolve:(Static_resources.target resolver) root
+ 
+ let local_refs ?(draft7 = false) ?(draft4 = false) ?(tuple_items = false) root =
+   let resolver = make_resolver ~tuple_items ~draft7 ~draft4 root in
+-  let changes_resource = resolver.changes_resource in
+   (* A type assertion in every alternative separates this decision from
+      choices made after selecting that alternative. Number and integer overlap. *)
+   let separated_types xs keyword =
+@@ -276,9 +55,6 @@ let local_refs ?(draft7 = false) ?(draft4 = false) ?(tuple_items = false) root =
+   let rec walk path stack inside_app schema =
+     match schema with
+     | `Assoc xs -> (
+-        if path <> "#" && changes_resource path xs then
+-          fail Construction_unavailable path
+-            "Nested schema resources require the full resolver";
+         match get "$ref" xs with
+         | Some (`String reference) ->
+             (match get "$schema" xs with
+@@ -312,7 +88,7 @@ let local_refs ?(draft7 = false) ?(draft4 = false) ?(tuple_items = false) root =
+                           @ annotations)))
+                 xs
+             in
+-            let target, target_schema = resolver.target path reference in
++            let target, target_schema = Static_resources.target resolver path reference in
+             if List.mem target stack then
+               fail Construction_unavailable path "Recursive productivity constructor pending";
+             if has_assertion_siblings && not (draft4 || draft7) then (
+diff --git a/implementation/compiler/static_resources.ml b/implementation/compiler/static_resources.ml
+index 78edf93f..a30a852d 100644
+--- a/implementation/compiler/static_resources.ml
++++ b/implementation/compiler/static_resources.ml
+@@ -2,13 +2,14 @@ open Diagnostic
+ open Schema_json
+ 
+ type resource = { uri : Uri.t; location : string; schema : Json.t }
++type dialect = Modern | Draft4 | Draft6_7
+ type t = {
+   resources : (string, resource) Hashtbl.t;
+   anchors : ((string * string), string * Json.t) Hashtbl.t;
+   scopes : (string, resource) Hashtbl.t;
+   indexed : (string, unit) Hashtbl.t;
+   tuple_items : bool;
+-  legacy_ids : bool;
++  dialect : dialect;
+ }
+ 
+ let uri_key uri = Uri.to_string (Uri.with_fragment uri None)
+@@ -48,44 +49,47 @@ let add_resource registry resource =
+ let rec index registry inherited location schema =
+   if not (Hashtbl.mem registry.indexed location) then (
+     Hashtbl.add registry.indexed location ();
++    let legacy_ids = registry.dialect <> Modern in
++    let identifier_key = if registry.dialect = Draft4 then "id" else "$id" in
++    let identifier_path = location ^ "/" ^ identifier_key in
+     (match schema with
+-     | `Assoc fields -> (match get "$id" fields with
++     | `Assoc fields -> (match get identifier_key fields with
+          | None | Some (`String _) -> ()
+-         | _ -> fail Invalid_schema (location ^ "/$id") "Identifier must be a string")
++         | _ -> fail Invalid_schema identifier_path "Identifier must be a string")
+      | _ -> ());
+     let identifier_fields = match schema with
+-      | `Assoc fields when not (registry.legacy_ids && List.mem_assoc "$ref" fields) -> fields
++      | `Assoc fields when not (legacy_ids && List.mem_assoc "$ref" fields) -> fields
+       | _ -> [] in
+     let legacy_anchor = ref None in
+     let resource = match schema with
+-      | `Assoc _ -> (match get "$id" identifier_fields with
++      | `Assoc _ -> (match get identifier_key identifier_fields with
+           | None -> inherited
+           | Some (`String identifier) ->
+-              let uri = Uri.resolve "" inherited.uri (parse_uri (location ^ "/$id") identifier) in
++              let uri = Uri.resolve "" inherited.uri (parse_uri identifier_path identifier) in
+               (match Uri.fragment uri with
+-               | Some name when name <> "" && registry.legacy_ids ->
++               | Some name when name <> "" && legacy_ids ->
+                    if identifier.[0] <> '#' || not (valid_legacy_anchor name) then
+-                     fail Unsupported_dialect (location ^ "/$id")
++                     fail Unsupported_dialect identifier_path
+                        "Legacy identifier fragments require a plain-name local identifier";
+                    legacy_anchor := Some name;
+                    inherited
+                | Some name when name <> "" ->
+-                   fail Invalid_schema (location ^ "/$id") "Modern resource identifier has a nonempty fragment"
+-               | _ when registry.legacy_ids && identifier = "#" -> inherited
++                   fail Invalid_schema identifier_path "Modern resource identifier has a nonempty fragment"
++               | _ when legacy_ids && identifier = "#" -> inherited
+                | _ ->
+                    let resource = { uri = Uri.with_fragment uri None; location; schema } in
+                    add_resource registry resource;
+                    resource)
+-          | _ -> fail Invalid_schema (location ^ "/$id") "Identifier must be a string")
++          | _ -> fail Invalid_schema identifier_path "Identifier must be a string")
+       | _ -> inherited
+     in
+     Hashtbl.replace registry.scopes location resource;
+     match schema with
+     | `Assoc fields ->
+-        (match (if registry.legacy_ids then Option.map (fun name -> `String name) !legacy_anchor
++        (match (if legacy_ids then Option.map (fun name -> `String name) !legacy_anchor
+                 else get "$anchor" fields) with
+          | None -> ()
+-         | Some (`String name) when (if registry.legacy_ids then valid_legacy_anchor name else valid_anchor name) ->
++         | Some (`String name) when (if legacy_ids then valid_legacy_anchor name else valid_anchor name) ->
+              let key = uri_key resource.uri, name in
+              if Hashtbl.mem registry.anchors key then
+                fail Invalid_schema (location ^ "/$anchor") "Duplicate anchor in resource";
+@@ -94,7 +98,7 @@ let rec index registry inherited location schema =
+         List.iter (fun (key, value) ->
+             let at = location ^ "/" ^ escape key in
+             if List.mem key [ "definitions"; "properties"; "patternProperties" ]
+-               || (not registry.legacy_ids && List.mem key [ "$defs"; "dependentSchemas" ]) then
++               || (not legacy_ids && List.mem key [ "$defs"; "dependentSchemas" ]) then
+               List.iter (fun (name, child) -> index registry resource (at ^ "/" ^ escape name) child)
+                 (Schema_json.fields at value)
+             else if List.mem key [ "allOf"; "anyOf"; "oneOf"; "prefixItems" ]
+@@ -109,9 +113,9 @@ let rec index registry inherited location schema =
+               index registry resource at value) fields
+     | _ -> ())
+ 
+-let create ?(legacy_ids = false) ~tuple_items schema =
++let create ?(dialect = Modern) ~tuple_items schema =
+   let registry = { resources = Hashtbl.create 16; anchors = Hashtbl.create 16;
+-                   scopes = Hashtbl.create 32; indexed = Hashtbl.create 32; tuple_items; legacy_ids } in
++                   scopes = Hashtbl.create 32; indexed = Hashtbl.create 32; tuple_items; dialect } in
+   let root = { uri = Uri.empty; location = "#"; schema } in
+   add_resource registry root;
+   index registry root "#" schema;
+diff --git a/implementation/compiler/static_resources.mli b/implementation/compiler/static_resources.mli
+index d996980f..d1971ed3 100644
+--- a/implementation/compiler/static_resources.mli
++++ b/implementation/compiler/static_resources.mli
+@@ -1,5 +1,6 @@
+ type t
+-val create : ?legacy_ids:bool -> tuple_items:bool -> Json.t -> t
++type dialect = Modern | Draft4 | Draft6_7
++val create : ?dialect:dialect -> tuple_items:bool -> Json.t -> t
+ val target : t -> string -> string -> string * Json.t
+ (** Resolve against bundled resources and resource-scoped anchors. Legacy IDs
+     select Draft 6/7 plain-name fragments and ignored reference-sibling IDs.
+diff --git a/implementation/tests/test_draft4.py b/implementation/tests/test_draft4.py
+index 6616de3f..e6310d1d 100644
+--- a/implementation/tests/test_draft4.py
++++ b/implementation/tests/test_draft4.py
+@@ -34,7 +34,7 @@ class Draft4Compatibility(unittest.TestCase):
+         self.check_candidates(schema,['a','b','c',None])
+ 
+     def test_unsupported_semantics_are_not_reinterpreted(self):
+-        for fragment in [{'const':1},{'contains':{'type':'string'}},{'id':'nested'},
++        for fragment in [{'const':1},{'contains':{'type':'string'}},
+                          {'type':['integer','string']},
+                          {'dependencies':{'x':['y']}},{'$anchor':'x'}]:
+             self.assertEqual(self.compile({'$schema':DRAFT4,**fragment})['code'],'UNSUPPORTED_DIALECT',fragment)
+@@ -52,13 +52,14 @@ class Draft4Compatibility(unittest.TestCase):
+                 'type':'object','properties':{'name':{'$ref':'#/definitions/name'}},
+                 'required':['name'],'additionalProperties':False}
+         self.check_candidates(schema,[{'name':'a'},{'name':'b'},{'name':'c'},{},{'name':'a','extra':1}])
+-        # A nested identifier changes the resource of local pointers. Do not
+-        # silently bind its reference to the outer definitions/name.
++        # A legacy identifier adjacent to a reference is ignored.
+         nested=dict(schema,properties={'name':{'id':'https://example.org/inner.json',
+                                               '$ref':'#/definitions/name'}})
+-        self.assertEqual(self.compile(nested)['code'],'UNSUPPORTED_DIALECT')
+-        for identifier in ['#named','relative.json','https://example.org/root.json#named']:
+-            self.assertEqual(self.compile(dict(schema,id=identifier))['code'],'UNSUPPORTED_DIALECT')
++        self.check_candidates(nested,[{'name':'a'},{'name':'b'},{'name':'wrong'}])
++        for identifier in ['#named','relative.json']:
++            self.check_candidates(dict(schema,id=identifier),[{'name':'a'},{'name':'wrong'}])
++        self.assertEqual(self.compile(dict(schema,id='https://example.org/root.json#named'))['code'],
++                         'UNSUPPORTED_DIALECT')
+         self.assertEqual(self.compile(dict(schema,id=4))['code'],'INVALID_SCHEMA')
+ 
+     def test_original_geojson(self):
+diff --git a/implementation/tests/test_legacy_resources.py b/implementation/tests/test_legacy_resources.py
+index 2b18dc8c..9da3a4ff 100644
+--- a/implementation/tests/test_legacy_resources.py
++++ b/implementation/tests/test_legacy_resources.py
+@@ -1,12 +1,23 @@
+ """Original Draft 6/7 resources retain URI scope and reference-sibling rules."""
+ import unittest
+-from jsonschema import Draft6Validator, Draft7Validator
++from jsonschema import Draft4Validator, Draft6Validator, Draft7Validator
+ from implementation.tests import test_finite as finite
+ from implementation.probe_generation import probe
+ 
+-DIALECTS=[('http://json-schema.org/draft-06/schema#',Draft6Validator),
++DIALECTS=[('http://json-schema.org/draft-04/schema#',Draft4Validator),
++          ('http://json-schema.org/draft-06/schema#',Draft6Validator),
+           ('http://json-schema.org/draft-07/schema#',Draft7Validator)]
+ 
++def fixture_for_draft(schema,validator):
++    if validator is not Draft4Validator:return schema
++    def convert(value):
++        if isinstance(value,list):return [convert(v) for v in value]
++        if isinstance(value,dict):
++            return {('id' if k=='$id' else 'enum' if k=='const' else k):
++                    [v] if k=='const' else convert(v) for k,v in value.items()}
++        return value
++    return convert(schema)
++
+ class LegacyResources(unittest.TestCase):
+     setUp=finite.Pipeline.setUp
+     call=finite.Pipeline.call
+@@ -14,7 +25,7 @@ class LegacyResources(unittest.TestCase):
+ 
+     def check(self,fragment,candidates):
+         for dialect,validator in DIALECTS:
+-            schema={'$schema':dialect,**fragment}
++            schema=fixture_for_draft({'$schema':dialect,**fragment},validator)
+             validator.check_schema(schema)
+             result=self.compile(schema,128)
+             self.assertEqual(result['status'],'compiled',result)
+@@ -53,6 +64,7 @@ class LegacyResources(unittest.TestCase):
+                 'node':{'$id':'node.json','anyOf':[{'type':'null'},
+                     {'type':'object','properties':{'next':{'$ref':'#'}},
+                      'required':['next'],'additionalProperties':False}]}},'$ref':'node.json'}
++            schema=fixture_for_draft(schema,validator)
+             result=self.compile(schema,128)
+             self.assertEqual(result['status'],'compiled',result)
+             for answers,value in [([0],None),([1,0],{'next':None}),([1,1,0],{'next':{'next':None}})]:
+@@ -61,7 +73,8 @@ class LegacyResources(unittest.TestCase):
+                 self.assertTrue(validator(schema).is_valid(value))
+ 
+     def test_duplicate_and_missing_resources(self):
+-        for dialect,_ in DIALECTS:
++        for dialect,validator in DIALECTS:
+             duplicate={'$schema':dialect,'definitions':{'a':{'$id':'child'},'b':{'$id':'child'}},'type':'null'}
++            duplicate=fixture_for_draft(duplicate,validator)
+             self.assertEqual(self.compile(duplicate)['code'],'INVALID_SCHEMA')
+             self.assertEqual(self.compile({'$schema':dialect,'$ref':'missing.json'})['code'],'MISSING_DEPENDENCY')

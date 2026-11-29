@@ -1,0 +1,54 @@
+{
+  "url": "http://127.0.0.1:8773",
+  "schema": {
+    "type": "array",
+    "items": {
+      "type": "string"
+    },
+    "contains": {
+      "pattern": "^primary_"
+    },
+    "minItems": 2,
+    "maxItems": 2,
+    "minContains": 0,
+    "maxContains": 2
+  },
+  "trace": [
+    {
+      "role": "contains_count",
+      "restrictions": [
+        {
+          "matching_schema": {
+            "pattern": "^primary_"
+          },
+          "instruction": "Choose how many final items should satisfy the matching condition.",
+          "total_items": 2
+        }
+      ]
+    },
+    {
+      "status": "need_input",
+      "role": "contains_partition"
+    },
+    {
+      "status": "need_input",
+      "role": null
+    },
+    {
+      "status": "need_input",
+      "role": null
+    },
+    {
+      "status": "success",
+      "role": null
+    }
+  ],
+  "result": {
+    "status": "success",
+    "value": [
+      "primary_a",
+      "other"
+    ],
+    "output_bytes": 21
+  }
+}

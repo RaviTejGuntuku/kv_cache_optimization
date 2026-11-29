@@ -1,0 +1,4667 @@
+{
+  "scope": "CPU compilation only; no model generation, semantic quality, or runtime conformance claims",
+  "metadata": {
+    "scope": "CPU compilation only; no model generation, semantic quality, or runtime conformance claims",
+    "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+    "source_commit": "e182797627d9c130a9968cff1a2108de6bb1bc06",
+    "source_sha256": {
+      "implementation/compiler/schema_json.ml": "18f1bd9bfad5037fb06c3ea15b0ecc332f909338e020fca812f646e1b03b6fd9",
+      "implementation/compiler/finite_capacity.ml": "9e81a35f4f5c380b0887c7a47d39f8d3caad736466ef990e30e1f98e4efb6434",
+      "implementation/compiler/compile.ml": "eb728d233bee504cd3bfaa297bf090787fee19ba599eacb6025fb7fd7146f39f",
+      "implementation/compiler/draft4_integer_policy.ml": "f3b9e28d7b72c97f2001a00bfaad341f979f18316ca449a1ed6c307b53c0c122",
+      "implementation/compiler/object_counts.ml": "156be1a7c63a2da05d36ac1ff0e886442c2c636ce7695397914af88b6f154b77",
+      "implementation/compiler/numeric_language.ml": "a268360302cefd48d25cdc25c37e8bba36bf52e79c34ca8316307adddb5e233d",
+      "implementation/compiler/numeric_profile_language.ml": "879933f10470b7f3281fb66146843c1492b5c3ec79b64b708171f922fa7cc4c0",
+      "implementation/compiler/reference_graph.ml": "86bbed52527779b1ae0e614d300b6fdd76a0be8989a7632c4bc677a15fa2c4e4",
+      "implementation/compiler/validate.ml": "660fb571ec8f47adba62bcf06c00f8cf37bd813ace40bc0d36a9f0b93a859a1d",
+      "implementation/compiler/numeric_profile.ml": "1f0bd930a4fbda814adb80e448c1b0993f34dffd795c9a9a59d550fff0f55aca",
+      "implementation/compiler/lower.ml": "0aa891b1053fdcbea3e13fb16d947b93904bb7a3c0f34dcc3f361f3ba2ccd670",
+      "implementation/compiler/diagnostic.ml": "73fcf866c189eb517f249fee087d6509106aa48761706490624d08bbf65c35c9",
+      "implementation/compiler/distinct_costs.ml": "7372aac2cdc468e63b675346b87392687cc2de838bbf60b3f88ccd582ee260f4",
+      "implementation/compiler/canonical_string.ml": "4dab5b6228aa08e2986d2fb822657478f8b1031e9883e62801d62c329f255b71",
+      "implementation/compiler/schema.ml": "c9e29fbe6c59c2a251d1ab348eec5711f2f224d19db48cccd9050eac29c3decd",
+      "implementation/compiler/json.ml": "d521c7dc9108500ecf46945d745755371ccd91125fa4d5dcec5199497c1a9521",
+      "implementation/compiler/dictionary_counts.ml": "aca07911b85b9cad797b0545e46c164c1c5b13137b63ff8d70ccad730bf3d715",
+      "implementation/compiler/emit.ml": "bef81d7081063444e7ef0f6366d476c12f2c66b8d1b7c9ba00471dfd5602dfc7",
+      "implementation/compiler/finite_conditional_groups.ml": "e59c3fb877df3ca8997ef32fb76b23dc9578e87a9fbaea843bbdac2d33f1823a",
+      "implementation/compiler/intersection.ml": "e35441abfdf5a6bf28913fdee478cbda6b4b6b085fed446eeffa2955e669d233",
+      "implementation/compiler/unicode_scalar.ml": "4c041b68de4d11da92c686f04711ea5c137f7c32bb16e957abf3e175298bcfbc",
+      "implementation/compiler/static_evaluation.ml": "29bef3f9a9269967e244196fea65ffe088f02a418ddbdd8052f7f6cd07ac2186",
+      "implementation/compiler/object_alternatives.ml": "892e001c9740219d40765886be29c3f2edb6338a1aafea91d48458a7d13f0470",
+      "implementation/compiler/finite_literal.ml": "4b8154f761c687ae1307e17bab72ca6fc88d85810911aa9eee26c14c4cfeb2eb",
+      "implementation/compiler/resolve.ml": "e51208ee5ca37b13b0e49bdb7e48022d09470d206f8ecc4308f8d37ae89a34be",
+      "implementation/compiler/plan.ml": "846dcd2306a743e1990384ba322add15f834a1c7eea0f5e334a0f09fcd3abbc0",
+      "implementation/compiler/numeric_constraints.ml": "ee282503ef88a35ef402ea772ca934fad6a8a5f0581faf26b93330bdd5aad9d1",
+      "implementation/compiler/canonical_plan.ml": "4b2123eb07743ff4d183287c1d439115d10a0ac4db8852ac729b41db0919ca9a",
+      "implementation/compiler/composition_policy.ml": "21e4d2a66139822abe0b324072effe29409e61b977b9a26f1cbd8ced6deb72b0",
+      "implementation/compiler/static_resources.ml": "407366618084eb5e2b60830b9d1945136afab35f4f0e8a5a07eee6ad30d9f501",
+      "implementation/compiler/decimal.ml": "bd1415eb3de1bd446300d07a05e69289232cc13f9af60f52471121498f60097b",
+      "implementation/compiler/independent_conditionals.ml": "441fc6b3138d5aed0f2703568472a75db1986ce80610046bf2fb15630dea31c2",
+      "implementation/compiler/regular_language.ml": "e5363066530c9999ed382a375b46d25327fd3ba531d3361fda7a6cea82c0f123",
+      "implementation/compiler/normalize.ml": "015c7f80abd9f28e07d9faa66372a12bdfe2370e127f698a79d552d118242be6",
+      "implementation/compiler/recursive_compile.ml": "3c877cfb5e25557ccdfc888f2d4f4a6350d39416417a7b818ad5c024bc8a44ae",
+      "implementation/compiler/literal_value.ml": "c79816965212cb10c6b3c6dc0a5ff90ab54f7cf46bdef7c4b910b76ce6e213b5",
+      "implementation/compiler/dialect.ml": "f9bc086ce2fb3e9a22f8b3a9510cfb41e011dc282ac93dc8cc5e519555266e27"
+    },
+    "manifest_sha256": {
+      "experiments/specs/expanded_comparison/tasks.json": "13e7926e2d4b77a06004843ffcee780dc8a1948db6e76058e81f9797a3a78beb",
+      "docs/benchmark_contract_tasks/tasks.json": "10e58f3fb6b2a501d54d95afdc5a30ebcdc0d655b228737a601b7defe2b20586"
+    },
+    "compilation_timeout": null,
+    "profiles": {
+      "expanded72": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "contract24_numeric": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      }
+    }
+  },
+  "rows": [
+    {
+      "suite": "expanded72",
+      "id": "D13",
+      "benchmark": "JSONSchemaBench-test",
+      "upstream_id": "Github_trivial/o64859",
+      "target": "valid_task_completion",
+      "schema_sha256": "6c04c958e5d48b7491688823363ddd3b3a74b50c1f18685437c6decaff02266f",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 2.844395041000098,
+      "exit_code": 0,
+      "stdout_sha256": "1fa9a19040a7b89de59fdd2bba854b20655d8a748e003b90968785dce5f2eaff",
+      "stdout_bytes": 260122,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/D13.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/D13.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "benchmark-control-04",
+      "benchmark": "original_headroom44",
+      "upstream_id": null,
+      "target": "valid_task_completion",
+      "schema_sha256": "6c42e763287ec916f1a6fcc597ed9fdba02c7a19a84bccbba90612458fb9988c",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.9772310410044156,
+      "exit_code": 0,
+      "stdout_sha256": "f872e1ef9e7ebdb1f208ddd28a0951cb4734b219d1d6bdf1333b93dea6a750d9",
+      "stdout_bytes": 145614,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-control-04.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-control-04.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "benchmark-stress-35",
+      "benchmark": "original_headroom44",
+      "upstream_id": null,
+      "target": "valid_task_completion",
+      "schema_sha256": "c41f4b767f055b042218ca9d658f440c52bdee020708c7a81925dc9590bec291",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.7656275000190362,
+      "exit_code": 0,
+      "stdout_sha256": "cb6132a5732c48d0a6cdd5b108af49ab216bcb942d81ab3f8aae5a798a67d3bf",
+      "stdout_bytes": 343850,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-stress-35.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-stress-35.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "benchmark-control-13",
+      "benchmark": "original_headroom44",
+      "upstream_id": null,
+      "target": "valid_task_completion",
+      "schema_sha256": "b869b3782bf475bb9d5b43469c817452103ed3a5ad4ac6434ff6d2d125c00383",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.9867325000232086,
+      "exit_code": 0,
+      "stdout_sha256": "6d991379dd2d03f32e8976362f4de1d22a3676705cd2049c3f1980eb0fb6629e",
+      "stdout_bytes": 145472,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-control-13.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-control-13.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "benchmark-stress-12",
+      "benchmark": "original_headroom44",
+      "upstream_id": null,
+      "target": "valid_task_completion",
+      "schema_sha256": "5f47506fc34e634a3b14d446db55973554272e35b39dc54dfbd93904c8987059",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.2395363329560496,
+      "exit_code": 0,
+      "stdout_sha256": "651b424c2c9caf638244e9e8c149678e428d9a45d036ca4fae56e046dfa94ccf",
+      "stdout_bytes": 208374,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-stress-12.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-stress-12.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "benchmark-control-03",
+      "benchmark": "original_headroom44",
+      "upstream_id": null,
+      "target": "valid_task_completion",
+      "schema_sha256": "a55d8897b7efbe43f882b789bc697d61cb2b9bb3c5d11e90cc8e94d3445894a5",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.5448881249758415,
+      "exit_code": 0,
+      "stdout_sha256": "c64ebd9d7431a86fae47191fb8d090becec0ed5d5a9944f9a7e85453d677a99e",
+      "stdout_bytes": 48952,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-control-03.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-control-03.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "benchmark-control-09",
+      "benchmark": "original_headroom44",
+      "upstream_id": null,
+      "target": "valid_task_completion",
+      "schema_sha256": "388250124a8086a2f2907c3538de53af6c97c3bf5a005b3690590ea9095fdf12",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.5027675830060616,
+      "exit_code": 0,
+      "stdout_sha256": "10cab5cf12ea241f777d97c5d35ed961126cb41b7d3e35d474707f00f5eab7b9",
+      "stdout_bytes": 54536,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-control-09.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-control-09.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "benchmark-stress-26",
+      "benchmark": "original_headroom44",
+      "upstream_id": null,
+      "target": "valid_task_completion",
+      "schema_sha256": "663100b2b56367fed663e4c9333831f9a576844598cc60abe67ff70336230aa5",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 1.072169249993749,
+      "exit_code": 0,
+      "stdout_sha256": "9882186a46623df06c1584d5494b9118f419687ebff8b34c4a5a4984222fcc5d",
+      "stdout_bytes": 537489,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-stress-26.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-stress-26.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "T02",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-005",
+      "target": "valid_task_completion",
+      "schema_sha256": "bea5ae6e6ef26c291970609179c5123a017c120d92d6971d8df24de8adb4aa8d",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.9756920000072569,
+      "exit_code": 0,
+      "stdout_sha256": "bab128b405e22e258cca2054eb8fda5a55f217f43067e08cfc0b81ef9e8d6784",
+      "stdout_bytes": 161191,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/T02.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/T02.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "T05",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-032",
+      "target": "valid_task_completion",
+      "schema_sha256": "265ce299bade334b8d87934f06fdd640c9d151b94d462091736be4bb4f9fcd54",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.8269711660104804,
+      "exit_code": 0,
+      "stdout_sha256": "572b0f00b42793f3e3a8471110874d7b0dc45d2f8f100fedf668a54603f1b6f0",
+      "stdout_bytes": 299632,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/T05.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/T05.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "T06",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-255",
+      "target": "valid_task_completion",
+      "schema_sha256": "438442f4809f7e190753f93a149a70077b4a89639df7a13ad36eaa9f86183573",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.8233795830165036,
+      "exit_code": 0,
+      "stdout_sha256": "044a44f6e26553eb6c74e85103bcce8f0b2cd5b22266f311a769c27dac9d43f8",
+      "stdout_bytes": 146574,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/T06.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/T06.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "T08",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-401",
+      "target": "valid_task_completion",
+      "schema_sha256": "c066030b65ba4d818b6f5c37c858ca0188eacdd8820e055eb4c500a31bf9f0a8",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 1.572914500022307,
+      "exit_code": 0,
+      "stdout_sha256": "17ecf29400b797ac55cb5d3b187799fb666e9ce0bdb12c5687066ef47cc62c58",
+      "stdout_bytes": 899472,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/T08.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/T08.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "T10",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-113",
+      "target": "valid_task_completion",
+      "schema_sha256": "74863de3ea09b70993d818ba2ea1700707fabc725c2846f221ea4d2d5dab2647",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.7601611670106649,
+      "exit_code": 0,
+      "stdout_sha256": "94d670eec8b9b537a283691cc6f426c5445992cc2c7af5344b691ee6aacc6c97",
+      "stdout_bytes": 211614,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/T10.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/T10.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "T11",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-132",
+      "target": "valid_task_completion",
+      "schema_sha256": "093d986ee19f04a6d7da3047219880a1368f8a14e063680232e4d4b224c9dbf5",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 1.347112541028764,
+      "exit_code": 0,
+      "stdout_sha256": "06426a21d9b25aa53d743c9b19e1d9ab59d2442e0fd533428bfb679b9c4bbf40",
+      "stdout_bytes": 382706,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/T11.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/T11.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "T18",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-487",
+      "target": "valid_task_completion",
+      "schema_sha256": "1950a3c3b0945fa13102a96761e31c2ce24baffff6aafe0cfe11f199dd69f63a",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 11.406776000047103,
+      "exit_code": 0,
+      "stdout_sha256": "0dbf462f578377f9f73b27f6ed5a31390a51999f33005d0e393101dcd02ff55c",
+      "stdout_bytes": 1576122,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/T18.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/T18.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "T01",
+      "benchmark": "benchson",
+      "upstream_id": "generate_calendar_event_ede388c2",
+      "target": "valid_task_completion",
+      "schema_sha256": "3b22a05a13f97defa0c4d0effddae786818a8dac94aa0817fca308722d36981f",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.39787358400644735,
+      "exit_code": 0,
+      "stdout_sha256": "ad4e46ad38b53a054fb32b578a0f4f1e170df934e7f81b938b6ca031e3bcc659",
+      "stdout_bytes": 49381,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/T01.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/T01.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "T03",
+      "benchmark": "benchson",
+      "upstream_id": "o12087",
+      "target": "valid_task_completion",
+      "schema_sha256": "b21c8d5c46474d93e87910b7f735fb2b18d9337802b9754fc0047f6de6ed1568",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.3964854999794625,
+      "exit_code": 0,
+      "stdout_sha256": "7591f98238b5b6e54bcbb078614d6e4da3d6497b50c878c4b76efc779e2696cb",
+      "stdout_bytes": 49151,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/T03.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/T03.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "T07",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-323",
+      "target": "valid_task_completion",
+      "schema_sha256": "e2b9f691b2500c185cc54534a55db623eda17f75ee730ef8cc18bf0a4ec6f51a",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.9670730839716271,
+      "exit_code": 0,
+      "stdout_sha256": "855380de0d4fb23468b419163a6f956134b8fff274d28211fc77e3917a0e8a74",
+      "stdout_bytes": 146062,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/T07.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/T07.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "T09",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-478",
+      "target": "valid_task_completion",
+      "schema_sha256": "4ca17e9ae50a9b07295cf37038202dad29025b9bdd058057f2f21ffecf25fdb9",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.5538596670376137,
+      "exit_code": 0,
+      "stdout_sha256": "47a3107f1fe75bb2a3a8861ba96f2b9b72357c51c86b18a3266627aa930139cd",
+      "stdout_bytes": 304192,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/T09.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/T09.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "T12",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-415",
+      "target": "valid_task_completion",
+      "schema_sha256": "beaf3fd159201be18123df7811c98d21c41876eb6e109a3073105de538f47474",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.2845963750150986,
+      "exit_code": 0,
+      "stdout_sha256": "a1a5c6363fc0470d1f4e3eb2953f88a0e2e1ec95a5877b0b35491e2bc1aaf90b",
+      "stdout_bytes": 132777,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/T12.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/T12.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "T13",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-419",
+      "target": "valid_task_completion",
+      "schema_sha256": "4dfde23b85be863fde8beb2d65aca7b585e10e00d52f0e34b83a24ad1def2cfd",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.7075142089743167,
+      "exit_code": 0,
+      "stdout_sha256": "945fbbb2f143a2d43705edd20e7964b7750f7d9572a1f1c0ddce22a0e6f5c7f1",
+      "stdout_bytes": 442889,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/T13.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/T13.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "T14",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-468",
+      "target": "valid_task_completion",
+      "schema_sha256": "0093d1f3aae875395b4aece72fa68f921305aff6cbccada3e6ae6bc54a578bbc",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.49804170802235603,
+      "exit_code": 0,
+      "stdout_sha256": "102fe4699f8f2471bf100dda15c1dbbce3cac1fffbf78767400f73f165ff5f91",
+      "stdout_bytes": 196887,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/T14.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/T14.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "T15",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-479",
+      "target": "valid_task_completion",
+      "schema_sha256": "bbdc4406a3677a80f4b244df31d3d91bd49c15a7e47c99d284a523639b1dedcb",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.2422840420040302,
+      "exit_code": 0,
+      "stdout_sha256": "a7e3d6372078c258b0ba977d486355c233d89f88790400b2e2a3bcaa48fae7f4",
+      "stdout_bytes": 90722,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/T15.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/T15.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "T16",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-481",
+      "target": "valid_task_completion",
+      "schema_sha256": "6168db9acd7967f35cef0c45815677c82da4c90691f90d664d12880656ee1ed3",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 1.0840485420194454,
+      "exit_code": 0,
+      "stdout_sha256": "9c912f663405f717302f4ac4b439c549faef3f32cf6026749d9d61c97fac52c1",
+      "stdout_bytes": 288067,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/T16.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/T16.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "T17",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-484",
+      "target": "valid_task_completion",
+      "schema_sha256": "5728ab8b00d18d2e00b5b717dd445784f82195c9ac9d96576f069e2c31598521",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.34019941702717915,
+      "exit_code": 0,
+      "stdout_sha256": "70f7c8079acfc5fa05fb7fee6c1b04d9d752151c77166ae0a59f5986f6c6b6ec",
+      "stdout_bytes": 212146,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/T17.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/T17.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "T19",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-205",
+      "target": "valid_task_completion",
+      "schema_sha256": "0e7875b1d7ba5f705fbf1f78e440b892079bb0fd35c4127c6f34047cd2b7a45c",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.8183600829797797,
+      "exit_code": 0,
+      "stdout_sha256": "46460d89b901d3d48642b27b84eea9f0faf38fd8bb6b9c3c8dfbd01afe273ab8",
+      "stdout_bytes": 259943,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/T19.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/T19.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "T20",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-476",
+      "target": "valid_task_completion",
+      "schema_sha256": "a10ef1fbf1b76cdd55ae4ef6ca87eb404a8e9a33d88b0803a0770332847e311e",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "error",
+        "code": "UNSUPPORTED_COMBINATION",
+        "path": "#/properties/hives",
+        "message": "Unique item domains containing arrays are outside the initial policy"
+      },
+      "compiled": false,
+      "seconds": 0.010296416003257036,
+      "exit_code": 1,
+      "stdout_sha256": "3bc0f15b84b53f4c285e1940d8b18a28325d547ae8da4c0abe26d37bc928ff28",
+      "stdout_bytes": 161,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/T20.schema.json",
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "rejected",
+        "prior_result": {
+          "status": "error",
+          "code": "UNSUPPORTED_COMBINATION",
+          "path": "#/properties/hives",
+          "message": "Unique item domains containing arrays are outside the initial policy"
+        },
+        "transition": "rejected -> rejected"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/T20.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "benchmark-stress-29",
+      "benchmark": "original_headroom44",
+      "upstream_id": "o76577",
+      "target": "valid_task_completion",
+      "schema_sha256": "fc3a1dbf818369e236ce96015f31cc4c01b73f8b69c48f6cfc734ccec0be615c",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.6518112919875421,
+      "exit_code": 0,
+      "stdout_sha256": "05ff3dd951a830ad1746c6d6cb219111ac9493fdfd972c56d9ff6aecd7947936",
+      "stdout_bytes": 349609,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-stress-29.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-stress-29.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "benchmark-stress-31",
+      "benchmark": "original_headroom44",
+      "upstream_id": "o40454",
+      "target": "valid_task_completion",
+      "schema_sha256": "e1c71fa9f7a2acf5e4d926cb4e0b966751b6583c3653adfd46d58d729b51b797",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "error",
+        "code": "UNSUPPORTED_COMBINATION",
+        "path": "#/properties/data/items",
+        "message": "oneOf branches lack a proved type, required-tag or closed-key partition"
+      },
+      "compiled": false,
+      "seconds": 0.040284625021740794,
+      "exit_code": 1,
+      "stdout_sha256": "0170b3e42c2ccf1c8d4ab605a1b94e0636cb0acd2cce8f430444e9491e03b033",
+      "stdout_bytes": 169,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-stress-31.schema.json",
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "rejected",
+        "prior_result": {
+          "status": "error",
+          "code": "UNSUPPORTED_COMBINATION",
+          "path": "#/properties/data/items",
+          "message": "oneOf branches lack a proved type, required-tag or closed-key partition"
+        },
+        "transition": "rejected -> rejected"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-stress-31.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "benchmark-stress-40",
+      "benchmark": "original_headroom44",
+      "upstream_id": "NVIDIA-AI-Blueprints_vulnerability-analysis_config.schema.json",
+      "target": "valid_task_completion",
+      "schema_sha256": "148102f5ef97b567058c89c0e73b7255f4e4efd6c1a9be4f207157eb28994e6a",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "error",
+        "code": "UNSUPPORTED_COMBINATION",
+        "path": "#/properties/input/oneOf/0/properties/message/properties/image/properties/sbom_info",
+        "message": "oneOf branches lack a proved type, required-tag or closed-key partition"
+      },
+      "compiled": false,
+      "seconds": 0.5551144999917597,
+      "exit_code": 1,
+      "stdout_sha256": "1a58153425c94eb65e47e385e74363b0bf209953ffbc57fe08aeca234022cfb5",
+      "stdout_bytes": 229,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-stress-40.schema.json",
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "rejected",
+        "prior_result": {
+          "status": "error",
+          "code": "UNSUPPORTED_COMBINATION",
+          "path": "#/properties/input/oneOf/0/properties/message/properties/image/properties/sbom_info",
+          "message": "oneOf branches lack a proved type, required-tag or closed-key partition"
+        },
+        "transition": "rejected -> rejected"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-stress-40.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "benchmark-control-06",
+      "benchmark": "original_headroom44",
+      "upstream_id": "calculate_area_fc59ddf9",
+      "target": "valid_task_completion",
+      "schema_sha256": "175d3a6a028e67fb2149c65da9062c1f45f8f3ee52ec33c5f18a5492d4484d5c",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.856112374982331,
+      "exit_code": 0,
+      "stdout_sha256": "94bb88c8cb109227c7eb72b4c3539c3e4c90ed5146d8dc60f10a99078455a2e8",
+      "stdout_bytes": 145791,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-control-06.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-control-06.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "benchmark-control-07",
+      "benchmark": "original_headroom44",
+      "upstream_id": "calculate_area_fbf02501",
+      "target": "valid_task_completion",
+      "schema_sha256": "0b1e53eeffd2dec1fbcf4a2f9c1569f18898811814e1f5b17e000d9a4356aa5e",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.8626636659610085,
+      "exit_code": 0,
+      "stdout_sha256": "90c5b7f5177f659a715fbc0fd4262a6ee080fa7dc06cfb1a4506bfe71cacf946",
+      "stdout_bytes": 145506,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-control-07.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-control-07.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "benchmark-control-08",
+      "benchmark": "original_headroom44",
+      "upstream_id": "search_news_eceea94e",
+      "target": "valid_task_completion",
+      "schema_sha256": "5b7147347d974865c15751510f249b699ff74ca93a8168e6a285e082a40d1693",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.5395462500164285,
+      "exit_code": 0,
+      "stdout_sha256": "e9895a2f855109f8c314a82eb3aa590ccc90259fad79b91fe56a7477355d3212",
+      "stdout_bytes": 49525,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-control-08.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-control-08.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "benchmark-control-18",
+      "benchmark": "original_headroom44",
+      "upstream_id": "lintnet-modules_k8s_main_config_schema.json",
+      "target": "valid_task_completion",
+      "schema_sha256": "682e8b38e64b901ca9fc065f69a907b710abe48c512899e96065919981c7ebd0",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.010274457978084683,
+      "exit_code": 0,
+      "stdout_sha256": "b738882c28f06707e6127e68ded56635d3a5eb02bd98e0f9740b7d77037d3148",
+      "stdout_bytes": 1254,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-control-18.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-control-18.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "benchmark-control-20",
+      "benchmark": "original_headroom44",
+      "upstream_id": "mrmxf_opentsg-node_noiseschema.json",
+      "target": "valid_task_completion",
+      "schema_sha256": "b2868f5d777d10c7a132c5cb73d7f67f41517904a811507ee22eca0060d1e604",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.9159957499941811,
+      "exit_code": 0,
+      "stdout_sha256": "2bd75f25c63b895710943edc4670f38c94ef867973ebf411b29900ea88e1585f",
+      "stdout_bytes": 109829,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-control-20.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-control-20.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "S01",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-255",
+      "target": "valid_task_completion",
+      "schema_sha256": "438442f4809f7e190753f93a149a70077b4a89639df7a13ad36eaa9f86183573",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.8764307500096038,
+      "exit_code": 0,
+      "stdout_sha256": "044a44f6e26553eb6c74e85103bcce8f0b2cd5b22266f311a769c27dac9d43f8",
+      "stdout_bytes": 146574,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/S01.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/S01.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "S02",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-257",
+      "target": "valid_task_completion",
+      "schema_sha256": "975022910444faf94449059c4b90880ebaa5cfa8e95d144a06552f76b84ae776",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.869082834047731,
+      "exit_code": 0,
+      "stdout_sha256": "057d69c1271d550a1a11bec9fd499f2c36f42d4bf2ec35ce67dcf8c1a99a4a81",
+      "stdout_bytes": 145975,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/S02.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/S02.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "S03",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-258",
+      "target": "valid_task_completion",
+      "schema_sha256": "9424b3628269f5c188f902d3a96ce63a587b4498364dccaa522bf8b44f0411e8",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.9216893329867162,
+      "exit_code": 0,
+      "stdout_sha256": "7427d3277884bc1c039671b7a2234efd4fa80a132227db98cc0a981f401b1bf0",
+      "stdout_bytes": 147058,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/S03.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/S03.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "S04",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-319",
+      "target": "valid_task_completion",
+      "schema_sha256": "7938978ed53ab5e0e87b14ab706f78d9bee32b4674179711140c6f9fdd92f7f3",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.8737806249991991,
+      "exit_code": 0,
+      "stdout_sha256": "74d6610d48721f2c46fbb4ceaa8a01764bea645d9ac4c6a9e00cebe1fbfb71a8",
+      "stdout_bytes": 147240,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/S04.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/S04.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "S05",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-323",
+      "target": "valid_task_completion",
+      "schema_sha256": "e2b9f691b2500c185cc54534a55db623eda17f75ee730ef8cc18bf0a4ec6f51a",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 1.030116333044134,
+      "exit_code": 0,
+      "stdout_sha256": "855380de0d4fb23468b419163a6f956134b8fff274d28211fc77e3917a0e8a74",
+      "stdout_bytes": 146062,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/S05.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/S05.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "S06",
+      "benchmark": "authored_contract_stress",
+      "upstream_id": null,
+      "target": "valid_task_completion",
+      "schema_sha256": "9184253be73cee66f9efbe0baa25a65fe73e924de885a0d49c31818fa2a4532c",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.010677291022147983,
+      "exit_code": 0,
+      "stdout_sha256": "fe001200871022c79db550a5711bb7e646a8c6b72156c28da017bf6702eacd48",
+      "stdout_bytes": 716,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/S06.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/S06.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "S07",
+      "benchmark": "authored_contract_stress",
+      "upstream_id": null,
+      "target": "valid_task_completion",
+      "schema_sha256": "4ef5bcd4b1c85260a36a137604e1f6d3cd7202cadd443ad9b3e8eb9c7bd0c92b",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.040659042017068714,
+      "exit_code": 0,
+      "stdout_sha256": "17a04fe482a7e719fb7064840849472cfaa5ca628fa7e5e82c58359b97e64c9a",
+      "stdout_bytes": 783,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/S07.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/S07.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "S08",
+      "benchmark": "authored_contract_stress",
+      "upstream_id": null,
+      "target": "valid_task_completion",
+      "schema_sha256": "edcd200874452e4df8f10f9a814bb6575981816b2cd5f35bca2f715a6b24beba",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.011327790969517082,
+      "exit_code": 0,
+      "stdout_sha256": "21e1a40d7f77a790ba330febe96af822284e537a9d94e35a9887c97eefb89979",
+      "stdout_bytes": 722,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/S08.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/S08.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "S09",
+      "benchmark": "authored_contract_stress",
+      "upstream_id": null,
+      "target": "valid_task_completion",
+      "schema_sha256": "54d70cdb422ec6fca730e6e1b78f0cc00da97e05598c7b08ed1c5ae3404fe902",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.01025158300762996,
+      "exit_code": 0,
+      "stdout_sha256": "36c5a855dde54efd383d2fe938e9d6098a682fffea9e7d42a2ba4815f7c7792e",
+      "stdout_bytes": 4884,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/S09.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/S09.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "S10",
+      "benchmark": "authored_contract_stress",
+      "upstream_id": null,
+      "target": "valid_task_completion",
+      "schema_sha256": "68d665ad57502a9c1b1851d84ab4be97380cb6774f43b1c63f1379761f9251ec",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.009546499990392476,
+      "exit_code": 0,
+      "stdout_sha256": "bb34f6ba30439bbdef0e73fee3f56a65ad0a6ae45b5536b71af8556c7aeb22b2",
+      "stdout_bytes": 1180,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/S10.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/S10.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "S11",
+      "benchmark": "authored_contract_stress",
+      "upstream_id": null,
+      "target": "valid_task_completion",
+      "schema_sha256": "67ecb40743ab801600f3e2ffbcbcd6f7170c8ff902cca3532646e3079569a567",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.007151750032790005,
+      "exit_code": 0,
+      "stdout_sha256": "bf3c3b1cc9a8a184648239ee504e3aa5254fff4fc9d62fc423589701fbd8e5e3",
+      "stdout_bytes": 5826,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/S11.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/S11.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "S12",
+      "benchmark": "authored_contract_stress",
+      "upstream_id": null,
+      "target": "valid_task_completion",
+      "schema_sha256": "137bf8c1c8dc11da795f945630f77d9811631b6340c6a90034dce619438b48ae",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.005497541977092624,
+      "exit_code": 0,
+      "stdout_sha256": "f5fdda00e4bb8960510a96105049c59834aeb74cb7fc47a6b76fced9b0da80b7",
+      "stdout_bytes": 553,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/S12.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/S12.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "S13",
+      "benchmark": "authored_contract_stress",
+      "upstream_id": null,
+      "target": "valid_task_completion",
+      "schema_sha256": "1fa639bb942737ca46907d605996a47917260c891d354de402918b27694ed0f3",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.07159512501675636,
+      "exit_code": 0,
+      "stdout_sha256": "3990b7a39cbd82bcf6f6f02527ad95c5149eda01887b5146387fb85ab5a1aa50",
+      "stdout_bytes": 4651,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/S13.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/S13.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "S14",
+      "benchmark": "authored_contract_stress",
+      "upstream_id": null,
+      "target": "valid_task_completion",
+      "schema_sha256": "56f7a5f9fcb622f0cbce818eca41c77b8a73d625748b5b34fba5c6fb7980ed57",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.010730249981861562,
+      "exit_code": 0,
+      "stdout_sha256": "909667cd88247a3bd2a26e754254c82065a8b94f25a3d330a80fd0edfd8a8f29",
+      "stdout_bytes": 591,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/S14.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/S14.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "N01",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-032",
+      "target": "valid_task_completion",
+      "schema_sha256": "265ce299bade334b8d87934f06fdd640c9d151b94d462091736be4bb4f9fcd54",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.9197947910288349,
+      "exit_code": 0,
+      "stdout_sha256": "572b0f00b42793f3e3a8471110874d7b0dc45d2f8f100fedf668a54603f1b6f0",
+      "stdout_bytes": 299632,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/N01.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/N01.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "N02",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-032",
+      "target": "valid_task_completion",
+      "schema_sha256": "265ce299bade334b8d87934f06fdd640c9d151b94d462091736be4bb4f9fcd54",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.8734004169818945,
+      "exit_code": 0,
+      "stdout_sha256": "572b0f00b42793f3e3a8471110874d7b0dc45d2f8f100fedf668a54603f1b6f0",
+      "stdout_bytes": 299632,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/N02.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/N02.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "B-kb_899_Normalized",
+      "benchmark": "benchson",
+      "upstream_id": "kb_899_Normalized",
+      "target": "valid_task_completion",
+      "schema_sha256": "d9ad90ce1f09f55f973cc0fe8a7b37a6dbf1c161601302df701497ecddd85148",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.8865469999727793,
+      "exit_code": 0,
+      "stdout_sha256": "9aaa2e981f8c0522d87567a179fa6fe4ec0fc6f4d3e9d42e9b39b7dc18896047",
+      "stdout_bytes": 160528,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_899_Normalized.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_899_Normalized.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "B-kb_97_Normalized",
+      "benchmark": "benchson",
+      "upstream_id": "kb_97_Normalized",
+      "target": "valid_task_completion",
+      "schema_sha256": "4e0eeb895f7eeaad355c1faa823bfa35b172c77d1bb4f7305ae97ec697c86522",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.7411897500278428,
+      "exit_code": 0,
+      "stdout_sha256": "163d728a44b05480de25985212c45b07fb42d4e565b39ac9bf11558c337d966e",
+      "stdout_bytes": 112258,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_97_Normalized.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_97_Normalized.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "B-kb_95_Normalized",
+      "benchmark": "benchson",
+      "upstream_id": "kb_95_Normalized",
+      "target": "valid_task_completion",
+      "schema_sha256": "b7054c7ed3eb25b73d0c2dc80254da016f1bab0304737f337612e0049b2ba513",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.5553845410468057,
+      "exit_code": 0,
+      "stdout_sha256": "8f2e21fe9806d6f7cfb8b24ca4bd78755d4dbdf17999e7307f236daa6aff775c",
+      "stdout_bytes": 111874,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_95_Normalized.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_95_Normalized.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "B-kb_859_Normalized",
+      "benchmark": "benchson",
+      "upstream_id": "kb_859_Normalized",
+      "target": "valid_task_completion",
+      "schema_sha256": "bb84521220d25d75ef17b7b35a563d39a7aca282a674578bc95385e311bc4123",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.4987622090266086,
+      "exit_code": 0,
+      "stdout_sha256": "9d13ca960736dfbe94aa2fbd924239575661124feb8e1aed8b9443c2d6d554b8",
+      "stdout_bytes": 108453,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_859_Normalized.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_859_Normalized.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "B-kb_159_Normalized",
+      "benchmark": "benchson",
+      "upstream_id": "kb_159_Normalized",
+      "target": "valid_task_completion",
+      "schema_sha256": "4f4d8e7c8d0c928e0fa301a25d3be8d07c883b5d69a4d84518207034b0097dd2",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.5052056660060771,
+      "exit_code": 0,
+      "stdout_sha256": "39b03fc96db4318ab7cbec2de3612ba33bdc831208cff82a47daafb94a79c579",
+      "stdout_bytes": 104144,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_159_Normalized.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_159_Normalized.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "B-kb_1028_Normalized",
+      "benchmark": "benchson",
+      "upstream_id": "kb_1028_Normalized",
+      "target": "valid_task_completion",
+      "schema_sha256": "96118efc8bf343a8204ddc242ccf197791652412796a0ec02bb534dbf0f90bab",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.5522840420017019,
+      "exit_code": 0,
+      "stdout_sha256": "5c3cf55b8b749c337793613399f68ae22e766834c4fcf36703e8ada5d90a7aa9",
+      "stdout_bytes": 105757,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_1028_Normalized.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_1028_Normalized.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "B-kb_1095_Normalized",
+      "benchmark": "benchson",
+      "upstream_id": "kb_1095_Normalized",
+      "target": "valid_task_completion",
+      "schema_sha256": "865a8d9518af32f85c61ac51c06e957fbb0118c81318b10473f8380c45751fd2",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.5525336670107208,
+      "exit_code": 0,
+      "stdout_sha256": "d79f5b4a9a8bc074d190b91d45952f2e1f6e2ce462384deadefc16e753514d69",
+      "stdout_bytes": 100075,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_1095_Normalized.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_1095_Normalized.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "B-kb_451_Normalized",
+      "benchmark": "benchson",
+      "upstream_id": "kb_451_Normalized",
+      "target": "valid_task_completion",
+      "schema_sha256": "203ec107bbf5f288c4e2565dc201b9d04e15d2e7590f9074b5b6d78123357c41",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.5559442910016514,
+      "exit_code": 0,
+      "stdout_sha256": "b131917c5125030dbe17d18c3e06496de02c855750563b14ce1668652674e3a9",
+      "stdout_bytes": 72743,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_451_Normalized.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_451_Normalized.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "B-o60293",
+      "benchmark": "benchson",
+      "upstream_id": "o60293",
+      "target": "valid_task_completion",
+      "schema_sha256": "a41851480b6b6d4f69f8e8e5080bcb26567c7ebbb61f2f147e99d90e39ae6ecb",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 1.139081624976825,
+      "exit_code": 0,
+      "stdout_sha256": "70972362d6cb57eee3824ca773e08cc8a4589e458b45db1d4acaf9099b81482b",
+      "stdout_bytes": 277102,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/B-o60293.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/B-o60293.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "B-kb_47_Normalized",
+      "benchmark": "benchson",
+      "upstream_id": "kb_47_Normalized",
+      "target": "valid_task_completion",
+      "schema_sha256": "5b35436c2a96f6e90d46f418a1938ad99ec41c121de87ac356dbf11f604d4544",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.5085892499773763,
+      "exit_code": 0,
+      "stdout_sha256": "c59ff598cfa175eb90c0f61faa091b71b773a86241489ac66b8b54ce8e0f80a7",
+      "stdout_bytes": 87876,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_47_Normalized.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_47_Normalized.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "B-o60309",
+      "benchmark": "benchson",
+      "upstream_id": "o60309",
+      "target": "valid_task_completion",
+      "schema_sha256": "0533207ba8807f901f0c68ffe22055d819cd2a485f4647cf0bffe7156dfed6af",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 5.177222916972823,
+      "exit_code": 0,
+      "stdout_sha256": "284830e15a7635c2d8ad68ecbd0d159baea6ad68b4720c1a17ec4f8df2fd1ff1",
+      "stdout_bytes": 2676535,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/B-o60309.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/B-o60309.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "B-o30146",
+      "benchmark": "benchson",
+      "upstream_id": "o30146",
+      "target": "valid_task_completion",
+      "schema_sha256": "b03bf13f0f8ea479acd804e6959b5e282642ff4ef60e36978859b1af6e42b984",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.5521670840098523,
+      "exit_code": 0,
+      "stdout_sha256": "f7207df39b8c357575e7f527b7bb5d49e5324d2dcee32cda796466ff71979dad",
+      "stdout_bytes": 97200,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/B-o30146.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/B-o30146.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "B-o60299",
+      "benchmark": "benchson",
+      "upstream_id": "o60299",
+      "target": "valid_task_completion",
+      "schema_sha256": "e8fd47a1f68035d5fb3bb65ef469f9af00350530e49e0daee23b17a33648ea53",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.869567540998105,
+      "exit_code": 0,
+      "stdout_sha256": "2f8a2d8c7ef13c94c06ea2115cfce6b780c273e91675288d3fffde6e5c391bf2",
+      "stdout_bytes": 198778,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/B-o60299.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/B-o60299.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "B-sp_18_Normalized",
+      "benchmark": "benchson",
+      "upstream_id": "sp_18_Normalized",
+      "target": "valid_task_completion",
+      "schema_sha256": "0b3645f2a6b7a3a000821d80847c0530d94059734a86b0352a7dae281f84370d",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.9779749580193311,
+      "exit_code": 0,
+      "stdout_sha256": "9f9e41fc46b241348dca2712813abadb0ab7ee80402a4318779a45b1e827736d",
+      "stdout_bytes": 270109,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/B-sp_18_Normalized.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/B-sp_18_Normalized.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "B-o30342",
+      "benchmark": "benchson",
+      "upstream_id": "o30342",
+      "target": "valid_task_completion",
+      "schema_sha256": "b11e3c0be7e4bed07b019bc5d5515e1701f299463335e744e9b2a27a0cdcae52",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.6129879999789409,
+      "exit_code": 0,
+      "stdout_sha256": "d417df23b4e03f565b0d790e9f2a3467aba21134103f5b38a74c2bad26373be3",
+      "stdout_bytes": 92699,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/B-o30342.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/B-o30342.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "B-kb_1050_Normalized",
+      "benchmark": "benchson",
+      "upstream_id": "kb_1050_Normalized",
+      "target": "valid_task_completion",
+      "schema_sha256": "947d91a3566765afec6dde46c9fbf9d9b845cfb964ac2d10eaad312d4b5d3703",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.44885241700103506,
+      "exit_code": 0,
+      "stdout_sha256": "0d7e46d6b864956c1526c8cc7ed80795782ecf5789e185b87a96eded910ac669",
+      "stdout_bytes": 54547,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_1050_Normalized.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_1050_Normalized.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "B-o30221",
+      "benchmark": "benchson",
+      "upstream_id": "o30221",
+      "target": "valid_task_completion",
+      "schema_sha256": "277120afe783172e9ff7b87d884926889837920c135bcad4ca4088cd80a6da29",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.5045243749627843,
+      "exit_code": 0,
+      "stdout_sha256": "543855e4897523474bc3039abacd43fe2b174c551225aaa85b3e0c03025fdbca",
+      "stdout_bytes": 88112,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/B-o30221.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/B-o30221.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "B-o30988",
+      "benchmark": "benchson",
+      "upstream_id": "o30988",
+      "target": "valid_task_completion",
+      "schema_sha256": "8ba8e775c3b4bbf0578da7f6278d59afa8d11b3731c0e1711bf641ecb4afdfad",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.49227487499592826,
+      "exit_code": 0,
+      "stdout_sha256": "69399b3b1b1c140f52d89001e006a3abe07824a2e2dba9661f51049049d20c97",
+      "stdout_bytes": 87433,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/B-o30988.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/B-o30988.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "B-kb_793_Normalized",
+      "benchmark": "benchson",
+      "upstream_id": "kb_793_Normalized",
+      "target": "valid_task_completion",
+      "schema_sha256": "43a035fc5595e6e9a5b53b1468ba1f6779669cc312fdc3109edb4871d1caa33c",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.45104595902375877,
+      "exit_code": 0,
+      "stdout_sha256": "402644beac7ce5634f28b173f957013b8b40a434ce43fcc4dcb2a26eb907aca6",
+      "stdout_bytes": 53085,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_793_Normalized.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_793_Normalized.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "B-kb_835_Normalized",
+      "benchmark": "benchson",
+      "upstream_id": "kb_835_Normalized",
+      "target": "valid_task_completion",
+      "schema_sha256": "0b3b81ecbcecd78b8d2d85dbf76a89cc2c5e7187f8fdcdb415e30b7daaa4c355",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.439822458953131,
+      "exit_code": 0,
+      "stdout_sha256": "8d0b0a5752d29d72ecb72159fb216e1e5b829cdaf9ed85b0c36fb3be61937d57",
+      "stdout_bytes": 52880,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_835_Normalized.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_835_Normalized.response.json.gz"
+    },
+    {
+      "suite": "expanded72",
+      "id": "B-kb_831_Normalized",
+      "benchmark": "benchson",
+      "upstream_id": "kb_831_Normalized",
+      "target": "valid_task_completion",
+      "schema_sha256": "99d4bd1b5ee20e77ccd25145e6f7536f4378eaf6418c030285ff8d402791531e",
+      "profile": {
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.9205665409681387,
+      "exit_code": 0,
+      "stdout_sha256": "dc881fc52dc5250f3ef53ca2dd71064d411a6bd901ba7ff3f20a8c02cd0a2ddf",
+      "stdout_bytes": 164013,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_831_Normalized.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 32768,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "comparison": {
+        "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+        "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+        "schema_and_numeric_byte_profile_match": true,
+        "prior_compile_status": "compiled",
+        "prior_result": {
+          "status": "compiled_inferred_from_runtime_execution"
+        },
+        "transition": "compiled -> compiled"
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/B-kb_831_Normalized.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T01",
+      "benchmark": "benchson",
+      "upstream_id": "generate_calendar_event_ede388c2",
+      "target": "valid_task_completion",
+      "schema_sha256": "3b22a05a13f97defa0c4d0effddae786818a8dac94aa0817fca308722d36981f",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.6121481250156648,
+      "exit_code": 0,
+      "stdout_sha256": "c057a743b32f8ae0bd4dbb444e2287a25a40d660c2cebfd044bab93f27180733",
+      "stdout_bytes": 49380,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T01.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T01.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T02",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-005",
+      "target": "valid_task_completion",
+      "schema_sha256": "bea5ae6e6ef26c291970609179c5123a017c120d92d6971d8df24de8adb4aa8d",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.9157987090293318,
+      "exit_code": 0,
+      "stdout_sha256": "14b1127fec574398bd2e59ef9a644729130aa0384f58eb8c38579053b6308406",
+      "stdout_bytes": 161190,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T02.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T02.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T03",
+      "benchmark": "benchson",
+      "upstream_id": "o12087",
+      "target": "valid_task_completion",
+      "schema_sha256": "b21c8d5c46474d93e87910b7f735fb2b18d9337802b9754fc0047f6de6ed1568",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.5038866249960847,
+      "exit_code": 0,
+      "stdout_sha256": "b81b715f1ba0b61fcb747d08389be666022dc2b579d4fbfaa34fc94cb80e7a0d",
+      "stdout_bytes": 49150,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T03.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T03.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T04",
+      "benchmark": "benchson",
+      "upstream_id": "partial-repo-review",
+      "target": "valid_task_completion",
+      "schema_sha256": "bb9206fb9e52eff2e35876301de6f7b91babd87197ec245e2195493e25f39f94",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.07213041605427861,
+      "exit_code": 0,
+      "stdout_sha256": "dea73a8b1f3f091799a8fbe14192d97ec5c41af19fcae3c2aae6604698fa6177",
+      "stdout_bytes": 134456,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T04.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T04.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T05",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-032",
+      "target": "valid_task_completion",
+      "schema_sha256": "265ce299bade334b8d87934f06fdd640c9d151b94d462091736be4bb4f9fcd54",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.9136289589805529,
+      "exit_code": 0,
+      "stdout_sha256": "e98148210b26ce58820afe46df44b3fc2ed350c482c7094605920ef729553a1c",
+      "stdout_bytes": 270492,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T05.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T05.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T06",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-255",
+      "target": "valid_task_completion",
+      "schema_sha256": "438442f4809f7e190753f93a149a70077b4a89639df7a13ad36eaa9f86183573",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.9227877089870162,
+      "exit_code": 0,
+      "stdout_sha256": "8e2692a2a69d5fa13bb197fa40c1cd6d72ec9a7efac148477185a247dbc8850c",
+      "stdout_bytes": 146573,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T06.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T06.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T07",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-323",
+      "target": "valid_task_completion",
+      "schema_sha256": "e2b9f691b2500c185cc54534a55db623eda17f75ee730ef8cc18bf0a4ec6f51a",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.8673489170032553,
+      "exit_code": 0,
+      "stdout_sha256": "bd2db7e291357c397c9075e89d1332f7b9d961be266405d06231c835bffcd728",
+      "stdout_bytes": 146061,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T07.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T07.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T08",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-401",
+      "target": "valid_task_completion",
+      "schema_sha256": "c066030b65ba4d818b6f5c37c858ca0188eacdd8820e055eb4c500a31bf9f0a8",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 1.5045956670073792,
+      "exit_code": 0,
+      "stdout_sha256": "2a98ac7354fcfcf8186d0acbe8ff8b7fe21a39c394d727b34c0306edfddaddad",
+      "stdout_bytes": 765204,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T08.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T08.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T09",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-478",
+      "target": "valid_task_completion",
+      "schema_sha256": "4ca17e9ae50a9b07295cf37038202dad29025b9bdd058057f2f21ffecf25fdb9",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.5015844590379857,
+      "exit_code": 0,
+      "stdout_sha256": "eb59438a04c490863376f6fb3a556a87aea56c2042b69362918aaf53aadd857a",
+      "stdout_bytes": 300135,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T09.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T09.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T10",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-113",
+      "target": "valid_task_completion",
+      "schema_sha256": "74863de3ea09b70993d818ba2ea1700707fabc725c2846f221ea4d2d5dab2647",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.8697250410332344,
+      "exit_code": 0,
+      "stdout_sha256": "b5fcba3c524e7891a41960e1650a92a7030fbce848101d3eaacfa531efc6926d",
+      "stdout_bytes": 211613,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T10.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T10.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T11",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-132",
+      "target": "valid_task_completion",
+      "schema_sha256": "093d986ee19f04a6d7da3047219880a1368f8a14e063680232e4d4b224c9dbf5",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 1.3511314170318656,
+      "exit_code": 0,
+      "stdout_sha256": "73c222913a654ff9f4ac85fbb36af619ab967e5c8dcae8a38d28e5cbf7bb4ee2",
+      "stdout_bytes": 382705,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T11.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T11.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T12",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-415",
+      "target": "valid_task_completion",
+      "schema_sha256": "beaf3fd159201be18123df7811c98d21c41876eb6e109a3073105de538f47474",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.29186008300166577,
+      "exit_code": 0,
+      "stdout_sha256": "607995808b453236d81e7da2b8d2ee53e4f14c3b6e6b877671ad4ce03e583312",
+      "stdout_bytes": 132776,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T12.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T12.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T13",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-419",
+      "target": "valid_task_completion",
+      "schema_sha256": "4dfde23b85be863fde8beb2d65aca7b585e10e00d52f0e34b83a24ad1def2cfd",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.5949874589568935,
+      "exit_code": 0,
+      "stdout_sha256": "7df7f689f494e339735d6a6b94c442bc288780b20f94b4bded4aac603469f8df",
+      "stdout_bytes": 442888,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T13.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T13.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T14",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-468",
+      "target": "valid_task_completion",
+      "schema_sha256": "0093d1f3aae875395b4aece72fa68f921305aff6cbccada3e6ae6bc54a578bbc",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.44727179198525846,
+      "exit_code": 0,
+      "stdout_sha256": "9036461a315986cef5b91f9caf7a17a44c307ec143a0e12a25247df96fb21331",
+      "stdout_bytes": 196886,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T14.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T14.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T15",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-479",
+      "target": "valid_task_completion",
+      "schema_sha256": "bbdc4406a3677a80f4b244df31d3d91bd49c15a7e47c99d284a523639b1dedcb",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.1755560000310652,
+      "exit_code": 0,
+      "stdout_sha256": "8839bcb4c97bdd45b742c14dc28f6918c937d41d6b01915193e9a93f3d19ceae",
+      "stdout_bytes": 90721,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T15.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T15.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T16",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-481",
+      "target": "valid_task_completion",
+      "schema_sha256": "6168db9acd7967f35cef0c45815677c82da4c90691f90d664d12880656ee1ed3",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.8672134589869529,
+      "exit_code": 0,
+      "stdout_sha256": "2d0d1661b785a08eef21fbc7674a1d0a4379b976dd5c5a398a4af42eec3df0fa",
+      "stdout_bytes": 288066,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T16.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T16.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T17",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-484",
+      "target": "valid_task_completion",
+      "schema_sha256": "5728ab8b00d18d2e00b5b717dd445784f82195c9ac9d96576f069e2c31598521",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.2855727500282228,
+      "exit_code": 0,
+      "stdout_sha256": "3a5e3ef3ad8d507a48ec9a2e970d0ee781d678fadd21354aadff9a5a1dbdad96",
+      "stdout_bytes": 212145,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T17.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T17.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T18",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-487",
+      "target": "valid_task_completion",
+      "schema_sha256": "1950a3c3b0945fa13102a96761e31c2ce24baffff6aafe0cfe11f199dd69f63a",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 9.156882999988738,
+      "exit_code": 0,
+      "stdout_sha256": "78eb347b4d6f820943f193a128e19249ff86318fd634a40049244568b960c83f",
+      "stdout_bytes": 1576121,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T18.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T18.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T19",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-205",
+      "target": "valid_task_completion",
+      "schema_sha256": "0e7875b1d7ba5f705fbf1f78e440b892079bb0fd35c4127c6f34047cd2b7a45c",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "compiled"
+      },
+      "compiled": true,
+      "seconds": 0.6598213749821298,
+      "exit_code": 0,
+      "stdout_sha256": "8dd0f18e7b34b9d2789e5520b48248a690273500d1ca0af937811b324abfc610",
+      "stdout_bytes": 259942,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T19.schema.json",
+      "artifact_metadata": {
+        "version": "value-plan-v34",
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128,
+        "format_mode": "annotation",
+        "source_dialect_profile": null
+      },
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T19.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T20",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-476",
+      "target": "UNSUPPORTED_COMBINATION",
+      "schema_sha256": "a10ef1fbf1b76cdd55ae4ef6ca87eb404a8e9a33d88b0803a0770332847e311e",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "error",
+        "code": "UNSUPPORTED_COMBINATION",
+        "path": "#/properties/hives",
+        "message": "Unique item domains containing arrays are outside the initial policy"
+      },
+      "compiled": false,
+      "seconds": 0.005471917043905705,
+      "exit_code": 1,
+      "stdout_sha256": "3bc0f15b84b53f4c285e1940d8b18a28325d547ae8da4c0abe26d37bc928ff28",
+      "stdout_bytes": 161,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T20.schema.json",
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T20.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T21",
+      "benchmark": "mdonigian",
+      "upstream_id": "eval-346",
+      "target": "INVALID_SCHEMA",
+      "schema_sha256": "7330fe504fb0ad2ce7560c750fb8e8b677064680fb7df7d2254d86bff03f1e8e",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "error",
+        "code": "INVALID_SCHEMA",
+        "path": "#/properties/geo_coords/items",
+        "message": "Expected object or boolean schema"
+      },
+      "compiled": false,
+      "seconds": 0.008872542006429285,
+      "exit_code": 1,
+      "stdout_sha256": "760eeaca9ebca160e8f643ae51020b5575ab2505f81029e5b598dc9295dd3018",
+      "stdout_bytes": 128,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T21.schema.json",
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T21.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T22",
+      "benchmark": "benchson",
+      "upstream_id": "chrome-extension-locales-messages",
+      "target": "UNSUPPORTED_COMBINATION",
+      "schema_sha256": "e33428adc5152c540f1a9651088883cf0d450f0d4f0f8a3ed55d877e98639104",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "error",
+        "code": "UNSUPPORTED_COMBINATION",
+        "path": "#/patternProperties",
+        "message": "Lookaround syntax is outside the initial regex adapter"
+      },
+      "compiled": false,
+      "seconds": 0.00513933296315372,
+      "exit_code": 1,
+      "stdout_sha256": "6c84320a7f0748fefc281f5aea827bbd8d2cbd5bffc512ee0c258fad87442b7c",
+      "stdout_bytes": 148,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T22.schema.json",
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T22.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T23",
+      "benchmark": "benchson",
+      "upstream_id": "avro-avsc",
+      "target": "UNSUPPORTED_COMBINATION",
+      "schema_sha256": "5f2cbd7813690d94ecce2a39f36a9d0ad658ba55a88cc11ec926069e026c3792",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "error",
+        "code": "UNSUPPORTED_COMBINATION",
+        "path": "#/definitions/avroSchema",
+        "message": "Same-instance applicator composition is outside the initial policy"
+      },
+      "compiled": false,
+      "seconds": 0.006551208032760769,
+      "exit_code": 1,
+      "stdout_sha256": "074958ef703918233c3a4005f7e934250f4b7bef56af58d58b9537ae14b80e74",
+      "stdout_bytes": 165,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T23.schema.json",
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T23.response.json.gz"
+    },
+    {
+      "suite": "contract24_numeric",
+      "id": "T24",
+      "benchmark": "benchson",
+      "upstream_id": "clasp",
+      "target": "MISSING_DEPENDENCY",
+      "schema_sha256": "6583fc5f63358f78807b27cb7290277313102ad10a36c716aed17fc61d4c64fa",
+      "profile": {
+        "max_output_bytes": 8192,
+        "numeric_profile": {
+          "significant_digits": 16,
+          "min_order": -12,
+          "max_order": 12
+        },
+        "max_recursive_calls": 128
+      },
+      "result": {
+        "status": "error",
+        "code": "MISSING_DEPENDENCY",
+        "path": "#/properties/rootDir",
+        "message": "Nonlocal reference is not in the supported legacy dependency registry"
+      },
+      "compiled": false,
+      "seconds": 0.0056024169898591936,
+      "exit_code": 1,
+      "stdout_sha256": "5debf299db1c6bb29da75fafb5fc4c97fe37f66ac4c3bc56cc69c7975010fd98",
+      "stdout_bytes": 159,
+      "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+      "stderr": "",
+      "schema_file": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T24.schema.json",
+      "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/contract24_numeric/T24.response.json.gz"
+    }
+  ]
+}

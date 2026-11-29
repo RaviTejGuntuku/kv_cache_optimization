@@ -1,0 +1,27 @@
+{
+  "args": {
+    "auto_version": false,
+    "bench_seed": 1,
+    "dataset_path": "data/sharegpt_subset.jsonl",
+    "gpu_kv_capacity_blocks": 12000,
+    "max_concurrencies": [
+      64,
+      96,
+      128,
+      192,
+      256
+    ],
+    "mem_fraction_static": "0.25",
+    "model_path": "Qwen/Qwen2.5-7B-Instruct",
+    "num_prompts": 256,
+    "output_root": "runs/sharegpt_sweep",
+    "page_size": 16,
+    "request_rates": [
+      "16"
+    ],
+    "server_extra_args": "",
+    "sweep_tag": "a10080_rr16_mc64_96_128_192_256_mem025_np256"
+  },
+  "invoked_at_utc": "2026-04-15T12:34:16Z",
+  "resolved_output_root": "runs/sweeps/sharegpt__sweep__gpu-a10080__rr-16__mc-64-96-128-192-256__mem-025__np-256"
+}

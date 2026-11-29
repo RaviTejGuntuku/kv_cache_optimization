@@ -1,0 +1,104 @@
+{
+  "scope": "Unchanged original subschema, extracted from D12; NOT whole-schema or GPU evidence",
+  "source_id": "watchdogpolska_fajne-dane_campaign_template-schema.json",
+  "schema_pointer": "/properties/document/properties/core_fields",
+  "schema_sha256": "d20745805df338191624f19fb09fd1814ad5b193c96f9829c8994b2fed9e2832",
+  "schema": {
+    "type": "array",
+    "contains": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "enum": [
+            "institution_id",
+            "institution_key"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "items": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ]
+    }
+  },
+  "probes": [
+    {
+      "instance": [
+        {
+          "name": "institution_id",
+          "type": "string"
+        },
+        {
+          "name": "notes",
+          "type": "string"
+        }
+      ],
+      "expected_valid": true,
+      "result": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 9
+      }
+    },
+    {
+      "instance": [
+        {
+          "name": "institution_key",
+          "type": "string"
+        },
+        {
+          "name": "institution_id",
+          "type": "string"
+        }
+      ],
+      "expected_valid": true,
+      "result": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 8
+      }
+    },
+    {
+      "instance": [
+        {
+          "name": "notes",
+          "type": "string"
+        }
+      ],
+      "expected_valid": false,
+      "result": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_BACKEND_ERROR",
+        "holes": 1
+      }
+    },
+    {
+      "instance": [],
+      "expected_valid": false,
+      "result": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_OUTPUT_INVALID",
+        "holes": 1
+      }
+    }
+  ]
+}

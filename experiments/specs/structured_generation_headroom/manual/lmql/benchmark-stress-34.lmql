@@ -1,0 +1,208 @@
+import json
+from benchmarking.grammar_headroom.manual_lmql_primitives import json_value
+sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+    @lmql.query
+    async def strings(PREFIX, PAIRS, kind='STRING'):
+        '''lmql
+        sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+            "{PREFIX}"
+            P = dict(PAIRS)
+            pattern = '('+chr(92)+']|'+P[kind]+')'
+            "[[[FIRST]" where REGEX(FIRST, pattern)
+            if FIRST != ']':
+                while True:
+                    "[TAIL]" where REGEX(TAIL, P['ARRAY_TAIL'])
+                    if TAIL == ']':
+                        break
+                    "[ITEM]" where REGEX(ITEM, P[kind])
+            return context.prompt[len(PREFIX):]
+        '''
+    @lmql.query
+    async def access(PREFIX, PAIRS):
+        '''lmql
+        sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+            "{PREFIX}"
+            P = dict(PAIRS)
+            "{{"
+            fields = ['auth_bypass_ids','organisations','users']
+            separator = ''
+            while True:
+                pattern = '(}|'+separator+'('+'|'.join('"'+f+'":' for f in fields)+'))' if fields else '}'
+                "[NEXT]" where REGEX(NEXT, pattern)
+                if NEXT == '}':
+                    break
+                key = json.loads(NEXT[len(separator):-1])
+                fields.remove(key)
+                if key == 'users':
+                    VALUES = strings(context.prompt, PAIRS, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                    "{VALUES}"
+                else:
+                    VALUES = strings(context.prompt, PAIRS, 'GUID', model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                    "{VALUES}"
+                separator = ','
+            return context.prompt[len(PREFIX):]
+        '''
+    @lmql.query
+    async def routes(PREFIX, PAIRS):
+        '''lmql
+        sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+            "{PREFIX}"
+            P = dict(PAIRS)
+            "[["
+            while True:
+                '{{"path":[PATH]' where REGEX(PATH, P['STRING'])
+                ',"type":[TYPE]}}' where REGEX(TYPE, P['ROUTE_TYPE'])
+                "[TAIL]" where REGEX(TAIL, P['ARRAY_TAIL'])
+                if TAIL == ']':
+                    break
+            return context.prompt[len(PREFIX):]
+        '''
+    @lmql.query
+    async def attachment(PREFIX, PAIRS):
+        '''lmql
+        sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+            "{PREFIX}"
+            P = dict(PAIRS)
+            '{{"attachment_type":"file","content_type":[CONTENT]' where REGEX(CONTENT, P['STRING'])
+            ',"id":[ID]' where REGEX(ID, P['STRING'])
+            ',"url":[URL]' where REGEX(URL, P['STRING'])
+            fields = ['accessible','alternative_format_contact_email','file_size','filename','locale','number_of_pages','preview_url','title']
+            while True:
+                pattern = '(}|,'+'|,'.join('"'+f+'":' for f in fields)+')' if fields else '}'
+                "[NEXT]" where REGEX(NEXT, pattern)
+                if NEXT == '}':
+                    break
+                key = json.loads(NEXT[1:-1])
+                fields.remove(key)
+                if key == 'accessible':
+                    "[BOOL]" where REGEX(BOOL, P['BOOLEAN'])
+                elif key in ['file_size','number_of_pages']:
+                    "[INT]" where REGEX(INT, P['INTEGER'])
+                elif key == 'locale':
+                    "[LOCALE]" where REGEX(LOCALE, P['LOCALE'])
+                else:
+                    "[TEXT]" where REGEX(TEXT, P['STRING'])
+            return context.prompt[len(PREFIX):]
+        '''
+    @lmql.query
+    async def details(PREFIX, PAIRS):
+        '''lmql
+        sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+            "{PREFIX}"
+            P = dict(PAIRS)
+            '{{"body":[BODY]' where REGEX(BODY, P['STRING'])
+            ',"political":[POLITICAL]' where REGEX(POLITICAL, P['BOOLEAN'])
+            fields = ['attachments','change_history','first_public_at','government','image','tags']
+            while True:
+                pattern = '(}|,'+'|,'.join('"'+f+'":' for f in fields)+')' if fields else '}'
+                "[NEXT]" where REGEX(NEXT, pattern)
+                if NEXT == '}':
+                    break
+                key = json.loads(NEXT[1:-1])
+                fields.remove(key)
+                if key == 'first_public_at':
+                    "[TEXT]" where REGEX(TEXT, P['STRING'])
+                elif key == 'government':
+                    '{{"title":[TITLE]' where REGEX(TITLE, P['STRING'])
+                    ',"slug":[SLUG]' where REGEX(SLUG, P['STRING'])
+                    ',"current":[CURRENT]}}' where REGEX(CURRENT, P['BOOLEAN'])
+                elif key == 'attachments':
+                    "[["
+                    "[HEAD]" where REGEX(HEAD, P['ARRAY_FIRST'])
+                    if HEAD != ']':
+                        while True:
+                            ATTACHMENT = attachment(context.prompt, PAIRS, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                            "{ATTACHMENT}"
+                            "[TAIL]" where REGEX(TAIL, P['ARRAY_TAIL'])
+                            if TAIL == ']':
+                                break
+                elif key == 'change_history':
+                    "[["
+                    "[HEAD]" where REGEX(HEAD, P['ARRAY_FIRST'])
+                    if HEAD != ']':
+                        while True:
+                            '{{"note":[NOTE]' where REGEX(NOTE, P['STRING'])
+                            ',"public_timestamp":[STAMP]}}' where REGEX(STAMP, P['STRING'])
+                            "[TAIL]" where REGEX(TAIL, P['ARRAY_TAIL'])
+                            if TAIL == ']':
+                                break
+                elif key == 'image':
+                    '{{"url":[URL]' where REGEX(URL, P['STRING'])
+                    image_fields = ['alt_text','caption','credit','high_resolution_url']
+                    while True:
+                        pattern = '(}|,'+'|,'.join('"'+f+'":' for f in image_fields)+')' if image_fields else '}'
+                        "[IMAGE_NEXT]" where REGEX(IMAGE_NEXT, pattern)
+                        if IMAGE_NEXT == '}':
+                            break
+                        image_key = json.loads(IMAGE_NEXT[1:-1])
+                        image_fields.remove(image_key)
+                        if image_key in ['caption','credit']:
+                            "[NULLABLE]" where REGEX(NULLABLE, P['NULLABLE_STRING'])
+                        else:
+                            "[TEXT]" where REGEX(TEXT, P['STRING'])
+                else:
+                    "{{"
+                    tag_fields = ['additional_topics','browse_pages','policies','primary_topic','topics']
+                    sep = ''
+                    while True:
+                        pattern = '(}|'+sep+'('+'|'.join('"'+f+'":' for f in tag_fields)+'))' if tag_fields else '}'
+                        "[TAG_NEXT]" where REGEX(TAG_NEXT, pattern)
+                        if TAG_NEXT == '}':
+                            break
+                        tag_fields.remove(json.loads(TAG_NEXT[len(sep):-1]))
+                        TAGS = strings(context.prompt, PAIRS, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                        "{TAGS}"
+                        sep = ','
+            return context.prompt[len(PREFIX):]
+        '''
+    "{PREFIX}"
+    '{{"base_path":[BASE]' where REGEX(BASE, PATTERNS['ABSOLUTE_PATH'])
+    ',"details":'
+    DETAILS = details(context.prompt, tuple(PATTERNS.items()), model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{DETAILS}"
+    ',"document_type":"world_location_news_article","publishing_app":[PUB]' where REGEX(PUB, PATTERNS['PUBLISHING_APP'])
+    ',"rendering_app":[APP]' where REGEX(APP, PATTERNS['RENDERING_APP'])
+    ',"routes":'
+    ROUTES = routes(context.prompt, tuple(PATTERNS.items()), model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{ROUTES}"
+    ',"schema_name":"world_location_news_article","title":[TITLE]' where REGEX(TITLE, PATTERNS['STRING'])
+    fields = ['access_limited','analytics_identifier','auth_bypass_ids','bulk_publishing','change_note','description','first_published_at','last_edited_at','links','locale','need_ids','phase','previous_version','public_updated_at','redirects','update_type']
+    while True:
+        pattern = '(}|,'+'|,'.join('"'+f+'":' for f in fields)+')' if fields else '}'
+        "[NEXT]" where REGEX(NEXT, pattern)
+        if NEXT == '}':
+            break
+        key = json.loads(NEXT[1:-1])
+        fields.remove(key)
+        if key == 'access_limited':
+            ACCESS = access(context.prompt, tuple(PATTERNS.items()), model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+            "{ACCESS}"
+        elif key == 'auth_bypass_ids':
+            GUIDS = strings(context.prompt, tuple(PATTERNS.items()), 'GUID', model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+            "{GUIDS}"
+        elif key == 'need_ids':
+            STRINGS = strings(context.prompt, tuple(PATTERNS.items()), model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+            "{STRINGS}"
+        elif key == 'bulk_publishing':
+            "[BOOL]" where REGEX(BOOL, PATTERNS['BOOLEAN'])
+        elif key in ['analytics_identifier','change_note','description']:
+            "[NULLABLE]" where REGEX(NULLABLE, PATTERNS['NULLABLE_STRING'])
+        elif key == 'links':
+            "{{"
+            "[LINK_HEAD]" where REGEX(LINK_HEAD, PATTERNS['LINK_HEAD'])
+            if LINK_HEAD != '}':
+                GUIDS = strings(context.prompt, tuple(PATTERNS.items()), 'GUID', model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                "{GUIDS}"
+                "}}"
+        elif key == 'locale':
+            "[LOCALE]" where REGEX(LOCALE, PATTERNS['LOCALE'])
+        elif key == 'phase':
+            "[PHASE]" where REGEX(PHASE, PATTERNS['PHASE'])
+        elif key == 'redirects':
+            REDIRECTS = json_value(PATTERNS['ARRAY_ROOT'], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+            "{REDIRECTS}"
+        elif key == 'update_type':
+            "[UPDATE]" where REGEX(UPDATE, PATTERNS['UPDATE_TYPE'])
+        else:
+            "[TEXT]" where REGEX(TEXT, PATTERNS['STRING'])
+    return context.prompt[len(PREFIX):]

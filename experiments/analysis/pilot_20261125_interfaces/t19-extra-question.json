@@ -1,0 +1,36 @@
+{
+  "scope": "Observed development ablation rows only; not held-out performance",
+  "raw_path": "experiments/results/pilot_20261125_interfaces/t19-extra-question.json",
+  "raw_sha256": "2fa6b21dc5d260c7a9b2c13c93a083d93cd9ae69dd7c75bd2abbd3e3be828351",
+  "manifest_sha256": "10e58f3fb6b2a501d54d95afdc5a30ebcdc0d655b228737a601b7defe2b20586",
+  "reasoning": false,
+  "max_generated_tokens": 2048,
+  "results": [
+    {
+      "id": "T19",
+      "prompt_style": "concise",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "all specified accession facts; exactly the three source batches, independent of array order; no extra fields",
+        "passed": false
+      },
+      "generated_tokens": 115,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T19",
+      "prompt_style": "compact",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "all specified accession facts; exactly the three source batches, independent of array order; no extra fields",
+        "passed": false
+      },
+      "generated_tokens": 86,
+      "result": "error",
+      "failure_code": "MODEL_OUTPUT_INVALID",
+      "failure": "Extra field collides with a declared property"
+    }
+  ]
+}

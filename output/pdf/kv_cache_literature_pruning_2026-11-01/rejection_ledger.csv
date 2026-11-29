@@ -1,0 +1,15 @@
+proposal,evidence,reason
+Transfer + capacity + admission controller,S06 S07 S08 S18 S20,Directly covered at the mechanism/objective level. A workload change alone does not rescue novelty.
+Just-in-time cache staging / minimize residence byte-time,S03 S04 S08,"Covered. A late staging policy needs a distinct failure mode and evidence, not a new name."
+"Use workflow, queued requests or tool timing to prefetch",S09 S10 S12 S13 S14,Covered. Tool progress and future queue visibility are not unused information.
+Re-evaluate tool prefetch with real traces,S11 S16 S17,Already studied. A new negative replay is not automatically novel; calibrated simulation remains weaker than hardware.
+Distributed routing for reuse versus load/network cost,S18 S19 S20 S21,Covered. No surviving distributed study is claimed from this review.
+Partial rank/layer coverage and exact cache metadata,S06 S22 S23,Prior-art risk unresolved. Reject rather than claiming novelty from incomplete full-text access.
+"Replication, recovery or redundant cache copies",S24 S25,Covered at the broad level; no distinct measurable mechanism identified here.
+"Compression, sparse fetch or restore versus recompute",S06 S26 S29 S30 S43,"Covered. Must show a different information source or causal failure, not combine familiar knobs."
+Non-prefix reuse or repair after context edits,S27 S28 S39,Covered. Position correction does not alone guarantee semantic equivalence to fresh recomputation.
+Grammar/structure-aware retention or mixed precision,S32 S33 S34 S44,"Covered. The two retained studies below ask narrower causal questions, not a new general policy."
+Use syntax validity or executable correctness to evaluate compression,S32 S37 S38,Covered. Syntactic validity alone is especially weak evidence of preserved task quality.
+Prefetch HBM into L2 during communication,S31,Different transfer boundary and existing work. Cannot use it as evidence for host-cache headroom.
+"New memory tier, hybrid model or isolation scope",S40 S41 S42,Broad setting changes are insufficient. These literatures need a specific new empirical contradiction.
+Treat the large September Oracle gap as JIT opportunity,LOCAL-ORACLE,"Rejected causal inference: residency changes multiple paths, recorded stalls do not explain large gaps, and there was no capacity pressure."

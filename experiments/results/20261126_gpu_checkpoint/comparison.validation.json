@@ -1,0 +1,117 @@
+[
+  {
+    "id": "benchmark-stress-35",
+    "system": "plain",
+    "errors": [
+      {
+        "path": [],
+        "schema_path": [
+          "additionalProperties"
+        ],
+        "assertion": "additionalProperties",
+        "message": "Additional property 'self' is not allowed"
+      },
+      {
+        "path": [],
+        "schema_path": [
+          "additionalProperties"
+        ],
+        "assertion": "additionalProperties",
+        "message": "Additional property 'strategy' is not allowed"
+      },
+      {
+        "path": [
+          "parameters",
+          "pii",
+          1,
+          "json",
+          "schemaCriterion"
+        ],
+        "schema_path": [
+          "properties",
+          "parameters",
+          "properties",
+          "pii",
+          "items",
+          "properties",
+          "json",
+          "properties",
+          "schemaCriterion",
+          "pattern"
+        ],
+        "assertion": "pattern",
+        "message": "'iglu:com.snowplowanalytics.snowplow.user_id/jsonschema/1-0-0' does not match '^iglu:([a-zA-Z0-9-_.]+)/([a-zA-Z0-9-_]+)/([a-zA-Z0-9-_]+)/([1-9][0-9]*|\\\\*)-((?:0|[1-9][0-9]*)|\\\\*)-((?:0|[1-9][0-9]*)|\\\\*)$'"
+      },
+      {
+        "path": [
+          "parameters"
+        ],
+        "schema_path": [
+          "properties",
+          "parameters",
+          "required"
+        ],
+        "assertion": "required",
+        "message": "'strategy' is a required property"
+      }
+    ]
+  },
+  {
+    "id": "benchmark-stress-35",
+    "system": "xgrammar",
+    "errors": [
+      {
+        "path": [
+          "parameters",
+          "pii",
+          1,
+          "json",
+          "schemaCriterion"
+        ],
+        "schema_path": [
+          "properties",
+          "parameters",
+          "properties",
+          "pii",
+          "items",
+          "properties",
+          "json",
+          "properties",
+          "schemaCriterion",
+          "pattern"
+        ],
+        "assertion": "pattern",
+        "message": "'iglu:com.example.contexts/jsonschema/1-0-0' does not match '^iglu:([a-zA-Z0-9-_.]+)/([a-zA-Z0-9-_]+)/([a-zA-Z0-9-_]+)/([1-9][0-9]*|\\\\*)-((?:0|[1-9][0-9]*)|\\\\*)-((?:0|[1-9][0-9]*)|\\\\*)$'"
+      }
+    ]
+  },
+  {
+    "id": "benchmark-stress-35",
+    "system": "xgrammar_any_order",
+    "errors": [
+      {
+        "path": [
+          "parameters",
+          "pii",
+          1,
+          "json",
+          "schemaCriterion"
+        ],
+        "schema_path": [
+          "properties",
+          "parameters",
+          "properties",
+          "pii",
+          "items",
+          "properties",
+          "json",
+          "properties",
+          "schemaCriterion",
+          "pattern"
+        ],
+        "assertion": "pattern",
+        "message": "'iglu:com.snowplowanalytics.snowplow.contexts/jsonschema/1-0-0' does not match '^iglu:([a-zA-Z0-9-_.]+)/([a-zA-Z0-9-_]+)/([a-zA-Z0-9-_]+)/([1-9][0-9]*|\\\\*)-((?:0|[1-9][0-9]*)|\\\\*)-((?:0|[1-9][0-9]*)|\\\\*)$'"
+      }
+    ]
+  }
+]

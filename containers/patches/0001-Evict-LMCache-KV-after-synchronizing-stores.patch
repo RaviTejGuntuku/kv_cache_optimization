@@ -1,0 +1,43 @@
+From e10b5ca5b220502ba26cb2881b74123e259074d4 Mon Sep 17 00:00:00 2001
+From: KV Cache Research Build <kv-cache-build@localhost>
+Date: Mon, 28 Sep 2026 17:56:03 -0500
+Subject: [PATCH] Evict LMCache KV after synchronizing stores
+
+---
+ python/sglang/srt/managers/scheduler.py | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/python/sglang/srt/managers/scheduler.py b/python/sglang/srt/managers/scheduler.py
+index c57f72dcde..9a5e997e83 100644
+--- a/python/sglang/srt/managers/scheduler.py
++++ b/python/sglang/srt/managers/scheduler.py
+@@ -3010,20 +3010,23 @@ class Scheduler(
+             )
+         if hasattr(self.tree_cache, "writing_check"):
+             self.tree_cache.writing_check(write_back=True)
+         if recv_req.retain_device:
+             if recv_req.finalize_trace:
+                 get_asap_prefetch_trace().close()
+             return ASAPEvictDeviceCacheReqOutput(success=True)
+-        evictable = int(self.tree_cache.evictable_size())
+-        result = self.tree_cache.evict(EvictParams(num_tokens=evictable))
++        # LMCache releases its asynchronous-store locks inside evict(), so its
++        # pre-call evictable_size can legitimately be zero. Request the whole
++        # device capacity and validate the post-call state instead.
++        requested = int(self.max_total_num_tokens)
++        result = self.tree_cache.evict(EvictParams(num_tokens=requested))
+         evicted = int(result.num_tokens_evicted)
+         remaining = int(self.tree_cache.evictable_size())
+-        success = evicted == evictable and remaining == 0
++        success = remaining == 0
+         return ASAPEvictDeviceCacheReqOutput(
+             success=success,
+             num_tokens_evicted=evicted,
+             message="" if success else (
+-                f"Incomplete device eviction: requested={evictable} "
++                f"Incomplete device eviction: requested={requested} "
+                 f"evicted={evicted} remaining={remaining}"
+             ),
+         )
+-- 
+2.50.1 (Apple Git-155)

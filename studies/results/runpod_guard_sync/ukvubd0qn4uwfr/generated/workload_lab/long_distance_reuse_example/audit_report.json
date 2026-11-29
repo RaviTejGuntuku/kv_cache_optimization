@@ -1,0 +1,104 @@
+{
+  "achieved": {
+    "max_reuse_distance_pages": 143,
+    "policy_results": {
+      "FIFO": {
+        "evictions": {
+          "DRAM": 1590,
+          "HBM": 1677,
+          "SSD": 36
+        },
+        "hit_rate": 0.8148148148148148,
+        "misses": 320,
+        "tier_hit_rate": {
+          "DRAM": 0.0,
+          "HBM": 0.0,
+          "SSD": 0.8148148148148148
+        },
+        "tier_hits": {
+          "DRAM": 0,
+          "HBM": 0,
+          "SSD": 1408
+        },
+        "total_accesses": 1728
+      },
+      "LRU": {
+        "evictions": {
+          "DRAM": 1590,
+          "HBM": 1677,
+          "SSD": 36
+        },
+        "hit_rate": 0.8148148148148148,
+        "misses": 320,
+        "tier_hit_rate": {
+          "DRAM": 0.0,
+          "HBM": 0.0,
+          "SSD": 0.8148148148148148
+        },
+        "tier_hits": {
+          "DRAM": 0,
+          "HBM": 0,
+          "SSD": 1408
+        },
+        "total_accesses": 1728
+      },
+      "OPT": {
+        "evictions": {
+          "DRAM": 182,
+          "HBM": 1116,
+          "SSD": 36
+        },
+        "hit_rate": 0.8148148148148148,
+        "misses": 320,
+        "tier_hit_rate": {
+          "DRAM": 0.49016203703703703,
+          "HBM": 0.3246527777777778,
+          "SSD": 0.0
+        },
+        "tier_hits": {
+          "DRAM": 847,
+          "HBM": 561,
+          "SSD": 0
+        },
+        "total_accesses": 1728
+      },
+      "RRIP": {
+        "evictions": {
+          "DRAM": 182,
+          "HBM": 1116,
+          "SSD": 36
+        },
+        "hit_rate": 0.8148148148148148,
+        "misses": 320,
+        "tier_hit_rate": {
+          "DRAM": 0.49016203703703703,
+          "HBM": 0.3246527777777778,
+          "SSD": 0.0
+        },
+        "tier_hits": {
+          "DRAM": 847,
+          "HBM": 561,
+          "SSD": 0
+        },
+        "total_accesses": 1728
+      }
+    }
+  },
+  "generator": "synthetic",
+  "object_count": 32,
+  "page_access_count": 1728,
+  "request_count": 96,
+  "schema_version": "workload_lab.v1",
+  "seed": 7,
+  "targets": {
+    "max_reuse_distance_pages": null,
+    "policies": [
+      "OPT",
+      "LRU",
+      "FIFO",
+      "RRIP"
+    ],
+    "target_reuse_distance_pages": 128
+  },
+  "unique_page_count": 320
+}

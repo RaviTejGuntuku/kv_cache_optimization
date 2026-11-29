@@ -1,0 +1,51 @@
+{
+  "status": "prepared_not_run",
+  "model": "Qwen/Qwen3-4B",
+  "systems": [
+    "ours_local_masks",
+    "plain",
+    "xgrammar",
+    "xgrammar_any_order",
+    "llguidance",
+    "jsonformer"
+  ],
+  "numeric_profile": {
+    "significant_digits": 16,
+    "min_order": -12,
+    "max_order": 12
+  },
+  "max_tokens": 2048,
+  "retries": 0,
+  "completion_policy": "conformance_only",
+  "selected_contract_tasks": [
+    "T01",
+    "T02",
+    "T03",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11",
+    "T12",
+    "T13",
+    "T14",
+    "T15",
+    "T16",
+    "T17",
+    "T18",
+    "T19",
+    "T20",
+    "T21"
+  ],
+  "original_contract_manifest": "docs/benchmark_contract_tasks/tasks.json",
+  "headroom_manifest": "experiments/specs/mvp_v34_headroom35_live.json",
+  "total_task_count": 21,
+  "positive_generation_tasks": 19,
+  "negative_contract_tasks": [
+    "T20",
+    "T21"
+  ],
+  "note": "Benchmark tasks retain original prompts and schemas. Headroom35 has an unchanged original schema and explicitly authored semantic request. Negative contract cases are reported separately from generation success. Starting a billed GPU session requires approval."
+}

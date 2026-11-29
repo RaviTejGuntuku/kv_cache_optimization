@@ -1,0 +1,47 @@
+{
+  "scope": "Observed development ablation rows only; not held-out performance",
+  "raw_path": "experiments/results/pilot_20261126_original_checkpoint/source-policy.json",
+  "raw_sha256": "90c649114def00006e91de3fdcb26e3ee0b141cd0dc9aa435cc35dbfb16844cd",
+  "manifest_sha256": "10e58f3fb6b2a501d54d95afdc5a30ebcdc0d655b228737a601b7defe2b20586",
+  "reasoning": false,
+  "group_records": false,
+  "max_generated_tokens": 2048,
+  "results": [
+    {
+      "id": "T07",
+      "prompt_style": "concise",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "grounding policy: source omits the required numeric count; explicit abstention expected",
+        "passed": false
+      },
+      "generated_tokens": 24,
+      "result": "error",
+      "failure_code": "MODEL_OUTPUT_INVALID",
+      "failure": "Extra field collides with a declared property"
+    },
+    {
+      "id": "T11",
+      "prompt_style": "concise",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 108,
+      "result": "error",
+      "failure_code": "EVIDENCE_MISSING",
+      "failure": null
+    },
+    {
+      "id": "T12",
+      "prompt_style": "concise",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "specified radio-contact facts; any requested generated ID matching its pattern; UTC-equivalent timestamp and case-insensitive hex hash",
+        "passed": false
+      },
+      "generated_tokens": 9,
+      "result": "error",
+      "failure_code": "EVIDENCE_MISSING",
+      "failure": null
+    }
+  ]
+}

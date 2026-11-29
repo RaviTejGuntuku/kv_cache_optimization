@@ -1,0 +1,672 @@
+{
+  "scope": "CPU-only candidate for the two-value task35 BRANCH enum; not a full24-case correction",
+  "gpu_used": false,
+  "frozen_or_runtime_files_edited": false,
+  "lmql_commit": "fc8edd4457dc5a5e4e595302166bec797582bf53",
+  "tokenizer": "Qwen/Qwen3-8B",
+  "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "input_sha256": {
+    "experiments/specs/structured_generation_headroom/manual/lmql/benchmark-stress-35.lmql": "590529b89780e283bf0551f10d49784011ddd4e15f2c610ab056241f0a78bddb",
+    "experiments/specs/structured_generation_headroom/manual/lmql/benchmark-stress-35.patterns.json": "de3ac950950b8cb56cef865cbfce3a12e2912805717deff2a16a7a38afb6a71a",
+    "benchmarking/grammar_headroom/structured_generation_lmtp.py": "9d37e62dc0c05e7bbf86d39f263b3c473b4a54350b0674c4913733140a82ff89",
+    "benchmarking/grammar_headroom/structured_generation_manual.py": "95af1b5ea439c35c2a4e4d431f48adc08675db548f82cd822d21e5991d39db41",
+    "benchmarking/grammar_headroom/structured_generation_session.py": "87d6093452a39b19a9aab1f19a6e0ce09e457b04808ac2e1954db15f6992ebc1"
+  },
+  "derivative_probes": {
+    "capture_quoted": {
+      "pattern": "\"(pojo|json)\"",
+      "valid_arm_failing_prefixes": {
+        "\"pojo\"": [],
+        "\"json\"": []
+      },
+      "empty_quote_is_prefix": true,
+      "empty_quote_derivative": ""
+    },
+    "noncapture_quoted": {
+      "pattern": "\"(?:pojo|json)\"",
+      "valid_arm_failing_prefixes": {
+        "\"pojo\"": [
+          0,
+          1
+        ],
+        "\"json\"": [
+          0
+        ]
+      },
+      "empty_quote_is_prefix": false,
+      "empty_quote_derivative": null
+    },
+    "unquoted": {
+      "pattern": "pojo|json",
+      "valid_arm_failing_prefixes": {
+        "pojo": [],
+        "json": []
+      },
+      "empty_quote_is_prefix": false,
+      "empty_quote_derivative": null
+    },
+    "capture_unquoted": {
+      "pattern": "(pojo|json)",
+      "valid_arm_failing_prefixes": {
+        "pojo": [],
+        "json": []
+      },
+      "empty_quote_is_prefix": false,
+      "empty_quote_derivative": null
+    },
+    "noncapture_unquoted": {
+      "pattern": "(?:pojo|json)",
+      "valid_arm_failing_prefixes": {
+        "pojo": [],
+        "json": []
+      },
+      "empty_quote_is_prefix": false,
+      "empty_quote_derivative": null
+    },
+    "explicit_quoted_arms": {
+      "pattern": "(\"pojo\"|\"json\")",
+      "valid_arm_failing_prefixes": {
+        "\"pojo\"": [],
+        "\"json\"": [
+          0
+        ]
+      },
+      "empty_quote_is_prefix": false,
+      "empty_quote_derivative": null
+    }
+  },
+  "native_qwen_vocabulary_masks": [
+    {
+      "mode": "word",
+      "prefix": "",
+      "derivative": "pojo|json",
+      "non_eos_extra": [],
+      "non_eos_extra_count": 0,
+      "non_eos_missing": [],
+      "non_eos_missing_count": 0,
+      "empty_quote_token3014": false,
+      "raw_vocab_eos_bit": true
+    },
+    {
+      "mode": "word",
+      "prefix": "j",
+      "derivative": "son",
+      "non_eos_extra": [],
+      "non_eos_extra_count": 0,
+      "non_eos_missing": [],
+      "non_eos_missing_count": 0,
+      "empty_quote_token3014": false,
+      "raw_vocab_eos_bit": true
+    },
+    {
+      "mode": "word",
+      "prefix": "p",
+      "derivative": "ojo",
+      "non_eos_extra": [],
+      "non_eos_extra_count": 0,
+      "non_eos_missing": [],
+      "non_eos_missing_count": 0,
+      "empty_quote_token3014": false,
+      "raw_vocab_eos_bit": true
+    },
+    {
+      "mode": "word",
+      "prefix": "js",
+      "derivative": "on",
+      "non_eos_extra": [],
+      "non_eos_extra_count": 0,
+      "non_eos_missing": [],
+      "non_eos_missing_count": 0,
+      "empty_quote_token3014": false,
+      "raw_vocab_eos_bit": true
+    },
+    {
+      "mode": "word",
+      "prefix": "po",
+      "derivative": "jo",
+      "non_eos_extra": [],
+      "non_eos_extra_count": 0,
+      "non_eos_missing": [],
+      "non_eos_missing_count": 0,
+      "empty_quote_token3014": false,
+      "raw_vocab_eos_bit": true
+    },
+    {
+      "mode": "word",
+      "prefix": "jso",
+      "derivative": "n",
+      "non_eos_extra": [],
+      "non_eos_extra_count": 0,
+      "non_eos_missing": [],
+      "non_eos_missing_count": 0,
+      "empty_quote_token3014": false,
+      "raw_vocab_eos_bit": true
+    },
+    {
+      "mode": "word",
+      "prefix": "poj",
+      "derivative": "o",
+      "non_eos_extra": [],
+      "non_eos_extra_count": 0,
+      "non_eos_missing": [],
+      "non_eos_missing_count": 0,
+      "empty_quote_token3014": false,
+      "raw_vocab_eos_bit": true
+    },
+    {
+      "mode": "word",
+      "prefix": "json",
+      "derivative": "",
+      "regexop_requires_eos": true
+    },
+    {
+      "mode": "word",
+      "prefix": "pojo",
+      "derivative": "",
+      "regexop_requires_eos": true
+    },
+    {
+      "mode": "quoted_noncapture",
+      "prefix": "",
+      "derivative": "\"pojo|json\"",
+      "non_eos_extra": [
+        [
+          73,
+          "j"
+        ],
+        [
+          2236,
+          "json"
+        ],
+        [
+          2519,
+          "js"
+        ]
+      ],
+      "non_eos_extra_count": 3,
+      "non_eos_missing": [],
+      "non_eos_missing_count": 0,
+      "empty_quote_token3014": false,
+      "raw_vocab_eos_bit": true
+    },
+    {
+      "mode": "quoted_noncapture",
+      "prefix": "\"",
+      "derivative": "pojo|json\"",
+      "non_eos_extra": [],
+      "non_eos_extra_count": 0,
+      "non_eos_missing": [],
+      "non_eos_missing_count": 0,
+      "empty_quote_token3014": false,
+      "raw_vocab_eos_bit": true
+    },
+    {
+      "mode": "quoted_noncapture",
+      "prefix": "\"j",
+      "derivative": "son\"",
+      "non_eos_extra": [],
+      "non_eos_extra_count": 0,
+      "non_eos_missing": [],
+      "non_eos_missing_count": 0,
+      "empty_quote_token3014": false,
+      "raw_vocab_eos_bit": true
+    },
+    {
+      "mode": "quoted_noncapture",
+      "prefix": "\"p",
+      "derivative": "ojo\"",
+      "non_eos_extra": [],
+      "non_eos_extra_count": 0,
+      "non_eos_missing": [],
+      "non_eos_missing_count": 0,
+      "empty_quote_token3014": false,
+      "raw_vocab_eos_bit": true
+    },
+    {
+      "mode": "quoted_noncapture",
+      "prefix": "\"js",
+      "derivative": "on\"",
+      "non_eos_extra": [],
+      "non_eos_extra_count": 0,
+      "non_eos_missing": [],
+      "non_eos_missing_count": 0,
+      "empty_quote_token3014": false,
+      "raw_vocab_eos_bit": true
+    },
+    {
+      "mode": "quoted_noncapture",
+      "prefix": "\"po",
+      "derivative": "jo\"",
+      "non_eos_extra": [],
+      "non_eos_extra_count": 0,
+      "non_eos_missing": [],
+      "non_eos_missing_count": 0,
+      "empty_quote_token3014": false,
+      "raw_vocab_eos_bit": true
+    },
+    {
+      "mode": "quoted_noncapture",
+      "prefix": "\"jso",
+      "derivative": "n\"",
+      "non_eos_extra": [],
+      "non_eos_extra_count": 0,
+      "non_eos_missing": [],
+      "non_eos_missing_count": 0,
+      "empty_quote_token3014": false,
+      "raw_vocab_eos_bit": true
+    },
+    {
+      "mode": "quoted_noncapture",
+      "prefix": "\"poj",
+      "derivative": "o\"",
+      "non_eos_extra": [],
+      "non_eos_extra_count": 0,
+      "non_eos_missing": [],
+      "non_eos_missing_count": 0,
+      "empty_quote_token3014": false,
+      "raw_vocab_eos_bit": true
+    },
+    {
+      "mode": "quoted_noncapture",
+      "prefix": "\"json",
+      "derivative": "\"",
+      "non_eos_extra": [],
+      "non_eos_extra_count": 0,
+      "non_eos_missing": [],
+      "non_eos_missing_count": 0,
+      "empty_quote_token3014": false,
+      "raw_vocab_eos_bit": true
+    },
+    {
+      "mode": "quoted_noncapture",
+      "prefix": "\"pojo",
+      "derivative": "\"",
+      "non_eos_extra": [],
+      "non_eos_extra_count": 0,
+      "non_eos_missing": [],
+      "non_eos_missing_count": 0,
+      "empty_quote_token3014": false,
+      "raw_vocab_eos_bit": true
+    },
+    {
+      "mode": "quoted_noncapture",
+      "prefix": "\"json\"",
+      "derivative": "",
+      "regexop_requires_eos": true
+    },
+    {
+      "mode": "quoted_noncapture",
+      "prefix": "\"pojo\"",
+      "derivative": "",
+      "regexop_requires_eos": true
+    }
+  ],
+  "tiny_qwen_normal_queries": [
+    {
+      "constraint": "REGEX(WORD, ENUM)",
+      "trial": 0,
+      "output": "\"json\"",
+      "valid": true,
+      "calls": 2,
+      "generated": 32,
+      "tokens": [
+        [
+          73,
+          73,
+          2236
+        ],
+        [
+          930,
+          930,
+          704
+        ]
+      ]
+    },
+    {
+      "constraint": "REGEX(WORD, ENUM)",
+      "trial": 1,
+      "output": "\"json\"",
+      "valid": true,
+      "calls": 3,
+      "generated": 48,
+      "tokens": [
+        [
+          73,
+          73,
+          2519
+        ],
+        [
+          82,
+          930,
+          704
+        ],
+        [
+          78,
+          263,
+          263
+        ]
+      ]
+    },
+    {
+      "constraint": "REGEX(WORD, ENUM)",
+      "trial": 2,
+      "output": "\"json\"",
+      "valid": true,
+      "calls": 2,
+      "generated": 32,
+      "tokens": [
+        [
+          2519,
+          2519,
+          79
+        ],
+        [
+          78,
+          78,
+          263
+        ]
+      ]
+    },
+    {
+      "constraint": "REGEX(WORD, ENUM)",
+      "trial": 3,
+      "output": "\"pojo\"",
+      "valid": true,
+      "calls": 2,
+      "generated": 32,
+      "tokens": [
+        [
+          79,
+          5368,
+          2519
+        ],
+        [
+          21265,
+          21265,
+          78
+        ]
+      ]
+    },
+    {
+      "constraint": "REGEX(WORD, ENUM)",
+      "trial": 4,
+      "output": "\"json\"",
+      "valid": true,
+      "calls": 1,
+      "generated": 16,
+      "tokens": [
+        [
+          2236,
+          73,
+          2519
+        ]
+      ]
+    },
+    {
+      "constraint": "REGEX(WORD, ENUM)",
+      "trial": 5,
+      "output": "\"pojo\"",
+      "valid": true,
+      "calls": 2,
+      "generated": 32,
+      "tokens": [
+        [
+          79,
+          79,
+          2236
+        ],
+        [
+          21265,
+          21265,
+          21265
+        ]
+      ]
+    },
+    {
+      "constraint": "WORD in CHOICES",
+      "trial": 0,
+      "output": "\"pojo\"",
+      "valid": true,
+      "calls": 1,
+      "generated": 16,
+      "tokens": [
+        [
+          5368,
+          5368,
+          2236
+        ]
+      ]
+    },
+    {
+      "constraint": "WORD in CHOICES",
+      "trial": 1,
+      "output": "\"json\"",
+      "valid": true,
+      "calls": 1,
+      "generated": 16,
+      "tokens": [
+        [
+          2236,
+          2236,
+          2236
+        ]
+      ]
+    },
+    {
+      "constraint": "WORD in CHOICES",
+      "trial": 2,
+      "output": "\"pojo\"",
+      "valid": true,
+      "calls": 1,
+      "generated": 16,
+      "tokens": [
+        [
+          5368,
+          5368,
+          2236
+        ]
+      ]
+    },
+    {
+      "constraint": "WORD in CHOICES",
+      "trial": 3,
+      "output": "\"pojo\"",
+      "valid": true,
+      "calls": 1,
+      "generated": 16,
+      "tokens": [
+        [
+          5368,
+          5368,
+          5368
+        ]
+      ]
+    },
+    {
+      "constraint": "WORD in CHOICES",
+      "trial": 4,
+      "output": "\"json\"",
+      "valid": true,
+      "calls": 1,
+      "generated": 16,
+      "tokens": [
+        [
+          2236,
+          5368,
+          2236
+        ]
+      ]
+    },
+    {
+      "constraint": "WORD in CHOICES",
+      "trial": 5,
+      "output": "\"json\"",
+      "valid": true,
+      "calls": 1,
+      "generated": 16,
+      "tokens": [
+        [
+          2236,
+          2236,
+          2236
+        ]
+      ]
+    }
+  ],
+  "tiny_qwen_eos_plus5_queries": [
+    {
+      "effective_bias": [
+        {
+          "151645": 0.0,
+          "151643": 0.0,
+          "3014": 0.0,
+          "2236": 100.0,
+          "5368": 100.0,
+          "73": 100.0,
+          "79": 100.0
+        }
+      ]
+    },
+    {
+      "effective_bias": [
+        {
+          "151645": 0.0,
+          "151643": 0.0,
+          "3014": 0.0,
+          "2236": 0.0,
+          "5368": 0.0,
+          "73": 0.0,
+          "79": 0.0
+        }
+      ]
+    },
+    {
+      "constraint": "REGEX(WORD, ENUM)",
+      "trial": 0,
+      "output": "\"json\"",
+      "valid": true,
+      "calls": 2,
+      "generated": 32,
+      "tokens": [
+        [
+          73,
+          73,
+          2236
+        ],
+        [
+          930,
+          930,
+          704
+        ]
+      ]
+    },
+    {
+      "effective_bias": [
+        {
+          "151645": 0.0,
+          "151643": 0.0,
+          "3014": 0.0,
+          "2236": 100.0,
+          "5368": 100.0,
+          "73": 0.0,
+          "79": 0.0
+        }
+      ]
+    },
+    {
+      "constraint": "WORD in CHOICES",
+      "trial": 0,
+      "output": "\"pojo\"",
+      "valid": true,
+      "calls": 1,
+      "generated": 16,
+      "tokens": [
+        [
+          5368,
+          5368,
+          2236
+        ]
+      ]
+    }
+  ],
+  "tiny_qwen_extreme_eos_plus10000_queries": [
+    {
+      "constraint": "REGEX(WORD, ENUM)",
+      "trial": 0,
+      "output": "\"\"",
+      "valid": false,
+      "calls": 1,
+      "generated": 1,
+      "tokens": [
+        [
+          151643
+        ]
+      ]
+    },
+    {
+      "constraint": "WORD in CHOICES",
+      "trial": 0,
+      "output": "\"\"",
+      "valid": false,
+      "calls": 1,
+      "generated": 1,
+      "tokens": [
+        [
+          151643
+        ]
+      ]
+    }
+  ],
+  "task35_in_memory_branch_candidate_fixtures": [
+    {
+      "trial": 0,
+      "output": "{\"emitEvent\":true,\"enabled\":false,\"name\":\"\",\"parameters\":{\"pii\":[{\"pojo\":{\"field\":\"user_id\"}}],\"strategy\":{\"pseudonymize\":{\"hashFunction\":\"MD5\",\"salt\":\"salt\"}}},\"vendor\":\"vendor\"}",
+      "oracle_valid": true,
+      "branch": "pojo",
+      "generated": 240
+    },
+    {
+      "trial": 1,
+      "output": "{\"emitEvent\":true,\"enabled\":false,\"name\":\"\",\"parameters\":{\"pii\":[{\"json\":{\"field\":\"contexts\",\"jsonPath\":\"$.x\",\"schemaCriterion\":\"iglu:a/b/c/1-0-0\"}}],\"strategy\":{\"pseudonymize\":{\"hashFunction\":\"MD5\",\"salt\":\"salt\"}}},\"vendor\":\"vendor\"}",
+      "oracle_valid": true,
+      "branch": "json",
+      "generated": 384
+    },
+    {
+      "trial": 2,
+      "output": "{\"emitEvent\":true,\"enabled\":false,\"name\":\"\",\"parameters\":{\"pii\":[{\"pojo\":{\"field\":\"user_id\"}}],\"strategy\":{\"pseudonymize\":{\"hashFunction\":\"MD5\",\"salt\":\"salt\"}}},\"vendor\":\"vendor\"}",
+      "oracle_valid": true,
+      "branch": "pojo",
+      "generated": 288
+    },
+    {
+      "trial": 3,
+      "output": "{\"emitEvent\":true,\"enabled\":false,\"name\":\"\",\"parameters\":{\"pii\":[{\"pojo\":{\"field\":\"user_id\"}}],\"strategy\":{\"pseudonymize\":{\"hashFunction\":\"MD5\",\"salt\":\"salt\"}}},\"vendor\":\"vendor\"}",
+      "oracle_valid": true,
+      "branch": "pojo",
+      "generated": 272
+    },
+    {
+      "trial": 4,
+      "output": "{\"emitEvent\":true,\"enabled\":false,\"name\":\"\",\"parameters\":{\"pii\":[{\"pojo\":{\"field\":\"user_id\"}}],\"strategy\":{\"pseudonymize\":{\"hashFunction\":\"MD5\",\"salt\":\"salt\"}}},\"vendor\":\"vendor\"}",
+      "oracle_valid": true,
+      "branch": "pojo",
+      "generated": 256
+    },
+    {
+      "trial": 5,
+      "output": "{\"emitEvent\":true,\"enabled\":false,\"name\":\"\",\"parameters\":{\"pii\":[{\"json\":{\"field\":\"contexts\",\"jsonPath\":\"$.x\",\"schemaCriterion\":\"iglu:a/b/c/1-0-0\"}}],\"strategy\":{\"pseudonymize\":{\"hashFunction\":\"MD5\",\"salt\":\"salt\"}}},\"vendor\":\"vendor\"}",
+      "oracle_valid": true,
+      "branch": "json",
+      "generated": 320
+    }
+  ],
+  "task35_fixture_caveat": "Other fields are narrowed with native singleton fixture constraints. Both BRANCH_WORD choices remain unrestricted. This proves branch composition, not a complete unrestricted task35 fix.",
+  "do_not_generalize_shared_prefix_counterexample": {
+    "pattern": "user_id|user_ipaddress",
+    "native_d_empty": "user_id|paddress",
+    "valid_user_ipaddress_lost": true,
+    "hand_factored_pattern": "(user_i(d|paddress))",
+    "hand_factored_valid_prefix_checks_pass": true
+  }
+}

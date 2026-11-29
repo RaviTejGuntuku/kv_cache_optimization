@@ -1,0 +1,162 @@
+{
+  "mode": "cpu_token_mask_replay",
+  "model_inference": false,
+  "original_schemas": true,
+  "manifest_sha256": "1e2e1452087a3cf3b9a5b6c98a9a6aa1c8aa22dbefe1ca6999d6c245768bb3fc",
+  "manifest": "experiments/specs/headroom35_exclusivity_probe.json",
+  "compiler_sha256": "cf278d48b80d5070dce7a949c309a1156748db1066c968f4680452010d5edc9f",
+  "runtime_sha256": "724dba9bd8e58ac6694b327b5256fe378bdfb36f58f070852f790993317f06d7",
+  "versions": {
+    "xgrammar": "0.2.8",
+    "llguidance": "1.9.1",
+    "transformers": "4.57.1",
+    "jsonschema": "4.25.1"
+  },
+  "settings": {
+    "xgrammar": {
+      "strict_mode": false,
+      "any_order": false
+    },
+    "xgrammar_any_order": {
+      "strict_mode": false,
+      "any_order": true
+    },
+    "llguidance": {
+      "lenient": false,
+      "coerce_one_of": false
+    }
+  },
+  "tasks": [
+    {
+      "id": "benchmark-stress-35",
+      "schema_origin": "original",
+      "schema_sha256": "c41f4b767f055b042218ca9d658f440c52bdee020708c7a81925dc9590bec291",
+      "target_outcome": "valid_generation",
+      "systems": {
+        "ours": {
+          "status": "compiled",
+          "code": null,
+          "compile_seconds": 0.8013989579631016,
+          "scope": "scripted value reachability; not model accuracy",
+          "probes": [
+            {
+              "label": "pojo-only",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 9
+            },
+            {
+              "label": "json-only",
+              "oracle_valid": true,
+              "accepted_value": true,
+              "status": "success",
+              "code": null,
+              "holes": 11
+            },
+            {
+              "label": "both-branches",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 4
+            },
+            {
+              "label": "neither-branch",
+              "oracle_valid": false,
+              "accepted_value": false,
+              "status": "error",
+              "code": "MODEL_BACKEND_ERROR",
+              "holes": 4
+            }
+          ],
+          "invalid_probes_accepted": 0,
+          "valid_probes_blocked": 0
+        },
+        "xgrammar": {
+          "probes": [
+            {
+              "label": "pojo-only",
+              "oracle_valid": true,
+              "wire": "{\"emitEvent\":false,\"enabled\":true,\"name\":\"pii_enrichment_config\",\"parameters\":{\"pii\":[{\"pojo\":{\"field\":\"user_id\"}}],\"strategy\":{\"pseudonymize\":{\"hashFunction\":\"SHA-256\",\"salt\":\"test\"}}},\"vendor\":\"com.snowplowanalytics.snowplow.enrichments\"}",
+              "accepted_including_eos": true,
+              "tokens": 69
+            },
+            {
+              "label": "json-only",
+              "oracle_valid": true,
+              "wire": "{\"emitEvent\":false,\"enabled\":true,\"name\":\"pii_enrichment_config\",\"parameters\":{\"pii\":[{\"json\":{\"field\":\"contexts\",\"jsonPath\":\"$.user\",\"schemaCriterion\":\"iglu:com.acme/event/jsonschema/1-0-0\"}}],\"strategy\":{\"pseudonymize\":{\"hashFunction\":\"SHA-256\",\"salt\":\"test\"}}},\"vendor\":\"com.snowplowanalytics.snowplow.enrichments\"}",
+              "accepted_including_eos": true,
+              "tokens": 92
+            },
+            {
+              "label": "both-branches",
+              "oracle_valid": false,
+              "wire": "{\"emitEvent\":false,\"enabled\":true,\"name\":\"pii_enrichment_config\",\"parameters\":{\"pii\":[{\"json\":{\"field\":\"contexts\",\"jsonPath\":\"$.user\",\"schemaCriterion\":\"iglu:com.acme/event/jsonschema/1-0-0\"},\"pojo\":{\"field\":\"user_id\"}}],\"strategy\":{\"pseudonymize\":{\"hashFunction\":\"SHA-256\",\"salt\":\"test\"}}},\"vendor\":\"com.snowplowanalytics.snowplow.enrichments\"}",
+              "accepted_including_eos": true,
+              "tokens": 100
+            },
+            {
+              "label": "neither-branch",
+              "oracle_valid": false,
+              "wire": "{\"emitEvent\":false,\"enabled\":true,\"name\":\"pii_enrichment_config\",\"parameters\":{\"pii\":[{}],\"strategy\":{\"pseudonymize\":{\"hashFunction\":\"SHA-256\",\"salt\":\"test\"}}},\"vendor\":\"com.snowplowanalytics.snowplow.enrichments\"}",
+              "accepted_including_eos": true,
+              "tokens": 62
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.030712375009898096,
+          "invalid_probes_accepted": 2,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.08003950002603233
+        },
+        "xgrammar_any_order": {
+          "probes": [
+            {
+              "label": "pojo-only",
+              "oracle_valid": true,
+              "wire": "{\"vendor\":\"com.snowplowanalytics.snowplow.enrichments\",\"name\":\"pii_enrichment_config\",\"enabled\":true,\"emitEvent\":false,\"parameters\":{\"pii\":[{\"pojo\":{\"field\":\"user_id\"}}],\"strategy\":{\"pseudonymize\":{\"hashFunction\":\"SHA-256\",\"salt\":\"test\"}}}}",
+              "accepted_including_eos": true,
+              "tokens": 69
+            },
+            {
+              "label": "json-only",
+              "oracle_valid": true,
+              "wire": "{\"vendor\":\"com.snowplowanalytics.snowplow.enrichments\",\"name\":\"pii_enrichment_config\",\"enabled\":true,\"emitEvent\":false,\"parameters\":{\"pii\":[{\"json\":{\"field\":\"contexts\",\"jsonPath\":\"$.user\",\"schemaCriterion\":\"iglu:com.acme/event/jsonschema/1-0-0\"}}],\"strategy\":{\"pseudonymize\":{\"hashFunction\":\"SHA-256\",\"salt\":\"test\"}}}}",
+              "accepted_including_eos": true,
+              "tokens": 92
+            },
+            {
+              "label": "both-branches",
+              "oracle_valid": false,
+              "wire": "{\"vendor\":\"com.snowplowanalytics.snowplow.enrichments\",\"name\":\"pii_enrichment_config\",\"enabled\":true,\"emitEvent\":false,\"parameters\":{\"pii\":[{\"json\":{\"field\":\"contexts\",\"jsonPath\":\"$.user\",\"schemaCriterion\":\"iglu:com.acme/event/jsonschema/1-0-0\"},\"pojo\":{\"field\":\"user_id\"}}],\"strategy\":{\"pseudonymize\":{\"hashFunction\":\"SHA-256\",\"salt\":\"test\"}}}}",
+              "accepted_including_eos": true,
+              "tokens": 100
+            },
+            {
+              "label": "neither-branch",
+              "oracle_valid": false,
+              "wire": "{\"vendor\":\"com.snowplowanalytics.snowplow.enrichments\",\"name\":\"pii_enrichment_config\",\"enabled\":true,\"emitEvent\":false,\"parameters\":{\"pii\":[{}],\"strategy\":{\"pseudonymize\":{\"hashFunction\":\"SHA-256\",\"salt\":\"test\"}}}}",
+              "accepted_including_eos": true,
+              "tokens": 62
+            }
+          ],
+          "status": "compiled",
+          "compile_seconds": 0.015176624990999699,
+          "invalid_probes_accepted": 2,
+          "valid_probes_blocked": 0,
+          "total_seconds": 0.023529958969447762
+        },
+        "llguidance": {
+          "probes": [],
+          "warnings": [],
+          "status": "error",
+          "error": "oneOf constraints are not supported. Enable 'coerce_one_of' option to approximate oneOf with anyOf",
+          "total_seconds": 0.008603958995081484
+        }
+      }
+    }
+  ]
+}

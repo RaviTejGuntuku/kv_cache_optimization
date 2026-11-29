@@ -1,0 +1,36 @@
+{
+  "schema": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 3,
+    "not": {
+      "enum": [
+        1,
+        2
+      ]
+    }
+  },
+  "numeric_profile": {
+    "significant_digits": 2,
+    "min_order": -2,
+    "max_order": 2
+  },
+  "independent_sessions": [
+    {
+      "wire": "1.0",
+      "result": {
+        "status": "error",
+        "code": "MODEL_OUTPUT_INVALID",
+        "message": "Number violates compiled numeric language"
+      }
+    },
+    {
+      "wire": "1.5",
+      "result": {
+        "status": "success",
+        "value": 1.5,
+        "output_bytes": 3
+      }
+    }
+  ]
+}

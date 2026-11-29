@@ -1,0 +1,55 @@
+{
+  "scope": "Same replacement RTX 4090 host, serial cold requests, single greedy sample. Only mask-server binary changes. Not warm serving throughput.",
+  "raw_files": [
+    {
+      "path": "experiments/results/20261126_gpu_checkpoint/gpu-replacement/mask-before-3.json",
+      "sha256": "dfcf3017c8e684b804e189c7b613152d2add2ae6b931561addc51e325983fa21"
+    },
+    {
+      "path": "experiments/results/20261126_gpu_checkpoint/gpu-replacement/optimized-15.json",
+      "sha256": "0058132183a3ff984cb6841f1b6403bfd325726489a2b3a48f745dae3f2139d1"
+    },
+    {
+      "path": "experiments/results/20261126_gpu_checkpoint/gpu/full-2048.json",
+      "sha256": "b0c72519dad6a940afee3fb8fc942c39b95a1f5f83a26ea54127e1e93b685228"
+    }
+  ],
+  "optimized_valid": 15,
+  "optimized_tasks": 15,
+  "original_values_identical": 15,
+  "original_hole_wires_identical": 15,
+  "before_mask_sha256": "5350a9a27a5284fb396150b5704301ec0c5fcbccd91f0f342d7984743f79f575",
+  "after_mask_sha256": "dadf72650654f12f885caa76d9b6ffca179f9c6e43afe0ceae2fc1051fe2e3f1",
+  "rows": [
+    {
+      "id": "D13",
+      "before_seconds": 5.408738384023309,
+      "after_seconds": 5.4554577260278165,
+      "cold_speedup": 0.9914362195894927,
+      "before_mask_seconds": 0.2652591197984293,
+      "after_mask_seconds": 0.2727045681094751,
+      "same_value": true,
+      "same_generated_tokens": true
+    },
+    {
+      "id": "benchmark-stress-35",
+      "before_seconds": 173.33376177796163,
+      "after_seconds": 25.995902862981893,
+      "cold_speedup": 6.667733861430468,
+      "before_mask_seconds": 152.754750930937,
+      "after_mask_seconds": 5.305948067107238,
+      "same_value": true,
+      "same_generated_tokens": true
+    },
+    {
+      "id": "benchmark-stress-12",
+      "before_seconds": 90.04529220703989,
+      "after_seconds": 82.41586309392005,
+      "cold_speedup": 1.0925723377358245,
+      "before_mask_seconds": 21.66237994923722,
+      "after_mask_seconds": 14.516311458311975,
+      "same_value": true,
+      "same_generated_tokens": true
+    }
+  ]
+}

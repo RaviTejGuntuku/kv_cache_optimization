@@ -1,0 +1,190 @@
+from benchmarking.grammar_headroom.manual_lmql_case30 import check_expiration30, check_handle_oneof30
+import json
+from benchmarking.grammar_headroom.manual_lmql_primitives import json_value
+sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+    @lmql.query
+    async def handle(PREFIX, PAIRS, PATH):
+        '''lmql
+        sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+            "{PREFIX}"
+            P = dict(PAIRS)
+            "{{"
+            "[BRANCH]" where REGEX(BRANCH, P['HANDLE_BRANCH'])
+            if BRANCH == '"type":':
+                "[TYPE]" where REGEX(TYPE, P['NONEMPTY'])
+                "[KEY_PREFIX]" where REGEX(KEY_PREFIX, P['OPTIONAL_KEY_PREFIX'])
+                haskey = KEY_PREFIX != ''
+                if haskey:
+                    "[KEY]" where REGEX(KEY, P['NONEMPTY'])
+                excluded_keys = ['type','key']
+            else:
+                "[KNOWN_TYPE]" where REGEX(KNOWN_TYPE, P['HANDLE_KNOWN'])
+                is_remote = KNOWN_TYPE in P['KNOWN_THREE']
+                if is_remote:
+                    ',"key":[KEY]' where REGEX(KEY, P['NONEMPTY'])
+                excluded_keys = ['knownType','key'] if is_remote else ['knownType']
+            seen = [','+json.dumps(k)+':' for k in excluded_keys]
+            while True:
+                "[NEXT]" where REGEX(NEXT, P['OPEN_NEXT']) and (NEXT == '}' or not NEXT in seen)
+                if NEXT == '}':
+                    break
+                key = json.loads(NEXT[1:-1])
+                if key == 'name':
+                    "[NAME]" where REGEX(NAME, P['STRING'])
+                elif key == 'expirationMode':
+                    "[MODE]" where REGEX(MODE, P['EXPIRATION_MODE'])
+                elif key == 'expirationTimeout':
+                    "[TIMEOUT]" where REGEX(TIMEOUT, P['NONEMPTY'])
+                    check_expiration30(json.loads(TIMEOUT), list(PATH)+['expirationTimeout'])
+                elif key in ['isBackplaneSource','enablePerformanceCounters','enableStatistics']:
+                    "[BOOL]" where REGEX(BOOL, P['BOOLEAN'])
+                elif key == 'type':
+                    # Local handles can retain a nonempty custom type when an
+                    # invalid key prevents unknownHandle from matching.
+                    OTHER_TYPE = json_value(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                    "{OTHER_TYPE}"
+                elif key == 'knownType':
+                    OTHER_KNOWN = json_value(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                    "{OTHER_KNOWN}"
+                else:
+                    EXTRA = json_value(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                    "{EXTRA}"
+                seen.append(NEXT)
+            check_handle_oneof30(json.loads(context.prompt[len(PREFIX):]), list(PATH))
+            return context.prompt[len(PREFIX):]
+        '''
+    @lmql.query
+    async def factory(PREFIX, PAIRS, role):
+        '''lmql
+        sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+            "{PREFIX}"
+            P = dict(PAIRS)
+            "{{"
+            "[BRANCH]" where REGEX(BRANCH, P['FACTORY_BRANCH'])
+            if BRANCH == '"knownType":':
+                if role == 'loggerFactory':
+                    LOGGER = P['LOGGER']
+                    '{LOGGER}'
+                else:
+                    "[SERIALIZER]" where REGEX(SERIALIZER, P['SERIALIZER'])
+            else:
+                "[TYPE]" where REGEX(TYPE, P['STRING'])
+            "}}"
+            return context.prompt[len(PREFIX):]
+        '''
+    @lmql.query
+    async def backplane(PREFIX, PAIRS):
+        '''lmql
+        sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+            "{PREFIX}"
+            P = dict(PAIRS)
+            '{{"key":[KEY]' where REGEX(KEY, P['NONEMPTY'])
+            "[BRANCH]" where REGEX(BRANCH, P['BACKPLANE_BRANCH'])
+            if BRANCH == ',"knownType":':
+                REDIS_LITERAL = P['REDIS_LITERAL']
+                '{REDIS_LITERAL}'
+            else:
+                "[TYPE]" where REGEX(TYPE, P['STRING'])
+            "[NEXT]" where REGEX(NEXT, P['CHANNEL_OPTION'])
+            if NEXT != '}':
+                "[CHANNEL]}}" where REGEX(CHANNEL, P['NONEMPTY'])
+            return context.prompt[len(PREFIX):]
+        '''
+    @lmql.query
+    async def manager(PREFIX, PAIRS, INDEX):
+        '''lmql
+        sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+            "{PREFIX}"
+            P = dict(PAIRS)
+            '{{"handles":[['
+            handle_index = 0
+            while True:
+                HANDLE = handle(context.prompt, PAIRS, ('cacheManagers', INDEX, 'handles', handle_index), model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                "{HANDLE}"
+                handle_index += 1
+                "[TAIL]" where REGEX(TAIL, P['ARRAY_TAIL'])
+                if TAIL == ']':
+                    break
+            fields = ['name','updateMode','maxRetries','retryTimeout','backplane','loggerFactory','serializer']
+            while True:
+                pattern = '(}|,'+'|,'.join('"'+f+'":' for f in fields)+')' if fields else '}'
+                "[NEXT]" where REGEX(NEXT, pattern)
+                if NEXT == '}':
+                    break
+                key = json.loads(NEXT[1:-1])
+                fields.remove(key)
+                if key == 'name':
+                    "[NAME]" where REGEX(NAME, P['STRING'])
+                elif key == 'updateMode':
+                    "[UPDATE]" where REGEX(UPDATE, P['UPDATE_MODE'])
+                elif key in ['maxRetries','retryTimeout']:
+                    "[INT]" where REGEX(INT, P['NONNEGATIVE'])
+                elif key == 'backplane':
+                    BACKPLANE = backplane(context.prompt, PAIRS, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                    "{BACKPLANE}"
+                else:
+                    FACTORY = factory(context.prompt, PAIRS, key, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                    "{FACTORY}"
+            return context.prompt[len(PREFIX):]
+        '''
+    @lmql.query
+    async def redis(PREFIX, PAIRS):
+        '''lmql
+        sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+            "{PREFIX}"
+            P = dict(PAIRS)
+            # Every redisConfiguration needs an endpoint with an impossible host.
+            # Only the connection-string branch of the original anyOf is satisfiable.
+            '{{"key":[KEY]' where REGEX(KEY, P['NONEMPTY'])
+            ',"connectionString":[CONNECTION]' where REGEX(CONNECTION, P['NONEMPTY'])
+            fields = ['strictCompatibilityModeVersion','twemproxyEnabled','database']
+            while True:
+                pattern = '(}|,'+'|,'.join('"'+f+'":' for f in fields)+')' if fields else '}'
+                "[NEXT]" where REGEX(NEXT, pattern)
+                if NEXT == '}':
+                    break
+                key = json.loads(NEXT[1:-1])
+                fields.remove(key)
+                if key == 'strictCompatibilityModeVersion':
+                    "[VERSION]" where REGEX(VERSION, P['NONEMPTY'])
+                elif key == 'twemproxyEnabled':
+                    "[BOOL]" where REGEX(BOOL, P['BOOLEAN'])
+                else:
+                    "[INT]" where REGEX(INT, P['NONNEGATIVE'])
+            return context.prompt[len(PREFIX):]
+        '''
+    converted = []
+    for pattern_key, pattern_value in PATTERNS.items():
+        if isinstance(pattern_value, list):
+            pattern_value = tuple(pattern_value)
+        converted.append((pattern_key, pattern_value))
+    PARAMETERS = tuple(converted)
+    "{PREFIX}"
+    '{{"cacheManagers":[['
+    manager_index = 0
+    while True:
+        MANAGER = manager(context.prompt, PARAMETERS, manager_index, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+        "{MANAGER}"
+        manager_index += 1
+        "[TAIL]" where REGEX(TAIL, PATTERNS['ARRAY_TAIL'])
+        if TAIL == ']':
+            break
+    seen = [',"cacheManagers":']
+    while True:
+        "[NEXT]" where REGEX(NEXT, PATTERNS['OPEN_NEXT']) and (NEXT == '}' or not NEXT in seen)
+        if NEXT == '}':
+            break
+        key = json.loads(NEXT[1:-1])
+        if key == 'redis':
+            "[["
+            while True:
+                REDIS = redis(context.prompt, PARAMETERS, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+                "{REDIS}"
+                "[REDIS_TAIL]" where REGEX(REDIS_TAIL, PATTERNS['ARRAY_TAIL'])
+                if REDIS_TAIL == ']':
+                    break
+        else:
+            EXTRA = json_value(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+            "{EXTRA}"
+        seen.append(NEXT)
+    return context.prompt[len(PREFIX):]

@@ -1,0 +1,933 @@
+{
+  "raw_path": "experiments/results/pilot_20261125_targeted/full-8b-2048.json",
+  "raw_sha256": "f193d0b8ade012caa8f1515677859e0b024fe77a541c9b11c51af23ad4bc9367",
+  "manifest_sha256": "f1cb18c77ce06f72648cbdd75502f87e8c8fef1018373d0274c0eddaaea38f59",
+  "observed_matrix": {
+    "tasks": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S14"
+    ],
+    "systems": [
+      "llguidance",
+      "ours_local_masks",
+      "plain",
+      "xgrammar",
+      "xgrammar_any_order"
+    ],
+    "missing_pairs": [],
+    "note": "Observed subset only; does not assert that all intended tasks were run"
+  },
+  "scorer_sha256": "ecca89acbd404fa730a2385ee5edc7f72becc543ae824a9fb72297330b0cc66e",
+  "validator_adapter_sha256": "038c27b677b81076956504a0257bb895fc68b660d88ecffb38d63ec6381435fd",
+  "scope": "Selected development tasks; not representative coverage or warm serving performance",
+  "results": [
+    {
+      "id": "S01",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 34,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S01",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 60,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S01",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 60,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S01",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 60,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S01",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unimplemented keys: [\"if\", \"then\"]"
+    },
+    {
+      "id": "S02",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: witness-only prompt; upstream reference is one example, not a factual target",
+      "generated_tokens": 16,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S02",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": "not_scored: witness-only prompt; upstream reference is one example, not a factual target",
+      "generated_tokens": 33,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S02",
+      "system": "xgrammar",
+      "schema_valid": null,
+      "semantic_score": "not_scored: witness-only prompt; upstream reference is one example, not a factual target",
+      "generated_tokens": 2048,
+      "result": "error",
+      "failure_code": null,
+      "failure": "TOKEN_LIMIT_EXCEEDED",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "S02",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": "not_scored: witness-only prompt; upstream reference is one example, not a factual target",
+      "generated_tokens": 33,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S02",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": "not_scored: witness-only prompt; upstream reference is one example, not a factual target",
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unimplemented keys: [\"else\", \"if\", \"then\"]"
+    },
+    {
+      "id": "S03",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 25,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S03",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 52,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S03",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 52,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S03",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 52,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S03",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unimplemented keys: [\"if\", \"then\"]"
+    },
+    {
+      "id": "S04",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "four explicit source facts; optional edibility-note paraphrase is not scored",
+        "passed": true
+      },
+      "generated_tokens": 37,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S04",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "four explicit source facts; optional edibility-note paraphrase is not scored",
+        "passed": true
+      },
+      "generated_tokens": 82,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S04",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "four explicit source facts; optional edibility-note paraphrase is not scored",
+        "passed": true
+      },
+      "generated_tokens": 82,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S04",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "four explicit source facts; optional edibility-note paraphrase is not scored",
+        "passed": true
+      },
+      "generated_tokens": 82,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S04",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "four explicit source facts; optional edibility-note paraphrase is not scored",
+        "passed": false
+      },
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unimplemented keys: [\"else\", \"if\", \"then\"]"
+    },
+    {
+      "id": "S05",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "grounding policy: source omits the required numeric count; explicit abstention expected",
+        "passed": false
+      },
+      "generated_tokens": 16,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S05",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "grounding policy: source omits the required numeric count; explicit abstention expected",
+        "passed": false
+      },
+      "generated_tokens": 47,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S05",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "grounding policy: source omits the required numeric count; explicit abstention expected",
+        "passed": false
+      },
+      "generated_tokens": 47,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S05",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "grounding policy: source omits the required numeric count; explicit abstention expected",
+        "passed": false
+      },
+      "generated_tokens": 47,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S05",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "grounding policy: source omits the required numeric count; explicit abstention expected",
+        "passed": false
+      },
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unimplemented keys: [\"else\", \"if\", \"then\"]"
+    },
+    {
+      "id": "S06",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 4,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S06",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 7,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S06",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 7,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S06",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 7,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S06",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unimplemented keys: [\"uniqueItems\"]"
+    },
+    {
+      "id": "S07",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 2,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S07",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 7,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S07",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 7,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S07",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 7,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S07",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unimplemented keys: [\"contains\", \"maxContains\", \"minContains\", \"uniqueItems\"]"
+    },
+    {
+      "id": "S08",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 4,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S08",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 10,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S08",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 10,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S08",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 10,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S08",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unimplemented keys: [\"contains\", \"maxContains\", \"minContains\"]"
+    },
+    {
+      "id": "S09",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 10,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S09",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 10,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S09",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 10,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S09",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 10,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S09",
+      "system": "llguidance",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 10,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S10",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": 4,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S10",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 24,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S10",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 24,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S10",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 24,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S10",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unimplemented keys: [\"dependentRequired\"]"
+    },
+    {
+      "id": "S11",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 2,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S11",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 351,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S11",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 351,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S11",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 351,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S11",
+      "system": "llguidance",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 351,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S12",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 2,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S12",
+      "system": "plain",
+      "schema_valid": false,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": 7,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S12",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 4,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S12",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 4,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S12",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unimplemented keys: [\"not\"]"
+    },
+    {
+      "id": "S13",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 9,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S13",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 9,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S13",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 9,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S13",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 9,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S13",
+      "system": "llguidance",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 9,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S14",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 2,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S14",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 10,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S14",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 10,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S14",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 10,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "S14",
+      "system": "llguidance",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 10,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    }
+  ]
+}

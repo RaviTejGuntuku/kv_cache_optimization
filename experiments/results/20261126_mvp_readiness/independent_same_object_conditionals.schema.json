@@ -1,0 +1,52 @@
+{
+  "type": "object",
+  "properties": {
+    "a": {
+      "type": "boolean"
+    },
+    "b": {
+      "type": "boolean"
+    },
+    "x": {
+      "type": "string"
+    },
+    "y": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "a",
+    "b"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "a": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "x"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "b": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "y"
+        ]
+      }
+    }
+  ]
+}

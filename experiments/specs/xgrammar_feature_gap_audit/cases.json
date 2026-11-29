@@ -1,0 +1,234 @@
+[
+  {
+    "id": "conditional",
+    "origin": "Authored CPU separating example; not an upstream semantic benchmark",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "enum": [
+            "air",
+            "ground"
+          ]
+        },
+        "insured": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "method"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "method": {
+            "const": "air"
+          }
+        },
+        "required": [
+          "method"
+        ]
+      },
+      "then": {
+        "required": [
+          "insured"
+        ],
+        "properties": {
+          "insured": {
+            "const": true
+          }
+        }
+      }
+    },
+    "valid": {
+      "method": "air",
+      "insured": true
+    },
+    "invalid": {
+      "method": "air",
+      "insured": false
+    }
+  },
+  {
+    "id": "dependentRequired",
+    "origin": "Authored CPU separating example; not an upstream semantic benchmark",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "card": {
+          "type": "string"
+        },
+        "billing": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "dependentRequired": {
+        "card": [
+          "billing"
+        ]
+      }
+    },
+    "valid": {
+      "card": "1234",
+      "billing": "Boston"
+    },
+    "invalid": {
+      "card": "1234"
+    }
+  },
+  {
+    "id": "uniqueItems",
+    "origin": "Authored CPU separating example; not an upstream semantic benchmark",
+    "schema": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "a",
+          "b"
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "valid": [
+      "a",
+      "b"
+    ],
+    "invalid": [
+      "a",
+      "a"
+    ]
+  },
+  {
+    "id": "contains_min",
+    "origin": "Authored CPU separating example; not an upstream semantic benchmark",
+    "schema": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "manager",
+          "engineer"
+        ]
+      },
+      "minItems": 2,
+      "maxItems": 3,
+      "contains": {
+        "const": "manager"
+      },
+      "minContains": 1,
+      "maxContains": 1
+    },
+    "valid": [
+      "manager",
+      "engineer"
+    ],
+    "invalid": [
+      "engineer",
+      "engineer"
+    ]
+  },
+  {
+    "id": "contains_max",
+    "origin": "Authored CPU separating example; not an upstream semantic benchmark",
+    "schema": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "manager",
+          "engineer"
+        ]
+      },
+      "minItems": 2,
+      "maxItems": 3,
+      "contains": {
+        "const": "manager"
+      },
+      "minContains": 1,
+      "maxContains": 1
+    },
+    "valid": [
+      "manager",
+      "engineer"
+    ],
+    "invalid": [
+      "manager",
+      "manager"
+    ]
+  },
+  {
+    "id": "property_exclusion",
+    "origin": "Authored CPU separating example; not an upstream semantic benchmark",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "minProperties": 1,
+      "not": {
+        "required": [
+          "email",
+          "phone"
+        ]
+      }
+    },
+    "valid": {
+      "email": "a@b"
+    },
+    "invalid": {
+      "email": "a@b",
+      "phone": "123"
+    }
+  },
+  {
+    "id": "pattern_and_length",
+    "origin": "Authored CPU separating example; not an upstream semantic benchmark",
+    "schema": {
+      "type": "string",
+      "pattern": "^[A-Z]+$",
+      "minLength": 3,
+      "maxLength": 5
+    },
+    "valid": "ABC",
+    "invalid": "A"
+  },
+  {
+    "id": "decimal_multipleOf",
+    "origin": "Authored CPU separating example; not an upstream semantic benchmark",
+    "schema": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "multipleOf": 0.25
+    },
+    "valid": 1.25,
+    "invalid": 1.3
+  },
+  {
+    "id": "oneOf_numeric_overlap",
+    "origin": "Authored CPU separating example; not an upstream semantic benchmark",
+    "schema": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 8
+        }
+      ]
+    },
+    "valid": 1,
+    "invalid": 4
+  }
+]

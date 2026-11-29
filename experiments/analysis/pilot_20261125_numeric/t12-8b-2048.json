@@ -1,0 +1,89 @@
+{
+  "raw_path": "experiments/results/pilot_20261125_numeric/t12-8b-2048.json",
+  "raw_sha256": "1ad195b63ce387babe5314dce10fef23cea0ed212501d32497b6f34206f5e5e0",
+  "manifest_sha256": "10e58f3fb6b2a501d54d95afdc5a30ebcdc0d655b228737a601b7defe2b20586",
+  "observed_matrix": {
+    "tasks": [
+      "T12"
+    ],
+    "systems": [
+      "llguidance",
+      "ours_local_masks",
+      "plain",
+      "xgrammar",
+      "xgrammar_any_order"
+    ],
+    "missing_pairs": [],
+    "note": "Observed subset only; does not assert that all intended tasks were run"
+  },
+  "scorer_sha256": "ecca89acbd404fa730a2385ee5edc7f72becc543ae824a9fb72297330b0cc66e",
+  "validator_adapter_sha256": "038c27b677b81076956504a0257bb895fc68b660d88ecffb38d63ec6381435fd",
+  "scope": "Selected development tasks; not representative coverage or warm serving performance",
+  "results": [
+    {
+      "id": "T12",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "specified radio-contact facts; any requested generated ID matching its pattern; UTC-equivalent timestamp and case-insensitive hex hash",
+        "passed": true
+      },
+      "generated_tokens": 93,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T12",
+      "system": "plain",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "specified radio-contact facts; any requested generated ID matching its pattern; UTC-equivalent timestamp and case-insensitive hex hash",
+        "passed": true
+      },
+      "generated_tokens": 173,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T12",
+      "system": "xgrammar",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "specified radio-contact facts; any requested generated ID matching its pattern; UTC-equivalent timestamp and case-insensitive hex hash",
+        "passed": true
+      },
+      "generated_tokens": 173,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T12",
+      "system": "xgrammar_any_order",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "specified radio-contact facts; any requested generated ID matching its pattern; UTC-equivalent timestamp and case-insensitive hex hash",
+        "passed": true
+      },
+      "generated_tokens": 173,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T12",
+      "system": "llguidance",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "specified radio-contact facts; any requested generated ID matching its pattern; UTC-equivalent timestamp and case-insensitive hex hash",
+        "passed": false
+      },
+      "generated_tokens": null,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unimplemented keys: [\"if\", \"then\"]"
+    }
+  ]
+}

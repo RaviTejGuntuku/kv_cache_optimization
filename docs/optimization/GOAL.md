@@ -1,0 +1,62 @@
+# Autonomous JSON-generation completion goal
+
+Agreed scope: user request of 2026-11-29. This supersedes the earlier narrower
+optimization goal and its three deferred rejection cases. Entry point for the
+implementation agent: this file, then STATUS.md. The active goal must retain this
+entire scope across turns; finishing a convenient slice is not completion.
+
+## Priority and sequence
+
+1. Checkpoint relevant project changes on main and push to origin, preserving
+   unrelated work and remote changes. Mark unfinished checkpoints honestly.
+2. Complete the root-cause audit in ROOT_CAUSE.md before further implementation.
+   Analyze existing failures and actual context delivery; distinguish observations,
+   hypotheses and tested causes. Existing fixes are hypotheses until model-tested.
+3. Implement exact general mechanisms covering ALL eight old rejections, per
+   SUPPORT.md, and repair semantic-loss mechanisms. Schema correctness remains a
+   non-negotiable invariant; semantic validity is the primary optimization target.
+4. Build and freeze a NEW 60-task extraction suite exercising the declared feature
+   set, especially verified baseline gaps, per EXPERIMENT.md. Keep the old60 as
+   a separate regression cohort; never overwrite its manifest or results.
+5. Run diagnostic pilots, then the full new60; iterate semantic correctness first,
+   performance second. Continue on this fixed workload with versioned code cohorts.
+6. Deliver reproducible results, website, source commits, measurements and an honest
+   comparison against optimized baselines. No publication/superiority guarantee.
+
+## Autonomy and reporting
+
+Make routine implementation, debugging and experimental decisions autonomously.
+Parallel agents may work only on disjoint owned paths. Keep the root-cause gate
+before code changes; agents can analyze in parallel without implementing.
+Report a compact progress checklist at every turn boundary. During active work,
+provide meaningful updates at least every minute; during GPU studies provide
+aggregate completion, correctness and timing about every10minutes, and immediate
+updates for failures, resource events or completion. Record the same milestones in
+STATUS.md. Do not merely promise future reports or create a polling automation.
+
+Use the active goal to continue work. Ask the user only for required resource
+approval, genuinely missing information, or a major change in scope. No new GPU
+session is authorized by this document. Apply AGENTS.md session/guard rules.
+
+## Completion gates and evidence
+
+| Gate | Required result |
+|---|---|
+| G0 Repository | Relevant changes committed to main and pushed; remote verified; unfinished work labeled |
+| G1 Root cause | All27 original semantic failures and8 rejections classified with evidence; context delivery audited; scorer issues separated; experiments ranked |
+| G2 Support | All8 rejected cases compile, prepare, disk-load and generate conforming outputs under declared production execution settings; general rules and negative tests, no task-ID shortcuts |
+| G3 Interface | Continuous-prefix candidate and reasonable prompt controls tested; exact wire/KV handoff, optional fields, enums, branches and lists covered; confirmed engine defects have regressions |
+| G4 Workload | Frozen60 extraction tasks with provenance, source-answer rubrics and feature/constraint activation matrix; any sourcing gap explicitly resolved with user before claiming full coverage |
+| G5 Evaluation | Same-model optimized baselines and new engine evaluated; semantic and schema outcomes separate; all scheduling outcomes and measurements retained; semantic feedback loop completed |
+| G6 Delivery | Website and figures verified, source/configs/results reproducible, final accounting and resource cleanup, final commits pushed |
+
+Do not declare success from CPU acceptance alone, schema validity alone, fewer tokens
+from omitted facts, or a smaller selected task cohort. All8 support remains a target,
+not a claim that general arbitrary uniqueness/interactions are tractable. If a case
+needs broader scope, show the exact obstruction and proposed constructor; do not
+silently keep the old exclusion. If semantic regressions persist after tested
+mechanism changes, present evidence and seek a scope decision instead of calling
+that goal complete. Performance wins are desirable, not permission to alter scoring
+or substitute easier workloads. No fixed invented pass threshold overrides these
+requirements. Report residual model errors honestly; do not attribute every error
+to the harness without evidence.

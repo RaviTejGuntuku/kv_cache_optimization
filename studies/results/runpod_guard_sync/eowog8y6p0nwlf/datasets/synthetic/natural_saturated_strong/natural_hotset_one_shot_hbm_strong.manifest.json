@@ -1,0 +1,37 @@
+{
+  "name": "natural_hotset_one_shot_hbm_strong",
+  "family": "hotset-one-shot",
+  "description": "Stronger hotset-vs-one-shot workload with longer shared prefixes, longer generations, more rounds, and heavier unique interference.",
+  "selected_requests": 1536,
+  "page_size": 16,
+  "gpu_kv_capacity_blocks": 16000,
+  "per_request_full_blocks_estimate": 320,
+  "pressure_by_concurrency": [
+    {
+      "concurrency": 64,
+      "estimated_full_request_pressure": 1.28
+    },
+    {
+      "concurrency": 96,
+      "estimated_full_request_pressure": 1.92
+    },
+    {
+      "concurrency": 128,
+      "estimated_full_request_pressure": 2.56
+    },
+    {
+      "concurrency": 160,
+      "estimated_full_request_pressure": 3.2
+    }
+  ],
+  "spec": {
+    "num_families": 40,
+    "hot_set_size": 8,
+    "branches_per_family": 32,
+    "rounds": 32,
+    "interference_per_round": 40,
+    "prefix_tokens": 4096,
+    "suffix_tokens": 512,
+    "output_len": 512
+  }
+}

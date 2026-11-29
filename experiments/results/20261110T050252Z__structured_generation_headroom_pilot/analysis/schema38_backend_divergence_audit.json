@@ -1,0 +1,252 @@
+{
+  "task_id": "benchmark-stress-38",
+  "scope": "local Mac CPU replay only; no model/GPU, frozen runtime or representation edits",
+  "classification": {
+    "first_divergence": "XGrammar underaccepts a valid prefix-pattern suffix; llguidance/oracle agree",
+    "later_incompleteness": "XGrammar repeats legal JSON whitespace while awaiting colon; live prefix, not dead end",
+    "causal_limit": "No counterfactual experiment establishes that the first divergence caused or was necessary for the later whitespace loop."
+  },
+  "source_pattern": {
+    "path": [
+      "properties",
+      "symbols",
+      "properties",
+      "internal",
+      "additionalProperties",
+      "properties",
+      "type"
+    ],
+    "schema": {
+      "type": "string",
+      "minLength": 6,
+      "pattern": "^tchmi:",
+      "description": "Information about the expected type as a tchmi reference name."
+    }
+  },
+  "raw_records": {
+    "xgrammar": {
+      "path": "experiments/results/20261110T050252Z__structured_generation_headroom_pilot/raw/6d3cb30842a9ff13142da948/final.json",
+      "sha256": "1f64750f282c9c52a395bd5794be153db97936ee936bdf2d403bf90e0e7ff67b",
+      "status": "incomplete",
+      "stop_reason": "final_token_budget",
+      "final_generated": 4096,
+      "output_characters": 8443,
+      "output_bytes": 8449,
+      "decision_records": 0,
+      "reasoning_sha256": "d34be36fcf673dfbafc53174e51a2f27d503bd5214777fd68dbe94af6cbe1a15",
+      "compiler_warnings": [
+        "[05:28:09] /project/cpp/json_schema_converter.cc:1161: Warning: pattern combined with minLength/maxLength is not supported; ignoring minLength/maxLength"
+      ]
+    },
+    "llguidance": {
+      "path": "experiments/results/20261110T050252Z__structured_generation_headroom_pilot/raw/d4f9cd570813eba98f8cf045/final.json",
+      "sha256": "f86c8dabfbc3c43a42a4f87f5d44cac7990e91f9aa73d29294f6642ec0e3932d",
+      "status": "valid",
+      "stop_reason": null,
+      "final_generated": 412,
+      "output_characters": 1301,
+      "output_bytes": 1307,
+      "decision_records": 0,
+      "reasoning_sha256": "d34be36fcf673dfbafc53174e51a2f27d503bd5214777fd68dbe94af6cbe1a15",
+      "compiler_warnings": []
+    }
+  },
+  "same_normalized_schema": true,
+  "same_reasoning": true,
+  "first_actual_token_divergence": {
+    "index_zero_based": 195,
+    "ordinal_one_based": 196,
+    "shared_prefix_tokens": 195,
+    "shared_prefix_text": "{\n\n\"basePath\": \"/project/path\",\n\"scaleMode\": \"ScaleToFit\",\n\"startupView\": \"MainView\",\n\"tcHmiServer\": {\n  \"websocketIntervalTime\": 5000,\n  \"websocketTimeout\": 10000,\n  \"websocketSystemTimeout\": 30000,\n  \"websocketSubscriptionMode\": \"Poll\"\n},\n\"userControls\": [\n  {\n    \"url\": \"UserControls/MyControl.js\"\n  }\n],\n\"content\": [\n  {\n    \"url\": \"Content/MyContent.html\",\n    \"preload\": true\n  }\n],\n\"views\": [\n  {\n    \"url\": \"Views/StartView.html\",\n    \"preload\": true\n  }\n],\n\"userFunctions\": [\n  {\n    \"url\": \"Functions/MyFunction.js\"\n  }\n],\n\"symbols\": {\n  \"internal\": {\n    \"mySymbol\": {\n      \"type\": \"tchmi:",
+    "xgrammar_next": {
+      "token_id": 4723,
+      "text": "\",\r\n",
+      "allowed_by_xgrammar": true,
+      "allowed_by_llguidance": true
+    },
+    "llguidance_next": {
+      "token_id": 5050,
+      "text": "My",
+      "allowed_by_xgrammar": false,
+      "allowed_by_llguidance": true
+    },
+    "mask_counts": {
+      "xgrammar": 26,
+      "llguidance": 147125
+    },
+    "candidate_permissions": [
+      {
+        "text": "My",
+        "id": 5050,
+        "xgrammar": false,
+        "llguidance": true
+      },
+      {
+        "text": "M",
+        "id": 44,
+        "xgrammar": false,
+        "llguidance": true
+      },
+      {
+        "text": "a",
+        "id": 64,
+        "xgrammar": false,
+        "llguidance": true
+      },
+      {
+        "text": "\"",
+        "id": 1,
+        "xgrammar": true,
+        "llguidance": true
+      }
+    ]
+  },
+  "minimal_isolations": [
+    {
+      "schema": {
+        "type": "string",
+        "pattern": "^tchmi:"
+      },
+      "xgrammar_compiled_root_rule": "root_1 ::= Regex(\"^tchmi:\", json_string=true)",
+      "probes": [
+        {
+          "value": "tchmi:",
+          "original_oracle": true,
+          "xgrammar_accept": true,
+          "llguidance_accept": true
+        },
+        {
+          "value": "tchmi:MyType",
+          "original_oracle": true,
+          "xgrammar_accept": false,
+          "llguidance_accept": true,
+          "xgrammar_first_rejected_token": 5050
+        }
+      ]
+    },
+    {
+      "schema": {
+        "type": "string",
+        "pattern": "^tchmi:",
+        "minLength": 6
+      },
+      "xgrammar_compiled_root_rule": "root_1 ::= Regex(\"^tchmi:\", json_string=true)",
+      "probes": [
+        {
+          "value": "tchmi:",
+          "original_oracle": true,
+          "xgrammar_accept": true,
+          "llguidance_accept": true
+        },
+        {
+          "value": "tchmi:MyType",
+          "original_oracle": true,
+          "xgrammar_accept": false,
+          "llguidance_accept": true,
+          "xgrammar_first_rejected_token": 5050
+        }
+      ]
+    }
+  ],
+  "xgrammar_whitespace_loop": {
+    "last_nonwhitespace_character_count": 696,
+    "last_nonwhitespace_token_ordinal": 224,
+    "trailing_whitespace_characters": 7747,
+    "pure_whitespace_tokens_after_224": 3872,
+    "prefix_tail_before_whitespace": "rl\": \"Functions/MyFunction.js\"\n  }\n],\n\"symbols\": {\n  \"internal\": {\n    \"mySymbol\": {\n      \"type\": \"tchmi:\",\r\n      \"value\u201d: 42, \"\r\n      :\r\n      \"persist\u201d: true, \"\r\n      ,\r\n      \"readonly\u201d: false\"",
+    "mask_probes": [
+      {
+        "after_final_tokens": 224,
+        "allowed_token_count": 465,
+        "colon_allowed": true,
+        "space_allowed": true,
+        "LF_allowed": true,
+        "CRLF_allowed": true,
+        "closing_brace_allowed": false,
+        "comma_allowed": false,
+        "bare_true_allowed": false,
+        "bare_null_allowed": false
+      },
+      {
+        "after_final_tokens": 225,
+        "allowed_token_count": 465,
+        "colon_allowed": true,
+        "space_allowed": true,
+        "LF_allowed": true,
+        "CRLF_allowed": true,
+        "closing_brace_allowed": false,
+        "comma_allowed": false,
+        "bare_true_allowed": false,
+        "bare_null_allowed": false
+      },
+      {
+        "after_final_tokens": 234,
+        "allowed_token_count": 465,
+        "colon_allowed": true,
+        "space_allowed": true,
+        "LF_allowed": true,
+        "CRLF_allowed": true,
+        "closing_brace_allowed": false,
+        "comma_allowed": false,
+        "bare_true_allowed": false,
+        "bare_null_allowed": false
+      },
+      {
+        "after_final_tokens": 4096,
+        "allowed_token_count": 465,
+        "colon_allowed": true,
+        "space_allowed": true,
+        "LF_allowed": true,
+        "CRLF_allowed": true,
+        "closing_brace_allowed": false,
+        "comma_allowed": false,
+        "bare_true_allowed": false,
+        "bare_null_allowed": false
+      }
+    ],
+    "completion_suffix": ":true}}},\n\"trigger\": [\n  {\n    \"event\": \"click\",\n    \"preventDefault\": false,\n    \"actions\": [\n      {\n        \"objectType\": \"Comment\",\n        \"target\": \"This is a comment\",\n        \"active\": true\n      }\n    ]\n  }\n],\n\"actionTemplates\": [\n  {\n    \"name\": \"MyTemplate\",\n    \"category\": \"Custom\",\n    \"actions\": [],\n    \"parameters\": []\n  }\n],\n\"languages\": {\n  \"en\": \"Localization/en.json\"\n},\n\"creatorSettings\": {\n  \"viewport\": {\n    \"defaultWidth\": 1024,\n    \"defaultHeight\": 768\n  }\n},\n\"binding\": {\n  \"symbolError\": \"Ignore\"\n},\n\"systemPopups\": {\n  \"providerName\": \"\"\n}\n}",
+    "native_xgrammar_completion_plus_eos": true,
+    "oracle_completion_valid": true
+  },
+  "llguidance_valid_output": {
+    "oracle_valid": true,
+    "internal_symbol": {
+      "type": "tchmi:MyType",
+      "value\u201d: 42, ": true,
+      "readonly\u201d: false": true,
+      "persist\u201d: true, ": false
+    },
+    "explanation": "Smart U+201D characters lie inside legal JSON property names. These are unknown open-object extra keys, not the exact optional value/readonly/persist names."
+  },
+  "replay": {
+    "evidence_type": "reconstructed native CPU masks and accept_token replay; decisions arrays are empty",
+    "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "vocab_size": 151936,
+    "eos_aliases": [
+      151643,
+      151645
+    ],
+    "packages": {
+      "xgrammar": "0.2.8",
+      "llguidance": "1.9.1",
+      "jsonschema": "4.25.1",
+      "transformers": "4.57.1",
+      "torch": "2.8.0"
+    },
+    "settings": {
+      "xgrammar": {
+        "strict_mode": false,
+        "any_order": false,
+        "cache_enabled": false,
+        "max_threads": 1
+      },
+      "llguidance": {
+        "lenient": false,
+        "coerce_one_of": false
+      }
+    },
+    "model_probabilities_available": false
+  },
+  "raw_modified": false,
+  "runtime_modified": false
+}

@@ -1,0 +1,161 @@
+{
+  "baseline_batch_timing_audit": {
+    "cohorts_with_shared_prefill": 4,
+    "cohorts_with_shared_ttft": 4,
+    "examples": [
+      {
+        "cohort_request_ids": [
+          "rag_req_0000",
+          "rag_req_0001",
+          "rag_req_0002",
+          "rag_req_0003"
+        ],
+        "prefill_values_ms": [
+          206.73743821680546,
+          206.73743821680546,
+          206.73743821680546,
+          206.73743821680546
+        ],
+        "ttft_values_ms": [
+          258.96650552749634,
+          258.96650552749634,
+          258.96650552749634,
+          258.96650552749634
+        ]
+      },
+      {
+        "cohort_request_ids": [
+          "rag_req_0004",
+          "rag_req_0005",
+          "rag_req_0006",
+          "rag_req_0007"
+        ],
+        "prefill_values_ms": [
+          258.3633717149496,
+          258.3633717149496,
+          258.3633717149496,
+          258.3633717149496
+        ],
+        "ttft_values_ms": [
+          306.0009479522705,
+          306.0009479522705,
+          306.0009479522705,
+          306.0009479522705
+        ]
+      },
+      {
+        "cohort_request_ids": [
+          "rag_req_0008",
+          "rag_req_0009",
+          "rag_req_0010",
+          "rag_req_0011"
+        ],
+        "prefill_values_ms": [
+          226.40974819660187,
+          226.40974819660187,
+          226.40974819660187,
+          226.40974819660187
+        ],
+        "ttft_values_ms": [
+          274.23495054244995,
+          274.23495054244995,
+          274.23495054244995,
+          274.23495054244995
+        ]
+      }
+    ],
+    "has_batch_shared_prefill": true,
+    "has_batch_shared_ttft": true,
+    "multi_request_cohorts": 4
+  },
+  "case_root": "studies/results/oracle0_headroom_remote_sync/oracle0_headroom_hbm030_conc4_fixed_lmcache_20260701T201656Z/rag_lmcache_cacheblend",
+  "concurrency": 4,
+  "mean_baseline_cached_tokens": 264.75,
+  "mean_oracle_cached_tokens": 1429.4375,
+  "mean_prefill_gap_ms": 1.1010287562385201,
+  "mean_prompt_tokens": 1559.5625,
+  "mean_reusable_tokens": 1329.4375,
+  "mean_ttft_gap_ms": -19.668712513521314,
+  "negative_prefill_gap_rows": 7,
+  "negative_ttft_gap_rows": 7,
+  "oracle_batch_timing_audit": {
+    "cohorts_with_shared_prefill": 4,
+    "cohorts_with_shared_ttft": 0,
+    "examples": [
+      {
+        "cohort_request_ids": [
+          "rag_req_0000",
+          "rag_req_0001",
+          "rag_req_0002",
+          "rag_req_0003"
+        ],
+        "prefill_values_ms": [
+          318.6807967722416,
+          318.6807967722416,
+          318.6807967722416,
+          318.6807967722416
+        ],
+        "ttft_values_ms": [
+          336.65208891034126,
+          358.9794300496578,
+          358.4853820502758,
+          358.5912957787514
+        ]
+      },
+      {
+        "cohort_request_ids": [
+          "rag_req_0004",
+          "rag_req_0005",
+          "rag_req_0006",
+          "rag_req_0007"
+        ],
+        "prefill_values_ms": [
+          260.4441065341234,
+          260.4441065341234,
+          260.4441065341234,
+          260.4441065341234
+        ],
+        "ttft_values_ms": [
+          278.91198359429836,
+          289.9795453995466,
+          295.1241750270128,
+          296.9695646315813
+        ]
+      },
+      {
+        "cohort_request_ids": [
+          "rag_req_0008",
+          "rag_req_0009",
+          "rag_req_0010",
+          "rag_req_0011"
+        ],
+        "prefill_values_ms": [
+          264.44011926651,
+          264.44011926651,
+          264.44011926651,
+          264.44011926651
+        ],
+        "ttft_values_ms": [
+          278.946353122592,
+          295.7140039652586,
+          298.33616502583027,
+          300.64212158322334
+        ]
+      }
+    ],
+    "has_batch_shared_prefill": true,
+    "has_batch_shared_ttft": false,
+    "multi_request_cohorts": 4
+  },
+  "paired_request_count": 16,
+  "system": "lmcache_cacheblend",
+  "valid_for_request_level_headroom": false,
+  "validity_errors": [
+    "LMCache broad run has batch-shared timings under concurrency > 1; per-request Oracle gaps are not safe to interpret"
+  ],
+  "validity_warnings": [
+    "LMCache async-loading flag is missing on some rows; old runs need log/config confirmation",
+    "7 rows have prefill gaps below -5.0 ms",
+    "7 rows have TTFT gaps below -5.0 ms"
+  ]
+}

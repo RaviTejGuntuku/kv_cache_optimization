@@ -1,0 +1,78 @@
+{
+  "raw_path": "experiments/results/20261126_gpu_checkpoint/gpu-replacement/mask-before-3.json",
+  "raw_sha256": "dfcf3017c8e684b804e189c7b613152d2add2ae6b931561addc51e325983fa21",
+  "manifest_sha256": "274306f984956b9969bc652f3477058a9c483756ce9219f6cc322c754964231e",
+  "completion_policy": "conformance_only",
+  "conformance": {
+    "ours_local_masks": {
+      "generation_targets": 15,
+      "valid_completions": 3,
+      "invalid_outputs": 0,
+      "no_document": 0,
+      "unmeasured_generation": [
+        "T02",
+        "T05",
+        "T06",
+        "T08",
+        "T10",
+        "T11",
+        "T18",
+        "benchmark-control-03",
+        "benchmark-control-04",
+        "benchmark-control-09",
+        "benchmark-control-13",
+        "benchmark-stress-26"
+      ],
+      "rejection_targets": 0,
+      "matching_rejection_codes": 0,
+      "unmeasured_rejections": []
+    }
+  },
+  "observed_matrix": {
+    "tasks": [
+      "D13",
+      "benchmark-stress-12",
+      "benchmark-stress-35"
+    ],
+    "systems": [
+      "ours_local_masks"
+    ],
+    "missing_pairs": [],
+    "note": "Observed subset only; does not assert that all intended tasks were run"
+  },
+  "scorer_sha256": "6a850c0b463e076ffc71d73e51d3c8b098828da15388d2f1dbb777b8bfa671b4",
+  "validator_adapter_sha256": "38d1d81f5a7d2eaf8dd6fb7d9fd1b1eb772ac8b49dc5301d612c3b42decf0863",
+  "scope": "Selected development tasks; not representative coverage or warm serving performance",
+  "results": [
+    {
+      "id": "D13",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 57,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "benchmark-stress-35",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 305,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "benchmark-stress-12",
+      "system": "ours_local_masks",
+      "schema_valid": true,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 500,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    }
+  ]
+}

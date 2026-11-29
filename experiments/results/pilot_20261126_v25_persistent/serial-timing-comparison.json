@@ -1,0 +1,43 @@
+{
+  "scope": "Single-run serial diagnostic, not production serving throughput or isolated causal estimate",
+  "identical_terminal_results": true,
+  "changed_handoffs": [
+    {
+      "task": "T14",
+      "hole": 10,
+      "changed": [
+        "packet",
+        "prompt",
+        "wire"
+      ]
+    }
+  ],
+  "change_explanation": "T14 hole 10 has reordered enum options; model selects the corresponding null index. Final document unchanged.",
+  "rows": [
+    {
+      "raw_path": "experiments/results/pilot_20261126_v24_linux/full-conformance.json",
+      "raw_sha256": "9925e50b3f957379ea67464e2bedf2f778836655e1996a66cce38f04adb82151",
+      "document_elapsed_seconds": 1357.5588773763739,
+      "decoder_loop_seconds": 851.2499873324996,
+      "outside_decoder_loop_seconds": 506.30889004387427,
+      "holes": 317,
+      "generated_tokens": 2108
+    },
+    {
+      "raw_path": "experiments/results/pilot_20261126_v25_persistent/full-conformance.json",
+      "raw_sha256": "ad7dd17ec17a48016989f607c5526eed57c474638cc51ce48243d201e99fdffa",
+      "document_elapsed_seconds": 1138.9425879879855,
+      "decoder_loop_seconds": 877.0812468506629,
+      "outside_decoder_loop_seconds": 261.8613411373226,
+      "holes": 317,
+      "generated_tokens": 2108
+    }
+  ],
+  "observed_elapsed_reduction_fraction": 0.16103632264619527,
+  "caveats": [
+    "Compiler revisions differ and one prompt/answer index changes; not a runtime-only controlled ablation.",
+    "Decoder loop includes token masking and preparation, not only model compute.",
+    "Document elapsed includes compilation and handoffs; backend startup excluded.",
+    "No repetitions or uncertainty estimates."
+  ]
+}

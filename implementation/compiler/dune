@@ -1,0 +1,10 @@
+(library
+ (name schema_compiler)
+ (wrapped false)
+ (modules (:standard \ compile))
+ (libraries yojson uutf zarith uri))
+
+(executable
+ (name compile)
+ (modules compile)
+ (libraries schema_compiler))

@@ -1,0 +1,213 @@
+From 3211b18982bd5e6d5debbdae1176dd40b5c6d4d1 Mon Sep 17 00:00:00 2001
+From: build <build@localhost>
+Date: Mon, 28 Sep 2026 23:56:35 -0500
+Subject: [PATCH] Trace exact prefill and KV demand state
+
+---
+ .../sglang/srt/managers/cache_controller.py   |  7 ++++-
+ python/sglang/srt/managers/scheduler.py        |  9 +++++++
+ .../storage/lmcache/lmc_radix_cache.py        |  2 ++
+ python/sglang/srt/models/qwen2.py             | 29 +++++++++++++++++--
+ 4 files changed, 41 insertions(+), 4 deletions(-)
+
+diff --git a/python/sglang/srt/managers/cache_controller.py b/python/sglang/srt/managers/cache_controller.py
+index c2e2aadaa9..952b168d01 100644
+--- a/python/sglang/srt/managers/cache_controller.py
++++ b/python/sglang/srt/managers/cache_controller.py
+@@ -108,6 +108,7 @@ class LayerLoadingEvent:
+                 resume_event,
+                 layer=layer_index,
+                 bytes=self.layer_bytes[layer_index],
++                required_bytes=self.layer_bytes[layer_index],
+                 transfer_id=self.transfer_ids[layer_index],
+                 contexts=self.layer_contexts[layer_index],
+             )
+@@ -831,16 +832,22 @@ class HiCacheController:
+             priority,
+             trace_context=trace_context,
+         )
+-        self.load_queue.append(operation)
+         total_bytes = self._trace_transfer_bytes(len(host_indices), self.layer_num)
+         trace = get_asap_prefetch_trace()
++        # Timestamp reservation and transfer states in one CUDA clock domain.
++        # A dedicated stream avoids waiting for unrelated model computation.
++        if trace.enabled:
++            if not hasattr(self, "_asap_reservation_stream"):
++                self._asap_reservation_stream = torch.cuda.Stream()
++            reservation = torch.cuda.Event(enable_timing=True)
++            reservation.record(self._asap_reservation_stream)
++            reservation.synchronize()
++            trace.cuda_event(
++                "read_buffer_delta", reservation, state="RESERVED",
++                delta_bytes=total_bytes, transfer_id=operation.id,
++                contexts=operation.trace_contexts,
++            )
+-        trace.cpu_event(
+-            "read_buffer_delta",
+-            state="RESERVED",
+-            delta_bytes=total_bytes,
+-            transfer_id=operation.id,
+-            contexts=operation.trace_contexts,
+-        )
++        self.load_queue.append(operation)
+         submit_end_ns = time.monotonic_ns()
+         trace.cpu_interval(
+             "controller_submit",
+diff --git a/python/sglang/srt/managers/scheduler.py b/python/sglang/srt/managers/scheduler.py
+index 5297f070b0..42369c1994 100644
+--- a/python/sglang/srt/managers/scheduler.py
++++ b/python/sglang/srt/managers/scheduler.py
+@@ -193,6 +193,7 @@ from sglang.srt.mem_cache.session_aware_cache import SessionAwareCache
+ from sglang.srt.model_executor.forward_batch_info import ForwardMode, PPProxyTensors
+ from sglang.srt.model_loader.utils import get_resolved_model_impl
+ from sglang.srt.multiplex.multiplexing_mixin import SchedulerMultiplexMixin
++from sglang.srt.observability.asap_prefetch_trace import get_asap_prefetch_trace
+ from sglang.srt.observability.req_time_stats import (
+     real_time,
+     set_schedule_time_batch,
+@@ -2562,4 +2563,12 @@ class Scheduler(
+         self.running_bs = len(self.running_batch.reqs)
+
+         set_time_batch(can_run_list, "set_forward_entry_time")
++        asap_trace = get_asap_prefetch_trace()
++        if asap_trace.enabled:
++            asap_trace.set_context([req.rid for req in can_run_list])
++            asap_trace.cpu_event(
++                "prefill_admitted",
++                timing_scope="scheduler_admission",
++            )
++            asap_trace.clear_context()
+
+         # Create a new batch
+         new_batch = ScheduleBatch.init_new(
+diff --git a/python/sglang/srt/mem_cache/storage/lmcache/lmc_radix_cache.py b/python/sglang/srt/mem_cache/storage/lmcache/lmc_radix_cache.py
+index a04729884b..48061622be 100644
+--- a/python/sglang/srt/mem_cache/storage/lmcache/lmc_radix_cache.py
++++ b/python/sglang/srt/mem_cache/storage/lmcache/lmc_radix_cache.py
+@@ -106,6 +106,7 @@ class LayerTransferCounter:
+                 stall_end_ns,
+                 layer=layer_id,
+                 bytes=layer_bytes,
++                required_bytes=layer_bytes,
+                 transfer_id=transfer_id,
+                 backend="lmcache",
+                 contexts=contexts,
+diff --git a/python/sglang/srt/models/qwen2.py b/python/sglang/srt/models/qwen2.py
+index 01bed26765..7c6851d5e1 100644
+--- a/python/sglang/srt/models/qwen2.py
++++ b/python/sglang/srt/models/qwen2.py
+@@ -498,6 +498,14 @@ class Qwen2ForCausalLM(nn.Module):
+         get_embedding: bool = False,
+         pp_proxy_tensors: Optional[PPProxyTensors] = None,
+     ) -> torch.Tensor:
++        trace = get_asap_prefetch_trace()
++        trace_this_prefill = trace.enabled and forward_batch.forward_mode.is_extend()
++        if trace_this_prefill:
++            trace.set_context(forward_batch.rids)
++            prefill_start = torch.cuda.Event(enable_timing=True)
++            prefill_end = torch.cuda.Event(enable_timing=True)
++            prefill_start.record()
++
+         hidden_states = self.model(
+             input_ids,
+             positions,
+@@ -511,7 +519,7 @@ class Qwen2ForCausalLM(nn.Module):
+ 
+         if self.pp_group.is_last_rank:
+             if not get_embedding:
+-                return self.logits_processor(
++                result = self.logits_processor(
+                     input_ids,
+                     hidden_states,
+                     self.lm_head,
+@@ -519,9 +527,37 @@ class Qwen2ForCausalLM(nn.Module):
+                     aux_hidden_states,
+                 )
+             else:
+-                return self.pooler(hidden_states, forward_batch)
++                result = self.pooler(hidden_states, forward_batch)
+         else:
+-            return hidden_states
++            result = hidden_states
++
++        if trace_this_prefill:
++            prefill_end.record()
++            # Decoder-layer tracing clears the thread-local context after each
++            # layer, so restore the exact cohort before emitting the enclosing
++            # prefill interval.
++            trace.set_context(forward_batch.rids)
++            trace.cuda_interval(
++                "prefill_forward",
++                prefill_start,
++                prefill_end,
++                timing_scope="embedding_through_logits",
++            )
++            backend = forward_batch.attn_backend
++            if hasattr(backend, "_select_backend"):
++                backend = backend._select_backend(forward_batch.forward_mode)
++            trace.observe_completion(
++                "prefill_completed",
++                prefill_end,
++                timing_scope="host_observed_cuda_completion",
++                attention_backend_class=type(backend).__module__ + "." + type(backend).__name__,
++                attention_backend_version=getattr(backend, "fa_impl_ver", None),
++                batch_size=forward_batch.batch_size,
++                extend_num_tokens=forward_batch.extend_num_tokens,
++                num_layers=len(self.model.layers),
++            )
++            trace.clear_context()
++        return result
+ 
+     @torch.no_grad()
+     def forward_split_prefill(
+diff --git a/python/sglang/srt/observability/asap_prefetch_trace.py b/python/sglang/srt/observability/asap_prefetch_trace.py
+--- a/python/sglang/srt/observability/asap_prefetch_trace.py
++++ b/python/sglang/srt/observability/asap_prefetch_trace.py
+@@ -4,3 +4,4 @@
+ import json
+ import os
++import queue
+ import threading
+@@ -49,4 +50,9 @@ class AsapPrefetchTrace:
+         )
+         self._thread.start()
++        self._completion_queue = queue.SimpleQueue()
++        self._completion_thread = threading.Thread(
++            target=self._observe_completions, name="asap-completion-observer", daemon=True
++        )
++        self._completion_thread.start()
+         atexit.register(self.close)
+ 
+@@ -112,1 +119,19 @@ class AsapPrefetchTrace:
++    def observe_completion(self, event, marker, **fields):
++        if self.enabled:
++            self._completion_queue.put((event, marker, {**self.context(), **fields}))
++
++    def _observe_completions(self):
++        # Never synchronize the inference/scheduler thread to obtain a timestamp.
++        while True:
++            item = self._completion_queue.get()
++            if item is None:
++                return
++            event, marker, fields = item
++            try:
++                marker.synchronize()
++                completed_ns = time.monotonic_ns()
++                self.cpu_event(event, timestamp_ns=completed_ns, **fields)
++            except Exception as exc:
++                self.cpu_event("trace_error", completion_error=str(exc), **fields)
++
+     def cuda_event(self, event: str, marker, **fields: Any) -> None:
+@@ -219,3 +249,5 @@ class AsapPrefetchTrace:
+         except Exception:
+             pass
++        self._completion_queue.put(None)
++        self._completion_thread.join()
+         self.flush_ready()
+@@ -225,3 +255,4 @@ class AsapPrefetchTrace:
+         if pending:
+             self.cpu_event("trace_error", pending_cuda_events=pending)
++        self.cpu_event("trace_finalized", pending_cuda_events=pending)
+         with self._lock:
+-- 
+2.50.1 (Apple Git-155)

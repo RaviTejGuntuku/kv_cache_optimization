@@ -1,0 +1,32 @@
+{
+  "suite": "contract24_numeric",
+  "id": "T21",
+  "benchmark": "mdonigian",
+  "upstream_id": "eval-346",
+  "target": "INVALID_SCHEMA",
+  "schema_sha256": "7330fe504fb0ad2ce7560c750fb8e8b677064680fb7df7d2254d86bff03f1e8e",
+  "profile": {
+    "max_output_bytes": 8192,
+    "numeric_profile": {
+      "significant_digits": 16,
+      "min_order": -12,
+      "max_order": 12
+    },
+    "max_recursive_calls": 128
+  },
+  "result": {
+    "status": "error",
+    "code": "INVALID_SCHEMA",
+    "path": "#/properties/geo_coords/items",
+    "message": "Expected object or boolean schema"
+  },
+  "compiled": false,
+  "seconds": 0.007916500035207719,
+  "exit_code": 1,
+  "stdout_sha256": "760eeaca9ebca160e8f643ae51020b5575ab2505f81029e5b598dc9295dd3018",
+  "stdout_bytes": 128,
+  "compiler_sha256": "ee03d9e222db1eb00b16e8969d002bd3c9935fd0e8d4cf41d42c7c9c1585c632",
+  "stderr": "",
+  "schema_file": "experiments/results/20261127_completion_expanded/before/contract24_numeric/T21.schema.json",
+  "raw_response_gzip": "experiments/results/20261127_completion_expanded/before/contract24_numeric/T21.response.json.gz"
+}

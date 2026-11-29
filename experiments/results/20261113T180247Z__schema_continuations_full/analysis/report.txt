@@ -1,0 +1,72 @@
+Continuation experiment: 53 previously incomplete requests
+
+All 53 requests were resumed on TACC Vista job 1142189 (three GH200 nodes,
+gh-dev, allocation limit 1h55m). RunPod was stopped before any continuation
+was executed there. All 109 inventoried raw files were transferred to this Mac
+and passed checksum verification. Prefixes, model revisions, sampling settings,
+recorded seeds and added-token counts passed independent local checks.
+
+Each request received up to 300 seconds of additional generation, with no
+new-token cap. Model loading was excluded; resumed reasoning and final output
+shared the same request deadline. There were no context-limit stops or runtime
+failures. Added generation ranged from 1,045 to 13,599 tokens per request.
+
+Observed outcomes
+  2 schema-valid completions
+  3 terminated outputs that failed validation (all unconstrained)
+  39 final-output wall timeouts
+  9 reasoning wall timeouts
+
+Neither valid completion was close to the original cutoff:
+  Qwen3-8B / course-plan stress-32 / llguidance:
+    444 added reasoning + 601 final = 1,045 tokens; 36.5 seconds.
+  Qwen3-8B / course-plan stress-32 / XGrammar:
+    1,549 added reasoning + 624 final = 2,173 tokens; 73.7 seconds.
+Both had originally stopped during reasoning. None of the 39 requests whose
+final-output phase was already incomplete recovered to schema-valid completion.
+No request reached schema-valid completion within 64 or 256 additional tokens.
+
+The three terminated failures:
+  Mistral-7B / stress-40 / unconstrained: 5,234 added final tokens;
+    copied schema instead of required instance; missing input, engine, output.
+  Qwen3-8B / stress-32 / unconstrained: 578 reasoning + 618 final tokens;
+    course entries failed the original schema's patterns/oneOf constraints.
+  Mistral-7B / stress-39 / unconstrained: 399 reasoning + 10,052 final tokens;
+    terminated with invalid JSON.
+
+Did the static classification hold up?
+All 46 requests classified as likely persistent repetition timed out again:
+37 during final output, nine during reasoning. All 24 original whitespace-loop
+cases added ONLY whitespace: the original decoded output is an exact prefix,
+and every newly added character is whitespace. These cases generated another
+7,308-13,538 tokens each without advancing the JSON document at all.
+
+Among the seven previously indeterminate cases, two completed validly, three
+terminated invalidly, and two remained unfinished at the wall deadline.
+The two remaining cases were the increasing numeric-array case and the
+constrained exhaustive-schema-walk case. See cases.csv for individual outcomes
+and persistence_diagnostics.json for counts grouped by the original diagnosis.
+
+Interpretation
+This replaces a prefix-only forecast with observed continuation evidence.
+The dominant failure pattern persisted after thousands of additional tokens;
+the results do not support treating these as outputs needing just a few more
+tokens. Five-minute timeouts still do not prove mathematical nontermination.
+They are finite, right-censored observations, not a probability estimate or a
+proof that no accepting suffix exists. Whitespace-only continuation can keep
+every prefix extendable while making no progress toward completing a document.
+
+Sampling and scope
+Original GPU RNG states were not saved. We preserved exact token prefixes,
+model revisions and original sampling settings, but used recorded fresh seeds
+per attempt and phase on different hardware. These are one sampled continuation
+per prefix, not the exact hypothetical future of the old run. Identical prefixes
+in different system cells receive different seeds, including during reasoning;
+system outcome differences here are not a controlled causal decoder comparison.
+The three pilot records are separate and excluded from these 53 outcomes.
+
+Schema validation uses the original schema and existing independent scorer:
+strict duplicate-key rejection, a single enclosing Markdown fence stripped,
+and JSON Schema format assertions disabled as in the original experiment.
+These outcomes do not establish a universal schema-validity or termination
+guarantee for either decoder, nor identify timeout as a schema soundness defect.

@@ -1,0 +1,58 @@
+{
+  "description": "A reusable hot set competes with a steady stream of largely one-shot work. This models recurring templates mixed with singleton traffic.",
+  "family": "hotset-one-shot",
+  "gpu_kv_capacity_blocks": 16000,
+  "name": "natural_hotset_one_shot_hbm",
+  "page_size": 16,
+  "per_request_full_blocks_estimate": 224,
+  "pressure_by_concurrency": [
+    {
+      "concurrency": 32,
+      "estimated_full_request_pressure": 0.448
+    },
+    {
+      "concurrency": 48,
+      "estimated_full_request_pressure": 0.672
+    },
+    {
+      "concurrency": 64,
+      "estimated_full_request_pressure": 0.896
+    },
+    {
+      "concurrency": 72,
+      "estimated_full_request_pressure": 1.008
+    },
+    {
+      "concurrency": 80,
+      "estimated_full_request_pressure": 1.12
+    },
+    {
+      "concurrency": 96,
+      "estimated_full_request_pressure": 1.344
+    },
+    {
+      "concurrency": 128,
+      "estimated_full_request_pressure": 1.792
+    },
+    {
+      "concurrency": 160,
+      "estimated_full_request_pressure": 2.24
+    }
+  ],
+  "recommended_concurrency": 72,
+  "recommended_concurrency_pressure": 1.008,
+  "selected_requests": 416,
+  "spec": {
+    "branches_per_family": 16,
+    "description": "A reusable hot set competes with a steady stream of largely one-shot work. This models recurring templates mixed with singleton traffic.",
+    "family": "hotset-one-shot",
+    "hot_set_size": 6,
+    "interference_per_round": 20,
+    "name": "natural_hotset_one_shot_hbm",
+    "num_families": 24,
+    "output_len": 256,
+    "prefix_tokens": 3072,
+    "rounds": 16,
+    "suffix_tokens": 256
+  }
+}

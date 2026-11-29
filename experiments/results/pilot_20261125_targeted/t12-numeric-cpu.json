@@ -1,0 +1,47 @@
+{
+  "scope": "CPU scripted reachability, not learned-model accuracy",
+  "task": "T12",
+  "schema_sha256": "beaf3fd159201be18123df7811c98d21c41876eb6e109a3073105de538f47474",
+  "compiler_sha256": "be6db385bbfccf14c2085290704271a2b9b428de4ab687d90b82525c8acd48f5",
+  "runtime_sha256": "9a8ac312396367ccc0118701a741505ef8b9aa6fe81a98b63ba8f15ff378a263",
+  "reference": {
+    "accepted_value": true,
+    "status": "success",
+    "code": null,
+    "holes": 12
+  },
+  "probes": [
+    {
+      "label": "unchanged upstream reference",
+      "expected_valid": true,
+      "accepted_value": true,
+      "status": "success",
+      "code": null,
+      "holes": 12
+    },
+    {
+      "label": "remove required field /reports/rx_report",
+      "expected_valid": false,
+      "accepted_value": false,
+      "status": "error",
+      "code": "MODEL_BACKEND_ERROR",
+      "holes": 7
+    },
+    {
+      "label": "remove required field /reports/tx_report",
+      "expected_valid": false,
+      "accepted_value": false,
+      "status": "error",
+      "code": "MODEL_BACKEND_ERROR",
+      "holes": 8
+    },
+    {
+      "label": "violate pattern /reports/rx_report",
+      "expected_valid": false,
+      "accepted_value": false,
+      "status": "error",
+      "code": "MODEL_OUTPUT_INVALID",
+      "holes": 8
+    }
+  ]
+}

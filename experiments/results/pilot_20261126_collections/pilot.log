@@ -1,0 +1,237 @@
+STOP interim backend 52679
+BUILD v17 compiler/runtime
+[WARNING] Running as root is not recommended
+[WARNING] Running as root is not recommended
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found nlohmann_json: /usr/local/share/cmake/nlohmann_json/nlohmann_jsonConfig.cmake (found suitable version "3.12.0", minimum required is "3.12")
+-- Configuring done (2.4s)
+-- Generating done (0.1s)
+-- Build files have been written to: /root/kv_cache_research/collection-v17-snapshot/implementation/build-linux
+[ 12%] Building CXX object CMakeFiles/schema-runtime.dir/runtime/main.cpp.o
+[ 25%] Building CXX object CMakeFiles/finite-mask.dir/runtime/mask_cli.cpp.o
+[ 37%] Building CXX object CMakeFiles/string-prefix.dir/runtime/string_prefix_cli.cpp.o
+[ 50%] Building CXX object CMakeFiles/mask-server.dir/runtime/mask_server.cpp.o
+In file included from /root/kv_cache_research/collection-v17-snapshot/implementation/runtime/string_prefix_cli.cpp:4:
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/string_prefix.hpp: In member function ‘bool StringPrefix::step(unsigned char)’:
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/string_prefix.hpp:59:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   59 |             if(c=='b') return emit('\b'); if(c=='f') return emit('\f');
+      |             ^~
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/string_prefix.hpp:59:43: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   59 |             if(c=='b') return emit('\b'); if(c=='f') return emit('\f');
+      |                                           ^~
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/string_prefix.hpp:60:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   60 |             if(c=='n') return emit('\n'); if(c=='r') return emit('\r'); if(c=='t') return emit('\t');
+      |             ^~
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/string_prefix.hpp:60:43: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   60 |             if(c=='n') return emit('\n'); if(c=='r') return emit('\r'); if(c=='t') return emit('\t');
+      |                                           ^~
+In file included from /root/kv_cache_research/collection-v17-snapshot/implementation/runtime/main.cpp:7:
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/raw_json.hpp: In lambda function:
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/raw_json.hpp:53:17: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   53 |                 if(!digit()) bad(); while(digit()) ++pos;
+      |                 ^~
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/raw_json.hpp:53:37: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   53 |                 if(!digit()) bad(); while(digit()) ++pos;
+      |                                     ^~~~~
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/raw_json.hpp: In function ‘RawObject parse_raw_json(const string&, bool)’:
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/raw_json.hpp:72:17: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   72 |                 if(c!=':') bad(); ++pos; output.compact+=':'; frame.state=2;
+      |                 ^~
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/raw_json.hpp:72:35: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   72 |                 if(c!=':') bad(); ++pos; output.compact+=':'; frame.state=2;
+      |                                   ^~
+In file included from /root/kv_cache_research/collection-v17-snapshot/implementation/runtime/main.cpp:9:
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/string_prefix.hpp: In member function ‘bool StringPrefix::step(unsigned char)’:
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/string_prefix.hpp:59:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   59 |             if(c=='b') return emit('\b'); if(c=='f') return emit('\f');
+      |             ^~
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/string_prefix.hpp:59:43: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   59 |             if(c=='b') return emit('\b'); if(c=='f') return emit('\f');
+      |                                           ^~
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/string_prefix.hpp:60:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   60 |             if(c=='n') return emit('\n'); if(c=='r') return emit('\r'); if(c=='t') return emit('\t');
+      |             ^~
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/string_prefix.hpp:60:43: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   60 |             if(c=='n') return emit('\n'); if(c=='r') return emit('\r'); if(c=='t') return emit('\t');
+      |                                           ^~
+In file included from /root/kv_cache_research/collection-v17-snapshot/implementation/runtime/mask_cli.cpp:10:
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/table_dfa_mask.hpp: In member function ‘size_t TableDfaMask::initial_state(size_t) const’:
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/table_dfa_mask.hpp:68:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   68 |         if(bytes>limit) throw std::invalid_argument("Budget exceeds compiled DFA byte table");return limit-bytes;
+      |         ^~
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/table_dfa_mask.hpp:68:95: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   68 |         if(bytes>limit) throw std::invalid_argument("Budget exceeds compiled DFA byte table");return limit-bytes;
+      |                                                                                               ^~~~~~
+In file included from /root/kv_cache_research/collection-v17-snapshot/implementation/runtime/mask_session.hpp:13,
+                 from /root/kv_cache_research/collection-v17-snapshot/implementation/runtime/mask_server.cpp:4:
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/table_dfa_mask.hpp: In member function ‘size_t TableDfaMask::initial_state(size_t) const’:
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/table_dfa_mask.hpp:68:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   68 |         if(bytes>limit) throw std::invalid_argument("Budget exceeds compiled DFA byte table");return limit-bytes;
+      |         ^~
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/table_dfa_mask.hpp:68:95: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   68 |         if(bytes>limit) throw std::invalid_argument("Budget exceeds compiled DFA byte table");return limit-bytes;
+      |                                                                                               ^~~~~~
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/main.cpp: In member function ‘std::string Executor::run(const J&, size_t, const string&)’:
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/main.cpp:274:17: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  274 |                 if(i) body+=',';body+=wire;
+      |                 ^~
+/root/kv_cache_research/collection-v17-snapshot/implementation/runtime/main.cpp:274:33: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  274 |                 if(i) body+=',';body+=wire;
+      |                                 ^~~~
+[ 62%] Linking CXX executable string-prefix
+[ 62%] Built target string-prefix
+[ 75%] Linking CXX executable finite-mask
+[ 75%] Built target finite-mask
+[ 87%] Linking CXX executable mask-server
+[ 87%] Built target mask-server
+[100%] Linking CXX executable schema-runtime
+[100%] Built target schema-runtime
+TEST v17 Linux integration
+----------------------------------------------------------------------
+Ran 25 tests in 13.348s
+
+OK
+START v17 original-plus-authored uniqueness comparison
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:05<00:20,  5.19s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:10<00:15,  5.27s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:15<00:10,  5.28s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:20<00:04,  4.88s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  3.67s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:21<00:00,  4.32s/it]
+START T05 ours_local_masks
+HOLE T05 ours_local_masks /falcon_id_ring VALUE remaining_tokens 2048
+HOLE T05 ours_local_masks /molt_cycle_days VALUE remaining_tokens 2038
+HOLE T05 ours_local_masks /lure_retrieval_success_rate VALUE remaining_tokens 2036
+HOLE T05 ours_local_masks /breeding_season_code CHOICE remaining_tokens 2031
+HOLE T05 ours_local_masks /hooding_hours_per_day PRESENCE remaining_tokens 2029
+HOLE T05 ours_local_masks /wing_span_cm PRESENCE remaining_tokens 2027
+HOLE T05 ours_local_masks /telemetry_tags PRESENCE remaining_tokens 2025
+HOLE T05 ours_local_masks  VALUE remaining_tokens 2023
+DONE T05 ours_local_masks success
+START T05 plain
+DONE T05 plain success
+START T05 xgrammar
+[07:27:51] /project/cpp/json_schema_converter.cc:1161: Warning: pattern combined with minLength/maxLength is not supported; ignoring minLength/maxLength
+DONE T05 xgrammar success
+START T05 xgrammar_any_order
+[07:28:58] /project/cpp/json_schema_converter.cc:1161: Warning: pattern combined with minLength/maxLength is not supported; ignoring minLength/maxLength
+DONE T05 xgrammar_any_order success
+START T05 llguidance
+DONE T05 llguidance error
+START N01 ours_local_masks
+HOLE N01 ours_local_masks /falcon_id_ring VALUE remaining_tokens 2048
+HOLE N01 ours_local_masks /molt_cycle_days VALUE remaining_tokens 2038
+HOLE N01 ours_local_masks /lure_retrieval_success_rate VALUE remaining_tokens 2034
+HOLE N01 ours_local_masks /breeding_season_code CHOICE remaining_tokens 2029
+HOLE N01 ours_local_masks /hooding_hours_per_day PRESENCE remaining_tokens 2027
+HOLE N01 ours_local_masks /hooding_hours_per_day VALUE remaining_tokens 2025
+HOLE N01 ours_local_masks /wing_span_cm PRESENCE remaining_tokens 2021
+HOLE N01 ours_local_masks /wing_span_cm VALUE remaining_tokens 2019
+HOLE N01 ours_local_masks /telemetry_tags PRESENCE remaining_tokens 2014
+HOLE N01 ours_local_masks /telemetry_tags COUNT remaining_tokens 2012
+HOLE N01 ours_local_masks /telemetry_tags/0 VALUE remaining_tokens 2010
+HOLE N01 ours_local_masks /telemetry_tags/1 VALUE remaining_tokens 2006
+HOLE N01 ours_local_masks /telemetry_tags/2 VALUE remaining_tokens 2002
+HOLE N01 ours_local_masks  VALUE remaining_tokens 1998
+DONE N01 ours_local_masks success
+START N01 plain
+DONE N01 plain success
+START N01 xgrammar
+[07:31:02] /project/cpp/json_schema_converter.cc:1161: Warning: pattern combined with minLength/maxLength is not supported; ignoring minLength/maxLength
+DONE N01 xgrammar success
+START N01 xgrammar_any_order
+[07:32:06] /project/cpp/json_schema_converter.cc:1161: Warning: pattern combined with minLength/maxLength is not supported; ignoring minLength/maxLength
+DONE N01 xgrammar_any_order success
+START N01 llguidance
+DONE N01 llguidance error
+START N02 ours_local_masks
+HOLE N02 ours_local_masks /falcon_id_ring VALUE remaining_tokens 2048
+HOLE N02 ours_local_masks /molt_cycle_days VALUE remaining_tokens 2038
+HOLE N02 ours_local_masks /lure_retrieval_success_rate VALUE remaining_tokens 2034
+HOLE N02 ours_local_masks /breeding_season_code CHOICE remaining_tokens 2029
+HOLE N02 ours_local_masks /hooding_hours_per_day PRESENCE remaining_tokens 2027
+HOLE N02 ours_local_masks /hooding_hours_per_day VALUE remaining_tokens 2025
+HOLE N02 ours_local_masks /wing_span_cm PRESENCE remaining_tokens 2021
+HOLE N02 ours_local_masks /wing_span_cm VALUE remaining_tokens 2019
+HOLE N02 ours_local_masks /telemetry_tags PRESENCE remaining_tokens 2014
+HOLE N02 ours_local_masks /telemetry_tags COUNT remaining_tokens 2012
+HOLE N02 ours_local_masks /telemetry_tags/0 VALUE remaining_tokens 2010
+HOLE N02 ours_local_masks /telemetry_tags/1 VALUE remaining_tokens 1996
+HOLE N02 ours_local_masks /telemetry_tags/2 VALUE remaining_tokens 1991
+HOLE N02 ours_local_masks  VALUE remaining_tokens 1986
+DONE N02 ours_local_masks success
+START N02 plain
+DONE N02 plain success
+START N02 xgrammar
+[07:34:15] /project/cpp/json_schema_converter.cc:1161: Warning: pattern combined with minLength/maxLength is not supported; ignoring minLength/maxLength
+DONE N02 xgrammar success
+START N02 xgrammar_any_order
+[07:35:17] /project/cpp/json_schema_converter.cc:1161: Warning: pattern combined with minLength/maxLength is not supported; ignoring minLength/maxLength
+DONE N02 xgrammar_any_order success
+START N02 llguidance
+DONE N02 llguidance error
+START T08 ours_local_masks
+HOLE T08 ours_local_masks /sample_id VALUE remaining_tokens 2048
+HOLE T08 ours_local_masks /collection_datetime VALUE remaining_tokens 2037
+HOLE T08 ours_local_masks /tephra_layer/tephra_layer_id VALUE remaining_tokens 2014
+HOLE T08 ours_local_masks /tephra_layer/tephra_grain_size_microns VALUE remaining_tokens 2007
+HOLE T08 ours_local_masks /tephra_layer/layer_thickness_mm PRESENCE remaining_tokens 2002
+HOLE T08 ours_local_masks /composition COUNT remaining_tokens 2000
+HOLE T08 ours_local_masks /composition/0 VALUE remaining_tokens 1998
+HOLE T08 ours_local_masks /fissure_coordinates/latitude VALUE remaining_tokens 1971
+HOLE T08 ours_local_masks /fissure_coordinates/longitude VALUE remaining_tokens 1966
+HOLE T08 ours_local_masks /fissure_coordinates/elevation_m PRESENCE remaining_tokens 1947
+HOLE T08 ours_local_masks /lab_analysis PRESENCE remaining_tokens 1945
+HOLE T08 ours_local_masks /lab_analysis/xrf_strontium_ppm VALUE remaining_tokens 1943
+DONE T08 ours_local_masks error
+START T08 plain
+DECODE 256 final
+DONE T08 plain success
+START T08 xgrammar
+DECODE 256 final
+DONE T08 xgrammar success
+START T08 xgrammar_any_order
+DECODE 256 final
+DONE T08 xgrammar_any_order success
+START T08 llguidance
+DONE T08 llguidance error
+START T09 ours_local_masks
+HOLE T09 ours_local_masks /harvest_block_code VALUE remaining_tokens 2048
+HOLE T09 ours_local_masks /yield_estimate/merchantable_m3 VALUE remaining_tokens 2038
+HOLE T09 ours_local_masks /yield_estimate/confidence_score VALUE remaining_tokens 2032
+HOLE T09 ours_local_masks /yield_estimate/decay_factor_percent PRESENCE remaining_tokens 2027
+HOLE T09 ours_local_masks /yield_estimate/decay_factor_percent VALUE remaining_tokens 2025
+HOLE T09 ours_local_masks /cut_units COUNT remaining_tokens 2023
+HOLE T09 ours_local_masks /cut_units/0 VALUE remaining_tokens 2021
+HOLE T09 ours_local_masks /cut_units/1 VALUE remaining_tokens 2000
+HOLE T09 ours_local_masks /cut_units/2 VALUE remaining_tokens 1983
+HOLE T09 ours_local_masks /regeneration_window_years VALUE remaining_tokens 1963
+HOLE T09 ours_local_masks /silvicultural_prescription VALUE remaining_tokens 1961
+HOLE T09 ours_local_masks /slope_azimuth_deg PRESENCE remaining_tokens 1955
+HOLE T09 ours_local_masks /slope_azimuth_deg VALUE remaining_tokens 1953
+HOLE T09 ours_local_masks /type PRESENCE remaining_tokens 1949
+HOLE T09 ours_local_masks /type CHOICE remaining_tokens 1947
+HOLE T09 ours_local_masks /type VALUE remaining_tokens 1945
+HOLE T09 ours_local_masks /required PRESENCE remaining_tokens 1939
+HOLE T09 ours_local_masks /required CHOICE remaining_tokens 1937
+DONE T09 ours_local_masks success
+START T09 plain
+DECODE 256 final
+DONE T09 plain success
+START T09 xgrammar
+[07:49:54] /project/cpp/json_schema_converter.cc:1161: Warning: pattern combined with minLength/maxLength is not supported; ignoring minLength/maxLength
+[07:49:54] /project/cpp/json_schema_converter.cc:1056: Warning: multipleOf is not supported for type:number; ignoring multipleOf
+[07:49:54] /project/cpp/json_schema_converter.cc:1056: Warning: multipleOf is not supported for type:number; ignoring multipleOf
+DECODE 256 final
+DONE T09 xgrammar success
+START T09 xgrammar_any_order
+[07:51:19] /project/cpp/json_schema_converter.cc:1161: Warning: pattern combined with minLength/maxLength is not supported; ignoring minLength/maxLength
+[07:51:19] /project/cpp/json_schema_converter.cc:1056: Warning: multipleOf is not supported for type:number; ignoring multipleOf
+[07:51:19] /project/cpp/json_schema_converter.cc:1056: Warning: multipleOf is not supported for type:number; ignoring multipleOf
+DECODE 256 final
+DONE T09 xgrammar_any_order success
+START T09 llguidance
+DONE T09 llguidance error
+DONE v17 comparison 0
+RESTART v17 backend PID 54826

@@ -1,0 +1,122 @@
+{
+  "schema": {
+    "type": "array",
+    "items": {
+      "type": "string",
+      "pattern": "^[abc]$"
+    },
+    "uniqueItems": true,
+    "contains": {
+      "const": "a"
+    },
+    "minItems": 3,
+    "maxItems": 3,
+    "minContains": 1,
+    "maxContains": 1
+  },
+  "independent_sessions": [
+    {
+      "wires": [
+        "1",
+        "\"a\"",
+        "\"b\"",
+        "\"c\""
+      ],
+      "trace": [
+        {
+          "role": "contains_partition",
+          "path": "/0",
+          "status": "need_input"
+        },
+        {
+          "path": "/0",
+          "excluded_wires": [],
+          "selected_contains_constraint": {
+            "const": "a"
+          },
+          "status": "need_input"
+        },
+        {
+          "path": "/1",
+          "excluded_wires": [],
+          "selected_contains_constraint": {
+            "not": {
+              "const": "a"
+            }
+          },
+          "status": "need_input"
+        },
+        {
+          "path": "/2",
+          "excluded_wires": [
+            "\"b\""
+          ],
+          "selected_contains_constraint": {
+            "not": {
+              "const": "a"
+            }
+          },
+          "status": "need_input"
+        }
+      ],
+      "result": {
+        "status": "success",
+        "value": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    },
+    {
+      "wires": [
+        "1",
+        "\"a\"",
+        "\"b\"",
+        "\"b\""
+      ],
+      "trace": [
+        {
+          "role": "contains_partition",
+          "path": "/0",
+          "status": "need_input"
+        },
+        {
+          "path": "/0",
+          "excluded_wires": [],
+          "selected_contains_constraint": {
+            "const": "a"
+          },
+          "status": "need_input"
+        },
+        {
+          "path": "/1",
+          "excluded_wires": [],
+          "selected_contains_constraint": {
+            "not": {
+              "const": "a"
+            }
+          },
+          "status": "need_input"
+        },
+        {
+          "path": "/2",
+          "excluded_wires": [
+            "\"b\""
+          ],
+          "selected_contains_constraint": {
+            "not": {
+              "const": "a"
+            }
+          },
+          "status": "need_input"
+        }
+      ],
+      "result": {
+        "status": "error",
+        "code": "MODEL_OUTPUT_INVALID",
+        "message": "Noncanonical, duplicate or out-of-partition distinct item"
+      }
+    }
+  ]
+}

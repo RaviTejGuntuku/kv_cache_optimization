@@ -1,0 +1,43 @@
+const assert = require('node:assert/strict');
+const {summarizeHeadroom} = require('./summary.js');
+const grid = {benchmarks:['JSON'], decoding_modes:['unconstrained'], context_limits:[8192,16384], policies:['full_kv','random','h2o'], preservation_fractions:[.25,.5,.75]};
+const parameters = {context_limit:8192, preservation_fraction:1, decoding_mode:'unconstrained', model_revision:'m', evaluation_revision:'e', seed:0, prompt_sha256:'p', decoding_settings_sha256:'d'};
+const run = (policy, outcome, extra={}) => ({run_id:policy, policy, outcome, parameters:{...parameters, preservation_fraction:policy==='full_kv'?1:.5,...extra}});
+const tasks = [{benchmark:'JSON',task_id:'a',runs:[run('full_kv','pass'),run('h2o','syntactic_failure'),run('random','infrastructure_failure')]}];
+let cells = summarizeHeadroom(tasks,grid);
+assert.equal(cells.length,14);
+const h2o = cells.find(c=>c.policy==='h2o' && c.context_limit===8192 && c.preservation_fraction===.5);
+assert.equal(h2o.n,1); assert.equal(h2o.accuracy,0); assert.equal(h2o.pass_to_fail,1);
+const random = cells.find(c=>c.policy==='random' && c.context_limit===8192 && c.preservation_fraction===.5);
+assert.equal(random.n,0); assert.equal(random.accuracy,null); assert.equal(random.unscorable,1);
+assert(cells.filter(c=>c.context_limit===16384).every(c=>c.n===0 && c.accuracy===null));
+tasks[0].runs[1].parameters.prompt_sha256='different';
+assert.equal(summarizeHeadroom(tasks,grid).find(c=>c.policy==='h2o' && c.n).paired_n,0);
+tasks[0].runs[1].parameters.prompt_sha256='p';
+tasks[0].runs[1].parameters.decoding_mode='constrained';
+assert.equal(summarizeHeadroom(tasks,grid).find(c=>c.policy==='h2o' && c.n).paired_n,0);
+tasks[0].runs.push(tasks[0].runs[0]);
+assert.throws(()=>summarizeHeadroom(tasks,grid),/duplicate/);
+console.log('Summary checks passed: denominators, empty cells, pairing, mode separation, duplicate rejection.');
+const {buildOutcomeCurves}=require('./curves.js');
+const complete={benchmark:'JSON',task_id:'complete',runs:[]};
+for(const context of grid.context_limits)for(const policy of grid.policies)for(const preservation of policy==='full_kv'?[1]:grid.preservation_fractions){
+  complete.runs.push({...run(policy,policy==='random'?'wrong_result':'pass',{context_limit:context,preservation_fraction:preservation}),run_id:`${policy}-${context}-${preservation}`});
+}
+let curves=buildOutcomeCurves([complete,{benchmark:'JSON',task_id:'unrun',runs:[]}],grid);
+assert.equal(curves.matched_tasks.length,1);assert.equal(curves.excluded_tasks,1);assert.equal(curves.series.length,7);
+assert(curves.series.filter(s=>s.policy==='random').every(s=>s.points.every(p=>p.outcomes.wrong_result===1 && p.n===1)));
+const interrupted=structuredClone(complete);interrupted.task_id='interrupted';interrupted.runs[3].outcome='infrastructure_failure';
+assert.equal(buildOutcomeCurves([complete,interrupted],grid).matched_tasks.length,1);
+assert.equal(buildOutcomeCurves([],grid).series[0].points[0].n,0);
+console.log('Curve checks passed: matched cohorts, correct outcomes, missing and unscorable exclusion.');
+
+assert.equal(h2o.grammar_violations,1);
+assert.equal(random.grammar_violation_rate,null);
+assert(curves.series.filter(s=>s.policy==='random').every(s=>s.points.every(p=>p.outcomes.grammar_violation===1)));
+assert(curves.series.filter(s=>s.policy==='full_kv').every(s=>s.points.every(p=>p.outcomes.grammar_violation===0)));
+const syntax=structuredClone(complete);syntax.task_id='syntax';
+syntax.runs.filter(r=>r.policy==='random').forEach(r=>r.outcome='syntactic_failure');
+const mixed=buildOutcomeCurves([complete,syntax],grid);
+assert(mixed.series.filter(s=>s.policy==='random').every(s=>s.points.every(p=>p.n===2 && p.outcomes.grammar_violation===2 && p.outcomes.wrong_result===1 && p.outcomes.syntactic_failure===1)));
+console.log('Grammar hierarchy checks passed: syntax + schema total, subtypes, unscorable exclusion.');

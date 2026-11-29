@@ -1,0 +1,21 @@
+{
+  "STRING": "\"([^\"\\\\\\x00-\\x1f]|\\\\[\"\\\\/bfnrt]|\\\\u[0-9a-fA-F]{4})*\"",
+  "NONEMPTY": "\"([^\"\\\\\\x00-\\x1f]|\\\\[\"\\\\/bfnrt]|\\\\u[0-9a-fA-F]{4})+\"",
+  "PORT": "([1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])",
+  "SECONDS": "([1-9][0-9]{0,3}|[1-7][0-9]{4}|8[0-5][0-9]{3}|86[0-3][0-9]{2}|86400)",
+  "PROTOCOL": "\"(http|tcp)\"",
+  "MAP_HEAD": "(}|\"[a-zA-Z0-9_-]+(\\\\n)?\":)",
+  "MAP_KEY": "\"[a-zA-Z0-9_-]+(\\\\n)?\":",
+  "OBJECT_TAIL": "[},]",
+  "ARRAY_TAIL": "[\\],]",
+  "ARRAY_START": "(\\]|\\[)",
+  "CELL_START": "(\\]|\"([^\"\\\\\\x00-\\x1f]|\\\\[\"\\\\/bfnrt]|\\\\u[0-9a-fA-F]{4})*\")",
+  "OBJECT_ARRAY_START": "(\\]|\\{)",
+  "COLUMN_FIELD": ",\"(kind|value)\":",
+  "COLUMN_KIND": "\"(IPAddress|Port)\"",
+  "HEALTH": "(}|,\"healthMonitors\":\\[)",
+  "MONITOR_START": "(\\]|\\{)",
+  "FRONTEND_BRANCH": "(,\"iapp\":|,\"virtualAddress\":\\{)",
+  "IAPP_TABLES": "(}|,\"iappTables\":)",
+  "BALANCE": "\"(dynamic-ratio-member|dynamic-ratio-node|fastest-app-response|fastest-node|least-connections-member|least-connections-node|least-sessions|observed-member|observed-node|predictive-member|predictive-node|ratio-least-connections-member|ratio-least-connections-node|ratio-member|ratio-node|round-robin|ratio-session|weighted-least-connections-member|weighted-least-connections-node)\""
+}

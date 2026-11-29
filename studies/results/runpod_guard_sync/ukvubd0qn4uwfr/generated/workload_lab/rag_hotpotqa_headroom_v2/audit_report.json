@@ -1,0 +1,121 @@
+{
+  "achieved": {
+    "max_reuse_distance_pages": 48,
+    "policy_results": {
+      "FIFO": {
+        "evictions": {
+          "DRAM": 0,
+          "HBM": 0,
+          "SSD": 0
+        },
+        "hit_rate": 0.32674571805006586,
+        "misses": 1022,
+        "tier_hit_rate": {
+          "DRAM": 0.0,
+          "HBM": 0.32674571805006586,
+          "SSD": 0.0
+        },
+        "tier_hits": {
+          "DRAM": 0,
+          "HBM": 496,
+          "SSD": 0
+        },
+        "total_accesses": 1518
+      },
+      "LRU": {
+        "evictions": {
+          "DRAM": 0,
+          "HBM": 0,
+          "SSD": 0
+        },
+        "hit_rate": 0.32674571805006586,
+        "misses": 1022,
+        "tier_hit_rate": {
+          "DRAM": 0.0,
+          "HBM": 0.32674571805006586,
+          "SSD": 0.0
+        },
+        "tier_hits": {
+          "DRAM": 0,
+          "HBM": 496,
+          "SSD": 0
+        },
+        "total_accesses": 1518
+      },
+      "OPT": {
+        "evictions": {
+          "DRAM": 0,
+          "HBM": 0,
+          "SSD": 0
+        },
+        "hit_rate": 0.32674571805006586,
+        "misses": 1022,
+        "tier_hit_rate": {
+          "DRAM": 0.0,
+          "HBM": 0.32674571805006586,
+          "SSD": 0.0
+        },
+        "tier_hits": {
+          "DRAM": 0,
+          "HBM": 496,
+          "SSD": 0
+        },
+        "total_accesses": 1518
+      },
+      "RRIP": {
+        "evictions": {
+          "DRAM": 0,
+          "HBM": 0,
+          "SSD": 0
+        },
+        "hit_rate": 0.32674571805006586,
+        "misses": 1022,
+        "tier_hit_rate": {
+          "DRAM": 0.0,
+          "HBM": 0.32674571805006586,
+          "SSD": 0.0
+        },
+        "tier_hits": {
+          "DRAM": 0,
+          "HBM": 496,
+          "SSD": 0
+        },
+        "total_accesses": 1518
+      }
+    }
+  },
+  "generator": "empirical_bundle_importer",
+  "object_count": 96,
+  "page_access_count": 1518,
+  "request_count": 32,
+  "reuse_annotation_policy": "object_occurrences_only",
+  "schema_version": "workload_lab.v1",
+  "source_bundle": "datasets/processed/empirical_headroom/hotpotqa_rag_main_32req",
+  "source_manifest": {
+    "bundle_name": "hotpotqa_rag_main_32req",
+    "description": "Deterministic real-RAG empirical headroom bundle derived from HotpotQA distractor validation.",
+    "metadata": {
+      "align_requests_to": null,
+      "chunk_token_budget": 160,
+      "dataset": "hotpot_qa/distractor validation",
+      "deterministic_selection": true,
+      "examples_count": 32,
+      "output_len": 1,
+      "top_k": 3
+    },
+    "model_hint": null,
+    "num_objects": 96,
+    "num_requests": 32,
+    "track": "broad"
+  },
+  "targets": {
+    "max_reuse_distance_pages": null,
+    "policies": [
+      "OPT",
+      "LRU",
+      "FIFO",
+      "RRIP"
+    ],
+    "target_reuse_distance_pages": null
+  }
+}

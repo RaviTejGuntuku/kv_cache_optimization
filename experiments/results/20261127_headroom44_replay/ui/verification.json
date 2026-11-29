@@ -1,0 +1,26 @@
+{
+  "initial": {
+    "progress": "Partial · 365/880 immutable final attempts · 365 attempt files synced · 4 started without final records · 511 not started",
+    "status": "STOPPED — All four workers stopped on a scoring-oracle regex exception in stress-39. The lifecycle guard verified a local sync, stopped the idle pod, and later terminated it. Replacement GPU-session approval is pending. Status observed: 11/27/2026, 12:50:26 PM CST.",
+    "matched": "72 model–schema cases completed by all five methods.",
+    "matchedRows": [
+      "Unconstrained\t37\t33\t0\t2\t0\t0\t72",
+      "XGrammar fixed order\t53\t11\t0\t8\t0\t0\t72",
+      "XGrammar any order\t46\t15\t0\t11\t0\t0\t72",
+      "llguidance strict\t47\t0\t20\t5\t0\t0\t72",
+      "Ours\t29\t0\t32\t6\t5\t0\t72"
+    ],
+    "postFixRows": 3,
+    "matrixRows": 176
+  },
+  "cards": [
+    "UnconstrainedSchema assertion violationmaxLength, oneOf, patternRequest: 45.740 s · Final stage: 30.287 sReasoning tokens: 643 · Answer tokens: 1278Output previewWhitespace: 2 lead",
+    "XGrammar fixed orderSchema assertion violationminLength, oneOfRequest: 52.922 s · Final stage: 34.762 sReasoning tokens: 643 · Answer tokens: 1319Output preview{\n\n\"forsendelse\": {\n",
+    "XGrammar any orderMalformed JSONInvalid JSON: MODEL_OUTPUT_INVALID: duplicate keyRequest: 53.740 s · Final stage: 35.524 sReasoning tokens: 643 · Answer tokens: 1356Output preview{",
+    "llguidance strictValidRequest: 52.837 s · Final stage: 35.323 sReasoning tokens: 643 · Answer tokens: 1331Output preview{\n\n\"forsendelse\": {\n  \"meldingsId\": \"123e4567-e89b-12d3-a456",
+    "OursValidRequest: 167.994 s · Final stage: 150.770 sReasoning tokens: 643 · Answer tokens: 1152Output preview{\"forsendelse\":{\"meldingsId\":\"01234567-89ab-cdef-0123-456789abcdef\",\"se"
+  ],
+  "interrupted": "Interrupted / unmeasured — Worker stopped during independent scoring; no immutable final record exists. This is not a model-validity result.",
+  "postfix": "Partial output only; this may be the last hole, not a complete JSON document.\n\nNo completed document was recorded.",
+  "errors": []
+}

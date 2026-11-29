@@ -1,0 +1,58 @@
+[
+  {
+    "case": "benchmark-stress-31",
+    "instance": {
+      "name": "d",
+      "url": "https://example.org"
+    },
+    "valid": true
+  },
+  {
+    "case": "benchmark-stress-31",
+    "instance": {
+      "name": "d",
+      "source": "other"
+    },
+    "valid": true
+  },
+  {
+    "case": "benchmark-stress-31",
+    "instance": {
+      "name": "d",
+      "url": "https://example.org",
+      "source": "other"
+    },
+    "valid": false
+  },
+  {
+    "case": "benchmark-stress-40",
+    "instance": {
+      "packages": []
+    },
+    "valid": true
+  },
+  {
+    "case": "benchmark-stress-40",
+    "instance": {
+      "file_path": "sbom.json"
+    },
+    "valid": true
+  },
+  {
+    "case": "benchmark-stress-40",
+    "instance": {
+      "packages": [],
+      "file_path": "sbom.json"
+    },
+    "valid": false
+  },
+  {
+    "case": "benchmark-stress-40",
+    "instance": {
+      "packages": [],
+      "file_path": "sbom.json",
+      "_type": "manual"
+    },
+    "valid": true
+  }
+]

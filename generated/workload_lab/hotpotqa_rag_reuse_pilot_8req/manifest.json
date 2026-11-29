@@ -1,0 +1,48 @@
+{
+  "arrival_rate_rps": 8.0,
+  "concurrency": 8,
+  "model": {
+    "dtype_bytes": 2,
+    "head_dim": 128,
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.2",
+    "num_kv_heads": 8,
+    "num_layers": 32
+  },
+  "num_objects": 7,
+  "num_page_accesses": 640,
+  "num_requests": 8,
+  "page_bytes": 2097152,
+  "page_tokens": 16,
+  "page_unit": {
+    "invariant": "1 LMCache chunk == 1 vLLM KV page",
+    "lmcache_chunk_tokens": 16,
+    "vllm_block_tokens": 16
+  },
+  "schema_version": "workload_lab.v1",
+  "seed": 7,
+  "source_mode": "empirical_bundle",
+  "tiers": [
+    {
+      "kv_bytes": 18038862643,
+      "kv_fraction": 0.7,
+      "kv_pages": 8601,
+      "name": "HBM",
+      "total_bytes": 25769803776
+    },
+    {
+      "kv_bytes": 82463372083,
+      "kv_fraction": 0.6,
+      "kv_pages": 39321,
+      "name": "DRAM",
+      "total_bytes": 137438953472
+    },
+    {
+      "kv_bytes": 274877906944,
+      "kv_fraction": 0.5,
+      "kv_pages": 131072,
+      "name": "SSD",
+      "total_bytes": 549755813888
+    }
+  ],
+  "workload_id": "hotpotqa_rag_reuse_pilot_8req"
+}

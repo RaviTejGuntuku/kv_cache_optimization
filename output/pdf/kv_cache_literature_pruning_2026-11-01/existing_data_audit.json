@@ -1,0 +1,142 @@
+{
+  "execution": "Local CPU arithmetic on stored artifacts only. No model execution.",
+  "oracle_csv_sha256": "22f4d692aacf6944d49bff71945ceb5d75988bc788bb194695c6f286632b50f5",
+  "oracle_selected_monotonic": [
+    {
+      "B": 1,
+      "K": 16,
+      "hicache_ms": 590.8976856,
+      "oracle_ms": 94.42815470000001,
+      "gap_ms": 496.46953090000005,
+      "reduction_pct": 84.01954229959163,
+      "gap_ci95": [
+        434.34003678186764,
+        558.5990250181324
+      ],
+      "reported_stall_ms": 1.137866
+    },
+    {
+      "B": 1,
+      "K": 1008,
+      "hicache_ms": 974.5811983,
+      "oracle_ms": 965.2608091,
+      "gap_ms": 9.320389200000022,
+      "reduction_pct": 0.9563481438240283,
+      "gap_ci95": [
+        0.327491917832063,
+        18.313286482167914
+      ],
+      "reported_stall_ms": 0.20390619999999998
+    },
+    {
+      "B": 4,
+      "K": 1008,
+      "hicache_ms": 3991.6161457000003,
+      "oracle_ms": 3977.0410351,
+      "gap_ms": 14.575110600000244,
+      "reduction_pct": 0.3651430916197039,
+      "gap_ci95": [
+        2.497470691889525,
+        26.6527505081106
+      ],
+      "reported_stall_ms": 0.5296875
+    },
+    {
+      "B": 16,
+      "K": 128,
+      "hicache_ms": 1359.6383006,
+      "oracle_ms": 1262.8897842000001,
+      "gap_ms": 96.74851639999997,
+      "reduction_pct": 7.11575397348732,
+      "gap_ci95": [
+        39.74676900733975,
+        153.7502637926603
+      ],
+      "reported_stall_ms": 0.0640629
+    },
+    {
+      "B": 16,
+      "K": 256,
+      "hicache_ms": 2778.2593889,
+      "oracle_ms": 2769.0683996,
+      "gap_ms": 9.190989300000183,
+      "reduction_pct": 0.3308182575291929,
+      "gap_ci95": [
+        -4.76742765154256,
+        23.149406251542196
+      ],
+      "reported_stall_ms": 0.1125
+    },
+    {
+      "B": 32,
+      "K": 128,
+      "hicache_ms": 2582.718519,
+      "oracle_ms": 2539.2749736,
+      "gap_ms": 43.44354539999995,
+      "reduction_pct": 1.6820859524723122,
+      "gap_ci95": [
+        26.223580654774423,
+        60.66351014522556
+      ],
+      "reported_stall_ms": 0.084375
+    }
+  ],
+  "all_hicache_capacity_deferrals_zero": true,
+  "grammar_mask_screen": [
+    {
+      "task": "locks",
+      "steps": 234,
+      "chosen_token_mask_checks": 233,
+      "raw_top_excluded": 0,
+      "singleton_steps": 1,
+      "median_legal_tokens": 147153.5,
+      "median_raw_margin": 21.8125,
+      "median_legal_margin_non_singleton": 22.25
+    },
+    {
+      "task": "connections-short",
+      "steps": 204,
+      "chosen_token_mask_checks": 203,
+      "raw_top_excluded": 0,
+      "singleton_steps": 1,
+      "median_legal_tokens": 448.0,
+      "median_raw_margin": 21.84375,
+      "median_legal_margin_non_singleton": 25.125
+    },
+    {
+      "task": "connections-long",
+      "steps": 463,
+      "chosen_token_mask_checks": 462,
+      "raw_top_excluded": 0,
+      "singleton_steps": 1,
+      "median_legal_tokens": 448.0,
+      "median_raw_margin": 22.5,
+      "median_legal_margin_non_singleton": 25.15625
+    },
+    {
+      "task": "nested-person",
+      "steps": 149,
+      "chosen_token_mask_checks": 148,
+      "raw_top_excluded": 0,
+      "singleton_steps": 1,
+      "median_legal_tokens": 424.0,
+      "median_raw_margin": 19.75,
+      "median_legal_margin_non_singleton": 24.375
+    },
+    {
+      "task": "radio-config",
+      "steps": 267,
+      "chosen_token_mask_checks": 266,
+      "raw_top_excluded": 0,
+      "singleton_steps": 12,
+      "median_legal_tokens": 435.0,
+      "median_raw_margin": 23.375,
+      "median_legal_margin_non_singleton": 26.25
+    }
+  ],
+  "limitations": [
+    "Oracle gap is not causally attributed to transfer.",
+    "Mask margins do not measure KV perturbations or end-to-end semantic quality.",
+    "Five deterministic tasks are an exploratory screen, not an independent sample of tasks."
+  ]
+}

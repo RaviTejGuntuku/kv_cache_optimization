@@ -1,0 +1,335 @@
+{
+  "task_id": "benchmark-stress-35",
+  "classification": "legitimate_live_prefix_model_repetition; not_dead_end; no_observed_parser_or_oracle_disagreement",
+  "raw_data_modified": false,
+  "runtime_or_representation_modified": false,
+  "replay_device": "Mac CPU; no model loaded; no GPU",
+  "model": "Qwen/Qwen3-8B",
+  "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "vocab_size": 151936,
+  "eos_aliases": [
+    151643,
+    151645
+  ],
+  "smoke_packages": {
+    "torch": "2.8.0.dev20250319+cu128",
+    "transformers": "4.57.1",
+    "xgrammar": "0.2.8",
+    "llguidance": "1.9.1",
+    "jsonschema": "4.25.1",
+    "lmql": "0.999999"
+  },
+  "replay_packages": {
+    "xgrammar": "0.2.8",
+    "llguidance": "1.9.1",
+    "transformers": "4.57.1",
+    "jsonschema": "4.25.1",
+    "torch": "2.8.0"
+  },
+  "original_schema_path": "experiments/specs/20261108__schema_stress_24/schemas/benchmark-stress-35.schema.json",
+  "original_schema_sha256": "5f1b442af28b50a91c62b5e087c4ecc77b617c3735c4497ab23ed9251f41f016",
+  "original_pattern": "^iglu:([a-zA-Z0-9-_.]+)/([a-zA-Z0-9-_]+)/([a-zA-Z0-9-_]+)/([1-9][0-9]*|\\*)-((?:0|[1-9][0-9]*)|\\*)-((?:0|[1-9][0-9]*)|\\*)$",
+  "full_document_continuation": "/1-0-0\"}}],\"strategy\":{\"pseudonymize\":{\"hashFunction\":\"SHA-256\",\"salt\":\"x\"}}},\"vendor\":\"x\"}",
+  "mask_evidence_type": "native CPU reconstruction from saved normalized_schema and exact saved final output_ids; raw decisions arrays are empty",
+  "replay_settings": {
+    "xgrammar": {
+      "strict_mode": false,
+      "any_order": false,
+      "max_threads": 1,
+      "cache_enabled": false
+    },
+    "llguidance": {
+      "lenient": false,
+      "coerce_one_of": false
+    }
+  },
+  "systems": [
+    {
+      "system": "xgrammar",
+      "attempt_id": "212a116184de12e7be803ead",
+      "raw_path": "experiments/results/20261110T045304Z__structured_generation_headroom_smoke/raw/212a116184de12e7be803ead/final.json",
+      "raw_sha256": "a015d638d9525b2e98e176af6e6590b80f03c61bee3703a1fa37029cbf40d55d",
+      "normalized_schema_sha256": "3297aff07cab5d0cd1d2a870647349b7f11d0dbf2cb27b20ce29d1ea5ba42647",
+      "status": "incomplete",
+      "stop_reason": "final_token_budget",
+      "final_generated": 4096,
+      "output_bytes": 4306,
+      "raw_decision_records": 0,
+      "reasoning_sha256": "16ebe7542e20074911da4c0da9982e5449408e2fd56f3c296875266abf50c578",
+      "reasoning_excerpt": "The schemaCriterion pattern is iglu:<schema>/... so I'll make up a valid one, like iglu:com.example/user/1-0-0. \n\nThe strategy needs a hashFunction and salt. Let's choose SHA-2",
+      "mask_probes": [
+        {
+          "after_final_tokens": 92,
+          "criterion_characters": 27,
+          "criterion_head": "iglu:com.example/user/1-0-0",
+          "criterion_tail": "iglu:com.example/user/1-0-0",
+          "slash_count": 2,
+          "criterion_sha256": "35ff5692580410d2317df9c2d7de94ee9ae9d3e087f0198989dc060feb1d7154",
+          "allowed_token_count": 34593,
+          "allowed_mask_uint8_sha256": "a8926a664120a0ee5255871fe3ea0f5dc2c72158a9e9be24e379ab636abd8d8a",
+          "tokens": {
+            "\"": {
+              "token_id": 1,
+              "allowed": false
+            },
+            "/": {
+              "token_id": 14,
+              "allowed": true
+            },
+            "-": {
+              "token_id": 12,
+              "allowed": true
+            },
+            "0": {
+              "token_id": 15,
+              "allowed": true
+            },
+            "1": {
+              "token_id": 16,
+              "allowed": true
+            },
+            "a": {
+              "token_id": 64,
+              "allowed": true
+            }
+          },
+          "oracle_valid_if_string_closed_now": false,
+          "oracle_valid_after_appending_slash_version": true
+        },
+        {
+          "after_final_tokens": 98,
+          "criterion_characters": 33,
+          "criterion_head": "iglu:com.example/user/1-0-0-1-0-0",
+          "criterion_tail": "iglu:com.example/user/1-0-0-1-0-0",
+          "slash_count": 2,
+          "criterion_sha256": "589c30dc9b71a2ef37cd8d2b65bcce10c166e0b091e8fd8d45a82af1f8bad3a8",
+          "allowed_token_count": 34593,
+          "allowed_mask_uint8_sha256": "a8926a664120a0ee5255871fe3ea0f5dc2c72158a9e9be24e379ab636abd8d8a",
+          "tokens": {
+            "\"": {
+              "token_id": 1,
+              "allowed": false
+            },
+            "/": {
+              "token_id": 14,
+              "allowed": true
+            },
+            "-": {
+              "token_id": 12,
+              "allowed": true
+            },
+            "0": {
+              "token_id": 15,
+              "allowed": true
+            },
+            "1": {
+              "token_id": 16,
+              "allowed": true
+            },
+            "a": {
+              "token_id": 64,
+              "allowed": true
+            }
+          },
+          "oracle_valid_if_string_closed_now": false,
+          "oracle_valid_after_appending_slash_version": true
+        },
+        {
+          "after_final_tokens": 4096,
+          "criterion_characters": 4031,
+          "criterion_head": "iglu:com.example/user/1-0-0-1-0-0-1-0-0-1-0-0",
+          "criterion_tail": "-0-0-1-0-0-1-0-0-1-0-0-1-0-0-1-0-0-1-0-0-1-0-0-1-0-0-1-0-0-1",
+          "slash_count": 2,
+          "criterion_sha256": "bdbdb1aa56412f9458c7f564d60fd327c044d8d06301f64ee40531519a844d24",
+          "allowed_token_count": 34593,
+          "allowed_mask_uint8_sha256": "a8926a664120a0ee5255871fe3ea0f5dc2c72158a9e9be24e379ab636abd8d8a",
+          "tokens": {
+            "\"": {
+              "token_id": 1,
+              "allowed": false
+            },
+            "/": {
+              "token_id": 14,
+              "allowed": true
+            },
+            "-": {
+              "token_id": 12,
+              "allowed": true
+            },
+            "0": {
+              "token_id": 15,
+              "allowed": true
+            },
+            "1": {
+              "token_id": 16,
+              "allowed": true
+            },
+            "a": {
+              "token_id": 64,
+              "allowed": true
+            }
+          },
+          "oracle_valid_if_string_closed_now": false,
+          "oracle_valid_after_appending_slash_version": true
+        }
+      ],
+      "continuation_probes": [
+        {
+          "after_final_tokens": 92,
+          "oracle_full_document_valid": true,
+          "native_completed_with_eos": true
+        },
+        {
+          "after_final_tokens": 4096,
+          "oracle_full_document_valid": true,
+          "native_completed_with_eos": true
+        }
+      ],
+      "compiler_warnings": []
+    },
+    {
+      "system": "llguidance",
+      "attempt_id": "d7161e8a26c164e191eeb4b4",
+      "raw_path": "experiments/results/20261110T045304Z__structured_generation_headroom_smoke/raw/d7161e8a26c164e191eeb4b4/final.json",
+      "raw_sha256": "e8570694ecce1ea77e6833b613b375aa682ff25004366ff624ccfb3302cb46df",
+      "normalized_schema_sha256": "3297aff07cab5d0cd1d2a870647349b7f11d0dbf2cb27b20ce29d1ea5ba42647",
+      "status": "incomplete",
+      "stop_reason": "final_token_budget",
+      "final_generated": 4096,
+      "output_bytes": 4306,
+      "raw_decision_records": 0,
+      "reasoning_sha256": "16ebe7542e20074911da4c0da9982e5449408e2fd56f3c296875266abf50c578",
+      "reasoning_excerpt": "The schemaCriterion pattern is iglu:<schema>/... so I'll make up a valid one, like iglu:com.example/user/1-0-0. \n\nThe strategy needs a hashFunction and salt. Let's choose SHA-2",
+      "mask_probes": [
+        {
+          "after_final_tokens": 92,
+          "criterion_characters": 27,
+          "criterion_head": "iglu:com.example/user/1-0-0",
+          "criterion_tail": "iglu:com.example/user/1-0-0",
+          "slash_count": 2,
+          "criterion_sha256": "35ff5692580410d2317df9c2d7de94ee9ae9d3e087f0198989dc060feb1d7154",
+          "allowed_token_count": 34593,
+          "allowed_mask_uint8_sha256": "a8926a664120a0ee5255871fe3ea0f5dc2c72158a9e9be24e379ab636abd8d8a",
+          "tokens": {
+            "\"": {
+              "token_id": 1,
+              "allowed": false
+            },
+            "/": {
+              "token_id": 14,
+              "allowed": true
+            },
+            "-": {
+              "token_id": 12,
+              "allowed": true
+            },
+            "0": {
+              "token_id": 15,
+              "allowed": true
+            },
+            "1": {
+              "token_id": 16,
+              "allowed": true
+            },
+            "a": {
+              "token_id": 64,
+              "allowed": true
+            }
+          },
+          "oracle_valid_if_string_closed_now": false,
+          "oracle_valid_after_appending_slash_version": true
+        },
+        {
+          "after_final_tokens": 98,
+          "criterion_characters": 33,
+          "criterion_head": "iglu:com.example/user/1-0-0-1-0-0",
+          "criterion_tail": "iglu:com.example/user/1-0-0-1-0-0",
+          "slash_count": 2,
+          "criterion_sha256": "589c30dc9b71a2ef37cd8d2b65bcce10c166e0b091e8fd8d45a82af1f8bad3a8",
+          "allowed_token_count": 34593,
+          "allowed_mask_uint8_sha256": "a8926a664120a0ee5255871fe3ea0f5dc2c72158a9e9be24e379ab636abd8d8a",
+          "tokens": {
+            "\"": {
+              "token_id": 1,
+              "allowed": false
+            },
+            "/": {
+              "token_id": 14,
+              "allowed": true
+            },
+            "-": {
+              "token_id": 12,
+              "allowed": true
+            },
+            "0": {
+              "token_id": 15,
+              "allowed": true
+            },
+            "1": {
+              "token_id": 16,
+              "allowed": true
+            },
+            "a": {
+              "token_id": 64,
+              "allowed": true
+            }
+          },
+          "oracle_valid_if_string_closed_now": false,
+          "oracle_valid_after_appending_slash_version": true
+        },
+        {
+          "after_final_tokens": 4096,
+          "criterion_characters": 4031,
+          "criterion_head": "iglu:com.example/user/1-0-0-1-0-0-1-0-0-1-0-0",
+          "criterion_tail": "-0-0-1-0-0-1-0-0-1-0-0-1-0-0-1-0-0-1-0-0-1-0-0-1-0-0-1-0-0-1",
+          "slash_count": 2,
+          "criterion_sha256": "bdbdb1aa56412f9458c7f564d60fd327c044d8d06301f64ee40531519a844d24",
+          "allowed_token_count": 34593,
+          "allowed_mask_uint8_sha256": "a8926a664120a0ee5255871fe3ea0f5dc2c72158a9e9be24e379ab636abd8d8a",
+          "tokens": {
+            "\"": {
+              "token_id": 1,
+              "allowed": false
+            },
+            "/": {
+              "token_id": 14,
+              "allowed": true
+            },
+            "-": {
+              "token_id": 12,
+              "allowed": true
+            },
+            "0": {
+              "token_id": 15,
+              "allowed": true
+            },
+            "1": {
+              "token_id": 16,
+              "allowed": true
+            },
+            "a": {
+              "token_id": 64,
+              "allowed": true
+            }
+          },
+          "oracle_valid_if_string_closed_now": false,
+          "oracle_valid_after_appending_slash_version": true
+        }
+      ],
+      "continuation_probes": [
+        {
+          "after_final_tokens": 92,
+          "oracle_full_document_valid": true,
+          "native_completed_with_eos": true
+        },
+        {
+          "after_final_tokens": 4096,
+          "oracle_full_document_valid": true,
+          "native_completed_with_eos": true
+        }
+      ],
+      "compiler_warnings": []
+    }
+  ],
+  "xgrammar_llguidance_outputs_identical": true
+}

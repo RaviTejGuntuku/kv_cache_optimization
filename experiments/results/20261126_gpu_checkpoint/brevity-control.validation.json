@@ -1,0 +1,57 @@
+[
+  {
+    "id": "benchmark-stress-35",
+    "system": "plain",
+    "errors": [
+      {
+        "path": [],
+        "schema_path": [
+          "additionalProperties"
+        ],
+        "assertion": "additionalProperties",
+        "message": "Additional property 'self' is not allowed"
+      },
+      {
+        "path": [],
+        "schema_path": [
+          "additionalProperties"
+        ],
+        "assertion": "additionalProperties",
+        "message": "Additional property 'strategy' is not allowed"
+      },
+      {
+        "path": [
+          "parameters"
+        ],
+        "schema_path": [
+          "properties",
+          "parameters",
+          "required"
+        ],
+        "assertion": "required",
+        "message": "'strategy' is a required property"
+      }
+    ]
+  },
+  {
+    "id": "benchmark-stress-12",
+    "system": "plain",
+    "errors": [
+      {
+        "path": [
+          "avgjoerelse",
+          "avgjoerelsePrSiktetTiltalt"
+        ],
+        "schema_path": [
+          "properties",
+          "avgjoerelse",
+          "properties",
+          "avgjoerelsePrSiktetTiltalt",
+          "type"
+        ],
+        "assertion": "type",
+        "message": "{'personForetak': {'person': {'internId': 'P123', 'etternavn': 'Doe', 'fornavn': 'John', 'identitetsnummer': {'idType': 'FOEDSELSNUMMER', 'verdi': '12345678901'}, 'tilleggsId': [], 'statsborgerskap': [{'kode': 'NOR', 'navn': 'Norge'}]}}, 'resultat': [{'basissakId': 'B123', 'lovbudKombinert': {'lovbud': [{'lovbudId': 'LOVBUD123'}]}, 'grunnlagstekst': 'Grunnlagstekst for basissaken', 'resultatType': 'SKYLDIG'}], 'forkynning': {'forkynt': True, 'kommentar': 'Forkynning til siktede', 'erklaeringsType': 'VEDTATT'}} is not of type 'array'"
+      }
+    ]
+  }
+]

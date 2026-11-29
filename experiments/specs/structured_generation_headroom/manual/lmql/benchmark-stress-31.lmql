@@ -1,0 +1,48 @@
+import json
+from benchmarking.grammar_headroom.manual_lmql_primitives import json_value
+from benchmarking.grammar_headroom.manual_lmql_case31 import check31
+sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+    "{PREFIX}"
+    '{{"name":[NAME]' where REGEX(NAME, PATTERNS['STRING'])
+    ',"type":"matrix-diagram","meta":'
+    META = json_value(PATTERNS["OBJECT_ROOT"], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{META}"
+    ',"data":'
+    DATA = json_value(PATTERNS["ARRAY_ROOT"], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{DATA}"
+    check31('data', json.loads(DATA))
+    ',"canvas":'
+    CANVAS = json_value(PATTERNS["OBJECT_ROOT"], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{CANVAS}"
+    check31('canvas', json.loads(CANVAS))
+    ',"scales":'
+    SCALES = json_value(PATTERNS["OBJECT_ROOT"], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{SCALES}"
+    check31('scales', json.loads(SCALES))
+    ',"axes":'
+    AXES = json_value(PATTERNS["OBJECT_ROOT"], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{AXES}"
+    check31('axes', json.loads(AXES))
+    ',"marks":'
+    MARKS = json_value(PATTERNS["ARRAY_ROOT"], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{MARKS}"
+    check31('marks', json.loads(MARKS))
+    ',"legend":'
+    LEGEND = json_value(PATTERNS["OBJECT_ROOT"], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+    "{LEGEND}"
+    check31('legend', json.loads(LEGEND))
+    seen = [',"name":',',"type":',',"meta":',',"data":',',"canvas":',',"scales":',',"axes":',',"marks":',',"legend":']
+    while True:
+        "[NEXT]" where REGEX(NEXT, PATTERNS['OPEN_NEXT']) and (NEXT == '}' or not NEXT in seen)
+        if NEXT == '}':
+            break
+        key = json.loads(NEXT[1:-1])
+        if key in ['settings','brushes']:
+            OBJECT = json_value(PATTERNS['OBJECT_ROOT'], PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+            "{OBJECT}"
+            check31(key, json.loads(OBJECT))
+        else:
+            EXTRA = json_value(PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs['max_len'])
+            "{EXTRA}"
+        seen.append(NEXT)
+    return context.prompt[len(PREFIX):]

@@ -1,0 +1,51 @@
+{
+  "suite": "expanded72",
+  "id": "benchmark-control-08",
+  "benchmark": "original_headroom44",
+  "upstream_id": "search_news_eceea94e",
+  "target": "valid_task_completion",
+  "schema_sha256": "5b7147347d974865c15751510f249b699ff74ca93a8168e6a285e082a40d1693",
+  "profile": {
+    "max_output_bytes": 32768,
+    "numeric_profile": {
+      "significant_digits": 16,
+      "min_order": -12,
+      "max_order": 12
+    },
+    "max_recursive_calls": 128
+  },
+  "result": {
+    "status": "compiled"
+  },
+  "compiled": true,
+  "seconds": 0.5395462500164285,
+  "exit_code": 0,
+  "stdout_sha256": "e9895a2f855109f8c314a82eb3aa590ccc90259fad79b91fe56a7477355d3212",
+  "stdout_bytes": 49525,
+  "compiler_sha256": "78051405284353a4b3ea2eacccb15986cb05ea857b2f846a8e34e3cb8ebf66ff",
+  "stderr": "",
+  "schema_file": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-control-08.schema.json",
+  "artifact_metadata": {
+    "version": "value-plan-v34",
+    "max_output_bytes": 32768,
+    "numeric_profile": {
+      "significant_digits": 16,
+      "min_order": -12,
+      "max_order": 12
+    },
+    "max_recursive_calls": 128,
+    "format_mode": "annotation",
+    "source_dialect_profile": null
+  },
+  "comparison": {
+    "source": "experiments/results/20261126_expanded_gpu/full-8192.json",
+    "source_sha256": "4d80889bf79431a4fff5093619eaf050005dc24860abb97ca1c15a7487611e57",
+    "schema_and_numeric_byte_profile_match": true,
+    "prior_compile_status": "compiled",
+    "prior_result": {
+      "status": "compiled_inferred_from_runtime_execution"
+    },
+    "transition": "compiled -> compiled"
+  },
+  "raw_response_gzip": "experiments/results/20261127_completion_expanded/release/expanded72/benchmark-control-08.response.json.gz"
+}

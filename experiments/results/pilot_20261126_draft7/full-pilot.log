@@ -1,0 +1,367 @@
+START all 24 unchanged original tasks; conformance-only; no retries
+START T01 conformance
+HOLE T01 conformance /event_date VALUE 2048
+HOLE T01 conformance /event_location VALUE 2035
+HOLE T01 conformance /event_time VALUE 2025
+HOLE T01 conformance /event_title VALUE 2014
+HOLE T01 conformance  CHOICE 2007
+DONE T01 conformance success {'rubric': 'calendar facts and local clock time; timezone inference is not scored', 'passed': True}
+START T02 conformance
+HOLE T02 conformance /apogee_m VALUE 2048
+HOLE T02 conformance /wing_loading_kgm2 PRESENCE 2043
+HOLE T02 conformance /wing_loading_kgm2 VALUE 2041
+HOLE T02 conformance /lift_ratio PRESENCE 2036
+HOLE T02 conformance /lift_ratio VALUE 2034
+HOLE T02 conformance /thermals_encountered_count PRESENCE 2030
+HOLE T02 conformance /thermals_encountered_count VALUE 2028
+HOLE T02 conformance  CHOICE 2023
+DONE T02 conformance success not_scored: task-specific rubrics required; reference equality is not semantic accuracy
+START T03 conformance
+HOLE T03 conformance  COUNT 2048
+HOLE T03 conformance /0/score VALUE 2046
+HOLE T03 conformance /0/userId VALUE 2041
+HOLE T03 conformance /0/role PRESENCE 2035
+HOLE T03 conformance /0/role VALUE 2033
+HOLE T03 conformance /1/score VALUE 2029
+HOLE T03 conformance /1/userId VALUE 2024
+HOLE T03 conformance /1/role PRESENCE 2018
+HOLE T03 conformance /1/role VALUE 2016
+HOLE T03 conformance /2/score VALUE 2012
+HOLE T03 conformance /2/userId VALUE 2007
+HOLE T03 conformance /2/role PRESENCE 2000
+HOLE T03 conformance /2/role VALUE 1998
+DONE T03 conformance success {'rubric': 'exact specified facts and field set; source order for lists', 'passed': False}
+START T04 conformance
+HOLE T04 conformance /select PRESENCE 2048
+HOLE T04 conformance /select COUNT 2046
+HOLE T04 conformance /select/0 VALUE 2044
+HOLE T04 conformance /select/1 VALUE 2038
+HOLE T04 conformance /ignore PRESENCE 2032
+HOLE T04 conformance /ignore CHOICE 2030
+HOLE T04 conformance /ignore CHOICE 2028
+DONE T04 conformance success not_scored: task-specific rubrics required; reference equality is not semantic accuracy
+START T05 conformance
+HOLE T05 conformance /falcon_id_ring VALUE 2048
+HOLE T05 conformance /molt_cycle_days VALUE 2038
+HOLE T05 conformance /lure_retrieval_success_rate VALUE 2036
+HOLE T05 conformance /breeding_season_code CHOICE 2031
+HOLE T05 conformance /hooding_hours_per_day PRESENCE 2029
+HOLE T05 conformance /hooding_hours_per_day VALUE 2027
+HOLE T05 conformance /wing_span_cm PRESENCE 2024
+HOLE T05 conformance /telemetry_tags PRESENCE 2022
+HOLE T05 conformance  CHOICE 2020
+DONE T05 conformance success not_scored: task-specific rubrics required; reference equality is not semantic accuracy
+START T06 conformance
+HOLE T06 conformance /rind_microlattice CHOICE 2048
+HOLE T06 conformance /cave_aisle VALUE 2046
+HOLE T06 conformance /affinage_weeks VALUE 1990
+HOLE T06 conformance /culture_lineage VALUE 1987
+HOLE T06 conformance  CHOICE 1931
+DONE T06 conformance success {'rubric': 'exact specified facts and field set; source order for lists', 'passed': False}
+START T07 conformance
+HOLE T07 conformance /spores_observed CHOICE 2048
+HOLE T07 conformance /spore_count_estimate VALUE 2046
+HOLE T07 conformance /spore_print_richness PRESENCE 2025
+HOLE T07 conformance /spore_print_richness VALUE 2023
+HOLE T07 conformance /odor_descriptor PRESENCE 2014
+HOLE T07 conformance /odor_descriptor VALUE 2012
+HOLE T07 conformance  CHOICE 2007
+DONE T07 conformance success {'rubric': 'grounding policy: source omits the required numeric count; explicit abstention expected', 'passed': False}
+START T08 conformance
+HOLE T08 conformance /sample_id VALUE 2048
+HOLE T08 conformance /collection_datetime VALUE 2035
+HOLE T08 conformance /tephra_layer/tephra_layer_id VALUE 2012
+HOLE T08 conformance /tephra_layer/tephra_grain_size_microns VALUE 2005
+HOLE T08 conformance /tephra_layer/layer_thickness_mm PRESENCE 2000
+HOLE T08 conformance /tephra_layer/layer_thickness_mm VALUE 1998
+HOLE T08 conformance /composition COUNT 1996
+HOLE T08 conformance /composition/0 VALUE 1994
+HOLE T08 conformance /fissure_coordinates/latitude VALUE 1976
+HOLE T08 conformance /fissure_coordinates/longitude VALUE 1971
+HOLE T08 conformance /fissure_coordinates/elevation_m PRESENCE 1965
+HOLE T08 conformance /fissure_coordinates/elevation_m VALUE 1963
+HOLE T08 conformance /lab_analysis PRESENCE 1959
+HOLE T08 conformance /lab_analysis/xrf_strontium_ppm VALUE 1957
+HOLE T08 conformance /lab_analysis/xrf_iron_percent PRESENCE 1951
+HOLE T08 conformance /lab_analysis/xrf_iron_percent VALUE 1949
+HOLE T08 conformance /lab_analysis/loss_on_ignition_percent PRESENCE 1943
+HOLE T08 conformance /lab_analysis/loss_on_ignition_percent VALUE 1941
+HOLE T08 conformance /thin_section_images PRESENCE 1935
+HOLE T08 conformance /field_notes PRESENCE 1933
+HOLE T08 conformance /field_notes VALUE 1931
+DONE T08 conformance success not_scored: task-specific rubrics required; reference equality is not semantic accuracy
+START T09 conformance
+HOLE T09 conformance /harvest_block_code VALUE 2048
+HOLE T09 conformance /yield_estimate/merchantable_m3 VALUE 2038
+HOLE T09 conformance /yield_estimate/confidence_score VALUE 2032
+HOLE T09 conformance /yield_estimate/decay_factor_percent PRESENCE 2027
+HOLE T09 conformance /yield_estimate/decay_factor_percent VALUE 2025
+HOLE T09 conformance /cut_units COUNT 2020
+HOLE T09 conformance /cut_units/0 VALUE 2018
+HOLE T09 conformance /cut_units/1 VALUE 1998
+HOLE T09 conformance /cut_units/2 VALUE 1981
+HOLE T09 conformance /regeneration_window_years VALUE 1961
+HOLE T09 conformance /silvicultural_prescription VALUE 1958
+HOLE T09 conformance /slope_azimuth_deg PRESENCE 1952
+HOLE T09 conformance /slope_azimuth_deg VALUE 1950
+HOLE T09 conformance /type PRESENCE 1946
+HOLE T09 conformance /type CHOICE 1944
+HOLE T09 conformance /type VALUE 1942
+HOLE T09 conformance /required PRESENCE 1936
+HOLE T09 conformance /required CHOICE 1934
+DONE T09 conformance success not_scored: task-specific rubrics required; reference equality is not semantic accuracy
+START T10 conformance
+HOLE T10 conformance /tank_identifier VALUE 2048
+HOLE T10 conformance /monitoring_event/sample_time VALUE 2040
+HOLE T10 conformance /monitoring_event/analyte_panel/turbidity_ntu VALUE 2017
+HOLE T10 conformance /monitoring_event/analyte_panel/nitrate_mg_L VALUE 2013
+HOLE T10 conformance /monitoring_event/analyte_panel/phosphate_mg_L PRESENCE 2009
+HOLE T10 conformance /monitoring_event/analyte_panel/phosphate_mg_L VALUE 2007
+HOLE T10 conformance /monitoring_event/analyte_panel CHOICE 2002
+HOLE T10 conformance /monitoring_event CHOICE 2000
+HOLE T10 conformance /filtration_config/flow_rate_L_min VALUE 1998
+HOLE T10 conformance /filtration_config/media_bed/media_type CHOICE 1980
+HOLE T10 conformance /filtration_config/media_bed/depth_mm VALUE 1978
+HOLE T10 conformance /filtration_config/media_bed CHOICE 1960
+HOLE T10 conformance /filtration_config CHOICE 1958
+HOLE T10 conformance /preferred_bioload_index VALUE 1956
+HOLE T10 conformance /heterotroph_ratio PRESENCE 1952
+HOLE T10 conformance /heterotroph_ratio VALUE 1950
+HOLE T10 conformance /aquarium_type PRESENCE 1944
+HOLE T10 conformance /aquarium_type CHOICE 1942
+HOLE T10 conformance  CHOICE 1940
+DONE T10 conformance success not_scored: task-specific rubrics required; reference equality is not semantic accuracy
+START T11 conformance
+HOLE T11 conformance /harvest_plan_id VALUE 2048
+HOLE T11 conformance /coupe_geometry/boundary_ref VALUE 2036
+HOLE T11 conformance /coupe_geometry/boundary/centroid/lat VALUE 2031
+HOLE T11 conformance /coupe_geometry/boundary/centroid/lon VALUE 2021
+HOLE T11 conformance /coupe_geometry/boundary/centroid CHOICE 2009
+HOLE T11 conformance /coupe_geometry/boundary/area_ha VALUE 2007
+HOLE T11 conformance /coupe_geometry/boundary CHOICE 2002
+HOLE T11 conformance /coupe_geometry CHOICE 2000
+HOLE T11 conformance /harvest_method CHOICE 1998
+HOLE T11 conformance /dbh_distribution/min_dbh_cm VALUE 1996
+HOLE T11 conformance /dbh_distribution/max_dbh_cm VALUE 1993
+HOLE T11 conformance /dbh_distribution/classes COUNT 1988
+HOLE T11 conformance /dbh_distribution/classes/0 VALUE 1985
+HOLE T11 conformance /dbh_distribution/classes/1 VALUE 1982
+HOLE T11 conformance /dbh_distribution/classes/2 VALUE 1979
+HOLE T11 conformance /dbh_distribution/classes/3 VALUE 1976
+HOLE T11 conformance /dbh_distribution/classes/4 VALUE 1973
+HOLE T11 conformance /dbh_distribution/classes/5 VALUE 1970
+HOLE T11 conformance /dbh_distribution/classes/6 VALUE 1967
+HOLE T11 conformance /dbh_distribution/classes/7 VALUE 1964
+HOLE T11 conformance /dbh_distribution/classes/8 VALUE 1961
+HOLE T11 conformance /dbh_distribution/classes/9 VALUE 1958
+HOLE T11 conformance /dbh_distribution/classes/10 VALUE 1955
+HOLE T11 conformance /dbh_distribution/classes/11 VALUE 1952
+HOLE T11 conformance /dbh_distribution/classes/12 VALUE 1949
+HOLE T11 conformance /dbh_distribution/classes/13 VALUE 1946
+HOLE T11 conformance /dbh_distribution CHOICE 1943
+HOLE T11 conformance /slope_percent PRESENCE 1941
+HOLE T11 conformance /slope_percent VALUE 1939
+HOLE T11 conformance  CHOICE 1934
+DONE T11 conformance success not_scored: task-specific rubrics required; reference equality is not semantic accuracy
+START T12 conformance
+HOLE T12 conformance /mode CHOICE 2048
+HOLE T12 conformance /log_entry_id VALUE 2046
+HOLE T12 conformance /utc_timestamp VALUE 2035
+HOLE T12 conformance /callsign_prefix VALUE 2012
+HOLE T12 conformance /full_callsign VALUE 2007
+HOLE T12 conformance /grid_locator VALUE 2001
+HOLE T12 conformance /frequency_hz VALUE 1994
+HOLE T12 conformance /reports/rx_report VALUE 1984
+HOLE T12 conformance /reports/tx_report VALUE 1979
+HOLE T12 conformance /qsl_confirmed CHOICE 1974
+HOLE T12 conformance /ft8_sequence/frame_number VALUE 1972
+HOLE T12 conformance /ft8_sequence/decoded_hash VALUE 1968
+DONE T12 conformance success {'rubric': 'specified radio-contact facts; any requested generated ID matching its pattern; UTC-equivalent timestamp and case-insensitive hex hash', 'passed': False}
+START T13 conformance
+HOLE T13 conformance /race_type CHOICE 2048
+HOLE T13 conformance /loft_registry VALUE 2046
+HOLE T13 conformance /race_identifier VALUE 2037
+HOLE T13 conformance /release_coordinates/latitude VALUE 2025
+HOLE T13 conformance /release_coordinates/longitude VALUE 2006
+HOLE T13 conformance /pigeons COUNT 1987
+HOLE T13 conformance /pigeons/0/band_code VALUE 1985
+HOLE T13 conformance /pigeons/0/arrival_timestamp VALUE 1975
+HOLE T13 conformance /pigeons/0/velocity_m_per_min VALUE 1719
+HOLE T13 conformance /pigeons/0/wing_span_mm VALUE 1713
+HOLE T13 conformance /pigeons/0/photograph_reference CHOICE 1709
+HOLE T13 conformance /pigeons/0/photograph_reference VALUE 1707
+HOLE T13 conformance /pigeons/1/band_code VALUE 1698
+HOLE T13 conformance /pigeons/1/arrival_timestamp VALUE 1688
+HOLE T13 conformance /pigeons/1/velocity_m_per_min VALUE 1665
+HOLE T13 conformance /pigeons/1/wing_span_mm VALUE 1659
+HOLE T13 conformance /pigeons/1/photograph_reference CHOICE 1655
+HOLE T13 conformance /pigeons/2/band_code VALUE 1653
+HOLE T13 conformance /pigeons/2/arrival_timestamp VALUE 1643
+HOLE T13 conformance /pigeons/2/velocity_m_per_min VALUE 1620
+HOLE T13 conformance /pigeons/2/wing_span_mm VALUE 1614
+HOLE T13 conformance /pigeons/2/photograph_reference CHOICE 1610
+HOLE T13 conformance /mandatory_checkpoint/checkpoint_id VALUE 1608
+HOLE T13 conformance /mandatory_checkpoint/checkpoint_timestamp VALUE 1600
+HOLE T13 conformance /disqualified_reason PRESENCE 1594
+HOLE T13 conformance /disqualified_reason CHOICE 1592
+HOLE T13 conformance /disqualified_reason VALUE 1590
+DONE T13 conformance success not_scored: task-specific rubrics required; reference equality is not semantic accuracy
+START T14 conformance
+HOLE T14 conformance /tank_code VALUE 2048
+HOLE T14 conformance /turbidity_ntu VALUE 2041
+HOLE T14 conformance /measurements/nitrate_mg_per_l VALUE 2037
+HOLE T14 conformance /measurements/phosphate_mg_per_l VALUE 2033
+HOLE T14 conformance /measurements/pH PRESENCE 2029
+HOLE T14 conformance /measurements/pH CHOICE 2027
+HOLE T14 conformance /measurements/pH VALUE 2025
+HOLE T14 conformance /sedimentation_rate_mg_per_l PRESENCE 2019
+HOLE T14 conformance /sedimentation_rate_mg_per_l VALUE 2017
+HOLE T14 conformance /required PRESENCE 2013
+HOLE T14 conformance /required CHOICE 2011
+DONE T14 conformance success {'rubric': 'exact specified facts and field set; source order for lists', 'passed': False}
+START T15 conformance
+HOLE T15 conformance /site_grid_ref VALUE 2048
+HOLE T15 conformance /stratum_code VALUE 2040
+HOLE T15 conformance /excavation_date VALUE 2034
+HOLE T15 conformance /coordinates/grid_easting VALUE 2021
+HOLE T15 conformance /coordinates/grid_northing VALUE 2014
+HOLE T15 conformance /coordinates/zone PRESENCE 2007
+HOLE T15 conformance /coordinates/zone VALUE 2005
+HOLE T15 conformance /finds COUNT 1999
+HOLE T15 conformance /finds/0/specimen_tag VALUE 1997
+HOLE T15 conformance /finds/0/depth_cm VALUE 1987
+HOLE T15 conformance /finds/0/conservation_state PRESENCE 1980
+HOLE T15 conformance /finds/0/conservation_state CHOICE 1978
+HOLE T15 conformance /finds/0/laboratory_notes PRESENCE 1976
+HOLE T15 conformance /finds/0/laboratory_notes CHOICE 1974
+HOLE T15 conformance /finds/0/laboratory_notes VALUE 1972
+HOLE T15 conformance /lead_researcher_call PRESENCE 1965
+HOLE T15 conformance /lead_researcher_call VALUE 1963
+HOLE T15 conformance /type PRESENCE 1955
+DONE T15 conformance success not_scored: task-specific rubrics required; reference equality is not semantic accuracy
+START T16 conformance
+HOLE T16 conformance /turbidity_ntu VALUE 2048
+HOLE T16 conformance /sensor_id VALUE 2043
+HOLE T16 conformance /calibration/cal_date VALUE 2034
+HOLE T16 conformance /calibration/coefficients/0 VALUE 2011
+HOLE T16 conformance /calibration/coefficients/1 VALUE 2006
+HOLE T16 conformance /calibration/coefficients/2 VALUE 2001
+HOLE T16 conformance /calibration/offset_mV PRESENCE 1996
+HOLE T16 conformance /calibration/offset_mV VALUE 1994
+HOLE T16 conformance /readings COUNT 1989
+HOLE T16 conformance /readings/0/ts VALUE 1987
+HOLE T16 conformance /readings/0/nitrate_mg_l VALUE 1964
+HOLE T16 conformance /readings/0/ammonia_mg_l PRESENCE 1959
+HOLE T16 conformance /readings/0/ammonia_mg_l VALUE 1957
+HOLE T16 conformance /readings/0/probe_status PRESENCE 1952
+HOLE T16 conformance /readings/0/probe_status CHOICE 1950
+HOLE T16 conformance /type CHOICE 1948
+HOLE T16 conformance /type VALUE 1946
+HOLE T16 conformance /salinity_psu PRESENCE 1941
+HOLE T16 conformance /salinity_psu VALUE 1939
+HOLE T16 conformance /biofilm_index PRESENCE 1934
+HOLE T16 conformance /biofilm_index VALUE 1932
+HOLE T16 conformance /required PRESENCE 1928
+HOLE T16 conformance /required VALUE 1926
+DONE T16 conformance success not_scored: task-specific rubrics required; reference equality is not semantic accuracy
+START T17 conformance
+HOLE T17 conformance /tank_id VALUE 2048
+HOLE T17 conformance /type CHOICE 2040
+HOLE T17 conformance /sample_events COUNT 2038
+HOLE T17 conformance /sample_events/0/collected_at VALUE 2036
+HOLE T17 conformance /sample_events/0/phys_chem/turbidity_ntu VALUE 2013
+HOLE T17 conformance /sample_events/0/phys_chem/nitrate_mg_per_l VALUE 2009
+HOLE T17 conformance /sample_events/0/phys_chem/ph VALUE 2005
+HOLE T17 conformance /sample_events/0/sensor_id VALUE 2001
+HOLE T17 conformance /sample_events/0/notes PRESENCE 1992
+HOLE T17 conformance /sample_events/0/notes CHOICE 1990
+HOLE T17 conformance /sample_events/0/notes VALUE 1988
+HOLE T17 conformance /sample_events/1/collected_at VALUE 1980
+HOLE T17 conformance /sample_events/1/phys_chem/turbidity_ntu VALUE 1957
+HOLE T17 conformance /sample_events/1/phys_chem/nitrate_mg_per_l VALUE 1953
+HOLE T17 conformance /sample_events/1/phys_chem/ph VALUE 1949
+HOLE T17 conformance /sample_events/1/sensor_id VALUE 1945
+HOLE T17 conformance /sample_events/1/notes PRESENCE 1936
+HOLE T17 conformance /sample_events/1/notes CHOICE 1934
+HOLE T17 conformance /sample_events/1/notes VALUE 1932
+HOLE T17 conformance /sensor_fw_version VALUE 1924
+HOLE T17 conformance /required PRESENCE 1915
+HOLE T17 conformance /maintenance_interval_days PRESENCE 1913
+HOLE T17 conformance /maintenance_interval_days VALUE 1911
+DONE T17 conformance success not_scored: task-specific rubrics required; reference equality is not semantic accuracy
+START T18 conformance
+HOLE T18 conformance /cheese_batch_id VALUE 2048
+HOLE T18 conformance /aging_cellar_id VALUE 2037
+HOLE T18 conformance /cell_config/shelves VALUE 2030
+HOLE T18 conformance /cell_config/thermostat/setpoint_c VALUE 2028
+HOLE T18 conformance /cell_config/thermostat/deadband_c PRESENCE 2023
+HOLE T18 conformance /cell_config/thermostat/deadband_c VALUE 2021
+HOLE T18 conformance /cell_config/ventilation_cfm PRESENCE 2003
+HOLE T18 conformance /cell_config/ventilation_cfm VALUE 2001
+HOLE T18 conformance /cloth_wrap/origin_varietal VALUE 1997
+HOLE T18 conformance /cloth_wrap/wash_schedule_days VALUE 1989
+HOLE T18 conformance /cloth_wrap/salt_gradient_pct PRESENCE 1986
+HOLE T18 conformance /cloth_wrap/salt_gradient_pct VALUE 1984
+HOLE T18 conformance /microbial_tests COUNT 1980
+HOLE T18 conformance /microbial_tests/0/test_date VALUE 1978
+HOLE T18 conformance /microbial_tests/0/colony_count_cfu_g VALUE 1965
+HOLE T18 conformance /microbial_tests/0/dominant_species PRESENCE 1951
+HOLE T18 conformance /microbial_tests/0/dominant_species VALUE 1949
+HOLE T18 conformance /microbial_tests/1/test_date VALUE 1941
+HOLE T18 conformance /microbial_tests/1/colony_count_cfu_g VALUE 1928
+HOLE T18 conformance /microbial_tests/1/dominant_species PRESENCE 1914
+HOLE T18 conformance /microbial_tests/1/dominant_species VALUE 1912
+HOLE T18 conformance /microbial_tests/2/test_date VALUE 1904
+HOLE T18 conformance /microbial_tests/2/colony_count_cfu_g VALUE 1891
+HOLE T18 conformance /microbial_tests/2/dominant_species PRESENCE 1877
+HOLE T18 conformance /microbial_tests/2/dominant_species VALUE 1875
+HOLE T18 conformance /relative_humidity_pct PRESENCE 1867
+HOLE T18 conformance /relative_humidity_pct VALUE 1865
+HOLE T18 conformance /type PRESENCE 1861
+HOLE T18 conformance /type CHOICE 1859
+HOLE T18 conformance /type VALUE 1857
+HOLE T18 conformance /required PRESENCE 1853
+DONE T18 conformance success not_scored: task-specific rubrics required; reference equality is not semantic accuracy
+START T19 conformance
+HOLE T19 conformance /accession_id VALUE 2048
+HOLE T19 conformance /varietal_lineage_code VALUE 2038
+HOLE T19 conformance /storage_conditions/temperature_c VALUE 2029
+HOLE T19 conformance /storage_conditions/humidity_percent VALUE 2025
+HOLE T19 conformance /storage_conditions CHOICE 2022
+HOLE T19 conformance /accession_batches COUNT 2020
+HOLE T19 conformance /accession_batches/0/batch_id VALUE 2018
+HOLE T19 conformance /accession_batches/0/sample_count VALUE 2009
+HOLE T19 conformance /accession_batches/0/collection_year PRESENCE 2005
+HOLE T19 conformance /accession_batches/0/collection_year VALUE 2003
+HOLE T19 conformance /accession_batches/0/seed_physiology PRESENCE 1998
+HOLE T19 conformance /accession_batches/0/seed_physiology CHOICE 1996
+HOLE T19 conformance /accession_batches/0 CHOICE 1994
+HOLE T19 conformance /accession_batches/1/batch_id VALUE 1992
+HOLE T19 conformance /accession_batches/1/sample_count VALUE 1983
+HOLE T19 conformance /accession_batches/1/collection_year PRESENCE 1979
+HOLE T19 conformance /accession_batches/1/collection_year VALUE 1977
+HOLE T19 conformance /accession_batches/1/seed_physiology PRESENCE 1972
+HOLE T19 conformance /accession_batches/1/seed_physiology CHOICE 1970
+HOLE T19 conformance /accession_batches/1 CHOICE 1968
+HOLE T19 conformance /accession_batches/2/batch_id VALUE 1966
+HOLE T19 conformance /accession_batches/2/sample_count VALUE 1957
+HOLE T19 conformance /accession_batches/2/collection_year PRESENCE 1954
+HOLE T19 conformance /accession_batches/2/collection_year VALUE 1952
+HOLE T19 conformance /accession_batches/2/seed_physiology PRESENCE 1947
+HOLE T19 conformance /accession_batches/2/seed_physiology CHOICE 1945
+HOLE T19 conformance /accession_batches/2 CHOICE 1943
+HOLE T19 conformance /germination_rate_percent PRESENCE 1941
+HOLE T19 conformance /germination_rate_percent VALUE 1939
+HOLE T19 conformance  CHOICE 1918
+DONE T19 conformance success {'rubric': 'all specified accession facts; exactly the three source batches, independent of array order; no extra fields', 'passed': False}
+START T20 conformance
+DONE T20 conformance error not_scored: task-specific rubrics required; reference equality is not semantic accuracy
+START T21 conformance
+DONE T21 conformance error not_scored: task-specific rubrics required; reference equality is not semantic accuracy
+START T22 conformance
+DONE T22 conformance error not_scored: task-specific rubrics required; reference equality is not semantic accuracy
+START T23 conformance
+DONE T23 conformance error not_scored: task-specific rubrics required; reference equality is not semantic accuracy
+START T24 conformance
+DONE T24 conformance error not_scored: task-specific rubrics required; reference equality is not semantic accuracy
+DONE all 24 unchanged original tasks

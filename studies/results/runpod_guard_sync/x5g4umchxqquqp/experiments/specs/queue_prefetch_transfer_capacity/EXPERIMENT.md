@@ -1,0 +1,291 @@
+# Queue-Visible Prefetch Transfer-Capacity Study
+
+- **Experiment ID:** `queue-prefetch-transfer-capacity-v1-20260715`
+- **Spec version:** `v1`
+- **Status:** workloads fabricated; instrumentation and GPU calibration pending
+
+## Objective
+
+This study asks two descriptive questions:
+
+1. When a request enters the FCFS queue, how much of its future reusable-KV
+   demand is already visible?
+2. Given the observed queue-residence window and measured tier service rates,
+   how many 16-token KV blocks could HBM, DRAM, and SSD supply?
+
+This is a resource-characterization study. It does not implement or compare a
+prefetch policy, and it does not introduce another latency oracle.
+
+## Fixed Unit and Implementations
+
+Use one common block unit:
+
+- `block_tokens = 16`
+- one LMCache block is one vLLM cache block
+- block bytes come from the runtime model shape and dtype
+
+Profile the implementation paths separately:
+
+- `vllm_apc`: exact-prefix reuse
+- `lmcache_exact`: exact-prefix reuse
+- `lmcache_cacheblend`: non-prefix and approximate reuse
+
+The transfer-capacity result is physical rather than implementation-specific,
+but implementation is retained because batching, staging, and synchronization
+can change achieved bandwidth.
+
+## Fabricated Workloads
+
+The workload-fabricator produced two traces with identical request contents,
+request order, arrivals, and reuse. Only declared tier capacity differs.
+
+The tier capacities below are effective KV-cache budgets used to construct and
+validate pressure. They are not claims that the RunPod machine physically has
+only 1 GiB of HBM or 0.25 GiB of DRAM. A live runner must map these effective
+budgets to the serving stack's cache-capacity controls while leaving enough HBM
+for model weights and active-request KV.
+
+### HBM Pressure
+
+Path:
+
+- `generated/workload_lab/queue_prefetch_hbm_pressure_v1`
+
+Configuration:
+
+- model: `mistralai/Mistral-7B-Instruct-v0.2`
+- requests: `256`
+- arrival rate: `8 requests/s`
+- declared concurrency: `8`
+- block size: `16 tokens`, `2 MiB` for this model/dtype
+- accesses: `34,816`
+- unique blocks: `3,072`
+- reuse accesses: `31,744`
+- effective tier capacities: HBM `384` blocks, DRAM `3,072` blocks,
+  SSD `12,288` blocks
+
+LRU validation:
+
+- HBM reuse hits: `0`
+- DRAM reuse hits: `31,744`
+- SSD reuse hits: `0`
+
+This trace produces HBM pressure while DRAM can retain the full accessed
+working set.
+
+### HBM and DRAM Pressure
+
+Path:
+
+- `generated/workload_lab/queue_prefetch_hbm_dram_pressure_v1`
+
+The access trace is identical to the HBM-pressure trace. Effective capacities
+are HBM `384` blocks, DRAM `96` blocks, and SSD `12,288` blocks.
+
+LRU validation:
+
+- HBM reuse hits: `0`
+- DRAM reuse hits: `0`
+- SSD reuse hits: `31,744`
+
+OPT validation still exercises all tiers:
+
+- HBM reuse hits: `11,904`
+- DRAM reuse hits: `2,976`
+- SSD reuse hits: `16,864`
+
+This trace forces reusable blocks beyond both HBM and DRAM.
+
+## Phase 1: Queue-Demand Trace
+
+At request queue entry, record:
+
+- `request_id`
+- `queue_entry_ns`
+- `queue_depth`
+- `active_request_count`
+- required reusable block ids
+- each block's current tier
+- reusable blocks and bytes in HBM, DRAM, and SSD
+
+At request execution start, record:
+
+- `execution_start_ns`
+- `queue_residence_ms`
+- blocks that changed tier during queue residence
+- blocks and bytes made HBM-ready during queue residence
+- blocks still outstanding by source tier
+
+Derived demand rates:
+
+- `visible_block_arrival_rate = newly_visible_nonresident_blocks / second`
+- `visible_byte_arrival_rate = newly_visible_nonresident_bytes / second`
+- `on_time_block_rate = blocks_HBM_ready_by_execution_start / second`
+- `queue_window_coverage = blocks_HBM_ready_by_execution_start / visible_nonresident_blocks`
+
+## Phase 2: Tier Transfer Envelope
+
+Keep block size fixed and vary only transfer batch size:
+
+- `blocks_per_batch in {1, 2, 4, 8, 16, 32, 64, 128}`
+
+Measure:
+
+- DRAM to HBM
+- SSD to host to HBM
+
+Under GPU states:
+
+- idle
+- prefill
+- decode
+- mixed serving
+
+Use at least five repetitions after warmup. Record actual bytes rather than
+inferring them only from requested block count.
+
+Metrics:
+
+- completed blocks per second
+- effective GB/s by stage and end-to-end
+- transfer count and size distribution
+- CUDA submission-to-start delay
+- copy-engine active fraction
+- copy/copy and copy/kernel overlap
+- synchronization time
+- prefill-kernel slowdown while copies are active
+- CPU file-I/O, polling, lock, and scheduling waits
+
+## Phase 3: Arrival-Rate Sweep
+
+Replay each workload at:
+
+- `arrival_rate_rps in {1, 2, 4, 8, 12, 16}`
+- `concurrency in {1, 4, 8}`
+
+Keep the request order fixed. Run both evenly spaced arrivals and one bursty
+arrival schedule with the same mean rate.
+
+The main load variable is:
+
+```text
+visible_KV_pressure =
+    visible_nonresident_bytes_per_second
+    / measured_sustainable_tier_to_HBM_bytes_per_second
+```
+
+Queue residence is an observed opportunity window, not a timing intervention.
+
+## Nsight Systems Collection
+
+Collect:
+
+```bash
+nsys profile \
+  --trace=cuda,nvtx,osrt \
+  --gpu-metrics-device=all \
+  --cuda-memory-usage=true \
+  --osrt-file-access=true \
+  --force-overwrite=true \
+  -o <output> \
+  python <runner>
+```
+
+If GPU metrics are unavailable because of permissions, virtualization, or MIG,
+retain CUDA/NVTX/OSRT tracing and record the limitation.
+
+Add NVTX ranges per transfer batch:
+
+- `queue_wait:<request_id>`
+- `tier_read:<request_id>:<tier>:<block_count>`
+- `h2d:<request_id>:<tier>:<block_count>`
+- `request_active:<request_id>`
+
+Use a sidecar event table for full block-id lists; do not place all block ids in
+NVTX strings.
+
+## Required Relationships and Plots
+
+### Queue Information
+
+- queue depth versus visible nonresident blocks
+- queue residence time versus blocks made HBM-ready
+- queue residence time versus transfer-envelope block capacity
+- request arrival rate versus visible block-arrival rate
+
+### Tier Capacity
+
+- blocks per batch versus completed blocks per second, by tier and GPU state
+- blocks per batch versus effective GB/s, by tier and GPU state
+- concurrent copies versus aggregate blocks per second
+- visible KV pressure versus queue-window coverage
+
+### Timeline
+
+For representative runs, use aligned time lanes for:
+
+- request arrivals and queue depth
+- outstanding visible blocks by source tier
+- SSD reads
+- H2D copies
+- copy-engine activity
+- prefill/decode kernels
+- HBM-ready blocks
+
+### Outcome Decomposition
+
+For every arrival-rate and concurrency point, partition visible blocks into:
+
+- already resident in HBM
+- moved from DRAM during queue residence
+- moved from SSD during queue residence
+- still outstanding at execution start
+- blocked by insufficient HBM room
+
+## Required Outputs
+
+- `queue_events.jsonl`
+- `block_tier_events.jsonl`
+- `transfer_batches.jsonl`
+- `tier_transfer_envelope.csv`
+- `arrival_rate_summary.csv`
+- `nsys/`
+- `plots/`
+- `summary.json`
+
+## Completion Criteria
+
+The study is complete when it can report, for each workload, arrival rate,
+concurrency, and source tier:
+
+- visible nonresident blocks per second
+- achieved tier-to-HBM blocks per second
+- measured sustainable tier-to-HBM blocks per second
+- median and p90 queue-residence window
+- median and p90 blocks serviceable within that window
+- fraction of visible blocks HBM-ready by execution start
+- whether bandwidth, queue opportunity, CPU/runtime delay, or HBM room was the
+  first observed bottleneck
+
+## Time Estimate
+
+On one A100/H100 80 GB GPU, after instrumentation exists:
+
+- tier-transfer envelope pilot: `2-4 GPU hours`
+- full batch-size/tier/GPU-state envelope with repetitions: `4-8 GPU hours`
+- arrival-rate and concurrency sweep for both workloads: `6-12 GPU hours`
+- Nsight export, joins, and plots: `0.5-1 engineering day`
+
+Run the HBM-pressure workload first. Proceed to the HBM+DRAM-pressure workload
+only after DRAM transfers are correctly attributed and block-byte accounting
+matches the CUDA trace.
+
+## Non-Goals
+
+This study does not:
+
+- choose a prefetch policy
+- sweep block size
+- search for an optimal earliness/lateness tolerance
+- claim that unused copy-engine time is automatically safe to consume
+- replace live validation with an unconstrained Oracle 0 result

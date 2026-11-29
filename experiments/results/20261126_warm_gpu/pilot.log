@@ -1,0 +1,105 @@
+Exported 151669 byte tokens; EOS=151645
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 44.33it/s]
+START benchmark-control-04 ours_local_masks repeat 0
+HOLE benchmark-control-04 ours_local_masks /shape CHOICE remaining_tokens 8192
+HOLE benchmark-control-04 ours_local_masks /base PRESENCE remaining_tokens 8190
+HOLE benchmark-control-04 ours_local_masks /height PRESENCE remaining_tokens 8188
+HOLE benchmark-control-04 ours_local_masks /length PRESENCE remaining_tokens 8186
+HOLE benchmark-control-04 ours_local_masks /radius PRESENCE remaining_tokens 8184
+HOLE benchmark-control-04 ours_local_masks /width PRESENCE remaining_tokens 8182
+HOLE benchmark-control-04 ours_local_masks  CHOICE remaining_tokens 8180
+DONE benchmark-control-04 ours_local_masks success
+START benchmark-control-04 ours_local_masks repeat 1
+HOLE benchmark-control-04 ours_local_masks /shape CHOICE remaining_tokens 8192
+HOLE benchmark-control-04 ours_local_masks /base PRESENCE remaining_tokens 8190
+HOLE benchmark-control-04 ours_local_masks /height PRESENCE remaining_tokens 8188
+HOLE benchmark-control-04 ours_local_masks /length PRESENCE remaining_tokens 8186
+HOLE benchmark-control-04 ours_local_masks /radius PRESENCE remaining_tokens 8184
+HOLE benchmark-control-04 ours_local_masks /width PRESENCE remaining_tokens 8182
+HOLE benchmark-control-04 ours_local_masks  CHOICE remaining_tokens 8180
+DONE benchmark-control-04 ours_local_masks success
+START benchmark-control-04 plain repeat 0
+DONE benchmark-control-04 plain success
+START benchmark-control-04 plain repeat 1
+DONE benchmark-control-04 plain success
+START benchmark-control-04 xgrammar repeat 0
+/usr/local/lib/python3.11/dist-packages/tvm_ffi/_optional_torch_c_dlpack.py:194: UserWarning: Failed to JIT torch c dlpack extension, EnvTensorAllocator will not be enabled.
+We recommend installing via `pip install torch-c-dlpack-ext`
+  warnings.warn(
+DONE benchmark-control-04 xgrammar success
+START benchmark-control-04 xgrammar repeat 1
+DONE benchmark-control-04 xgrammar success
+START benchmark-control-04 xgrammar_any_order repeat 0
+DONE benchmark-control-04 xgrammar_any_order success
+START benchmark-control-04 xgrammar_any_order repeat 1
+DONE benchmark-control-04 xgrammar_any_order success
+START benchmark-control-04 llguidance repeat 0
+DONE benchmark-control-04 llguidance success
+START benchmark-control-04 llguidance repeat 1
+DONE benchmark-control-04 llguidance success
+START benchmark-control-04 jsonformer repeat 0
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+DONE benchmark-control-04 jsonformer success
+START benchmark-control-04 jsonformer repeat 1
+DONE benchmark-control-04 jsonformer success
+START T08 ours_local_masks repeat 0
+HOLE T08 ours_local_masks /sample_id VALUE remaining_tokens 8192
+HOLE T08 ours_local_masks /collection_datetime VALUE remaining_tokens 8181
+HOLE T08 ours_local_masks /tephra_layer/tephra_layer_id VALUE remaining_tokens 8158
+HOLE T08 ours_local_masks /tephra_layer/tephra_grain_size_microns VALUE remaining_tokens 8151
+HOLE T08 ours_local_masks /tephra_layer/layer_thickness_mm PRESENCE remaining_tokens 8146
+HOLE T08 ours_local_masks /tephra_layer/layer_thickness_mm VALUE remaining_tokens 8144
+HOLE T08 ours_local_masks /composition COUNT remaining_tokens 8140
+HOLE T08 ours_local_masks /composition/0 VALUE remaining_tokens 8138
+HOLE T08 ours_local_masks /fissure_coordinates/latitude VALUE remaining_tokens 8112
+HOLE T08 ours_local_masks /fissure_coordinates/longitude VALUE remaining_tokens 8107
+HOLE T08 ours_local_masks /fissure_coordinates/elevation_m PRESENCE remaining_tokens 8100
+HOLE T08 ours_local_masks /lab_analysis PRESENCE remaining_tokens 8098
+HOLE T08 ours_local_masks /thin_section_images PRESENCE remaining_tokens 8096
+HOLE T08 ours_local_masks /field_notes PRESENCE remaining_tokens 8094
+DONE T08 ours_local_masks success
+START T08 ours_local_masks repeat 1
+HOLE T08 ours_local_masks /sample_id VALUE remaining_tokens 8192
+HOLE T08 ours_local_masks /collection_datetime VALUE remaining_tokens 8181
+HOLE T08 ours_local_masks /tephra_layer/tephra_layer_id VALUE remaining_tokens 8158
+HOLE T08 ours_local_masks /tephra_layer/tephra_grain_size_microns VALUE remaining_tokens 8151
+HOLE T08 ours_local_masks /tephra_layer/layer_thickness_mm PRESENCE remaining_tokens 8146
+HOLE T08 ours_local_masks /tephra_layer/layer_thickness_mm VALUE remaining_tokens 8144
+HOLE T08 ours_local_masks /composition COUNT remaining_tokens 8140
+HOLE T08 ours_local_masks /composition/0 VALUE remaining_tokens 8138
+HOLE T08 ours_local_masks /fissure_coordinates/latitude VALUE remaining_tokens 8112
+HOLE T08 ours_local_masks /fissure_coordinates/longitude VALUE remaining_tokens 8107
+HOLE T08 ours_local_masks /fissure_coordinates/elevation_m PRESENCE remaining_tokens 8100
+HOLE T08 ours_local_masks /lab_analysis PRESENCE remaining_tokens 8098
+HOLE T08 ours_local_masks /thin_section_images PRESENCE remaining_tokens 8096
+HOLE T08 ours_local_masks /field_notes PRESENCE remaining_tokens 8094
+DONE T08 ours_local_masks success
+START T08 plain repeat 0
+DECODE 256 final
+DONE T08 plain success
+START T08 plain repeat 1
+DECODE 256 final
+DONE T08 plain success
+START T08 xgrammar repeat 0
+DECODE 256 final
+DONE T08 xgrammar success
+START T08 xgrammar repeat 1
+DECODE 256 final
+DONE T08 xgrammar success
+START T08 xgrammar_any_order repeat 0
+DECODE 256 final
+DONE T08 xgrammar_any_order success
+START T08 xgrammar_any_order repeat 1
+DECODE 256 final
+DONE T08 xgrammar_any_order success
+START T08 llguidance repeat 0
+DONE T08 llguidance error
+START T08 llguidance repeat 1
+DONE T08 llguidance error
+START T08 jsonformer repeat 0
+DONE T08 jsonformer success
+START T08 jsonformer repeat 1
+DONE T08 jsonformer success
+pilot_COMPLETE

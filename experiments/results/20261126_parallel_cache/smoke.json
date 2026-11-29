@@ -1,0 +1,82 @@
+{
+  "scope": "CPU compiler/cache wall time only; single samples, not GPU request latency. Cold means empty process-local schema cache; OS file caches are not flushed.",
+  "manifest": "experiments/specs/mvp_first_results_15.json",
+  "manifest_sha256": "274306f984956b9969bc652f3477058a9c483756ce9219f6cc322c754964231e",
+  "compiler_source_path": "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/implementation/_build/default/compiler/compile.exe",
+  "compiler_sha256": "73eef6cce74190a9a0e1bb32c39ee725216365888a8b8846c5bbcf549074995d",
+  "script_sha256": "80fab973a6f704f0d7c2a165459d4ee059ef4299ca7048cc0fe99699e1d5e868",
+  "cache_source_sha256": "3df21f5d568f3adc2533cddfae16d9039d08d3a5f79cf413aa4aeed10f2d5f3e",
+  "platform": "macOS-26.4-arm64-arm-64bit",
+  "python": "3.12.5",
+  "max_output_bytes": 8192,
+  "numeric_profile": {
+    "significant_digits": 16,
+    "min_order": -12,
+    "max_order": 12
+  },
+  "generation_limits": "compiler default: max_recursive_calls=128",
+  "rows": [
+    {
+      "id": "D13",
+      "schema_sha256": "6c04c958e5d48b7491688823363ddd3b3a74b50c1f18685437c6decaff02266f",
+      "source_bytes_sha256": "a73a39966ab03e58a10278d1c1a4f5b6e39703d008da4b0eba842696fcf867b5",
+      "status": "compiled",
+      "cold_seconds": 1.8724634579848498,
+      "second_seconds": 0.004896041995380074,
+      "second_was_hit": true,
+      "exact_results_equal": true,
+      "result_sha256": "8b43b3b3e0e85de4f4dcbd6c945d9b60749aad18f8d984ab6ea5a15e7307a027",
+      "cold_cache": {
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "bypasses": 0,
+        "entries": 1,
+        "bytes": 539394,
+        "max_entries": 128,
+        "max_bytes": 67108864
+      },
+      "second_cache": {
+        "hits": 1,
+        "misses": 1,
+        "evictions": 0,
+        "bypasses": 0,
+        "entries": 1,
+        "bytes": 539394,
+        "max_entries": 128,
+        "max_bytes": 67108864
+      }
+    },
+    {
+      "id": "benchmark-control-04",
+      "schema_sha256": "6c42e763287ec916f1a6fcc597ed9fdba02c7a19a84bccbba90612458fb9988c",
+      "source_bytes_sha256": "8981df4b63f88894d4ddeda1af3d65638d5f9851a27f8c8b0856e489c32c0fe4",
+      "status": "compiled",
+      "cold_seconds": 2.091024999972433,
+      "second_seconds": 0.004373417003080249,
+      "second_was_hit": true,
+      "exact_results_equal": true,
+      "result_sha256": "515bd08631b80c64f50ded92be0739dbf4e37c8b23b083c8299bb6fa2bcd864a",
+      "cold_cache": {
+        "hits": 0,
+        "misses": 1,
+        "evictions": 0,
+        "bypasses": 0,
+        "entries": 1,
+        "bytes": 451011,
+        "max_entries": 128,
+        "max_bytes": 67108864
+      },
+      "second_cache": {
+        "hits": 1,
+        "misses": 1,
+        "evictions": 0,
+        "bypasses": 0,
+        "entries": 1,
+        "bytes": 451011,
+        "max_entries": 128,
+        "max_bytes": 67108864
+      }
+    }
+  ]
+}

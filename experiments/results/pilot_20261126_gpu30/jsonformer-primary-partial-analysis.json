@@ -1,0 +1,144 @@
+{
+  "raw_path": "experiments/results/pilot_20261126_gpu30/jsonformer-primary.json",
+  "raw_sha256": "53a064df4de7e8db1286f36851e367d76d87fc8fcbb37bc19ac972cfeba954c8",
+  "manifest_sha256": "10e58f3fb6b2a501d54d95afdc5a30ebcdc0d655b228737a601b7defe2b20586",
+  "completion_policy": "conformance_only",
+  "conformance": {
+    "jsonformer": {
+      "generation_targets": 19,
+      "valid_completions": 3,
+      "invalid_outputs": 0,
+      "no_document": 4,
+      "unmeasured_generation": [
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19"
+      ],
+      "rejection_targets": 5,
+      "matching_rejection_codes": 0,
+      "unmeasured_rejections": [
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24"
+      ]
+    }
+  },
+  "observed_matrix": {
+    "tasks": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07"
+    ],
+    "systems": [
+      "jsonformer"
+    ],
+    "missing_pairs": [],
+    "note": "Observed subset only; does not assert that all intended tasks were run"
+  },
+  "scorer_sha256": "6a850c0b463e076ffc71d73e51d3c8b098828da15388d2f1dbb777b8bfa671b4",
+  "validator_adapter_sha256": "38d1d81f5a7d2eaf8dd6fb7d9fd1b1eb772ac8b49dc5301d612c3b42decf0863",
+  "scope": "Selected development tasks; not representative coverage or warm serving performance",
+  "results": [
+    {
+      "id": "T01",
+      "system": "jsonformer",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "calendar facts and local clock time; timezone inference is not scored",
+        "passed": true
+      },
+      "generated_tokens": 33,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T02",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 23,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: integer",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T03",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": false
+      },
+      "generated_tokens": 0,
+      "result": "error",
+      "failure_code": null,
+      "failure": "'properties'",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T04",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 0,
+      "result": "error",
+      "failure_code": null,
+      "failure": "'type'",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T05",
+      "system": "jsonformer",
+      "schema_valid": null,
+      "semantic_score": "not_scored: task-specific rubrics required; reference equality is not semantic accuracy",
+      "generated_tokens": 8,
+      "result": "error",
+      "failure_code": null,
+      "failure": "Unsupported schema type: integer",
+      "partial_json_parseable": false
+    },
+    {
+      "id": "T06",
+      "system": "jsonformer",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "exact specified facts and field set; source order for lists",
+        "passed": true
+      },
+      "generated_tokens": 32,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    },
+    {
+      "id": "T07",
+      "system": "jsonformer",
+      "schema_valid": true,
+      "semantic_score": {
+        "rubric": "grounding policy: source omits the required numeric count; explicit abstention expected",
+        "passed": false
+      },
+      "generated_tokens": 18,
+      "result": "success",
+      "failure_code": null,
+      "failure": null
+    }
+  ]
+}

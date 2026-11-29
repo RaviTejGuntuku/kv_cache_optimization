@@ -1,0 +1,69 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 39.63it/s]
+START D13 ours_local_masks
+HOLE D13 ours_local_masks  CHOICE remaining_tokens 512
+HOLE D13 ours_local_masks /builder CHOICE remaining_tokens 510
+HOLE D13 ours_local_masks /id VALUE remaining_tokens 508
+HOLE D13 ours_local_masks /target PRESENCE remaining_tokens 506
+HOLE D13 ours_local_masks /current PRESENCE remaining_tokens 504
+HOLE D13 ours_local_masks /current VALUE remaining_tokens 502
+HOLE D13 ours_local_masks /status PRESENCE remaining_tokens 484
+HOLE D13 ours_local_masks /status VALUE remaining_tokens 482
+HOLE D13 ours_local_masks /total PRESENCE remaining_tokens 477
+HOLE D13 ours_local_masks /total VALUE remaining_tokens 475
+HOLE D13 ours_local_masks  CHOICE remaining_tokens 457
+DONE D13 ours_local_masks success
+START D13 plain
+DONE D13 plain success
+START D13 xgrammar
+/usr/local/lib/python3.11/dist-packages/tvm_ffi/_optional_torch_c_dlpack.py:194: UserWarning: Failed to JIT torch c dlpack extension, EnvTensorAllocator will not be enabled.
+We recommend installing via `pip install torch-c-dlpack-ext`
+  warnings.warn(
+[01:26:49] /project/cpp/json_schema_converter.cc:3510: Warning: Support for allOf with multiple options is still ongoing
+DONE D13 xgrammar success
+START D13 xgrammar_any_order
+[01:26:51] /project/cpp/json_schema_converter.cc:3510: Warning: Support for allOf with multiple options is still ongoing
+DONE D13 xgrammar_any_order success
+START D13 llguidance
+DECODE 256 final
+DONE D13 llguidance error
+START benchmark-control-04 ours_local_masks
+HOLE benchmark-control-04 ours_local_masks /shape CHOICE remaining_tokens 512
+HOLE benchmark-control-04 ours_local_masks /base PRESENCE remaining_tokens 510
+HOLE benchmark-control-04 ours_local_masks /height PRESENCE remaining_tokens 508
+HOLE benchmark-control-04 ours_local_masks /length PRESENCE remaining_tokens 506
+HOLE benchmark-control-04 ours_local_masks /radius PRESENCE remaining_tokens 504
+HOLE benchmark-control-04 ours_local_masks /width PRESENCE remaining_tokens 502
+HOLE benchmark-control-04 ours_local_masks  CHOICE remaining_tokens 500
+DONE benchmark-control-04 ours_local_masks success
+START benchmark-control-04 plain
+DONE benchmark-control-04 plain success
+START benchmark-control-04 xgrammar
+DONE benchmark-control-04 xgrammar success
+START benchmark-control-04 xgrammar_any_order
+DONE benchmark-control-04 xgrammar_any_order success
+START benchmark-control-04 llguidance
+DONE benchmark-control-04 llguidance success
+START benchmark-stress-35 ours_local_masks
+HOLE benchmark-stress-35 ours_local_masks /emitEvent CHOICE remaining_tokens 512
+HOLE benchmark-stress-35 ours_local_masks /enabled CHOICE remaining_tokens 510
+HOLE benchmark-stress-35 ours_local_masks /name VALUE remaining_tokens 508
+HOLE benchmark-stress-35 ours_local_masks /parameters/pii COUNT remaining_tokens 500
+HOLE benchmark-stress-35 ours_local_masks /parameters/pii/0 CHOICE remaining_tokens 498
+HOLE benchmark-stress-35 ours_local_masks /parameters/pii/0/json/field CHOICE remaining_tokens 496
+HOLE benchmark-stress-35 ours_local_masks /parameters/pii/0/json/jsonPath VALUE remaining_tokens 494
+HOLE benchmark-stress-35 ours_local_masks /parameters/pii/0/json/schemaCriterion VALUE remaining_tokens 490
+HOLE benchmark-stress-35 ours_local_masks /parameters/strategy/pseudonymize/hashFunction CHOICE remaining_tokens 234
+HOLE benchmark-stress-35 ours_local_masks /parameters/strategy/pseudonymize/salt VALUE remaining_tokens 232
+HOLE benchmark-stress-35 ours_local_masks /vendor VALUE remaining_tokens 223
+DONE benchmark-stress-35 ours_local_masks success
+START benchmark-stress-35 plain
+DONE benchmark-stress-35 plain success
+START benchmark-stress-35 xgrammar
+[01:29:39] /project/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics
+DONE benchmark-stress-35 xgrammar success
+START benchmark-stress-35 xgrammar_any_order
+[01:29:45] /project/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics
+DONE benchmark-stress-35 xgrammar_any_order success
+START benchmark-stress-35 llguidance
+DONE benchmark-stress-35 llguidance error

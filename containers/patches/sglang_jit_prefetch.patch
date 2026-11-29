@@ -1,0 +1,1130 @@
+diff --git a/python/sglang/srt/managers/schedule_policy.py b/python/sglang/srt/managers/schedule_policy.py
+index 407de8ee6e..a93a5aca53 100644
+--- a/python/sglang/srt/managers/schedule_policy.py
++++ b/python/sglang/srt/managers/schedule_policy.py
+@@ -472,7 +472,14 @@ class PrefillAdder:
+                 self.token_to_kv_pool_allocator.available_size()
+                 + self.tree_cache.evictable_size()
+             )
+-        return available_and_evictable - self.rem_total_token_offset
++        reserved_tokens = getattr(
++            self.tree_cache, "jit_prefetch_reserved_tokens", lambda: 0
++        )()
++        return (
++            available_and_evictable
++            - reserved_tokens
++            - self.rem_total_token_offset
++        )
+ 
+     @property
+     def rem_swa_tokens(self):
+@@ -500,7 +507,10 @@ class PrefillAdder:
+                 + self.tree_cache.evictable_size()
+             )
+ 
+-        return available_and_evictable - self.cur_rem_token_offset
++        reserved_tokens = getattr(
++            self.tree_cache, "jit_prefetch_reserved_tokens", lambda: 0
++        )()
++        return available_and_evictable - reserved_tokens - self.cur_rem_token_offset
+ 
+     def _swa_budget_for_req(self, extend_input_len: int) -> int:
+         """SWA pool budget per request. Only valid when is_hybrid_swa is True.
+diff --git a/python/sglang/srt/managers/scheduler.py b/python/sglang/srt/managers/scheduler.py
+index 42369c1994..602bca7029 100644
+--- a/python/sglang/srt/managers/scheduler.py
++++ b/python/sglang/srt/managers/scheduler.py
+@@ -2400,6 +2400,23 @@ class Scheduler(
+         if self.enable_hierarchical_cache:
+             self.tree_cache.check_hicache_events()
+ 
++        if self.waiting_queue:
++            # JIT deadlines must use the same current queue order that admission
++            # will use, including while a full running batch prevents admission.
++            self.policy.calc_priority(self.waiting_queue, self.running_batch)
++
++        if self.enable_hierarchical_cache:
++            schedule_jit_prefetch = getattr(
++                self.tree_cache, "schedule_jit_prefetch", None
++            )
++            if schedule_jit_prefetch is not None:
++                schedule_jit_prefetch(
++                    self.waiting_queue,
++                    active_decode_requests=len(self.running_batch.reqs),
++                    max_prefill_tokens=self.max_prefill_tokens,
++                    max_prefill_requests=self.server_args.max_running_requests,
++                )
++
+         if self.enable_priority_preemption:
+             # Reset batch_is_full to try preemption with a prefill adder.
+             self.running_batch.batch_is_full = False
+@@ -2424,9 +2441,6 @@ class Scheduler(
+             self.running_batch.batch_is_full = True
+             return None
+ 
+-        # Get priority queue
+-        self.policy.calc_priority(self.waiting_queue, self.running_batch)
+-
+         if TEST_RETRACT and running_bs > TEST_RETRACT_NO_PREFILL_BS:
+             # If we are testing retraction and the running batch size exceeds
+             # TEST_RETRACT_NO_PREFILL_BS, we skip the prefill to keep the requests
+@@ -2543,6 +2557,12 @@ class Scheduler(
+         if len(can_run_list) == 0:
+             return None
+ 
++        observe_jit_admission = getattr(
++            self.tree_cache, "observe_jit_admission", None
++        )
++        if observe_jit_admission is not None:
++            observe_jit_admission(can_run_list)
++
+         can_run_set = set(can_run_list)
+         self.waiting_queue = [x for x in self.waiting_queue if x not in can_run_set]
+         if adder.preempt_list:
+@@ -2592,6 +2612,30 @@ class Scheduler(
+ 
+         new_batch.prepare_for_extend()
+ 
++        if asap_trace.enabled:
++            asap_trace.set_context([req.rid for req in new_batch.reqs])
++            asap_trace.cpu_event(
++                "prefill_workload",
++                timing_scope="scheduler_admission",
++                logical_tokens_per_request=[
++                    len(req.origin_input_ids) for req in new_batch.reqs
++                ],
++                computed_tokens_per_request=[
++                    req.extend_input_len for req in new_batch.reqs
++                ],
++                reused_tokens_per_request=[
++                    len(req.origin_input_ids) - req.extend_input_len
++                    for req in new_batch.reqs
++                ],
++                device_prefix_tokens_per_request=[
++                    len(req.prefix_indices) for req in new_batch.reqs
++                ],
++                host_matched_tokens_per_request=[
++                    req.host_hit_length for req in new_batch.reqs
++                ],
++            )
++            asap_trace.clear_context()
++
+         # Record prefill stats for logging after forward.
+         new_batch.prefill_stats = PrefillStats.from_adder(
+             adder,
+diff --git a/python/sglang/srt/mem_cache/hiradix_cache.py b/python/sglang/srt/mem_cache/hiradix_cache.py
+index c2ac186eef..c1202bcb0b 100644
+--- a/python/sglang/srt/mem_cache/hiradix_cache.py
++++ b/python/sglang/srt/mem_cache/hiradix_cache.py
+@@ -4,9 +4,11 @@ import atexit
+ import heapq
+ import json
+ import logging
++import math
+ import os
+ import threading
+ import time
++from dataclasses import dataclass
+ from queue import Empty
+ from typing import TYPE_CHECKING, Dict, List, Optional
+ 
+@@ -36,6 +38,12 @@ from sglang.srt.mem_cache.hybrid_cache.hybrid_cache_controller import (
+ from sglang.srt.mem_cache.hybrid_cache.hybrid_pool_assembler import (
+     build_nsa_hybrid_stack,
+ )
++from sglang.srt.mem_cache.jit_prefetch import (
++    JITPrefetchConfig,
++    JITPrefetchPlanner,
++    JITPrefetchProfile,
++    JITRequestCandidate,
++)
+ from sglang.srt.mem_cache.memory_pool import (
+     MHATokenToKVPool,
+     MLATokenToKVPool,
+@@ -54,7 +62,10 @@ from sglang.srt.mem_cache.radix_cache import (
+ )
+ from sglang.srt.mem_cache.utils import convert_to_bigram_key
+ from sglang.srt.observability.metrics_collector import StorageMetricsCollector
+-from sglang.srt.observability.asap_prefetch_trace import parse_request_id
++from sglang.srt.observability.asap_prefetch_trace import (
++    get_asap_prefetch_trace,
++    parse_request_id,
++)
+ 
+ if TYPE_CHECKING:
+     from sglang.srt.mem_cache.cache_init_params import CacheInitParams
+@@ -63,6 +74,18 @@ if TYPE_CHECKING:
+ logger = logging.getLogger(__name__)
+ 
+ 
++@dataclass
++class _JITPendingLoad:
++    nodes: list[TreeNode]
++    device_indices: torch.Tensor
++    submitted_ns: int
++    offline_prediction_ms: float
++    correction_bucket: str
++    request_ids: tuple[str, ...]
++    orphaned: bool = False
++    record_correction: bool = True
++
++
+ class HiRadixCache(RadixCache):
+ 
+     def __init__(self, params: CacheInitParams, server_args: ServerArgs):
+@@ -177,6 +200,27 @@ class HiRadixCache(RadixCache):
+         )
+         self.load_back_threshold = 10
+ 
++        self.jit_prefetch_config = JITPrefetchConfig.from_env()
++        self.jit_prefetch_planner: Optional[JITPrefetchPlanner] = None
++        self.jit_pending_loads: dict[int, _JITPendingLoad] = {}
++        self.jit_predicted_needs: dict[str, tuple[int, str]] = {}
++        self.jit_resident_tokens: dict[int, int] = {}
++        if self.jit_prefetch_config.enabled:
++            profile_path = os.getenv("SGLANG_JIT_PREFETCH_PROFILE")
++            if not profile_path:
++                raise ValueError(
++                    "SGLANG_JIT_PREFETCH_PROFILE is required when "
++                    "SGLANG_JIT_PREFETCH_ENABLED=1"
++                )
++            self.jit_prefetch_planner = JITPrefetchPlanner(
++                self.jit_prefetch_config,
++                JITPrefetchProfile.from_json(profile_path),
++            )
++            if isinstance(self.kv_cache, NSATokenToKVPool):
++                raise ValueError(
++                    "The first JIT prefetch implementation supports MHA and MLA, not NSA"
++                )
++
+         # Detach storage backend automatically on process shutdown
+         atexit.register(self.shutdown)
+ 
+@@ -600,6 +644,9 @@ class HiRadixCache(RadixCache):
+         self.token_to_kv_pool_host.clear()
+         # Clear per-request tracking dicts
+         self.prefetch_loaded_tokens_by_reqid.clear()
++        self.jit_pending_loads.clear()
++        self.jit_predicted_needs.clear()
++        self.jit_resident_tokens.clear()
+         self.evictable_host_leaves.clear()
+         super().reset()
+ 
+@@ -763,6 +810,10 @@ class HiRadixCache(RadixCache):
+             finish_count += 1
+             # no need to sync across TP workers as batch forwarding is synced
+             for ack_id in ack_list:
++                pending = self.jit_pending_loads.pop(ack_id, None)
++                if pending is not None:
++                    self._publish_jit_load(pending)
++                    continue
+                 end_node = self.ongoing_load_back.pop(ack_id)
+                 self.dec_lock_ref(end_node)
+ 
+@@ -843,11 +894,14 @@ class HiRadixCache(RadixCache):
+         heapq.heapify(eviction_heap)
+ 
+         num_evicted = 0
++        active_candidates_skipped = 0
++        active_candidates_evicted = 0
+         write_back_nodes = []
+         while num_evicted < num_tokens and len(eviction_heap):
+             _priority, x = heapq.heappop(eviction_heap)
+ 
+             if x.lock_ref > 0:
++                active_candidates_skipped += 1
+                 continue
+ 
+             if not x.backuped:
+@@ -879,10 +933,19 @@ class HiRadixCache(RadixCache):
+                 self._evict_backuped(node)
+ 
+         self.update_eviction_metrics(num_evicted, start_time)
++        if self.jit_prefetch_config.enabled:
++            get_asap_prefetch_trace().cpu_event(
++                "jit_eviction_decision",
++                requested_tokens=num_tokens,
++                evicted_tokens=num_evicted,
++                active_candidates_skipped=active_candidates_skipped,
++                active_candidates_evicted=active_candidates_evicted,
++            )
+         return EvictResult(num_tokens_evicted=num_evicted)
+ 
+     def _evict_backuped(self, node: TreeNode):
+         # GPU -> CPU demotion: no BlockRemoved since block is still reachable via load_back
++        self.jit_resident_tokens.pop(node.id, None)
+         num_evicted = self.cache_controller.evict_device(node.value)
+         assert num_evicted > 0
+         self.evictable_size_ -= num_evicted
+@@ -957,6 +1020,16 @@ class HiRadixCache(RadixCache):
+         else:
+             ancester_node = node
+ 
++        if self.jit_prefetch_config.enabled:
++            # JIT uses two-phase publication. Admission never starts an ASAP load:
++            # a completed preload is already visible, while an unfinished/missing
++            # preload falls back to recomputation without waiting.
++            needed_nodes = set(nodes_to_load)
++            for pending in self.jit_pending_loads.values():
++                if needed_nodes.intersection(pending.nodes):
++                    pending.orphaned = True
++            return None
++
+         # protect the ancestor nodes from eviction
+         result = self.inc_lock_ref(ancester_node)
+         delta = result.delta
+@@ -1041,6 +1114,342 @@ class HiRadixCache(RadixCache):
+             last_node,
+         )
+ 
++    def schedule_jit_prefetch(
++        self,
++        waiting_queue,
++        *,
++        active_decode_requests: int = 0,
++        max_prefill_tokens: Optional[int] = None,
++        max_prefill_requests: Optional[int] = None,
++    ) -> None:
++        """Plan and issue at most one all-layer request prefetch batch."""
++        planner = self.jit_prefetch_planner
++        if planner is None:
++            return
++        if self.cache_controller.load_queue or self.cache_controller.ack_load_queue:
++            return
++
++        now_ns = time.monotonic_ns()
++        requests = list(waiting_queue)
++        for req in requests:
++            if req.last_host_node is None:
++                req.init_next_round_input(self)
++        features = [
++            self._jit_compute_features(req, active_decode_requests) for req in requests
++        ]
++        need_times = planner.predict_cohort_need_times_ns(
++            features,
++            now_ns,
++            max_batch_tokens=max_prefill_tokens or 2**31,
++            max_batch_requests=max_prefill_requests,
++        )
++        live_request_ids = set()
++        bytes_per_block = self.cache_controller._trace_transfer_bytes(
++            self.page_size, self.cache_controller.layer_num
++        )
++
++        for queue_position, (req, need_ns) in enumerate(zip(requests, need_times)):
++            request_id = str(req.rid)
++            live_request_ids.add(request_id)
++            bucket = self._jit_bucket(active_decode_requests)
++            self.jit_predicted_needs[request_id] = (need_ns, bucket)
++            if req.last_host_node is None:
++                planner.remove(request_id)
++                continue
++            available_blocks = self._jit_host_prefix_blocks(req.last_host_node)
++            if available_blocks <= 0:
++                planner.remove(request_id)
++                continue
++            planner.upsert(
++                JITRequestCandidate(
++                    request_id=request_id,
++                    queue_position=queue_position,
++                    blocks=available_blocks,
++                    bytes_per_block=bytes_per_block,
++                    predicted_need_ns=need_ns,
++                    enqueued_ns=now_ns,
++                    bucket=bucket,
++                    metadata=req,
++                )
++            )
++
++        for request_id in planner.pending_request_ids():
++            if request_id not in live_request_ids:
++                planner.remove(request_id)
++
++        free_blocks = (
++            self.cache_controller.mem_pool_device_allocator.available_size()
++            // self.page_size
++        )
++        if self.jit_prefetch_config.reserve_blocks > 0:
++            reserve_occupied_blocks = (
++                sum(self.jit_resident_tokens.values()) // self.page_size
++            )
++            reserve_available_blocks = max(
++                0,
++                self.jit_prefetch_config.reserve_blocks - reserve_occupied_blocks,
++            )
++            free_blocks = min(free_blocks, reserve_available_blocks)
++        dispatch = planner.select(now_ns=now_ns, capacity_blocks=free_blocks)
++        if dispatch is None:
++            return
++
++        issued_request_ids = []
++        issued_node_ids = []
++        for item in dispatch.items:
++            req = item.metadata
++            if req is None:
++                continue
++            node_id = self._enqueue_jit_prefix(
++                req.last_host_node,
++                item.blocks,
++                req.rid,
++                correction_bucket=self._jit_bucket(active_decode_requests),
++            )
++            if node_id is not None:
++                issued_request_ids.append(str(req.rid))
++                issued_node_ids.append(node_id)
++
++        if not issued_request_ids:
++            return
++        batch_tokens = sum(
++            len(self.jit_pending_loads[node_id].device_indices)
++            for node_id in issued_node_ids
++        )
++        batch_offline_ms = planner.profile.transfer.predict_ms(
++            self.cache_controller._trace_transfer_bytes(
++                batch_tokens, self.cache_controller.layer_num
++            )
++        )
++        for index, node_id in enumerate(issued_node_ids):
++            pending = self.jit_pending_loads[node_id]
++            pending.offline_prediction_ms = batch_offline_ms
++            pending.request_ids = tuple(issued_request_ids)
++            pending.record_correction = index == 0
++        self.cache_controller.start_loading()
++        get_asap_prefetch_trace().cpu_event(
++            "jit_prefetch_dispatch",
++            request_ids=issued_request_ids,
++            blocks=batch_tokens // self.page_size,
++            flush_reason=dispatch.reason,
++            predicted_completion_ns=dispatch.predicted_completion_ns,
++            earliest_need_ns=dispatch.earliest_need_ns,
++            safe_slack_ns=dispatch.safe_slack_ns,
++            predicted_duration_ms=dispatch.predicted_duration_ms,
++        )
++
++    def observe_jit_admission(self, requests) -> None:
++        planner = self.jit_prefetch_planner
++        if planner is None:
++            return
++        actual_need_ns = time.monotonic_ns()
++        for req in requests:
++            request_id = str(req.rid)
++            prediction = self.jit_predicted_needs.pop(request_id, None)
++            planner.remove(request_id)
++            node = req.last_node
++            while node is not None and node is not self.root_node:
++                self.jit_resident_tokens.pop(node.id, None)
++                node = node.parent
++            if prediction is None:
++                continue
++            predicted_need_ns, bucket = prediction
++            early_need_error_ms = max(
++                0.0, (predicted_need_ns - actual_need_ns) / 1_000_000
++            )
++            planner.transfer_correction.observe_optimism_ms(
++                early_need_error_ms, bucket
++            )
++            get_asap_prefetch_trace().cpu_event(
++                "jit_need_observation",
++                request_id=request_id,
++                predicted_need_ns=predicted_need_ns,
++                actual_need_ns=actual_need_ns,
++                early_need_error_ms=early_need_error_ms,
++                correction=planner.transfer_correction.snapshot(bucket),
++            )
++
++    def _jit_compute_features(self, req, active_decode_requests: int) -> dict[str, float]:
++        prompt_tokens = len(req.origin_input_ids) + len(req.output_ids)
++        prompt_blocks = math.ceil(prompt_tokens / self.page_size)
++        host_blocks = self._jit_host_prefix_blocks(req.last_host_node)
++        recomputed_blocks = max(0, prompt_blocks - host_blocks)
++        return {
++            "logical_prompt_blocks": prompt_blocks,
++            "blocks": prompt_blocks,
++            "recomputed_blocks": recomputed_blocks,
++            "B_req": 1,
++            "total_batch_tokens": prompt_tokens,
++            "active_decode_requests": active_decode_requests,
++        }
++
++    @staticmethod
++    def _jit_bucket(active_decode_requests: int) -> str:
++        return "mixed" if active_decode_requests else "prefill"
++
++    def _jit_host_prefix_blocks(self, last_host_node: Optional[TreeNode]) -> int:
++        if last_host_node is None:
++            return 0
++        tokens = 0
++        node = last_host_node
++        while node is not self.root_node and node.evicted:
++            if node.id in self.jit_pending_loads:
++                return 0
++            if not node.backuped:
++                break
++            tokens += len(node.host_value)
++            node = node.parent
++        return tokens // self.page_size
++
++    def _enqueue_jit_prefix(
++        self,
++        last_host_node: TreeNode,
++        block_limit: int,
++        request_id: str,
++        *,
++        correction_bucket: str,
++    ) -> Optional[int]:
++        if block_limit <= 0:
++            return None
++        token_limit = block_limit * self.page_size
++        node = last_host_node
++        reverse_nodes = []
++        while node is not self.root_node and node.evicted:
++            if node.id in self.jit_pending_loads or not node.backuped:
++                return None
++            reverse_nodes.append(node)
++            node = node.parent
++        nodes = list(reversed(reverse_nodes))
++        if not nodes:
++            return None
++
++        selected = []
++        selected_tokens = 0
++        for candidate in nodes:
++            remaining = token_limit - selected_tokens
++            if remaining <= 0:
++                break
++            if len(candidate.key) > remaining:
++                candidate = self._split_node(candidate.key, candidate, remaining)
++            selected.append(candidate)
++            selected_tokens += len(candidate.key)
++            if selected_tokens >= token_limit:
++                break
++
++        if not selected:
++            return None
++        host_indices = torch.cat([node.host_value for node in selected])
++        target = selected[-1]
++        submitted_ns = time.monotonic_ns()
++        device_indices = self.cache_controller.load(
++            host_indices=host_indices,
++            node_id=target.id,
++            trace_context={"request_id": str(request_id), "policy": "jit"},
++            **self._get_extra_pools(),
++        )
++        if device_indices is None:
++            self.evict(EvictParams(num_tokens=len(host_indices)))
++            device_indices = self.cache_controller.load(
++                host_indices=host_indices,
++                node_id=target.id,
++                trace_context={"request_id": str(request_id), "policy": "jit"},
++                **self._get_extra_pools(),
++            )
++        if device_indices is None:
++            return None
++
++        prediction_ms = self.jit_prefetch_planner.profile.transfer.predict_ms(
++            self.cache_controller._trace_transfer_bytes(
++                len(host_indices), self.cache_controller.layer_num
++            )
++        )
++        self.jit_pending_loads[target.id] = _JITPendingLoad(
++            nodes=selected,
++            device_indices=device_indices,
++            submitted_ns=submitted_ns,
++            offline_prediction_ms=prediction_ms,
++            correction_bucket=correction_bucket,
++            request_ids=(str(request_id),),
++        )
++        for node in selected:
++            node.protect_host()
++        return target.id
++
++    def _publish_jit_load(self, pending: _JITPendingLoad) -> None:
++        get_asap_prefetch_trace().cpu_event(
++            "read_buffer_delta",
++            state="READY_NOT_CONSUMED",
++            delta_bytes=-self.cache_controller._trace_transfer_bytes(
++                len(pending.device_indices), self.cache_controller.layer_num
++            ),
++            contexts=[
++                {"request_id": request_id, "policy": "jit"}
++                for request_id in pending.request_ids
++            ],
++        )
++        if pending.orphaned:
++            self.cache_controller.evict_device(pending.device_indices)
++            for node in pending.nodes:
++                node.release_host()
++            self._record_jit_completion(pending, published_tokens=0)
++            return
++
++        offset = 0
++        published_tokens = 0
++        for node in pending.nodes:
++            token_count = len(node.host_value)
++            loaded_indices = pending.device_indices[offset : offset + token_count]
++            offset += token_count
++            if node.evicted:
++                node.value = loaded_indices.clone()
++                if node.lock_ref > 0:
++                    self.protected_size_ += token_count
++                else:
++                    self.evictable_size_ += token_count
++                published_tokens += token_count
++                self.jit_resident_tokens[node.id] = token_count
++                self._update_leaf_status(node)
++                self._update_leaf_status(node.parent)
++                self._update_host_leaf_status(node)
++            else:
++                self.cache_controller.evict_device(loaded_indices)
++            node.release_host()
++
++        self._record_jit_completion(pending, published_tokens)
++
++    def _record_jit_completion(
++        self, pending: _JITPendingLoad, published_tokens: int
++    ) -> None:
++        actual_ms = (time.monotonic_ns() - pending.submitted_ns) / 1_000_000
++        planner = self.jit_prefetch_planner
++        if pending.record_correction:
++            planner.transfer_correction.observe_duration(
++                pending.offline_prediction_ms,
++                actual_ms,
++                pending.correction_bucket,
++            )
++            planner.transfer_correction.observe_optimism_ms(
++                actual_ms - pending.offline_prediction_ms,
++                pending.correction_bucket,
++            )
++        get_asap_prefetch_trace().cpu_event(
++            "jit_prefetch_complete",
++            request_ids=list(pending.request_ids),
++            requested_tokens=len(pending.device_indices),
++            published_tokens=published_tokens,
++            actual_duration_ms=actual_ms,
++            offline_prediction_ms=pending.offline_prediction_ms,
++            orphaned=pending.orphaned,
++            correction=planner.transfer_correction.snapshot(
++                pending.correction_bucket
++            ),
++        )
++
++    def jit_prefetch_reserved_tokens(self) -> int:
++        if not self.jit_prefetch_config.enabled:
++            return 0
++        return self.jit_prefetch_config.reserve_blocks * self.page_size
++
+     def ready_to_load_host_cache(self) -> int:
+         """
+         Notify the cache controller to start the KV cache loading.
+diff --git a/python/sglang/srt/mem_cache/jit_prefetch.py b/python/sglang/srt/mem_cache/jit_prefetch.py
+new file mode 100644
+index 0000000000..73d3305129
+--- /dev/null
++++ b/python/sglang/srt/mem_cache/jit_prefetch.py
+@@ -0,0 +1,506 @@
++from __future__ import annotations
++
++import json
++import math
++import os
++from collections import defaultdict, deque
++from dataclasses import dataclass, field
++from pathlib import Path
++from typing import Deque, Iterable, Mapping, Optional
++
++
++NS_PER_MS = 1_000_000
++
++
++@dataclass(frozen=True)
++class JITPrefetchConfig:
++    """Runtime knobs for the experimental all-layer JIT prefetcher."""
++
++    enabled: bool = False
++    max_batch_blocks: int = 16
++    flush_interval_ms: float = 1.0
++    reserve_blocks: int = 0
++    ewma_alpha: float = 0.2
++    safety_quantile: float = 0.95
++    residual_window: int = 128
++    min_bucket_samples: int = 8
++
++    @classmethod
++    def from_env(cls) -> "JITPrefetchConfig":
++        return cls(
++            enabled=_env_bool("SGLANG_JIT_PREFETCH_ENABLED", False),
++            max_batch_blocks=int(os.getenv("SGLANG_JIT_PREFETCH_BATCH_BLOCKS", "16")),
++            flush_interval_ms=float(
++                os.getenv("SGLANG_JIT_PREFETCH_FLUSH_INTERVAL_MS", "1.0")
++            ),
++            reserve_blocks=int(os.getenv("SGLANG_JIT_PREFETCH_RESERVE_BLOCKS", "0")),
++            ewma_alpha=float(os.getenv("SGLANG_JIT_PREFETCH_EWMA_ALPHA", "0.2")),
++            safety_quantile=float(
++                os.getenv("SGLANG_JIT_PREFETCH_SAFETY_QUANTILE", "0.95")
++            ),
++            residual_window=int(
++                os.getenv("SGLANG_JIT_PREFETCH_RESIDUAL_WINDOW", "128")
++            ),
++            min_bucket_samples=int(
++                os.getenv("SGLANG_JIT_PREFETCH_MIN_BUCKET_SAMPLES", "8")
++            ),
++        ).validated()
++
++    def validated(self) -> "JITPrefetchConfig":
++        if self.max_batch_blocks <= 0:
++            raise ValueError("max_batch_blocks must be positive")
++        if self.flush_interval_ms < 0:
++            raise ValueError("flush_interval_ms must be non-negative")
++        if self.reserve_blocks < 0:
++            raise ValueError("reserve_blocks must be non-negative")
++        if not 0 < self.ewma_alpha <= 1:
++            raise ValueError("ewma_alpha must be in (0, 1]")
++        if not 0 <= self.safety_quantile <= 1:
++            raise ValueError("safety_quantile must be in [0, 1]")
++        if self.residual_window <= 0:
++            raise ValueError("residual_window must be positive")
++        if self.min_bucket_samples <= 0:
++            raise ValueError("min_bucket_samples must be positive")
++        return self
++
++
++def _env_bool(name: str, default: bool) -> bool:
++    value = os.getenv(name)
++    if value is None:
++        return default
++    return value.lower() in {"1", "true", "yes", "on"}
++
++
++@dataclass(frozen=True)
++class LinearDurationModel:
++    intercept_ms: float = 0.0
++    coefficients: Mapping[str, float] = field(default_factory=dict)
++
++    def predict_ms(self, features: Mapping[str, float]) -> float:
++        prediction = self.intercept_ms
++        for name, coefficient in self.coefficients.items():
++            if "*" in name:
++                value = math.prod(
++                    float(features.get(part, 0.0)) for part in name.split("*")
++                )
++            else:
++                value = float(features.get(name, 0.0))
++            prediction += coefficient * value
++        return max(0.0, prediction)
++
++
++@dataclass(frozen=True)
++class TransferDurationModel:
++    submission_ms: float = 0.0
++    fixed_ms: float = 0.0
++    bandwidth_bytes_per_ms: float = 1.0
++
++    def predict_ms(self, byte_count: int) -> float:
++        if byte_count < 0:
++            raise ValueError("byte_count must be non-negative")
++        if self.bandwidth_bytes_per_ms <= 0:
++            raise ValueError("bandwidth_bytes_per_ms must be positive")
++        return (
++            self.submission_ms
++            + self.fixed_ms
++            + (byte_count / self.bandwidth_bytes_per_ms)
++        )
++
++
++@dataclass(frozen=True)
++class JITPrefetchProfile:
++    compute: LinearDurationModel = field(default_factory=LinearDurationModel)
++    transfer: TransferDurationModel = field(default_factory=TransferDurationModel)
++    cold_start_margin_ms: float = 0.0
++
++    @classmethod
++    def from_json(cls, path: str | Path) -> "JITPrefetchProfile":
++        with Path(path).open("r", encoding="utf-8") as profile_file:
++            payload = json.load(profile_file)
++        compute = payload.get("compute", {})
++        transfer = payload.get("transfer", {})
++        return cls(
++            compute=LinearDurationModel(
++                intercept_ms=float(compute.get("intercept_ms", 0.0)),
++                coefficients={
++                    str(name): float(value)
++                    for name, value in compute.get("coefficients", {}).items()
++                },
++            ),
++            transfer=TransferDurationModel(
++                submission_ms=float(transfer.get("submission_ms", 0.0)),
++                fixed_ms=float(transfer.get("fixed_ms", 0.0)),
++                bandwidth_bytes_per_ms=float(
++                    transfer.get("bandwidth_bytes_per_ms", 1.0)
++                ),
++            ),
++            cold_start_margin_ms=float(payload.get("cold_start_margin_ms", 0.0)),
++        )
++
++
++class AdaptiveErrorCorrector:
++    """EWMA duration scaling plus a one-sided rolling residual margin."""
++
++    GLOBAL_BUCKET = "__global__"
++
++    def __init__(self, config: JITPrefetchConfig, cold_start_margin_ms: float = 0.0):
++        self.config = config
++        self.cold_start_margin_ms = cold_start_margin_ms
++        self._scales: dict[str, float] = defaultdict(lambda: 1.0)
++        self._samples: dict[str, int] = defaultdict(int)
++        self._residuals: dict[str, Deque[float]] = defaultdict(
++            lambda: deque(maxlen=config.residual_window)
++        )
++
++    def corrected_ms(self, prediction_ms: float, bucket: str) -> float:
++        selected = self._selected_bucket(bucket)
++        return max(0.0, prediction_ms * self._scales[selected])
++
++    def observe_duration(
++        self, prediction_ms: float, actual_ms: float, bucket: str
++    ) -> None:
++        if prediction_ms <= 0 or actual_ms < 0:
++            return
++        ratio = actual_ms / prediction_ms
++        for selected in (self.GLOBAL_BUCKET, bucket):
++            previous = self._scales[selected]
++            alpha = self.config.ewma_alpha
++            self._scales[selected] = (1 - alpha) * previous + alpha * ratio
++            self._samples[selected] += 1
++
++    def observe_optimism_ms(self, error_ms: float, bucket: str) -> None:
++        error_ms = max(0.0, error_ms)
++        self._residuals[self.GLOBAL_BUCKET].append(error_ms)
++        self._residuals[bucket].append(error_ms)
++
++    def margin_ms(self, bucket: str) -> float:
++        selected = self._selected_bucket(bucket)
++        values = self._residuals[selected]
++        if not values:
++            return self.cold_start_margin_ms
++        return max(
++            self.cold_start_margin_ms, _quantile(values, self.config.safety_quantile)
++        )
++
++    def snapshot(self, bucket: str) -> dict[str, float | int | str]:
++        selected = self._selected_bucket(bucket)
++        return {
++            "bucket": selected,
++            "scale": self._scales[selected],
++            "samples": self._samples[selected],
++            "residual_samples": len(self._residuals[selected]),
++            "margin_ms": self.margin_ms(bucket),
++        }
++
++    def _selected_bucket(self, bucket: str) -> str:
++        if self._samples[bucket] >= self.config.min_bucket_samples:
++            return bucket
++        return self.GLOBAL_BUCKET
++
++
++def _quantile(values: Iterable[float], quantile: float) -> float:
++    ordered = sorted(values)
++    if not ordered:
++        return 0.0
++    index = max(0, math.ceil(quantile * len(ordered)) - 1)
++    return ordered[index]
++
++
++@dataclass
++class JITRequestCandidate:
++    request_id: str
++    queue_position: int
++    blocks: int
++    bytes_per_block: int
++    predicted_need_ns: int
++    enqueued_ns: int
++    bucket: str = "default"
++    metadata: object = None
++
++
++@dataclass(frozen=True)
++class JITDispatchItem:
++    request_id: str
++    blocks: int
++    metadata: object = None
++
++
++@dataclass(frozen=True)
++class JITDispatch:
++    items: tuple[JITDispatchItem, ...]
++    reason: str
++    predicted_completion_ns: int
++    earliest_need_ns: int
++    safe_slack_ns: int
++    predicted_duration_ms: float
++
++    @property
++    def blocks(self) -> int:
++        return sum(item.blocks for item in self.items)
++
++
++class JITPrefetchPlanner:
++    """Pure policy engine for request-level, all-layer prefetch decisions."""
++
++    def __init__(self, config: JITPrefetchConfig, profile: JITPrefetchProfile):
++        self.config = config.validated()
++        self.profile = profile
++        self.compute_correction = AdaptiveErrorCorrector(
++            config, profile.cold_start_margin_ms
++        )
++        self.transfer_correction = AdaptiveErrorCorrector(
++            config, profile.cold_start_margin_ms
++        )
++        self._pending: dict[str, JITRequestCandidate] = {}
++
++    def upsert(self, candidate: JITRequestCandidate) -> None:
++        if candidate.blocks <= 0:
++            self._pending.pop(candidate.request_id, None)
++            return
++        existing = self._pending.get(candidate.request_id)
++        if existing is not None:
++            candidate.enqueued_ns = existing.enqueued_ns
++        self._pending[candidate.request_id] = candidate
++
++    def remove(self, request_id: str) -> None:
++        self._pending.pop(request_id, None)
++
++    def pending_blocks(self) -> int:
++        return sum(candidate.blocks for candidate in self._pending.values())
++
++    def pending_request_ids(self) -> set[str]:
++        return set(self._pending)
++
++    def predict_queue_need_times_ns(
++        self,
++        request_features: Iterable[Mapping[str, float]],
++        now_ns: int,
++        initial_delay_ms: float = 0.0,
++        bucket: str = "compute",
++    ) -> list[int]:
++        need_ns = now_ns + int(max(0.0, initial_delay_ms) * NS_PER_MS)
++        result = []
++        for features in request_features:
++            result.append(need_ns)
++            offline_ms = self.profile.compute.predict_ms(features)
++            corrected_ms = self.compute_correction.corrected_ms(offline_ms, bucket)
++            need_ns += int(corrected_ms * NS_PER_MS)
++        return result
++
++    def predict_cohort_need_times_ns(
++        self,
++        request_features: Iterable[Mapping[str, float]],
++        now_ns: int,
++        max_batch_tokens: int,
++        max_batch_requests: Optional[int] = None,
++        initial_delay_ms: float = 0.0,
++        bucket: str = "compute",
++    ) -> list[int]:
++        """Predict starts after greedily grouping adjacent requests into batches."""
++        features_list = list(request_features)
++        if not features_list:
++            return []
++        if max_batch_tokens <= 0:
++            raise ValueError("max_batch_tokens must be positive")
++        if max_batch_requests is not None and max_batch_requests <= 0:
++            raise ValueError("max_batch_requests must be positive when provided")
++
++        need_ns = now_ns + int(max(0.0, initial_delay_ms) * NS_PER_MS)
++        result = [need_ns for _ in features_list]
++        index = 0
++        while index < len(features_list):
++            cohort = []
++            cohort_tokens = 0
++            while index + len(cohort) < len(features_list):
++                candidate = features_list[index + len(cohort)]
++                candidate_tokens = int(candidate.get("total_batch_tokens", 0))
++                request_limit_hit = (
++                    max_batch_requests is not None and len(cohort) >= max_batch_requests
++                )
++                token_limit_hit = bool(
++                    cohort and cohort_tokens + candidate_tokens > max_batch_tokens
++                )
++                if request_limit_hit or token_limit_hit:
++                    break
++                cohort.append(candidate)
++                cohort_tokens += candidate_tokens
++            if not cohort:
++                cohort.append(features_list[index])
++
++            for offset in range(len(cohort)):
++                result[index + offset] = need_ns
++            aggregate = _aggregate_compute_features(cohort)
++            offline_ms = self.profile.compute.predict_ms(aggregate)
++            corrected_ms = self.compute_correction.corrected_ms(offline_ms, bucket)
++            need_ns += int(corrected_ms * NS_PER_MS)
++            index += len(cohort)
++        return result
++
++    def select(
++        self,
++        now_ns: int,
++        capacity_blocks: int,
++        transfer_backlog_ms: float = 0.0,
++        force: bool = False,
++    ) -> Optional[JITDispatch]:
++        if not self._pending or capacity_blocks <= 0:
++            return None
++
++        ordered = sorted(
++            self._pending.values(),
++            key=lambda candidate: (
++                candidate.predicted_need_ns,
++                candidate.queue_position,
++                candidate.enqueued_ns,
++            ),
++        )
++        max_blocks = min(self.config.max_batch_blocks, capacity_blocks)
++        oldest_wait_ms = (now_ns - min(c.enqueued_ns for c in ordered)) / NS_PER_MS
++        total_pending_blocks = sum(candidate.blocks for candidate in ordered)
++
++        preview_blocks = min(max_blocks, total_pending_blocks)
++        preview_bytes = self._prefix_bytes(ordered, preview_blocks)
++        preview_bucket = ordered[0].bucket
++        preview_ms = transfer_backlog_ms + self._corrected_transfer_ms(
++            preview_bytes, preview_bucket
++        )
++        preview_completion_ns = now_ns + int(preview_ms * NS_PER_MS)
++        preview_margin_ns = int(
++            self.transfer_correction.margin_ms(preview_bucket) * NS_PER_MS
++        )
++        preview_slack_ns = (
++            ordered[0].predicted_need_ns - preview_completion_ns - preview_margin_ns
++        )
++
++        if force:
++            reason = "forced"
++        elif total_pending_blocks >= self.config.max_batch_blocks:
++            reason = "size"
++        elif oldest_wait_ms >= self.config.flush_interval_ms:
++            reason = "timer"
++        elif preview_slack_ns <= int(self.config.flush_interval_ms * NS_PER_MS):
++            reason = "urgency"
++        elif capacity_blocks < self.config.max_batch_blocks:
++            reason = "capacity"
++        else:
++            return None
++
++        chosen: list[JITDispatchItem] = []
++        chosen_blocks = 0
++        chosen_bytes = 0
++        earliest_need_ns = 2**63 - 1
++        selected_bucket = preview_bucket
++
++        for candidate in ordered:
++            if chosen_blocks >= max_blocks:
++                break
++            room = max_blocks - chosen_blocks
++            candidate_blocks = min(candidate.blocks, room)
++            feasible_blocks = self._largest_feasible_prefix(
++                candidate=candidate,
++                candidate_limit=candidate_blocks,
++                now_ns=now_ns,
++                backlog_ms=transfer_backlog_ms,
++                existing_bytes=chosen_bytes,
++                earliest_need_ns=min(earliest_need_ns, candidate.predicted_need_ns),
++            )
++            if feasible_blocks <= 0:
++                continue
++            chosen.append(
++                JITDispatchItem(
++                    request_id=candidate.request_id,
++                    blocks=feasible_blocks,
++                    metadata=candidate.metadata,
++                )
++            )
++            chosen_blocks += feasible_blocks
++            chosen_bytes += feasible_blocks * candidate.bytes_per_block
++            earliest_need_ns = min(earliest_need_ns, candidate.predicted_need_ns)
++            selected_bucket = candidate.bucket
++
++        if not chosen:
++            return None
++
++        duration_ms = transfer_backlog_ms + self._corrected_transfer_ms(
++            chosen_bytes, selected_bucket
++        )
++        completion_ns = now_ns + int(duration_ms * NS_PER_MS)
++        margin_ns = int(self.transfer_correction.margin_ms(selected_bucket) * NS_PER_MS)
++        safe_slack_ns = earliest_need_ns - completion_ns - margin_ns
++
++        for item in chosen:
++            candidate = self._pending[item.request_id]
++            if item.blocks == candidate.blocks:
++                del self._pending[item.request_id]
++            else:
++                candidate.blocks -= item.blocks
++
++        return JITDispatch(
++            items=tuple(chosen),
++            reason=reason,
++            predicted_completion_ns=completion_ns,
++            earliest_need_ns=earliest_need_ns,
++            safe_slack_ns=safe_slack_ns,
++            predicted_duration_ms=duration_ms,
++        )
++
++    def _largest_feasible_prefix(
++        self,
++        candidate: JITRequestCandidate,
++        candidate_limit: int,
++        now_ns: int,
++        backlog_ms: float,
++        existing_bytes: int,
++        earliest_need_ns: int,
++    ) -> int:
++        margin_ns = int(
++            self.transfer_correction.margin_ms(candidate.bucket) * NS_PER_MS
++        )
++        for block_count in range(candidate_limit, 0, -1):
++            byte_count = existing_bytes + block_count * candidate.bytes_per_block
++            duration_ms = backlog_ms + self._corrected_transfer_ms(
++                byte_count, candidate.bucket
++            )
++            completion_ns = now_ns + int(duration_ms * NS_PER_MS)
++            if completion_ns + margin_ns <= earliest_need_ns:
++                return block_count
++        return 0
++
++    def _corrected_transfer_ms(self, byte_count: int, bucket: str) -> float:
++        offline_ms = self.profile.transfer.predict_ms(byte_count)
++        return self.transfer_correction.corrected_ms(offline_ms, bucket)
++
++    @staticmethod
++    def _prefix_bytes(
++        candidates: Iterable[JITRequestCandidate], block_limit: int
++    ) -> int:
++        remaining = block_limit
++        byte_count = 0
++        for candidate in candidates:
++            take = min(candidate.blocks, remaining)
++            byte_count += take * candidate.bytes_per_block
++            remaining -= take
++            if remaining == 0:
++                break
++        return byte_count
++
++
++def _aggregate_compute_features(
++    cohort: Iterable[Mapping[str, float]],
++) -> dict[str, float]:
++    cohort = list(cohort)
++    summed = {
++        "logical_prompt_blocks": 0.0,
++        "blocks": 0.0,
++        "recomputed_blocks": 0.0,
++        "total_batch_tokens": 0.0,
++    }
++    for features in cohort:
++        for name in summed:
++            summed[name] += float(features.get(name, 0.0))
++    summed["B_req"] = float(len(cohort))
++    summed["active_decode_requests"] = max(
++        (float(features.get("active_decode_requests", 0.0)) for features in cohort),
++        default=0.0,
++    )
++    return summed

@@ -1,0 +1,9 @@
+# Task 35 — PII pseudonymization
+
+The program supplies the five required root keys, required strategy nesting and matching punctuation. It retains both booleans, unrestricted name/vendor/salt, zero or more PII entries, both pojo/json alternatives, all enumerated fields/hash functions, and all allowed decoded path/criterion strings. Name/vendor descriptions are not formal constants.
+
+The item XOR is exact: the original item is closed and allows only pojo/json, requiring exactly one. The program emits exactly the selected member and the complete selected child. It retains an empty PII array. JSON path starts with a required literal dollar sign, followed by canonical JSON units excluding LF, then an optional final LF. This matches `^\$.*$` under the frozen oracle. Iglu uses exactly the original three slash-separated components and version choices, including a permitted final LF. Unicode/control data use canonical escapes; whitespace/key order are serialization conventions. No decoded value is repaired.
+
+All constraints here are native REGEX/control flow, rather than a completed-document validator. Handwritten constants are supplied externally to avoid the pinned LMQL compiler's extra unescaping. Native finite-choice derivative checks cover all enumerated values. CPU routes exercise empty/pojo/json branches, with original native constraints retained, and a final-LF path/criterion case. These tests are not model accuracy measurements or a proof over all tokenizations.
+
+Backend schema rewrite: two complete closed-object alternatives preserve the same presence-XOR. Independent validation still uses the untouched original schema. Native XGrammar/llguidance reject some oracle-valid final-LF strings despite accepting the rewritten schema; those are recorded native-enforcement gaps, not omitted requirements in this LMQL source.

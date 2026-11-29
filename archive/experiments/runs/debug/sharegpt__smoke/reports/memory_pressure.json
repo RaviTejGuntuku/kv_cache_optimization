@@ -1,0 +1,47 @@
+{
+  "dataset": "data/sharegpt_subset.jsonl",
+  "gpu_kv_capacity_blocks": 16000,
+  "max_full_blocks": 5207,
+  "max_prompt_blocks": 5196,
+  "mean_full_blocks": 146.83866666666665,
+  "mean_prompt_blocks": 134.67666666666668,
+  "num_requests": 1500,
+  "page_size": 16,
+  "pressure_by_concurrency": [
+    {
+      "concurrency": 32,
+      "full_request_blocks": 38058,
+      "full_request_pressure": 2.378625,
+      "prompt_only_blocks": 37640,
+      "prompt_only_pressure": 2.3525
+    },
+    {
+      "concurrency": 64,
+      "full_request_blocks": 49990,
+      "full_request_pressure": 3.124375,
+      "prompt_only_blocks": 48729,
+      "prompt_only_pressure": 3.0455625
+    },
+    {
+      "concurrency": 128,
+      "full_request_blocks": 65958,
+      "full_request_pressure": 4.122375,
+      "prompt_only_blocks": 63557,
+      "prompt_only_pressure": 3.9723125
+    },
+    {
+      "concurrency": 256,
+      "full_request_blocks": 94037,
+      "full_request_pressure": 5.8773125,
+      "prompt_only_blocks": 89514,
+      "prompt_only_pressure": 5.594625
+    },
+    {
+      "concurrency": 512,
+      "full_request_blocks": 141359,
+      "full_request_pressure": 8.8349375,
+      "prompt_only_blocks": 132186,
+      "prompt_only_pressure": 8.261625
+    }
+  ]
+}

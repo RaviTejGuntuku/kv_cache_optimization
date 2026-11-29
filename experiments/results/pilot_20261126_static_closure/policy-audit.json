@@ -1,0 +1,496 @@
+{
+  "scope": "Authored isolated policy probes, not benchmark coverage or whole-feature proof",
+  "numeric_profile": {
+    "significant_digits": 16,
+    "min_order": -12,
+    "max_order": 12
+  },
+  "max_output_bytes": 8192,
+  "cases": [
+    {
+      "id": "finite_values",
+      "feature": "Finite object/array values",
+      "schema": {
+        "enum": [
+          {
+            "x": 1
+          },
+          [
+            true,
+            null
+          ]
+        ]
+      },
+      "result": {
+        "status": "compiled"
+      }
+    },
+    {
+      "id": "numeric",
+      "feature": "Exact decimal bounds and multipleOf",
+      "schema": {
+        "type": "number",
+        "minimum": 1.25,
+        "maximum": 2,
+        "multipleOf": 0.05
+      },
+      "result": {
+        "status": "compiled"
+      }
+    },
+    {
+      "id": "regex_search",
+      "feature": "Unanchored regular search",
+      "schema": {
+        "type": "string",
+        "pattern": "a[bc]+",
+        "maxLength": 8
+      },
+      "result": {
+        "status": "compiled"
+      }
+    },
+    {
+      "id": "regex_complement_escape",
+      "feature": "Complement escape",
+      "schema": {
+        "type": "string",
+        "pattern": "^\\D+$",
+        "maxLength": 8
+      },
+      "result": {
+        "status": "error",
+        "code": "CONSTRUCTION_UNAVAILABLE",
+        "path": "#/pattern",
+        "message": "Unicode classes, complements and boundaries pending"
+      }
+    },
+    {
+      "id": "regex_boundary",
+      "feature": "Regular word boundary",
+      "schema": {
+        "type": "string",
+        "pattern": "\\bcat\\b",
+        "maxLength": 8
+      },
+      "result": {
+        "status": "error",
+        "code": "CONSTRUCTION_UNAVAILABLE",
+        "path": "#/pattern",
+        "message": "Unicode classes, complements and boundaries pending"
+      }
+    },
+    {
+      "id": "regex_unicode_literal",
+      "feature": "Unicode regex literal",
+      "schema": {
+        "type": "string",
+        "pattern": "^\u00e9+$",
+        "maxLength": 8
+      },
+      "result": {
+        "status": "error",
+        "code": "CONSTRUCTION_UNAVAILABLE",
+        "path": "#/pattern",
+        "message": "Non-ASCII regex literals pending"
+      }
+    },
+    {
+      "id": "property_counts",
+      "feature": "Closed object property counts",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "boolean"
+          }
+        },
+        "minProperties": 1,
+        "maxProperties": 1,
+        "additionalProperties": false
+      },
+      "result": {
+        "status": "error",
+        "code": "CONSTRUCTION_UNAVAILABLE",
+        "path": "#/minProperties",
+        "message": "Keyword not implemented in finite slice"
+      }
+    },
+    {
+      "id": "property_names",
+      "feature": "Regular key filtering",
+      "schema": {
+        "type": "object",
+        "propertyNames": {
+          "pattern": "^[a-z]+$"
+        },
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "result": {
+        "status": "error",
+        "code": "CONSTRUCTION_UNAVAILABLE",
+        "path": "#/propertyNames",
+        "message": "Keyword not implemented in finite slice"
+      }
+    },
+    {
+      "id": "pattern_keys",
+      "feature": "Disjoint prefix key languages",
+      "schema": {
+        "type": "object",
+        "patternProperties": {
+          "^x_": {
+            "type": "string"
+          },
+          "^y_": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "result": {
+        "status": "compiled"
+      }
+    },
+    {
+      "id": "deterministic_allof",
+      "feature": "Deterministic conjunction",
+      "schema": {
+        "allOf": [
+          {
+            "type": "string",
+            "minLength": 2
+          },
+          {
+            "type": "string",
+            "maxLength": 4
+          }
+        ]
+      },
+      "result": {
+        "status": "compiled"
+      }
+    },
+    {
+      "id": "union",
+      "feature": "Independent union",
+      "schema": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "boolean"
+            }
+          }
+        ]
+      },
+      "result": {
+        "status": "compiled"
+      }
+    },
+    {
+      "id": "oneof",
+      "feature": "Disjoint type alternatives",
+      "schema": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "boolean"
+              }
+            }
+          }
+        ]
+      },
+      "result": {
+        "status": "compiled"
+      }
+    },
+    {
+      "id": "conditional",
+      "feature": "Finite controller",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "enum": [
+              "a",
+              "b"
+            ]
+          },
+          "x": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "if": {
+          "properties": {
+            "mode": {
+              "const": "a"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "x"
+          ]
+        },
+        "additionalProperties": false
+      },
+      "result": {
+        "status": "compiled"
+      }
+    },
+    {
+      "id": "dependencies",
+      "feature": "Presence dependency chain",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          }
+        },
+        "dependentRequired": {
+          "a": [
+            "b"
+          ]
+        }
+      },
+      "result": {
+        "status": "compiled"
+      }
+    },
+    {
+      "id": "not_string",
+      "feature": "Finite string exclusions",
+      "schema": {
+        "type": "string",
+        "not": {
+          "enum": [
+            "red",
+            "blue"
+          ]
+        }
+      },
+      "result": {
+        "status": "compiled"
+      }
+    },
+    {
+      "id": "not_number",
+      "feature": "Finite numeric exclusions",
+      "schema": {
+        "type": "number",
+        "not": {
+          "enum": [
+            1,
+            2
+          ]
+        }
+      },
+      "result": {
+        "status": "error",
+        "code": "CONSTRUCTION_UNAVAILABLE",
+        "path": "#",
+        "message": "Non-string exclusion requires a finite domain"
+      }
+    },
+    {
+      "id": "tuples",
+      "feature": "Positional tuple",
+      "schema": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false
+      },
+      "result": {
+        "status": "compiled"
+      }
+    },
+    {
+      "id": "unique_strings",
+      "feature": "Unique string items",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true,
+        "minItems": 2,
+        "maxItems": 3
+      },
+      "result": {
+        "status": "compiled"
+      }
+    },
+    {
+      "id": "contains_regex",
+      "feature": "Regex matching predicate",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "contains": {
+          "type": "string",
+          "pattern": "^a"
+        },
+        "minContains": 1,
+        "maxContains": 2,
+        "maxItems": 3
+      },
+      "result": {
+        "status": "error",
+        "code": "CONSTRUCTION_UNAVAILABLE",
+        "path": "#",
+        "message": "Nonfinite matching predicate partition pending"
+      }
+    },
+    {
+      "id": "contains_number",
+      "feature": "Numeric matching predicate",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "contains": {
+          "minimum": 3
+        },
+        "minContains": 1,
+        "maxItems": 3
+      },
+      "result": {
+        "status": "error",
+        "code": "CONSTRUCTION_UNAVAILABLE",
+        "path": "#",
+        "message": "Nonfinite matching predicate partition pending"
+      }
+    },
+    {
+      "id": "unique_matching",
+      "feature": "Unique strings plus one finite matching predicate",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true,
+        "contains": {
+          "const": "red"
+        },
+        "maxItems": 3
+      },
+      "result": {
+        "status": "error",
+        "code": "CONSTRUCTION_UNAVAILABLE",
+        "path": "#",
+        "message": "Nonfinite uniqueness/matching constructor pending"
+      }
+    },
+    {
+      "id": "static_ref",
+      "feature": "Static local reference",
+      "schema": {
+        "$defs": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "$ref": "#/$defs/text"
+      },
+      "result": {
+        "status": "compiled"
+      }
+    },
+    {
+      "id": "static_object_closure",
+      "feature": "Local unevaluatedProperties closure",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "string"
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "result": {
+        "status": "compiled"
+      }
+    },
+    {
+      "id": "static_tuple_closure",
+      "feature": "Local unevaluatedItems closure",
+      "schema": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "unevaluatedItems": false
+      },
+      "result": {
+        "status": "compiled"
+      }
+    },
+    {
+      "id": "format_annotation",
+      "feature": "Format annotation",
+      "schema": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "result": {
+        "status": "compiled"
+      }
+    },
+    {
+      "id": "content_annotation",
+      "feature": "Content annotations",
+      "schema": {
+        "type": "string",
+        "contentEncoding": "base64",
+        "contentMediaType": "application/json"
+      },
+      "result": {
+        "status": "compiled"
+      }
+    }
+  ],
+  "source_commit": "17c1e705bb7f2612cf22894684ef1cbc00d5626d",
+  "compiler_sha256": "7796b3e88464c6d4f4b05f54e2dd576ece2aa9c8797188657a285772a729085a",
+  "counts": {
+    "compiled": 17,
+    "error": 9
+  },
+  "source_changes": "schema.ml, schema.mli, normalize.ml: typed static local closure reduction"
+}

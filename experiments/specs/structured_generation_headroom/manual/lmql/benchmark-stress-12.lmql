@@ -1,0 +1,27 @@
+from benchmarking.grammar_headroom.manual_lmql_primitives import json_value, OBJECT_HEAD, ARRAY_HEAD
+from benchmarking.grammar_headroom.manual_lmql_case12 import check_component
+sample(temperature=0.6, top_p=0.95, top_k=20, chunksize=16)
+    # Native typed JSON generation; exact handwritten terminal component guards.
+    "{PREFIX}"
+    '{{"forsendelse":'
+    FORSENDELSE = json_value(OBJECT_HEAD, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    '{FORSENDELSE}'
+    check_component('forsendelse', FORSENDELSE)
+    ',"aktoerer":'
+    AKTOERER = json_value(OBJECT_HEAD, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    '{AKTOERER}'
+    check_component('aktoerer', AKTOERER)
+    ',"saksInformasjon":'
+    SAKS = json_value(OBJECT_HEAD, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    '{SAKS}'
+    check_component('saksInformasjon', SAKS)
+    ',"avgjoerelse":'
+    AVGJOERELSE = json_value(OBJECT_HEAD, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    '{AVGJOERELSE}'
+    check_component('avgjoerelse', AVGJOERELSE)
+    ',"dokumenter":'
+    DOKUMENTER = json_value(ARRAY_HEAD, PREFIX=context.prompt, model=context.interpreter.model, output_writer=context.interpreter.output_writer, max_len=context.interpreter.extra_kwargs["max_len"])
+    '{DOKUMENTER}'
+    '}}'
+    check_component('dokumenter', DOKUMENTER)
+    return context.prompt[len(PREFIX):]

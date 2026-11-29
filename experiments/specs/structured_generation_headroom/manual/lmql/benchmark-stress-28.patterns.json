@@ -1,0 +1,14 @@
+{
+  "STRING": "\"([\\]\\ !\\#\\$%\\&'\\(\\)\\*\\+,\\./0123456789:;<=>\\?@ABCDEFGHIJKLMNOPQRSTUVWXYZ\\[\\^_`abcdefghijklmnopqrstuvwxyz\\{\\|\\}\\~\\-]|\\\\[\"\\\\]|\\\\u(007f|00[01][0-9a-f]|00[89a-f][0-9a-f]|0[1-9a-f][0-9a-f]{2}|[1-9a-f][0-9a-f]{3}))*\"",
+  "INTEGER": "-?(0|[1-9][0-9]*)",
+  "UUID": "\"[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(\\\\u000a)?\"",
+  "EMPTY_ARRAY": "\\]?",
+  "ARRAY_TAIL": "\\]|,",
+  "VERDICT": "\"(PASSED|FAILED|INCONCLUSIVE)\"",
+  "CONCLUSION": "\"(SUCCESSFUL|FAILED|ABORTED|TIMED_OUT|INCONCLUSIVE)\"",
+  "SDM_OPTION": "(\"sdm\":)?",
+  "DESCRIPTION_OPTION": "(,\"description\":)?",
+  "METRICS_OPTION": "(,\"metrics\":)?",
+  "LOGS_OPTION": "(,\"persistentLogs\":)?",
+  "CUSTOM_OPTION": "(,\"customData\":)?"
+}

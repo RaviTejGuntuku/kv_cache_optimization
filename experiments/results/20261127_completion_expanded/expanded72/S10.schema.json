@@ -1,0 +1,1 @@
+{"type": "object", "additionalProperties": false, "properties": {"request": {"enum": ["approved", "pending"]}, "review": {"enum": ["approved", "pending"]}, "audit": {"enum": ["approved", "pending"]}}, "dependentRequired": {"request": ["review"], "review": ["audit"], "audit": ["review"]}}

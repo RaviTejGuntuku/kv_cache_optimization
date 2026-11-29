@@ -1,0 +1,76 @@
+{
+  "total": 72,
+  "compiled": 69,
+  "rejected": 3,
+  "unresolved": 0,
+  "native_accepted": 69,
+  "native_failed": [],
+  "compile_seconds_total": 51.081522959982976,
+  "compile_seconds_median": 0.49547954148147255,
+  "max_compile": {
+    "id": "T18",
+    "schema_sha256": "1950a3c3b0945fa13102a96761e31c2ce24baffff6aafe0cfe11f199dd69f63a",
+    "compile_seconds": 8.325970833015162,
+    "exit_code": 0,
+    "raw_bytes": 1576122,
+    "status": "compiled",
+    "artifact_bytes": 1576088,
+    "artifact_sha256": "a5d716baca1ee12b4905fd9f1fe0f3657d7297c31c1d1998bacbb01729649cb1",
+    "native_initial_state": {
+      "status": "need_input",
+      "kind": "VALUE"
+    },
+    "native_accepted": true
+  },
+  "artifact_bytes_total": 14822461,
+  "largest_artifact": {
+    "id": "B-o60309",
+    "schema_sha256": "0533207ba8807f901f0c68ffe22055d819cd2a485f4647cf0bffe7156dfed6af",
+    "compile_seconds": 4.4448737079510465,
+    "exit_code": 0,
+    "raw_bytes": 2676535,
+    "status": "compiled",
+    "artifact_bytes": 2676501,
+    "artifact_sha256": "c1efe85347a6fef56a46d5a5aac771a77c97cf303facff0937665756160a091f",
+    "native_initial_state": {
+      "status": "need_input",
+      "kind": "PRESENCE"
+    },
+    "native_accepted": true
+  },
+  "rejections": [
+    {
+      "id": "T20",
+      "schema_sha256": "a10ef1fbf1b76cdd55ae4ef6ca87eb404a8e9a33d88b0803a0770332847e311e",
+      "compile_seconds": 0.004874542006291449,
+      "exit_code": 1,
+      "raw_bytes": 161,
+      "status": "error",
+      "code": "UNSUPPORTED_COMBINATION",
+      "path": "#/properties/hives",
+      "message": "Unique item domains containing arrays are outside the initial policy"
+    },
+    {
+      "id": "benchmark-stress-31",
+      "schema_sha256": "e1c71fa9f7a2acf5e4d926cb4e0b966751b6583c3653adfd46d58d729b51b797",
+      "compile_seconds": 0.03453912498662248,
+      "exit_code": 1,
+      "raw_bytes": 169,
+      "status": "error",
+      "code": "UNSUPPORTED_COMBINATION",
+      "path": "#/properties/data/items",
+      "message": "oneOf branches lack a proved type, required-tag or closed-key partition"
+    },
+    {
+      "id": "benchmark-stress-40",
+      "schema_sha256": "148102f5ef97b567058c89c0e73b7255f4e4efd6c1a9be4f207157eb28994e6a",
+      "compile_seconds": 0.553807542019058,
+      "exit_code": 1,
+      "raw_bytes": 229,
+      "status": "error",
+      "code": "UNSUPPORTED_COMBINATION",
+      "path": "#/properties/input/oneOf/0/properties/message/properties/image/properties/sbom_info",
+      "message": "oneOf branches lack a proved type, required-tag or closed-key partition"
+    }
+  ]
+}

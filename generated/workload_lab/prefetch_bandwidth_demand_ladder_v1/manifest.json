@@ -1,0 +1,63 @@
+{
+  "arrival_rate_rps": 4.0,
+  "concurrency": 1,
+  "metadata": {
+    "block_counts": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "experiment_role": "inference_integrated_transfer_demand",
+    "note": "Tier source must be established by the runtime setup and verified in Nsight.",
+    "pairing": "preload_then_target",
+    "repetitions": 3
+  },
+  "model": {
+    "dtype_bytes": 2,
+    "head_dim": 128,
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.2",
+    "num_kv_heads": 8,
+    "num_layers": 32
+  },
+  "num_objects": 21,
+  "num_page_accesses": 804,
+  "num_requests": 42,
+  "page_bytes": 2097152,
+  "page_tokens": 16,
+  "page_unit": {
+    "invariant": "1 LMCache chunk == 1 vLLM KV page",
+    "lmcache_chunk_tokens": 16,
+    "vllm_block_tokens": 16
+  },
+  "schema_version": "workload_lab.v1",
+  "seed": 7,
+  "source_mode": "synthetic",
+  "tiers": [
+    {
+      "kv_bytes": 805306368,
+      "kv_fraction": 1.0,
+      "kv_pages": 384,
+      "name": "HBM",
+      "total_bytes": 805306368
+    },
+    {
+      "kv_bytes": 6442450944,
+      "kv_fraction": 1.0,
+      "kv_pages": 3072,
+      "name": "DRAM",
+      "total_bytes": 6442450944
+    },
+    {
+      "kv_bytes": 25769803776,
+      "kv_fraction": 1.0,
+      "kv_pages": 12288,
+      "name": "SSD",
+      "total_bytes": 25769803776
+    }
+  ],
+  "workload_id": "prefetch_bandwidth_demand_ladder_v1"
+}
