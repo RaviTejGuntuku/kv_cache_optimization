@@ -164,3 +164,40 @@ a stored reference passing validation does not prove every value is in the sourc
 5. Report uncovered feature rows explicitly. Before claiming full feature coverage,
    continue acquisition or obtain permission for a separately labeled adapted
    extraction supplement. No fabricated narrative has been added by this audit.
+
+## Provisional60 package (follow-up)
+
+`experiments/specs/feature_extraction60_candidate/` now contains60 provisional
+upstream tasks:40 Benchson create/train,12 mdonigian extraction-style,4
+LlmStructBench2 business-email tasks and4 SOB source-grounded structured-QA
+controls. The QA controls are not mislabeled as document transcription. All60 IDs
+and canonical schema hashes are distinct from old60. The bundle retains exact
+original records, schemas, references, prompts/source inputs, revisions and hashes.
+
+`build.py` chooses by reference-instantiated feature coverage and source-family
+diversity, never measured wins or compiler acceptance. `validate.py` checks original
+input preservation, identity/hash disjointness and independent reference validity.
+Neither establishes source sufficiency or production compiler acceptance. The
+manifest is explicitly PROVISIONAL_NOT_FROZEN; no GPU evaluation was performed.
+
+Follow-up source audit expanded the evidence:
+
+- [SOB text test](https://huggingface.co/datasets/interfaze-ai/sob/tree/c118e38abdef6a8e1beba183405c70b28ff7d5a8): all5000 schemas downloaded/inspected;
+  zero dependentRequired, contains/minContains/maxContains, if, oneOf/anyOf/allOf,
+  pattern, uniqueItems, propertyNames, patternProperties or refs.13 minItems and12
+  maxItems. MIT benchmark, underlying HotpotQA CC-BY-SA-4.0.
+- [LlmStructBench2](https://huggingface.co/datasets/HTW-KI-Werkstatt/LlmStructBench2/tree/888c33f8dd94e0c503399fd478a763c772ca0d6a):8 explicit2020-12 email schemas;
+  patterns but no dependency/conditional/matching-count/uniqueness keywords.
+  CC-BY-4.0. Original email source and ground truth are provided separately.
+- [LlamaIndex ExtractBench](https://huggingface.co/datasets/llamaindex/ExtractBench/tree/cf8568882e56774bc550a58e054d88620176eb27): downloaded all370 environment
+  schemas with no errors,70 distinct canonical schemas. Zero dependentRequired,
+  contains/minContains/maxContains, if, oneOf, allOf, pattern, uniqueItems,
+  propertyNames or patternProperties;263 anyOf and290 ref-containing schemas.
+  Apache-2.0 dataset card. PDF documents were not imported.
+
+The provisional package has real coverage holes, particularly dependencies and
+matching counts. It must not be described as feature-complete. The source audit
+also excluded Benchson o89629 (wifi described enabled, referencefalse) and o20272
+(conflicting bulk-disable instructions). It flags o33426 for underdetermined flags.
+Literal source occurrence is only a review lead; embedded schemas are excluded
+from evidence searches, and boolean/arithmetic/paraphrase inferences need review.
