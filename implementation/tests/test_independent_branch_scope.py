@@ -5,6 +5,7 @@ from pathlib import Path
 import unittest
 from implementation.tests import test_finite as finite
 from implementation.sequential_run import prepare_strict_source
+from implementation.probe_generation import probe
 
 
 class IndependentBranchScope(unittest.TestCase):
@@ -27,10 +28,26 @@ class IndependentBranchScope(unittest.TestCase):
             result=self.compile(rejected)
             self.assertEqual(result['code'],'UNSUPPORTED_COMBINATION',result)
 
-    def test_consequence_cannot_constrain_chosen_controller_presence(self):
+    def test_redundant_controller_assertions_are_preserved_without_search(self):
         for consequence in [{'required':['mode']},
+                            {'properties':{'mode':{'const':'a'}}},
+                            {'properties':{'mode':{'enum':['a','b']}}},
                             {'anyOf':[{'required':['mode']},{'required':['x']}]}]:
             schema=self.group();schema['then']=consequence
+            self.assertEqual(self.compile(schema)['status'],'compiled')
+            case=dict(id='entailed-controller',schema=schema,task='',source='',max_output_bytes=100)
+            for mode in ['a','b']:
+                self.assertTrue(probe(case,{'mode':mode})['accepted_value'])
+        schema=self.group();schema['required']=[];schema['if']['required']=['mode']
+        schema['then']={'required':['mode']}
+        self.assertEqual(self.compile(schema)['status'],'compiled')
+
+    def test_consequence_cannot_invalidate_chosen_controller(self):
+        schema=self.group();schema['then']={'properties':{'mode':{'const':'b'}}}
+        self.assertEqual(self.compile(schema)['code'],'UNSUPPORTED_COMBINATION')
+        for consequence in [{'required':['mode']},
+                            {'anyOf':[{'required':['mode']},{'required':['x']}]}]:
+            schema=self.group();schema['required']=[];schema['then']=consequence
             result=self.compile(schema)
             self.assertEqual(result['code'],'UNSUPPORTED_COMBINATION',result)
             self.assertIn('controller',result['message'])

@@ -2305,7 +2305,24 @@ and lower_controlled_conditional context path xs =
     | Failure_code (Unsatisfiable_schema, _, _) when optional -> ([], None, false)
     | Failure_code (No_instance_within_limits, _, _) when optional -> ([], None, true)
   in
-  let consequence = function
+  let matches predicate value =
+    try
+      ignore (Finite_literal.compile
+          (path ^ "/if/properties/" ^ escape controller) predicate [ value ]);
+      true
+    with Failure_code (Unsatisfiable_schema, _, _) -> false
+  in
+  let absent_matches = not (List.mem controller guard.required) in
+  let choices =
+    (if optional then [ Missing ] else []) @ List.map (fun value -> Known value) values
+    @ (match complement with None -> [] | Some schema -> [ Other_strings schema ])
+  in
+  let matches_choice = function
+    | Missing -> absent_matches
+    | Known value -> matches predicate value
+    | Other_strings _ -> false in
+  let yes_choices, no_choices = List.partition matches_choice choices in
+  let consequence choices = function
     | Some (Schema.Reference _) ->
         unavailable "Recursive conditional consequences pending"
     | None | Some Schema.True -> Some Schema.True
@@ -2327,32 +2344,41 @@ and lower_controlled_conditional context path xs =
               | _ -> branch)
           | _ -> branch
         in
-        if List.mem_assoc controller branch.properties || List.mem controller branch.required
-           || (positive_presence_group branch &&
-               (match presence_alternatives { branch with types = Some (Schema.Single Schema.Object) } with
-                | Some (_, names) -> List.exists (List.mem controller) names | None -> false)) then
+        let all_present = choices <> [] && List.for_all ((<>) Missing) choices in
+        let controller_constraint = List.assoc_opt controller branch.properties in
+        let redundant_property = match controller_constraint with
+          | None -> true
+          | Some assertion when assertion = source || assertion = Schema.True -> true
+          | Some assertion ->
+              check_predicate assertion;
+              choices <> [] && List.for_all (function
+                  | Missing -> true
+                  | Known value -> matches assertion value
+                  | Other_strings _ -> false) choices in
+        if not redundant_property || (List.mem controller branch.required && not all_present) then
           fail Unsupported_combination path
-            "Conditional consequence cannot constrain its controller";
+            "Conditional consequence can invalidate its chosen controller";
+        (* A controller assertion proved true in this arm adds no information.
+           Removing it preserves the original domain rather than rewriting the
+           model's already-selected value. No SAT or witness search is involved. *)
+        let branch = { branch with properties = List.remove_assoc controller branch.properties;
+                                   required = List.filter ((<>) controller) branch.required } in
+        let group_mentions_controller = positive_presence_group branch &&
+            (match presence_alternatives { branch with types = Some (Schema.Single Schema.Object) } with
+             | Some (_, names) -> List.exists (List.mem controller) names | None -> false) in
+        let branch = if group_mentions_controller then (
+            if not all_present then fail Unsupported_combination path
+                "Presence group can constrain its chosen controller";
+            Schema.without [ "anyOf" ] { branch with applicators = [] }) else branch in
         if (branch.applicators <> [] && not (positive_presence_group branch))
            || Option.is_some branch.condition then
           fail Unsupported_combination path
             "Composed conditional consequences are outside the initial policy";
         Some (Schema.Assertions branch)
   in
-  let prepare = Conditional_tree.prepare ~controller ~path ~check_predicate ~leaf:consequence in
-  let yes = prepare xs.consequent and no = prepare xs.alternative in
-  let matches predicate value =
-    try
-      ignore (Finite_literal.compile
-          (path ^ "/if/properties/" ^ escape controller) predicate [ value ]);
-      true
-    with Failure_code (Unsatisfiable_schema, _, _) -> false
-  in
-  let absent_matches = not (List.mem controller guard.required) in
-  let choices =
-    (if optional then [ Missing ] else []) @ List.map (fun value -> Known value) values
-    @ (match complement with None -> [] | Some schema -> [ Other_strings schema ])
-  in
+  let prepare choices = Conditional_tree.prepare ~controller ~path ~check_predicate
+      ~leaf:(consequence choices) in
+  let yes = prepare yes_choices xs.consequent and no = prepare no_choices xs.alternative in
   let branches, _, limited =
     collect_alternatives choices (fun choice ->
         let matched =
@@ -2364,7 +2390,7 @@ and lower_controlled_conditional context path xs =
         let selected = match choice with
           | Missing -> Conditional_tree.select ~path ~matches None (if matched then yes else no)
           | Known value -> Conditional_tree.select ~path ~matches (Some value) (if matched then yes else no)
-          | Other_strings _ -> consequence xs.alternative in
+          | Other_strings _ -> consequence no_choices xs.alternative in
         match selected with
         | None -> None
         | Some consequence ->
