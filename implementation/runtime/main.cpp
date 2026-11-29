@@ -15,6 +15,7 @@
 #include "distinct_matching.hpp"
 #include "fresh_string.hpp"
 #include "string_length_dfa.hpp"
+#include "stream_frontier.hpp"
 using J = nlohmann::ordered_json;
 struct Stop { J response; };
 void error(const std::string& code, const std::string& detail) {
@@ -1138,9 +1139,10 @@ int main(int argc,char** argv) {
     try {
         if(argc!=3) error("INVALID_REQUEST","Usage: schema-runtime ARTIFACT ANSWERS_FILE_OR_--interactive");
         const std::string mode=argv[2];
+        const bool stream=mode=="--interactive-stream" || mode=="--interactive-stream-ready";
         const bool expose_prefix=mode=="--interactive-prefix" || mode=="--interactive-prefix-ready";
-        const bool report_ready=mode=="--interactive-ready" || mode=="--interactive-prefix-ready";
-        const bool interactive=report_ready || expose_prefix || mode=="--interactive";
+        const bool report_ready=mode=="--interactive-ready" || mode=="--interactive-prefix-ready" || mode=="--interactive-stream-ready";
+        const bool interactive=report_ready || expose_prefix || stream || mode=="--interactive";
         J a=load(argv[1],true);
         if((a.at("version")!="value-plan-v31" && a.at("version")!="value-plan-v32" && a.at("version")!="value-plan-v33" && a.at("version")!="value-plan-v34") || a.at("cost_model")!="compact-utf8-json-bytes-v1") error("INVALID_ARTIFACT","Version mismatch");
         auto b=a.at("max_output_bytes");
@@ -1162,11 +1164,58 @@ int main(int argc,char** argv) {
         if((number.at("op")!="number" && number.at("op")!="number_dfa") || number.at("integer")!=false || check_plan(number)!=1)
             error("INVALID_ARTIFACT","Invalid unrestricted numeric constructor");
         Executor ex{answers};ex.procedures=procedures;ex.unconstrained_number=number;ex.interactive=interactive;ex.expose_prefix=expose_prefix;
+        std::unique_ptr<StreamFrontier> stream_frontier;
+        if(stream) stream_frontier=std::make_unique<StreamFrontier>(a);
         if(report_ready) {
             std::cout<<"{\"status\":\"ready\"}"<<std::endl;
             std::string command;
             if(!std::getline(std::cin,command) || J::parse(command)!=J{{"op","start"}})
                 error("INVALID_REQUEST","Expected generation start handshake");
+        }
+        if(stream) {
+            auto& frontier=*stream_frontier;
+            std::cout<<frontier.event().dump()<<'\n'<<std::flush;
+            std::string line;
+            std::vector<std::vector<unsigned char>> vocabulary;
+            auto token_bytes=[](const J& values) {
+                if(!values.is_array()) error("INVALID_REQUEST","Token bytes must be an array");
+                std::vector<unsigned char> bytes;
+                for(const auto& value:values) {
+                    if(!value.is_number_integer() || value.get<int64_t>()<0 || value.get<int64_t>()>255)
+                        error("INVALID_REQUEST","Token byte outside 0..255");
+                    bytes.push_back(static_cast<unsigned char>(value.get<int>()));
+                }
+                return bytes;
+            };
+            while(std::getline(std::cin,line)) {
+                J command=J::parse(line);auto operation=command.at("op").get<std::string>();
+                if(operation=="register_vocabulary") {
+                    vocabulary.clear();
+                    for(const auto& token:command.at("vocabulary")) vocabulary.push_back(token_bytes(token));
+                    std::cout<<J{{"status","stream_vocabulary"},{"size",vocabulary.size()}}.dump()<<'\n'<<std::flush;
+                } else if(operation=="mask") {
+                    J mask=J::array();
+                    if(command.contains("vocabulary")) {
+                        for(const auto& token:command.at("vocabulary")) mask.push_back(frontier.accepts(token_bytes(token)));
+                    } else {
+                        if(vocabulary.empty()) error("INVALID_REQUEST","Register a vocabulary before requesting a mask");
+                        for(const auto& token:vocabulary) mask.push_back(frontier.accepts(token));
+                    }
+                    std::cout<<J{{"status","stream_mask"},{"allowed",mask},{"can_finish",frontier.complete()}}.dump()<<'\n'<<std::flush;
+                } else if(operation=="accept") {
+                    if(!frontier.accept(token_bytes(command.at("bytes"))))
+                        error("MODEL_OUTPUT_INVALID","Token leaves the feasible JSON frontier");
+                    std::cout<<frontier.event().dump()<<'\n'<<std::flush;
+                } else if(operation=="domains") {
+                    std::cout<<J{{"status","stream_domains"},{"domains",frontier.domain_manifest()}}.dump()<<'\n'<<std::flush;
+                } else if(operation=="finish") {
+                    if(!frontier.complete()) error("MODEL_OUTPUT_INCOMPLETE","JSON frontier cannot finish");
+                    auto wire=frontier.finish();
+                    std::cout<<"{\"status\":\"success\",\"value\":"<<wire<<",\"json_text\":"<<J(wire).dump()<<",\"output_bytes\":"<<wire.size()<<"}\n";
+                    return 0;
+                } else error("INVALID_REQUEST","Unknown stream operation");
+            }
+            error("INPUT_ERROR","Stream closed before completion");
         }
         std::string value=ex.run(a.at("plan"),budget,"");
         if(!interactive && ex.used!=answers.size()) error("MODEL_OUTPUT_INVALID","Unused responses");
@@ -1174,5 +1223,6 @@ int main(int argc,char** argv) {
         if(expose_prefix) std::cout<<",\"json_text\":"<<J(value).dump();
         std::cout<<"}\n";
     } catch(const Stop& s) { std::cout<<s.response.dump()<<'\n'; return s.response.at("status")=="need_input"?2:1;
+    } catch(const StreamUnsupported& e) { std::cout<<J{{"status","error"},{"code","STREAM_OPERATOR_UNSUPPORTED"},{"message",e.what()}}.dump()<<'\n'; return 1;
     } catch(const std::exception& e) { std::cout<<J{{"status","error"},{"code","INVALID_ARTIFACT"},{"message",e.what()}}.dump()<<'\n'; return 1; }
 }

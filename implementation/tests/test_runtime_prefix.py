@@ -6,6 +6,8 @@ from pathlib import Path
 import unittest
 from implementation.runtime_session import RuntimeSession
 from implementation.tests.test_finite import COMPILER
+from implementation.tests import test_finite as finite
+from implementation.run_semantic_tasks import exact_json
 
 
 class RuntimePrefixTests(unittest.TestCase):
@@ -65,6 +67,110 @@ class RuntimePrefixTests(unittest.TestCase):
                 runtime.receive();runtime.send(wire);final=runtime.receive()
                 self.assertEqual(final['status'],'error',final)
                 self.assertEqual(final['code'],'MODEL_OUTPUT_INVALID',final)
+
+
+class NativeStreamFrontierTests(unittest.TestCase):
+    setUp = finite.Pipeline.setUp
+    call = finite.Pipeline.call
+    compile = finite.Pipeline.compile
+
+    def stream(self, schema, wire, chunk=1, budget=4096):
+        import subprocess
+        compiled=self.compile(schema,budget)
+        self.assertEqual(compiled['status'],'compiled',compiled)
+        path=self.path/'stream.json';path.write_text(exact_json(compiled['artifact']))
+        process=subprocess.Popen([str(finite.RUNTIME),str(path),'--interactive-stream'],
+            stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+        def receive():
+            line=process.stdout.readline()
+            self.assertTrue(line,process.stderr.read() if process.poll() is not None else '')
+            return json.loads(line)
+        def send(command):
+            process.stdin.write(json.dumps(command)+'\n');process.stdin.flush()
+            return receive()
+        desired=wire.encode();events=[]
+        try:
+            event=receive()
+            self.assertEqual(event['status'],'need_stream_input',event)
+            initial=bytes(event['prefix_bytes'])
+            if desired.startswith(initial) and len(initial)<len(desired):
+                remainder=desired[len(initial):]
+                registered=send({'op':'register_vocabulary','vocabulary':[list(remainder),[],[255]]})
+                self.assertEqual(registered,{'status':'stream_vocabulary','size':3})
+                mask=send({'op':'mask'})
+                self.assertEqual(mask['allowed'],[True,False,False])
+            while True:
+                self.assertEqual(event['status'],'need_stream_input',event)
+                prefix=bytes(event['prefix_bytes']);events.append(event)
+                self.assertTrue(desired.startswith(prefix),(prefix,desired))
+                if len(prefix)==len(desired):
+                    self.assertTrue(event['can_finish'],event)
+                    final=send({'op':'finish'})
+                    self.assertEqual(final['status'],'success',final)
+                    self.assertEqual(final['json_text'],wire)
+                    self.assertEqual(final['value'],json.loads(wire))
+                    break
+                token=desired[len(prefix):len(prefix)+chunk]
+                mask=send({'op':'mask','vocabulary':[list(token),[],[0xff]]})
+                self.assertEqual(mask['status'],'stream_mask')
+                self.assertEqual(mask['allowed'],[True,False,False],(prefix,token,mask))
+                event=send({'op':'accept','bytes':list(token)})
+            process.wait(timeout=5)
+            self.assertEqual(process.returncode,0)
+            return events
+        finally:
+            process.stdin.close()
+            if process.poll() is None:process.terminate();process.wait(timeout=5)
+            process.stdout.close();process.stderr.close()
+
+    def test_finite_overlapping_numeric_prefixes(self):
+        for wire in ('1','10'):
+            self.stream({'enum':[1,10]},wire)
+
+    def test_optional_fields_and_incremental_array(self):
+        schema={'type':'object','additionalProperties':False,
+            'properties':{'a':{'type':'array','minItems':0,'maxItems':3,
+                             'items':{'enum':['x','y']}},'b':{'type':'boolean'}},
+            'required':['a']}
+        for wire in ('{"a":[]}','{"a":["x"]}','{"a":["x","y"],"b":true}'):
+            for chunk in (1,7,1000):self.stream(schema,wire,chunk)
+
+    def test_partial_utf8_and_token_crossing_boundaries(self):
+        schema={'type':'object','properties':{'name':{'type':'string'},'tail':{'const':True}},
+                'required':['name','tail'],'additionalProperties':False}
+        for chunk in (1,2,1000):self.stream(schema,'{"name":"é🦊","tail":true}',chunk)
+
+    def test_required_suffix_reservation(self):
+        schema={'type':'array','items':{'type':'string','minLength':2},'minItems':2,'maxItems':3}
+        self.stream(schema,'["ab","cd"]',budget=11)
+
+    def test_dispatch_and_independent_object_fragments(self):
+        from implementation.tests.test_mvp_constructor_gaps import MvpConstructorGaps
+        schema=MvpConstructorGaps.independent(self)
+        self.stream(schema,'{"a":true,"x":"x","b":true,"y":"long"}',chunk=1000)
+        self.stream(schema,'{"a":false,"b":false}',chunk=1)
+
+    def test_nested_objects_under_tight_budget(self):
+        schema={'type':'object','additionalProperties':False,
+                'properties':{'a':{'type':'object','additionalProperties':False,
+                                   'properties':{'x':{'type':'string','minLength':1}},'required':['x']},
+                              'z':{'const':0}},'required':['a','z']}
+        wire='{"a":{"x":"b"},"z":0}'
+        self.stream(schema,wire,budget=len(wire))
+
+    def test_literal_objects_are_not_mistaken_for_plan_nodes(self):
+        self.stream({'const':{'op':'not-a-plan','min_bytes':2}},'{"min_bytes":2,"op":"not-a-plan"}')
+
+    def test_optional_dependencies_preserve_valid_choices(self):
+        schema={'type':'object','properties':{'a':{'type':'boolean'},'b':{'type':'boolean'}},
+                'additionalProperties':False,'dependentRequired':{'a':['b']}}
+        for wire in ('{}','{"b":true}','{"a":true,"b":false}'):
+            self.stream(schema,wire)
+
+    def test_ambiguous_union_retains_alternatives(self):
+        schema={'anyOf':[{'type':'string','pattern':'^ab$'},
+                         {'type':'string','pattern':'^ac$'}]}
+        self.stream(schema,'"ab"');self.stream(schema,'"ac"')
 
 
 if __name__=='__main__':unittest.main()
