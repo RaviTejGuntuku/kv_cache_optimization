@@ -332,6 +332,8 @@ let rec lower_schema context path schema =
       if List.for_all Option.is_some scalars then
         Plan.make (Plan.Finite (nonempty path (List.map Option.get scalars)))
       else Plan.make (Plan.Literal_choices (nonempty path values)))
+  | Schema.Assertions xs when Option.is_some (Presence_formula.partition xs) ->
+      lower_presence_formula context path xs (Option.get (Presence_formula.partition xs))
   | Schema.Assertions xs when xs.condition <> None
       && (match xs.applicators with
           | [ ((Schema.Any_of | Schema.One_of), branches) ] ->
@@ -1833,6 +1835,56 @@ and lower_tuple context path xs =
   Plan.make
     (Plan.Tuple
        { prefix; tail; length_minimum = minimum; length_maximum = upper })
+
+and lower_presence_formula context path xs (partition : Presence_formula.partition) =
+  let base = Schema.without [ "allOf"; "anyOf"; "oneOf" ] { xs with applicators = [] } in
+  (* A positive implication with disjoint ownership can reuse the component
+     constructor, avoiding a product with an independent parent controller. *)
+  let independent =
+    if xs.condition = None || List.exists (fun (_, disposition) ->
+        disposition = Presence_formula.Forbidden || disposition = Presence_formula.Impossible) partition.cells
+    then None else
+      let required_values = List.filter_map (function
+          | Some value, Presence_formula.Required -> Some value | _ -> None) partition.cells in
+      let absent_required = List.mem (None, Presence_formula.Required) partition.cells in
+      let predicate = Schema.Assertions { Schema.empty with keys = [ "enum" ]; enum = Some required_values;
+          source = obj [ ("enum", `List required_values) ] } in
+      let guard = Schema.Assertions { Schema.empty with keys = [ "properties"; "required" ];
+          properties = [ partition.controller, predicate ];
+          required = (if absent_required then [] else [partition.controller]) } in
+      let consequence = Schema.Assertions { Schema.empty with keys = [ "required" ]; required = [partition.member] } in
+      let component = Schema.Assertions { Schema.empty with keys = [ "if"; "then" ];
+          condition = Some guard; consequent = Some consequence } in
+      let original = Schema.Assertions { Schema.empty with keys = [ "if"; "then"; "else" ];
+          condition = xs.condition; consequent = xs.consequent; alternative = xs.alternative } in
+      let parent = Schema.with_keys [ "allOf" ] (Schema.without [ "if"; "then"; "else" ]
+          { base with condition = None; consequent = None; alternative = None;
+                      applicators = [Schema.All_of, [original; component]] }) in
+      Independent_conditionals.partition parent
+  in
+  match independent with
+  | Some parts -> Plan.make (Plan.Object_merge (List.map (fun (part : Independent_conditionals.component) ->
+      { Plan.owned_keys = part.names; open_keys = part.open_keys;
+        body = lower_schema context path (Normalize.schema part.schema) }) parts))
+  | None ->
+      let branches, _, limited = collect_alternatives partition.cells (fun (choice, disposition) ->
+          if disposition = Presence_formula.Impossible then None else
+          let controller_schema = match choice with None -> Schema.False | Some value -> Schema.literal value in
+          let properties = (partition.controller, controller_schema) :: List.remove_assoc partition.controller base.properties in
+          let properties = if disposition = Presence_formula.Forbidden then
+              (partition.member, Schema.False) :: List.remove_assoc partition.member properties else properties in
+          let required = List.sort_uniq String.compare (base.required
+              @ (if Option.is_some choice then [partition.controller] else [])
+              @ (if disposition = Presence_formula.Required then [partition.member] else [])) in
+          let residual = Schema.Assertions (Schema.with_keys [ "properties"; "required" ]
+              {base with properties; required}) in
+          let predicate = obj [ ("type", `String "object");
+              ("properties", obj [partition.controller, (match choice with None -> `Bool false | Some value -> obj ["const", value])]);
+              ("required", `List (if Option.is_some choice then [`String partition.controller] else [])) ] in
+          Some { Plan.option_value = obj ["schema_json", `String (Json.to_string predicate)];
+                 alternative = lower_schema context path residual }) in
+      if branches = [] then empty_alternatives path limited "No feasible local presence partition";
+      Plan.make (Plan.Union (nonempty path branches))
 
 and lower_presence context path xs (kind, names) =
   if xs.dependent_required <> None || xs.condition <> None || xs.negated <> None

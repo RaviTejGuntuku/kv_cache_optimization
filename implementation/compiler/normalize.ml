@@ -348,6 +348,10 @@ let rec schema = function
           |> static_array_closure fields |> local_closure in
       match Finite_conditional_groups.specialize normalized with
       | Some reduced -> schema reduced
+      | None when Option.is_some (Presence_formula.partition normalized) ->
+          (* Preserve the finite controller and one presence bit for their exact
+             two-state specialization instead of distributing common siblings. *)
+          constant_contains normalized
       | None ->
           match Intersection.conjunction normalized with
           | None -> constant_contains normalized
