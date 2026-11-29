@@ -89,6 +89,32 @@ class StreamGenerationTests(unittest.TestCase):
         self.assertEqual(result['mask_metrics']['steps'],0)
         self.assertEqual(result['calls'][0]['finish_reason'],'runtime_complete')
 
+    def test_interruption_preserves_partial_wire_and_mask_evidence(self):
+        from benchmarking.grammar_headroom.structured_generation_session import StopRequest
+        class Interrupted(ScriptedSession):
+            def forward(self, ids, kind='decode'):
+                if kind=='decode':
+                    raise StopRequest('incomplete','request_deadline')
+                super().forward(ids,kind)
+        vocabulary=[bytes([b]) for b in range(256)]+[b'']
+        session=Interrupted(vocabulary,'"ab"')
+        events=[]
+        with tempfile.TemporaryDirectory() as tmp:
+            source=Path(tmp)/'schema.json';source.write_text(json.dumps(
+                {'type':'string','pattern':'^[ab]{2}$'}))
+            compiled=json.loads(subprocess.check_output([str(COMPILER),str(source),'64']))
+            artifact=Path(tmp)/'artifact.json';artifact.write_text(json.dumps(compiled['artifact']))
+            with self.assertRaisesRegex(StopRequest,'request_deadline'):
+                generate_stream(session,artifact,dict(task='Extract ab',schema={}),vocabulary,
+                                observer=events.append)
+        call=session.calls[0]
+        self.assertEqual(call['finish_reason'],'incomplete')
+        self.assertEqual(bytes.fromhex(call['output_bytes_hex']),b'"a')
+        self.assertEqual(call['sampled_tokens'],1)
+        self.assertEqual(call['mask_metrics']['steps'],1)
+        self.assertIn('removed_mass',call['mask_metrics']['per_step'][0])
+        self.assertEqual(events,['generator_ready','generation_done'])
+
     def test_forced_partial_utf8_uses_exact_fallback(self):
         vocab=[bytes([i]) for i in range(256)]
         self.assertEqual(forced_tokens(b'\xc3',Tokenizer(),vocab,dict(zip(range(256),range(256)))),[195])
