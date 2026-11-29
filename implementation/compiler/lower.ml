@@ -70,6 +70,14 @@ let presence_alternatives (xs : Schema.assertions) =
       else None
   | _ -> None
 
+(* An isolated positive presence disjunction needs one overlapping alternative
+   per member, not an enumeration of all nonempty subsets. Other member fields
+   remain optional in every alternative. *)
+let positive_presence_group (xs : Schema.assertions) =
+  match presence_alternatives { xs with types = Some (Schema.Single Schema.Object) } with
+  | Some (Schema.Any_of, names) when List.for_all (function [ _ ] -> true | _ -> false) names -> true
+  | _ -> false
+
 let bounds lower upper : Plan.bounds =
   { lower; upper = (if upper = max_int then None else Some upper) }
 
@@ -2204,7 +2212,8 @@ and lower_controlled_conditional context path xs =
         if List.mem_assoc controller branch.properties then
           fail Unsupported_combination path
             "Conditional consequence cannot rewrite its controller";
-        if branch.applicators <> [] || Option.is_some branch.condition then
+        if (branch.applicators <> [] && not (positive_presence_group branch))
+           || Option.is_some branch.condition then
           fail Unsupported_combination path
             "Composed conditional consequences are outside the initial policy";
         Some (Schema.Assertions branch)
@@ -2270,7 +2279,21 @@ and lower_controlled_conditional context path xs =
                                                             Schema.source consequence ]) ] })
                     | other -> other)
                     (Intersection.deterministic common consequence)
-              | _ -> Intersection.deterministic residual consequence in
+              | _ -> (match consequence with
+                  | Schema.Assertions fields when positive_presence_group fields ->
+                      if base.applicators <> [] then
+                        fail Unsupported_combination path "Interacting presence groups are outside policy";
+                      let common = Schema.Assertions (Schema.without [ "anyOf" ]
+                          { fields with applicators = [] }) in
+                      Option.map (function
+                        | Schema.Assertions merged -> Schema.Assertions
+                            (Schema.with_keys [ "anyOf" ]
+                               { merged with applicators = fields.applicators;
+                                 source = obj [ ("allOf", `List [ Schema.source residual;
+                                                                Schema.source consequence ]) ] })
+                        | other -> other)
+                        (Intersection.deterministic residual common)
+                  | _ -> Intersection.deterministic residual consequence) in
             let residual =
               match intersection with
               | Some schema -> Normalize.schema schema
