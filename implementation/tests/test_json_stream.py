@@ -59,6 +59,8 @@ class JsonStreamTests(unittest.TestCase):
         fresh=JsonStream(Tokenizer(),dict(task='Extract x',schema=schema))
         self.assertTrue(fresh.schema_appended)
         self.assertIn('JSON Schema:',fresh.messages[0]['content'])
+        boolean=JsonStream(Tokenizer(),dict(task='Extract whether true or false',schema=True))
+        self.assertTrue(boolean.schema_appended)
 
     def test_sampled_tokenization_is_not_reencoded(self):
         class Shards(Tokenizer):

@@ -21,7 +21,8 @@ class JsonStream:
         schema_value=json.loads(schema_text)
         spellings=(schema_text,json.dumps(schema_value,ensure_ascii=False,indent=2),
                    json.dumps(schema_value),json.dumps(schema_value,ensure_ascii=False))
-        self.schema_appended=not any(text in content for text in spellings)
+        self.schema_appended=not (isinstance(case['schema'],dict) and
+                                  any(text in content for text in spellings))
         if self.schema_appended:
             content += '\nJSON Schema:\n' + schema_text
         self.messages = [dict(role='user', content=content)]

@@ -206,3 +206,17 @@ fresh baseline measurements later, not borrowed scores. Full metrics retained.
 - Compiler scope fix236e2c273:34 tests pass, including original8 production
   compilation yielding six accepts and explicit M-eval-287/T20 rejections.
   Current-code six-case artifact roundtrip verification remains in progress.
+
+## Pilot trace and prompt checks — 2026-11-29
+
+- 4c9692111: stream checkpoints every128 sampled tokens and at call end preserve
+  detached token/mask snapshots and exact partial bytes. Checkpoint overhead is
+  recorded.11 stream/scheduling tests pass; no hidden retries.
+- 625576df0: avoid adding an identical schema when upstream task text already
+  contains it; source text is retained verbatim. This affects9/12 selected pilot
+  tasks.13 prompt/stream tests pass. Boolean-schema words in prose do not count
+  as embedded schema documents. No semantic accuracy claim before model testing.
+- Qwen vocabulary has all256 byte fallbacks. Nonempty content tokens consume at
+  least one byte, so a byte-feasible suffix is representable. This does NOT imply
+  completion within an arbitrary smaller context/token/time budget; such outcomes
+  remain explicit operational failures. Native mask cost profiling is ongoing.
