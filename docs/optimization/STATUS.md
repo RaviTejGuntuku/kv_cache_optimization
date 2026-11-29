@@ -176,3 +176,19 @@ fresh baseline measurements later, not borrowed scores. Full metrics retained.
   further serialization work is required before rerunning its expensive export.
 - No GPU session launched. Gates remain2/7; semantic validity remains the historical
   result until model experiments run.
+
+## User corrections and priorities — 2026-11-29
+
+- M-eval-287 and T20 must be rejected by general algorithmic support rules; six
+  other original rejection cases remain acceptance targets. Independently
+  constructible decision trees allow nesting but exclude controller/presence
+  coupling and overlapping/exclusion/property-count-coupled presence groups.
+- SGLang migration and requested Strata kernel investigation are secondary to
+  feature support, semantic validity on old60, and the new feature-focused workload.
+  Current serving is direct Transformers, not SGLang. An old limited SGLang hook
+  exists; it is not the current stream integration. No migration claim is made.
+- Native stream audit of previously prepared old60 artifacts:33 accepted,19 setup
+  failures,8 unavailable artifacts. Failures exposed a string-domain preload bug:
+  whole-document byte allowance was used instead of local completion byte allowance.
+  Fix and separate-cohort rerun in progress; these are implementation errors, not
+  intended schema rejections. Raw audit retained.

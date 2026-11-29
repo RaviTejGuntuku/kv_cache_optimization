@@ -27,6 +27,16 @@ entire scope across turns; finishing a convenient slice is not completion.
 6. Deliver reproducible results, website, source commits, measurements and an honest
    comparison against optimized baselines. No publication/superiority guarantee.
 
+## Priority clarification: serving migration
+
+User clarification, 2026-11-29: SGLang migration (including the requested Strata
+kernel investigation) is SECONDARY. First restore the support rule in SUPPORT.md,
+improve semantic validity on the existing workload through measured interface/prompt
+experiments, and finalize a new workload exercising the supported JSON features.
+Do not block these on the serving migration. Retain the current Transformers path
+for initial semantic pilots. SGLang/Strata work remains requested follow-up; do not
+claim it is implemented or that HiCache kernel flags prove the exact Strata path.
+
 ## Autonomy and reporting
 
 Make routine implementation, debugging and experimental decisions autonomously.
