@@ -113,3 +113,7 @@ Source audit update:29 tasks/336 leaf facts have reviewed rubrics. Two source-de
 candidates were replaced with unchanged upstream tasks, preserving60 and recording
 provenance in source_replacements.json. See READINESS.md;31 rubrics remain, and the
 whole suite is still provisional. Current compiler acceptance remains53/60.
+
+Business-email source review: invoice000 replaced by unchanged shift_swap000 due
+to contradictory/underspecified overdue chronology; see source_dispositions.json.
+Current source review33/60 (398leaf facts);27remain. The full suite is not frozen.

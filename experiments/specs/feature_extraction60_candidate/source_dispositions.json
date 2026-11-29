@@ -4,21 +4,48 @@
   "dispositions": [
     {
       "id": "benchson_train-o33426",
-      "status": "do_not_freeze_pending_source_resolution_or_replacement",
+      "status": "replaced_before_freeze",
       "reason": "Reference asserts specific disabled flags not explicitly grounded by the source's vague some other features wording.",
-      "paths": ["/discovery_modules/ipmi", "/ifXmcbc"],
-      "reference_values": [false, false],
+      "paths": [
+        "/discovery_modules/ipmi",
+        "/ifXmcbc"
+      ],
+      "reference_values": [
+        false,
+        false
+      ],
       "source_quote": "they are disabled for BGP peers, services, and some other features",
-      "action": "Do not use reference defaults as evidence. Review full upstream instructions or replace this candidate with another original source-grounded task; no post-result relabeling."
+      "action": "Do not use reference defaults as evidence. Review full upstream instructions or replace this candidate with another original source-grounded task; no post-result relabeling.",
+      "replacement_id": "benchson_train-o39256"
     },
     {
       "id": "sob_text-000bbd8bb3a616bd2cf563263b428a42fee526881d28af89d0e711b6839a42f9",
-      "status": "do_not_freeze_pending_source_resolution_or_replacement",
+      "status": "replaced_before_freeze",
       "reason": "Reference assigns2016 as run_end_year to appearances the source describes as continuing to present. Neither schema nor prompt explicitly defines clipping run_end_year to the question period. Reference also starts LastLeg at2012 outside2014–2016, making implicit clipping convention ambiguous.",
-      "paths": ["/comedian_appearances_in_period/0/run_end_year", "/comedian_appearances_in_period/2/run_end_year", "/comedian_appearances_in_period/3/run_end_year"],
-      "reference_values": [2016, 2016, 2016],
+      "paths": [
+        "/comedian_appearances_in_period/0/run_end_year",
+        "/comedian_appearances_in_period/2/run_end_year",
+        "/comedian_appearances_in_period/3/run_end_year"
+      ],
+      "reference_values": [
+        2016,
+        2016,
+        2016
+      ],
       "source_quote": "\"The Last Leg\" (2012–present), \"Fighting Talk\" (2014–2016), \"Insert Name Here\" (2016–present), \"Have I Got News for You\" (2014–present)",
-      "action": "Question's answer FightingTalk is supported, but full required reference structure is ambiguous. Do not silently impose a clipping rule or score2016 as a known show end date. Replace before final freeze unless original upstream clarification resolves it."
+      "action": "Question's answer FightingTalk is supported, but full required reference structure is ambiguous. Do not silently impose a clipping rule or score2016 as a known show end date. Replace before final freeze unless original upstream clarification resolves it.",
+      "replacement_id": "sob_text-002ce8263af89c11341713efcfe20dccb3b7cf42b237b6f9d4fd1921f61ad88d"
+    },
+    {
+      "id": "llmstructbench2-invoice_payment_request-000-long-clean",
+      "status": "replaced_before_freeze",
+      "reason": "Source says first addedfee alreadydue (20.07.2026) while secondreference due05.07.2026 isOverdue=false. Schema requires overdue relative to base_date, but input supplies no base_date. Cannot certify reference chronology.",
+      "paths": [
+        "/invoices/1/isOverdue"
+      ],
+      "source_quote": "One item is now overdue and has an added fee already due, while the second remains open with its original due date.",
+      "action": "Use original shift_swap000-long-clean; retain original invoice record, do not invent clock/date or change reference.",
+      "replacement_id": "llmstructbench2-shift_swap-000-long-clean"
     }
   ]
 }

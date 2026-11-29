@@ -8,9 +8,9 @@
 | Independent original-schema reference validation |60/60| Exact decimal multiples; format annotations are not asserted |
 | Production-profile compiler accepted |53/60| Compilation only; not tokenizer linking or end-to-end generation |
 | Compiler rejected |7/60| All retained and reported below, no task replacement to conceal rejects |
-| Reviewed per-field source rubrics |29/60|336 leaf facts;27 compile,2 have separately recorded compiler rejections |
+| Reviewed per-field source rubrics |33/60|398 leaf facts;31 compile,2 have separately recorded compiler rejections |
 | Original-schema separating mutation checks |20|11 schema-invalid +9 schema-valid but factually wrong instances |
-| Full60 ready/frozen |No|31 source rubrics remain; production preparation/linking also remains |
+| Full60 ready/frozen |No|27 source rubrics remain; production preparation/linking also remains |
 
 ## Fixed compiler evidence
 
@@ -90,7 +90,7 @@ baseline emitted these documents. No upstream schema/input/reference was changed
 
 ## Remaining blockers, precisely
 
-1.31 per-field source rubrics are unreviewed. Source-defective o33426 and SOB000bbd8 were replaced before freezing; originals are retained for audit.
+1.27 per-field source rubrics are unreviewed. Source-defective o33426 and SOB000bbd8 were replaced before freezing; originals are retained for audit.
 2.7 original schemas reject; distinguish deliberate shape exclusions from missing
   constructors before deciding task eligibility. No replacements based on wins.
 3.53 compilation successes still need artifact preparation/tokenizer linking and
@@ -162,3 +162,24 @@ current total remains53accepted/7rejected. compiler_acceptance.json retains2
 superseded observations, and the raw archive retains62 outputs. Current summed
 compile time27.985s combines58 original observations plus2 source-replacement
 observations; it is not a newly repeated60-task timing sweep.
+
+## Source review batch5: business emails
+
+All4 current business-email tasks now have reviewed rubrics. The invoice000 task
+was replaced with unchanged shift_swap000-long-clean: invoice source calls a fee
+due20July already due while the reference marks another invoice due5July not
+overdue, without supplying the base_date required by the schema annotation. No
+clock or chronology was invented to reconcile it. The removed record is retained.
+
+Totals33tasks/398leaf facts;31 source-reviewed tasks compile and2 reject.27 source
+rubrics remain (all Benchson candidates). Full corpus still53accepted/7rejected.
+Shift replacement compiled using the same snapshot; raw archive now holds63
+outputs, including3 superseded source cases. Times in compiler_acceptance.json
+combine57 original observations and3 replacement observations, not a new sweep.
+
+Recipient surnames inferred only from email local-parts are not mandatory semantic
+answers: explicit greeting first names are accepted. Unknown named recipients may
+be null; an explicitly addressed team is also source-faithful. Visitor escort name
+is resolved from first-person statement plus signature, and request decisionStatus
+is unknown because no decision is supplied. These are recorded per-field rather
+than blindly accepting the reference as evidence.

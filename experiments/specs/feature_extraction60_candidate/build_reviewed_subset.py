@@ -80,6 +80,16 @@ for key,claims in EVIDENCE.items():
    notes=['Combine Mall1700000 sqft with Commons1300000 sqft:1700000>1300000. Winner is CrossgatesMall. Source quotation here supplies the comparison operand; the other is quoted under shopping_destinations.']
   if task['suite']=='sob_text' and pointer.endswith(('/profession','/event_type')):
    comparison='meaning_preserving_text';notes.append('Accept faithful paraphrases of source profession/event, not only the literal reference wording.')
+  alternatives=[]
+  if key=='permissions_change-000-long-clean' and pointer=='/recipientName':
+   alternatives=['Sophie','Sophie Martin'];notes.append('Greeting explicitly supplies Sophie; surname is only inferred from email local-part. Do not require that inference for semantic success.')
+  if key=='borrowed_item_reminder-000-long-clean' and pointer=='/sentTo/recipientName':
+   alternatives=['Amina','Amina Diallo'];notes.append('Greeting supplies Amina; email local-part supplies plausible surname. Accept first-name-only rather than demanding an unstated full-name inference.')
+  if key=='shift_swap-000-long-clean' and pointer=='/recipientName':
+   alternatives=[None,'Staffing team'];notes.append('No individual recipient is named; null or the explicitly addressed team are source-faithful. Do not invent a person.')
+  if key=='visitor_access_notification-000-long-clean' and pointer=='/visit/details/access/escort/name':
+   notes.append('Resolve first-person escort statement to sender AishaKhan, named in signature and sender rubric.')
+  if value is None:notes.append('Null records absence of a known value after reviewing the complete source, not a positive factual assertion inferred from the reference.')
   if pointer.endswith(('/timestamp','/qso_datetime','/session_date')):
    comparison='same_timestamp_instant';notes.append('Permit equivalent timezone/zero-second notation; do not invent an absent timezone.')
   if key=='o44298' and pointer=='/volume':notes=['75 percent normalizes to0.75; schema default1 is not source evidence.']
@@ -93,6 +103,8 @@ for key,claims in EVIDENCE.items():
   if key=='eval-291':
    required=pointer in ['/cheese_matrix_id','/aging_environment/humidity_pct','/aging_environment/temperature_c','/rind_treatment','/aging_days','/wash_solution/brine_salinity_pct']
   fields.append({'path':pointer,'expected':value,'source_quote':quote,'comparison':comparison,
+                 'source_evidence_kind':'absence_review' if value is None else 'source_statement_or_explained_inference',
+                 'allowed_semantic_values':alternatives,
                  'required_for_request_success':required,'notes':notes})
  reviewed.append({'id':task['id'],'input_sha256':task['input_sha256'],'schema_sha256':task['schema_sha256'],
   'status':'source_rubric_reviewed_v1','fields':fields,

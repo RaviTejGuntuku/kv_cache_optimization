@@ -2138,6 +2138,1384 @@
       "semantic_rubric_status": "not_frozen",
       "prior_exposure": "New ID and schema relative to old60; no claim of model-training holdout",
       "selection_reason": "Fixed source quota; greedy activated-feature coverage, source-family diversity, feature breadth, stable ID. No measured outcomes, latency or compiler acceptance input."
+    },
+    {
+      "id": "llmstructbench2-invoice_payment_request-000-long-clean",
+      "upstream_id": "invoice_payment_request-000-long-clean",
+      "suite": "llmstructbench2",
+      "status": "PROVISIONAL_NOT_FOR_EVALUATION",
+      "input_text": "To: ap@aureliaproperty.com\nFrom: emma.clarke@northspanfacilities.com\nSubject: Payment reminder - NSF-2606-184 and related balance\n\nHello AP team,\n\nI hope you’re well. I’m writing regarding two open invoices for Aurelia Property Holdings and would appreciate your arranging payment in line with the details below. One item is now overdue and has an added fee already due, while the second remains open with its original due date.\n\nInvoice NSF-2606-184 | PO PO-78431 | issued 04.05.2026 | due 17.06.2026 | status unpaid | outstanding EUR 1662 | overdue\nDescription                                 Qty   Unit      Line total\nHVAC maintenance - June service visit       2     EUR 420   EUR 840\nReplacement air filters                     8     EUR 32.5  EUR 260\nEmergency call-out labor                    1     EUR 285   EUR 285\nNet EUR 1385 | VAT 20% EUR 277 | Gross EUR 1662\nA late fee applies on this invoice: EUR 48.5, payable on 20.07.2026.\n\nInvoice NSF-2606-201 | issued 13.06.2026 | due 05.07.2026 | status unpaid | outstanding EUR 828\nDescription                                 Qty   Unit      Line total\nElectrical inspection of common areas       1     EUR 690   EUR 690\nNet EUR 690 | VAT 20% EUR 138 | Gross EUR 828\n\nPlease pay by bank transfer to the account below:\nAccount holder: NorthSpan Facilities Group\nBank: Barclays\nIBAN: GB12BARC20201544321098\nBIC: BARCGB22\n\nIf helpful, you can remit the two invoices separately: EUR 1662 for NSF-2606-184 and EUR 828 for NSF-2606-201. Please send remittance advice once processed so we can update our side.\n\nBest regards,\nEmma Clarke\nAccounts Receivable\nNorthSpan Facilities Group",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "invoice_payment_request",
+        "description": "Schema defining a vendor-to-customer invoice/payment email scenario, including one or multiple invoices and explicit payment details.",
+        "type": "object",
+        "properties": {
+          "vendor": {
+            "type": "object",
+            "description": "Vendor/supplier sending the invoice email.",
+            "properties": {
+              "vendorName": {
+                "type": "string",
+                "description": "Vendor company name."
+              },
+              "vendorEmail": {
+                "type": "string",
+                "description": "Vendor sender email address.",
+                "format": "email"
+              }
+            },
+            "required": [
+              "vendorName",
+              "vendorEmail"
+            ],
+            "additionalProperties": false
+          },
+          "customer": {
+            "type": "object",
+            "description": "Customer/recipient information.",
+            "properties": {
+              "customerCompany": {
+                "type": "string",
+                "description": "Customer company name (must be used verbatim in email)."
+              },
+              "recipientName": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Recipient contact name, or null if addressed to a department mailbox."
+              },
+              "recipientEmail": {
+                "type": "string",
+                "description": "Recipient email address.",
+                "format": "email"
+              }
+            },
+            "required": [
+              "customerCompany",
+              "recipientName",
+              "recipientEmail"
+            ],
+            "additionalProperties": false
+          },
+          "paymentDetails": {
+            "type": "object",
+            "description": "Payment instructions included in the email (bank transfer, portal, or both).",
+            "properties": {
+              "paymentMethod": {
+                "type": "string",
+                "description": "Which payment channel(s) are provided.",
+                "enum": [
+                  "bank_transfer",
+                  "payment_portal",
+                  "both"
+                ]
+              },
+              "bankDetails": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "description": "Bank details if provided; otherwise null.",
+                "properties": {
+                  "accountHolder": {
+                    "type": "string",
+                    "description": "Account holder name."
+                  },
+                  "bankName": {
+                    "type": "string",
+                    "description": "Bank name."
+                  },
+                  "iban": {
+                    "type": "string",
+                    "description": "IBAN."
+                  },
+                  "bic": {
+                    "type": "string",
+                    "description": "BIC/SWIFT."
+                  }
+                },
+                "required": [
+                  "accountHolder",
+                  "bankName",
+                  "iban",
+                  "bic"
+                ],
+                "additionalProperties": false
+              },
+              "paymentPortalUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Payment portal URL if provided; otherwise null."
+              }
+            },
+            "required": [
+              "paymentMethod",
+              "bankDetails",
+              "paymentPortalUrl"
+            ],
+            "additionalProperties": false
+          },
+          "invoices": {
+            "type": "array",
+            "description": "One or multiple invoices referenced by the email.",
+            "items": {
+              "type": "object",
+              "description": "A single invoice including dates, line items, VAT treatment, totals, overdue status, and optional late fee.",
+              "properties": {
+                "invoiceNumber": {
+                  "type": "string",
+                  "description": "Invoice identifier."
+                },
+                "poNumber": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Purchase Order number if present; otherwise null."
+                },
+                "invoiceDate": {
+                  "type": "string",
+                  "description": "Invoice issue date (DD.MM.YYYY).",
+                  "pattern": "^[0-9]{2}\\.[0-9]{2}\\.[0-9]{4}$"
+                },
+                "dueDate": {
+                  "type": "string",
+                  "description": "Invoice due date (DD.MM.YYYY).",
+                  "pattern": "^[0-9]{2}\\.[0-9]{2}\\.[0-9]{4}$"
+                },
+                "currency": {
+                  "type": "string",
+                  "description": "Currency code (EUR, USD, GBP, ...)."
+                },
+                "lineItems": {
+                  "type": "array",
+                  "description": "Invoice line items (net).",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "description": {
+                        "type": "string",
+                        "description": "Line item description."
+                      },
+                      "quantity": {
+                        "type": "integer",
+                        "description": "Quantity.",
+                        "minimum": 1
+                      },
+                      "unitPrice": {
+                        "type": "number",
+                        "description": "Unit price (net).",
+                        "minimum": 0
+                      },
+                      "lineTotal": {
+                        "type": "number",
+                        "description": "Line total (quantity * unitPrice), net.",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "description",
+                      "quantity",
+                      "unitPrice",
+                      "lineTotal"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1
+                },
+                "netAmount": {
+                  "type": "number",
+                  "description": "Net amount before VAT/tax.",
+                  "minimum": 0
+                },
+                "vatTreatment": {
+                  "type": "string",
+                  "description": "VAT treatment for this invoice.",
+                  "enum": [
+                    "standard",
+                    "zero_rated",
+                    "not_applicable"
+                  ]
+                },
+                "vatRate": {
+                  "type": "number",
+                  "description": "VAT rate percentage (e.g., 19).",
+                  "minimum": 0
+                },
+                "vatAmount": {
+                  "type": "number",
+                  "description": "VAT amount.",
+                  "minimum": 0
+                },
+                "grossAmount": {
+                  "type": "number",
+                  "description": "Gross amount (net + VAT).",
+                  "minimum": 0
+                },
+                "paymentStatus": {
+                  "type": "string",
+                  "description": "Payment status for this invoice.",
+                  "enum": [
+                    "unpaid",
+                    "partially_paid",
+                    "paid"
+                  ]
+                },
+                "amountOutstanding": {
+                  "type": "number",
+                  "description": "Outstanding amount (gross terms).",
+                  "minimum": 0
+                },
+                "isOverdue": {
+                  "type": "boolean",
+                  "description": "Whether the invoice is overdue relative to base_date."
+                },
+                "lateFeeApplies": {
+                  "type": "boolean",
+                  "description": "Whether a late fee applies."
+                },
+                "lateFeeAmount": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Late fee amount if applicable; otherwise null.",
+                  "minimum": 0
+                },
+                "lateFeeDueDate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Late fee due date (DD.MM.YYYY) if applicable; otherwise null.",
+                  "pattern": "^[0-9]{2}\\.[0-9]{2}\\.[0-9]{4}$"
+                }
+              },
+              "required": [
+                "invoiceNumber",
+                "poNumber",
+                "invoiceDate",
+                "dueDate",
+                "currency",
+                "lineItems",
+                "netAmount",
+                "vatTreatment",
+                "vatRate",
+                "vatAmount",
+                "grossAmount",
+                "paymentStatus",
+                "amountOutstanding",
+                "isOverdue",
+                "lateFeeApplies",
+                "lateFeeAmount",
+                "lateFeeDueDate"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "vendor",
+          "customer",
+          "paymentDetails",
+          "invoices"
+        ],
+        "additionalProperties": false
+      },
+      "reference": {
+        "vendor": {
+          "vendorName": "NorthSpan Facilities Group",
+          "vendorEmail": "emma.clarke@northspanfacilities.com"
+        },
+        "customer": {
+          "customerCompany": "Aurelia Property Holdings",
+          "recipientName": null,
+          "recipientEmail": "ap@aureliaproperty.com"
+        },
+        "paymentDetails": {
+          "paymentMethod": "bank_transfer",
+          "bankDetails": {
+            "accountHolder": "NorthSpan Facilities Group",
+            "bankName": "Barclays",
+            "iban": "GB12BARC20201544321098",
+            "bic": "BARCGB22"
+          },
+          "paymentPortalUrl": null
+        },
+        "invoices": [
+          {
+            "invoiceNumber": "NSF-2606-184",
+            "poNumber": "PO-78431",
+            "invoiceDate": "04.05.2026",
+            "dueDate": "17.06.2026",
+            "currency": "EUR",
+            "lineItems": [
+              {
+                "description": "HVAC maintenance - June service visit",
+                "quantity": 2,
+                "unitPrice": 420,
+                "lineTotal": 840
+              },
+              {
+                "description": "Replacement air filters",
+                "quantity": 8,
+                "unitPrice": 32.5,
+                "lineTotal": 260
+              },
+              {
+                "description": "Emergency call-out labor",
+                "quantity": 1,
+                "unitPrice": 285,
+                "lineTotal": 285
+              }
+            ],
+            "netAmount": 1385,
+            "vatTreatment": "standard",
+            "vatRate": 20,
+            "vatAmount": 277,
+            "grossAmount": 1662,
+            "paymentStatus": "unpaid",
+            "amountOutstanding": 1662,
+            "isOverdue": true,
+            "lateFeeApplies": true,
+            "lateFeeAmount": 48.5,
+            "lateFeeDueDate": "20.07.2026"
+          },
+          {
+            "invoiceNumber": "NSF-2606-201",
+            "poNumber": null,
+            "invoiceDate": "13.06.2026",
+            "dueDate": "05.07.2026",
+            "currency": "EUR",
+            "lineItems": [
+              {
+                "description": "Electrical inspection of common areas",
+                "quantity": 1,
+                "unitPrice": 690,
+                "lineTotal": 690
+              }
+            ],
+            "netAmount": 690,
+            "vatTreatment": "standard",
+            "vatRate": 20,
+            "vatAmount": 138,
+            "grossAmount": 828,
+            "paymentStatus": "unpaid",
+            "amountOutstanding": 828,
+            "isOverdue": false,
+            "lateFeeApplies": false,
+            "lateFeeAmount": null,
+            "lateFeeDueDate": null
+          }
+        ]
+      },
+      "upstream_record": {
+        "id": "invoice_payment_request-000-long-clean",
+        "object_id": "invoice_payment_request-000",
+        "scenario": "invoice_payment_request",
+        "length_tier": "long",
+        "formatting": "clean",
+        "email_text": "To: ap@aureliaproperty.com\nFrom: emma.clarke@northspanfacilities.com\nSubject: Payment reminder - NSF-2606-184 and related balance\n\nHello AP team,\n\nI hope you’re well. I’m writing regarding two open invoices for Aurelia Property Holdings and would appreciate your arranging payment in line with the details below. One item is now overdue and has an added fee already due, while the second remains open with its original due date.\n\nInvoice NSF-2606-184 | PO PO-78431 | issued 04.05.2026 | due 17.06.2026 | status unpaid | outstanding EUR 1662 | overdue\nDescription                                 Qty   Unit      Line total\nHVAC maintenance - June service visit       2     EUR 420   EUR 840\nReplacement air filters                     8     EUR 32.5  EUR 260\nEmergency call-out labor                    1     EUR 285   EUR 285\nNet EUR 1385 | VAT 20% EUR 277 | Gross EUR 1662\nA late fee applies on this invoice: EUR 48.5, payable on 20.07.2026.\n\nInvoice NSF-2606-201 | issued 13.06.2026 | due 05.07.2026 | status unpaid | outstanding EUR 828\nDescription                                 Qty   Unit      Line total\nElectrical inspection of common areas       1     EUR 690   EUR 690\nNet EUR 690 | VAT 20% EUR 138 | Gross EUR 828\n\nPlease pay by bank transfer to the account below:\nAccount holder: NorthSpan Facilities Group\nBank: Barclays\nIBAN: GB12BARC20201544321098\nBIC: BARCGB22\n\nIf helpful, you can remit the two invoices separately: EUR 1662 for NSF-2606-184 and EUR 828 for NSF-2606-201. Please send remittance advice once processed so we can update our side.\n\nBest regards,\nEmma Clarke\nAccounts Receivable\nNorthSpan Facilities Group",
+        "ground_truth": "{\"vendor\": {\"vendorName\": \"NorthSpan Facilities Group\", \"vendorEmail\": \"emma.clarke@northspanfacilities.com\"}, \"customer\": {\"customerCompany\": \"Aurelia Property Holdings\", \"recipientName\": null, \"recipientEmail\": \"ap@aureliaproperty.com\"}, \"paymentDetails\": {\"paymentMethod\": \"bank_transfer\", \"bankDetails\": {\"accountHolder\": \"NorthSpan Facilities Group\", \"bankName\": \"Barclays\", \"iban\": \"GB12BARC20201544321098\", \"bic\": \"BARCGB22\"}, \"paymentPortalUrl\": null}, \"invoices\": [{\"invoiceNumber\": \"NSF-2606-184\", \"poNumber\": \"PO-78431\", \"invoiceDate\": \"04.05.2026\", \"dueDate\": \"17.06.2026\", \"currency\": \"EUR\", \"lineItems\": [{\"description\": \"HVAC maintenance - June service visit\", \"quantity\": 2, \"unitPrice\": 420, \"lineTotal\": 840}, {\"description\": \"Replacement air filters\", \"quantity\": 8, \"unitPrice\": 32.5, \"lineTotal\": 260}, {\"description\": \"Emergency call-out labor\", \"quantity\": 1, \"unitPrice\": 285, \"lineTotal\": 285}], \"netAmount\": 1385, \"vatTreatment\": \"standard\", \"vatRate\": 20, \"vatAmount\": 277, \"grossAmount\": 1662, \"paymentStatus\": \"unpaid\", \"amountOutstanding\": 1662, \"isOverdue\": true, \"lateFeeApplies\": true, \"lateFeeAmount\": 48.5, \"lateFeeDueDate\": \"20.07.2026\"}, {\"invoiceNumber\": \"NSF-2606-201\", \"poNumber\": null, \"invoiceDate\": \"13.06.2026\", \"dueDate\": \"05.07.2026\", \"currency\": \"EUR\", \"lineItems\": [{\"description\": \"Electrical inspection of common areas\", \"quantity\": 1, \"unitPrice\": 690, \"lineTotal\": 690}], \"netAmount\": 690, \"vatTreatment\": \"standard\", \"vatRate\": 20, \"vatAmount\": 138, \"grossAmount\": 828, \"paymentStatus\": \"unpaid\", \"amountOutstanding\": 828, \"isOverdue\": false, \"lateFeeApplies\": false, \"lateFeeAmount\": null, \"lateFeeDueDate\": null}]}"
+      },
+      "original_record_line": null,
+      "provenance": {
+        "dataset": "HTW-KI-Werkstatt/LlmStructBench2",
+        "revision": "888c33f8dd94e0c503399fd478a763c772ca0d6a",
+        "file": "data/invoice_payment_request.jsonl",
+        "url": "https://huggingface.co/datasets/HTW-KI-Werkstatt/LlmStructBench2/resolve/888c33f8dd94e0c503399fd478a763c772ca0d6a/data/invoice_payment_request.jsonl",
+        "file_sha256": "79cdcda50245f886758d783b5c8e1c309c966f26f7f557c69d7ad7771fe232ed",
+        "schema_source": {
+          "dataset": "HTW-KI-Werkstatt/LlmStructBench2",
+          "revision": "888c33f8dd94e0c503399fd478a763c772ca0d6a",
+          "file": "schemas.jsonl",
+          "url": "https://huggingface.co/datasets/HTW-KI-Werkstatt/LlmStructBench2/resolve/888c33f8dd94e0c503399fd478a763c772ca0d6a/schemas.jsonl",
+          "file_sha256": "ddeb0d4b1706ee5b0279a5e36787665b9b312c29f20c6ced7fcebb3338fbeee1"
+        },
+        "license": "CC-BY-4.0"
+      },
+      "schema_sha256": "182626c98b541a25200eca66103e9f06f2c0097db45d9d9e3ca24a83d664ab38",
+      "input_sha256": "9b242a958eb3c4121e64e5046d1faf84ffe4f677cb8164e205de711a2d9b7aa6",
+      "upstream_record_sha256": "14dd059662fcd1a5ce6b938232ea7969b816f748c3b5aecaa80aa2980575b2a5",
+      "active_constraints": [
+        {
+          "feature": "type",
+          "schema_pointer": "/type",
+          "instance_pointer": ""
+        },
+        {
+          "feature": "required",
+          "schema_pointer": "/required",
+          "instance_pointer": ""
+        },
+        {
+          "feature": "closed_object",
+          "schema_pointer": "/additionalProperties",
+          "instance_pointer": ""
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/vendor/type",
+          "instance_pointer": "/vendor"
+        },
+        {
+          "feature": "required",
+          "schema_pointer": "/properties/vendor/required",
+          "instance_pointer": "/vendor"
+        },
+        {
+          "feature": "closed_object",
+          "schema_pointer": "/properties/vendor/additionalProperties",
+          "instance_pointer": "/vendor"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/vendor/properties/vendorName/type",
+          "instance_pointer": "/vendor/vendorName"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/vendor/properties/vendorEmail/type",
+          "instance_pointer": "/vendor/vendorEmail"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/customer/type",
+          "instance_pointer": "/customer"
+        },
+        {
+          "feature": "required",
+          "schema_pointer": "/properties/customer/required",
+          "instance_pointer": "/customer"
+        },
+        {
+          "feature": "closed_object",
+          "schema_pointer": "/properties/customer/additionalProperties",
+          "instance_pointer": "/customer"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/customer/properties/customerCompany/type",
+          "instance_pointer": "/customer/customerCompany"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/customer/properties/recipientName/type",
+          "instance_pointer": "/customer/recipientName"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/customer/properties/recipientEmail/type",
+          "instance_pointer": "/customer/recipientEmail"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/paymentDetails/type",
+          "instance_pointer": "/paymentDetails"
+        },
+        {
+          "feature": "required",
+          "schema_pointer": "/properties/paymentDetails/required",
+          "instance_pointer": "/paymentDetails"
+        },
+        {
+          "feature": "closed_object",
+          "schema_pointer": "/properties/paymentDetails/additionalProperties",
+          "instance_pointer": "/paymentDetails"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/paymentDetails/properties/paymentMethod/type",
+          "instance_pointer": "/paymentDetails/paymentMethod"
+        },
+        {
+          "feature": "enum",
+          "schema_pointer": "/properties/paymentDetails/properties/paymentMethod/enum",
+          "instance_pointer": "/paymentDetails/paymentMethod"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/paymentDetails/properties/bankDetails/type",
+          "instance_pointer": "/paymentDetails/bankDetails"
+        },
+        {
+          "feature": "required",
+          "schema_pointer": "/properties/paymentDetails/properties/bankDetails/required",
+          "instance_pointer": "/paymentDetails/bankDetails"
+        },
+        {
+          "feature": "closed_object",
+          "schema_pointer": "/properties/paymentDetails/properties/bankDetails/additionalProperties",
+          "instance_pointer": "/paymentDetails/bankDetails"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/paymentDetails/properties/bankDetails/properties/accountHolder/type",
+          "instance_pointer": "/paymentDetails/bankDetails/accountHolder"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/paymentDetails/properties/bankDetails/properties/bankName/type",
+          "instance_pointer": "/paymentDetails/bankDetails/bankName"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/paymentDetails/properties/bankDetails/properties/iban/type",
+          "instance_pointer": "/paymentDetails/bankDetails/iban"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/paymentDetails/properties/bankDetails/properties/bic/type",
+          "instance_pointer": "/paymentDetails/bankDetails/bic"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/paymentDetails/properties/paymentPortalUrl/type",
+          "instance_pointer": "/paymentDetails/paymentPortalUrl"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/type",
+          "instance_pointer": "/invoices"
+        },
+        {
+          "feature": "minItems",
+          "schema_pointer": "/properties/invoices/minItems",
+          "instance_pointer": "/invoices"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/type",
+          "instance_pointer": "/invoices/0"
+        },
+        {
+          "feature": "required",
+          "schema_pointer": "/properties/invoices/items/required",
+          "instance_pointer": "/invoices/0"
+        },
+        {
+          "feature": "closed_object",
+          "schema_pointer": "/properties/invoices/items/additionalProperties",
+          "instance_pointer": "/invoices/0"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/invoiceNumber/type",
+          "instance_pointer": "/invoices/0/invoiceNumber"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/poNumber/type",
+          "instance_pointer": "/invoices/0/poNumber"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/invoiceDate/type",
+          "instance_pointer": "/invoices/0/invoiceDate"
+        },
+        {
+          "feature": "pattern",
+          "schema_pointer": "/properties/invoices/items/properties/invoiceDate/pattern",
+          "instance_pointer": "/invoices/0/invoiceDate"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/dueDate/type",
+          "instance_pointer": "/invoices/0/dueDate"
+        },
+        {
+          "feature": "pattern",
+          "schema_pointer": "/properties/invoices/items/properties/dueDate/pattern",
+          "instance_pointer": "/invoices/0/dueDate"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/currency/type",
+          "instance_pointer": "/invoices/0/currency"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/type",
+          "instance_pointer": "/invoices/0/lineItems"
+        },
+        {
+          "feature": "minItems",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/minItems",
+          "instance_pointer": "/invoices/0/lineItems"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/type",
+          "instance_pointer": "/invoices/0/lineItems/0"
+        },
+        {
+          "feature": "required",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/required",
+          "instance_pointer": "/invoices/0/lineItems/0"
+        },
+        {
+          "feature": "closed_object",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/additionalProperties",
+          "instance_pointer": "/invoices/0/lineItems/0"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/description/type",
+          "instance_pointer": "/invoices/0/lineItems/0/description"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/quantity/type",
+          "instance_pointer": "/invoices/0/lineItems/0/quantity"
+        },
+        {
+          "feature": "minimum",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/quantity/minimum",
+          "instance_pointer": "/invoices/0/lineItems/0/quantity"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/unitPrice/type",
+          "instance_pointer": "/invoices/0/lineItems/0/unitPrice"
+        },
+        {
+          "feature": "minimum",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/unitPrice/minimum",
+          "instance_pointer": "/invoices/0/lineItems/0/unitPrice"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/lineTotal/type",
+          "instance_pointer": "/invoices/0/lineItems/0/lineTotal"
+        },
+        {
+          "feature": "minimum",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/lineTotal/minimum",
+          "instance_pointer": "/invoices/0/lineItems/0/lineTotal"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/type",
+          "instance_pointer": "/invoices/0/lineItems/1"
+        },
+        {
+          "feature": "required",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/required",
+          "instance_pointer": "/invoices/0/lineItems/1"
+        },
+        {
+          "feature": "closed_object",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/additionalProperties",
+          "instance_pointer": "/invoices/0/lineItems/1"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/description/type",
+          "instance_pointer": "/invoices/0/lineItems/1/description"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/quantity/type",
+          "instance_pointer": "/invoices/0/lineItems/1/quantity"
+        },
+        {
+          "feature": "minimum",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/quantity/minimum",
+          "instance_pointer": "/invoices/0/lineItems/1/quantity"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/unitPrice/type",
+          "instance_pointer": "/invoices/0/lineItems/1/unitPrice"
+        },
+        {
+          "feature": "minimum",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/unitPrice/minimum",
+          "instance_pointer": "/invoices/0/lineItems/1/unitPrice"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/lineTotal/type",
+          "instance_pointer": "/invoices/0/lineItems/1/lineTotal"
+        },
+        {
+          "feature": "minimum",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/lineTotal/minimum",
+          "instance_pointer": "/invoices/0/lineItems/1/lineTotal"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/type",
+          "instance_pointer": "/invoices/0/lineItems/2"
+        },
+        {
+          "feature": "required",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/required",
+          "instance_pointer": "/invoices/0/lineItems/2"
+        },
+        {
+          "feature": "closed_object",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/additionalProperties",
+          "instance_pointer": "/invoices/0/lineItems/2"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/description/type",
+          "instance_pointer": "/invoices/0/lineItems/2/description"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/quantity/type",
+          "instance_pointer": "/invoices/0/lineItems/2/quantity"
+        },
+        {
+          "feature": "minimum",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/quantity/minimum",
+          "instance_pointer": "/invoices/0/lineItems/2/quantity"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/unitPrice/type",
+          "instance_pointer": "/invoices/0/lineItems/2/unitPrice"
+        },
+        {
+          "feature": "minimum",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/unitPrice/minimum",
+          "instance_pointer": "/invoices/0/lineItems/2/unitPrice"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/lineTotal/type",
+          "instance_pointer": "/invoices/0/lineItems/2/lineTotal"
+        },
+        {
+          "feature": "minimum",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/lineTotal/minimum",
+          "instance_pointer": "/invoices/0/lineItems/2/lineTotal"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/netAmount/type",
+          "instance_pointer": "/invoices/0/netAmount"
+        },
+        {
+          "feature": "minimum",
+          "schema_pointer": "/properties/invoices/items/properties/netAmount/minimum",
+          "instance_pointer": "/invoices/0/netAmount"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/vatTreatment/type",
+          "instance_pointer": "/invoices/0/vatTreatment"
+        },
+        {
+          "feature": "enum",
+          "schema_pointer": "/properties/invoices/items/properties/vatTreatment/enum",
+          "instance_pointer": "/invoices/0/vatTreatment"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/vatRate/type",
+          "instance_pointer": "/invoices/0/vatRate"
+        },
+        {
+          "feature": "minimum",
+          "schema_pointer": "/properties/invoices/items/properties/vatRate/minimum",
+          "instance_pointer": "/invoices/0/vatRate"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/vatAmount/type",
+          "instance_pointer": "/invoices/0/vatAmount"
+        },
+        {
+          "feature": "minimum",
+          "schema_pointer": "/properties/invoices/items/properties/vatAmount/minimum",
+          "instance_pointer": "/invoices/0/vatAmount"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/grossAmount/type",
+          "instance_pointer": "/invoices/0/grossAmount"
+        },
+        {
+          "feature": "minimum",
+          "schema_pointer": "/properties/invoices/items/properties/grossAmount/minimum",
+          "instance_pointer": "/invoices/0/grossAmount"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/paymentStatus/type",
+          "instance_pointer": "/invoices/0/paymentStatus"
+        },
+        {
+          "feature": "enum",
+          "schema_pointer": "/properties/invoices/items/properties/paymentStatus/enum",
+          "instance_pointer": "/invoices/0/paymentStatus"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/amountOutstanding/type",
+          "instance_pointer": "/invoices/0/amountOutstanding"
+        },
+        {
+          "feature": "minimum",
+          "schema_pointer": "/properties/invoices/items/properties/amountOutstanding/minimum",
+          "instance_pointer": "/invoices/0/amountOutstanding"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/isOverdue/type",
+          "instance_pointer": "/invoices/0/isOverdue"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lateFeeApplies/type",
+          "instance_pointer": "/invoices/0/lateFeeApplies"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lateFeeAmount/type",
+          "instance_pointer": "/invoices/0/lateFeeAmount"
+        },
+        {
+          "feature": "minimum",
+          "schema_pointer": "/properties/invoices/items/properties/lateFeeAmount/minimum",
+          "instance_pointer": "/invoices/0/lateFeeAmount"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lateFeeDueDate/type",
+          "instance_pointer": "/invoices/0/lateFeeDueDate"
+        },
+        {
+          "feature": "pattern",
+          "schema_pointer": "/properties/invoices/items/properties/lateFeeDueDate/pattern",
+          "instance_pointer": "/invoices/0/lateFeeDueDate"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/type",
+          "instance_pointer": "/invoices/1"
+        },
+        {
+          "feature": "required",
+          "schema_pointer": "/properties/invoices/items/required",
+          "instance_pointer": "/invoices/1"
+        },
+        {
+          "feature": "closed_object",
+          "schema_pointer": "/properties/invoices/items/additionalProperties",
+          "instance_pointer": "/invoices/1"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/invoiceNumber/type",
+          "instance_pointer": "/invoices/1/invoiceNumber"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/poNumber/type",
+          "instance_pointer": "/invoices/1/poNumber"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/invoiceDate/type",
+          "instance_pointer": "/invoices/1/invoiceDate"
+        },
+        {
+          "feature": "pattern",
+          "schema_pointer": "/properties/invoices/items/properties/invoiceDate/pattern",
+          "instance_pointer": "/invoices/1/invoiceDate"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/dueDate/type",
+          "instance_pointer": "/invoices/1/dueDate"
+        },
+        {
+          "feature": "pattern",
+          "schema_pointer": "/properties/invoices/items/properties/dueDate/pattern",
+          "instance_pointer": "/invoices/1/dueDate"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/currency/type",
+          "instance_pointer": "/invoices/1/currency"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/type",
+          "instance_pointer": "/invoices/1/lineItems"
+        },
+        {
+          "feature": "minItems",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/minItems",
+          "instance_pointer": "/invoices/1/lineItems"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/type",
+          "instance_pointer": "/invoices/1/lineItems/0"
+        },
+        {
+          "feature": "required",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/required",
+          "instance_pointer": "/invoices/1/lineItems/0"
+        },
+        {
+          "feature": "closed_object",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/additionalProperties",
+          "instance_pointer": "/invoices/1/lineItems/0"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/description/type",
+          "instance_pointer": "/invoices/1/lineItems/0/description"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/quantity/type",
+          "instance_pointer": "/invoices/1/lineItems/0/quantity"
+        },
+        {
+          "feature": "minimum",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/quantity/minimum",
+          "instance_pointer": "/invoices/1/lineItems/0/quantity"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/unitPrice/type",
+          "instance_pointer": "/invoices/1/lineItems/0/unitPrice"
+        },
+        {
+          "feature": "minimum",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/unitPrice/minimum",
+          "instance_pointer": "/invoices/1/lineItems/0/unitPrice"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/lineTotal/type",
+          "instance_pointer": "/invoices/1/lineItems/0/lineTotal"
+        },
+        {
+          "feature": "minimum",
+          "schema_pointer": "/properties/invoices/items/properties/lineItems/items/properties/lineTotal/minimum",
+          "instance_pointer": "/invoices/1/lineItems/0/lineTotal"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/netAmount/type",
+          "instance_pointer": "/invoices/1/netAmount"
+        },
+        {
+          "feature": "minimum",
+          "schema_pointer": "/properties/invoices/items/properties/netAmount/minimum",
+          "instance_pointer": "/invoices/1/netAmount"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/vatTreatment/type",
+          "instance_pointer": "/invoices/1/vatTreatment"
+        },
+        {
+          "feature": "enum",
+          "schema_pointer": "/properties/invoices/items/properties/vatTreatment/enum",
+          "instance_pointer": "/invoices/1/vatTreatment"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/vatRate/type",
+          "instance_pointer": "/invoices/1/vatRate"
+        },
+        {
+          "feature": "minimum",
+          "schema_pointer": "/properties/invoices/items/properties/vatRate/minimum",
+          "instance_pointer": "/invoices/1/vatRate"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/vatAmount/type",
+          "instance_pointer": "/invoices/1/vatAmount"
+        },
+        {
+          "feature": "minimum",
+          "schema_pointer": "/properties/invoices/items/properties/vatAmount/minimum",
+          "instance_pointer": "/invoices/1/vatAmount"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/grossAmount/type",
+          "instance_pointer": "/invoices/1/grossAmount"
+        },
+        {
+          "feature": "minimum",
+          "schema_pointer": "/properties/invoices/items/properties/grossAmount/minimum",
+          "instance_pointer": "/invoices/1/grossAmount"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/paymentStatus/type",
+          "instance_pointer": "/invoices/1/paymentStatus"
+        },
+        {
+          "feature": "enum",
+          "schema_pointer": "/properties/invoices/items/properties/paymentStatus/enum",
+          "instance_pointer": "/invoices/1/paymentStatus"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/amountOutstanding/type",
+          "instance_pointer": "/invoices/1/amountOutstanding"
+        },
+        {
+          "feature": "minimum",
+          "schema_pointer": "/properties/invoices/items/properties/amountOutstanding/minimum",
+          "instance_pointer": "/invoices/1/amountOutstanding"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/isOverdue/type",
+          "instance_pointer": "/invoices/1/isOverdue"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lateFeeApplies/type",
+          "instance_pointer": "/invoices/1/lateFeeApplies"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lateFeeAmount/type",
+          "instance_pointer": "/invoices/1/lateFeeAmount"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/invoices/items/properties/lateFeeDueDate/type",
+          "instance_pointer": "/invoices/1/lateFeeDueDate"
+        }
+      ],
+      "active_feature_tags": [
+        "closed_object",
+        "enum",
+        "minItems",
+        "minimum",
+        "pattern",
+        "required",
+        "type"
+      ],
+      "source_audit": {
+        "status": "provisional_source_review_required",
+        "method": "Literal occurrence triage only; booleans/null, normalization, arithmetic and paraphrase require source-based review. A hit is not proof; a miss is not a factual error.",
+        "embedded_schema_spans_excluded_from_evidence": 0,
+        "leaf_count": 59,
+        "literal_hits": 47,
+        "leaves": [
+          {
+            "instance_pointer": "/vendor/vendorName",
+            "literal_occurrence": true,
+            "source_excerpt": "ansfer to the account below:\naccount holder: northspan facilities group\nbank: barclays\niban: gb12barc20201544321098\n"
+          },
+          {
+            "instance_pointer": "/vendor/vendorEmail",
+            "literal_occurrence": true,
+            "source_excerpt": "to: ap@aureliaproperty.com\nfrom: emma.clarke@northspanfacilities.com\nsubject: payment reminder - nsf-2606-184 and"
+          },
+          {
+            "instance_pointer": "/customer/customerCompany",
+            "literal_occurrence": true,
+            "source_excerpt": " i’m writing regarding two open invoices for aurelia property holdings and would appreciate your arranging payment "
+          },
+          {
+            "instance_pointer": "/customer/recipientName",
+            "literal_occurrence": false,
+            "source_excerpt": null
+          },
+          {
+            "instance_pointer": "/customer/recipientEmail",
+            "literal_occurrence": true,
+            "source_excerpt": "to: ap@aureliaproperty.com\nfrom: emma.clarke@northspanfacilities.com\nsu"
+          },
+          {
+            "instance_pointer": "/paymentDetails/paymentMethod",
+            "literal_occurrence": false,
+            "source_excerpt": null
+          },
+          {
+            "instance_pointer": "/paymentDetails/bankDetails/accountHolder",
+            "literal_occurrence": true,
+            "source_excerpt": "ansfer to the account below:\naccount holder: northspan facilities group\nbank: barclays\niban: gb12barc20201544321098\n"
+          },
+          {
+            "instance_pointer": "/paymentDetails/bankDetails/bankName",
+            "literal_occurrence": true,
+            "source_excerpt": "unt holder: northspan facilities group\nbank: barclays\niban: gb12barc20201544321098\nbic: barcgb22\n\n"
+          },
+          {
+            "instance_pointer": "/paymentDetails/bankDetails/iban",
+            "literal_occurrence": true,
+            "source_excerpt": "thspan facilities group\nbank: barclays\niban: gb12barc20201544321098\nbic: barcgb22\n\nif helpful, you can remit the"
+          },
+          {
+            "instance_pointer": "/paymentDetails/bankDetails/bic",
+            "literal_occurrence": true,
+            "source_excerpt": ": barclays\niban: gb12barc20201544321098\nbic: barcgb22\n\nif helpful, you can remit the two invoices "
+          },
+          {
+            "instance_pointer": "/paymentDetails/paymentPortalUrl",
+            "literal_occurrence": false,
+            "source_excerpt": null
+          },
+          {
+            "instance_pointer": "/invoices/0/invoiceNumber",
+            "literal_occurrence": true,
+            "source_excerpt": "anfacilities.com\nsubject: payment reminder - nsf-2606-184 and related balance\n\nhello ap team,\n\ni hope "
+          },
+          {
+            "instance_pointer": "/invoices/0/poNumber",
+            "literal_occurrence": true,
+            "source_excerpt": "riginal due date.\n\ninvoice nsf-2606-184 | po po-78431 | issued 04.05.2026 | due 17.06.2026 | statu"
+          },
+          {
+            "instance_pointer": "/invoices/0/invoiceDate",
+            "literal_occurrence": true,
+            "source_excerpt": "\ninvoice nsf-2606-184 | po po-78431 | issued 04.05.2026 | due 17.06.2026 | status unpaid | outstandi"
+          },
+          {
+            "instance_pointer": "/invoices/0/dueDate",
+            "literal_occurrence": true,
+            "source_excerpt": "-184 | po po-78431 | issued 04.05.2026 | due 17.06.2026 | status unpaid | outstanding eur 1662 | ove"
+          },
+          {
+            "instance_pointer": "/invoices/0/currency",
+            "literal_occurrence": true,
+            "source_excerpt": "due 17.06.2026 | status unpaid | outstanding eur 1662 | overdue\ndescription                  "
+          },
+          {
+            "instance_pointer": "/invoices/0/lineItems/0/description",
+            "literal_occurrence": true,
+            "source_excerpt": "                  qty   unit      line total\nhvac maintenance - june service visit       2     eur 420   eur 840\nreplacement ai"
+          },
+          {
+            "instance_pointer": "/invoices/0/lineItems/0/quantity",
+            "literal_occurrence": true,
+            "source_excerpt": "cilities.com\nsubject: payment reminder - nsf-2606-184 and related balance\n\nhello ap team,\n\n"
+          },
+          {
+            "instance_pointer": "/invoices/0/lineItems/0/unitPrice",
+            "literal_occurrence": true,
+            "source_excerpt": "tenance - june service visit       2     eur 420   eur 840\nreplacement air filters           "
+          },
+          {
+            "instance_pointer": "/invoices/0/lineItems/0/lineTotal",
+            "literal_occurrence": true,
+            "source_excerpt": "june service visit       2     eur 420   eur 840\nreplacement air filters                     "
+          },
+          {
+            "instance_pointer": "/invoices/0/lineItems/1/description",
+            "literal_occurrence": true,
+            "source_excerpt": " service visit       2     eur 420   eur 840\nreplacement air filters                     8     eur 32.5  eur 260\n"
+          },
+          {
+            "instance_pointer": "/invoices/0/lineItems/1/quantity",
+            "literal_occurrence": true,
+            "source_excerpt": "es.com\nsubject: payment reminder - nsf-2606-184 and related balance\n\nhello ap team,\n\ni hope"
+          },
+          {
+            "instance_pointer": "/invoices/0/lineItems/1/unitPrice",
+            "literal_occurrence": true,
+            "source_excerpt": "nt air filters                     8     eur 32.5  eur 260\nemergency call-out labor           "
+          },
+          {
+            "instance_pointer": "/invoices/0/lineItems/1/lineTotal",
+            "literal_occurrence": true,
+            "source_excerpt": "cilities.com\nsubject: payment reminder - nsf-2606-184 and related balance\n\nhello ap team,\n\ni "
+          },
+          {
+            "instance_pointer": "/invoices/0/lineItems/2/description",
+            "literal_occurrence": true,
+            "source_excerpt": "                     8     eur 32.5  eur 260\nemergency call-out labor                    1     eur 285   eur 285\nn"
+          },
+          {
+            "instance_pointer": "/invoices/0/lineItems/2/quantity",
+            "literal_occurrence": true,
+            "source_excerpt": "ies.com\nsubject: payment reminder - nsf-2606-184 and related balance\n\nhello ap team,\n\ni hop"
+          },
+          {
+            "instance_pointer": "/invoices/0/lineItems/2/unitPrice",
+            "literal_occurrence": true,
+            "source_excerpt": " call-out labor                    1     eur 285   eur 285\nnet eur 1385 | vat 20% eur 277 | g"
+          },
+          {
+            "instance_pointer": "/invoices/0/lineItems/2/lineTotal",
+            "literal_occurrence": true,
+            "source_excerpt": " call-out labor                    1     eur 285   eur 285\nnet eur 1385 | vat 20% eur 277 | g"
+          },
+          {
+            "instance_pointer": "/invoices/0/netAmount",
+            "literal_occurrence": true,
+            "source_excerpt": "             1     eur 285   eur 285\nnet eur 1385 | vat 20% eur 277 | gross eur 1662\na late fe"
+          },
+          {
+            "instance_pointer": "/invoices/0/vatTreatment",
+            "literal_occurrence": false,
+            "source_excerpt": null
+          },
+          {
+            "instance_pointer": "/invoices/0/vatRate",
+            "literal_occurrence": true,
+            "source_excerpt": "ce nsf-2606-184 | po po-78431 | issued 04.05.2026 | due 17.06.2026 | status unpaid | outstan"
+          },
+          {
+            "instance_pointer": "/invoices/0/vatAmount",
+            "literal_occurrence": true,
+            "source_excerpt": "eur 285   eur 285\nnet eur 1385 | vat 20% eur 277 | gross eur 1662\na late fee applies on this "
+          },
+          {
+            "instance_pointer": "/invoices/0/grossAmount",
+            "literal_occurrence": true,
+            "source_excerpt": "17.06.2026 | status unpaid | outstanding eur 1662 | overdue\ndescription                       "
+          },
+          {
+            "instance_pointer": "/invoices/0/paymentStatus",
+            "literal_occurrence": true,
+            "source_excerpt": " issued 04.05.2026 | due 17.06.2026 | status unpaid | outstanding eur 1662 | overdue\ndescription"
+          },
+          {
+            "instance_pointer": "/invoices/0/amountOutstanding",
+            "literal_occurrence": true,
+            "source_excerpt": "17.06.2026 | status unpaid | outstanding eur 1662 | overdue\ndescription                       "
+          },
+          {
+            "instance_pointer": "/invoices/0/isOverdue",
+            "literal_occurrence": false,
+            "source_excerpt": null
+          },
+          {
+            "instance_pointer": "/invoices/0/lateFeeApplies",
+            "literal_occurrence": false,
+            "source_excerpt": null
+          },
+          {
+            "instance_pointer": "/invoices/0/lateFeeAmount",
+            "literal_occurrence": true,
+            "source_excerpt": "1662\na late fee applies on this invoice: eur 48.5, payable on 20.07.2026.\n\ninvoice nsf-2606-20"
+          },
+          {
+            "instance_pointer": "/invoices/0/lateFeeDueDate",
+            "literal_occurrence": true,
+            "source_excerpt": "pplies on this invoice: eur 48.5, payable on 20.07.2026.\n\ninvoice nsf-2606-201 | issued 13.06.2026 |"
+          },
+          {
+            "instance_pointer": "/invoices/1/invoiceNumber",
+            "literal_occurrence": true,
+            "source_excerpt": "e: eur 48.5, payable on 20.07.2026.\n\ninvoice nsf-2606-201 | issued 13.06.2026 | due 05.07.2026 | statu"
+          },
+          {
+            "instance_pointer": "/invoices/1/poNumber",
+            "literal_occurrence": false,
+            "source_excerpt": null
+          },
+          {
+            "instance_pointer": "/invoices/1/invoiceDate",
+            "literal_occurrence": true,
+            "source_excerpt": "n 20.07.2026.\n\ninvoice nsf-2606-201 | issued 13.06.2026 | due 05.07.2026 | status unpaid | outstandi"
+          },
+          {
+            "instance_pointer": "/invoices/1/dueDate",
+            "literal_occurrence": true,
+            "source_excerpt": "voice nsf-2606-201 | issued 13.06.2026 | due 05.07.2026 | status unpaid | outstanding eur 828\ndescri"
+          },
+          {
+            "instance_pointer": "/invoices/1/currency",
+            "literal_occurrence": true,
+            "source_excerpt": "due 17.06.2026 | status unpaid | outstanding eur 1662 | overdue\ndescription                  "
+          },
+          {
+            "instance_pointer": "/invoices/1/lineItems/0/description",
+            "literal_occurrence": true,
+            "source_excerpt": "                  qty   unit      line total\nelectrical inspection of common areas       1     eur 690   eur 690\nnet eur 690 | "
+          },
+          {
+            "instance_pointer": "/invoices/1/lineItems/0/quantity",
+            "literal_occurrence": true,
+            "source_excerpt": "ies.com\nsubject: payment reminder - nsf-2606-184 and related balance\n\nhello ap team,\n\ni hop"
+          },
+          {
+            "instance_pointer": "/invoices/1/lineItems/0/unitPrice",
+            "literal_occurrence": true,
+            "source_excerpt": "l inspection of common areas       1     eur 690   eur 690\nnet eur 690 | vat 20% eur 138 | gr"
+          },
+          {
+            "instance_pointer": "/invoices/1/lineItems/0/lineTotal",
+            "literal_occurrence": true,
+            "source_excerpt": "l inspection of common areas       1     eur 690   eur 690\nnet eur 690 | vat 20% eur 138 | gr"
+          },
+          {
+            "instance_pointer": "/invoices/1/netAmount",
+            "literal_occurrence": true,
+            "source_excerpt": "l inspection of common areas       1     eur 690   eur 690\nnet eur 690 | vat 20% eur 138 | gr"
+          },
+          {
+            "instance_pointer": "/invoices/1/vatTreatment",
+            "literal_occurrence": false,
+            "source_excerpt": null
+          },
+          {
+            "instance_pointer": "/invoices/1/vatRate",
+            "literal_occurrence": true,
+            "source_excerpt": "ce nsf-2606-184 | po po-78431 | issued 04.05.2026 | due 17.06.2026 | status unpaid | outstan"
+          },
+          {
+            "instance_pointer": "/invoices/1/vatAmount",
+            "literal_occurrence": true,
+            "source_excerpt": "             1     eur 285   eur 285\nnet eur 1385 | vat 20% eur 277 | gross eur 1662\na late f"
+          },
+          {
+            "instance_pointer": "/invoices/1/grossAmount",
+            "literal_occurrence": true,
+            "source_excerpt": "05.07.2026 | status unpaid | outstanding eur 828\ndescription                                 "
+          },
+          {
+            "instance_pointer": "/invoices/1/paymentStatus",
+            "literal_occurrence": true,
+            "source_excerpt": " issued 04.05.2026 | due 17.06.2026 | status unpaid | outstanding eur 1662 | overdue\ndescription"
+          },
+          {
+            "instance_pointer": "/invoices/1/amountOutstanding",
+            "literal_occurrence": true,
+            "source_excerpt": "05.07.2026 | status unpaid | outstanding eur 828\ndescription                                 "
+          },
+          {
+            "instance_pointer": "/invoices/1/isOverdue",
+            "literal_occurrence": false,
+            "source_excerpt": null
+          },
+          {
+            "instance_pointer": "/invoices/1/lateFeeApplies",
+            "literal_occurrence": false,
+            "source_excerpt": null
+          },
+          {
+            "instance_pointer": "/invoices/1/lateFeeAmount",
+            "literal_occurrence": false,
+            "source_excerpt": null
+          },
+          {
+            "instance_pointer": "/invoices/1/lateFeeDueDate",
+            "literal_occurrence": false,
+            "source_excerpt": null
+          }
+        ]
+      },
+      "compiler_status": "not_run",
+      "semantic_rubric_status": "not_frozen",
+      "prior_exposure": "New ID and schema relative to old60; no claim of model-training holdout",
+      "selection_reason": "Fixed source quota; greedy activated-feature coverage, source-family diversity, feature breadth, stable ID. No measured outcomes, latency or compiler acceptance input."
     }
   ]
 }

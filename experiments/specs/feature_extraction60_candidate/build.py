@@ -251,7 +251,7 @@ def main():
     b, schema_provenance = fetch('HTW-KI-Werkstatt/LlmStructBench2', LLM_REV, 'schemas.jsonl')
     snapshots.append(schema_provenance)
     llm_schemas = {r['scenario']: r['json_schema'] for r in map(json.loads, b.decode().splitlines())}
-    for scenario in ('borrowed_item_reminder', 'invoice_payment_request', 'permissions_change', 'visitor_access_notification'):
+    for scenario in ('borrowed_item_reminder', 'shift_swap', 'permissions_change', 'visitor_access_notification'):
         b, provenance = fetch('HTW-KI-Werkstatt/LlmStructBench2', LLM_REV, f'data/{scenario}.jsonl')
         snapshots.append(provenance)
         # Original longest clean source variant, one fixed object per scenario;

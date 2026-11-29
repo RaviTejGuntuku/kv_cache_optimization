@@ -235,3 +235,10 @@ replacement schemas compile on the same hashed snapshot: still53/60 overall.
 27 source-reviewed cases compile,2 reject;31 source rubrics remain. All4 current
 SOB controls reviewed, including allowance for additional correct source facts
 beyond the stored reference. Full-feature and full-readiness claims remain unwarranted.
+
+Source-review batch5:33 reviewed tasks/398leaf facts, covering all12 mdonigian,
+all4 current SOB andall4 current business-email tasks.27 Benchson rubrics remain.
+Invoice000 was replaced by original shift_swap000 due to an unsupported overdue
+chronology/base_date; removed source and exact rationale retained. Recipient-name
+inferences, unknown values and first-person resolution have explicit alternatives.
+31 reviewed tasks compile;2 reject. Current whole60 compiler result stays53/7.
