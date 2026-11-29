@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "six_source_rubrics_frozen_not_entire_suite",
+  "status": "reviewed_source_subset_not_entire_suite",
   "rubrics": [
     {
       "id": "benchson_train-o39085",
@@ -633,6 +633,1160 @@
           "comparison": "exact_decimal_value",
           "required_for_request_success": true,
           "notes": []
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates"
+      },
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "Do not invent source facts."
+    },
+    {
+      "id": "benchson_train-o72111",
+      "input_sha256": "9ce36e576e70c79f4682e508158afa4cce36c416ad31260a91b38e9f6761e9de",
+      "schema_sha256": "951cb2eb1b14614dcb951adf3d59bde87112be89a46347786a63f2cd83e2a33a",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/if",
+          "expected": "oic.if.baseline",
+          "source_quote": "oic.if.baseline",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/intensity",
+          "expected": 5,
+          "source_quote": "intensity level of **5**",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/power",
+          "expected": "on",
+          "source_quote": "light is **on**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/rt",
+          "expected": "oic.r.light",
+          "source_quote": "oic.r.light",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates"
+      },
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "Do not invent source facts."
+    },
+    {
+      "id": "benchson_train-o28210",
+      "input_sha256": "586aa6060576c77912681abcd9c43cad50da9b392a1f00369d59ca08356831cb",
+      "schema_sha256": "e20595a38b4de303ef6b510bf794016e07cdcab6d259b8ec1ab19404f48304f5",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/objectType",
+          "expected": "svlanIdAssignment",
+          "source_quote": "object type = svlanIdAssignment",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/sellerEnniId",
+          "expected": "ENNI-12345",
+          "source_quote": "ENNI identifier associated with this SVLAN is **ENNI-12345**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/sellerUniId",
+          "expected": "UNI-67890",
+          "source_quote": "corresponding UNI identifier is **UNI-67890**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/svlanId",
+          "expected": 200,
+          "source_quote": "SVLAN identifier allocated for this assignment is **200**",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates"
+      },
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "Do not invent source facts."
+    },
+    {
+      "id": "benchson_train-o48546",
+      "input_sha256": "37fe01fa38e941ba75c4b618eff8529fcdfe767dfa1c761928b75eedefb76f5d",
+      "schema_sha256": "0080ccf8776ebbf3086d1f9e49f22ec25024074c31f19aeea4845e4e987e0e23",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/cipher",
+          "expected": "aes-128-ctr",
+          "source_quote": "AES-128-CTR algorithm",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": [
+            "Normalize source algorithm name AES-128-CTR to canonical schema label aes-128-ctr."
+          ]
+        },
+        {
+          "path": "/cipherparams/iv",
+          "expected": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+          "source_quote": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/ciphertext",
+          "expected": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+          "source_quote": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates"
+      },
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "Do not invent source facts."
+    },
+    {
+      "id": "benchson_train-o39137",
+      "input_sha256": "419a2e0a4ab02ad40c25c724bcd1f4d178cea72f7e6616570600a280d7b79f8e",
+      "schema_sha256": "5e9c9ca1ac06f8844d098bece35b1f4481cafe4d54c3e64b2f2e16be4f70a5be",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/browserTarget",
+          "expected": "my-app:build",
+          "source_quote": "standard browser configuration (`my-app:build`)",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/serverTarget",
+          "expected": "my-app:server",
+          "source_quote": "server bundle (`my-app:server`)",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/deleteOutputPath",
+          "expected": true,
+          "source_quote": "`deleteOutputPath` flag is set to true",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/verbose",
+          "expected": false,
+          "source_quote": "verbose logging remains disabled",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/fileLoaderEmitFile",
+          "expected": false,
+          "source_quote": "`fileLoaderEmitFile` = false",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/bundleDependenciesWhitelist/0",
+          "expected": "express",
+          "source_quote": "limited to **express** and **cors**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/bundleDependenciesWhitelist/1",
+          "expected": "cors",
+          "source_quote": "limited to **express** and **cors**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/fileReplacements/0/src",
+          "expected": "src/environments/environment.ts",
+          "source_quote": "environment file `src/environments/environment.ts` will be swapped out for the production version `src/environments/environment.prod.ts`",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/fileReplacements/0/replaceWith",
+          "expected": "src/environments/environment.prod.ts",
+          "source_quote": "environment file `src/environments/environment.ts` will be swapped out for the production version `src/environments/environment.prod.ts`",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/fileReplacements/1/replace",
+          "expected": "original.txt",
+          "source_quote": "generic file `original.txt` will be replaced with `replacement.txt`",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/fileReplacements/1/with",
+          "expected": "replacement.txt",
+          "source_quote": "generic file `original.txt` will be replaced with `replacement.txt`",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/partialBrowserConfig",
+          "expected": "webpack.browser.config.js",
+          "source_quote": "`webpack.browser.config.js` for the browser side",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/partialServerConfig",
+          "expected": "webpack.server.config.js",
+          "source_quote": "`webpack.server.config.js` for the server side",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates"
+      },
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "Do not invent source facts."
+    },
+    {
+      "id": "benchson_train-o83357",
+      "input_sha256": "44efd9be7c766b64c16752125f6168dfd89b9b2e622e41ac4f75f857a0de2196",
+      "schema_sha256": "005ee12758d6e82dc174601d9de1b99ea3ac3ac9a7ac4508c7433b54858bba0e",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/beforeCmd",
+          "expected": "npm install",
+          "source_quote": "preparation command `npm install`",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/copySources/0/destination",
+          "expected": "/var/www/html",
+          "source_quote": "copy the built assets from the **build/** directory into the web root at **/var/www/html**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/copySources/0/source",
+          "expected": "build/",
+          "source_quote": "copy the built assets from the **build/** directory into the web root at **/var/www/html**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/copySources/1/destination",
+          "expected": "/etc/config",
+          "source_quote": "configuration files **config.yaml** and **settings.json** into **/etc/config**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/copySources/1/source/0",
+          "expected": "config.yaml",
+          "source_quote": "configuration files **config.yaml** and **settings.json** into **/etc/config**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/copySources/1/source/1",
+          "expected": "settings.json",
+          "source_quote": "configuration files **config.yaml** and **settings.json** into **/etc/config**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/db/host",
+          "expected": "db.example.com",
+          "source_quote": "database located at **db.example.com**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/db/port",
+          "expected": 5432,
+          "source_quote": "port **5432**",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/db/user",
+          "expected": "app_user",
+          "source_quote": "**user = app_user**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/db/pass",
+          "expected": "s3cr3tP@ssw0rd",
+          "source_quote": "**password = s3cr3tP@ssw0rd**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/db/name",
+          "expected": "app_db",
+          "source_quote": "database named **app_db**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/pause",
+          "expected": "onFailure",
+          "source_quote": "pause only when a failure occurs",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": [
+            "Map pause only on failure to enum onFailure."
+          ]
+        },
+        {
+          "path": "/testCmd",
+          "expected": "npm test -- --coverage",
+          "source_quote": "test suite with `npm test -- --coverage`",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/testTags/0",
+          "expected": "unit",
+          "source_quote": "both **unit** and **integration** test tags must be included",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/testTags/1",
+          "expected": "integration",
+          "source_quote": "both **unit** and **integration** test tags must be included",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/tmpDir",
+          "expected": "/tmp/app_deploy",
+          "source_quote": "**/tmp/app_deploy** as the temporary working directory",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates"
+      },
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "Do not invent source facts."
+    },
+    {
+      "id": "benchson_train-o69319",
+      "input_sha256": "aad6e6701dee8c34314869f04b84cd1611b65daab88184e9f6996d2e36c5a374",
+      "schema_sha256": "8603708e286b38c700e12318b267d1d9d1b5bd881552d3eb4b51be4bf385e832",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/tArrayRef/0/refId",
+          "expected": "ref-001",
+          "source_quote": "reference identifiers for this sample are ref-001 and ref-002",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/tArrayRef/1/refId",
+          "expected": "ref-002",
+          "source_quote": "reference identifiers for this sample are ref-001 and ref-002",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/tInteger",
+          "expected": 42,
+          "source_quote": "integer code 42",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/tBoolean",
+          "expected": false,
+          "source_quote": "validation flag for this entry is set to false",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/tDate",
+          "expected": "2023-08-15T14:30:00Z",
+          "source_quote": "recorded on 2023-08-15T14:30:00Z",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/tNumber",
+          "expected": 3.14,
+          "source_quote": "numeric value stands at 3.14",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/tString",
+          "expected": "Sample text",
+          "source_quote": "description reads “Sample text”",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates"
+      },
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "Do not invent source facts."
+    },
+    {
+      "id": "benchson_train-calculate_area_69d66e10",
+      "input_sha256": "9bc3004d0b108aaa2ab9d9a6134ed13974941d901a0ccead5da329509ac02064",
+      "schema_sha256": "7109d2c0a032af0f9bf9af8a760c64719f3956be44afcd2640a31564de4e25fa",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/shape",
+          "expected": "rectangle",
+          "source_quote": "item in question is a rectangle",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/length",
+          "expected": 7.5,
+          "source_quote": "length of 7.5 units",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/width",
+          "expected": 4.2,
+          "source_quote": "width of 4.2 units",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates"
+      },
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "Do not invent source facts."
+    },
+    {
+      "id": "benchson_train-kb_529_Normalized",
+      "input_sha256": "7f1825b6210b5a495692813f328684bd69d41a6ef9e6807b691799099e2ada2d",
+      "schema_sha256": "ae7b9f0dacd41b3faf2351bc72e8ba171a2524a18caef1fd3c3e5d4dc4048c05",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/apiVersion",
+          "expected": "v1",
+          "source_quote": "API version for this collection is **v1**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/kind",
+          "expected": "LimitRangeList",
+          "source_quote": "kind is **LimitRangeList**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/metadata/resourceVersion",
+          "expected": "12345",
+          "source_quote": "list’s metadata records a resourceVersion of **12345**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/metadata/selfLink",
+          "expected": "/api/v1/namespaces/default/limitranges",
+          "source_quote": "/api/v1/namespaces/default/limitranges",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/items/0/apiVersion",
+          "expected": "v1",
+          "source_quote": "single LimitRange object, also at API version **v1**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/items/0/kind",
+          "expected": "LimitRange",
+          "source_quote": "kind **LimitRange**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/items/0/metadata/name",
+          "expected": "example-limitrange",
+          "source_quote": "named **example-limitrange**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/items/0/metadata/namespace",
+          "expected": "default",
+          "source_quote": "**default** namespace",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/items/0/metadata/uid",
+          "expected": "123e4567-e89b-12d3-a456-426614174000",
+          "source_quote": "123e4567-e89b-12d3-a456-426614174000",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/items/0/metadata/resourceVersion",
+          "expected": "1",
+          "source_quote": "resourceVersion of **1**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/items/0/metadata/creationTimestamp",
+          "expected": "2023-09-15T12:34:56Z",
+          "source_quote": "creation timestamp of **2023-09-15T12:34:56Z**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/items/0/metadata/annotations/example.com~1description",
+          "expected": "Default resource limits for namespace",
+          "source_quote": "`example.com/description: Default resource limits for namespace`",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/items/0/metadata/labels/app",
+          "expected": "myapp",
+          "source_quote": "labeled with `app: myapp`",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/items/0/spec/limits/0/type",
+          "expected": "Container",
+          "source_quote": "one limit entry of type **Container**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/items/0/spec/limits/0/min/cpu",
+          "expected": "100m",
+          "source_quote": "minimum resources are **cpu: 100m** and **memory: 128Mi**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/items/0/spec/limits/0/min/memory",
+          "expected": "128Mi",
+          "source_quote": "minimum resources are **cpu: 100m** and **memory: 128Mi**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/items/0/spec/limits/0/max/cpu",
+          "expected": "2",
+          "source_quote": "maximum allowed are **cpu: 2** and **memory: 2Gi**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/items/0/spec/limits/0/max/memory",
+          "expected": "2Gi",
+          "source_quote": "maximum allowed are **cpu: 2** and **memory: 2Gi**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/items/0/spec/limits/0/default/cpu",
+          "expected": "500m",
+          "source_quote": "defaults applied will be **cpu: 500m** and **memory: 512Mi**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/items/0/spec/limits/0/default/memory",
+          "expected": "512Mi",
+          "source_quote": "defaults applied will be **cpu: 500m** and **memory: 512Mi**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/items/0/spec/limits/0/defaultRequest/cpu",
+          "expected": "200m",
+          "source_quote": "default requests are **cpu: 200m** and **memory: 256Mi**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/items/0/spec/limits/0/defaultRequest/memory",
+          "expected": "256Mi",
+          "source_quote": "default requests are **cpu: 200m** and **memory: 256Mi**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/items/0/spec/limits/0/maxLimitRequestRatio/cpu",
+          "expected": "10",
+          "source_quote": "ratios are set to **cpu: 10** and **memory: 4**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/items/0/spec/limits/0/maxLimitRequestRatio/memory",
+          "expected": "4",
+          "source_quote": "ratios are set to **cpu: 10** and **memory: 4**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates"
+      },
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "Do not invent source facts."
+    },
+    {
+      "id": "benchson_train-sp_353_Normalized",
+      "input_sha256": "86b468852caaad51d73c2b1cfc63776c2f00d097b1608f9d5e06f0b99c52f5eb",
+      "schema_sha256": "a6a11b9b3c6edf60a9682217d2ecb5f0e8a3edadb2bbf17faf5e7b97b6f738b5",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/enabled",
+          "expected": true,
+          "source_quote": "active and enabled",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/name",
+          "expected": "user_profile_enrichment",
+          "source_quote": "user_profile_enrichment",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/vendor",
+          "expected": "com.example.enrichments",
+          "source_quote": "com.example.enrichments",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/parameters/cache/size",
+          "expected": 1000,
+          "source_quote": "maximum of **1000** entries",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/parameters/cache/ttl",
+          "expected": 3600,
+          "source_quote": "**3600** seconds",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/parameters/database/postgresql/host",
+          "expected": "db.example.com",
+          "source_quote": "**db.example.com**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/parameters/database/postgresql/port",
+          "expected": 5432,
+          "source_quote": "port **5432**",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/parameters/database/postgresql/sslMode",
+          "expected": true,
+          "source_quote": "SSL mode turned on",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/parameters/database/postgresql/username",
+          "expected": "enrich_user",
+          "source_quote": "username **enrich_user**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/parameters/database/postgresql/password",
+          "expected": "s3cr3t",
+          "source_quote": "password **s3cr3t**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/parameters/database/postgresql/database",
+          "expected": "enrich_db",
+          "source_quote": "database **enrich_db**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/parameters/inputs/0/placeholder",
+          "expected": 1,
+          "source_quote": "first placeholder (**1**) extracts JSON from the field **unstruct_event**, matching the schema criterion **iglu:com.acme/event/jsonschema/1-0-0** and reading the JSON path **$.eventData**",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/parameters/inputs/0/json/field",
+          "expected": "unstruct_event",
+          "source_quote": "first placeholder (**1**) extracts JSON from the field **unstruct_event**, matching the schema criterion **iglu:com.acme/event/jsonschema/1-0-0** and reading the JSON path **$.eventData**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/parameters/inputs/0/json/schemaCriterion",
+          "expected": "iglu:com.acme/event/jsonschema/1-0-0",
+          "source_quote": "first placeholder (**1**) extracts JSON from the field **unstruct_event**, matching the schema criterion **iglu:com.acme/event/jsonschema/1-0-0** and reading the JSON path **$.eventData**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/parameters/inputs/0/json/jsonPath",
+          "expected": "$.eventData",
+          "source_quote": "first placeholder (**1**) extracts JSON from the field **unstruct_event**, matching the schema criterion **iglu:com.acme/event/jsonschema/1-0-0** and reading the JSON path **$.eventData**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/parameters/inputs/1/placeholder",
+          "expected": 2,
+          "source_quote": "second placeholder (**2**) pulls the **userId** from a POJO field",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/parameters/inputs/1/pojo/field",
+          "expected": "userId",
+          "source_quote": "second placeholder (**2**) pulls the **userId** from a POJO field",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/parameters/output/expectedRows",
+          "expected": "AT_LEAST_ONE",
+          "source_quote": "expectedRows = AT_LEAST_ONE",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/parameters/output/json/describes",
+          "expected": "ALL_ROWS",
+          "source_quote": "describing **ALL_ROWS**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/parameters/output/json/propertyNames",
+          "expected": "CAMEL_CASE",
+          "source_quote": "property names converted to **CAMEL_CASE**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/parameters/output/json/schema",
+          "expected": "iglu:com.acme/user_enriched/jsonschema/1-0-0",
+          "source_quote": "**iglu:com.acme/user_enriched/jsonschema/1-0-0**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/parameters/query/sql",
+          "expected": "SELECT id, name FROM users WHERE id = {{placeholder_2}}",
+          "source_quote": "SELECT id, name FROM users WHERE id = {{placeholder_2}}",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates"
+      },
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "Do not invent source facts."
+    },
+    {
+      "id": "benchson_train-o61781",
+      "input_sha256": "2e78318a9c2143c0acd2e27620d663f5f50dcfa296df18282d42b4007bf291bc",
+      "schema_sha256": "3558106cc2258aaf80de20c1b3aaaae81f77658a7965471b43c80b2824d8dd7b",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/accounts/discourse/0/name",
+          "expected": "TechForum",
+          "source_quote": "**TechForum**, hosted at https://forum.example.com, with the forum identifier “tech”; the API key for this forum is **abc123def** and the posting user is **jdoe**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/accounts/discourse/0/forum",
+          "expected": "tech",
+          "source_quote": "**TechForum**, hosted at https://forum.example.com, with the forum identifier “tech”; the API key for this forum is **abc123def** and the posting user is **jdoe**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/accounts/discourse/0/key",
+          "expected": "abc123def",
+          "source_quote": "**TechForum**, hosted at https://forum.example.com, with the forum identifier “tech”; the API key for this forum is **abc123def** and the posting user is **jdoe**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/accounts/discourse/0/url",
+          "expected": "https://forum.example.com",
+          "source_quote": "**TechForum**, hosted at https://forum.example.com, with the forum identifier “tech”; the API key for this forum is **abc123def** and the posting user is **jdoe**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/accounts/discourse/0/username",
+          "expected": "jdoe",
+          "source_quote": "**TechForum**, hosted at https://forum.example.com, with the forum identifier “tech”; the API key for this forum is **abc123def** and the posting user is **jdoe**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/accounts/github/0/name",
+          "expected": "MyGitHub",
+          "source_quote": "**MyGitHub** and uses the personal access token **ghp_ABCdefGHIjkl**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/accounts/github/0/token",
+          "expected": "ghp_ABCdefGHIjkl",
+          "source_quote": "**MyGitHub** and uses the personal access token **ghp_ABCdefGHIjkl**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/accounts/mastodon/0/name",
+          "expected": "MastoInstance",
+          "source_quote": "**MastoInstance**, whose API base URL is https://mastodon.social/api/v1 and is accessed with the token **masto_token_456**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/accounts/mastodon/0/accessToken",
+          "expected": "masto_token_456",
+          "source_quote": "**MastoInstance**, whose API base URL is https://mastodon.social/api/v1 and is accessed with the token **masto_token_456**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/accounts/mastodon/0/url",
+          "expected": "https://mastodon.social/api/v1",
+          "source_quote": "**MastoInstance**, whose API base URL is https://mastodon.social/api/v1 and is accessed with the token **masto_token_456**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/accounts/twitter/0/name",
+          "expected": "MyTwitter",
+          "source_quote": "**MyTwitter**, is configured with the consumer key **ck_12345**, consumer secret **cs_abcde**, access‑token key **atk_67890**, and access‑token secret **ats_fghij**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/accounts/twitter/0/consumer_key",
+          "expected": "ck_12345",
+          "source_quote": "**MyTwitter**, is configured with the consumer key **ck_12345**, consumer secret **cs_abcde**, access‑token key **atk_67890**, and access‑token secret **ats_fghij**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/accounts/twitter/0/consumer_secret",
+          "expected": "cs_abcde",
+          "source_quote": "**MyTwitter**, is configured with the consumer key **ck_12345**, consumer secret **cs_abcde**, access‑token key **atk_67890**, and access‑token secret **ats_fghij**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/accounts/twitter/0/access_token_key",
+          "expected": "atk_67890",
+          "source_quote": "**MyTwitter**, is configured with the consumer key **ck_12345**, consumer secret **cs_abcde**, access‑token key **atk_67890**, and access‑token secret **ats_fghij**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/accounts/twitter/0/access_token_secret",
+          "expected": "ats_fghij",
+          "source_quote": "**MyTwitter**, is configured with the consumer key **ck_12345**, consumer secret **cs_abcde**, access‑token key **atk_67890**, and access‑token secret **ats_fghij**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/boards/0/repo",
+          "expected": "openai/gpt-4",
+          "source_quote": "repository **openai/gpt-4**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/boards/0/githubAccount",
+          "expected": "MyGitHub",
+          "source_quote": "GitHub account **MyGitHub**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/boards/0/projectName",
+          "expected": "GPT-4 Project",
+          "source_quote": "**GPT-4 Project**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/boards/0/labels/ready",
+          "expected": "ready",
+          "source_quote": "“ready” marks items that can be tweeted and “invalid” marks those that cannot",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/boards/0/labels/invalid",
+          "expected": "invalid",
+          "source_quote": "“ready” marks items that can be tweeted and “invalid” marks those that cannot",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/boards/0/schedulingTime/format",
+          "expected": "YYYY-MM-DD HH:mm Z",
+          "source_quote": "**“YYYY‑MM‑DD HH:mm Z”**",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": [
+            "Source uses nonbreaking hyphens; ASCII hyphens preserve the intended date-format tokens."
+          ]
+        },
+        {
+          "path": "/boards/0/schedulingTime/timezone",
+          "expected": -5,
+          "source_quote": "UTC offset of **‑5** hours",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": [
+            "Source nonbreaking hyphen before5 denotes negative UTC offset, normalized to numeric-5."
+          ]
+        },
+        {
+          "path": "/boards/0/sources/0/type",
+          "expected": "issues",
+          "source_quote": "GitHub issues—where the issue title maps to the source field and the issue description maps to the target field",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/boards/0/sources/0/columns/source",
+          "expected": "title",
+          "source_quote": "GitHub issues—where the issue title maps to the source field and the issue description maps to the target field",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/boards/0/sources/0/columns/target",
+          "expected": "description",
+          "source_quote": "GitHub issues—where the issue title maps to the source field and the issue description maps to the target field",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/boards/0/sources/1/type",
+          "expected": "discourse",
+          "source_quote": "Discourse posts, using the post content as the source field",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/boards/0/sources/1/columns/source",
+          "expected": "post",
+          "source_quote": "Discourse posts, using the post content as the source field",
+          "comparison": "meaning_preserving_label",
+          "required_for_request_success": true,
+          "notes": [
+            "Source says post content; accept post/content labels that represent that field, not a different property."
+          ]
         }
       ],
       "array_matching": {

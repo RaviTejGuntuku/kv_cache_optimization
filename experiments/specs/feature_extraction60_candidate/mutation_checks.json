@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "13 independent original-schema validation checks, not generated model outputs or extra benchmark tasks. Semantic labels derive from source rubrics.",
+  "note": "20 independent original-schema validation checks, not generated model outputs or extra benchmark tasks. Semantic labels derive from source rubrics.",
   "checks": [
     {
       "id": "benchson_train-o39085",
@@ -442,6 +442,459 @@
           }
         ],
         "soil_pH": 6.6
+      },
+      "schema_valid": true,
+      "expected_schema_valid": true,
+      "semantic_valid": false,
+      "semantic_reason": "Changed/removed a source-supported fact or duplicated an observed record.",
+      "validation_errors": []
+    },
+    {
+      "id": "benchson_train-o61781",
+      "mutation": "pattern_property_value_minLength",
+      "changed_path": "/accounts/twitter/0/consumer_key",
+      "instance": {
+        "accounts": {
+          "discourse": [
+            {
+              "name": "TechForum",
+              "forum": "tech",
+              "key": "abc123def",
+              "url": "https://forum.example.com",
+              "username": "jdoe"
+            }
+          ],
+          "github": [
+            {
+              "name": "MyGitHub",
+              "token": "ghp_ABCdefGHIjkl"
+            }
+          ],
+          "mastodon": [
+            {
+              "name": "MastoInstance",
+              "accessToken": "masto_token_456",
+              "url": "https://mastodon.social/api/v1"
+            }
+          ],
+          "twitter": [
+            {
+              "name": "MyTwitter",
+              "consumer_key": "ab",
+              "consumer_secret": "cs_abcde",
+              "access_token_key": "atk_67890",
+              "access_token_secret": "ats_fghij"
+            }
+          ]
+        },
+        "boards": [
+          {
+            "repo": "openai/gpt-4",
+            "githubAccount": "MyGitHub",
+            "projectName": "GPT-4 Project",
+            "labels": {
+              "ready": "ready",
+              "invalid": "invalid"
+            },
+            "schedulingTime": {
+              "format": "YYYY-MM-DD HH:mm Z",
+              "timezone": -5
+            },
+            "sources": [
+              {
+                "type": "issues",
+                "columns": {
+                  "source": "title",
+                  "target": "description"
+                }
+              },
+              {
+                "type": "discourse",
+                "columns": {
+                  "source": "post"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "schema_valid": false,
+      "expected_schema_valid": false,
+      "semantic_valid": false,
+      "semantic_reason": "Changed/removed a source-supported fact or duplicated an observed record.",
+      "validation_errors": [
+        {
+          "validator": "minLength",
+          "instance_path": [
+            "accounts",
+            "twitter",
+            0,
+            "consumer_key"
+          ],
+          "schema_path": [
+            "properties",
+            "accounts",
+            "properties",
+            "twitter",
+            "items",
+            "patternProperties",
+            "^(consumer_(key|secret)|access_token_(key|secret))$",
+            "minLength"
+          ],
+          "message": "'ab' is too short"
+        }
+      ]
+    },
+    {
+      "id": "benchson_train-o61781",
+      "mutation": "semantic_wrong_credential",
+      "changed_path": "/accounts/twitter/0/consumer_key",
+      "instance": {
+        "accounts": {
+          "discourse": [
+            {
+              "name": "TechForum",
+              "forum": "tech",
+              "key": "abc123def",
+              "url": "https://forum.example.com",
+              "username": "jdoe"
+            }
+          ],
+          "github": [
+            {
+              "name": "MyGitHub",
+              "token": "ghp_ABCdefGHIjkl"
+            }
+          ],
+          "mastodon": [
+            {
+              "name": "MastoInstance",
+              "accessToken": "masto_token_456",
+              "url": "https://mastodon.social/api/v1"
+            }
+          ],
+          "twitter": [
+            {
+              "name": "MyTwitter",
+              "consumer_key": "different_credential",
+              "consumer_secret": "cs_abcde",
+              "access_token_key": "atk_67890",
+              "access_token_secret": "ats_fghij"
+            }
+          ]
+        },
+        "boards": [
+          {
+            "repo": "openai/gpt-4",
+            "githubAccount": "MyGitHub",
+            "projectName": "GPT-4 Project",
+            "labels": {
+              "ready": "ready",
+              "invalid": "invalid"
+            },
+            "schedulingTime": {
+              "format": "YYYY-MM-DD HH:mm Z",
+              "timezone": -5
+            },
+            "sources": [
+              {
+                "type": "issues",
+                "columns": {
+                  "source": "title",
+                  "target": "description"
+                }
+              },
+              {
+                "type": "discourse",
+                "columns": {
+                  "source": "post"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "schema_valid": true,
+      "expected_schema_valid": true,
+      "semantic_valid": false,
+      "semantic_reason": "Changed/removed a source-supported fact or duplicated an observed record.",
+      "validation_errors": []
+    },
+    {
+      "id": "benchson_train-sp_353_Normalized",
+      "mutation": "maxProperties_input",
+      "changed_path": "/parameters/inputs/0",
+      "instance": {
+        "enabled": true,
+        "name": "user_profile_enrichment",
+        "vendor": "com.example.enrichments",
+        "parameters": {
+          "cache": {
+            "size": 1000,
+            "ttl": 3600
+          },
+          "database": {
+            "postgresql": {
+              "host": "db.example.com",
+              "port": 5432,
+              "sslMode": true,
+              "username": "enrich_user",
+              "password": "s3cr3t",
+              "database": "enrich_db"
+            }
+          },
+          "inputs": [
+            {
+              "placeholder": 1,
+              "json": {
+                "field": "unstruct_event",
+                "schemaCriterion": "iglu:com.acme/event/jsonschema/1-0-0",
+                "jsonPath": "$.eventData"
+              },
+              "pojo": {
+                "field": "userId"
+              }
+            },
+            {
+              "placeholder": 2,
+              "pojo": {
+                "field": "userId"
+              }
+            }
+          ],
+          "output": {
+            "expectedRows": "AT_LEAST_ONE",
+            "json": {
+              "describes": "ALL_ROWS",
+              "propertyNames": "CAMEL_CASE",
+              "schema": "iglu:com.acme/user_enriched/jsonschema/1-0-0"
+            }
+          },
+          "query": {
+            "sql": "SELECT id, name FROM users WHERE id = {{placeholder_2}}"
+          }
+        }
+      },
+      "schema_valid": false,
+      "expected_schema_valid": false,
+      "semantic_valid": false,
+      "semantic_reason": "Changed/removed a source-supported fact or duplicated an observed record.",
+      "validation_errors": [
+        {
+          "validator": "maxProperties",
+          "instance_path": [
+            "parameters",
+            "inputs",
+            0
+          ],
+          "schema_path": [
+            "properties",
+            "parameters",
+            "properties",
+            "inputs",
+            "items",
+            "maxProperties"
+          ],
+          "message": "{'placeholder': 1, 'json': {'field': 'unstruct_event', 'schemaCriterion': 'iglu:com.acme/event/jsonschema/1-0-0', 'jsonPath': '$.eventData'}, 'pojo': {'field': 'userId'}} has too many properties"
+        }
+      ]
+    },
+    {
+      "id": "benchson_train-sp_353_Normalized",
+      "mutation": "semantic_wrong_cache_ttl",
+      "changed_path": "/parameters/cache/ttl",
+      "instance": {
+        "enabled": true,
+        "name": "user_profile_enrichment",
+        "vendor": "com.example.enrichments",
+        "parameters": {
+          "cache": {
+            "size": 1000,
+            "ttl": 3000
+          },
+          "database": {
+            "postgresql": {
+              "host": "db.example.com",
+              "port": 5432,
+              "sslMode": true,
+              "username": "enrich_user",
+              "password": "s3cr3t",
+              "database": "enrich_db"
+            }
+          },
+          "inputs": [
+            {
+              "placeholder": 1,
+              "json": {
+                "field": "unstruct_event",
+                "schemaCriterion": "iglu:com.acme/event/jsonschema/1-0-0",
+                "jsonPath": "$.eventData"
+              }
+            },
+            {
+              "placeholder": 2,
+              "pojo": {
+                "field": "userId"
+              }
+            }
+          ],
+          "output": {
+            "expectedRows": "AT_LEAST_ONE",
+            "json": {
+              "describes": "ALL_ROWS",
+              "propertyNames": "CAMEL_CASE",
+              "schema": "iglu:com.acme/user_enriched/jsonschema/1-0-0"
+            }
+          },
+          "query": {
+            "sql": "SELECT id, name FROM users WHERE id = {{placeholder_2}}"
+          }
+        }
+      },
+      "schema_valid": true,
+      "expected_schema_valid": true,
+      "semantic_valid": false,
+      "semantic_reason": "Changed/removed a source-supported fact or duplicated an observed record.",
+      "validation_errors": []
+    },
+    {
+      "id": "benchson_train-o39137",
+      "mutation": "oneOf_mixed_closed_shapes",
+      "changed_path": "/fileReplacements/0",
+      "instance": {
+        "browserTarget": "my-app:build",
+        "serverTarget": "my-app:server",
+        "deleteOutputPath": true,
+        "verbose": false,
+        "fileLoaderEmitFile": false,
+        "bundleDependenciesWhitelist": [
+          "express",
+          "cors"
+        ],
+        "fileReplacements": [
+          {
+            "src": "original.txt",
+            "replaceWith": "replacement.txt",
+            "replace": "original.txt",
+            "with": "replacement.txt"
+          },
+          {
+            "replace": "original.txt",
+            "with": "replacement.txt"
+          }
+        ],
+        "partialBrowserConfig": "webpack.browser.config.js",
+        "partialServerConfig": "webpack.server.config.js"
+      },
+      "schema_valid": false,
+      "expected_schema_valid": false,
+      "semantic_valid": false,
+      "semantic_reason": "Changed/removed a source-supported fact or duplicated an observed record.",
+      "validation_errors": [
+        {
+          "validator": "oneOf",
+          "instance_path": [
+            "fileReplacements",
+            0
+          ],
+          "schema_path": [
+            "properties",
+            "fileReplacements",
+            "items",
+            "oneOf"
+          ],
+          "message": "{'src': 'original.txt', 'replaceWith': 'replacement.txt', 'replace': 'original.txt', 'with': 'replacement.txt'} is not valid under any of the given schemas"
+        }
+      ]
+    },
+    {
+      "id": "benchson_train-o83357",
+      "mutation": "alternative_array_minItems",
+      "changed_path": "/copySources/1/source",
+      "instance": {
+        "beforeCmd": "npm install",
+        "copySources": [
+          {
+            "destination": "/var/www/html",
+            "source": "build/"
+          },
+          {
+            "destination": "/etc/config",
+            "source": []
+          }
+        ],
+        "db": {
+          "host": "db.example.com",
+          "port": 5432,
+          "user": "app_user",
+          "pass": "s3cr3tP@ssw0rd",
+          "name": "app_db"
+        },
+        "pause": "onFailure",
+        "testCmd": "npm test -- --coverage",
+        "testTags": [
+          "unit",
+          "integration"
+        ],
+        "tmpDir": "/tmp/app_deploy"
+      },
+      "schema_valid": false,
+      "expected_schema_valid": false,
+      "semantic_valid": false,
+      "semantic_reason": "Changed/removed a source-supported fact or duplicated an observed record.",
+      "validation_errors": [
+        {
+          "validator": "oneOf",
+          "instance_path": [
+            "copySources",
+            1,
+            "source"
+          ],
+          "schema_path": [
+            "properties",
+            "copySources",
+            "items",
+            "properties",
+            "source",
+            "oneOf"
+          ],
+          "message": "[] is not valid under any of the given schemas"
+        }
+      ]
+    },
+    {
+      "id": "benchson_train-o83357",
+      "mutation": "semantic_wrong_destination",
+      "changed_path": "/copySources/1/destination",
+      "instance": {
+        "beforeCmd": "npm install",
+        "copySources": [
+          {
+            "destination": "/var/www/html",
+            "source": "build/"
+          },
+          {
+            "destination": "/etc/other",
+            "source": [
+              "config.yaml",
+              "settings.json"
+            ]
+          }
+        ],
+        "db": {
+          "host": "db.example.com",
+          "port": 5432,
+          "user": "app_user",
+          "pass": "s3cr3tP@ssw0rd",
+          "name": "app_db"
+        },
+        "pause": "onFailure",
+        "testCmd": "npm test -- --coverage",
+        "testTags": [
+          "unit",
+          "integration"
+        ],
+        "tmpDir": "/tmp/app_deploy"
       },
       "schema_valid": true,
       "expected_schema_valid": true,

@@ -212,3 +212,11 @@ all compile.54 rubrics and full artifact/link/runtime readiness remain unfinishe
 See `experiments/specs/feature_extraction60_candidate/READINESS.md` for exact
 profiles, all rejection diagnostics, semantic omission rules and remaining gaps.
 No entire60 freeze, GPU evaluation or full-feature coverage claim is warranted.
+
+Source-review batch2 brings the provisional suite to16 reviewed tasks/190 leaf
+facts and20 independent mutation checks (11 schema-invalid,9 schema-valid factual
+errors).14 reviewed tasks compile;2 remain source-ready/compiler-rejected, keeping
+those categories separate.44 source rubrics remain. Active patternProperties value
+constraints and object-cardinality examples now have source evidence. Custom
+`$extends`/`_uniqueItems` and instance strings AT_LEAST_ONE/CAMEL_CASE are explicitly
+not counted as standard reference/uniqueness/matching/key assertions.

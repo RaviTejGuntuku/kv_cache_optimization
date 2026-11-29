@@ -8,9 +8,9 @@
 | Independent original-schema reference validation |60/60| Exact decimal multiples; format annotations are not asserted |
 | Production-profile compiler accepted |53/60| Compilation only; not tokenizer linking or end-to-end generation |
 | Compiler rejected |7/60| All retained and reported below, no task replacement to conceal rejects |
-| Reviewed per-field source rubrics |6/60|67 leaf facts; all6 also compile |
-| Original-schema separating mutation checks |13|7 schema-invalid +6 schema-valid but factually wrong instances |
-| Full60 ready/frozen |No|54 source rubrics remain; production preparation/linking also remains |
+| Reviewed per-field source rubrics |16/60|190 leaf facts;14 compile,2 have separately recorded compiler rejections |
+| Original-schema separating mutation checks |20|11 schema-invalid +9 schema-valid but factually wrong instances |
+| Full60 ready/frozen |No|44 source rubrics remain; production preparation/linking also remains |
 
 ## Fixed compiler evidence
 
@@ -90,7 +90,7 @@ baseline emitted these documents. No upstream schema/input/reference was changed
 
 ## Remaining blockers, precisely
 
-1.54 per-field source rubrics are unreviewed. Keep o33426 explicitly flagged for
+1.44 per-field source rubrics are unreviewed. Keep o33426 explicitly flagged for
   underdetermined module flags; do not treat its reference as source evidence.
 2.7 original schemas reject; distinguish deliberate shape exclusions from missing
   constructors before deciding task eligibility. No replacements based on wins.
@@ -99,5 +99,33 @@ baseline emitted these documents. No upstream schema/input/reference was changed
 4.Missing actual extraction coverage remains: dependentRequired, contains,
   minContains, maxContains, propertyNames, prefixItems, active recursive refs and
   evaluated closure. Existing source searches do not justify claiming these covered.
-5.Mutation evidence currently covers the six reviewed tasks, not all60 or every
+5.Mutation evidence covers selected reviewed tasks, not all60 or every
   branch. Preserve these distinctions in any website or experiment launch.
+
+## Source review batch2
+
+Ten additional unchanged upstream tasks now have per-field evidence: o72111,
+o28210, o48546, o39137, o83357, o69319, calculate_area_69d66e10,
+kb_529_Normalized, sp_353_Normalized and o61781. Total16 tasks/190 leaf facts.
+The last two add active dynamic-key value constraints and object-cardinality
+coverage. o69319 and calculate_area_69d66e10 remain compiler rejections; source
+readiness does not change their compiler outcome.
+
+Seven additional independent mutations cover a dynamic-key value's minLength,
+maxProperties on enrichment inputs, mixing two exclusive closed object shapes,
+and the array alternative's minItems, plus three schema-valid factual errors.
+Total20 checks:11 invalid-schema and9 schema-valid/semantic-invalid.
+
+Interpretation notes:
+
+- o61781 has `$extends` and `_uniqueItems` custom keywords; these are not standard
+  `$ref`/`uniqueItems` assertions. The coverage claim is only its actual
+  patternProperties value constraints. Its prose post-content label is scored
+  by meaning, and Unicode date-format hyphens are normalized explicitly.
+- sp_353_Normalized's expectedRows=AT_LEAST_ONE and propertyNames=CAMEL_CASE
+  are **instance strings**, not contains/minContains/propertyNames assertions.
+  Actual object cardinality constraints apply to the input configuration objects.
+- Algorithm name AES-128-CTR is normalized to the original schema enum spelling
+  aes-128-ctr; no cipher computation or invented data is needed.
+- API credentials in these upstream synthetic tasks are benchmark values and
+  retained unchanged. No external service is contacted.

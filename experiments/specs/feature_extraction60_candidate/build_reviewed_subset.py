@@ -1,4 +1,4 @@
-"""Evidence-reviewed six-task rubric slice and independent separating mutations."""
+"""Evidence-reviewed incremental rubric slice and independent separating mutations."""
 import copy,json,unicodedata
 from pathlib import Path
 from build import Validator,digest
@@ -56,6 +56,7 @@ def leaves(v,p=''):
  else:yield p,v
 
 def norm(s):return unicodedata.normalize('NFKC',s)
+EVIDENCE.update(json.loads((HERE/'additional_evidence.json').read_text()))
 reviewed=[]
 for key,claims in EVIDENCE.items():
  task=by_id[key];fields=[]
@@ -65,6 +66,12 @@ for key,claims in EVIDENCE.items():
   assert norm(quote) in norm(task['input_text']), (key,quote)
   comparison='exact_decimal_value' if isinstance(value,(int,float)) and not isinstance(value,bool) else 'exact_scalar_value'
   notes=[]
+  if key=='o48546' and pointer=='/cipher':notes=['Normalize source algorithm name AES-128-CTR to canonical schema label aes-128-ctr.']
+  if key=='o83357' and pointer=='/pause':notes=['Map pause only on failure to enum onFailure.']
+  if key=='o61781' and pointer=='/boards/0/schedulingTime/format':notes=['Source uses nonbreaking hyphens; ASCII hyphens preserve the intended date-format tokens.']
+  if key=='o61781' and pointer=='/boards/0/schedulingTime/timezone':notes=['Source nonbreaking hyphen before5 denotes negative UTC offset, normalized to numeric-5.']
+  if key=='o61781' and pointer=='/boards/0/sources/1/columns/source':
+   comparison='meaning_preserving_label';notes=['Source says post content; accept post/content labels that represent that field, not a different property.']
   if key=='o44298' and pointer=='/volume':notes=['75 percent normalizes to0.75; schema default1 is not source evidence.']
   if key=='eval-342' and pointer=='/heritage_region':notes=['Map Balkan foothills to supplied enum label BalkanFoothills.']
   if key=='eval-291' and pointer=='/rind_treatment':notes=['Map washed-rind to enum washed.']
@@ -97,6 +104,15 @@ MUTATIONS=[
  ('eval-342','unique_scalar_array','/viability_test_dates',['2021-09-15','2021-09-15'],False),
  ('eval-392','unique_record_array','/gps_trace','DUPLICATE_FIRST',False),
  ('eval-392','semantic_wrong_pH','/soil_pH',6.6,True),
+ ('o61781','pattern_property_value_minLength','/accounts/twitter/0/consumer_key','ab',False),
+ ('o61781','semantic_wrong_credential','/accounts/twitter/0/consumer_key','different_credential',True),
+ ('sp_353_Normalized','maxProperties_input','/parameters/inputs/0',
+  {**by_id['sp_353_Normalized']['reference']['parameters']['inputs'][0], 'pojo':{'field':'userId'}},False),
+ ('sp_353_Normalized','semantic_wrong_cache_ttl','/parameters/cache/ttl',3000,True),
+ ('o39137','oneOf_mixed_closed_shapes','/fileReplacements/0',
+  {'src':'original.txt','replaceWith':'replacement.txt','replace':'original.txt','with':'replacement.txt'},False),
+ ('o83357','alternative_array_minItems','/copySources/1/source',[],False),
+ ('o83357','semantic_wrong_destination','/copySources/1/destination','/etc/other',True),
 ]
 results=[]
 for key,kind,pointer,replacement,expected_valid in MUTATIONS:
@@ -105,14 +121,16 @@ for key,kind,pointer,replacement,expected_valid in MUTATIONS:
  last=parts[-1]
  if kind=='conditional_required':del container[last]
  elif replacement=='DUPLICATE_FIRST':container[last]=[container[last][0],copy.deepcopy(container[last][0])]
- else:container[last]=replacement
+ else:
+  if isinstance(container,list):container[int(last)]=replacement
+  else:container[last]=replacement
  errors=list(Validator(task['schema']).iter_errors(value));actual_valid=not errors
  assert actual_valid==expected_valid,(key,kind,actual_valid)
  results.append({'id':task['id'],'mutation':kind,'changed_path':pointer,'instance':value,
   'schema_valid':actual_valid,'expected_schema_valid':expected_valid,
   'semantic_valid':False,'semantic_reason':'Changed/removed a source-supported fact or duplicated an observed record.',
   'validation_errors':[{'validator':e.validator,'instance_path':list(e.path),'schema_path':list(e.schema_path),'message':e.message} for e in errors]})
-(HERE/'reviewed_rubrics.json').write_text(json.dumps({'version':1,'status':'six_source_rubrics_frozen_not_entire_suite','rubrics':reviewed,
+(HERE/'reviewed_rubrics.json').write_text(json.dumps({'version':1,'status':'reviewed_source_subset_not_entire_suite','rubrics':reviewed,
  'semantic_policy':'Judge requested facts independently of schema conformance. Numeric lexical forms compare by exact value. Missing optional facts in291 lower recall but do not alone fail its required-fields request. Incorrect emitted optional facts do fail. Record schema validity separately.'},indent=2,ensure_ascii=False)+'\n')
-(HERE/'mutation_checks.json').write_text(json.dumps({'version':1,'note':'13 independent original-schema validation checks, not generated model outputs or extra benchmark tasks. Semantic labels derive from source rubrics.','checks':results},indent=2,ensure_ascii=False)+'\n')
+(HERE/'mutation_checks.json').write_text(json.dumps({'version':1,'note':f'{len(results)} independent original-schema validation checks, not generated model outputs or extra benchmark tasks. Semantic labels derive from source rubrics.','checks':results},indent=2,ensure_ascii=False)+'\n')
 print('reviewed tasks',len(reviewed),'source-supported leaf rubrics',sum(len(t['fields']) for t in reviewed),'mutation checks',len(results))
