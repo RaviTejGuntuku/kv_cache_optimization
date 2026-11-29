@@ -75,11 +75,16 @@ def generate_stream(session, artifact_path, case, vocabulary, *, measure_mass=Tr
             if event.get('status')!='need_stream_input':
                 result=event
             else:
-                runtime.send({'op':'register_vocabulary','vocabulary':[list(v) for v in vocabulary]})
+                runtime.send({'op':'register_vocabulary','vocabulary':[list(v) for v in vocabulary],
+                              'eos_ids':sorted(session.eos)})
                 registered=runtime.receive()
                 if registered.get('status')!='stream_vocabulary':
                     raise RuntimeError('STREAM_VOCABULARY_REGISTRATION_FAILED: '+str(registered))
             if result is None:
+                call['byte_fallback_completion']=dict(
+                    single_byte_coverage=registered.get('single_byte_coverage'),
+                    token_upper_bound=registered.get('completion_token_upper_bound'),
+                    scope='Declared byte limits only; context and deadline failures remain possible')
                 observe('generator_ready')
                 prompt=JsonStream(session.tokenizer,case)
                 ids=list(prompt.ids)

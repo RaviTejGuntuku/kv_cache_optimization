@@ -87,6 +87,7 @@ def main():
     parser.add_argument('--interface',choices=['json_stream','questions'],default='json_stream')
     parser.add_argument('--generation-seconds',type=float,default=300)
     parser.add_argument('--seed',type=int,default=0)
+    parser.add_argument('--source-revision',help='Verified source commit for a synced checkout without Git metadata')
     parser.add_argument('--preflight-only',action='store_true')
     args = parser.parse_args()
     if args.generation_seconds <= 0:
@@ -111,7 +112,7 @@ def main():
         generation_seconds=args.generation_seconds,repetitions=1,retries=0,
         cross_document_kv=False,within_document_kv=True,
         tasks=[t['id'] for t in tasks],task_manifest_sha256=hashlib.sha256(args.tasks.read_bytes()).hexdigest(),
-        source_revision=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+        source_revision=args.source_revision or subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
         source_hashes={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources},
         versions={p:importlib.metadata.version(p) for p in ('torch','transformers','xgrammar')},
         semantic_preflight=checks,comparison='saved historical correctness only; no paired timing claim')
