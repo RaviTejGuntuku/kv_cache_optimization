@@ -172,7 +172,9 @@ def disk_check(system, artifact, path, baselines, vocabulary, tokenizer, vocab_s
 
 
 def evaluate(task, system, artifact, baselines, model, tokenizer, backend, session_type, seconds, seed,
-             checkpoint=None):
+             checkpoint=None, interface="questions"):
+    if interface not in {"questions", "json_stream"}:
+        raise ValueError("UNKNOWN_GENERATION_INTERFACE: "+interface)
     backend.seed_phase(seed)
     session = session_type(model, tokenizer, MODEL, generation_seconds=seconds, instrument=True)
     if checkpoint is not None:
@@ -200,9 +202,16 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
     started = time.monotonic()
     try:
         if system == 'ours':
-            result = artifact.generate(session, instruction(task), task_id=task['id'], observer=observe)
+            generate = artifact.generate_stream if interface == 'json_stream' else artifact.generate
+            row['generation_interface'] = interface
+            result = generate(session, instruction(task), task_id=task['id'], observer=observe)
             row.update(generation=result, output=result.get('output', ''),
                        schema_valid=result['schema_valid'], status=classify_ours(result))
+            if interface == 'json_stream':
+                row['sampled_tokens'] = result.get('sampled_tokens', 0)
+                row['inserted_tokens'] = result.get('inserted_tokens', 0)
+                row['mask_metrics'] = result.get('mask_metrics')
+                row['artifact_reuse'] = result.get('artifact_reuse')
         else:
             if system != 'unconstrained':
                 engine = MeasuredMask(baselines.instantiate(system, artifact), session.eos, SAMPLING['temperature'])

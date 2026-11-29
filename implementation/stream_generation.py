@@ -24,7 +24,7 @@ def forced_tokens(data, tokenizer, vocabulary, fallback):
 
 
 def generate_stream(session, artifact_path, case, vocabulary, *, measure_mass=True,
-                    max_sampled_tokens=None, runtime_executable=None):
+                    max_sampled_tokens=None, runtime_executable=None, observer=None):
     """Fresh document KV, one initial prompt, exact sampled/injected token IDs.
 
     Vocabulary entries are bytes, never decoded individual token strings. Empty
@@ -39,12 +39,12 @@ def generate_stream(session, artifact_path, case, vocabulary, *, measure_mass=Tr
     fallback={piece[0]:i for i,piece in enumerate(vocabulary) if len(piece)==1}
     if len(fallback)!=256:
         raise ValueError('STREAM_REQUIRES_BYTE_COMPLETE_VOCABULARY')
-    prompt=JsonStream(session.tokenizer,case)
-    ids=list(prompt.ids); output=bytearray(); sampled=[]; inserted=[]; steps=[]
+    observe=observer or (lambda event: None)
+    prompt=None; ids=[]; output=bytearray(); sampled=[]; inserted=[]; steps=[]
     events=[]; started=time.monotonic(); mask_seconds=0.;accept_seconds=0.
     session.active_phase='final'
     call=dict(phase='final',protocol='json-byte-stream-v1',input_ids=list(ids),
-              input_text=session.tokenizer.decode(ids,skip_special_tokens=False),
+              input_text='',
               output_ids=[],sampled_ids=sampled,forced_spans=events,finish_reason=None,
               model_call_started=False)
     session.calls.append(call)
@@ -59,6 +59,12 @@ def generate_stream(session, artifact_path, case, vocabulary, *, measure_mass=Tr
             registered=runtime.receive()
             if registered.get('status')!='stream_vocabulary':
                 raise RuntimeError('STREAM_VOCABULARY_REGISTRATION_FAILED: '+str(registered))
+        if result is None:
+            observe('generator_ready')
+            prompt=JsonStream(session.tokenizer,case)
+            ids=list(prompt.ids)
+            call['input_ids']=list(ids)
+            call['input_text']=session.tokenizer.decode(ids,skip_special_tokens=False)
         while result is None:
             prefix=bytes(event['prefix_bytes'])
             if not prefix.startswith(output):
@@ -117,12 +123,18 @@ def generate_stream(session, artifact_path, case, vocabulary, *, measure_mass=Tr
     call['mask_metrics']=dict(enabled=measure_mass,steps=len(steps),per_step=steps,
         removed_mass_sum=sum(s.get('removed_mass',0.) for s in steps),
         argmax_blocked_steps=sum(s['argmax_blocked'] for s in steps))
+    observe('generation_done')
+    observe('validation_start')
     valid=validator_for(case['schema']).is_valid(result['value']) if result.get('status')=='success' else None
     if valid is False:raise AssertionError('SCHEMA_VIOLATING_STREAM_SUCCESS')
     if result.get('status')=='success' and result['json_text'].encode()!=bytes(output):
         raise AssertionError('STREAM_FINAL_WIRE_MISMATCH')
+    observe('validation_done')
+    if hasattr(session,'component_times'):
+        session.component_times['mask_host_seconds']+=mask_seconds
+        session.component_times['accept_host_seconds']+=accept_seconds
     return dict(result=result,schema_valid=valid,output=result.get('json_text',''),
-        protocol='json-byte-stream-v1',calls=[call],messages=prompt.messages,
+        protocol='json-byte-stream-v1',calls=[call],messages=prompt.messages if prompt is not None else [],
         sampled_tokens=len(sampled),inserted_tokens=len(inserted),
         mask_metrics=call['mask_metrics'],retries=0,
         completion_guarantee=None,tokenizer_linked_frontier=False)

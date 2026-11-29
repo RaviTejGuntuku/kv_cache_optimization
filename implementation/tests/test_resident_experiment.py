@@ -41,6 +41,23 @@ class ResidentTests(unittest.TestCase):
         self.assertEqual(row['timing']['resident_request_seconds'], 4)
         self.assertEqual(row['timing']['validation_seconds'], 2)
 
+    def test_stream_interface_routes_and_separates_validation(self):
+        calls=[]
+        def generate(session, task, *, task_id, observer):
+            calls.append((task,task_id))
+            for event in ('generator_ready','generation_done','validation_start','validation_done'):
+                observer(event)
+            return dict(result={'status':'success','value':None},output='null',schema_valid=True)
+        artifact=SimpleNamespace(generate_stream=generate,
+            _holes=SimpleNamespace(client=SimpleNamespace(command=lambda **kw:{})))
+        row=evaluate(self.task,'ours',artifact,None,None,Tokenizer(),
+            SimpleNamespace(seed_phase=lambda _:None),Session,300,0,interface='json_stream')
+        self.assertEqual(calls,[('Return null','test')])
+        self.assertEqual(row['generation_interface'],'json_stream')
+        self.assertEqual(row['status'],'valid_completion')
+        self.assertIsNotNone(row['timing']['validation_seconds'])
+        self.assertIsNotNone(row['timing']['generation_seconds'])
+
     def test_rejection_is_not_a_generation_timeout(self):
         error = ValueError('SCHEMA_PREPARATION_FAILED: {"status":"rejected","code":"UNSUPPORTED"}')
         self.assertEqual(preparation_failure(error)['status'], 'compiler_rejection')

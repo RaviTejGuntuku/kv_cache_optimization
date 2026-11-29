@@ -50,8 +50,10 @@ class StreamGenerationTests(unittest.TestCase):
             r=subprocess.run([str(COMPILER),str(p),str(budget)],capture_output=True,text=True)
             compiled=json.loads(r.stdout);self.assertEqual(compiled['status'],'compiled',compiled)
             artifact=root/'artifact.json';artifact.write_text(json.dumps(compiled['artifact']))
+            events=[]
             result=generate_stream(session,artifact,dict(task='Extract supplied facts',
-                source='SOURCE TEXT',schema=schema),vocab)
+                source='SOURCE TEXT',schema=schema),vocab,observer=events.append)
+            self.assertEqual(events,['generator_ready','generation_done','validation_start','validation_done'])
         self.assertEqual(result['result']['status'],'success',result)
         self.assertEqual(result['output'],target)
         self.assertTrue(result['schema_valid'])
