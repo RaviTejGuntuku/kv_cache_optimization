@@ -297,3 +297,22 @@ Combined native/adapter/prompt/scheduling suite49/49passed after integration.
 Latest locally synced report46/60:44schema-valid,2intendedrejections;18semantic
 passes,26failures,2unavailable. Website refreshed; semantic regression remains
 the primary issue. Remaining14 tasks still pending in this snapshot.
+
+## Live run and isolated website cohorts — 2026-11-29 23:51 UTC
+
+Latest synced original stream snapshot56/60:54schema-valid documents,2intended
+rejections;18semanticpass/35fail/1review/2unavailable. All six new support cases
+M293/M274/M283/M253/M272/M284 produced valid documents on the real model;
+M287/T20 rejected. Semantic improvement has NOT been achieved.
+
+Website f48f640f1 restarted and browser-verified: initial, boundary_v2, prompt_v3
+selectors use whitelisted separate report roots. Absent cohorts show pending, no
+counts inferred. Current website process started through tool session91329.
+Boundary snapshot490179596 is staged, not executed; /tmp/run-boundary-v2.sh
+refuses overlap with originalPID23420 and checks approved session deadline.
+Original run last verified active, B-kb_1028 runtime CPU-heavy; read-only profiling
+audit assigned. No early cancellation/retry or schema-size cutoff.
+Field-order audit6893dc0c0:28/60source schemas affected by required-first order;
+possible semantic mechanism, no ordering implementation change yet. New60 source
+rubrics33/60complete with398leaf evidence entries; suite still provisional.
+Gates3/7.
