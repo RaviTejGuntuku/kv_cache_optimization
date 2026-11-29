@@ -4,6 +4,7 @@ Initial correctness adapter: native token probing is intentionally explicit and
 measured. This is not yet a tokenizer-linked/cached frontier implementation.
 """
 import hashlib
+from copy import deepcopy
 import time
 import torch
 from implementation.json_stream import JsonStream
@@ -50,6 +51,24 @@ def generate_stream(session, artifact_path, case, vocabulary, *, measure_mass=Tr
     session.calls.append(call)
     kwargs={} if runtime_executable is None else {'executable':runtime_executable}
     result=None
+    caught=None
+    checkpoint_seconds=0.
+
+    def checkpoint(kind):
+        nonlocal checkpoint_seconds
+        callback=getattr(session,'checkpoint',None)
+        if callback is None:
+            return
+        before=time.monotonic()
+        snapshot=dict(call,checkpoint_kind=kind,output_bytes_hex=bytes(output).hex(),
+            sampled_tokens=len(sampled),inserted_tokens=len(inserted),
+            mask_metrics=dict(enabled=measure_mass,steps=len(steps),per_step=steps,
+                removed_mass_sum=sum(s.get('removed_mass',0.) for s in steps)))
+        try:
+            callback(deepcopy(snapshot))
+        finally:
+            checkpoint_seconds+=time.monotonic()-before
+
     try:
         with RuntimeSession(artifact_path,stream=True,**kwargs) as runtime:
             event=runtime.receive()
@@ -116,8 +135,12 @@ def generate_stream(session, artifact_path, case, vocabulary, *, measure_mass=Tr
                 if event.get('status')!='need_stream_input':
                     result=event;call['finish_reason']='runtime_error';break
                 ids.append(token);output.extend(piece)
+                if len(sampled)%128==0:
+                    checkpoint('periodic')
+                    session.progress('JSON stream sampled tokens: '+str(len(sampled)),flush=True)
                 session.forward([token],kind='decode')
     except Exception as error:
+        caught=error
         call['finish_reason']=getattr(error,'status','runtime_failure')
         call['error']=str(error)
         raise
@@ -133,7 +156,15 @@ def generate_stream(session, artifact_path, case, vocabulary, *, measure_mass=Tr
         if hasattr(session,'component_times'):
             session.component_times['mask_host_seconds']+=mask_seconds
             session.component_times['accept_host_seconds']+=accept_seconds
-        observe('generation_done')
+        try:
+            checkpoint('end')
+        except Exception as error:
+            call['checkpoint_error']=str(error)
+            if caught is None:
+                raise
+        finally:
+            call['checkpoint_seconds']=checkpoint_seconds
+            observe('generation_done')
     observe('validation_start')
     valid=validator_for(case['schema']).is_valid(result['value']) if result.get('status')=='success' else None
     if valid is False:raise AssertionError('SCHEMA_VIOLATING_STREAM_SUCCESS')

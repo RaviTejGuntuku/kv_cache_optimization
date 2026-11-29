@@ -24,6 +24,7 @@ class ScriptedSession:
         self.tokenizer=StreamTokenizer();self.vocabulary=vocabulary;self.target=target.encode()
         self.ids=[];self.calls=[];self.cache=None;self.logits=None;self.eos={256}
         self.config={'do_sample':False};self.context=100000;self.prefills=[]
+        self.snapshots=[];self.checkpoint=self.snapshots.append;self.progress=lambda *a,**kw:None
 
     def check(self,n):
         if n>self.context:raise ValueError('CONTEXT_LIMIT_EXCEEDED')
@@ -114,6 +115,17 @@ class StreamGenerationTests(unittest.TestCase):
         self.assertEqual(call['mask_metrics']['steps'],1)
         self.assertIn('removed_mass',call['mask_metrics']['per_step'][0])
         self.assertEqual(events,['generator_ready','generation_done'])
+
+    def test_periodic_checkpoint_retains_detached_diagnostics(self):
+        result,session=self.run_schema({'type':'string','pattern':'^[ab]{130}$'},'"'+'a'*130+'"')
+        self.assertEqual([s['checkpoint_kind'] for s in session.snapshots],['periodic','end'])
+        first,last=session.snapshots
+        self.assertEqual(first['sampled_tokens'],128)
+        self.assertEqual(first['mask_metrics']['steps'],128)
+        self.assertEqual(last['sampled_tokens'],130)
+        self.assertEqual(len(first['sampled_ids']),128)
+        self.assertEqual(bytes.fromhex(first['output_bytes_hex']),b'"'+b'a'*128)
+        self.assertIn('checkpoint_seconds',result['calls'][0])
 
     def test_forced_partial_utf8_uses_exact_fallback(self):
         vocab=[bytes([i]) for i in range(256)]
