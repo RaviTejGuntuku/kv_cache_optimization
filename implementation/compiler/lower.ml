@@ -2453,7 +2453,11 @@ and lower_controlled_conditional context path xs =
               | Some schema -> Normalize.schema schema
               | None -> unavailable "Conditional consequence intersection constructor pending"
             in
-            Some (choice, lower_schema context path residual))
+            let continuation = lower_schema context path residual in
+            let continuation = match choice with
+              | Missing -> continuation
+              | Known _ | Other_strings _ -> Controller_order.apply controller continuation in
+            Some (choice, continuation))
   in
   if branches = [] then
     empty_alternatives path

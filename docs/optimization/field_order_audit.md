@@ -39,3 +39,16 @@ M140's omission, M277's optional omissions, and T09's early skip are consistent 
 5. Rebuild canonical DFAs, exclusions/capacity tables, minimum costs and dependency indices from the reordered plans. Verify every old reference/output remains semantically reachable after canonical reserialization, then test cross-branch duplicate rejection with branches that declare identical keys in opposite orders.
 
 No compiler/runtime edits or GPU deployment accompany this audit. Keep the boundary-whitespace cohort isolated; measure field order as a subsequent change. The proposed fixed order retains semantic JSON alternatives, not every possible byte serialization.
+
+## Confirmed conditional serialization defect and narrow fix
+
+Fresh CPU probing identified a stronger issue than optional-field attention: conditional branches used different field orders, so choosing a controller key could silently commit to a subset of controller values.
+
+- M-eval-284: `tanker` branch started with required `hazmat_certificate_id`, whereas the other branches started with `vessel_type`. A `vessel_type`-first prefix therefore blocked `tanker`. Likewise `corroded` required `corrosion_report` before `hull_keel_condition`.
+- M-eval-276: `raw` required `batch_trace_code` first; selecting the `pasteurization_status` key first left only `pasteurized`.
+
+The original references were globally reachable in their branch-specific order; CPU replay accepted both. Reordering those same valid instances to put their controllers first yielded `document_masked`. Thus reference reachability alone did not test the intended model/generator handoff.
+
+The narrow fix is implemented in typed pass `implementation/compiler/controller_order.ml`, invoked for present conditional continuations after lowering. It places the controller before its consequence fields consistently, traverses union/object-component continuations, remaps presence-dependency indices, and rebuilds counted-object completion tables. Absent-controller branches remain absent. No values, fields, branches, or feasibility alternatives are removed. This implements the dependency direction controller → consequences, without the broader declaration-order proposal above.
+
+Validation: fresh production-policy M284/M276 references accepted with controller-first wires; generic present/absent optional-controller alternatives accepted; counted continuation cost regression passed; original G2 six accepted/two intentionally rejected unchanged. OCaml test suite passes. Sixty existing runtime/stream/presence/constructor tests and three focused controller-wire tests pass. No GPU deployment was performed by this agent.
