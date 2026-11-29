@@ -4,6 +4,7 @@
 #include <set>
 #include <variant>
 #include <memory>
+#include <functional>
 #include "table_dfa.hpp"
 #include "string_length_dfa.hpp"
 #include "number_mask.hpp"
@@ -11,6 +12,34 @@
 
 struct StreamUnsupported : std::invalid_argument {
     explicit StreamUnsupported(const std::string& operation):std::invalid_argument(operation) {}
+};
+
+// Registered once per tokenizer. Empty tokens have no terminal and cannot make
+// a non-EOS decode step without consuming document bytes.
+struct StreamVocabulary {
+    struct Node {
+        std::vector<std::pair<unsigned char,size_t>> children;
+        std::vector<size_t> tokens;
+    };
+    std::vector<Node> nodes{1};
+    size_t size=0;
+    std::array<int64_t,256> byte_tokens;
+    explicit StreamVocabulary(const std::vector<std::vector<unsigned char>>& vocabulary,const std::vector<size_t>& eos={}):size(vocabulary.size()) {
+        byte_tokens.fill(-1);
+        for(size_t token=0;token<vocabulary.size();++token) {
+            const auto& bytes=vocabulary[token];if(bytes.empty()) continue;
+            if(bytes.size()==1 && byte_tokens[bytes[0]]<0 && std::find(eos.begin(),eos.end(),token)==eos.end()) byte_tokens[bytes[0]]=static_cast<int64_t>(token);
+            size_t node=0;
+            for(unsigned char byte:bytes) {
+                size_t next=SIZE_MAX;
+                for(auto [label,child]:nodes[node].children) if(label==byte) {next=child;break;}
+                if(next==SIZE_MAX) {next=nodes.size();nodes[node].children.push_back({byte,next});nodes.emplace_back();}
+                node=next;
+            }
+            nodes[node].tokens.push_back(token);
+        }
+    }
+    size_t byte_coverage() const {return std::count_if(byte_tokens.begin(),byte_tokens.end(),[](auto token){return token>=0;});}
 };
 
 // An opt-in byte frontier over constructor continuations. Epsilon alternatives
@@ -682,6 +711,18 @@ public:
         if(token.empty()) return false;
         auto copy=*this;for(unsigned char c:token) if(!copy.byte(c)) return false;return true;
     }
+    std::vector<bool> mask(const StreamVocabulary& vocabulary) const {
+        std::vector<bool> allowed(vocabulary.size,false);
+        std::function<void(size_t,const StreamFrontier&)> visit=[&](size_t node,const StreamFrontier& state) {
+            for(size_t token:vocabulary.nodes[node].tokens) allowed[token]=true;
+            for(auto [label,child]:vocabulary.nodes[node].children) {
+                auto next=state;
+                if(next.byte(label)) visit(child,next);
+            }
+        };
+        visit(0,*this);return allowed;
+    }
+    size_t remaining_byte_allowance() const {return maximum-output.size();}
     bool accept(const std::vector<unsigned char>& token) {
         if(!accepts(token)) return false;
         for(unsigned char c:token) byte(c);return true;

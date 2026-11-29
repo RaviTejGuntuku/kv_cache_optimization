@@ -1177,6 +1177,7 @@ int main(int argc,char** argv) {
             std::cout<<frontier.event().dump()<<'\n'<<std::flush;
             std::string line;
             std::vector<std::vector<unsigned char>> vocabulary;
+            std::unique_ptr<StreamVocabulary> vocabulary_trie;
             auto token_bytes=[](const J& values) {
                 if(!values.is_array()) error("INVALID_REQUEST","Token bytes must be an array");
                 std::vector<unsigned char> bytes;
@@ -1192,16 +1193,23 @@ int main(int argc,char** argv) {
                 if(operation=="register_vocabulary") {
                     vocabulary.clear();
                     for(const auto& token:command.at("vocabulary")) vocabulary.push_back(token_bytes(token));
-                    std::cout<<J{{"status","stream_vocabulary"},{"size",vocabulary.size()}}.dump()<<'\n'<<std::flush;
+                    std::vector<size_t> eos=command.value("eos_ids",std::vector<size_t>{});
+                    if(command.contains("eos_id")) eos.push_back(command.at("eos_id").get<size_t>());
+                    vocabulary_trie=std::make_unique<StreamVocabulary>(vocabulary,eos);
+                    std::cout<<J{{"status","stream_vocabulary"},{"size",vocabulary.size()},
+                        {"single_byte_coverage",vocabulary_trie->byte_coverage()},
+                        {"completion_token_upper_bound",vocabulary_trie->byte_coverage()==256 && frontier.remaining_byte_allowance()<SIZE_MAX?J(frontier.remaining_byte_allowance()+1):J(nullptr)}}.dump()<<'\n'<<std::flush;
                 } else if(operation=="mask") {
                     J mask=J::array();
                     if(command.contains("vocabulary")) {
                         for(const auto& token:command.at("vocabulary")) mask.push_back(frontier.accepts(token_bytes(token)));
                     } else {
                         if(vocabulary.empty()) error("INVALID_REQUEST","Register a vocabulary before requesting a mask");
-                        for(const auto& token:vocabulary) mask.push_back(frontier.accepts(token));
+                        mask=frontier.mask(*vocabulary_trie);
                     }
-                    std::cout<<J{{"status","stream_mask"},{"allowed",mask},{"can_finish",frontier.complete()}}.dump()<<'\n'<<std::flush;
+                    std::cout<<J{{"status","stream_mask"},{"allowed",mask},{"can_finish",frontier.complete()},
+                        {"completion_token_upper_bound",vocabulary_trie && vocabulary_trie->byte_coverage()==256 && frontier.remaining_byte_allowance()<SIZE_MAX
+                            ?J(frontier.remaining_byte_allowance()+1):J(nullptr)}}.dump()<<'\n'<<std::flush;
                 } else if(operation=="accept") {
                     if(!frontier.accept(token_bytes(command.at("bytes"))))
                         error("MODEL_OUTPUT_INVALID","Token leaves the feasible JSON frontier");

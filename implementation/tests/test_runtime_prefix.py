@@ -101,7 +101,9 @@ class NativeStreamFrontierTests(unittest.TestCase):
             if desired.startswith(initial) and len(initial)<len(desired):
                 remainder=desired[len(initial):]
                 registered=send({'op':'register_vocabulary','vocabulary':[list(remainder),[],[255]]})
-                self.assertEqual(registered,{'status':'stream_vocabulary','size':3})
+                self.assertEqual(registered['status'],'stream_vocabulary')
+                self.assertEqual(registered['size'],3)
+                self.assertIsNone(registered['completion_token_upper_bound'])
                 mask=send({'op':'mask'})
                 self.assertEqual(mask['allowed'],[True,False,False])
             while True:
@@ -257,6 +259,52 @@ class NativeStreamFrontierTests(unittest.TestCase):
             artifact['max_output_bytes']=200000000
             artifact['plan']['completion_max_bytes']=4
         self.stream({'type':'string'},'"x"',artifact_mutator=large_document,rejected=('"xxx"',))
+
+    def test_trie_masks_and_byte_fallback_completion_bound(self):
+        from jsonschema import Draft202012Validator
+        schemas=[{'type':'string'},
+            {'type':'array','items':{'type':'string','pattern':'^[abc]+$'},'uniqueItems':True,
+             'contains':{'pattern':'^a'},'minContains':1,'maxContains':1,'minItems':2,'maxItems':3},
+            {'type':'object','patternProperties':{'^[abc]+$':{'type':'boolean'}},
+             'additionalProperties':False,'minProperties':2,'maxProperties':3}]
+        vocabulary=[[byte] for byte in range(256)]+[[],list(b'abc'),list(b'"a","b"]'),list(b'abc')]
+        for schema in schemas:
+            compiled=self.compile(schema,40);self.assertEqual(compiled['status'],'compiled',compiled)
+            path=self.path/'adversarial-stream.json';path.write_text(exact_json(compiled['artifact']))
+            process=subprocess.Popen([str(finite.RUNTIME),str(path),'--interactive-stream'],
+                stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+            def send(command):
+                process.stdin.write(json.dumps(command)+'\n');process.stdin.flush()
+                return json.loads(process.stdout.readline())
+            try:
+                event=json.loads(process.stdout.readline())
+                registry=send({'op':'register_vocabulary','vocabulary':vocabulary,'eos_id':256})
+                bound=registry['completion_token_upper_bound']
+                self.assertEqual(registry['single_byte_coverage'],256)
+                self.assertEqual(bound,41-len(event['prefix_bytes']))
+                steps=0
+                while True:
+                    trie=send({'op':'mask'});direct=send({'op':'mask','vocabulary':vocabulary})
+                    self.assertEqual(trie['allowed'],direct['allowed'])
+                    self.assertLessEqual(trie['completion_token_upper_bound'],bound-steps)
+                    candidates=[i for i,allowed in enumerate(trie['allowed']) if allowed]
+                    if not candidates:
+                        self.assertTrue(trie['can_finish'],trie)
+                        result=send({'op':'finish'});steps+=1
+                        self.assertEqual(result['status'],'success',result)
+                        self.assertTrue(Draft202012Validator(schema).is_valid(result['value']))
+                        break
+                    # Deliberately avoid completion while another legal token exists.
+                    preferred=[i for i in candidates if vocabulary[i] not in ([34],[93],[125])]
+                    token=max(preferred or candidates)
+                    event=send({'op':'accept','bytes':vocabulary[token]});steps+=1
+                    self.assertEqual(event['status'],'need_stream_input',event)
+                    self.assertLess(steps,bound)
+                self.assertLessEqual(steps,bound)
+            finally:
+                process.stdin.close()
+                if process.poll() is None:process.terminate()
+                process.wait(timeout=5);process.stdout.close();process.stderr.close()
 
     def test_ambiguous_union_retains_alternatives(self):
         schema={'anyOf':[{'type':'string','pattern':'^ab$'},
