@@ -5,8 +5,8 @@ The old seven gates and three-case deferral are superseded by the current specs.
 
 ## Current stage
 
-Gates **0/7 verified** under the revised goal. Stage: repository synchronization
-and complete root-cause analysis BEFORE more implementation. No GPU is running
+Gates **1/7 verified** under the revised goal. Stage: complete root-cause
+analysis BEFORE more implementation. No GPU is running
 or approved for this new cycle. Implementation agents stopped at user's request;
 restart only under the new root-cause-first workflow.
 
@@ -16,7 +16,7 @@ restart only under the new root-cause-first workflow.
 
 | Gate | State |
 |---|---|
-| G0 main committed/pushed/verified | In progress: relevant source checkpoints committed; initial push rejected because remote has four additional commits; integrating without force push |
+| G0 main committed/pushed/verified | Complete:4e3035caa pushed to origin/main; remote history preserved; six oversized generated files retained locally with provenance manifest |
 | G1 complete root-cause audit | Initial findings documented; full output/context audit pending |
 | G2 all8 cases supported end to end | Three nested cases pass small-profile CPU tests; production profile and other cases unresolved |
 | G3 semantic interface | Append-only token buffer tested; native prefix exposure checkpoint builds but not end-to-end verified; string reserialization seam unresolved |
@@ -52,7 +52,7 @@ Evidence links:
 
 ## Next actions
 
-1. Resolve remote main divergence and push reviewed project/spec checkpoints.
+1. Repository sync complete; preserve local history branch codex/pre-publication-history-20261129. See LOCAL_LARGE_ARTIFACTS.json for the six files excluded from publication due to GitHub limits.
 2. Produce full semantic-failure/rejection issue table and context delivery audit.
 3. Only then resume constructor/interface implementation, CPU-first.
 4. Source/freeze new60, prepare an informative pilot, request GPU session approval.
@@ -82,3 +82,13 @@ Evidence links:
   rejection timeout; expensive numeric lowering may require profiling.
 - Gates remain0/7: continuous-prefix stream and real-model evidence are still pending.
   No GPU launched. Next: runtime prefix handoff and optimized baseline integration.
+
+## Publication checkpoint
+
+2026-11-29: source and specifications published as4e3035caa on main, with
+origin/main ancestry retained (no force push). The prior1217+local commits and
+raw large artifacts remain on codex/pre-publication-history-20261129. This
+snapshot avoids oversized blobs in unpublished history; it does not delete local
+measurement files. Full history commit6a16e96a974015efe3318e8dc4e058693a12f527.
+Temporary collision backups remain /tmp/kv-optimization-sync-backup; all29
+colliding raw files matched the merged versions byte-for-byte. README preserved.
