@@ -12,12 +12,48 @@ M-eval-283, M-eval-253, M-eval-272 and M-eval-284. A production-policy regressio
 compiles/certifies all six and asserts rejection of the other two.
 
 The rule is structural: branches must be independently constructible; consequences
-cannot constrain their already-chosen controller. Positive presence groups cannot
+cannot change or invalidate their already-chosen controller. Assertions proved
+redundant are retained semantically and removed from the execution obligation. Positive presence groups cannot
 be coupled to exclusions, dependencies, property counts or overlapping conditional
 components. Unique item domains containing arrays are deferred. Scalar uniqueness,
 closed scalar-record uniqueness, same-controller conditional trees and independent
 positive presence groups remain supported. No task-ID, time or plan-size tests
-implement this boundary. Thirty-four focused tests pass, with no skipped tests.
+implement this boundary. Forty-six focused tests pass after the controller-restatement refinement, with no skipped tests.
+
+### Fresh corrected-scope verification
+
+`corrected_scope/summary.json` records **6/6 full round-trip passes and 2/2 expected
+policy rejections**, using Qwen3-8B's full 151936-slot vocabulary. M287 and T20 never
+enter mask linking/export in this run. Every accepted reference is schema-valid
+and exactly preserved both resident and after disk load.
+
+| Task | Compile/certify s | Link s | Bundle MB | Disk load s | Outcome |
+|---|---:|---:|---:|---:|---|
+| M-eval-253 | 1.14 | 2.67 | 112.72 | 23.44 | Resident + disk pass |
+| M-eval-272 | 1.03 | 2.33 | 94.15 | 18.56 | Resident + disk pass |
+| M-eval-274 | 0.99 | 1.41 | 17.45 | 3.75 | Resident + disk pass |
+| M-eval-283 | 0.91 | 0.99 | 7.74 | 1.43 | Resident + disk pass |
+| M-eval-284 | 0.71 | 1.64 | 8.23 | 1.35 | Resident + disk pass |
+| M-eval-287 | 0.01 | — | — | — | Expected policy rejection |
+| M-eval-293 | 1.40 | 1.56 | 8.91 | 1.60 | Resident + disk pass |
+| T20 | 0.14 | — | — | — | Expected policy rejection |
+
+The six references exercise 62 holes and 256 tokens per execution mode. This is
+scripted CPU reachability evidence, not model semantic accuracy.
+
+Commit `12a090b65` permits repeated controller requirements when presence is
+already established, identical source assertions, and scalar assertions entailed
+by the already-enumerated finite root-guard alternatives. It does not invoke SAT.
+A proof using only the enclosing root arm may still conservatively reject a
+restatement requiring additional nested-guard facts. This implementation limit is
+separate from the user's intended semantic rule.
+
+A schema-position audit found **0/60** direct controller restatements in each of
+`targeted_semantic60` and `feature_extraction60_candidate`, with no indirect
+whole-guard/whole-arm references requiring resolution. This is a targeted audit,
+not a full compiler-coverage sweep. After the refinement, all six freshly compiled
+artifact hashes are **identical** to the artifacts used in the completed round-trip
+cohort; `controller_refinement_artifact_identity.json` records the comparison.
 
 The measurements below are **historical diagnostics from the frozen pre-correction
 compiler**, retained intact. They do not override the current six-case support rule.

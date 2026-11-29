@@ -50,6 +50,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--tasks',nargs='+',default=DEFAULT_IDS)
+    parser.add_argument('--expect-rejected',nargs='*',default=[],help='Explicit protocol expectations; do not link these schemas')
     parser.add_argument('--tokenizer',choices=['qwen','qwen_full','byte'],default='qwen_full')
     args = parser.parse_args(); output=args.output.resolve();output.mkdir(parents=True,exist_ok=True)
     snapshot=freeze(output)
@@ -59,6 +60,7 @@ def main():
     import torch
     torch.set_num_threads(1)
     from implementation.prepared_schema import PreparedSchema,artifact_json
+    from implementation.sequential_run import prepare_strict_source
     from implementation.runtime_session import RuntimeSession
     from implementation.probe_generation import steer,canonical_wire,numeric_probe_wire,equal
     from implementation.run_semantic_tasks import exact_json,parse_final
@@ -129,6 +131,15 @@ def main():
         task=tasks[identity];row=dict(task=identity,tokenizer=args.tokenizer,vocab_size=len(vocabulary),eos_id=eos,numeric_profile=dict(significant_digits=16,min_order=-12,max_order=12),policy=policy,schema_sha256=hashlib.sha256(exact_json(task['schema']).encode()).hexdigest())
         handle=loaded=None
         try:
+            if identity in args.expect_rejected:
+                stage(identity,'expected_rejection_check')
+                prepared=prepare_strict_source(task['schema'],'',completion_policy=policy)
+                row['compilation']={k:v for k,v in prepared['compiled'].items() if k!='artifact'}
+                row['timings']={'compile_seconds':prepared['compile_seconds']}
+                row['status']=('expected_rejection' if row['compilation'].get('code')=='UNSUPPORTED_COMBINATION'
+                               else 'unexpected_scope_result')
+                stage(identity,'complete',status=row['status'],compilation=row['compilation'])
+                continue
             stage(identity,'prepare_start')
             handle=PreparedSchema.prepare(task['schema'],vocab,tokenizer,len(vocabulary),completion_policy=policy,mask_mode=2,measure_mass=False)
             row['timings']=handle.timings;row['manifest']=handle.manifest
