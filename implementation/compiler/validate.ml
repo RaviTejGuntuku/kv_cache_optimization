@@ -21,22 +21,6 @@ let has_lookaround pattern =
   in
   scan 0 false false
 
-let rec record_contains_array = function
-  | `Assoc xs -> (
-      let array_type =
-        match get "type" xs with
-        | Some (`String "array") -> true
-        | Some (`List ts) -> List.mem (`String "array") ts
-        | _ -> false
-      in
-      array_type
-      ||
-      match get "properties" xs with
-      | Some (`Assoc ps) ->
-          List.exists (fun (_, v) -> record_contains_array v) ps
-      | _ -> false)
-  | _ -> false
-
 (* Validate schema positions before constructor selection. A property named
    "items" is data here, not the items keyword; const/default payloads are opaque. *)
 let rec structure ?(legacy = false) path schema =
@@ -47,12 +31,6 @@ let rec structure ?(legacy = false) path schema =
       vocabulary path xs;
       if List.mem_assoc "$dynamicRef" xs || List.mem_assoc "$recursiveRef" xs
       then fail Unsupported_feature path "Dynamic references outside policy";
-      (match (get "uniqueItems" xs, get "items" xs) with
-      | Some (`Bool true), Some item when record_contains_array item ->
-          fail Unsupported_combination path
-            "Unique item domains containing arrays are outside the initial \
-             policy"
-      | _ -> ());
       (match get "pattern" xs with
       | Some (`String p) when has_lookaround p ->
           fail Unsupported_combination (path ^ "/pattern")

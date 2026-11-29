@@ -4,6 +4,22 @@ exception Unsupported of string
 
 let literal = Canonical_string.literal
 
+(* A homogeneous sequence has one distinguished first element only when no
+   prefix has already emitted an item. Empty and nonempty alternatives are
+   disjoint; repetition preserves item order without enumerating sequences. *)
+let repeated_items ~first item minimum maximum =
+  if maximum = Some 0 then Epsilon
+  else if not first then Repeat (Seq [ literal ","; item ], minimum, maximum)
+  else
+    let nonempty =
+      Seq
+        [ item;
+          Repeat
+            (Seq [ literal ","; item ], max 0 (minimum - 1),
+             Option.map (fun count -> count - 1) maximum) ]
+    in
+    if minimum = 0 then Alt [ Epsilon; nonempty ] else nonempty
+
 let rec expression numeric_profile (plan : Plan.t) =
   match plan.node with
   | Plan.Integer_choices values ->
@@ -43,6 +59,40 @@ let rec expression numeric_profile (plan : Plan.t) =
   | Plan.String_value bounds ->
       Canonical_string.expression ~minimum:bounds.lower ~maximum:bounds.upper
   | Plan.Regular_string regular -> Automaton regular.automaton
+  | Plan.Array array ->
+      (* Preserve the typed plan's count assertions. Once embedded in this DFA,
+         nested arrays are bounded by those assertions and the canonical item's
+         wire-byte allowance; a later structural max_items traversal cannot see
+         or independently cap these nested repetitions. *)
+      let body =
+        match array.item with
+        | None -> Epsilon
+        | Some item ->
+            repeated_items ~first:true (expression numeric_profile item)
+              array.item_count.lower array.item_count.upper
+      in
+      Seq [ literal "["; body; literal "]" ]
+  | Plan.Tuple tuple ->
+      let rec suffix position = function
+        | _ when position = tuple.length_maximum -> Epsilon
+        | [] -> (
+            match tuple.tail with
+            | None -> Epsilon
+            | Some item ->
+                repeated_items ~first:(position = 0)
+                  (expression numeric_profile item)
+                  (max 0 (tuple.length_minimum - position))
+                  (Some (tuple.length_maximum - position)))
+        | item :: rest ->
+            let included =
+              Seq
+                [ (if position = 0 then Epsilon else literal ",");
+                  expression numeric_profile item; suffix (position + 1) rest ]
+            in
+            if position >= tuple.length_minimum then Alt [ Epsilon; included ]
+            else included
+      in
+      Seq [ literal "["; suffix 0 tuple.prefix; literal "]" ]
   | Plan.Object record ->
       if record.additional <> Plan.Closed then
         raise (Unsupported "Canonical record must be closed");
@@ -84,7 +134,7 @@ let rec expression numeric_profile (plan : Plan.t) =
         |> List.map (fun (branch : Plan.branch) ->
             expression numeric_profile branch.alternative))
   | Plan.Call _ | Plan.Dictionary _ | Plan.Any_json | Plan.Number_value _
-  | Plan.Array _ | Plan.Tuple _ | Plan.Unique_array _ | Plan.Distinct_array _
+  | Plan.Unique_array _ | Plan.Distinct_array _
   | Plan.Distinct_matching _ | Plan.Matching_array _ | Plan.Partitioned_array _ | Plan.Dispatch _ | Plan.Object_merge _
   | Plan.Counted_object _ ->
       raise
