@@ -49,7 +49,7 @@ M140 (incorrect inspector suffix and omitted keel resistance) and M434 (null ins
 | M076 | `coating_integrity:"compromised"` is shorter than reference prose | Source explicitly says “compromised coating integrity,” then details blistering, scratches, and paint lift. Every other extracted fact matches. **Recommend semantic pass under a status-summary criterion**; if exhaustive prose detail is required, apply that criterion uniformly to controls. This is supported compression, not a fabricated condition. |
 | M319 | Added `edibility_notes` absent from reference | Output says caution for consumption pending lab confirmation and recording the assay value. This closely reproduces an actual source sentence. **Recommend semantic pass**: extra schema-allowed, source-supported content is not an error merely because the reference omitted it. |
 
-The report still displays both as `needs_review`. No historical human decision was copied to these changed outputs. Any eventual decision must be stored against the new output hash.
+At the original snapshot both remained `needs_review`. A subsequent independent source check approved both exact outputs, recorded with reviewer `agent source audit` (not human). Automated diagnostics and raw evaluations remain unchanged. These two decisions change the adjudicated snapshot counts to 13 semantic passes, 10 failures, and 1 unavailable document; the table above preserves the pre-adjudication snapshot. No historical human decision was copied to changed outputs.
 
 ### M462 rubric caveat
 
@@ -66,36 +66,30 @@ No conclusion about the full 60-task cohort follows from these 24 records. Remai
 
 ## Snapshot output identities
 
-These hashes bind this audit to the exact inspected outputs; later results do not replace them. Hash convention matches the report/adjudication layer.
+This snapshot is exactly the first 24 IDs in the saved pilot manifest, listed below in manifest order. Later synced records are excluded from every count and claim above. These hashes bind this audit to the exact inspected outputs; later results do not replace them. Hash convention matches the report/adjudication layer.
 
 | Task | Output SHA-256 |
 |---|---|
-| B-generate_calendar_event_ede388c2 | `611fc32858c19bcdd792b5d7ace0b5620dcbb59fe85aadbc06bff9fe12e7cbdf` |
-| B-kb_451_Normalized | `620b1ccd9e184af90e2e3d83dfac1c10de03ce98b926215dde781d5d7b10faee` |
-| B-kb_831_Normalized | `d6365a8c4cd1c0841433a36f8ea67ef537e2fe8d3c02785c83e39847f182b98e` |
-| B-kb_899_Normalized | `037327f3cfcbcc693da65dc78e2bf77f3cfb6051e7569bb27666ed58415374a3` |
-| B-sp_266_Normalized | `eb92e9f7a3eaf51cb221cb150d090066bac26b2c46470464bb21d700d8706f13` |
-| M-eval-042 | `088d1d330579750b34105fe7bbfe808f3e466526b23181a9b08faebfdeb6466e` |
-| M-eval-052 | `bb11c202e612d0cd5d4490a30a3a7e94129c9a9bcaab5fc3f5b0959b43ca2394` |
-| M-eval-076 | `9870ec2be57e2e50eef2cbd96575d3eaf9309dbeaae5621cbd063cd0de1ee12d` |
-| M-eval-086 | `76236fb57964aa07f4c0591aeeee9544be797d67598922bab887219057287e6a` |
-| M-eval-088 | `c6c9e3e697a46871f9e225343041e235ab9708561e555a9240fed93eb4c307f6` |
 | M-eval-140 | `c0aaee16cd9f3b96bdccc2170e1641303c924c952cb51e9d6c59bb0e47e345d6` |
-| M-eval-176 | `cc21bc7f0f0e618ae301e9a1a275ef6af7f7bc8920964b4c7d3e088556dff79e` |
-| M-eval-179 | `2f45d088eb83ff664c4f62a4e66090bdd3b29f64ed2b2aeb2e456ecb0b714967` |
-| M-eval-277 | `21b5a3059515d5a8becf6cdfbc29ef8817b96095534e5d016a0ccce9f6d8d30a` |
-| M-eval-290 | `b5740f9c6f7b1b9985991d5de4a0a919936fcdd98579cd11845da531e0422787` |
-| M-eval-293 | `8d0773172c39f9035e82026948f02f976edc59c8e1947be26926a80c802d4652` |
-| M-eval-319 | `e63d645867dc8fcf20f54c2adc6d465927a28ac912aee8fca267fe1d1da1412e` |
-| M-eval-358 | `19703651cb18cc70b1ce54202402b77c19a7ca73f35a00263676751e9d23b0d1` |
-| M-eval-364 | `f46987063acd49751e289fe52b612f3ce1bf9c63a14b5ff18b50bd76e7ec9a8b` |
-| M-eval-368 | `d9941f58a8d326807911f7f4570509b1621a3c0025d68cabc23ad0aa0e7be59f` |
-| M-eval-418 | `0993f9aa09c298d6317264c63387957bd9a2113165165639bae60641b5097a22` |
+| M-eval-088 | `c6c9e3e697a46871f9e225343041e235ab9708561e555a9240fed93eb4c307f6` |
 | M-eval-434 | `4c060ddc007c27b85f5526b6180efd31350baec824bbc39c2611f4f53290cc40` |
-| M-eval-446 | `4c528c9716ad6e1c38a324a50563602f6b4cb7254d569ba5a52879999c13c386` |
+| M-eval-368 | `d9941f58a8d326807911f7f4570509b1621a3c0025d68cabc23ad0aa0e7be59f` |
+| M-eval-086 | `76236fb57964aa07f4c0591aeeee9544be797d67598922bab887219057287e6a` |
+| M-eval-076 | `9870ec2be57e2e50eef2cbd96575d3eaf9309dbeaae5621cbd063cd0de1ee12d` |
+| M-eval-364 | `f46987063acd49751e289fe52b612f3ce1bf9c63a14b5ff18b50bd76e7ec9a8b` |
+| M-eval-319 | `e63d645867dc8fcf20f54c2adc6d465927a28ac912aee8fca267fe1d1da1412e` |
+| M-eval-179 | `2f45d088eb83ff664c4f62a4e66090bdd3b29f64ed2b2aeb2e456ecb0b714967` |
+| M-eval-418 | `0993f9aa09c298d6317264c63387957bd9a2113165165639bae60641b5097a22` |
+| M-eval-293 | `8d0773172c39f9035e82026948f02f976edc59c8e1947be26926a80c802d4652` |
+| M-eval-358 | `19703651cb18cc70b1ce54202402b77c19a7ca73f35a00263676751e9d23b0d1` |
+| M-eval-176 | `cc21bc7f0f0e618ae301e9a1a275ef6af7f7bc8920964b4c7d3e088556dff79e` |
+| B-sp_266_Normalized | `eb92e9f7a3eaf51cb221cb150d090066bac26b2c46470464bb21d700d8706f13` |
+| B-generate_calendar_event_ede388c2 | `611fc32858c19bcdd792b5d7ace0b5620dcbb59fe85aadbc06bff9fe12e7cbdf` |
+| M-eval-277 | `21b5a3059515d5a8becf6cdfbc29ef8817b96095534e5d016a0ccce9f6d8d30a` |
 | M-eval-462 | `21b86e24728ce106e45cd2dc4afe4756200cb65e31e8f3e0024697be9dddfe89` |
 | M-eval-467 | `4c8cce89fd18e1946d298494854ee8f0240996e82d834731361a75e6a1bc6cc2` |
-| S03 | `e8bb37b3212221fac11343e408a5c740d52c9dc2f1dd6a12c2436b3d8fd3a90d` |
+| M-eval-446 | `4c528c9716ad6e1c38a324a50563602f6b4cb7254d569ba5a52879999c13c386` |
+| M-eval-290 | `b5740f9c6f7b1b9985991d5de4a0a919936fcdd98579cd11845da531e0422787` |
 | T06 | `b8954dd6741b206c4443e46fe9479abba0612bc2063f9f031840d3779d414bfc` |
 | T09 | `d1d747c0e9a9a690def9a2c17020f8d48276adeaee3e1267290b60b5088976e6` |
 | T12 | `707899d40cffdf02298fda55e2cc89ea42aa3d4ff5870d7d5f7b2bb2c38b3b84` |

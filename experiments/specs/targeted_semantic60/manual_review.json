@@ -363,6 +363,41 @@
       "reviewed_source": "shard-0/rep-2/evaluations/M-eval-287__xgrammar_ordered__resident.json",
       "reason": "All source facts present, including biological filtration. Trailing space in key is a schema/interface error only.",
       "criterion": "Source-answer correctness independently of schema conformance."
+    },
+    {
+      "task": "M-eval-076",
+      "system": "ours",
+      "status": "semantic_pass",
+      "output_sha256": "9870ec2be57e2e50eef2cbd96575d3eaf9309dbeaae5621cbd063cd0de1ee12d",
+      "reviewer": "agent source audit",
+      "date": "2026-11-29",
+      "reviewed_source": "experiments/results/20261129_original60_json_stream/evaluations/M-eval-076.json",
+      "reason": "All structured reference facts are present: HMS, compromised coating status, sheared=true, corrosion depth 1.7 mm, sump level 48.5 mm. The coating_integrity field has no requirement for an exhaustive defect narrative; compromised is the explicitly stated status. Blistering/scratches/paint lift elaborate that same status. Accept the supported summary consistently with the prior source-summary criterion, without treating it as exact reference text.",
+      "evidence_quotes": [
+        "callsign prefix as \"HMS\"",
+        "compromised coating integrity",
+        "confirmed sheared fasteners",
+        "1.7 millimeters",
+        "48.5 mm"
+      ],
+      "criterion": "Source-answer correctness independently of schema conformance; supported summaries and source-supported optional additions are acceptable."
+    },
+    {
+      "task": "M-eval-319",
+      "system": "ours",
+      "status": "semantic_pass",
+      "output_sha256": "e63d645867dc8fcf20f54c2adc6d465927a28ac912aee8fca267fe1d1da1412e",
+      "reviewer": "agent source audit",
+      "date": "2026-11-29",
+      "reviewed_source": "experiments/results/20261129_original60_json_stream/evaluations/M-eval-319.json",
+      "reason": "All four reference facts are retained: humidity 78.4, pigmentation text, assay performed=true, assay result 0.32 mg. Additional edibility_notes closely reproduces an explicit source sentence, is permitted by the schema, and does not contradict or invent a fact. Reference omission of a supported optional field is not semantic failure.",
+      "evidence_quotes": [
+        "78.4%",
+        "6 - warm cinnamon brown",
+        "assay was positive with a measured concentration of 0.32 mg",
+        "I noted caution for potential consumption pending further lab confirmation but recorded the quantitative assay value in milligrams for reference."
+      ],
+      "criterion": "Source-answer correctness independently of schema conformance; supported summaries and source-supported optional additions are acceptable."
     }
   ],
   "superseded_decisions": [
