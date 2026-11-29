@@ -5,8 +5,8 @@ The old seven gates and three-case deferral are superseded by the current specs.
 
 ## Current stage
 
-Gates **1/7 verified** under the revised goal. Stage: complete root-cause
-analysis BEFORE more implementation. No GPU is running
+Gates **2/7 verified** under the revised goal. Stage: root-cause audit complete;
+resume evidence-selected implementation and CPU tests. No GPU is running
 or approved for this new cycle. Implementation agents stopped at user's request;
 restart only under the new root-cause-first workflow.
 
@@ -17,7 +17,7 @@ restart only under the new root-cause-first workflow.
 | Gate | State |
 |---|---|
 | G0 main committed/pushed/verified | Complete:4e3035caa pushed to origin/main; remote history preserved; six oversized generated files retained locally with provenance manifest |
-| G1 complete root-cause audit | Initial findings documented; full output/context audit pending |
+| G1 complete root-cause audit | Complete:27source-reviewed failures,8original rejection diagnostics/oracle fixtures,7,198calls context audit and actual CPU cache-equivalence check; hypotheses distinguished from causes |
 | G2 all8 cases supported end to end | Three nested cases pass small-profile CPU tests; production profile and other cases unresolved |
 | G3 semantic interface | Append-only token buffer tested; native prefix exposure checkpoint builds but not end-to-end verified; string reserialization seam unresolved |
 | G4 new60 extraction feature coverage | Not selected; old60 retained unchanged |
@@ -53,8 +53,8 @@ Evidence links:
 ## Next actions
 
 1. Repository sync complete; preserve local history branch codex/pre-publication-history-20261129. See LOCAL_LARGE_ARTIFACTS.json for the six files excluded from publication due to GitHub limits.
-2. Produce full semantic-failure/rejection issue table and context delivery audit.
-3. Only then resume constructor/interface implementation, CPU-first.
+2. Audit completed: semantic_failure_evidence.json, semantic_source_review.md, context_audit.md, rejection_audit.md.
+3. Resume exact-wire continuous-prefix integration and the audited general constructors, CPU-first; investigate production numeric preparation failure independently.
 4. Source/freeze new60, prepare an informative pilot, request GPU session approval.
 
 ## Historical iteration log (earlier scope; superseded where it conflicts)

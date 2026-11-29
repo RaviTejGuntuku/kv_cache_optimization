@@ -1,6 +1,12 @@
 # Root-cause gate before implementation
 
-Status: initial evidence consolidated; complete per-output audit remains required.
+Status: root-cause gate complete2026-11-29. All27 representative semantic failures
+and eight rejections reviewed; full saved context/prefix audit passed. Causal
+prompt hypotheses still require controlled model experiments, not assertions.
+
+- [Per-task source review](semantic_source_review.md): all27 failures plus two passing controls.
+- [Context delivery audit](context_audit.md):7,198calls/6,887handoffs, no missing source or truncation observed.
+- [Eight-rejection audit](rejection_audit.md): original diagnostics, exact semantics, proposed general constructors and independent-validator separating examples.
 Existing reference: ../../experiments/analysis/notes/targeted60_semantic_root_causes.md.
 Frozen baseline: experiments/results/20261129_targeted60_l40s, implementation b335f04f,
 Qwen3-8B, reasoning off, three timing repetitions. No new model result is claimed.
