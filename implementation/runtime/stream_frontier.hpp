@@ -7,6 +7,7 @@
 #include "table_dfa.hpp"
 #include "string_length_dfa.hpp"
 #include "number_mask.hpp"
+#include "integer_mask.hpp"
 
 struct StreamUnsupported : std::invalid_argument {
     explicit StreamUnsupported(const std::string& operation):std::invalid_argument(operation) {}
@@ -39,6 +40,13 @@ class StreamFrontier {
         const Json* node; size_t index=0,matched=0;
         std::vector<bool> used;
     };
+    struct DistinctArray {
+        const Json* node; size_t index=0,matched=0;
+        std::shared_ptr<const std::vector<std::string>> excluded;
+        std::vector<std::pair<bool,size_t>> used;
+    };
+    struct DistinctItem { DistinctArray array; bool matching; size_t start; };
+    struct PartitionedArray { const Json* node; size_t index=0,matched=0; };
     struct Object {
         const Json* node; size_t index=0,scope=0;
         std::vector<bool> required,omitted;
@@ -46,7 +54,7 @@ class StreamFrontier {
     struct PopObject {};
     struct PopJsonDepth {};
     struct Limit { size_t start,maximum; };
-    using Frame=std::variant<Plan,Emit,Domain,Array,FiniteArray,Object,OpenObject,OpenKey,Dictionary,DictionaryKey,PopObject,PopJsonDepth,Limit>;
+    using Frame=std::variant<Plan,Emit,Domain,Array,FiniteArray,PartitionedArray,DistinctArray,DistinctItem,Object,OpenObject,OpenKey,Dictionary,DictionaryKey,PopObject,PopJsonDepth,Limit>;
     struct State { std::vector<Frame> stack; std::vector<size_t> objects; size_t json_depth=0; };
     const Json& artifact;
     size_t maximum;
@@ -173,7 +181,7 @@ class StreamFrontier {
             if(word.starts_with(prefix) && program->domains.at(domain.id).accepts(word)) blocked.push_back(word.size()-prefix.size());
         size_t best=SIZE_MAX,previous=0;
         size_t limit=std::min(domain.maximum-domain.used,counts.size()-1);
-        for(size_t length=0;length<=limit;++length) {
+        for(size_t length=0;length<=limit && length<best;++length) {
             size_t capacity=counts[length]-previous;previous=counts[length];
             size_t excluded=std::count(blocked.begin(),blocked.end(),length);
             if(capacity>excluded)
@@ -203,6 +211,68 @@ class StreamFrontier {
             best=std::min(best,add(cost(matching,k),cost(other,count-k)));
         return add(best,1+(count?count-1+(frame.index?1:0):0));
     }
+    size_t partitioned_array_min(const PartitionedArray& frame) const {
+        const auto& p=*frame.node;
+        size_t lower=p.at("min_items").get<size_t>(),upper=p.at("max_items").is_null()?maximum:p.at("max_items").get<size_t>();
+        size_t low=p.at("min_contains").get<size_t>(),high=p.at("max_contains").get<size_t>();
+        if(frame.index>upper || frame.matched>high) return SIZE_MAX;
+        size_t needed=low>frame.matched?low-frame.matched:0;
+        size_t count=std::max(lower>frame.index?lower-frame.index:0,needed);
+        if(count>upper-frame.index) return SIZE_MAX;
+        size_t matching=p.at("matching_item").is_null()?SIZE_MAX:min(p.at("matching_item"));
+        size_t other=p.at("other_item").is_null()?SIZE_MAX:min(p.at("other_item"));
+        size_t best=SIZE_MAX;
+        for(size_t k=needed;k<=std::min(count,high-frame.matched);++k) {
+            size_t cost=0;for(size_t i=0;i<k;++i) cost=add(cost,matching);
+            for(size_t i=k;i<count;++i) cost=add(cost,other);
+            best=std::min(best,cost);
+        }
+        return add(best,1+(count?count-1+(frame.index?1:0):0));
+    }
+    static const Json* distinct_group(const Json& p,bool matching) {
+        if(op(p)=="distinct_array") return matching?nullptr:&p;
+        const auto& group=p.at(matching?"matching_domain":"other_domain");
+        return group.is_null()?nullptr:&group;
+    }
+    size_t distinct_array_min(const DistinctArray& frame) const {
+        const auto& p=*frame.node;bool constrained=op(p)=="distinct_matching_array";
+        size_t lower=p.at("min_items").get<size_t>(),upper=p.at("max_items").get<size_t>();
+        size_t low=constrained?p.at("min_contains").get<size_t>():0,high=constrained?p.at("max_contains").get<size_t>():0;
+        if(frame.index>upper || frame.matched>high) return SIZE_MAX;
+        size_t needed=low>frame.matched?low-frame.matched:0;
+        size_t count=std::max(lower>frame.index?lower-frame.index:0,needed);
+        if(count>upper-frame.index) return SIZE_MAX;
+        auto cost=[&](bool matching,size_t n) {
+            if(!n) return size_t{0};
+            const Json* group=distinct_group(p,matching);if(!group) return SIZE_MAX;
+            const auto& counts=group->at("capacity_by_length");size_t total=0;
+            for(size_t length=0;length<counts.size() && n;++length) {
+                size_t capacity=counts[length].get<size_t>();
+                for(auto [selected,used_length]:frame.used) if(selected==matching && used_length==length) {if(!capacity) return SIZE_MAX;--capacity;}
+                size_t take=std::min(n,capacity);for(size_t i=0;i<take;++i) total=add(total,length);n-=take;
+            }
+            return n?SIZE_MAX:total;
+        };
+        size_t best=SIZE_MAX;
+        for(size_t k=needed;k<=std::min(count,high-frame.matched);++k) best=std::min(best,add(cost(true,k),cost(false,count-k)));
+        return add(best,1+(count?count-1+(frame.index?1:0):0));
+    }
+    size_t distinct_after_item_min(const DistinctItem& item,size_t length) const {
+        DistinctArray after=item.array;++after.index;after.matched+=item.matching?1:0;after.used.push_back({item.matching,length});
+        return distinct_array_min(after);
+    }
+    size_t distinct_item_min(const DistinctItem& item,const Domain& domain) const {
+        const auto& counts=program->suffix_capacity.at(domain.id).at(domain.state);
+        const auto prefix=output.substr(output.size()-domain.used);std::vector<size_t> blocked;
+        for(const auto& word:*domain.excluded) if(word.starts_with(prefix) && program->domains.at(domain.id).accepts(word)) blocked.push_back(word.size()-prefix.size());
+        size_t best=SIZE_MAX,previous=0,limit=std::min(domain.maximum-domain.used,counts.size()-1);
+        for(size_t length=0;length<=limit && length<best;++length) {
+            size_t capacity=counts[length]-previous;previous=counts[length];
+            size_t excluded=std::count(blocked.begin(),blocked.end(),length);
+            if(capacity>excluded) best=std::min(best,add(length,distinct_after_item_min(item,domain.used+length)));
+        }
+        return best;
+    }
     size_t frame_min(const Frame& f,const State& s) const {
         return std::visit([&](const auto& frame)->size_t {
             using T=std::decay_t<decltype(frame)>;
@@ -218,6 +288,9 @@ class StreamFrontier {
                 for(size_t i=frame.index;i<needed;++i) total=add(total,item_min(*frame.node,i)+(i?1:0));
                 return total;
             } else if constexpr(std::is_same_v<T,FiniteArray>) return finite_array_min(frame);
+            else if constexpr(std::is_same_v<T,PartitionedArray>) return partitioned_array_min(frame);
+            else if constexpr(std::is_same_v<T,DistinctArray>) return distinct_array_min(frame);
+            else if constexpr(std::is_same_v<T,DistinctItem>) return distinct_after_item_min(frame,output.size()-frame.start);
             else if constexpr(std::is_same_v<T,Object>) {
                 if(op(*frame.node)=="counted_object") {
                     auto n=frame.node->at("completion_costs").at(frame.index).at(s.objects.at(frame.scope)).template get<int64_t>();
@@ -249,6 +322,8 @@ class StreamFrontier {
                 auto following=std::next(it);
                 if(following!=s.stack.rend() && std::holds_alternative<DictionaryKey>(*following)) {
                     need=add(need,dictionary_key_min(std::get<DictionaryKey>(*following),*domain,s));++it;
+                } else if(following!=s.stack.rend() && std::holds_alternative<DistinctItem>(*following)) {
+                    need=add(need,distinct_item_min(std::get<DistinctItem>(*following),*domain));++it;
                 } else need=add(need,left);
             } else need=add(need,frame_min(*it,s));
         }
@@ -259,27 +334,26 @@ class StreamFrontier {
             program->node_ids[&node]=path;
             std::string kind=op(node);
             if(kind=="json") program->needs_json=true;
-            if(kind=="number_dfa" || kind=="string_dfa" || kind=="string" || kind=="number") {
+            if(kind=="number_dfa" || kind=="string_dfa" || kind=="canonical_dfa" || kind=="string" || kind=="number") {
                 Json spec;
                 if(kind=="string") spec=string_length_dfa(node.at("min_chars").get<size_t>(),
                     node.at("max_chars").is_null()?SIZE_MAX:node.at("max_chars").get<size_t>(),maximum);
                 else if(kind=="number") {
-                    if(node.at("integer").get<bool>())
-                        throw StreamUnsupported("legacy integer constructor");
+                    bool integer=node.at("integer").get<bool>();
                     spec={{"transitions",Json::array()},{"accepting",Json::array()}};
-                    for(size_t q=0;q<NumberDfa::states;++q) {
+                    for(size_t q=0;q<(integer?IntegerDfa::states:NumberDfa::states);++q) {
                         std::vector<int> row(256,-1);
                         for(size_t c=0;c<256;++c) {
-                            size_t next=NumberDfa::step(q,static_cast<unsigned char>(c));
+                            size_t next=integer?IntegerDfa::step(q,static_cast<unsigned char>(c)):NumberDfa::step(q,static_cast<unsigned char>(c));
                             if(next!=NumberDfa::absent) row[c]=static_cast<int>(next);
                         }
-                        spec["transitions"].push_back(row);spec["accepting"].push_back(NumberDfa::terminal(q));
+                        spec["transitions"].push_back(row);spec["accepting"].push_back(integer?IntegerDfa::terminal(q):NumberDfa::terminal(q));
                     }
                 } else spec=node;
                 size_t id=program->domains.size();program->domain_ids[&node]=id;program->domains.emplace_back(spec);
                 program->domain_specs.push_back(Json{{"id",id},{"node",path},{"transitions",spec.at("transitions")},{"accepting",spec.at("accepting")}});
             } else if(kind!="finite" && kind!="literal_choices" && kind!="object" && kind!="counted_object" && kind!="array" && kind!="tuple"
-                    && kind!="unique_array" && kind!="matching_array" && kind!="dictionary" && kind!="json"
+                    && kind!="unique_array" && kind!="matching_array" && kind!="dictionary" && kind!="json" && kind!="partitioned_array" && kind!="distinct_array" && kind!="distinct_matching_array"
                     && kind!="call" && kind!="union" && kind!="dispatch" && kind!="object_merge")
                 throw StreamUnsupported(kind);
             if(kind=="object" && node.at("open").get<bool>()) {
@@ -317,6 +391,16 @@ class StreamFrontier {
                 prepare_capacity(id,limit,saturation);
                 preload(domain.at("value"),path+"/domains/"+std::to_string(i)+"/value");
             }
+        } else if(kind=="distinct_array" || kind=="distinct_matching_array") {
+            for(bool matching:{false,true}) if(const auto* group=distinct_group(node,matching)) {
+                const auto& item=group->at("item");size_t id=program->domains.size();program->key_domains[&item]=id;
+                program->domains.emplace_back(item);
+                program->domain_specs.push_back(Json{{"id",id},{"node",path+(matching?"/@matching":"/@other")},
+                    {"transitions",item.at("transitions")},{"accepting",item.at("accepting")}});
+                prepare_capacity(id,item.at("max_bytes").get<size_t>(),add(maximum,1));
+            }
+        } else if(kind=="partitioned_array") {
+            for(const auto* name:{"matching_item","other_item"}) if(!node.at(name).is_null()) preload(node.at(name),path+"/"+name);
         } else if(kind=="array") {
             if(!node.at("item").is_null()) preload(node.at("item"),path+"/item");
         } else if(kind=="tuple") {
@@ -337,6 +421,7 @@ class StreamFrontier {
             }
             else if constexpr(std::is_same_v<T,Plan>) out+=program->node_ids.at(frame.node)+(frame.fragment?":f":":v")+":"+std::to_string(frame.scope);
             else if constexpr(std::is_same_v<T,Array>) out+=program->node_ids.at(frame.node)+":"+std::to_string(frame.index);
+            else if constexpr(std::is_same_v<T,PartitionedArray>) out+=program->node_ids.at(frame.node)+":"+std::to_string(frame.index)+":"+std::to_string(frame.matched);
             else if constexpr(std::is_same_v<T,FiniteArray>) {
                 out+=program->node_ids.at(frame.node)+":"+std::to_string(frame.index)+":"+std::to_string(frame.matched)+":";
                 for(bool used:frame.used) out+=used?'1':'0';
@@ -356,6 +441,12 @@ class StreamFrontier {
                 for(const auto& word:*object.excluded) out+=Json(word).dump();
                 for(auto [domain,length]:object.used) out+=":"+std::to_string(domain)+","+std::to_string(length);
                 if constexpr(std::is_same_v<T,DictionaryKey>) out+=":"+std::to_string(frame.domain)+":"+std::to_string(frame.start);
+            } else if constexpr(std::is_same_v<T,DistinctArray> || std::is_same_v<T,DistinctItem>) {
+                const DistinctArray& array=[&]() -> const DistinctArray& {if constexpr(std::is_same_v<T,DistinctArray>) return frame; else return frame.array;}();
+                out+=program->node_ids.at(array.node)+":"+std::to_string(array.index)+":"+std::to_string(array.matched);
+                for(const auto& word:*array.excluded) out+=Json(word).dump();
+                for(auto [matching,length]:array.used) out+=":"+std::to_string(matching)+","+std::to_string(length);
+                if constexpr(std::is_same_v<T,DistinctItem>) out+=":"+std::to_string(frame.matching)+":"+std::to_string(frame.start);
             } else if constexpr(std::is_same_v<T,Limit>) out+=std::to_string(frame.start)+":"+std::to_string(frame.maximum);
             out+=';';
         },f);
@@ -399,6 +490,33 @@ class StreamFrontier {
                     next.used[i]=true;State selected=s;selected.stack.push_back(std::move(next));
                     push(selected,(a->index?",":"")+p.at("values")[i].dump());pending.push_back(std::move(selected));
                 }
+            } else if(const auto* a=std::get_if<PartitionedArray>(&top)) {
+                const auto& p=*a->node;
+                size_t lower=p.at("min_items").get<size_t>(),upper=p.at("max_items").is_null()?maximum:p.at("max_items").get<size_t>();
+                size_t low=p.at("min_contains").get<size_t>(),high=p.at("max_contains").get<size_t>();
+                if(a->index>=lower && a->matched>=low && a->matched<=high) {
+                    State end=s;push(end,"]");pending.push_back(std::move(end));
+                }
+                if(a->index<upper) for(bool matching:{false,true}) {
+                    const auto& item=p.at(matching?"matching_item":"other_item");if(item.is_null()) continue;
+                    State next=s;next.stack.push_back(PartitionedArray{&p,a->index+1,a->matched+(matching?1:0)});
+                    next.stack.push_back(Plan{&item});if(a->index) push(next,",");pending.push_back(std::move(next));
+                }
+            } else if(const auto* a=std::get_if<DistinctArray>(&top)) {
+                const auto& p=*a->node;bool constrained=op(p)=="distinct_matching_array";
+                size_t lower=p.at("min_items").get<size_t>(),upper=p.at("max_items").get<size_t>();
+                size_t low=constrained?p.at("min_contains").get<size_t>():0,high=constrained?p.at("max_contains").get<size_t>():0;
+                if(a->index>=lower && a->matched>=low && a->matched<=high) {State end=s;push(end,"]");pending.push_back(std::move(end));}
+                if(a->index<upper) for(bool matching:{false,true}) if(const auto* group=distinct_group(p,matching)) {
+                    const auto& item=group->at("item");State next=s;size_t comma=a->index?1:0;
+                    next.stack.push_back(DistinctItem{*a,matching,output.size()+comma});
+                    next.stack.push_back(Domain{program->key_domains.at(&item),0,0,item.at("max_bytes").get<size_t>(),a->excluded});
+                    if(comma) push(next,",");pending.push_back(std::move(next));
+                }
+            } else if(const auto* item=std::get_if<DistinctItem>(&top)) {
+                auto wire=output.substr(item->start);DistinctArray next=item->array;++next.index;next.matched+=item->matching?1:0;
+                next.used.push_back({item->matching,wire.size()});auto excluded=std::make_shared<std::vector<std::string>>(*next.excluded);
+                excluded->push_back(wire);next.excluded=excluded;s.stack.push_back(std::move(next));pending.push_back(std::move(s));
             } else if(const auto* o=std::get_if<Object>(&top)) {
                 const auto& slots=o->node->at("slots");
                 if(o->index==slots.size()) {
@@ -500,6 +618,11 @@ class StreamFrontier {
                 } else if(kind=="unique_array" || kind=="matching_array") {
                     s.stack.push_back(FiniteArray{&p,0,0,std::vector<bool>(p.at("values").size(),false)});
                     push(s,"[");pending.push_back(std::move(s));
+                } else if(kind=="distinct_array" || kind=="distinct_matching_array") {
+                    s.stack.push_back(DistinctArray{&p,0,0,std::make_shared<const std::vector<std::string>>(),{}});
+                    push(s,"[");pending.push_back(std::move(s));
+                } else if(kind=="partitioned_array") {
+                    s.stack.push_back(PartitionedArray{&p});push(s,"[");pending.push_back(std::move(s));
                 } else if(kind=="dictionary") {
                     if(!frame.fragment) {s.objects.push_back(false);s.stack.push_back(PopObject{});push(s,"}");}
                     auto excluded=std::make_shared<std::vector<std::string>>();
@@ -571,6 +694,8 @@ public:
                 auto following=std::next(it);
                 if(std::holds_alternative<Domain>(*it) && following!=state.stack.rend() && std::holds_alternative<DictionaryKey>(*following)) {
                     total=add(total,dictionary_key_min(std::get<DictionaryKey>(*following),std::get<Domain>(*it),state));++it;
+                } else if(std::holds_alternative<Domain>(*it) && following!=state.stack.rend() && std::holds_alternative<DistinctItem>(*following)) {
+                    total=add(total,distinct_item_min(std::get<DistinctItem>(*following),std::get<Domain>(*it)));++it;
                 } else total=add(total,frame_min(*it,state));
             }
             best=std::min(best,total);

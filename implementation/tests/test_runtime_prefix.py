@@ -202,15 +202,21 @@ class NativeStreamFrontierTests(unittest.TestCase):
         for wire in ('null','42','[true,{"x":false}]','{"a":["b",2]}'):
             self.stream({},wire,chunk=3,budget=40)
 
-    def test_unsupported_stream_operator_is_explicit(self):
-        compiled=self.compile({'type':'array','items':{'type':'string'},'uniqueItems':True,
-                               'minItems':1,'maxItems':2},40)
-        self.assertEqual(compiled['status'],'compiled',compiled)
-        path=self.path/'unsupported-stream.json';path.write_text(exact_json(compiled['artifact']))
-        process=subprocess.run([str(finite.RUNTIME),str(path),'--interactive-stream'],capture_output=True,text=True)
-        result=json.loads(process.stdout)
-        self.assertEqual(result['code'],'STREAM_OPERATOR_UNSUPPORTED',result)
-        self.assertEqual(result['phase'],'stream_setup')
+    def test_integer_wire_domain(self):
+        self.stream({'type':'integer'},'1e3',budget=10,rejected=('1.5',))
+
+    def test_distinct_dfa_arrays_and_matching_partitions(self):
+        schema={'type':'array','items':{'type':'string','pattern':'^(a|bb|ccc)$'},
+                'uniqueItems':True,'minItems':2,'maxItems':3}
+        self.stream(schema,'["bb","a"]',budget=10,rejected=('["a","a"]',))
+        schema.update(contains={'const':'a'},minContains=1,maxContains=1)
+        self.stream(schema,'["ccc","a","bb"]',budget=16,rejected=('["bb","ccc"]','["a","bb","a"]'))
+        self.stream(schema,'["a","bb"]',budget=10)
+
+    def test_nonfinite_partitioned_arrays(self):
+        schema={'type':'array','items':{'type':'string','pattern':'^[abc]+$'},
+                'contains':{'pattern':'^a'},'minContains':1,'maxContains':1,'minItems':2,'maxItems':3}
+        self.stream(schema,'["bc","abc"]',budget=12,rejected=('["bc","bc"]','["a","abc"]'))
 
     def test_finite_frontier_masks_match_independent_validator(self):
         import itertools
@@ -221,11 +227,14 @@ class NativeStreamFrontierTests(unittest.TestCase):
             {'type':'object','properties':{'a':{'type':'boolean'},'b':{'type':'boolean'}},
              'additionalProperties':False,'minProperties':1,'maxProperties':1},
         ]
+        schemas.append({'type':'array','items':{'type':'string','pattern':'^(a|bb|ccc)$'},
+                        'uniqueItems':True,'contains':{'pattern':'^[ab]'},'minContains':1,'maxContains':2,'maxItems':3})
         populations=[
             [list(items) for n in range(4) for items in itertools.product(['a','b','c'],repeat=n)],
             [dict((name,value) for name,value in zip(('a','b'),values) if value is not None)
              for values in itertools.product((None,False,True),repeat=2)],
         ]
+        populations.append([list(items) for n in range(4) for items in itertools.product(['a','bb','ccc'],repeat=n)])
         for schema,population in zip(schemas,populations):
             compiled=self.compile(schema,100);self.assertEqual(compiled['status'],'compiled',compiled)
             path=self.path/'exhaustive-stream.json';path.write_text(exact_json(compiled['artifact']))
