@@ -154,6 +154,54 @@ def build_report(new_root, history=HISTORY, tasks_path=TASKS, reviews_path=REVIE
                 historical_primary_records=list(primary.values()), historical_sensitivity=sensitivity)
 
 
+def inspection_payload(record):
+    """Expose original prompts/outputs and mask evidence, without timing comparisons."""
+    raw = read(Path(record['source']))
+    call_fields = ('phase', 'protocol', 'input_ids', 'input_text', 'output_ids', 'text',
+                   'hole', 'finish_reason', 'conversation_messages', 'mask_metrics',
+                   'sampled_ids', 'forced_spans', 'schema_appended_to_prompt')
+    return {**record, **{key: raw.get(key) for key in (
+        'output', 'partial_output', 'prompt', 'validation_errors', 'error',
+        'generated_tokens', 'sampled_tokens', 'inserted_tokens', 'mask_metrics',
+        'generation_interface')},
+        'messages': raw.get('generation', {}).get('messages', []),
+        'calls': [{key: call[key] for key in call_fields if key in call}
+                  for call in raw.get('calls', [])]}
+
+
+def write_report(report, out, new_root, history, tasks_path=TASKS):
+    # Permit only the explicitly derived report child within a raw root.
+    for raw_root in (new_root, history):
+        if out.resolve().is_relative_to(raw_root.resolve()) and out.resolve() != (raw_root / 'report').resolve():
+            raise ValueError('Inside raw roots only the report/ derived directory is writable')
+    out.mkdir(parents=True, exist_ok=True)
+    def write(path, value):
+        temporary = path.with_suffix('.json.tmp')
+        temporary.write_text(json.dumps(value, indent=2, default=str) + '\n')
+        temporary.replace(path)
+    tasks = {t['id']: t for t in read(tasks_path)['tasks']}
+    current = {r['task']: r for r in report['current_records']}
+    historical = defaultdict(list)
+    for record in report['historical_primary_records']:
+        historical[record['task']].append(record)
+    task_dir = out / 'tasks'
+    task_dir.mkdir(exist_ok=True)
+    for task_id in report['tasks']:
+        task = tasks[task_id]
+        if Path(task_id).name != task_id:
+            raise ValueError('Task ID is not a safe filename')
+        write(task_dir / f'{task_id}.json', dict(
+            task=task_id, schema=task['schema'], input=task['input'], reference=task.get('reference'),
+            schema_sha256=digest(task['schema']), input_sha256=digest(task['input']),
+            records=([{**inspection_payload(current[task_id]), 'cohort': 'current'}] if task_id in current else []) +
+                    [{**inspection_payload(r), 'cohort': 'historical'} for r in historical[task_id]],
+            comparisons=[r for r in report['comparisons'] if r['task'] == task_id],
+            historical_sensitivity=[r for r in report['historical_sensitivity'] if r['task'] == task_id]))
+    write(out / 'comparison.json', report)
+    write(out / 'summary.json', {key: value for key, value in report.items()
+                               if key not in ('current_records', 'historical_primary_records', 'historical_sensitivity')})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('new_root', type=Path)
@@ -161,10 +209,7 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     report = build_report(args.new_root, args.history)
-    if args.out.resolve().is_relative_to(args.new_root.resolve()) or args.out.resolve().is_relative_to(args.history.resolve()):
-        raise ValueError('Derived report must be outside raw result roots')
-    args.out.mkdir(parents=True, exist_ok=True)
-    (args.out / 'comparison.json').write_text(json.dumps(report, indent=2, default=str) + '\n')
+    write_report(report, args.out, args.new_root, args.history)
     print(json.dumps({'current': report['current'], 'historical': report['historical']}, indent=2))
 
 

@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from experiments.analysis.optimization_semantic_report import (
-    build_report, check_identity, digest, evaluate, totals, transition,
+    build_report, check_identity, digest, evaluate, totals, transition, write_report,
 )
 from experiments.analysis.targeted60_adjudication import output_hash
 
@@ -94,6 +94,15 @@ class SemanticReportTests(unittest.TestCase):
             self.assertEqual(report['historical_sensitivity'][0]['observed'], 2)
             self.assertNotIn('generation_seconds', json.dumps(report))
             self.assertTrue(all(r['schema_transition'] == 'missing_cell' for r in report['comparisons']))
+            write_report(report, new / 'report', new, history, tasks)
+            payload = json.loads((new / 'report/tasks/a.json').read_text())
+            self.assertEqual(len(payload['records']), 1)
+            self.assertEqual(payload['records'][0]['cohort'], 'historical')
+            self.assertEqual(payload['records'][0]['output'], '1')
+            self.assertNotIn('timing', payload['records'][0])
+            self.assertTrue((new / 'report/summary.json').exists())
+            with self.assertRaises(ValueError):
+                write_report(report, new / 'evaluations', new, history, tasks)
 
 
 if __name__ == '__main__':

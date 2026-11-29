@@ -5,10 +5,10 @@ Run after syncing raw GPU records to this Mac:
 ```sh
 .venv-structured-gen/bin/python -m experiments.analysis.optimization_semantic_report \
   experiments/results/NEW_SYNCED_PILOT \
-  --out experiments/analysis_results/optimization_correctness
+  --out experiments/results/NEW_SYNCED_PILOT/report
 ```
 
-The derived `comparison.json` is separate from both immutable result roots. The report never writes raw scores or reads historical timing fields.
+The derived `comparison.json`, `summary.json`, and `tasks/<id>.json` live in the explicitly derived `report/` child or a separate analysis directory. Task payloads contain schema, source, reference, and current/historical records with raw outputs, prompts and mask diagnostics. The report never writes raw scores or reads historical timing fields.
 
 ## Comparison contract
 
