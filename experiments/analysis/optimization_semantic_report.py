@@ -1,0 +1,172 @@
+"""Correctness-only comparison of synced optimization outputs and frozen baselines.
+
+Run with python -m experiments.analysis.optimization_semantic_report NEW_ROOT --out OUT.
+Raw records are never modified. Historical timing is deliberately not read.
+"""
+import argparse
+from collections import Counter, defaultdict
+import hashlib
+import json
+from pathlib import Path
+
+from experiments.analysis.targeted60_adjudication import output_hash
+from implementation.run_semantic_tasks import parse_json
+from implementation.targeted_semantic_scoring import score
+
+TASKS = Path('experiments/specs/targeted_semantic60/tasks.json')
+HISTORY = Path('experiments/results/20261129_targeted60_l40s')
+REVIEWS = Path('experiments/specs/targeted_semantic60/manual_review.json')
+SYSTEMS = ('ours', 'xgrammar_ordered', 'llguidance', 'unconstrained')
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def check_identity(manifest, task_bytes_hash, expected_model=None):
+    if manifest.get('task_manifest_sha256') != task_bytes_hash:
+        raise ValueError('Task manifest hash mismatch')
+    identity = (manifest.get('model'), manifest.get('model_revision', manifest.get('revision')))
+    if not all(identity) or (expected_model and identity != expected_model):
+        raise ValueError(f'Model/revision mismatch: {identity} != {expected_model}')
+    if manifest.get('reasoning') is not False:
+        raise ValueError('This comparison requires reasoning off')
+    return identity
+
+
+def evaluate(row, task, reviews, scorer=score):
+    for field, task_field in (('schema', 'schema'), ('original_input', 'input')):
+        if field in row and digest(row[field]) != digest(task[task_field]):
+            raise ValueError(f'{row["id"]}: {field} mismatch')
+    # Missing schema/input on compiler rejections is attested by the manifest hash.
+    output = row.get('output')
+    automatic = {'status': 'unscored', 'passed': None, 'reason': 'no_document'}
+    parse_status = 'no_document'
+    if output is not None and output != '':
+        try:
+            value = parse_json(output) if isinstance(output, str) else output
+        except (ValueError, TypeError) as exc:
+            parse_status = 'unparseable'
+            automatic = {'status': 'unscored', 'passed': None, 'reason': 'unparseable_output', 'detail': str(exc)}
+        else:
+            parse_status = 'parsed'
+            automatic = scorer(task, value)
+    matching = [r for r in reviews if r['task'] == row['id'] and r['system'] == row['system']
+                and r['output_sha256'] == output_hash(output)] if output is not None else []
+    if len({r['status'] for r in matching}) > 1:
+        raise ValueError(f'Conflicting active adjudications: {row["id"]}/{row["system"]}')
+    decision = matching[0] if matching else None
+    passed = decision['status'] == 'semantic_pass' if decision else automatic.get('passed')
+    semantic = 'pass' if passed is True else 'fail' if passed is False else 'needs_review' if output not in (None, '') else 'unavailable'
+    schema = 'pass' if row.get('schema_valid') is True else 'fail' if row.get('schema_valid') is False else 'unavailable'
+    return dict(task=row['id'], system=row['system'], status=row['status'], schema=schema,
+                semantic=semantic, automatic_semantic=automatic, adjudication=decision,
+                output_sha256=output_hash(output) if output is not None else None,
+                parse_status=parse_status, generation_ran=row.get('generation_ran', False),
+                schema_sha256=digest(task['schema']), input_sha256=digest(task['input']),
+                condition=row.get('condition'), repetition=row.get('repetition', 0))
+
+
+def transition(old, new):
+    if old not in ('pass', 'fail') or new not in ('pass', 'fail'):
+        return 'not_comparable'
+    return {('fail', 'pass'): 'repaired', ('pass', 'fail'): 'regressed',
+            ('pass', 'pass'): 'stable_pass', ('fail', 'fail'): 'persistent_failure'}[(old, new)]
+
+
+def totals(rows, scheduled):
+    return dict(scheduled=scheduled, observed=len(rows), pending=scheduled-len(rows),
+                outcomes=dict(Counter(r['status'] for r in rows)),
+                schema=dict(Counter(r['schema'] for r in rows)),
+                semantic=dict(Counter(r['semantic'] for r in rows)),
+                parsed_documents=sum(r['parse_status'] == 'parsed' for r in rows),
+                generation_started=sum(r['generation_ran'] is True for r in rows),
+                generation_start_unknown=sum(r['generation_ran'] is None for r in rows),
+                compiler_rejections=sum(r['status'] == 'compiler_rejection' for r in rows),
+                skipped_known_rejections=sum(r['status'] == 'not_run_known_rejection' for r in rows),
+                rejected_or_skipped_known_rejection=sum(r['status'] in ('compiler_rejection', 'not_run_known_rejection') for r in rows),
+                joint_pass=sum(r['schema'] == r['semantic'] == 'pass' for r in rows))
+
+
+def build_report(new_root, history=HISTORY, tasks_path=TASKS, reviews_path=REVIEWS):
+    tasks = {t['id']: t for t in read(tasks_path)['tasks']}
+    task_hash = hashlib.sha256(tasks_path.read_bytes()).hexdigest()
+    manifest = read(new_root / 'manifest.json')
+    identity = check_identity(manifest, task_hash)
+    selected = manifest['tasks']
+    if len(selected) != len(set(selected)) or not set(selected) <= tasks.keys():
+        raise ValueError('Unknown or duplicate scheduled task IDs')
+    reviews = read(reviews_path)['decisions'] if reviews_path.exists() else []
+    historical = []
+    seen = set()
+    for shard in sorted(history.glob('shard-*')):
+        old_manifest = read(shard / 'manifest.json')
+        check_identity(old_manifest, task_hash, identity)
+        for path in sorted(shard.glob('rep-*/evaluations/*.json')):
+            row = read(path)
+            if row['id'] not in selected:
+                continue
+            if row['id'] not in old_manifest['tasks'] or row['system'] not in SYSTEMS:
+                raise ValueError(f'Unexpected historical cell: {path}')
+            key = (row['id'], row['system'], row['repetition'], row['condition'])
+            if key in seen:
+                raise ValueError(f'Duplicate historical cell: {key}')
+            seen.add(key)
+            historical.append({**evaluate(row, tasks[row['id']], reviews), 'source': str(path)})
+    primary = {(r['task'], r['system']): r for r in historical if r['repetition'] == 2 and r['condition'] == 'resident'}
+    current = {}
+    for path in sorted((new_root / 'evaluations').glob('*.json')):
+        row = read(path)
+        if row['id'] not in selected or row['system'] != 'ours' or row['id'] in current:
+            raise ValueError(f'Unexpected or duplicate new cell: {path}')
+        current[row['id']] = {**evaluate(row, tasks[row['id']], reviews), 'source': str(path)}
+    comparisons = []
+    sensitivity = []
+    for task in selected:
+        new = current.get(task)
+        for system in SYSTEMS:
+            old = primary.get((task, system))
+            comparisons.append(dict(task=task, historical_system=system,
+                                     schema_transition=transition(old['schema'], new['schema']) if old and new else 'missing_cell',
+                                     semantic_transition=transition(old['semantic'], new['semantic']) if old and new else 'missing_cell',
+                                     old_status=old['status'] if old else None, new_status=new['status'] if new else None,
+                                     old_schema=old['schema'] if old else None, new_schema=new['schema'] if new else None,
+                                     old_semantic=old['semantic'] if old else None, new_semantic=new['semantic'] if new else None))
+            cells = [r for r in historical if r['task'] == task and r['system'] == system]
+            sensitivity.append(dict(task=task, system=system, **totals(cells, 6)))
+    return dict(protocol='optimization-correctness-comparison-v1', model=identity[0], revision=identity[1],
+                task_manifest_sha256=task_hash, tasks=selected,
+                historical_primary='repetition 2 / resident, frozen historical source-audit cohort; all historical cells previously exposed',
+                limitations=['Historical correctness comparison, not a paired timing experiment.',
+                             'Semantic scores are conservative source/reference fact checks, not a complete oracle.',
+                             'Unparseable outputs need review; schema failure does not imply semantic failure.',
+                             'Missing/no-document results remain separate from factual failures.',
+                             'Historical repeats are sensitivity evidence, not retries or independent tasks.'],
+                scorer_sha256=hashlib.sha256(Path('implementation/targeted_semantic_scoring.py').read_bytes()).hexdigest(),
+                reviews_sha256=hashlib.sha256(reviews_path.read_bytes()).hexdigest() if reviews_path.exists() else None,
+                current=totals(list(current.values()), len(selected)),
+                historical={s: totals([r for (_, system), r in primary.items() if system == s], len(selected)) for s in SYSTEMS},
+                comparisons=comparisons, current_records=list(current.values()),
+                historical_primary_records=list(primary.values()), historical_sensitivity=sensitivity)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('new_root', type=Path)
+    parser.add_argument('--history', type=Path, default=HISTORY)
+    parser.add_argument('--out', type=Path, required=True)
+    args = parser.parse_args()
+    report = build_report(args.new_root, args.history)
+    if args.out.resolve().is_relative_to(args.new_root.resolve()) or args.out.resolve().is_relative_to(args.history.resolve()):
+        raise ValueError('Derived report must be outside raw result roots')
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / 'comparison.json').write_text(json.dumps(report, indent=2, default=str) + '\n')
+    print(json.dumps({'current': report['current'], 'historical': report['historical']}, indent=2))
+
+
+if __name__ == '__main__':
+    main()
