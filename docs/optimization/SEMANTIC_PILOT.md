@@ -1,6 +1,6 @@
 # Ours-only original60 semantic evaluation
 
-Status: runner and CPU scheduling tests implemented; no GPU execution yet.
+Status: original60 GPU cohort active; later changes use separate immutable cohorts.
 User correction: the PRIMARY run is ALL original60, including expected rejections.
 Any initial smoke checks are first cells of that same run, counted once. The12 below
 are diagnostic tags, not a substitute evaluation cohort.
@@ -62,3 +62,37 @@ exact token/mask handoff, interruption recording, feasible CPU mask cost, and
 explicit declaration/testing of completion behavior must pass. Then run the approved GPU session on original60. Inspect the first completed
 cells before continuing; do not repeat them or report12 as the main cohort. Preserve
 partial progress at the session boundary and ask before extending billed time.
+
+## Predeclared next cohorts — 2026-11-29
+
+The first stream cohort exposed semantic regressions despite schema-valid outputs.
+Historical plain/XGrammar correctness is a diagnostic control, with source text
+the factual oracle. Do not change schemas, references, task selection, sampling,
+reasoning, or generation budgets to improve these comparisons.
+
+1. **Lexeme/whitespace correction, upstream prompt:** same original60, one fresh
+   generation per task. Only the general frontier behavior changes: complete
+   deterministic spans, no partial nonconstant scalar forcing, legal JSON boundary
+   whitespace counted against byte limits. CPU native+adapter38tests pass; saved
+   old52 outputs remain reachable,51/52references unchanged (one old byte limit).
+   Whole-record canonical DFA internal ordering/formatting remains restricted.
+2. **Extraction-completeness prompt:** same corrected implementation and original60,
+   with an explicitly recorded prompt-style option. Source and schema remain
+   unchanged and appear once; instruction emphasizes requested source facts,
+   source-supported optional fields, exact identifiers and complete requested lists.
+   Explicit upstream inclusion rules take precedence. Never infer unsupported facts.
+   This cohort isolates prompting from the preceding mask/forcing correction.
+3. **Field order, only if omissions persist:** investigate dependency-safe schema
+   declaration order versus current required-first/canonical ordering. This is not
+   implemented or bundled with cohorts1/2. Do not silently require optional fields
+   or drop feasible alternatives to force extraction completeness.
+
+All60 remain the evaluation scope. Any early smoke cells are part of their cohort,
+counted once, with no automatic retry; controls and regressions remain visible.
+Use the approved live GPU session only within its deadline. New sessions/extensions
+require authorization. Do not overwrite code while a cohort is executing.
+
+Acceptance evidence is semantic improvement on matched tasks without schema
+regressions, not simply fewer output tokens or passing the formerly failing cases.
+Report remaining errors and distinguish demonstrated mask interference from
+unblocked wrong model choices. Historical timing remains non-comparable.
