@@ -8,8 +8,26 @@ import json
 from implementation.run_semantic_tasks import exact_json
 
 
+PROMPT_STYLES = ('upstream', 'extraction_complete')
+EXTRACTION_COMPLETE = (
+    'Follow the requested inclusion policy. Unless the request says otherwise, include '
+    'source-supported optional fields. Preserve identifiers exactly. Include every requested '
+    'list item. Do not substitute null or empty values when the source supplies a value. '
+    'Do not invent unsupported facts. Output JSON only.'
+)
+
+
+def validate_prompt_style(prompt_style, interface='json_stream'):
+    if prompt_style not in PROMPT_STYLES:
+        raise ValueError('UNKNOWN_PROMPT_STYLE: ' + str(prompt_style))
+    if interface != 'json_stream' and prompt_style != 'upstream':
+        raise ValueError('PROMPT_STYLE_REQUIRES_JSON_STREAM')
+
+
 class JsonStream:
-    def __init__(self, tokenizer, case):
+    def __init__(self, tokenizer, case, *, prompt_style="upstream"):
+        validate_prompt_style(prompt_style)
+        self.prompt_style = prompt_style
         self.tokenizer = tokenizer
         content = case['task'] if isinstance(case['task'], str) else exact_json(case['task'])
         if case.get('source'):
@@ -25,6 +43,8 @@ class JsonStream:
                                   any(text in content for text in spellings))
         if self.schema_appended:
             content += '\nJSON Schema:\n' + schema_text
+        if prompt_style == 'extraction_complete':
+            content += '\n\nExtraction completeness:\n' + EXTRACTION_COMPLETE
         self.messages = [dict(role='user', content=content)]
         self.ids = list(tokenizer.apply_chat_template(self.messages, tokenize=True,
             add_generation_prompt=True, enable_thinking=False, date_string='09 Nov 2026'))

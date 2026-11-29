@@ -153,9 +153,11 @@ class PreparedSchema:
         finally:
             self._lock.release()
 
-    def generate_stream(self, session, task, source='', *, task_id='prepared', max_sampled_tokens=None, observer=None):
+    def generate_stream(self, session, task, source='', *, task_id='prepared', max_sampled_tokens=None, observer=None, prompt_style='upstream'):
         """Experimental byte frontier; token-table reuse is not yet implemented."""
         from implementation.stream_generation import generate_stream
+        from implementation.json_stream import validate_prompt_style
+        validate_prompt_style(prompt_style)
         self._acquire()
         try:
             if session.tokenizer is not self._holes.tokenizer:
@@ -166,7 +168,7 @@ class PreparedSchema:
             case.update(task=task, source=source, id=task_id)
             result = generate_stream(session, self._runtime_artifact, case,
                 self._holes.vocabulary_bytes, measure_mass=self.measure_mass,
-                max_sampled_tokens=max_sampled_tokens, observer=observer)
+                max_sampled_tokens=max_sampled_tokens, observer=observer, prompt_style=prompt_style)
             result['artifact_reuse'] = dict(schema_plan_reused=True,
                 native_mask_registry_reused=False, frontier_preparation_repeated=True,
                 loaded_from=self.timings['mode'], schema_sha256=digest(case['schema']))

@@ -62,6 +62,45 @@ class JsonStreamTests(unittest.TestCase):
         boolean=JsonStream(Tokenizer(),dict(task='Extract whether true or false',schema=True))
         self.assertTrue(boolean.schema_appended)
 
+    def test_prompt_ablation_preserves_original_prefix_and_context_once(self):
+        from implementation.json_stream import EXTRACTION_COMPLETE
+        case = dict(task='Extract SOURCE_SENTINEL', source='CONTEXT_SENTINEL', schema={'type':'object'})
+        default = JsonStream(Tokenizer(), case)
+        explicit = JsonStream(Tokenizer(), case, prompt_style='upstream')
+        changed = JsonStream(Tokenizer(), case, prompt_style='extraction_complete')
+        self.assertEqual(default.ids, explicit.ids)
+        self.assertEqual(default.messages, explicit.messages)
+        content = changed.messages[0]['content']
+        self.assertEqual(content, default.messages[0]['content'] + '\n\nExtraction completeness:\n' + EXTRACTION_COMPLETE)
+        self.assertEqual(content.count('SOURCE_SENTINEL'), 1)
+        self.assertEqual(content.count('CONTEXT_SENTINEL'), 1)
+        self.assertEqual(len(changed.messages), 1)
+        self.assertNotIn('reference', content.lower())
+        with self.assertRaisesRegex(ValueError, 'UNKNOWN_PROMPT_STYLE'):
+            JsonStream(Tokenizer(), case, prompt_style='typo')
+
+    def test_prepared_artifact_threads_style_into_real_stream_call(self):
+        from implementation.prepared_schema import PreparedSchema
+        from implementation.tests.test_stream_generation import ScriptedSession
+        vocabulary = [bytes([b]) for b in range(256)] + [b'']
+        session = ScriptedSession(vocabulary, '"air"')
+        import json
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            vocab = Path(tmp) / 'vocab.json'
+            vocab.write_text(json.dumps({'vocabulary':[[b] for b in range(256)]+['EOS'],'eos_id':256}))
+            with PreparedSchema.prepare({'enum':['air','ground']}, vocab,
+                    session.tokenizer, len(vocabulary), mask_mode=2) as artifact:
+                result = artifact.generate_stream(session, 'SOURCE_SENTINEL asks for air',
+                    prompt_style='extraction_complete')
+                self.assertEqual(result['output'], '"air"')
+                self.assertTrue(result['schema_valid'])
+                self.assertEqual(session.calls[0]['prompt_style'], 'extraction_complete')
+                content = result['messages'][0]['content']
+                self.assertEqual(content.count('SOURCE_SENTINEL'), 1)
+                self.assertIn('Include every requested list item.', content)
+
     def test_sampled_tokenization_is_not_reencoded(self):
         class Shards(Tokenizer):
             def decode(self, ids, **kwargs):

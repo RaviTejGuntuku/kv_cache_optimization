@@ -7,7 +7,7 @@ import hashlib
 from copy import deepcopy
 import time
 import torch
-from implementation.json_stream import JsonStream
+from implementation.json_stream import JsonStream, validate_prompt_style
 from implementation.runtime_session import RuntimeSession
 from implementation.schema_validation import validator_for
 from benchmarking.grammar_headroom.structured_generation_session import sample
@@ -25,13 +25,14 @@ def forced_tokens(data, tokenizer, vocabulary, fallback):
 
 
 def generate_stream(session, artifact_path, case, vocabulary, *, measure_mass=True,
-                    max_sampled_tokens=None, runtime_executable=None, observer=None):
+                    max_sampled_tokens=None, runtime_executable=None, observer=None, prompt_style="upstream"):
     """Fresh document KV, one initial prompt, exact sampled/injected token IDs.
 
     Vocabulary entries are bytes, never decoded individual token strings. Empty
     entries denote noncontent tokens; only configured EOS may finish the document.
     Unsupported native operators fail explicitly before generation.
     """
+    validate_prompt_style(prompt_style)
     if session.ids or session.calls or getattr(session,'cache',None) is not None:
         raise ValueError('STREAM_REQUIRES_FRESH_DOCUMENT_SESSION')
     vocabulary=[v if isinstance(v,bytes) else bytes(v) for v in vocabulary]
@@ -44,7 +45,7 @@ def generate_stream(session, artifact_path, case, vocabulary, *, measure_mass=Tr
     prompt=None; ids=[]; output=bytearray(); sampled=[]; inserted=[]; steps=[]
     events=[]; started=time.monotonic(); mask_seconds=0.;accept_seconds=0.
     session.active_phase='final'
-    call=dict(phase='final',protocol='json-byte-stream-v1',input_ids=list(ids),
+    call=dict(phase='final',prompt_style=prompt_style,protocol='json-byte-stream-v1',input_ids=list(ids),
               input_text='',
               output_ids=[],sampled_ids=sampled,forced_spans=events,finish_reason=None,
               model_call_started=False)
@@ -86,7 +87,7 @@ def generate_stream(session, artifact_path, case, vocabulary, *, measure_mass=Tr
                     token_upper_bound=registered.get('completion_token_upper_bound'),
                     scope='Declared byte limits only; context and deadline failures remain possible')
                 observe('generator_ready')
-                prompt=JsonStream(session.tokenizer,case)
+                prompt=JsonStream(session.tokenizer,case,prompt_style=prompt_style)
                 ids=list(prompt.ids)
                 call['schema_appended_to_prompt']=prompt.schema_appended
                 call['input_ids']=list(ids)

@@ -172,7 +172,9 @@ def disk_check(system, artifact, path, baselines, vocabulary, tokenizer, vocab_s
 
 
 def evaluate(task, system, artifact, baselines, model, tokenizer, backend, session_type, seconds, seed,
-             checkpoint=None, interface="questions"):
+             checkpoint=None, interface="questions", prompt_style="upstream"):
+    from implementation.json_stream import validate_prompt_style
+    validate_prompt_style(prompt_style, interface)
     if interface not in {"questions", "json_stream"}:
         raise ValueError("UNKNOWN_GENERATION_INTERFACE: "+interface)
     backend.seed_phase(seed)
@@ -188,7 +190,7 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
             session.generation_started = events[event]
             session.deadline = events[event] + seconds
     row = dict(id=task['id'], system=system, reasoning=False, mask_mode=2 if system=='ours' else None,
-               schema=task['schema'], original_input=task['input'], retries=0,
+               schema=task['schema'], original_input=task['input'], retries=0, prompt_style=prompt_style,
                artifact_cache='resident', generation_cap_seconds=seconds, generation_ran=True)
     engine = None
     session.sync()
@@ -204,7 +206,8 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
         if system == 'ours':
             generate = artifact.generate_stream if interface == 'json_stream' else artifact.generate
             row['generation_interface'] = interface
-            result = generate(session, instruction(task), task_id=task['id'], observer=observe)
+            options = {'prompt_style': prompt_style} if interface == 'json_stream' else {}
+            result = generate(session, instruction(task), task_id=task['id'], observer=observe, **options)
             row.update(generation=result, output=result.get('output', ''),
                        schema_valid=result['schema_valid'], status=classify_ours(result))
             if interface == 'json_stream':
