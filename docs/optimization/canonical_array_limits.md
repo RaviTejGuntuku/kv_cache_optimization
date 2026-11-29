@@ -126,3 +126,13 @@ implementation/compiler/lower.ml array constructor and distinct_array;
 implementation/compiler/compile.ml completion_lowering_limits;
 implementation/completion_certificate.py certify_artifact and bounded_count;
 implementation/compiler/canonical_plan.ml Plan.Array/Plan.Tuple cases.
+
+## Implemented provenance check
+
+The typed canonical domain now carries contains_array, emitted on canonical_dfa
+items before structure becomes opaque. certify_artifact refuses an array-bearing
+domain without matching compiler-bound max_items metadata and requests original
+schema recompilation. Scalar-only legacy domains remain valid. The new
+test_canonical_array_policy covers default2embedded membership, missing/changed
+policy rejection and scalar compatibility; combined certificate suite18tests pass.
+Production linking/save/load verification remains separate.

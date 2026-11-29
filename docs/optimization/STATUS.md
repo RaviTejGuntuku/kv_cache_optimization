@@ -18,7 +18,7 @@ restart only under the new root-cause-first workflow.
 |---|---|
 | G0 main committed/pushed/verified | Complete:4e3035caa pushed to origin/main; remote history preserved; six oversized generated files retained locally with provenance manifest |
 | G1 complete root-cause audit | Complete:27source-reviewed failures,8original rejection diagnostics/oracle fixtures,7,198calls context audit and actual CPU cache-equivalence check; hypotheses distinguished from causes |
-| G2 all8 cases supported end to end | Six original schemas now compile with production numeric profile in0.31–0.67s; M284/M287 implementation ongoing; tokenizer linking/disk/runtime/model extraction verification pending |
+| G2 all8 cases supported end to end | All8 original schemas compile with production numeric profile; M284/M287 local predicate/presence rules verified against75original fixtures; tokenizer linking/disk/runtime/model extraction verification pending |
 | G3 semantic interface | Exact string-wire prefix handoff now tested,33relevant tests pass; full continuous-prefix model adapter and structural choices remain incomplete |
 | G4 new60 extraction feature coverage | Not selected; old60 retained unchanged |
 | G5 measured semantic optimization | Not run for new implementation; no improvement claimed |
@@ -121,3 +121,20 @@ fresh baseline measurements later, not borrowed scores. Full metrics retained.
   experiments/results/pilot_20261129_optimization_support/. No timeout applied.
 - M284/M287 exact local predicate/presence normalization implementation active.
   No GPU run; semantic improvement not yet measured.
+
+## Eight-case compilation and policy provenance — 2026-11-29
+
+- eef1f513f supplies exact M284/M287 local predicate/presence constructors.
+  22focusedtests pass including75original-schema truth-table/edge fixtures.
+  Productionprofile compilation: M2840.242s, M2870.706s; no runtime/model claim.
+- Canonical nested-array metadata now records contains_array from typed plans.
+  Certification requires matching compiler-bound count defaults before accepting
+  such opaque domains; missing/mismatched provenance requests recompilation.
+  Legacy scalar-record domains remain compatible.18policy/certificate tests pass.
+- Count-policy audit corrects earlier warning: strict production preparation DOES
+  embed default array counts before DFA construction. max_items is a default for
+  otherwise-unbounded arrays, not an unconditional hardcap; schema assertions
+  still govern explicit maxima/minima. See canonical_array_limits.md.
+- Next: all8 production prepare/link/save/load/CPU reference generation; native
+  stream frontier implementation with exact byte-token seams; source-grounded new60
+  inventory. Ours-only GPU pilot remains gated on CPU integration.
