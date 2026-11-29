@@ -108,3 +108,18 @@ context and decisions. Show per-system outcome counts, semantic/schema/joint suc
 paired per-task cold/resident/disk latency, uncertainty/ranges, mask-mass summaries,
 and artifact/memory breakdowns. Disclose matched-success denominators and also show
 all-task outcomes so failures cannot disappear from a latency chart.
+
+## Baseline-guided semantic diagnosis
+
+User instruction: use historical unconstrained Qwen and XGrammar semantic
+correctness as the primary reference controls. If either produces the correct
+source facts while ours fails, prioritize our prompt/interface/mask/forced-prefix
+handoff. Do not dismiss that difference as lack of model intelligence.
+If both fail the same fact, label likely model/task difficulty; this is a diagnostic
+hypothesis, not proof that our implementation is bug-free. Source text determines
+factual truth, not a baseline output by itself. Preserve scorer ambiguity and
+output-hash-bound reviews. Verify any apparent new success against the source.
+
+Keep the full current60 cohort immutable while diagnosing. Fixes learned from its
+outputs create a separately labeled implementation cohort; they are not hidden
+retries, and do not replace the original outcomes.

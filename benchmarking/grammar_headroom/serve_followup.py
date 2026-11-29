@@ -174,6 +174,14 @@ def main():
                 content=Path('tools/grammar_headroom_viewer/expanded-comparison.html').read_bytes();kind='text/html'
             elif u.path=='/reasoning-timeouts':
                 content=Path('tools/grammar_headroom_viewer/reasoning-timeouts.html').read_bytes();kind='text/html'
+            elif u.path=='/optimization-original60':
+                content=Path('tools/grammar_headroom_viewer/optimization-original60.html').read_bytes();kind='text/html'
+            elif u.path.startswith('/optimization-original60-report/'):
+                directory=Path('experiments/results/20261129_original60_json_stream/report').resolve()
+                path=(directory/u.path.split('/',2)[2]).resolve()
+                if not path.is_relative_to(directory) or path.suffix!='.json' or not path.is_file():
+                    self.send_error(404);return
+                content=path.read_bytes();kind='application/json'
             elif u.path=='/targeted60-results':
                 content=Path('tools/grammar_headroom_viewer/targeted60-results.html').read_bytes();kind='text/html'
             elif u.path.startswith('/targeted60-report/'):
