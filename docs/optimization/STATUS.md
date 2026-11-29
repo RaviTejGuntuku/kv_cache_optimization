@@ -18,9 +18,9 @@ RunPod session is now active; see session entry below. Active work: restore the 
 | G0 main committed/pushed/verified | Complete:4e3035caa pushed to origin/main; remote history preserved; six oversized generated files retained locally with provenance manifest |
 | G1 complete root-cause audit | Complete:27source-reviewed failures,8original rejection diagnostics/oracle fixtures,7,198calls context audit and actual CPU cache-equivalence check; hypotheses distinguished from causes |
 | G2 six accepted / two rejected | Complete: corrected_scope cohort, actual151936 Qwen vocabulary, production numeric/default policy; six resident+disk outputs valid and reference-equal, M-eval-287/T20 structural rejection. CPU steering, not measured model accuracy |
-| G3 semantic interface | Exact string-wire prefix handoff now tested,33relevant tests pass; full continuous-prefix model adapter and structural choices remain incomplete |
+| G3 semantic interface | Continuous-prefix adapter running on original60; early semantic regressions require boundary-mask/forcing fixes and further verification |
 | G4 new60 extraction feature coverage | Provisional external60 assembled; rubrics/coverage checks pending, sourcing gaps disclosed; old60 unchanged |
-| G5 measured semantic optimization | Not run for new implementation; no improvement claimed |
+| G5 measured semantic optimization | Original60 ours-only run active; 24 synced results show regressions, no improvement claimed |
 | G6 reproducible delivery/site/resources | Incomplete |
 
 ## Frozen baseline evidence
@@ -253,3 +253,21 @@ SSH launch handle64494 remains attached to live remote launcher, not a retry sig
 Modeldownloadcompleted; toolchainbuilding; 0/60generation results at lastcheck.
 Local result directory receives rsync snapshots before analysis. Furtherbilledtime
 requires approval; existing cells remainimmutable and incomplete reservationsarenotrerun.
+
+## Original60 live semantic feedback — 2026-11-29 23:38 UTC
+
+Gates remain3/7. Remote PID23420 confirmed live; guard reports active processes,
+L40S $1.09/hour, session deadline01:23:19UTC unchanged. Frozen source7267a41bed.
+Synced raw results before local report generation:24/60 observed,36pending.
+23schema-valid documents,1intended T20 rejection; semantics11pass/10fail/2review/
+1unavailable. On these same24 tasks, historical XGrammar and plain each have24
+semantic passes; these are diagnostic controls, not matched timing results.
+Compared with oldours:3repaired failures (M179/M418/M176),7regressions,8stable
+passes,2persistent failures,4not-comparable/review outcomes. No improvement claim.
+
+Concrete next-cohort fixes: allow legal whitespace at token/lexeme boundaries and
+avoid forcing partial nonconstant scalar lexemes. M434 blocked space+quote before
+selecting null; M140 forced INSP- changes token conditioning. Current remote source
+and results stay immutable; local fixes require CPU regressions then separate run.
+Broader baseline-control audit assigned separately; new60 source-rubric work continues.
+Live website: /optimization-original60; prompts/output/masks and historical controls.
