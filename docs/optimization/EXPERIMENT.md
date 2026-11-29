@@ -37,17 +37,32 @@ this a development-exposed suite, not an unseen generalization test.
 ## Sequence and knobs
 
 1. CPU context/mask/artifact and structural regression checks after root-cause gate.
-2. Frozen diagnostic slice from old60, successful controls and newly supported
-   cases; compare old hole interface, continuous JSON prefix, and justified prompt
-   variants. Change one mechanism at a time; log the prediction. Reasoning off.
-3. Freeze chosen implementation/config, then run new60 against unconstrained,
-   XGrammar and llguidance on the same Qwen3-8B revision and hardware. Verify actual
-   XGrammar jump-forward and llguidance forced-token behavior in execution traces.
-   XGrammar jump-forward is ON in the primary comparison (user reconfirmed
-   2026-11-29); it is not an optional-off baseline or an unused API setting.
-   Further models are a later extension unless explicitly authorized.
-4. Retain the suite; iterate on diagnosed failures with separate code cohorts.
-   Re-run targeted regressions first, full60 after meaningful verified changes.
+2. Initial GPU experiments run OUR IMPLEMENTATION ONLY. Use the frozen old60
+   diagnostic slice, successful controls and newly supported cases. Assess fixes,
+   continuous JSON prefix and justified prompt variants against saved old-ours and
+   saved baseline outputs; do not rerun unchanged baselines or old-ours just to
+   recreate available evidence. Change one mechanism at a time; reasoning off.
+3. Expand ours-only evaluation to old60 after the diagnostic improvements hold.
+   Report paired task transitions (repaired failures, persistent failures, regressions),
+   semantic/schema/joint success and all existing instrumentation. Use historical
+   XGrammar, llguidance and unconstrained correctness as reference points on EXACTLY
+   matching tasks/model/settings; historical latency is not a matched timing claim.
+4. Advance to a fresh comparison only after measured semantic improvement over
+   old-ours on the matched cohort and no known schema/completion regressions on
+   previously supported cases. Report remaining gap to historical XGrammar; beating
+   every baseline is not required to start the fair comparison. Newly supported
+   cases are reported separately from improvements on common accepted cases.
+5. Freeze the improved implementation and run the primary fresh comparison:
+   OURS versus XGRAMMAR with jump-forward ON and any_order=False, same model,
+   hardware and execution settings. Verify forced spans actually execute. Retain
+   cold/resident/disk timings and all correctness/mass/memory measurements. Do not
+   spend initial GPU time on fresh llguidance/unconstrained reruns; their existing
+   results remain labeled historical references. Extra baseline/model sweeps are
+   later extensions, not prerequisites for the improvement loop.
+6. Apply the same staged process to new60: ours-only diagnostic evaluation first,
+   then the fresh two-system comparison. New tasks without matching historical
+   outputs have NO historical baseline result; do not transplant scores from old60.
+   Keep new60 frozen and use separate implementation cohorts for further iterations.
 
 No document retries. Three same-seed timing repetitions for final comparisons;
 these estimate timing variation, not three independent semantic trials. Report

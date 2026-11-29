@@ -18,8 +18,12 @@ entire scope across turns; finishing a convenient slice is not completion.
 4. Build and freeze a NEW 60-task extraction suite exercising the declared feature
    set, especially verified baseline gaps, per EXPERIMENT.md. Keep the old60 as
    a separate regression cohort; never overwrite its manifest or results.
-5. Run diagnostic pilots, then the full new60; iterate semantic correctness first,
-   performance second. Continue on this fixed workload with versioned code cohorts.
+5. Run ours-only improvement pilots using saved old-ours/XGrammar/llguidance/plain
+   correctness as reference on matching tasks. Expand ours-only checks before fresh
+   comparison. Once improvement is evidenced, compare ours against XGrammar with
+   jump-forward ON and any_order=False. Apply this staging to new60; no historical
+   baseline claims for new tasks lacking saved outputs. Semantic correctness first,
+   performance second; retain versioned code cohorts.
 6. Deliver reproducible results, website, source commits, measurements and an honest
    comparison against optimized baselines. No publication/superiority guarantee.
 
@@ -47,7 +51,7 @@ session is authorized by this document. Apply AGENTS.md session/guard rules.
 | G2 Support | All8 rejected cases compile, prepare, disk-load and generate conforming outputs under declared production execution settings; general rules and negative tests, no task-ID shortcuts |
 | G3 Interface | Continuous-prefix candidate and reasonable prompt controls tested; exact wire/KV handoff, optional fields, enums, branches and lists covered; confirmed engine defects have regressions |
 | G4 Workload | Frozen60 extraction tasks with provenance, source-answer rubrics and feature/constraint activation matrix; any sourcing gap explicitly resolved with user before claiming full coverage |
-| G5 Evaluation | Same-model optimized baselines and new engine evaluated; semantic and schema outcomes separate; all scheduling outcomes and measurements retained; semantic feedback loop completed |
+| G5 Evaluation | Ours-only improvement evidenced first, then same-model fresh ours versus XGrammar(jump-forward ON, any_order=False); historical other baselines labeled; semantic and schema outcomes separate; all scheduling outcomes and measurements retained; semantic feedback loop completed |
 | G6 Delivery | Website and figures verified, source/configs/results reproducible, final accounting and resource cleanup, final commits pushed |
 
 Do not declare success from CPU acceptance alone, schema validity alone, fewer tokens

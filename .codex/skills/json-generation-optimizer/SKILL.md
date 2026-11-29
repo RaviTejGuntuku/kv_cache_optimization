@@ -26,7 +26,11 @@ Do not retain the obsolete three-case deferral or substitute old60 for the new s
    real KV continuity, initial source context, optional-field alternatives, enums,
    conditional choices and source-faithful list lengths. Do not mistake a buffer
    or prompt renderer for an integrated generation interface.
-5. Follow docs/optimization/EXPERIMENT.md to source/freeze new60 and run pilots,
+5. Initial GPU runs are OURS ONLY, measured against saved old-ours and historical
+   baseline correctness on matching tasks. Do not rerun baselines before improvement
+   is demonstrated. Then run fresh ours versus XGrammar with jump-forward ON and
+   any_order=False; historical timing is not a fair matched timing comparison.
+   Follow docs/optimization/EXPERIMENT.md to source/freeze new60 and run pilots,
    compare, diagnose, fix, regress and repeat. Optimize semantics before latency;
    schema conformance and explicit completion/failure remain invariants.
 6. Publish verified results on the website, commit coherent changes and update the

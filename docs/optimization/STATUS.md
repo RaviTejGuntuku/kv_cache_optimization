@@ -92,3 +92,12 @@ snapshot avoids oversized blobs in unpublished history; it does not delete local
 measurement files. Full history commit6a16e96a974015efe3318e8dc4e058693a12f527.
 Temporary collision backups remain /tmp/kv-optimization-sync-backup; all29
 colliding raw files matched the merged versions byte-for-byte. README preserved.
+
+## Experiment staging correction — 2026-11-29
+
+User requires initial GPU pilots to run ours ONLY, using existing old-ours and
+baseline correctness on matched tasks to assess improvement. Fresh primary
+comparison follows demonstrated improvement: ours versus XGrammar with
+jump-forward enabled and any_order=False. No initial baseline reruns; historical
+timings remain labeled historical. New60 tasks without matching old outputs need
+fresh baseline measurements later, not borrowed scores. Full metrics retained.
