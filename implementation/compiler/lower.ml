@@ -10,6 +10,8 @@ type key_filter =
   | No_names
   | Names_exceed_limits
 
+type conditional_choice = Missing | Known of Json.t | Other_strings of Schema.t
+
 let min_bytes = Plan.minimum_bytes
 
 let nonempty path values =
@@ -2144,7 +2146,7 @@ and lower_controlled_conditional context path xs =
     | Some value -> value
     | None -> unavailable "Undeclared controller pending"
   in
-  let values, controller_limited =
+  let values, complement, controller_limited =
     try
       (* Retain whether the profile removed a controller alternative, so an
          empty continuation set is not misreported as schema unsatisfiability. *)
@@ -2161,7 +2163,35 @@ and lower_controlled_conditional context path xs =
           source
       in
       match literal_domain path plan with
-      | None -> unavailable "Controller must be finite"
+      | None ->
+          let literals = match predicate with
+            | Schema.Assertions p when List.for_all (fun key ->
+                List.mem key ([ "const"; "enum" ] @ annotations)) p.keys ->
+                (match p.const, p.enum with
+                 | Some value, None -> [ value ]
+                 | None, Some values -> values
+                 | _ -> unavailable "Infinite controller needs a literal or enum guard")
+            | _ -> unavailable "Infinite controller needs a literal or enum guard" in
+          if not (List.for_all (function `String _ -> true | _ -> false) literals) then
+            unavailable "Infinite controller partition requires string literals";
+          let source_fields = match source with
+            | Schema.Assertions fields when fields.types = Some (Schema.Single Schema.String)
+                && fields.negated = None -> fields
+            | _ -> unavailable "Infinite controller partition requires an independent string domain" in
+          let nested = function Some (Schema.Assertions fields) -> fields.condition <> None | _ -> false in
+          if nested xs.consequent || nested xs.alternative then
+            unavailable "Nested infinite-controller partitions are not yet constructed";
+          let literals = List.sort_uniq compare literals |> List.filter (fun value ->
+              try ignore (Finite_literal.compile path source [ value ]); true with
+              | Failure_code (Unsatisfiable_schema, _, _) -> false) in
+          let excluded = Schema.Assertions
+              { Schema.empty with keys = [ "enum" ]; enum = Some literals;
+                source = obj [ ("enum", `List literals) ] } in
+          let complement = Schema.Assertions (Schema.with_keys [ "not" ]
+              { source_fields with negated = Some excluded;
+                source = obj [ ("allOf", `List [ Schema.source source;
+                    obj [ ("not", Schema.source excluded) ] ]) ] }) in
+          (literals, Some complement, false)
       | Some values ->
           List.iter
             (function
@@ -2182,10 +2212,10 @@ and lower_controlled_conditional context path xs =
           ( List.map
               (fun value -> Json.from_string (Literal_value.wire value))
               bounded,
-            limited )
+            None, limited )
     with
-    | Failure_code (Unsatisfiable_schema, _, _) when optional -> ([], false)
-    | Failure_code (No_instance_within_limits, _, _) when optional -> ([], true)
+    | Failure_code (Unsatisfiable_schema, _, _) when optional -> ([], None, false)
+    | Failure_code (No_instance_within_limits, _, _) when optional -> ([], None, true)
   in
   let consequence = function
     | Some (Schema.Reference _) ->
@@ -2229,16 +2259,22 @@ and lower_controlled_conditional context path xs =
   in
   let absent_matches = not (List.mem controller guard.required) in
   let choices =
-    (if optional then [ None ] else []) @ List.map Option.some values
+    (if optional then [ Missing ] else []) @ List.map (fun value -> Known value) values
+    @ (match complement with None -> [] | Some schema -> [ Other_strings schema ])
   in
   let branches, _, limited =
     collect_alternatives choices (fun choice ->
         let matched =
           match choice with
-          | None -> absent_matches
-          | Some value -> matches predicate value
+          | Missing -> absent_matches
+          | Known value -> matches predicate value
+          | Other_strings _ -> false
         in
-        match Conditional_tree.select ~path ~matches choice (if matched then yes else no) with
+        let selected = match choice with
+          | Missing -> Conditional_tree.select ~path ~matches None (if matched then yes else no)
+          | Known value -> Conditional_tree.select ~path ~matches (Some value) (if matched then yes else no)
+          | Other_strings _ -> consequence xs.alternative in
+        match selected with
         | None -> None
         | Some consequence ->
             let properties =
@@ -2247,15 +2283,16 @@ and lower_controlled_conditional context path xs =
                   ( key,
                     if key = controller then
                       match choice with
-                      | None -> Schema.False
-                      | Some value -> Schema.literal value
+                      | Missing -> Schema.False
+                      | Known value -> Schema.literal value
+                      | Other_strings schema -> schema
                     else schema ))
                 base.properties
             in
             let required =
               List.sort_uniq String.compare
                 (required
-                @ match choice with None -> [] | Some _ -> [ controller ])
+                @ match choice with Missing -> [] | Known _ | Other_strings _ -> [ controller ])
             in
             let residual =
               Schema.Assertions
@@ -2299,26 +2336,37 @@ and lower_controlled_conditional context path xs =
               | Some schema -> Normalize.schema schema
               | None -> unavailable "Conditional consequence intersection constructor pending"
             in
-            let option =
-              match choice with
-              | None -> obj [ ("present", `Bool false) ]
-              | Some value ->
-                  if optional then
-                    obj [ ("present", `Bool true); ("value", value) ]
-                  else value
-            in
-            Some
-              {
-                Plan.choice = option;
-                value = Option.map (Literal_value.of_json path) choice;
-                continuation = lower_schema context path residual;
-              })
+            Some (choice, lower_schema context path residual))
   in
   if branches = [] then
     empty_alternatives path
       (limited || controller_limited)
       "No feasible conditional branch within limits";
-  Plan.make (Plan.Dispatch { controller; branches = nonempty path branches })
+  match complement with
+  | None ->
+      let branches = List.map (fun (choice, continuation) ->
+          let option, value = match choice with
+            | Missing -> obj [ ("present", `Bool false) ], None
+            | Known value ->
+                (if optional then obj [ ("present", `Bool true); ("value", value) ] else value),
+                Some (Literal_value.of_json path value)
+            | Other_strings _ -> assert false in
+          { Plan.choice = option; value; continuation }) branches in
+      Plan.make (Plan.Dispatch { controller; branches = nonempty path branches })
+  | Some _ ->
+      let branches = List.map (fun (choice, alternative) ->
+          let predicate = match choice with
+            | Missing -> obj [ ("type", `String "object");
+                ("properties", obj [ (controller, `Bool false) ]) ]
+            | Known value -> obj [ ("type", `String "object");
+                ("required", `List [ `String controller ]);
+                ("properties", obj [ (controller, obj [ ("const", value) ]) ]) ]
+            | Other_strings schema -> obj [ ("type", `String "object");
+                ("required", `List [ `String controller ]);
+                ("properties", obj [ (controller, Schema.source schema) ]) ] in
+          { Plan.option_value = obj [ ("schema_json", `String (Json.to_string predicate)) ];
+            alternative }) branches in
+      Plan.make (Plan.Union (nonempty path branches))
 
 let compile ?numeric_profile ?numeric_domains ?string_domains
     ?default_max_value_bytes ?default_max_items ?default_max_properties ?default_max_key_bytes ?(integer_wire = Numeric_language.Mathematical)
