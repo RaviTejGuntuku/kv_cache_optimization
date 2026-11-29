@@ -6,8 +6,8 @@ User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptan
 ## Current stage
 
 Gates **3/7 verified** under the revised goal. Stage: root-cause audit complete;
-resume evidence-selected implementation and CPU tests. No GPU is running
-or approved for this new cycle. Active work: restore the agreed structural boundary and finish continuous-prefix integration.
+resume evidence-selected implementation and CPU tests. An approved original60
+RunPod session is now active; see session entry below. Active work: restore the agreed structural boundary and finish continuous-prefix integration.
 
 - [ROOT_CAUSE.md](ROOT_CAUSE.md): evidence, full27-failure audit and actual context/KV checks.
 - [SUPPORT.md](SUPPORT.md): Six acceptance targets; M-eval-287 and T20 are expected structural rejections.
@@ -237,3 +237,19 @@ The12 diagnostic IDs remain optional tags/subset, not the primary cohort. Initia
 smoke cells belong to that same immutable run and are not rerun. Approved RunPod
 session remains oneGPU>=24GB, <=$2/hour, <=2hours; preserve partial60 results and
 request extension before additional billed time. No GPU created yet.
+
+## Approved original60 RunPod session — 2026-11-29
+
+User approved oneGPU>=24GB, <=$2/hour, <=2hours. Provisioned e647g8ch1gx0uo,
+NVIDIA L40S48GB, actual$1.09/hour plusstorage. Started2026-11-29T23:23:19Z;
+SESSION_STOP_AT1796001799 (2026-11-30T01:23:19Z). Lifecycle launchd active,
+5-minute checks; no safeguarddisabled. NootherGPUstarted.
+
+Full original60 is queued after setup. Source revision7267a41bed2361d1695454ae1f3c7b14843e5b29,
+reasoningoff, ours/json_stream, max_value_bytes4096, 300s/document, noretries.
+Remote root/root/kv_cache_research; rawresults experiments/results/20261129_original60_json_stream.
+Launcher PID7395, setup PID7396 at first verified check. Session22467creationdone;
+SSH launch handle64494 remains attached to live remote launcher, not a retry signal.
+Modeldownloadcompleted; toolchainbuilding; 0/60generation results at lastcheck.
+Local result directory receives rsync snapshots before analysis. Furtherbilledtime
+requires approval; existing cells remainimmutable and incomplete reservationsarenotrerun.
