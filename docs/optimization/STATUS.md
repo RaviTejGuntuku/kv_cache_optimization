@@ -161,3 +161,19 @@ fresh baseline measurements later, not borrowed scores. Full metrics retained.
   new schemas. Not frozen: rubrics, acceptance and feature activation checks pending.
   Dependency/matching-count extraction sourcing gaps remain explicitly unresolved.
 - Gates remain2/7. No GPU session launched; semantic improvement remains unmeasured.
+
+## Measured stream experiment path — 2026-11-29
+
+- 8bb99d700 integrates explicit json_stream selection in resident evaluation while
+  preserving legacy question-mode defaults. Native frontier/vocabulary setup precedes
+  generator_ready; prompt construction follows it. generation_done precedes independent
+  validation. Sampled/inserted token counts, per-token mask mass, and artifact-reuse
+  limitations are separate fields.11 focused adapter/timing tests pass.
+- This is harness integration, not a measured accuracy gain or a completed cached
+  frontier. Remaining prerequisites include all collection operators, completion
+  certification, durable linked frontier data, and interrupted-stream trace handling.
+- Artifact export work: lossless table RLE passes14 focused tests, but the M272
+  bundle only shrank101.1MB to94.1MB. This does not establish memory safety for T20;
+  further serialization work is required before rerunning its expensive export.
+- No GPU session launched. Gates remain2/7; semantic validity remains the historical
+  result until model experiments run.
