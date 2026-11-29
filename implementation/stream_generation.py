@@ -83,6 +83,7 @@ def generate_stream(session, artifact_path, case, vocabulary, *, measure_mass=Tr
                 observe('generator_ready')
                 prompt=JsonStream(session.tokenizer,case)
                 ids=list(prompt.ids)
+                call['schema_appended_to_prompt']=prompt.schema_appended
                 call['input_ids']=list(ids)
                 call['input_text']=session.tokenizer.decode(ids,skip_special_tokens=False)
             while result is None:

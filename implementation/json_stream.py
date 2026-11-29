@@ -4,6 +4,7 @@ This buffer owns representation, not schema decisions. Call synchronize before
 sampling and after final deterministic output so injected bytes enter actual KV.
 No chat turn or end-of-answer token belongs between holes.
 """
+import json
 from implementation.run_semantic_tasks import exact_json
 
 
@@ -14,7 +15,15 @@ class JsonStream:
         if case.get('source'):
             source = case['source']
             content += '\nSource:\n' + (source if isinstance(source, str) else exact_json(source))
-        content += '\nJSON Schema:\n' + exact_json(case['schema'])
+        schema_text=exact_json(case['schema'])
+        # Keep upstream source text intact. Avoid adding a second identical
+        # schema when the extraction task already embeds it in a common format.
+        schema_value=json.loads(schema_text)
+        spellings=(schema_text,json.dumps(schema_value,ensure_ascii=False,indent=2),
+                   json.dumps(schema_value),json.dumps(schema_value,ensure_ascii=False))
+        self.schema_appended=not any(text in content for text in spellings)
+        if self.schema_appended:
+            content += '\nJSON Schema:\n' + schema_text
         self.messages = [dict(role='user', content=content)]
         self.ids = list(tokenizer.apply_chat_template(self.messages, tokenize=True,
             add_generation_prompt=True, enable_thinking=False, date_string='09 Nov 2026'))

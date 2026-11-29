@@ -49,6 +49,17 @@ class JsonStreamTests(unittest.TestCase):
         self.assertEqual(len(stream.messages), 1)
         self.assertEqual(stream.sampled_tokens, len(b'"air""Boston"'))
 
+    def test_embedded_schema_is_not_duplicated_or_source_rewritten(self):
+        import json
+        schema={'type':'object','properties':{'x':{'type':'string'}}}
+        original='Extract x from SOURCE. Schema:\n'+json.dumps(schema,indent=2)
+        stream=JsonStream(Tokenizer(),dict(task=original,schema=schema))
+        self.assertFalse(stream.schema_appended)
+        self.assertEqual(stream.messages[0]['content'],original)
+        fresh=JsonStream(Tokenizer(),dict(task='Extract x',schema=schema))
+        self.assertTrue(fresh.schema_appended)
+        self.assertIn('JSON Schema:',fresh.messages[0]['content'])
+
     def test_sampled_tokenization_is_not_reencoded(self):
         class Shards(Tokenizer):
             def decode(self, ids, **kwargs):
