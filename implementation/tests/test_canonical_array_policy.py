@@ -1,5 +1,4 @@
 """Opaque array DFAs cannot silently inherit a different preparation policy."""
-from copy import deepcopy
 import unittest
 from implementation.sequential_run import prepare_strict_source
 from implementation.completion_certificate import certify_artifact, CompletionUncertified
@@ -14,29 +13,23 @@ class CanonicalArrayPolicyTests(unittest.TestCase):
         self.assertEqual(prepared['compiled']['status'],'compiled',prepared['compiled'])
         return prepared['compiled']['artifact']
 
-    def test_count_provenance_survives_canonicalization(self):
-        policy={'max_items':2}
-        artifact=self.artifact({'type':'array','items':{'type':'boolean'}},policy)
-        domain=artifact['plan']['item']
-        self.assertTrue(domain['contains_array'])
-        self.assertEqual(artifact['completion_lowering_limits']['max_items'],2)
-        certified=certify_artifact(artifact,policy)
-        self.assertTrue(certified['artifact']['plan']['item']['contains_array'])
-        for count in range(4):
-            wire='{"a":['+','.join(['true']*count)+']}'
-            state=0
-            for byte in wire.encode():
-                state=domain['transitions'][state][byte]
-                if state<0:break
-            self.assertEqual(state>=0 and domain['accepting'][state],count<=2)
+    def test_public_array_record_policy_is_rejected_before_certification(self):
+        for count in [2,3]:
+            schema={'type':'array','uniqueItems':True,'items':{'type':'object',
+                'properties':{'a':{'type':'array','items':{'type':'boolean'}}},
+                'additionalProperties':False}}
+            prepared=prepare_strict_source(schema,'',completion_policy={'max_items':count})
+            self.assertEqual(prepared['compiled']['code'],'UNSUPPORTED_COMBINATION')
+            self.assertIn('containing arrays',prepared['compiled']['message'])
 
-    def test_missing_or_changed_policy_requires_recompilation(self):
-        artifact=self.artifact({'type':'array','items':{'type':'boolean'}},{'max_items':2})
-        with self.assertRaisesRegex(CompletionUncertified,'recompile'):
-            certify_artifact(artifact,{'max_items':3})
-        imported=deepcopy(artifact);imported.pop('completion_lowering_limits')
+    def test_imported_array_artifact_still_requires_bound_policy(self):
+        artifact=self.artifact({'type':'boolean'},{'max_items':2})
+        # Persisted experimental artifacts retain their safety check even though
+        # the public compiler no longer constructs this out-of-scope domain.
+        artifact['plan']['item']['contains_array']=True
+        artifact.pop('completion_lowering_limits',None)
         with self.assertRaisesRegex(CompletionUncertified,'compiler-bound count policy'):
-            certify_artifact(imported,{'max_items':2})
+            certify_artifact(artifact,{'max_items':2})
 
     def test_scalar_record_keeps_legacy_compatibility(self):
         artifact=self.artifact({'type':'boolean'},{'max_items':2})

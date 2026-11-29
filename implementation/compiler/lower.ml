@@ -80,6 +80,12 @@ let positive_presence_group (xs : Schema.assertions) =
   | Some (Schema.Any_of, names) when List.for_all (function [ _ ] -> true | _ -> false) names -> true
   | _ -> false
 
+let rec contains_positive_presence_group = function
+  | Schema.Assertions fields -> positive_presence_group fields
+      || Option.fold ~none:false ~some:contains_positive_presence_group fields.consequent
+      || Option.fold ~none:false ~some:contains_positive_presence_group fields.alternative
+  | _ -> false
+
 let bounds lower upper : Plan.bounds =
   { lower; upper = (if upper = max_int then None else Some upper) }
 
@@ -160,7 +166,27 @@ let string_domain context pattern minimum maximum =
       Hashtbl.add context.string_domains key domain;
       domain
 
+let rec unique_item_contains_array (plan : Plan.t) =
+  let rec literal = function
+    | Literal_value.Array _ -> true
+    | Literal_value.Object fields -> List.exists (fun (_, value) -> literal value) fields
+    | _ -> false in
+  match plan.node with
+  | Plan.Array _ | Plan.Tuple _ | Plan.Unique_array _ | Plan.Distinct_array _
+  | Plan.Distinct_matching _ | Plan.Matching_array _ | Plan.Partitioned_array _ -> true
+  | Plan.Object record | Plan.Counted_object { record; _ } ->
+      List.exists (fun (slot : Plan.slot) -> unique_item_contains_array slot.plan) record.slots
+  | Plan.Object_merge parts -> List.exists (fun (part : Plan.object_component) -> unique_item_contains_array part.body) parts
+  | Plan.Dictionary dictionary -> List.exists (fun (domain : Plan.dictionary_domain) -> unique_item_contains_array domain.value_plan) dictionary.domains
+  | Plan.Union branches -> List.exists (fun (branch : Plan.branch) -> unique_item_contains_array branch.alternative) (Plan.Nonempty.to_list branches)
+  | Plan.Dispatch dispatch -> List.exists (fun (branch : Plan.dispatch_branch) -> unique_item_contains_array branch.continuation) (Plan.Nonempty.to_list dispatch.branches)
+  | Plan.Call body -> unique_item_contains_array body
+  | Plan.Literal_choices values -> List.exists literal (Plan.Nonempty.to_list values)
+  | _ -> false
+
 let distinct_array context path lower upper schema child =
+  if unique_item_contains_array child then
+    fail Unsupported_combination path "Unique item domains containing arrays are outside the supported subset";
   if !Diagnostic.schema_preserving && upper = max_int then
     fail Resource_profile_unavailable path
       "Unbounded distinct array needs an explicit item-count profile";
@@ -332,6 +358,9 @@ let rec lower_schema context path schema =
       if List.for_all Option.is_some scalars then
         Plan.make (Plan.Finite (nonempty path (List.map Option.get scalars)))
       else Plan.make (Plan.Literal_choices (nonempty path values)))
+  | Schema.Assertions xs when xs.dependent_required <> None
+      && contains_positive_presence_group (Schema.Assertions xs) ->
+      fail Unsupported_combination path "Presence groups coupled to dependencies are outside policy"
   | Schema.Assertions xs when Option.is_some (Presence_formula.partition xs) ->
       lower_presence_formula context path xs (Option.get (Presence_formula.partition xs))
   | Schema.Assertions xs when xs.condition <> None
@@ -1837,6 +1866,10 @@ and lower_tuple context path xs =
        { prefix; tail; length_minimum = minimum; length_maximum = upper })
 
 and lower_presence_formula context path xs (partition : Presence_formula.partition) =
+  if List.exists (fun (_, disposition) -> disposition = Presence_formula.Forbidden) partition.cells then
+    fail Unsupported_combination path "Presence exclusions coupled to a controller are outside the independent-branch policy";
+  if xs.min_properties <> None || xs.max_properties <> None || xs.dependent_required <> None then
+    fail Unsupported_combination path "Presence groups coupled to property counts or dependencies are outside policy";
   let base = Schema.without [ "allOf"; "anyOf"; "oneOf" ] { xs with applicators = [] } in
   (* A positive implication with disjoint ownership can reuse the component
      constructor, avoiding a product with an independent parent controller. *)
@@ -1867,6 +1900,8 @@ and lower_presence_formula context path xs (partition : Presence_formula.partiti
       { Plan.owned_keys = part.names; open_keys = part.open_keys;
         body = lower_schema context path (Normalize.schema part.schema) }) parts))
   | None ->
+      if xs.condition <> None then
+        fail Unsupported_combination path "Presence rule overlaps another conditional component";
       let branches, _, limited = collect_alternatives partition.cells (fun (choice, disposition) ->
           if disposition = Presence_formula.Impossible then None else
           let controller_schema = match choice with None -> Schema.False | Some value -> Schema.literal value in
@@ -1888,10 +1923,11 @@ and lower_presence_formula context path xs (partition : Presence_formula.partiti
 
 and lower_presence context path xs (kind, names) =
   if xs.dependent_required <> None || xs.condition <> None || xs.negated <> None
+     || xs.min_properties <> None || xs.max_properties <> None
   then
     fail Unsupported_combination path
-      "Presence alternatives combined with dependencies, conditionals or \
-       exclusions are outside policy";
+      "Presence alternatives combined with dependencies, conditionals, exclusions or \
+       property counts are outside policy";
   let base =
     Schema.without [ Schema.applicator_name kind ] { xs with applicators = [] }
   in
@@ -2291,9 +2327,12 @@ and lower_controlled_conditional context path xs =
               | _ -> branch)
           | _ -> branch
         in
-        if List.mem_assoc controller branch.properties then
+        if List.mem_assoc controller branch.properties || List.mem controller branch.required
+           || (positive_presence_group branch &&
+               (match presence_alternatives { branch with types = Some (Schema.Single Schema.Object) } with
+                | Some (_, names) -> List.exists (List.mem controller) names | None -> false)) then
           fail Unsupported_combination path
-            "Conditional consequence cannot rewrite its controller";
+            "Conditional consequence cannot constrain its controller";
         if (branch.applicators <> [] && not (positive_presence_group branch))
            || Option.is_some branch.condition then
           fail Unsupported_combination path

@@ -37,7 +37,9 @@ class PresenceFormula(unittest.TestCase):
             if mode is not None: value['mode'] = mode
             if present: value['evidence'] = True
             values.append(value)
-        self.assert_matches(schema, values)
+        result=self.compile(schema)
+        self.assertEqual(result['code'],'UNSUPPORTED_COMBINATION',result)
+        self.assertIn('Presence exclusions',result['message'])
 
     def test_multiple_presence_bits_are_not_specialized(self):
         schema = {'type':'object','properties':{'mode':{'enum':['a','b']},'x':{'type':'boolean'},'y':{'type':'boolean'}},
@@ -63,22 +65,12 @@ class PresenceFormula(unittest.TestCase):
             values.append(value)
         self.assert_matches(task['schema'], values, {'significant_digits':4,'min_order':-3,'max_order':3})
 
-    def test_original_m287_truth_table(self):
-        task = self.tasks()['M-eval-287']; values = []
-        for biotope, mode, biofilter, volume in itertools.product(
-                ['reef','coldwater'], [None,'biological','hybrid','mechanical','chemical'], [False,True], [19,20]):
-            value = copy.deepcopy(task['reference']); value['biotope'] = biotope
-            if mode is None: value.pop('filtration_mode',None)
-            else: value['filtration_mode'] = mode
-            if biofilter: value['biofilter'] = {'volume_l':volume}
-            else: value.pop('biofilter',None)
-            values.append(value)
-        missing = copy.deepcopy(task['reference']); missing.pop('cobalt_trace_ppb', None)
-        values.append(missing)
-        malformed = copy.deepcopy(task['reference']); malformed.update(biotope='coldwater', filtration_mode='mechanical')
-        malformed['biofilter'] = {'volume_l': -1}; values.append(malformed)
-        extra = copy.deepcopy(task['reference']); extra['source_note'] = 'preserved'; values.append(extra)
-        self.assert_matches(task['schema'], values, {'significant_digits':4,'min_order':-3,'max_order':3})
+    def test_original_m287_is_rejected_for_controller_presence_coupling(self):
+        task=self.tasks()['M-eval-287']
+        self.assertTrue(Draft202012Validator(task['schema']).is_valid(task['reference']))
+        result=self.compile(task['schema'])
+        self.assertEqual(result['code'],'UNSUPPORTED_COMBINATION',result)
+        self.assertIn('Presence exclusions',result['message'])
 
 
 if __name__ == '__main__':
