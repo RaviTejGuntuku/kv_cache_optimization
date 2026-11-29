@@ -18,8 +18,8 @@ restart only under the new root-cause-first workflow.
 |---|---|
 | G0 main committed/pushed/verified | Complete:4e3035caa pushed to origin/main; remote history preserved; six oversized generated files retained locally with provenance manifest |
 | G1 complete root-cause audit | Complete:27source-reviewed failures,8original rejection diagnostics/oracle fixtures,7,198calls context audit and actual CPU cache-equivalence check; hypotheses distinguished from causes |
-| G2 all8 cases supported end to end | Three nested cases pass small-profile CPU tests; production profile and other cases unresolved |
-| G3 semantic interface | Append-only token buffer tested; native prefix exposure checkpoint builds but not end-to-end verified; string reserialization seam unresolved |
+| G2 all8 cases supported end to end | Six original schemas now compile with production numeric profile in0.31–0.67s; M284/M287 implementation ongoing; tokenizer linking/disk/runtime/model extraction verification pending |
+| G3 semantic interface | Exact string-wire prefix handoff now tested,33relevant tests pass; full continuous-prefix model adapter and structural choices remain incomplete |
 | G4 new60 extraction feature coverage | Not selected; old60 retained unchanged |
 | G5 measured semantic optimization | Not run for new implementation; no improvement claimed |
 | G6 reproducible delivery/site/resources | Incomplete |
@@ -101,3 +101,23 @@ comparison follows demonstrated improvement: ours versus XGrammar with
 jump-forward enabled and any_order=False. No initial baseline reruns; historical
 timings remain labeled historical. New60 tasks without matching old outputs need
 fresh baseline measurements later, not borrowed scores. Full metrics retained.
+
+## CPU implementation progress — 2026-11-29
+
+- c356d4693: prefix-mode string responses use json_value_text and retain original
+  JSON spelling (including Unicode escapes); final json_text preserves full wire.
+  Legacy mode unchanged. Native runtime-prefix + stream-buffer + sequential tests:
+  33passed. This is not yet full model-stream integration.
+- a0265af72: exact numeric residue quotient removes redundant intermediate states
+  without dropping trailing-zero spellings;34numeric tests and OCaml tests pass.
+- 9827dcd02 and ed7bb0bcd: positive presence groups and exact string
+  literal/complement partitions, existing runtime instructions.
+- 06ff548fd: canonical ordinary arrays/tuples inside unique records; whole-value
+  equality retained, no unique-tag shortcut. Count-policy propagation audit ongoing.
+- Production numeric-profile compilation succeeded for original M293/M274/M283/
+  M253/M272/T20 at8192outputbytes,16digits,orders[-12,12]. Six checks0.31–0.67s;
+  compiler SHA256964694d8593ed6362594d1f661dae1e2be2f355daeca4046e610adc01d3804bf
+  unchanged before/after run. Raw evidence:
+  experiments/results/pilot_20261129_optimization_support/. No timeout applied.
+- M284/M287 exact local predicate/presence normalization implementation active.
+  No GPU run; semantic improvement not yet measured.
