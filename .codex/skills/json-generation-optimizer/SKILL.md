@@ -7,9 +7,9 @@ description: Finish and optimize the JSON schema compiler and generation engine 
 
 Project: `/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research`.
 Read AGENTS.md, docs/optimization/GOAL.md and docs/optimization/STATUS.md first.
-The 2026-11-29 GOAL.md supersedes the old goal: ALL eight original rejections are
-implementation targets and a NEW feature-covering60 extraction suite is required.
-Do not retain the obsolete three-case deferral or substitute old60 for the new suite.
+The 2026-11-29 GOAL.md supersedes the old goal: six original rejections are acceptance targets; M-eval-287 and T20 MUST be rejected
+under the user-corrected independently-constructible-branches rule. A NEW feature-
+covering60 extraction suite is required; do not substitute old60 for the new suite.
 
 ## Workflow
 
@@ -18,8 +18,8 @@ Do not retain the obsolete three-case deferral or substitute old60 for the new s
 2. Finish docs/optimization/ROOT_CAUSE.md's audit before further implementation.
    Investigate every original semantic failure, actual context/KV delivery and all
    rejections. Treat engine/interface causation as a hypothesis until evidenced.
-3. Follow docs/optimization/SUPPORT.md for exact constructors covering the eight
-   cases. No task-ID shortcuts, dropped constraints, convenient-witness pruning,
+3. Follow docs/optimization/SUPPORT.md for the exact support boundary: six acceptance cases and two
+   expected structural rejections. No task-ID shortcuts, dropped constraints, convenient-witness pruning,
    arbitrary compilation-time/plan-size/state cutoffs or reduced-profile claims.
 4. Implement the semantic remedies selected by the audit. Test continuous JSON
    prefix and justified prompt alternatives. Preserve exact sampled JSON spelling,

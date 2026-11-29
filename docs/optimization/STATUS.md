@@ -1,26 +1,25 @@
 # Autonomous JSON-generation optimization status
 
 Updated2026-11-29. New goal contract: [GOAL.md](GOAL.md).
-The old seven gates and three-case deferral are superseded by the current specs.
+User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptance entries below are historical and superseded.
 
 ## Current stage
 
 Gates **2/7 verified** under the revised goal. Stage: root-cause audit complete;
 resume evidence-selected implementation and CPU tests. No GPU is running
-or approved for this new cycle. Implementation agents stopped at user's request;
-restart only under the new root-cause-first workflow.
+or approved for this new cycle. Active work: restore the agreed structural boundary and finish continuous-prefix integration.
 
 - [ROOT_CAUSE.md](ROOT_CAUSE.md): evidence, full27-failure audit and actual context/KV checks.
-- [SUPPORT.md](SUPPORT.md): ALL8 original rejections are targets, including T20/M284/M287.
+- [SUPPORT.md](SUPPORT.md): Six acceptance targets; M-eval-287 and T20 are expected structural rejections.
 - [EXPERIMENT.md](EXPERIMENT.md): NEW feature-covering60 extraction tasks, unchanged old60 regressions, semantic-first evaluation and instrumentation.
 
 | Gate | State |
 |---|---|
 | G0 main committed/pushed/verified | Complete:4e3035caa pushed to origin/main; remote history preserved; six oversized generated files retained locally with provenance manifest |
 | G1 complete root-cause audit | Complete:27source-reviewed failures,8original rejection diagnostics/oracle fixtures,7,198calls context audit and actual CPU cache-equivalence check; hypotheses distinguished from causes |
-| G2 all8 cases supported end to end | All8 original schemas compile with production numeric profile; M284/M287 local predicate/presence rules verified against75original fixtures; tokenizer linking/disk/runtime/model extraction verification pending |
+| G2 six accepted / two rejected | Six acceptance targets passed production CPU artifact roundtrips under the previous implementation; generic rejection guards for M-eval-287/T20 are being restored and need regression verification |
 | G3 semantic interface | Exact string-wire prefix handoff now tested,33relevant tests pass; full continuous-prefix model adapter and structural choices remain incomplete |
-| G4 new60 extraction feature coverage | Not selected; old60 retained unchanged |
+| G4 new60 extraction feature coverage | Provisional external60 assembled; rubrics/coverage checks pending, sourcing gaps disclosed; old60 unchanged |
 | G5 measured semantic optimization | Not run for new implementation; no improvement claimed |
 | G6 reproducible delivery/site/resources | Incomplete |
 

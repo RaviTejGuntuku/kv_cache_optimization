@@ -1,6 +1,6 @@
 # Autonomous JSON-generation completion goal
 
-Agreed scope: user request of 2026-11-29. This supersedes the earlier narrower
+Agreed scope: user request of 2026-11-29, corrected explicitly to reject M-eval-287 and T20. This supersedes the earlier narrower
 optimization goal and its three deferred rejection cases. Entry point for the
 implementation agent: this file, then STATUS.md. The active goal must retain this
 entire scope across turns; finishing a convenient slice is not completion.
@@ -12,7 +12,7 @@ entire scope across turns; finishing a convenient slice is not completion.
 2. Complete the root-cause audit in ROOT_CAUSE.md before further implementation.
    Analyze existing failures and actual context delivery; distinguish observations,
    hypotheses and tested causes. Existing fixes are hypotheses until model-tested.
-3. Implement exact general mechanisms covering ALL eight old rejections, per
+3. Implement exact general mechanisms covering the six in-scope old rejections and explicit rejection of M-eval-287/T20, per
    SUPPORT.md, and repair semantic-loss mechanisms. Schema correctness remains a
    non-negotiable invariant; semantic validity is the primary optimization target.
 4. Build and freeze a NEW 60-task extraction suite exercising the declared feature
@@ -48,14 +48,14 @@ session is authorized by this document. Apply AGENTS.md session/guard rules.
 |---|---|
 | G0 Repository | Relevant changes committed to main and pushed; remote verified; unfinished work labeled |
 | G1 Root cause | All27 original semantic failures and8 rejections classified with evidence; context delivery audited; scorer issues separated; experiments ranked |
-| G2 Support | All8 rejected cases compile, prepare, disk-load and generate conforming outputs under declared production execution settings; general rules and negative tests, no task-ID shortcuts |
+| G2 Support | Six acceptance targets compile, prepare, disk-load and generate conforming outputs; M-eval-287 and T20 are rejected by general structural rules under declared production execution settings; general rules and negative tests, no task-ID shortcuts |
 | G3 Interface | Continuous-prefix candidate and reasonable prompt controls tested; exact wire/KV handoff, optional fields, enums, branches and lists covered; confirmed engine defects have regressions |
 | G4 Workload | Frozen60 extraction tasks with provenance, source-answer rubrics and feature/constraint activation matrix; any sourcing gap explicitly resolved with user before claiming full coverage |
 | G5 Evaluation | Ours-only improvement evidenced first, then same-model fresh ours versus XGrammar(jump-forward ON, any_order=False); historical other baselines labeled; semantic and schema outcomes separate; all scheduling outcomes and measurements retained; semantic feedback loop completed |
 | G6 Delivery | Website and figures verified, source/configs/results reproducible, final accounting and resource cleanup, final commits pushed |
 
 Do not declare success from CPU acceptance alone, schema validity alone, fewer tokens
-from omitted facts, or a smaller selected task cohort. All8 support remains a target,
+from omitted facts, or a smaller selected task cohort. Six acceptance targets and two expected rejections remain the support contract,
 not a claim that general arbitrary uniqueness/interactions are tractable. If a case
 needs broader scope, show the exact obstruction and proposed constructor; do not
 silently keep the old exclusion. If semantic regressions persist after tested

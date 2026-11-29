@@ -16,6 +16,10 @@ Do not silently author source narratives, rewrite schemas or relax constraints.
 If natural tasks cannot cover a feature, document the search and ask about a clearly
 labeled adapted/authored supplement; do not claim full natural coverage regardless.
 
+M-eval-287 and T20 are expected structural rejections under the user-corrected
+support rule. Retain them as negative controls, separate from the six newly supported
+cases. Do not optimize the compiler into accepting these two cases.
+
 ## Coverage acceptance
 
 Build a machine-readable feature matrix from the actual supported compiler grammar

@@ -1,35 +1,51 @@
-# Expand support for all eight original rejections
+# Support boundary: independently constructible decision trees
 
-Target original IDs below from experiments/specs/targeted_semantic60/tasks.json.
-This supersedes the former deferral of T20, M-eval-284 and M-eval-287. Acceptance
-must arise from a general schema rule, not an ID-specific exception or dropped
-constraint. No arbitrary compile-time, state-count or artifact-size rejection.
+User correction, 2026-11-29: **reject M-eval-287 and T20**. This supersedes
+all earlier instructions in these documents to accept all eight original rejections.
+Historical compilation results remain evidence, not authorization to expand support.
 
-| Original case | Required mechanism / investigation | Current evidence |
+## Algorithmic acceptance rule
+
+Accept decision trees with independently constructible branches. The compiler must
+establish all four conditions:
+
+1. Guards have exact, computable partitions (for example, gold versus other metals,
+   or precision versus other strings). Nesting is allowed.
+2. A branch cannot change or invalidate a controller already chosen. It may impose
+   constraints on later fields.
+3. Remaining fields are independently constructible, or use another supported
+   decision tree. Reject unresolved cross-field interactions, including rules that
+   couple a local presence choice back to its controller or another presence group.
+4. Support isolated **at-least-one-field** presence groups. Each member retains its
+   independently supported value constraints. Reject overlapping groups, exclusions,
+   or object-wide property counts that couple a group to other choices.
+
+These are schema-shape restrictions, not time, memory, state-count, or plan-size
+cutoffs. Do not select one witness or discard feasible semantic alternatives.
+
+## Original regression cohort
+
+| Case | Intended result | Mechanism / boundary |
 |---|---|---|
-| M-eval-293 | Nested guards on one finite controller; preserve common constraints and absent-controller semantics | caec2faea CPU tests pass on small explicit numeric profile; production prep failed, unresolved |
-| M-eval-274 | Same-controller nested branches | Small-profile CPU evidence only |
-| M-eval-283 | Same-controller nested branches | Small-profile CPU evidence only |
-| M-eval-253 | Literal string versus complement language; retain arbitrary allowed nonliteral values | Not implemented |
-| M-eval-272 | Isolated at-least-one presence group: karat_mark, hallmark_image_id or both when gold | Not implemented; preserve both-present alternative |
-| T20 | Exact uniqueness for records containing arrays | Investigate canonical structural equality plus completion/capacity constructor; hash set alone is insufficient |
-| M-eval-284 | Exact interaction of root conditional and alternative constraints | Audit full schema; derive specialized general constructor or present precise obstruction |
-| M-eval-287 | oneOf overlap/exclusivity including missing discriminators | Enforce exactly one branch; cannot silently treat as anyOf or just require a convenient discriminator |
+| M-eval-293 | Accept | Supported nested guards; preserve controller absence semantics |
+| M-eval-274 | Accept | Independently constructible nested branches |
+| M-eval-283 | Accept | Independently constructible nested branches |
+| M-eval-253 | Accept | Exact literal string versus complement partition |
+| M-eval-272 | Accept | Isolated at-least-one presence group; preserve both-present option |
+| M-eval-284 | Accept, verified against the rule above | Supported independent later-field requirements |
+| M-eval-287 | Reject | Coupled controller/presence/exclusivity interaction outside the rule |
+| T20 | Reject | Uniqueness over records containing arrays remains outside the supported subset |
 
-For each: record schema hash, formal accepted shape, compile-time algorithm and
-complexity, runtime work, preservation of feasible semantic alternatives, and
-negative boundary examples. Distinguish invalid/unsatisfiable schemas, unsupported
-combinations, operational failure and execution-policy insufficiency.
+Rejections must follow general structural checks, never task IDs. Include positive
+and negative neighboring schemas. Ordinary arrays and supported scalar-record
+uniqueness must not be rejected merely because T20 is outside scope.
 
-Validation sequence: compile ORIGINAL schema with production configuration;
-prepare/link; save/load artifact; generate under adversarial/scripted CPU fixtures;
-validate independently; exercise source extraction in model pilot. A reduced numeric
-profile or hand-simplified schema is a diagnostic, not fulfillment of original-case
-support. Cover all conditional arms and absence cases, not only reference answers.
-Use exhaustive small-domain oracle comparisons where meaningful.
+For the six acceptance targets, verify original-schema compilation with production
+numeric profile, tokenizer linking, disk roundtrip, runtime generation and independent
+validation. Model extraction remains a separate semantic-quality measurement.
+For the two rejection targets, verify explicit unsupported-feature diagnostics;
+never count them as timeouts or successful generated documents.
 
-If broad unrestricted support is impractical, implement an exact structural subset
-that includes these cases and explain its boundary. Do not choose one witness,
-force semantically unwarranted fields, or omit valid values to manufacture acceptance.
-If an exact constructor cannot be established, bring the evidence to the user;
-all-eight completion remains unmet until resolved or explicitly changed by them.
+Record schema hashes, accepted forms, compile/runtime work and independent small-domain
+oracle checks. Keep unsatisfiable schema, unsupported shape, operational error and
+execution-policy insufficiency distinct.
