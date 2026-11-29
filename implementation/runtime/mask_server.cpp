@@ -71,7 +71,7 @@ int main(int argc,char** argv) {
                     records.get_ref<J::object_t&>().reserve(domains.size());
                     for(const auto& [name,domain]:domains)records[name]=MaskPersistence::domain(*domain);
                     J registry=J::object();registry.get_ref<J::object_t&>().reserve(3);
-                    registry["version"]=1;
+                    registry["version"]=2;
                     registry["vocabulary"]=MaskPersistence::vocabulary(*vocabulary);
                     registry["domains"]=std::move(records);
                     response=J::object();response.get_ref<J::object_t&>().reserve(2);
@@ -79,7 +79,7 @@ int main(int argc,char** argv) {
                 } else if(op=="import_registry") {
                     if(sealed || !domains.empty() || !sessions.empty()) throw std::invalid_argument("MASK_IMPORT_REQUIRES_EMPTY_REGISTRY");
                     const auto& registry=request.at("registry");
-                    if(registry.at("version")!=1 || registry.at("vocabulary")!=MaskPersistence::vocabulary(*vocabulary)) throw std::invalid_argument("INCOMPATIBLE_MASK_ARTIFACT");
+                    if((registry.at("version")!=1 && registry.at("version")!=2) || registry.at("vocabulary")!=MaskPersistence::vocabulary(*vocabulary)) throw std::invalid_argument("INCOMPATIBLE_MASK_ARTIFACT");
                     const auto& records=registry.at("domains");if(!records.is_object())throw std::invalid_argument("INVALID_MASK_ARTIFACT");
                     std::map<std::string,std::shared_ptr<const MaskDomain>> restored;
                     for(auto it=records.begin();it!=records.end();++it) {

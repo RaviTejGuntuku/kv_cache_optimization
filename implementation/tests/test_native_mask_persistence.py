@@ -66,7 +66,7 @@ class NativeMaskPersistence(unittest.TestCase):
 
     def test_reject_corruption_atomically(self):
         _,registry=self.prepare();target=self.server()
-        for mutate in [lambda r:r.update(version=2),
+        for mutate in [lambda r:r.update(version=999),
                        lambda r:r['vocabulary'].update(eos_id=0),
                        lambda r:r['domains']['string']['prepared']['edges'][0].append([9999,1,1]),
                        lambda r:r['domains']['dfa']['prepared']['distance'].pop(),

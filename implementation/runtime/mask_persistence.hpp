@@ -33,9 +33,43 @@ struct MaskPersistence {
             }
         }
     }
+    // Completion rows eventually stabilize. Encode equal runs before building
+    // JSON nodes, avoiding one allocated JSON value per repeated table cell.
+    // This changes storage only: load restores the exact prepared dense table.
+    static J table(const std::vector<std::vector<size_t>>& rows) {
+        J out=J::array();
+        for(const auto& row:rows) {
+            std::vector<std::pair<size_t,size_t>> runs;
+            for(auto value:row) {
+                if(!runs.empty() && runs.back().second==value) ++runs.back().first;
+                else runs.emplace_back(1,value);
+            }
+            if(runs.size()<row.size()/2) {
+                J encoded=J::array();
+                for(auto [count,value]:runs) encoded.push_back(J::array({count,value}));
+                out.push_back(J{{"runs",std::move(encoded)}});
+            } else out.push_back(row);
+        }
+        return out;
+    }
     static std::vector<std::vector<size_t>> table(const J& j,size_t n,size_t width,bool capacity=false) {
         array(j,n);std::vector<std::vector<size_t>> out;
-        for(const auto& row:j) {array(row,width);out.emplace_back();for(const auto& v:row){auto x=number(v);require(capacity || x<=std::numeric_limits<size_t>::max()/2);out.back().push_back(x);}}
+        for(const auto& row:j) {
+            out.emplace_back();auto& target=out.back();target.reserve(width);
+            auto valid=[&](size_t value){require(capacity || value<=std::numeric_limits<size_t>::max()/2);};
+            if(row.is_object()) {
+                require(row.size()==1 && row.contains("runs") && row["runs"].is_array());
+                for(const auto& run:row["runs"]) {
+                    array(run,2);auto count=number(run[0]),value=number(run[1]);valid(value);
+                    require(count>0 && count<=width-target.size());
+                    target.insert(target.end(),count,value);
+                }
+                require(target.size()==width);
+            } else {
+                array(row,width);
+                for(const auto& raw:row){auto value=number(raw);valid(value);target.push_back(value);}
+            }
+        }
         return out;
     }
     template<class M> static J trie(const M& m) {
@@ -63,13 +97,13 @@ struct MaskPersistence {
     static J save(const CountMask& m){return trie(m);}
     template<class D> static J save(const ByteDfaMask<D>& m) {
         J result=J::object();result.get_ref<J::object_t&>().reserve(3);
-        result["limit"]=m.limit;result["edges"]=edges(m.edges);result["distance"]=m.distance;
+        result["limit"]=m.limit;result["edges"]=edges(m.edges);result["distance"]=table(m.distance);
         return result;
     }
     static J save(const TableDfaMask& m) {
         J result=J::object();result.get_ref<J::object_t&>().reserve(5);
-        result["limit"]=m.limit;result["edges"]=edges(m.edges);result["distance"]=m.distance;
-        result["suffix_capacity"]=m.suffix_capacity;
+        result["limit"]=m.limit;result["edges"]=edges(m.edges);result["distance"]=table(m.distance);
+        result["suffix_capacity"]=table(m.suffix_capacity);
         J dfa=J::object();dfa.get_ref<J::object_t&>().reserve(3);
         dfa["transitions"]=m.dfa.transitions;dfa["accepting"]=m.dfa.accepting;dfa["distance"]=m.dfa.distance;
         result["dfa"]=std::move(dfa);return result;
