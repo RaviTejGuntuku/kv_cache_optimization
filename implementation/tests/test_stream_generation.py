@@ -66,10 +66,24 @@ class StreamGenerationTests(unittest.TestCase):
     def test_token_spans_value_and_deterministic_structure(self):
         schema={'type':'object','properties':{'a':{'type':'string','pattern':'^[ab]$'},
             'z':{'const':7}},'required':['a','z'],'additionalProperties':False}
-        result,session=self.run_schema(schema,'{"a":"b","z":7}',[b'b","z":7}'])
+        result,session=self.run_schema(schema,'{"a":"b","z":7}',[b'"b","z":7}'])
         self.assertEqual(result['sampled_tokens'],1)
         self.assertEqual(result['calls'][0]['sampled_ids'],[257])
         self.assertEqual(result['mask_metrics']['steps'],1)
+        self.assertEqual(result['mask_metrics']['argmax_blocked_steps'],0)
+
+    def test_whitespace_value_token_preserves_model_preference(self):
+        schema={'type':'object','properties':{'a':{'type':'string','pattern':'^[ab]$'},
+            'z':{'const':7}},'required':['a','z'],'additionalProperties':False}
+        result,_=self.run_schema(schema,'{"a": "b","z":7}',[b' "b","z":7}'])
+        self.assertEqual(result['calls'][0]['sampled_ids'],[257])
+        self.assertEqual(result['mask_metrics']['argmax_blocked_steps'],0)
+
+    def test_variable_string_prefix_is_sampled_as_complete_lexeme(self):
+        schema={'type':'string','pattern':'^INSP-[A-Z0-9]{4}$'}
+        result,_=self.run_schema(schema,'"INSP-A1B2"',[b'"INSP-A1B2"'])
+        self.assertEqual(result['calls'][0]['sampled_ids'],[257])
+        self.assertEqual(result['calls'][0]['forced_spans'],[])
         self.assertEqual(result['mask_metrics']['argmax_blocked_steps'],0)
 
     def test_optional_presence_and_incremental_list(self):
@@ -110,7 +124,7 @@ class StreamGenerationTests(unittest.TestCase):
                                 observer=events.append)
         call=session.calls[0]
         self.assertEqual(call['finish_reason'],'incomplete')
-        self.assertEqual(bytes.fromhex(call['output_bytes_hex']),b'"a')
+        self.assertEqual(bytes.fromhex(call['output_bytes_hex']),b'"')
         self.assertEqual(call['sampled_tokens'],1)
         self.assertEqual(call['mask_metrics']['steps'],1)
         self.assertIn('removed_mass',call['mask_metrics']['per_step'][0])
@@ -122,9 +136,9 @@ class StreamGenerationTests(unittest.TestCase):
         first,last=session.snapshots
         self.assertEqual(first['sampled_tokens'],128)
         self.assertEqual(first['mask_metrics']['steps'],128)
-        self.assertEqual(last['sampled_tokens'],130)
+        self.assertEqual(last['sampled_tokens'],132)
         self.assertEqual(len(first['sampled_ids']),128)
-        self.assertEqual(bytes.fromhex(first['output_bytes_hex']),b'"'+b'a'*128)
+        self.assertEqual(bytes.fromhex(first['output_bytes_hex']),b'"'+b'a'*127)
         self.assertIn('checkpoint_seconds',result['calls'][0])
 
     def test_forced_partial_utf8_uses_exact_fallback(self):
