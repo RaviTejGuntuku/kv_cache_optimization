@@ -5,7 +5,7 @@ User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptan
 
 ## Current stage
 
-Gates **2/7 verified** under the revised goal. Stage: root-cause audit complete;
+Gates **3/7 verified** under the revised goal. Stage: root-cause audit complete;
 resume evidence-selected implementation and CPU tests. No GPU is running
 or approved for this new cycle. Active work: restore the agreed structural boundary and finish continuous-prefix integration.
 
@@ -17,7 +17,7 @@ or approved for this new cycle. Active work: restore the agreed structural bound
 |---|---|
 | G0 main committed/pushed/verified | Complete:4e3035caa pushed to origin/main; remote history preserved; six oversized generated files retained locally with provenance manifest |
 | G1 complete root-cause audit | Complete:27source-reviewed failures,8original rejection diagnostics/oracle fixtures,7,198calls context audit and actual CPU cache-equivalence check; hypotheses distinguished from causes |
-| G2 six accepted / two rejected | Six acceptance targets passed production CPU artifact roundtrips under the previous implementation; generic rejection guards for M-eval-287/T20 are being restored and need regression verification |
+| G2 six accepted / two rejected | Complete: corrected_scope cohort, actual151936 Qwen vocabulary, production numeric/default policy; six resident+disk outputs valid and reference-equal, M-eval-287/T20 structural rejection. CPU steering, not measured model accuracy |
 | G3 semantic interface | Exact string-wire prefix handoff now tested,33relevant tests pass; full continuous-prefix model adapter and structural choices remain incomplete |
 | G4 new60 extraction feature coverage | Provisional external60 assembled; rubrics/coverage checks pending, sourcing gaps disclosed; old60 unchanged |
 | G5 measured semantic optimization | Not run for new implementation; no improvement claimed |
@@ -220,3 +220,20 @@ fresh baseline measurements later, not borrowed scores. Full metrics retained.
   least one byte, so a byte-feasible suffix is representable. This does NOT imply
   completion within an arbitrary smaller context/token/time budget; such outcomes
   remain explicit operational failures. Native mask cost profiling is ongoing.
+
+## Corrected support gate verified — 2026-11-29
+
+G2 complete under the explicit six-accept/two-reject contract. All six result.json
+records in pilot_20261129_optimization_preparation/corrected_scope/qwen_full/
+report resident AND disk schema_valid/reference_equal. Two expected rejections
+occur before tokenizer linking. Gates3/7; model semantic optimization is pending.
+Specific GPU platform/session question submitted; no allocation/pod started.
+
+## Original60 primary evaluation restored — 2026-11-29
+
+User explicitly requires the same original60 workload where semantics were poor.
+The runner now defaults to all60 including M-eval-287/T20 expected rejections.
+The12 diagnostic IDs remain optional tags/subset, not the primary cohort. Initial
+smoke cells belong to that same immutable run and are not rerun. Approved RunPod
+session remains oneGPU>=24GB, <=$2/hour, <=2hours; preserve partial60 results and
+request extension before additional billed time. No GPU created yet.

@@ -23,8 +23,10 @@ DIAGNOSTIC_IDS = ('B-kb_97_Normalized', 'B-kb_159_Normalized', 'B-o60293',
     'M-eval-324', 'M-eval-140', 'T19', 'M-eval-272')
 
 
-def selected_tasks(path, ids):
+def selected_tasks(path, ids=None):
     tasks = {t['id']:t for t in json.loads(path.read_text())['tasks']}
+    if ids is None:
+        return list(tasks.values())
     if len(ids) != len(set(ids)) or set(ids)-tasks.keys():
         raise ValueError('Task IDs must be unique and present in the frozen manifest')
     return [tasks[i] for i in ids]
@@ -81,7 +83,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--tasks',type=Path,default=TASKS)
-    parser.add_argument('--ids',nargs='+',default=DIAGNOSTIC_IDS)
+    parser.add_argument('--ids',nargs='+',default=None,help='Optional explicitly labeled diagnostic subset; default is all original60')
     parser.add_argument('--interface',choices=['json_stream','questions'],default='json_stream')
     parser.add_argument('--generation-seconds',type=float,default=300)
     parser.add_argument('--seed',type=int,default=0)

@@ -1,6 +1,9 @@
-# Ours-only semantic diagnostic pilot
+# Ours-only original60 semantic evaluation
 
 Status: runner and CPU scheduling tests implemented; no GPU execution yet.
+User correction: the PRIMARY run is ALL original60, including expected rejections.
+Any initial smoke checks are first cells of that same run, counted once. The12 below
+are diagnostic tags, not a substitute evaluation cohort.
 This precedes SGLang migration and fresh baseline runs. The goal is measured
 semantic improvement, not a timing win against historical hardware.
 
@@ -26,9 +29,9 @@ remaining execution defaults are recorded in the manifest.
 | T19 | Previously successful control |
 | M-eval-272 | Newly supported isolated at-least-one presence group |
 
-All12 originate in the frozen old60. Selection follows the completed source audit,
-not new model outcomes. M-eval-287/T20 are expected rejection controls checked on
-CPU, not unsupported targets to force through the model.
+The default runner selects all60 from the frozen old60. All12 diagnostic tags originate there. Selection follows the completed source audit,
+not new model outcomes. M-eval-287/T20 remain in the60 denominators as explicit compiler rejections,
+not unsupported targets to force through the model.
 
 Entry point: implementation.optimization_pilot. Default interface json_stream;
 questions is available as a separate implementation ablation if interpretation of
@@ -56,5 +59,6 @@ outputs, and do not call historical latency a matched comparison.
 
 Before GPU launch: corrected compiler rules, original-artifact stream reachability,
 exact token/mask handoff, interruption recording, feasible CPU mask cost, and
-explicit declaration/testing of completion behavior must pass. Then request one
-GPU session and run a small subset of these real tasks before extending to all12.
+explicit declaration/testing of completion behavior must pass. Then run the approved GPU session on original60. Inspect the first completed
+cells before continuing; do not repeat them or report12 as the main cohort. Preserve
+partial progress at the session boundary and ask before extending billed time.

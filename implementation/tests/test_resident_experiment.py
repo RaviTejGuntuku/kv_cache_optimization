@@ -58,6 +58,18 @@ class ResidentTests(unittest.TestCase):
         self.assertIsNotNone(row['timing']['validation_seconds'])
         self.assertIsNotNone(row['timing']['generation_seconds'])
 
+    def test_stream_setup_failure_is_not_model_generation(self):
+        def generate(session, task, *, task_id, observer):
+            session.calls.append(dict(output_ids=[],model_call_started=False))
+            return dict(result={'status':'error','phase':'stream_setup',
+                                'code':'STREAM_OPERATOR_UNSUPPORTED'},schema_valid=None)
+        artifact=SimpleNamespace(generate_stream=generate)
+        row=evaluate(self.task,'ours',artifact,None,None,Tokenizer(),
+            SimpleNamespace(seed_phase=lambda _:None),Session,300,0,interface='json_stream')
+        self.assertEqual(row['status'],'preparation_failure')
+        self.assertFalse(row['generation_ran'])
+        self.assertNotIn('native_cache_stats',row)
+
     def test_rejection_is_not_a_generation_timeout(self):
         error = ValueError('SCHEMA_PREPARATION_FAILED: {"status":"rejected","code":"UNSUPPORTED"}')
         self.assertEqual(preparation_failure(error)['status'], 'compiler_rejection')

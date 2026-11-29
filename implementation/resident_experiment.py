@@ -261,7 +261,16 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
         row['generated_tokens'] = sum(len(c['output_ids']) for c in session.calls)
         row['output_bytes'] = len(row.get('output', '').encode())
         if system == 'ours':
-            row['native_cache_stats'] = artifact._holes.client.command(op='cache_stats', id='stats')
+            if interface == 'json_stream':
+                row['generation_ran'] = any(c.get('model_call_started',False) for c in session.calls)
+                row['sampled_tokens'] = sum(c.get('sampled_tokens',0) for c in session.calls)
+                row['inserted_tokens'] = sum(c.get('inserted_tokens',0) for c in session.calls)
+                if session.calls:
+                    row['mask_metrics'] = session.calls[-1].get('mask_metrics')
+                if row.get('generation',{}).get('result',{}).get('phase') == 'stream_setup':
+                    row['status'] = 'preparation_failure'
+            else:
+                row['native_cache_stats'] = artifact._holes.client.command(op='cache_stats', id='stats')
         if engine is not None:
             row['mask_metrics'] = engine.metrics
         if 'output' not in row and session.calls:

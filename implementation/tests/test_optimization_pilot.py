@@ -11,6 +11,10 @@ from implementation.optimization_pilot import run_tasks, selected_tasks, TASKS, 
 
 class OptimizationPilotTests(unittest.TestCase):
     def test_diagnostic_selection_is_frozen_and_sourceful(self):
+        full=selected_tasks(TASKS)
+        self.assertEqual(len(full),60)
+        self.assertIn('M-eval-287',[t['id'] for t in full])
+        self.assertIn('T20',[t['id'] for t in full])
         tasks=selected_tasks(TASKS,DIAGNOSTIC_IDS)
         self.assertEqual(len(tasks),12)
         self.assertTrue(all(t['input']['prompt_or_description'] for t in tasks))
