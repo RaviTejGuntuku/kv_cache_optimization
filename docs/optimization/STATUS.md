@@ -316,3 +316,15 @@ Field-order audit6893dc0c0:28/60source schemas affected by required-first order;
 possible semantic mechanism, no ordering implementation change yet. New60 source
 rubrics33/60complete with398leaf evidence entries; suite still provisional.
 Gates3/7.
+
+## Additional proven branch-order issue — 2026-11-29 23:56 UTC
+
+M284/M276 source-correct references remain globally reachable, but branch-specific
+property ordering implicitly selects the wrong branch when the model emits the
+controller key first. General controller-first dispatch fix assigned to OCaml
+implementation agent, with CPU prefix/branch tests. Staged490179596 snapshot and
+/tmp/run-boundary-v2.sh are ON HOLD; do not launch before replacing with tested
+compiler-fix revision. No boundary_v2 GPU evaluation has started. OriginalPID23420
+last confirmed live at25m41s, processing B-o60293 after one B-kb1028 deadline.
+B-kb1028:295.66s maskhost vs5.63s GPUdecode,196sampledtokens; partialJSON retained.
+Do not call this infinite looping without evidence.

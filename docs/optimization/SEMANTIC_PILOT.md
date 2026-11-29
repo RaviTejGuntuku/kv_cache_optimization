@@ -96,3 +96,18 @@ Acceptance evidence is semantic improvement on matched tasks without schema
 regressions, not simply fewer output tokens or passing the formerly failing cases.
 Report remaining errors and distinguish demonstrated mask interference from
 unblocked wrong model choices. Historical timing remains non-comparable.
+
+### Controller-order correction added before next-cohort launch
+
+CPU traces prove a second structural handoff problem: M284 tanker branch emits
+hazmat_certificate_id before vessel_type, while other branches emit vessel_type
+first. Selecting the controller key therefore removes tanker before its value is
+chosen. M276 has the analogous batch-trace/raw-milk ordering. All semantic instances
+are globally reachable, but property order acts as a hidden branch selector.
+
+The staged490179596 boundary-only snapshot has NOT been run and must NOT be
+launched. The next cohort will include consistent controller-first dispatch lowering
+plus the already-tested lexical/whitespace fixes, with the original prompt unchanged.
+Record a new frozen revision after tests; preserve the original run. This is a
+bundled structural-handoff correction, not an isolated estimate of each fix's effect.
+General declaration-order changes remain separate and unimplemented.
