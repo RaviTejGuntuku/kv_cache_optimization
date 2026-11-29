@@ -12,6 +12,24 @@ from transformers import AutoTokenizer
 from benchmarking.grammar_headroom.parser import annotate, RULES
 
 
+OPTIMIZATION_COHORTS = {
+    'initial': '20261129_original60_json_stream',
+    'boundary_v2': '20261129_original60_boundary_v2',
+    'prompt_v3': '20261129_original60_prompt_v3',
+}
+
+
+def optimization_report_path(cohort, relative):
+    """Resolve only whitelisted cohorts and JSON reports inside their own root."""
+    if cohort not in OPTIMIZATION_COHORTS:
+        return None
+    directory = (Path('experiments/results') / OPTIMIZATION_COHORTS[cohort] / 'report').resolve()
+    path = (directory / relative).resolve()
+    if not path.is_relative_to(directory) or path.suffix != '.json' or not path.is_file():
+        return None
+    return path
+
+
 def replay_model_calls(root, attempt, *, offset=0, limit=25, index=None):
     """Read saved model inputs verbatim; never rebuild missing prompts or traces."""
     if not re.fullmatch(r'[0-9a-f]{24}', attempt):
@@ -177,9 +195,9 @@ def main():
             elif u.path=='/optimization-original60':
                 content=Path('tools/grammar_headroom_viewer/optimization-original60.html').read_bytes();kind='text/html'
             elif u.path.startswith('/optimization-original60-report/'):
-                directory=Path('experiments/results/20261129_original60_json_stream/report').resolve()
-                path=(directory/u.path.split('/',2)[2]).resolve()
-                if not path.is_relative_to(directory) or path.suffix!='.json' or not path.is_file():
+                cohort=parse_qs(u.query).get('cohort',['initial'])[0]
+                path=optimization_report_path(cohort, u.path.split('/',2)[2])
+                if path is None:
                     self.send_error(404);return
                 content=path.read_bytes();kind='application/json'
             elif u.path=='/targeted60-results':
