@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "scope": "Candidate-source audit before model evaluation; no task/reference was changed",
+  "dispositions": [
+    {
+      "id": "benchson_train-o33426",
+      "status": "do_not_freeze_pending_source_resolution_or_replacement",
+      "reason": "Reference asserts specific disabled flags not explicitly grounded by the source's vague some other features wording.",
+      "paths": ["/discovery_modules/ipmi", "/ifXmcbc"],
+      "reference_values": [false, false],
+      "source_quote": "they are disabled for BGP peers, services, and some other features",
+      "action": "Do not use reference defaults as evidence. Review full upstream instructions or replace this candidate with another original source-grounded task; no post-result relabeling."
+    },
+    {
+      "id": "sob_text-000bbd8bb3a616bd2cf563263b428a42fee526881d28af89d0e711b6839a42f9",
+      "status": "do_not_freeze_pending_source_resolution_or_replacement",
+      "reason": "Reference assigns2016 as run_end_year to appearances the source describes as continuing to present. Neither schema nor prompt explicitly defines clipping run_end_year to the question period. Reference also starts LastLeg at2012 outside2014–2016, making implicit clipping convention ambiguous.",
+      "paths": ["/comedian_appearances_in_period/0/run_end_year", "/comedian_appearances_in_period/2/run_end_year", "/comedian_appearances_in_period/3/run_end_year"],
+      "reference_values": [2016, 2016, 2016],
+      "source_quote": "\"The Last Leg\" (2012–present), \"Fighting Talk\" (2014–2016), \"Insert Name Here\" (2016–present), \"Have I Got News for You\" (2014–present)",
+      "action": "Question's answer FightingTalk is supported, but full required reference structure is ambiguous. Do not silently impose a clipping rule or score2016 as a known show end date. Replace before final freeze unless original upstream clarification resolves it."
+    }
+  ]
+}

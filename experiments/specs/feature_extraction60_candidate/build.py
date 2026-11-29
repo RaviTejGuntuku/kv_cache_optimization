@@ -269,6 +269,10 @@ def main():
     rows = pq.read_table(pa.BufferReader(b)).to_pylist()
     # Four deterministic source-QA controls, not evidence of advanced schemas.
     for r in sorted(rows, key=lambda x: x['record_id']):
+        if r['record_id'] == '000bbd8bb3a616bd2cf563263b428a42fee526881d28af89d0e711b6839a42f9':
+            excluded.append({'suite':'sob_text','upstream_id':r['record_id'],
+                             'reason':'manual_source_ambiguity_unstated_run_end_year_clipping'})
+            continue
         before = len(pool)
         add(r, r['context'] + '\n\n' + r['question'], r['json_schema'], r['ground_truth'], r['record_id'],
             'sob_text', {**provenance, 'input_assembly': 'Original context + two newlines + original question'},
@@ -294,6 +298,16 @@ def main():
             seen.update(t['active_feature_tags'])
             family_counts[(suite, t['upstream_record'].get('category', t['upstream_id'].split('_')[0]))] += 1
             t['selection_reason'] = 'Fixed source quota; greedy activated-feature coverage, source-family diversity, feature breadth, stable ID. No measured outcomes, latency or compiler acceptance input.'
+    replacements = json.loads((HERE/'source_replacements.json').read_text())['replacements']
+    pool_by_id = {t['id']:t for t in pool}
+    for change in replacements:
+        for index, task in enumerate(selected):
+            if task['id'] == change['removed_id']:
+                selected[index] = pool_by_id[change['replacement_id']]
+                selected[index]['selection_reason'] = change['reason']
+                excluded.append({'suite':task['suite'],'upstream_id':task['upstream_id'],
+                                 'reason':'source_review_replacement','detail':change['reason']})
+    assert len({t['id'] for t in selected}) == 60
     counts = collections.Counter(k for t in selected for k in t['active_feature_tags'])
     result = {'version': 'feature-extraction60-candidate-v0', 'status': 'PROVISIONAL_NOT_FROZEN',
               'task_count': len(selected), 'old60_unchanged': True,

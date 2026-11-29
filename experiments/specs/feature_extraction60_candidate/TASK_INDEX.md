@@ -1,8 +1,8 @@
 # Provisional task index
 
-All60 are candidates, not a frozen or compiler-accepted suite. Text counts are characters, not tokens. Literal matches are triage only.
+Source-audited replacements documented in source_replacements.json. Counts below are evidence triage, not semantic verdicts.
 
-| ID | Source characters | Reference leaves | Literal matches outside embedded schema | Activated features |
+| ID | Source chars | Reference leaves | Literal source hits | Activated features |
 |---|---:|---:|---:|---|
 | benchson_train-o36016 | 1701 | 54 | 44 | anyOf, enum, maxItems, maximum, minItems, minimum, multipleOf, oneOf, patternProperties, static_local_ref |
 | benchson_train-o60770 | 1743 | 46 | 41 | maximum, minLength, minimum, not, pattern, patternProperties, static_local_ref, typed_additionalProperties |
@@ -14,7 +14,7 @@ All60 are candidates, not a frozen or compiler-accepted suite. Text counts are c
 | benchson_train-o69430 | 1637 | 43 | 36 | maximum, minLength, minimum, not, pattern, patternProperties, static_local_ref, typed_additionalProperties |
 | benchson_train-o77367 | 1623 | 46 | 39 | maximum, minLength, minimum, not, pattern, patternProperties, static_local_ref, typed_additionalProperties |
 | benchson_train-o76577 | 547 | 12 | 11 | anyOf, enum, maximum, minLength, minimum, oneOf, static_local_ref |
-| benchson_train-o33426 | 2347 | 67 | 36 | anyOf, enum, minProperties, oneOf, pattern, static_local_ref |
+| benchson_train-o39256 | 943 | 16 | 16 | patternProperties |
 | benchson_train-o55657 | 1648 | 49 | 43 | allOf, anyOf, not, oneOf, patternProperties, static_local_ref |
 | benchson_train-o71528 | 1250 | 31 | 27 | anyOf, enum, minItems, static_local_ref, typed_additionalProperties |
 | benchson_train-ctfd | 3052 | 73 | 53 | enum, oneOf, static_local_ref |
@@ -60,7 +60,7 @@ All60 are candidates, not a frozen or compiler-accepted suite. Text counts are c
 | llmstructbench2-permissions_change-000-long-clean | 1257 | 20 | 17 | enum, maxItems, minItems, pattern |
 | llmstructbench2-visitor_access_notification-000-long-clean | 883 | 14 | 13 | enum, maxItems, minItems, pattern |
 | llmstructbench2-borrowed_item_reminder-000-long-clean | 1456 | 17 | 14 | minItems, minimum, pattern |
-| sob_text-000bbd8bb3a616bd2cf563263b428a42fee526881d28af89d0e711b6839a42f9 | 5239 | 17 | 17 | structural control |
-| sob_text-00101b32ce8e4828e917c53c23d45e7ffc2107dd266f621f28c1289bf12fe18e | 6496 | 10 | 10 | structural control |
-| sob_text-001046c18f032c7028dbb826e7237948dc8f5d10260200c7e69624aa97705ba3 | 4454 | 7 | 2 | structural control |
-| sob_text-0012b24f239a04928fd50f9e718961203ecd4d3696542c1b4f6dc45c8c312a17 | 8065 | 8 | 8 | structural control |
+| sob_text-00101b32ce8e4828e917c53c23d45e7ffc2107dd266f621f28c1289bf12fe18e | 6496 | 10 | 10 |  |
+| sob_text-001046c18f032c7028dbb826e7237948dc8f5d10260200c7e69624aa97705ba3 | 4454 | 7 | 2 |  |
+| sob_text-0012b24f239a04928fd50f9e718961203ecd4d3696542c1b4f6dc45c8c312a17 | 8065 | 8 | 8 |  |
+| sob_text-002ce8263af89c11341713efcfe20dccb3b7cf42b237b6f9d4fd1921f61ad88d | 7466 | 4 | 4 |  |

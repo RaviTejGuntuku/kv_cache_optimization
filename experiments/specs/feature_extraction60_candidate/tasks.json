@@ -65,11 +65,11 @@
   ],
   "active_feature_task_counts": {
     "allOf": 2,
-    "anyOf": 10,
-    "closed_object": 44,
+    "anyOf": 9,
+    "closed_object": 43,
     "conditional_then": 2,
     "const": 1,
-    "enum": 30,
+    "enum": 29,
     "exclusiveMinimum": 1,
     "maxItems": 9,
     "maxLength": 4,
@@ -77,15 +77,15 @@
     "maximum": 24,
     "minItems": 24,
     "minLength": 17,
-    "minProperties": 2,
+    "minProperties": 1,
     "minimum": 32,
     "multipleOf": 4,
     "not": 4,
-    "oneOf": 12,
-    "pattern": 24,
-    "patternProperties": 7,
+    "oneOf": 11,
+    "pattern": 23,
+    "patternProperties": 8,
     "required": 51,
-    "static_local_ref": 20,
+    "static_local_ref": 19,
     "type": 60,
     "typed_additionalProperties": 9,
     "uniqueItems_records": 1,
@@ -9848,691 +9848,116 @@
       "selection_reason": "Fixed source quota; greedy activated-feature coverage, source-family diversity, feature breadth, stable ID. No measured outcomes, latency or compiler acceptance input."
     },
     {
-      "id": "benchson_train-o33426",
-      "upstream_id": "o33426",
+      "id": "benchson_train-o39256",
+      "upstream_id": "o39256",
       "suite": "benchson_train",
       "status": "PROVISIONAL_NOT_FOR_EVALUATION",
-      "input_text": "The device is a Cisco IOS Router running the **cisco-ios** operating system, classified as a **network** type and placed in the **routers** group. It is identified by the icon file *router.png* and additionally offers *router.png* and *router_small.png* as selectable icons. Configuration files are highlighted in **color**, and the SNMP maximum OID is set to **.1.3.6.1.2.1.2.2.1.2**. The MIB directory used is **/usr/share/snmp/mibs**, with no extra MIBs registered.\n\nInterface health checks mark **Loopback0** and **Null0** as bad, as well as any interface matching the regular expression **^GigabitEthernet0/0/([2-9]|[1-9][0-9])$** or the name pattern **^(Virtual|Tunnel).***. Interfaces of type **softwareLoopback** or **tunnel**, and those whose operational status is **down** or **testing**, are also considered bad. Conversely, **GigabitEthernet0/0/0** and **GigabitEthernet0/0/1** are listed as good interfaces. Empty interface descriptions are permitted, interface names are displayed, and the legacy **ifXTable** entry is excluded. Mount points **/dev/shm** and **/run** are ignored when scanning the filesystem. The router reports a bad SNMP engine time, but uptime and HR system uptime are not flagged as bad.\n\nDuring discovery the system description **“Cisco IOS Software, C880 Software (C880DATA-UNIVERSALK9-M), Version 15.2(4)M6”** must match the pattern **Cisco IOS Software.*Version\\s([\\d\\.]+)** and the object ID **.1.3.6.1.4.1.9.1.1208**. An SNMP GET on **.1.3.6.1.2.1.1.1.0** must return **Cisco IOS Software**. A secondary rule excludes devices whose sysObjectID is either **.1.3.6.1.4.1.9.1.1208** or **.1.3.6.1.4.1.9.1.1210**, whose sysDescr contains **Old IOS**, and where an SNMP GET on **.1.3.6.1.2.1.1.5.0** is not equal to **false**. Discovery modules are enabled for applications, BGP peers, disk I/O, entity‑physical data, and VLANs, while ARP table and wireless discovery are disabled. Overlays define two graphs: **cpu_util** labeled “CPU Utilization” and **mem_usage** labeled “Memory Usage”. Poller modules run for applications, ARP table, Cisco ASA firewall, entity‑physical, memory pools, NTP, ports, processors, STP, and VLANs; they are disabled for BGP peers, services, and some other features. Interface stacking is active, bulk retrieval is not used, and the device does not require RFC 1628 compatibility.",
+      "input_text": "Our new chatbot will operate under the nickname **chatbot01** and will be launched using the `/bin/bash` shell. It is equipped with three plugins—**logger**, **autoresponder**, and **analytics**—to record activity, reply automatically, and gather usage statistics. The session time‑to‑live is set to **3600** seconds (one hour) before the bot refreshes its connection.\n\nWe have defined two connection strategies. The primary **default** strategy logs in with the JID **user@example.com**, pulling its password from the environment variable **CHATBOT_PASSWORD**. It will monitor the users **alice@example.com** and **bob@example.com**, and join the rooms **general@conference.example.com** and **dev@conference.example.com**. The secondary **backup** strategy uses the JID **backup@example.org**, with its password taken from **BACKUP_PASSWORD**; it watches **carol@example.org** and participates in the **support@conference.example.org** room.",
       "schema": {
-        "additionalProperties": false,
-        "definitions": {
-          "comparison": {
-            "enum": [
-              "=",
-              "!=",
-              "==",
-              "!==",
-              "<=",
-              ">=",
-              "<",
-              ">",
-              "starts",
-              "ends",
-              "contains",
-              "regex",
-              "not_starts",
-              "not_ends",
-              "not_contains",
-              "not_regex",
-              "in_array",
-              "not_in_array"
-            ],
-            "type": "string"
-          },
-          "oid_group": {
-            "oneOf": [
-              {
-                "pattern": "^(\\.\\d+)+\\.?$",
-                "type": "string"
-              },
-              {
-                "items": {
-                  "pattern": "^(\\.\\d+)+\\.?$",
-                  "type": "string"
-                },
-                "type": "array"
-              }
-            ]
-          },
-          "regex_group": {
-            "oneOf": [
-              {
-                "type": "string"
-              },
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              }
-            ]
-          },
-          "snmpget": {
-            "additionalProperties": false,
+        "properties": {
+          "options": {
             "properties": {
-              "mib": {
+              "nick": {
                 "type": "string"
               },
-              "mib_dir": {
+              "plugins": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "shell": {
                 "type": "string"
               },
-              "oid": {
-                "type": "string"
-              },
-              "op": {
-                "$ref": "#/definitions/comparison"
-              },
-              "options": {
-                "pattern": "^-",
-                "type": "string"
-              },
-              "value": {
-                "anyOf": [
-                  {
-                    "type": [
-                      "boolean",
-                      "string"
-                    ]
+              "ttl": {
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "strategies": {
+            "patternProperties": {
+              ".*": {
+                "properties": {
+                  "jid": {
+                    "type": "string"
                   },
-                  {
+                  "password_env": {
+                    "type": "string"
+                  },
+                  "people": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "rooms": {
                     "items": {
                       "type": "string"
                     },
                     "type": "array"
                   }
-                ]
+                },
+                "required": [
+                  "jid",
+                  "password_env"
+                ],
+                "type": "object"
               }
-            },
-            "required": [
-              "oid",
-              "value"
-            ],
-            "type": "object"
-          },
-          "string_group": {
-            "oneOf": [
-              {
-                "type": "string"
-              },
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              }
-            ]
-          }
-        },
-        "properties": {
-          "bad_hrSystemUptime": {
-            "type": "boolean"
-          },
-          "bad_if": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "bad_ifXEntry": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "bad_if_regexp": {
-            "$ref": "#/definitions/regex_group"
-          },
-          "bad_ifname_regexp": {
-            "$ref": "#/definitions/regex_group"
-          },
-          "bad_ifoperstatus": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "bad_iftype": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "bad_snmpEngineTime": {
-            "type": "boolean"
-          },
-          "bad_uptime": {
-            "type": "boolean"
-          },
-          "config_highlighting": {
-            "type": "string"
-          },
-          "discovery": {
-            "items": {
-              "additionalProperties": false,
-              "minProperties": 1,
-              "properties": {
-                "snmpget": {
-                  "$ref": "#/definitions/snmpget"
-                },
-                "snmpget_except": {
-                  "$ref": "#/definitions/snmpget"
-                },
-                "sysDescr": {
-                  "$ref": "#/definitions/string_group"
-                },
-                "sysDescr_except": {
-                  "$ref": "#/definitions/string_group"
-                },
-                "sysDescr_regex": {
-                  "$ref": "#/definitions/regex_group"
-                },
-                "sysDescr_regex_except": {
-                  "$ref": "#/definitions/regex_group"
-                },
-                "sysObjectID": {
-                  "$ref": "#/definitions/oid_group"
-                },
-                "sysObjectID_except": {
-                  "$ref": "#/definitions/oid_group"
-                },
-                "sysObjectID_regex": {
-                  "$ref": "#/definitions/regex_group"
-                },
-                "sysObjectID_regex_except": {
-                  "$ref": "#/definitions/regex_group"
-                }
-              },
-              "type": "object"
-            },
-            "type": "array"
-          },
-          "discovery_modules": {
-            "additionalProperties": false,
-            "properties": {
-              "applications": {
-                "type": "boolean"
-              },
-              "arp-table": {
-                "type": "boolean"
-              },
-              "bgp-peers": {
-                "type": "boolean"
-              },
-              "charge": {
-                "type": "boolean"
-              },
-              "cisco-cef": {
-                "type": "boolean"
-              },
-              "cisco-mac-accounting": {
-                "type": "boolean"
-              },
-              "cisco-otv": {
-                "type": "boolean"
-              },
-              "cisco-pw": {
-                "type": "boolean"
-              },
-              "cisco-qfp": {
-                "type": "boolean"
-              },
-              "cisco-sla": {
-                "type": "boolean"
-              },
-              "cisco-vrf-lite": {
-                "type": "boolean"
-              },
-              "discovery-protocols": {
-                "type": "boolean"
-              },
-              "diskio": {
-                "type": "boolean"
-              },
-              "entity-physical": {
-                "type": "boolean"
-              },
-              "fdb-table": {
-                "type": "boolean"
-              },
-              "hr-device": {
-                "type": "boolean"
-              },
-              "ip6-addresses": {
-                "type": "boolean"
-              },
-              "ipmi": {
-                "type": "boolean"
-              },
-              "ipv4-addresses": {
-                "type": "boolean"
-              },
-              "ipv6-address": {
-                "type": "boolean"
-              },
-              "ipv6-addresses": {
-                "type": "boolean"
-              },
-              "junose-atm-vp": {
-                "type": "boolean"
-              },
-              "libvirt-vminfo": {
-                "type": "boolean"
-              },
-              "loadbalancers": {
-                "type": "boolean"
-              },
-              "mef": {
-                "type": "boolean"
-              },
-              "mempools": {
-                "type": "boolean"
-              },
-              "mpls": {
-                "type": "boolean"
-              },
-              "ntp": {
-                "type": "boolean"
-              },
-              "ospf": {
-                "type": "boolean"
-              },
-              "ports": {
-                "type": "boolean"
-              },
-              "ports-stack": {
-                "type": "boolean"
-              },
-              "processors": {
-                "type": "boolean"
-              },
-              "sensors": {
-                "type": "boolean"
-              },
-              "services": {
-                "type": "boolean"
-              },
-              "storage": {
-                "type": "boolean"
-              },
-              "stp": {
-                "type": "boolean"
-              },
-              "toner": {
-                "type": "boolean"
-              },
-              "ucd-diskio": {
-                "type": "boolean"
-              },
-              "ucd-mib": {
-                "type": "boolean"
-              },
-              "vlans": {
-                "type": "boolean"
-              },
-              "vmware-vminfo": {
-                "type": "boolean"
-              },
-              "vrf": {
-                "type": "boolean"
-              },
-              "wireless": {
-                "type": "boolean"
-              }
-            },
-            "type": "object"
-          },
-          "empty_ifdescr": {
-            "type": "boolean"
-          },
-          "good_if": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "group": {
-            "type": "string"
-          },
-          "icon": {
-            "type": "string"
-          },
-          "icons": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "ifXmcbc": {
-            "type": "boolean"
-          },
-          "ifname": {
-            "type": "boolean"
-          },
-          "ignore_mount_string": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "mib_dir": {
-            "$ref": "#/definitions/string_group"
-          },
-          "nobulk": {
-            "type": "boolean"
-          },
-          "os": {
-            "type": "string"
-          },
-          "over": {
-            "items": {
-              "additionalProperties": false,
-              "properties": {
-                "graph": {
-                  "type": "string"
-                },
-                "text": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "graph",
-                "text"
-              ],
-              "type": "object"
-            },
-            "type": "array"
-          },
-          "poller_modules": {
-            "additionalProperties": false,
-            "properties": {
-              "applications": {
-                "type": "boolean"
-              },
-              "arp-table": {
-                "type": "boolean"
-              },
-              "aruba-controller": {
-                "type": "boolean"
-              },
-              "bgp-peers": {
-                "type": "boolean"
-              },
-              "cipsec-tunnels": {
-                "type": "boolean"
-              },
-              "cisco-ace-loadbalancer": {
-                "type": "boolean"
-              },
-              "cisco-ace-serverfarms": {
-                "type": "boolean"
-              },
-              "cisco-asa-firewall": {
-                "type": "boolean"
-              },
-              "cisco-cbqos": {
-                "type": "boolean"
-              },
-              "cisco-cef": {
-                "type": "boolean"
-              },
-              "cisco-ipsec-flow-monitor": {
-                "type": "boolean"
-              },
-              "cisco-mac-accounting": {
-                "type": "boolean"
-              },
-              "cisco-otv": {
-                "type": "boolean"
-              },
-              "cisco-qfp": {
-                "type": "boolean"
-              },
-              "cisco-remote-access-monitor": {
-                "type": "boolean"
-              },
-              "cisco-sla": {
-                "type": "boolean"
-              },
-              "cisco-voice": {
-                "type": "boolean"
-              },
-              "cisco-vpdn": {
-                "type": "boolean"
-              },
-              "cisco-vrf-lite": {
-                "type": "boolean"
-              },
-              "entity-physical": {
-                "type": "boolean"
-              },
-              "fdb-table": {
-                "type": "boolean"
-              },
-              "hr-mib": {
-                "type": "boolean"
-              },
-              "ipSystemStats": {
-                "type": "boolean"
-              },
-              "ipmi": {
-                "type": "boolean"
-              },
-              "junose-atm-vp": {
-                "type": "boolean"
-              },
-              "libvirt-vminfo": {
-                "type": "boolean"
-              },
-              "loadbalancers": {
-                "type": "boolean"
-              },
-              "mef": {
-                "type": "boolean"
-              },
-              "mempools": {
-                "type": "boolean"
-              },
-              "mib": {
-                "type": "boolean"
-              },
-              "mpls": {
-                "type": "boolean"
-              },
-              "netscaler-vsvr": {
-                "type": "boolean"
-              },
-              "netstats": {
-                "type": "boolean"
-              },
-              "ntp": {
-                "type": "boolean"
-              },
-              "ospf": {
-                "type": "boolean"
-              },
-              "ports": {
-                "type": "boolean"
-              },
-              "processors": {
-                "type": "boolean"
-              },
-              "services": {
-                "type": "boolean"
-              },
-              "storage": {
-                "type": "boolean"
-              },
-              "stp": {
-                "type": "boolean"
-              },
-              "tnms-nbi": {
-                "type": "boolean"
-              },
-              "toner": {
-                "type": "boolean"
-              },
-              "ucd-diskio": {
-                "type": "boolean"
-              },
-              "ucd-mib": {
-                "type": "boolean"
-              },
-              "vlans": {
-                "type": "boolean"
-              },
-              "vmware-vminfo": {
-                "type": "boolean"
-              },
-              "wifi": {
-                "type": "boolean"
-              },
-              "wireless": {
-                "type": "boolean"
-              }
-            },
-            "type": "object"
-          },
-          "processor_stacked": {
-            "type": "boolean"
-          },
-          "register_mibs": {
-            "type": "object"
-          },
-          "rfc1628_compat": {
-            "type": "boolean"
-          },
-          "snmp_max_oid": {
-            "type": "string"
-          },
-          "text": {
-            "type": "string"
-          },
-          "type": {
-            "type": "string"
+            }
           }
         },
         "required": [
-          "os",
-          "text",
-          "type"
+          "options",
+          "strategies"
         ],
         "type": "object"
       },
       "reference": {
-        "os": "cisco-ios",
-        "text": "Cisco IOS Router",
-        "type": "network",
-        "group": "routers",
-        "icon": "router.png",
-        "icons": [
-          "router.png",
-          "router_small.png"
-        ],
-        "bad_hrSystemUptime": false,
-        "bad_if": [
-          "Loopback0",
-          "Null0"
-        ],
-        "bad_ifXEntry": [
-          "ifXTable"
-        ],
-        "bad_if_regexp": "^GigabitEthernet0/0/([2-9]|[1-9][0-9])$",
-        "bad_ifname_regexp": "^(Virtual|Tunnel).*",
-        "bad_ifoperstatus": [
-          "down",
-          "testing"
-        ],
-        "bad_iftype": [
-          "softwareLoopback",
-          "tunnel"
-        ],
-        "bad_snmpEngineTime": true,
-        "bad_uptime": false,
-        "config_highlighting": "color",
-        "discovery": [
-          {
-            "sysDescr": "Cisco IOS Software, C880 Software (C880DATA-UNIVERSALK9-M), Version 15.2(4)M6",
-            "sysDescr_regex": "Cisco IOS Software.*Version\\s([\\d\\.]+)",
-            "sysObjectID": ".1.3.6.1.4.1.9.1.1208",
-            "snmpget": {
-              "oid": ".1.3.6.1.2.1.1.1.0",
-              "value": "Cisco IOS Software"
-            }
-          },
-          {
-            "sysObjectID": [
-              ".1.3.6.1.4.1.9.1.1208",
-              ".1.3.6.1.4.1.9.1.1210"
+        "options": {
+          "nick": "chatbot01",
+          "plugins": [
+            "logger",
+            "autoresponder",
+            "analytics"
+          ],
+          "shell": "/bin/bash",
+          "ttl": 3600
+        },
+        "strategies": {
+          "default": {
+            "jid": "user@example.com",
+            "password_env": "CHATBOT_PASSWORD",
+            "people": [
+              "alice@example.com",
+              "bob@example.com"
             ],
-            "sysDescr_except": "Old IOS",
-            "snmpget_except": {
-              "oid": ".1.3.6.1.2.1.1.5.0",
-              "value": false,
-              "op": "!="
-            }
-          }
-        ],
-        "discovery_modules": {
-          "applications": true,
-          "arp-table": false,
-          "bgp-peers": true,
-          "diskio": true,
-          "entity-physical": true,
-          "ipmi": false,
-          "vlans": true,
-          "wireless": false
-        },
-        "empty_ifdescr": true,
-        "good_if": [
-          "GigabitEthernet0/0/0",
-          "GigabitEthernet0/0/1"
-        ],
-        "ifXmcbc": false,
-        "ifname": true,
-        "ignore_mount_string": [
-          "/dev/shm",
-          "/run"
-        ],
-        "mib_dir": "/usr/share/snmp/mibs",
-        "nobulk": false,
-        "over": [
-          {
-            "graph": "cpu_util",
-            "text": "CPU Utilization"
+            "rooms": [
+              "general@conference.example.com",
+              "dev@conference.example.com"
+            ]
           },
-          {
-            "graph": "mem_usage",
-            "text": "Memory Usage"
+          "backup": {
+            "jid": "backup@example.org",
+            "password_env": "BACKUP_PASSWORD",
+            "people": [
+              "carol@example.org"
+            ],
+            "rooms": [
+              "support@conference.example.org"
+            ]
           }
-        ],
-        "poller_modules": {
-          "applications": true,
-          "arp-table": true,
-          "bgp-peers": false,
-          "cisco-asa-firewall": true,
-          "entity-physical": true,
-          "mempools": true,
-          "ntp": true,
-          "ports": true,
-          "processors": true,
-          "services": false,
-          "stp": true,
-          "vlans": true
-        },
-        "processor_stacked": true,
-        "register_mibs": {},
-        "rfc1628_compat": false,
-        "snmp_max_oid": ".1.3.6.1.2.1.2.2.1.2"
+        }
       },
       "upstream_record": {
-        "name": "o33426",
+        "name": "o39256",
         "source": "jsonschemabench",
-        "subset": "Github_hard",
-        "schema": "{\"additionalProperties\": false, \"definitions\": {\"comparison\": {\"enum\": [\"=\", \"!=\", \"==\", \"!==\", \"<=\", \">=\", \"<\", \">\", \"starts\", \"ends\", \"contains\", \"regex\", \"not_starts\", \"not_ends\", \"not_contains\", \"not_regex\", \"in_array\", \"not_in_array\"], \"type\": \"string\"}, \"oid_group\": {\"oneOf\": [{\"pattern\": \"^(\\\\.\\\\d+)+\\\\.?$\", \"type\": \"string\"}, {\"items\": {\"pattern\": \"^(\\\\.\\\\d+)+\\\\.?$\", \"type\": \"string\"}, \"type\": \"array\"}]}, \"regex_group\": {\"oneOf\": [{\"type\": \"string\"}, {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}]}, \"snmpget\": {\"additionalProperties\": false, \"properties\": {\"mib\": {\"type\": \"string\"}, \"mib_dir\": {\"type\": \"string\"}, \"oid\": {\"type\": \"string\"}, \"op\": {\"$ref\": \"#/definitions/comparison\"}, \"options\": {\"pattern\": \"^-\", \"type\": \"string\"}, \"value\": {\"anyOf\": [{\"type\": [\"boolean\", \"string\"]}, {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}]}}, \"required\": [\"oid\", \"value\"], \"type\": \"object\"}, \"string_group\": {\"oneOf\": [{\"type\": \"string\"}, {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}]}}, \"properties\": {\"bad_hrSystemUptime\": {\"type\": \"boolean\"}, \"bad_if\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, \"bad_ifXEntry\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, \"bad_if_regexp\": {\"$ref\": \"#/definitions/regex_group\"}, \"bad_ifname_regexp\": {\"$ref\": \"#/definitions/regex_group\"}, \"bad_ifoperstatus\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, \"bad_iftype\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, \"bad_snmpEngineTime\": {\"type\": \"boolean\"}, \"bad_uptime\": {\"type\": \"boolean\"}, \"config_highlighting\": {\"type\": \"string\"}, \"discovery\": {\"items\": {\"additionalProperties\": false, \"minProperties\": 1, \"properties\": {\"snmpget\": {\"$ref\": \"#/definitions/snmpget\"}, \"snmpget_except\": {\"$ref\": \"#/definitions/snmpget\"}, \"sysDescr\": {\"$ref\": \"#/definitions/string_group\"}, \"sysDescr_except\": {\"$ref\": \"#/definitions/string_group\"}, \"sysDescr_regex\": {\"$ref\": \"#/definitions/regex_group\"}, \"sysDescr_regex_except\": {\"$ref\": \"#/definitions/regex_group\"}, \"sysObjectID\": {\"$ref\": \"#/definitions/oid_group\"}, \"sysObjectID_except\": {\"$ref\": \"#/definitions/oid_group\"}, \"sysObjectID_regex\": {\"$ref\": \"#/definitions/regex_group\"}, \"sysObjectID_regex_except\": {\"$ref\": \"#/definitions/regex_group\"}}, \"type\": \"object\"}, \"type\": \"array\"}, \"discovery_modules\": {\"additionalProperties\": false, \"properties\": {\"applications\": {\"type\": \"boolean\"}, \"arp-table\": {\"type\": \"boolean\"}, \"bgp-peers\": {\"type\": \"boolean\"}, \"charge\": {\"type\": \"boolean\"}, \"cisco-cef\": {\"type\": \"boolean\"}, \"cisco-mac-accounting\": {\"type\": \"boolean\"}, \"cisco-otv\": {\"type\": \"boolean\"}, \"cisco-pw\": {\"type\": \"boolean\"}, \"cisco-qfp\": {\"type\": \"boolean\"}, \"cisco-sla\": {\"type\": \"boolean\"}, \"cisco-vrf-lite\": {\"type\": \"boolean\"}, \"discovery-protocols\": {\"type\": \"boolean\"}, \"diskio\": {\"type\": \"boolean\"}, \"entity-physical\": {\"type\": \"boolean\"}, \"fdb-table\": {\"type\": \"boolean\"}, \"hr-device\": {\"type\": \"boolean\"}, \"ip6-addresses\": {\"type\": \"boolean\"}, \"ipmi\": {\"type\": \"boolean\"}, \"ipv4-addresses\": {\"type\": \"boolean\"}, \"ipv6-address\": {\"type\": \"boolean\"}, \"ipv6-addresses\": {\"type\": \"boolean\"}, \"junose-atm-vp\": {\"type\": \"boolean\"}, \"libvirt-vminfo\": {\"type\": \"boolean\"}, \"loadbalancers\": {\"type\": \"boolean\"}, \"mef\": {\"type\": \"boolean\"}, \"mempools\": {\"type\": \"boolean\"}, \"mpls\": {\"type\": \"boolean\"}, \"ntp\": {\"type\": \"boolean\"}, \"ospf\": {\"type\": \"boolean\"}, \"ports\": {\"type\": \"boolean\"}, \"ports-stack\": {\"type\": \"boolean\"}, \"processors\": {\"type\": \"boolean\"}, \"sensors\": {\"type\": \"boolean\"}, \"services\": {\"type\": \"boolean\"}, \"storage\": {\"type\": \"boolean\"}, \"stp\": {\"type\": \"boolean\"}, \"toner\": {\"type\": \"boolean\"}, \"ucd-diskio\": {\"type\": \"boolean\"}, \"ucd-mib\": {\"type\": \"boolean\"}, \"vlans\": {\"type\": \"boolean\"}, \"vmware-vminfo\": {\"type\": \"boolean\"}, \"vrf\": {\"type\": \"boolean\"}, \"wireless\": {\"type\": \"boolean\"}}, \"type\": \"object\"}, \"empty_ifdescr\": {\"type\": \"boolean\"}, \"good_if\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, \"group\": {\"type\": \"string\"}, \"icon\": {\"type\": \"string\"}, \"icons\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, \"ifXmcbc\": {\"type\": \"boolean\"}, \"ifname\": {\"type\": \"boolean\"}, \"ignore_mount_string\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, \"mib_dir\": {\"$ref\": \"#/definitions/string_group\"}, \"nobulk\": {\"type\": \"boolean\"}, \"os\": {\"type\": \"string\"}, \"over\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"graph\": {\"type\": \"string\"}, \"text\": {\"type\": \"string\"}}, \"required\": [\"graph\", \"text\"], \"type\": \"object\"}, \"type\": \"array\"}, \"poller_modules\": {\"additionalProperties\": false, \"properties\": {\"applications\": {\"type\": \"boolean\"}, \"arp-table\": {\"type\": \"boolean\"}, \"aruba-controller\": {\"type\": \"boolean\"}, \"bgp-peers\": {\"type\": \"boolean\"}, \"cipsec-tunnels\": {\"type\": \"boolean\"}, \"cisco-ace-loadbalancer\": {\"type\": \"boolean\"}, \"cisco-ace-serverfarms\": {\"type\": \"boolean\"}, \"cisco-asa-firewall\": {\"type\": \"boolean\"}, \"cisco-cbqos\": {\"type\": \"boolean\"}, \"cisco-cef\": {\"type\": \"boolean\"}, \"cisco-ipsec-flow-monitor\": {\"type\": \"boolean\"}, \"cisco-mac-accounting\": {\"type\": \"boolean\"}, \"cisco-otv\": {\"type\": \"boolean\"}, \"cisco-qfp\": {\"type\": \"boolean\"}, \"cisco-remote-access-monitor\": {\"type\": \"boolean\"}, \"cisco-sla\": {\"type\": \"boolean\"}, \"cisco-voice\": {\"type\": \"boolean\"}, \"cisco-vpdn\": {\"type\": \"boolean\"}, \"cisco-vrf-lite\": {\"type\": \"boolean\"}, \"entity-physical\": {\"type\": \"boolean\"}, \"fdb-table\": {\"type\": \"boolean\"}, \"hr-mib\": {\"type\": \"boolean\"}, \"ipSystemStats\": {\"type\": \"boolean\"}, \"ipmi\": {\"type\": \"boolean\"}, \"junose-atm-vp\": {\"type\": \"boolean\"}, \"libvirt-vminfo\": {\"type\": \"boolean\"}, \"loadbalancers\": {\"type\": \"boolean\"}, \"mef\": {\"type\": \"boolean\"}, \"mempools\": {\"type\": \"boolean\"}, \"mib\": {\"type\": \"boolean\"}, \"mpls\": {\"type\": \"boolean\"}, \"netscaler-vsvr\": {\"type\": \"boolean\"}, \"netstats\": {\"type\": \"boolean\"}, \"ntp\": {\"type\": \"boolean\"}, \"ospf\": {\"type\": \"boolean\"}, \"ports\": {\"type\": \"boolean\"}, \"processors\": {\"type\": \"boolean\"}, \"services\": {\"type\": \"boolean\"}, \"storage\": {\"type\": \"boolean\"}, \"stp\": {\"type\": \"boolean\"}, \"tnms-nbi\": {\"type\": \"boolean\"}, \"toner\": {\"type\": \"boolean\"}, \"ucd-diskio\": {\"type\": \"boolean\"}, \"ucd-mib\": {\"type\": \"boolean\"}, \"vlans\": {\"type\": \"boolean\"}, \"vmware-vminfo\": {\"type\": \"boolean\"}, \"wifi\": {\"type\": \"boolean\"}, \"wireless\": {\"type\": \"boolean\"}}, \"type\": \"object\"}, \"processor_stacked\": {\"type\": \"boolean\"}, \"register_mibs\": {\"type\": \"object\"}, \"rfc1628_compat\": {\"type\": \"boolean\"}, \"snmp_max_oid\": {\"type\": \"string\"}, \"text\": {\"type\": \"string\"}, \"type\": {\"type\": \"string\"}}, \"required\": [\"os\", \"text\", \"type\"], \"type\": \"object\"}",
-        "description": "The device is a Cisco IOS Router running the **cisco-ios** operating system, classified as a **network** type and placed in the **routers** group. It is identified by the icon file *router.png* and additionally offers *router.png* and *router_small.png* as selectable icons. Configuration files are highlighted in **color**, and the SNMP maximum OID is set to **.1.3.6.1.2.1.2.2.1.2**. The MIB directory used is **/usr/share/snmp/mibs**, with no extra MIBs registered.\n\nInterface health checks mark **Loopback0** and **Null0** as bad, as well as any interface matching the regular expression **^GigabitEthernet0/0/([2-9]|[1-9][0-9])$** or the name pattern **^(Virtual|Tunnel).***. Interfaces of type **softwareLoopback** or **tunnel**, and those whose operational status is **down** or **testing**, are also considered bad. Conversely, **GigabitEthernet0/0/0** and **GigabitEthernet0/0/1** are listed as good interfaces. Empty interface descriptions are permitted, interface names are displayed, and the legacy **ifXTable** entry is excluded. Mount points **/dev/shm** and **/run** are ignored when scanning the filesystem. The router reports a bad SNMP engine time, but uptime and HR system uptime are not flagged as bad.\n\nDuring discovery the system description **“Cisco IOS Software, C880 Software (C880DATA-UNIVERSALK9-M), Version 15.2(4)M6”** must match the pattern **Cisco IOS Software.*Version\\s([\\d\\.]+)** and the object ID **.1.3.6.1.4.1.9.1.1208**. An SNMP GET on **.1.3.6.1.2.1.1.1.0** must return **Cisco IOS Software**. A secondary rule excludes devices whose sysObjectID is either **.1.3.6.1.4.1.9.1.1208** or **.1.3.6.1.4.1.9.1.1210**, whose sysDescr contains **Old IOS**, and where an SNMP GET on **.1.3.6.1.2.1.1.5.0** is not equal to **false**. Discovery modules are enabled for applications, BGP peers, disk I/O, entity‑physical data, and VLANs, while ARP table and wireless discovery are disabled. Overlays define two graphs: **cpu_util** labeled “CPU Utilization” and **mem_usage** labeled “Memory Usage”. Poller modules run for applications, ARP table, Cisco ASA firewall, entity‑physical, memory pools, NTP, ports, processors, STP, and VLANs; they are disabled for BGP peers, services, and some other features. Interface stacking is active, bulk retrieval is not used, and the device does not require RFC 1628 compatibility.",
-        "reference_json": "{\"os\": \"cisco-ios\", \"text\": \"Cisco IOS Router\", \"type\": \"network\", \"group\": \"routers\", \"icon\": \"router.png\", \"icons\": [\"router.png\", \"router_small.png\"], \"bad_hrSystemUptime\": false, \"bad_if\": [\"Loopback0\", \"Null0\"], \"bad_ifXEntry\": [\"ifXTable\"], \"bad_if_regexp\": \"^GigabitEthernet0/0/([2-9]|[1-9][0-9])$\", \"bad_ifname_regexp\": \"^(Virtual|Tunnel).*\", \"bad_ifoperstatus\": [\"down\", \"testing\"], \"bad_iftype\": [\"softwareLoopback\", \"tunnel\"], \"bad_snmpEngineTime\": true, \"bad_uptime\": false, \"config_highlighting\": \"color\", \"discovery\": [{\"sysDescr\": \"Cisco IOS Software, C880 Software (C880DATA-UNIVERSALK9-M), Version 15.2(4)M6\", \"sysDescr_regex\": \"Cisco IOS Software.*Version\\\\s([\\\\d\\\\.]+)\", \"sysObjectID\": \".1.3.6.1.4.1.9.1.1208\", \"snmpget\": {\"oid\": \".1.3.6.1.2.1.1.1.0\", \"value\": \"Cisco IOS Software\"}}, {\"sysObjectID\": [\".1.3.6.1.4.1.9.1.1208\", \".1.3.6.1.4.1.9.1.1210\"], \"sysDescr_except\": \"Old IOS\", \"snmpget_except\": {\"oid\": \".1.3.6.1.2.1.1.5.0\", \"value\": false, \"op\": \"!=\"}}], \"discovery_modules\": {\"applications\": true, \"arp-table\": false, \"bgp-peers\": true, \"diskio\": true, \"entity-physical\": true, \"ipmi\": false, \"vlans\": true, \"wireless\": false}, \"empty_ifdescr\": true, \"good_if\": [\"GigabitEthernet0/0/0\", \"GigabitEthernet0/0/1\"], \"ifXmcbc\": false, \"ifname\": true, \"ignore_mount_string\": [\"/dev/shm\", \"/run\"], \"mib_dir\": \"/usr/share/snmp/mibs\", \"nobulk\": false, \"over\": [{\"graph\": \"cpu_util\", \"text\": \"CPU Utilization\"}, {\"graph\": \"mem_usage\", \"text\": \"Memory Usage\"}], \"poller_modules\": {\"applications\": true, \"arp-table\": true, \"bgp-peers\": false, \"cisco-asa-firewall\": true, \"entity-physical\": true, \"mempools\": true, \"ntp\": true, \"ports\": true, \"processors\": true, \"services\": false, \"stp\": true, \"vlans\": true}, \"processor_stacked\": true, \"register_mibs\": {}, \"rfc1628_compat\": false, \"snmp_max_oid\": \".1.3.6.1.2.1.2.2.1.2\"}"
+        "subset": "Github_medium",
+        "schema": "{\"properties\": {\"options\": {\"properties\": {\"nick\": {\"type\": \"string\"}, \"plugins\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, \"shell\": {\"type\": \"string\"}, \"ttl\": {\"type\": \"number\"}}, \"type\": \"object\"}, \"strategies\": {\"patternProperties\": {\".*\": {\"properties\": {\"jid\": {\"type\": \"string\"}, \"password_env\": {\"type\": \"string\"}, \"people\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, \"rooms\": {\"items\": {\"type\": \"string\"}, \"type\": \"array\"}}, \"required\": [\"jid\", \"password_env\"], \"type\": \"object\"}}}}, \"required\": [\"options\", \"strategies\"], \"type\": \"object\"}",
+        "description": "Our new chatbot will operate under the nickname **chatbot01** and will be launched using the `/bin/bash` shell. It is equipped with three plugins—**logger**, **autoresponder**, and **analytics**—to record activity, reply automatically, and gather usage statistics. The session time‑to‑live is set to **3600** seconds (one hour) before the bot refreshes its connection.\n\nWe have defined two connection strategies. The primary **default** strategy logs in with the JID **user@example.com**, pulling its password from the environment variable **CHATBOT_PASSWORD**. It will monitor the users **alice@example.com** and **bob@example.com**, and join the rooms **general@conference.example.com** and **dev@conference.example.com**. The secondary **backup** strategy uses the JID **backup@example.org**, with its password taken from **BACKUP_PASSWORD**; it watches **carol@example.org** and participates in the **support@conference.example.org** room.",
+        "reference_json": "{\"options\": {\"nick\": \"chatbot01\", \"plugins\": [\"logger\", \"autoresponder\", \"analytics\"], \"shell\": \"/bin/bash\", \"ttl\": 3600}, \"strategies\": {\"default\": {\"jid\": \"user@example.com\", \"password_env\": \"CHATBOT_PASSWORD\", \"people\": [\"alice@example.com\", \"bob@example.com\"], \"rooms\": [\"general@conference.example.com\", \"dev@conference.example.com\"]}, \"backup\": {\"jid\": \"backup@example.org\", \"password_env\": \"BACKUP_PASSWORD\", \"people\": [\"carol@example.org\"], \"rooms\": [\"support@conference.example.org\"]}}}"
       },
-      "original_record_line": "{\"name\": \"o33426\", \"source\": \"jsonschemabench\", \"subset\": \"Github_hard\", \"schema\": \"{\\\"additionalProperties\\\": false, \\\"definitions\\\": {\\\"comparison\\\": {\\\"enum\\\": [\\\"=\\\", \\\"!=\\\", \\\"==\\\", \\\"!==\\\", \\\"<=\\\", \\\">=\\\", \\\"<\\\", \\\">\\\", \\\"starts\\\", \\\"ends\\\", \\\"contains\\\", \\\"regex\\\", \\\"not_starts\\\", \\\"not_ends\\\", \\\"not_contains\\\", \\\"not_regex\\\", \\\"in_array\\\", \\\"not_in_array\\\"], \\\"type\\\": \\\"string\\\"}, \\\"oid_group\\\": {\\\"oneOf\\\": [{\\\"pattern\\\": \\\"^(\\\\\\\\.\\\\\\\\d+)+\\\\\\\\.?$\\\", \\\"type\\\": \\\"string\\\"}, {\\\"items\\\": {\\\"pattern\\\": \\\"^(\\\\\\\\.\\\\\\\\d+)+\\\\\\\\.?$\\\", \\\"type\\\": \\\"string\\\"}, \\\"type\\\": \\\"array\\\"}]}, \\\"regex_group\\\": {\\\"oneOf\\\": [{\\\"type\\\": \\\"string\\\"}, {\\\"items\\\": {\\\"type\\\": \\\"string\\\"}, \\\"type\\\": \\\"array\\\"}]}, \\\"snmpget\\\": {\\\"additionalProperties\\\": false, \\\"properties\\\": {\\\"mib\\\": {\\\"type\\\": \\\"string\\\"}, \\\"mib_dir\\\": {\\\"type\\\": \\\"string\\\"}, \\\"oid\\\": {\\\"type\\\": \\\"string\\\"}, \\\"op\\\": {\\\"$ref\\\": \\\"#/definitions/comparison\\\"}, \\\"options\\\": {\\\"pattern\\\": \\\"^-\\\", \\\"type\\\": \\\"string\\\"}, \\\"value\\\": {\\\"anyOf\\\": [{\\\"type\\\": [\\\"boolean\\\", \\\"string\\\"]}, {\\\"items\\\": {\\\"type\\\": \\\"string\\\"}, \\\"type\\\": \\\"array\\\"}]}}, \\\"required\\\": [\\\"oid\\\", \\\"value\\\"], \\\"type\\\": \\\"object\\\"}, \\\"string_group\\\": {\\\"oneOf\\\": [{\\\"type\\\": \\\"string\\\"}, {\\\"items\\\": {\\\"type\\\": \\\"string\\\"}, \\\"type\\\": \\\"array\\\"}]}}, \\\"properties\\\": {\\\"bad_hrSystemUptime\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"bad_if\\\": {\\\"items\\\": {\\\"type\\\": \\\"string\\\"}, \\\"type\\\": \\\"array\\\"}, \\\"bad_ifXEntry\\\": {\\\"items\\\": {\\\"type\\\": \\\"string\\\"}, \\\"type\\\": \\\"array\\\"}, \\\"bad_if_regexp\\\": {\\\"$ref\\\": \\\"#/definitions/regex_group\\\"}, \\\"bad_ifname_regexp\\\": {\\\"$ref\\\": \\\"#/definitions/regex_group\\\"}, \\\"bad_ifoperstatus\\\": {\\\"items\\\": {\\\"type\\\": \\\"string\\\"}, \\\"type\\\": \\\"array\\\"}, \\\"bad_iftype\\\": {\\\"items\\\": {\\\"type\\\": \\\"string\\\"}, \\\"type\\\": \\\"array\\\"}, \\\"bad_snmpEngineTime\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"bad_uptime\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"config_highlighting\\\": {\\\"type\\\": \\\"string\\\"}, \\\"discovery\\\": {\\\"items\\\": {\\\"additionalProperties\\\": false, \\\"minProperties\\\": 1, \\\"properties\\\": {\\\"snmpget\\\": {\\\"$ref\\\": \\\"#/definitions/snmpget\\\"}, \\\"snmpget_except\\\": {\\\"$ref\\\": \\\"#/definitions/snmpget\\\"}, \\\"sysDescr\\\": {\\\"$ref\\\": \\\"#/definitions/string_group\\\"}, \\\"sysDescr_except\\\": {\\\"$ref\\\": \\\"#/definitions/string_group\\\"}, \\\"sysDescr_regex\\\": {\\\"$ref\\\": \\\"#/definitions/regex_group\\\"}, \\\"sysDescr_regex_except\\\": {\\\"$ref\\\": \\\"#/definitions/regex_group\\\"}, \\\"sysObjectID\\\": {\\\"$ref\\\": \\\"#/definitions/oid_group\\\"}, \\\"sysObjectID_except\\\": {\\\"$ref\\\": \\\"#/definitions/oid_group\\\"}, \\\"sysObjectID_regex\\\": {\\\"$ref\\\": \\\"#/definitions/regex_group\\\"}, \\\"sysObjectID_regex_except\\\": {\\\"$ref\\\": \\\"#/definitions/regex_group\\\"}}, \\\"type\\\": \\\"object\\\"}, \\\"type\\\": \\\"array\\\"}, \\\"discovery_modules\\\": {\\\"additionalProperties\\\": false, \\\"properties\\\": {\\\"applications\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"arp-table\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"bgp-peers\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"charge\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"cisco-cef\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"cisco-mac-accounting\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"cisco-otv\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"cisco-pw\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"cisco-qfp\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"cisco-sla\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"cisco-vrf-lite\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"discovery-protocols\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"diskio\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"entity-physical\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"fdb-table\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"hr-device\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"ip6-addresses\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"ipmi\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"ipv4-addresses\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"ipv6-address\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"ipv6-addresses\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"junose-atm-vp\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"libvirt-vminfo\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"loadbalancers\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"mef\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"mempools\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"mpls\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"ntp\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"ospf\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"ports\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"ports-stack\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"processors\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"sensors\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"services\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"storage\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"stp\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"toner\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"ucd-diskio\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"ucd-mib\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"vlans\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"vmware-vminfo\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"vrf\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"wireless\\\": {\\\"type\\\": \\\"boolean\\\"}}, \\\"type\\\": \\\"object\\\"}, \\\"empty_ifdescr\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"good_if\\\": {\\\"items\\\": {\\\"type\\\": \\\"string\\\"}, \\\"type\\\": \\\"array\\\"}, \\\"group\\\": {\\\"type\\\": \\\"string\\\"}, \\\"icon\\\": {\\\"type\\\": \\\"string\\\"}, \\\"icons\\\": {\\\"items\\\": {\\\"type\\\": \\\"string\\\"}, \\\"type\\\": \\\"array\\\"}, \\\"ifXmcbc\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"ifname\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"ignore_mount_string\\\": {\\\"items\\\": {\\\"type\\\": \\\"string\\\"}, \\\"type\\\": \\\"array\\\"}, \\\"mib_dir\\\": {\\\"$ref\\\": \\\"#/definitions/string_group\\\"}, \\\"nobulk\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"os\\\": {\\\"type\\\": \\\"string\\\"}, \\\"over\\\": {\\\"items\\\": {\\\"additionalProperties\\\": false, \\\"properties\\\": {\\\"graph\\\": {\\\"type\\\": \\\"string\\\"}, \\\"text\\\": {\\\"type\\\": \\\"string\\\"}}, \\\"required\\\": [\\\"graph\\\", \\\"text\\\"], \\\"type\\\": \\\"object\\\"}, \\\"type\\\": \\\"array\\\"}, \\\"poller_modules\\\": {\\\"additionalProperties\\\": false, \\\"properties\\\": {\\\"applications\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"arp-table\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"aruba-controller\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"bgp-peers\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"cipsec-tunnels\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"cisco-ace-loadbalancer\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"cisco-ace-serverfarms\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"cisco-asa-firewall\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"cisco-cbqos\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"cisco-cef\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"cisco-ipsec-flow-monitor\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"cisco-mac-accounting\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"cisco-otv\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"cisco-qfp\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"cisco-remote-access-monitor\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"cisco-sla\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"cisco-voice\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"cisco-vpdn\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"cisco-vrf-lite\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"entity-physical\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"fdb-table\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"hr-mib\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"ipSystemStats\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"ipmi\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"junose-atm-vp\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"libvirt-vminfo\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"loadbalancers\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"mef\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"mempools\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"mib\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"mpls\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"netscaler-vsvr\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"netstats\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"ntp\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"ospf\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"ports\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"processors\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"services\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"storage\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"stp\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"tnms-nbi\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"toner\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"ucd-diskio\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"ucd-mib\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"vlans\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"vmware-vminfo\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"wifi\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"wireless\\\": {\\\"type\\\": \\\"boolean\\\"}}, \\\"type\\\": \\\"object\\\"}, \\\"processor_stacked\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"register_mibs\\\": {\\\"type\\\": \\\"object\\\"}, \\\"rfc1628_compat\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"snmp_max_oid\\\": {\\\"type\\\": \\\"string\\\"}, \\\"text\\\": {\\\"type\\\": \\\"string\\\"}, \\\"type\\\": {\\\"type\\\": \\\"string\\\"}}, \\\"required\\\": [\\\"os\\\", \\\"text\\\", \\\"type\\\"], \\\"type\\\": \\\"object\\\"}\", \"description\": \"The device is a Cisco IOS Router running the **cisco-ios** operating system, classified as a **network** type and placed in the **routers** group. It is identified by the icon file\\u202f*router.png* and additionally offers *router.png* and *router_small.png* as selectable icons. Configuration files are highlighted in **color**, and the SNMP maximum OID is set to **.1.3.6.1.2.1.2.2.1.2**. The MIB directory used is **/usr/share/snmp/mibs**, with no extra MIBs registered.\\n\\nInterface health checks mark **Loopback0** and **Null0** as bad, as well as any interface matching the regular expression **^GigabitEthernet0/0/([2-9]|[1-9][0-9])$** or the name pattern **^(Virtual|Tunnel).***. Interfaces of type **softwareLoopback** or **tunnel**, and those whose operational status is **down** or **testing**, are also considered bad. Conversely, **GigabitEthernet0/0/0** and **GigabitEthernet0/0/1** are listed as good interfaces. Empty interface descriptions are permitted, interface names are displayed, and the legacy **ifXTable** entry is excluded. Mount points **/dev/shm** and **/run** are ignored when scanning the filesystem. The router reports a bad SNMP engine time, but uptime and HR system uptime are not flagged as bad.\\n\\nDuring discovery the system description **\\u201cCisco IOS Software, C880 Software (C880DATA-UNIVERSALK9-M), Version 15.2(4)M6\\u201d** must match the pattern **Cisco IOS Software.*Version\\\\s([\\\\d\\\\.]+)** and the object ID **.1.3.6.1.4.1.9.1.1208**. An SNMP GET on **.1.3.6.1.2.1.1.1.0** must return **Cisco IOS Software**. A secondary rule excludes devices whose sysObjectID is either **.1.3.6.1.4.1.9.1.1208** or **.1.3.6.1.4.1.9.1.1210**, whose sysDescr contains **Old IOS**, and where an SNMP GET on **.1.3.6.1.2.1.1.5.0** is not equal to **false**. Discovery modules are enabled for applications, BGP peers, disk I/O, entity\\u2011physical data, and VLANs, while ARP table and wireless discovery are disabled. Overlays define two graphs: **cpu_util** labeled \\u201cCPU Utilization\\u201d and **mem_usage** labeled \\u201cMemory Usage\\u201d. Poller modules run for applications, ARP table, Cisco ASA firewall, entity\\u2011physical, memory pools, NTP, ports, processors, STP, and VLANs; they are disabled for BGP peers, services, and some other features. Interface stacking is active, bulk retrieval is not used, and the device does not require RFC\\u202f1628 compatibility.\", \"reference_json\": \"{\\\"os\\\": \\\"cisco-ios\\\", \\\"text\\\": \\\"Cisco IOS Router\\\", \\\"type\\\": \\\"network\\\", \\\"group\\\": \\\"routers\\\", \\\"icon\\\": \\\"router.png\\\", \\\"icons\\\": [\\\"router.png\\\", \\\"router_small.png\\\"], \\\"bad_hrSystemUptime\\\": false, \\\"bad_if\\\": [\\\"Loopback0\\\", \\\"Null0\\\"], \\\"bad_ifXEntry\\\": [\\\"ifXTable\\\"], \\\"bad_if_regexp\\\": \\\"^GigabitEthernet0/0/([2-9]|[1-9][0-9])$\\\", \\\"bad_ifname_regexp\\\": \\\"^(Virtual|Tunnel).*\\\", \\\"bad_ifoperstatus\\\": [\\\"down\\\", \\\"testing\\\"], \\\"bad_iftype\\\": [\\\"softwareLoopback\\\", \\\"tunnel\\\"], \\\"bad_snmpEngineTime\\\": true, \\\"bad_uptime\\\": false, \\\"config_highlighting\\\": \\\"color\\\", \\\"discovery\\\": [{\\\"sysDescr\\\": \\\"Cisco IOS Software, C880 Software (C880DATA-UNIVERSALK9-M), Version 15.2(4)M6\\\", \\\"sysDescr_regex\\\": \\\"Cisco IOS Software.*Version\\\\\\\\s([\\\\\\\\d\\\\\\\\.]+)\\\", \\\"sysObjectID\\\": \\\".1.3.6.1.4.1.9.1.1208\\\", \\\"snmpget\\\": {\\\"oid\\\": \\\".1.3.6.1.2.1.1.1.0\\\", \\\"value\\\": \\\"Cisco IOS Software\\\"}}, {\\\"sysObjectID\\\": [\\\".1.3.6.1.4.1.9.1.1208\\\", \\\".1.3.6.1.4.1.9.1.1210\\\"], \\\"sysDescr_except\\\": \\\"Old IOS\\\", \\\"snmpget_except\\\": {\\\"oid\\\": \\\".1.3.6.1.2.1.1.5.0\\\", \\\"value\\\": false, \\\"op\\\": \\\"!=\\\"}}], \\\"discovery_modules\\\": {\\\"applications\\\": true, \\\"arp-table\\\": false, \\\"bgp-peers\\\": true, \\\"diskio\\\": true, \\\"entity-physical\\\": true, \\\"ipmi\\\": false, \\\"vlans\\\": true, \\\"wireless\\\": false}, \\\"empty_ifdescr\\\": true, \\\"good_if\\\": [\\\"GigabitEthernet0/0/0\\\", \\\"GigabitEthernet0/0/1\\\"], \\\"ifXmcbc\\\": false, \\\"ifname\\\": true, \\\"ignore_mount_string\\\": [\\\"/dev/shm\\\", \\\"/run\\\"], \\\"mib_dir\\\": \\\"/usr/share/snmp/mibs\\\", \\\"nobulk\\\": false, \\\"over\\\": [{\\\"graph\\\": \\\"cpu_util\\\", \\\"text\\\": \\\"CPU Utilization\\\"}, {\\\"graph\\\": \\\"mem_usage\\\", \\\"text\\\": \\\"Memory Usage\\\"}], \\\"poller_modules\\\": {\\\"applications\\\": true, \\\"arp-table\\\": true, \\\"bgp-peers\\\": false, \\\"cisco-asa-firewall\\\": true, \\\"entity-physical\\\": true, \\\"mempools\\\": true, \\\"ntp\\\": true, \\\"ports\\\": true, \\\"processors\\\": true, \\\"services\\\": false, \\\"stp\\\": true, \\\"vlans\\\": true}, \\\"processor_stacked\\\": true, \\\"register_mibs\\\": {}, \\\"rfc1628_compat\\\": false, \\\"snmp_max_oid\\\": \\\".1.3.6.1.2.1.2.2.1.2\\\"}\"}",
+      "original_record_line": "{\"name\": \"o39256\", \"source\": \"jsonschemabench\", \"subset\": \"Github_medium\", \"schema\": \"{\\\"properties\\\": {\\\"options\\\": {\\\"properties\\\": {\\\"nick\\\": {\\\"type\\\": \\\"string\\\"}, \\\"plugins\\\": {\\\"items\\\": {\\\"type\\\": \\\"string\\\"}, \\\"type\\\": \\\"array\\\"}, \\\"shell\\\": {\\\"type\\\": \\\"string\\\"}, \\\"ttl\\\": {\\\"type\\\": \\\"number\\\"}}, \\\"type\\\": \\\"object\\\"}, \\\"strategies\\\": {\\\"patternProperties\\\": {\\\".*\\\": {\\\"properties\\\": {\\\"jid\\\": {\\\"type\\\": \\\"string\\\"}, \\\"password_env\\\": {\\\"type\\\": \\\"string\\\"}, \\\"people\\\": {\\\"items\\\": {\\\"type\\\": \\\"string\\\"}, \\\"type\\\": \\\"array\\\"}, \\\"rooms\\\": {\\\"items\\\": {\\\"type\\\": \\\"string\\\"}, \\\"type\\\": \\\"array\\\"}}, \\\"required\\\": [\\\"jid\\\", \\\"password_env\\\"], \\\"type\\\": \\\"object\\\"}}}}, \\\"required\\\": [\\\"options\\\", \\\"strategies\\\"], \\\"type\\\": \\\"object\\\"}\", \"description\": \"Our new chatbot will operate under the nickname **chatbot01** and will be launched using the\\u202f`/bin/bash` shell. It is equipped with three plugins\\u2014**logger**, **autoresponder**, and **analytics**\\u2014to record activity, reply automatically, and gather usage statistics. The session time\\u2011to\\u2011live is set to **3600** seconds (one hour) before the bot refreshes its connection.\\n\\nWe have defined two connection strategies. The primary **default** strategy logs in with the JID **user@example.com**, pulling its password from the environment variable **CHATBOT_PASSWORD**. It will monitor the users **alice@example.com** and **bob@example.com**, and join the rooms **general@conference.example.com** and **dev@conference.example.com**. The secondary **backup** strategy uses the JID **backup@example.org**, with its password taken from **BACKUP_PASSWORD**; it watches **carol@example.org** and participates in the **support@conference.example.org** room.\", \"reference_json\": \"{\\\"options\\\": {\\\"nick\\\": \\\"chatbot01\\\", \\\"plugins\\\": [\\\"logger\\\", \\\"autoresponder\\\", \\\"analytics\\\"], \\\"shell\\\": \\\"/bin/bash\\\", \\\"ttl\\\": 3600}, \\\"strategies\\\": {\\\"default\\\": {\\\"jid\\\": \\\"user@example.com\\\", \\\"password_env\\\": \\\"CHATBOT_PASSWORD\\\", \\\"people\\\": [\\\"alice@example.com\\\", \\\"bob@example.com\\\"], \\\"rooms\\\": [\\\"general@conference.example.com\\\", \\\"dev@conference.example.com\\\"]}, \\\"backup\\\": {\\\"jid\\\": \\\"backup@example.org\\\", \\\"password_env\\\": \\\"BACKUP_PASSWORD\\\", \\\"people\\\": [\\\"carol@example.org\\\"], \\\"rooms\\\": [\\\"support@conference.example.org\\\"]}}}\"}",
       "provenance": {
         "dataset": "aviv1ron1/Benchson",
         "revision": "7962b0947f7d96eb3a0e6b9b928d939c7f3061a6",
@@ -10541,9 +9966,9 @@
         "file_sha256": "cc917a98100d5b999ab78af53120707d080726778dd316ac2d24a2cad60e8759",
         "license": "MIT"
       },
-      "schema_sha256": "cc925f1cf09bc0f7b020ac76455a2163879eecdc446d2af7f459beb3e542e5df",
-      "input_sha256": "7ac4b690bb946da01172eb11164e0ca4747c71eadaf1ff82da514790303b317f",
-      "upstream_record_sha256": "ba093e76e4516aeeac9f4aeafcd6f0888f5c89a8208af1d4169112f32f3833b1",
+      "schema_sha256": "0c0715f968230780beb567903d04df7e855128264a8c4c572d574b2e033b438c",
+      "input_sha256": "9aa85d7bfaf2fb2155dd4fb478c349deda147c3a516f87d9fb2c902982add177",
+      "upstream_record_sha256": "6a25117fb1e315aacd572116f6f542812541df935a08c91c39d66f258819bf45",
       "active_constraints": [
         {
           "feature": "type",
@@ -10556,995 +9981,244 @@
           "instance_pointer": ""
         },
         {
-          "feature": "closed_object",
-          "schema_pointer": "/additionalProperties",
-          "instance_pointer": ""
+          "feature": "type",
+          "schema_pointer": "/properties/options/type",
+          "instance_pointer": "/options"
         },
         {
           "feature": "type",
-          "schema_pointer": "/properties/os/type",
-          "instance_pointer": "/os"
+          "schema_pointer": "/properties/options/properties/nick/type",
+          "instance_pointer": "/options/nick"
         },
         {
           "feature": "type",
-          "schema_pointer": "/properties/text/type",
-          "instance_pointer": "/text"
+          "schema_pointer": "/properties/options/properties/plugins/type",
+          "instance_pointer": "/options/plugins"
         },
         {
           "feature": "type",
-          "schema_pointer": "/properties/type/type",
-          "instance_pointer": "/type"
+          "schema_pointer": "/properties/options/properties/plugins/items/type",
+          "instance_pointer": "/options/plugins/0"
         },
         {
           "feature": "type",
-          "schema_pointer": "/properties/group/type",
-          "instance_pointer": "/group"
+          "schema_pointer": "/properties/options/properties/plugins/items/type",
+          "instance_pointer": "/options/plugins/1"
         },
         {
           "feature": "type",
-          "schema_pointer": "/properties/icon/type",
-          "instance_pointer": "/icon"
+          "schema_pointer": "/properties/options/properties/plugins/items/type",
+          "instance_pointer": "/options/plugins/2"
         },
         {
           "feature": "type",
-          "schema_pointer": "/properties/icons/type",
-          "instance_pointer": "/icons"
+          "schema_pointer": "/properties/options/properties/shell/type",
+          "instance_pointer": "/options/shell"
         },
         {
           "feature": "type",
-          "schema_pointer": "/properties/icons/items/type",
-          "instance_pointer": "/icons/0"
+          "schema_pointer": "/properties/options/properties/ttl/type",
+          "instance_pointer": "/options/ttl"
+        },
+        {
+          "feature": "patternProperties",
+          "schema_pointer": "/properties/strategies/patternProperties",
+          "instance_pointer": "/strategies"
         },
         {
           "feature": "type",
-          "schema_pointer": "/properties/icons/items/type",
-          "instance_pointer": "/icons/1"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/bad_hrSystemUptime/type",
-          "instance_pointer": "/bad_hrSystemUptime"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/bad_if/type",
-          "instance_pointer": "/bad_if"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/bad_if/items/type",
-          "instance_pointer": "/bad_if/0"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/bad_if/items/type",
-          "instance_pointer": "/bad_if/1"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/bad_ifXEntry/type",
-          "instance_pointer": "/bad_ifXEntry"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/bad_ifXEntry/items/type",
-          "instance_pointer": "/bad_ifXEntry/0"
-        },
-        {
-          "feature": "static_local_ref",
-          "schema_pointer": "/properties/bad_if_regexp/$ref",
-          "instance_pointer": "/bad_if_regexp"
-        },
-        {
-          "feature": "oneOf",
-          "schema_pointer": "/definitions/regex_group/oneOf",
-          "instance_pointer": "/bad_if_regexp"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/definitions/regex_group/oneOf/0/type",
-          "instance_pointer": "/bad_if_regexp"
-        },
-        {
-          "feature": "static_local_ref",
-          "schema_pointer": "/properties/bad_ifname_regexp/$ref",
-          "instance_pointer": "/bad_ifname_regexp"
-        },
-        {
-          "feature": "oneOf",
-          "schema_pointer": "/definitions/regex_group/oneOf",
-          "instance_pointer": "/bad_ifname_regexp"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/definitions/regex_group/oneOf/0/type",
-          "instance_pointer": "/bad_ifname_regexp"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/bad_ifoperstatus/type",
-          "instance_pointer": "/bad_ifoperstatus"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/bad_ifoperstatus/items/type",
-          "instance_pointer": "/bad_ifoperstatus/0"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/bad_ifoperstatus/items/type",
-          "instance_pointer": "/bad_ifoperstatus/1"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/bad_iftype/type",
-          "instance_pointer": "/bad_iftype"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/bad_iftype/items/type",
-          "instance_pointer": "/bad_iftype/0"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/bad_iftype/items/type",
-          "instance_pointer": "/bad_iftype/1"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/bad_snmpEngineTime/type",
-          "instance_pointer": "/bad_snmpEngineTime"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/bad_uptime/type",
-          "instance_pointer": "/bad_uptime"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/config_highlighting/type",
-          "instance_pointer": "/config_highlighting"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/discovery/type",
-          "instance_pointer": "/discovery"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/discovery/items/type",
-          "instance_pointer": "/discovery/0"
-        },
-        {
-          "feature": "minProperties",
-          "schema_pointer": "/properties/discovery/items/minProperties",
-          "instance_pointer": "/discovery/0"
-        },
-        {
-          "feature": "closed_object",
-          "schema_pointer": "/properties/discovery/items/additionalProperties",
-          "instance_pointer": "/discovery/0"
-        },
-        {
-          "feature": "static_local_ref",
-          "schema_pointer": "/properties/discovery/items/properties/sysDescr/$ref",
-          "instance_pointer": "/discovery/0/sysDescr"
-        },
-        {
-          "feature": "oneOf",
-          "schema_pointer": "/definitions/string_group/oneOf",
-          "instance_pointer": "/discovery/0/sysDescr"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/definitions/string_group/oneOf/0/type",
-          "instance_pointer": "/discovery/0/sysDescr"
-        },
-        {
-          "feature": "static_local_ref",
-          "schema_pointer": "/properties/discovery/items/properties/sysDescr_regex/$ref",
-          "instance_pointer": "/discovery/0/sysDescr_regex"
-        },
-        {
-          "feature": "oneOf",
-          "schema_pointer": "/definitions/regex_group/oneOf",
-          "instance_pointer": "/discovery/0/sysDescr_regex"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/definitions/regex_group/oneOf/0/type",
-          "instance_pointer": "/discovery/0/sysDescr_regex"
-        },
-        {
-          "feature": "static_local_ref",
-          "schema_pointer": "/properties/discovery/items/properties/sysObjectID/$ref",
-          "instance_pointer": "/discovery/0/sysObjectID"
-        },
-        {
-          "feature": "oneOf",
-          "schema_pointer": "/definitions/oid_group/oneOf",
-          "instance_pointer": "/discovery/0/sysObjectID"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/definitions/oid_group/oneOf/0/type",
-          "instance_pointer": "/discovery/0/sysObjectID"
-        },
-        {
-          "feature": "pattern",
-          "schema_pointer": "/definitions/oid_group/oneOf/0/pattern",
-          "instance_pointer": "/discovery/0/sysObjectID"
-        },
-        {
-          "feature": "static_local_ref",
-          "schema_pointer": "/properties/discovery/items/properties/snmpget/$ref",
-          "instance_pointer": "/discovery/0/snmpget"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/definitions/snmpget/type",
-          "instance_pointer": "/discovery/0/snmpget"
+          "schema_pointer": "/properties/strategies/patternProperties/.*/type",
+          "instance_pointer": "/strategies/default"
         },
         {
           "feature": "required",
-          "schema_pointer": "/definitions/snmpget/required",
-          "instance_pointer": "/discovery/0/snmpget"
-        },
-        {
-          "feature": "closed_object",
-          "schema_pointer": "/definitions/snmpget/additionalProperties",
-          "instance_pointer": "/discovery/0/snmpget"
+          "schema_pointer": "/properties/strategies/patternProperties/.*/required",
+          "instance_pointer": "/strategies/default"
         },
         {
           "feature": "type",
-          "schema_pointer": "/definitions/snmpget/properties/oid/type",
-          "instance_pointer": "/discovery/0/snmpget/oid"
-        },
-        {
-          "feature": "anyOf",
-          "schema_pointer": "/definitions/snmpget/properties/value/anyOf",
-          "instance_pointer": "/discovery/0/snmpget/value"
+          "schema_pointer": "/properties/strategies/patternProperties/.*/properties/jid/type",
+          "instance_pointer": "/strategies/default/jid"
         },
         {
           "feature": "type",
-          "schema_pointer": "/definitions/snmpget/properties/value/anyOf/0/type",
-          "instance_pointer": "/discovery/0/snmpget/value"
+          "schema_pointer": "/properties/strategies/patternProperties/.*/properties/password_env/type",
+          "instance_pointer": "/strategies/default/password_env"
         },
         {
           "feature": "type",
-          "schema_pointer": "/properties/discovery/items/type",
-          "instance_pointer": "/discovery/1"
-        },
-        {
-          "feature": "minProperties",
-          "schema_pointer": "/properties/discovery/items/minProperties",
-          "instance_pointer": "/discovery/1"
-        },
-        {
-          "feature": "closed_object",
-          "schema_pointer": "/properties/discovery/items/additionalProperties",
-          "instance_pointer": "/discovery/1"
-        },
-        {
-          "feature": "static_local_ref",
-          "schema_pointer": "/properties/discovery/items/properties/sysObjectID/$ref",
-          "instance_pointer": "/discovery/1/sysObjectID"
-        },
-        {
-          "feature": "oneOf",
-          "schema_pointer": "/definitions/oid_group/oneOf",
-          "instance_pointer": "/discovery/1/sysObjectID"
+          "schema_pointer": "/properties/strategies/patternProperties/.*/properties/people/type",
+          "instance_pointer": "/strategies/default/people"
         },
         {
           "feature": "type",
-          "schema_pointer": "/definitions/oid_group/oneOf/1/type",
-          "instance_pointer": "/discovery/1/sysObjectID"
+          "schema_pointer": "/properties/strategies/patternProperties/.*/properties/people/items/type",
+          "instance_pointer": "/strategies/default/people/0"
         },
         {
           "feature": "type",
-          "schema_pointer": "/definitions/oid_group/oneOf/1/items/type",
-          "instance_pointer": "/discovery/1/sysObjectID/0"
-        },
-        {
-          "feature": "pattern",
-          "schema_pointer": "/definitions/oid_group/oneOf/1/items/pattern",
-          "instance_pointer": "/discovery/1/sysObjectID/0"
+          "schema_pointer": "/properties/strategies/patternProperties/.*/properties/people/items/type",
+          "instance_pointer": "/strategies/default/people/1"
         },
         {
           "feature": "type",
-          "schema_pointer": "/definitions/oid_group/oneOf/1/items/type",
-          "instance_pointer": "/discovery/1/sysObjectID/1"
-        },
-        {
-          "feature": "pattern",
-          "schema_pointer": "/definitions/oid_group/oneOf/1/items/pattern",
-          "instance_pointer": "/discovery/1/sysObjectID/1"
-        },
-        {
-          "feature": "static_local_ref",
-          "schema_pointer": "/properties/discovery/items/properties/sysDescr_except/$ref",
-          "instance_pointer": "/discovery/1/sysDescr_except"
-        },
-        {
-          "feature": "oneOf",
-          "schema_pointer": "/definitions/string_group/oneOf",
-          "instance_pointer": "/discovery/1/sysDescr_except"
+          "schema_pointer": "/properties/strategies/patternProperties/.*/properties/rooms/type",
+          "instance_pointer": "/strategies/default/rooms"
         },
         {
           "feature": "type",
-          "schema_pointer": "/definitions/string_group/oneOf/0/type",
-          "instance_pointer": "/discovery/1/sysDescr_except"
-        },
-        {
-          "feature": "static_local_ref",
-          "schema_pointer": "/properties/discovery/items/properties/snmpget_except/$ref",
-          "instance_pointer": "/discovery/1/snmpget_except"
+          "schema_pointer": "/properties/strategies/patternProperties/.*/properties/rooms/items/type",
+          "instance_pointer": "/strategies/default/rooms/0"
         },
         {
           "feature": "type",
-          "schema_pointer": "/definitions/snmpget/type",
-          "instance_pointer": "/discovery/1/snmpget_except"
+          "schema_pointer": "/properties/strategies/patternProperties/.*/properties/rooms/items/type",
+          "instance_pointer": "/strategies/default/rooms/1"
+        },
+        {
+          "feature": "patternProperties",
+          "schema_pointer": "/properties/strategies/patternProperties",
+          "instance_pointer": "/strategies"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/strategies/patternProperties/.*/type",
+          "instance_pointer": "/strategies/backup"
         },
         {
           "feature": "required",
-          "schema_pointer": "/definitions/snmpget/required",
-          "instance_pointer": "/discovery/1/snmpget_except"
-        },
-        {
-          "feature": "closed_object",
-          "schema_pointer": "/definitions/snmpget/additionalProperties",
-          "instance_pointer": "/discovery/1/snmpget_except"
+          "schema_pointer": "/properties/strategies/patternProperties/.*/required",
+          "instance_pointer": "/strategies/backup"
         },
         {
           "feature": "type",
-          "schema_pointer": "/definitions/snmpget/properties/oid/type",
-          "instance_pointer": "/discovery/1/snmpget_except/oid"
-        },
-        {
-          "feature": "anyOf",
-          "schema_pointer": "/definitions/snmpget/properties/value/anyOf",
-          "instance_pointer": "/discovery/1/snmpget_except/value"
+          "schema_pointer": "/properties/strategies/patternProperties/.*/properties/jid/type",
+          "instance_pointer": "/strategies/backup/jid"
         },
         {
           "feature": "type",
-          "schema_pointer": "/definitions/snmpget/properties/value/anyOf/0/type",
-          "instance_pointer": "/discovery/1/snmpget_except/value"
-        },
-        {
-          "feature": "static_local_ref",
-          "schema_pointer": "/definitions/snmpget/properties/op/$ref",
-          "instance_pointer": "/discovery/1/snmpget_except/op"
+          "schema_pointer": "/properties/strategies/patternProperties/.*/properties/password_env/type",
+          "instance_pointer": "/strategies/backup/password_env"
         },
         {
           "feature": "type",
-          "schema_pointer": "/definitions/comparison/type",
-          "instance_pointer": "/discovery/1/snmpget_except/op"
-        },
-        {
-          "feature": "enum",
-          "schema_pointer": "/definitions/comparison/enum",
-          "instance_pointer": "/discovery/1/snmpget_except/op"
+          "schema_pointer": "/properties/strategies/patternProperties/.*/properties/people/type",
+          "instance_pointer": "/strategies/backup/people"
         },
         {
           "feature": "type",
-          "schema_pointer": "/properties/discovery_modules/type",
-          "instance_pointer": "/discovery_modules"
-        },
-        {
-          "feature": "closed_object",
-          "schema_pointer": "/properties/discovery_modules/additionalProperties",
-          "instance_pointer": "/discovery_modules"
+          "schema_pointer": "/properties/strategies/patternProperties/.*/properties/people/items/type",
+          "instance_pointer": "/strategies/backup/people/0"
         },
         {
           "feature": "type",
-          "schema_pointer": "/properties/discovery_modules/properties/applications/type",
-          "instance_pointer": "/discovery_modules/applications"
+          "schema_pointer": "/properties/strategies/patternProperties/.*/properties/rooms/type",
+          "instance_pointer": "/strategies/backup/rooms"
         },
         {
           "feature": "type",
-          "schema_pointer": "/properties/discovery_modules/properties/arp-table/type",
-          "instance_pointer": "/discovery_modules/arp-table"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/discovery_modules/properties/bgp-peers/type",
-          "instance_pointer": "/discovery_modules/bgp-peers"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/discovery_modules/properties/diskio/type",
-          "instance_pointer": "/discovery_modules/diskio"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/discovery_modules/properties/entity-physical/type",
-          "instance_pointer": "/discovery_modules/entity-physical"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/discovery_modules/properties/ipmi/type",
-          "instance_pointer": "/discovery_modules/ipmi"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/discovery_modules/properties/vlans/type",
-          "instance_pointer": "/discovery_modules/vlans"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/discovery_modules/properties/wireless/type",
-          "instance_pointer": "/discovery_modules/wireless"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/empty_ifdescr/type",
-          "instance_pointer": "/empty_ifdescr"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/good_if/type",
-          "instance_pointer": "/good_if"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/good_if/items/type",
-          "instance_pointer": "/good_if/0"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/good_if/items/type",
-          "instance_pointer": "/good_if/1"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/ifXmcbc/type",
-          "instance_pointer": "/ifXmcbc"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/ifname/type",
-          "instance_pointer": "/ifname"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/ignore_mount_string/type",
-          "instance_pointer": "/ignore_mount_string"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/ignore_mount_string/items/type",
-          "instance_pointer": "/ignore_mount_string/0"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/ignore_mount_string/items/type",
-          "instance_pointer": "/ignore_mount_string/1"
-        },
-        {
-          "feature": "static_local_ref",
-          "schema_pointer": "/properties/mib_dir/$ref",
-          "instance_pointer": "/mib_dir"
-        },
-        {
-          "feature": "oneOf",
-          "schema_pointer": "/definitions/string_group/oneOf",
-          "instance_pointer": "/mib_dir"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/definitions/string_group/oneOf/0/type",
-          "instance_pointer": "/mib_dir"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/nobulk/type",
-          "instance_pointer": "/nobulk"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/over/type",
-          "instance_pointer": "/over"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/over/items/type",
-          "instance_pointer": "/over/0"
-        },
-        {
-          "feature": "required",
-          "schema_pointer": "/properties/over/items/required",
-          "instance_pointer": "/over/0"
-        },
-        {
-          "feature": "closed_object",
-          "schema_pointer": "/properties/over/items/additionalProperties",
-          "instance_pointer": "/over/0"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/over/items/properties/graph/type",
-          "instance_pointer": "/over/0/graph"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/over/items/properties/text/type",
-          "instance_pointer": "/over/0/text"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/over/items/type",
-          "instance_pointer": "/over/1"
-        },
-        {
-          "feature": "required",
-          "schema_pointer": "/properties/over/items/required",
-          "instance_pointer": "/over/1"
-        },
-        {
-          "feature": "closed_object",
-          "schema_pointer": "/properties/over/items/additionalProperties",
-          "instance_pointer": "/over/1"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/over/items/properties/graph/type",
-          "instance_pointer": "/over/1/graph"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/over/items/properties/text/type",
-          "instance_pointer": "/over/1/text"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/poller_modules/type",
-          "instance_pointer": "/poller_modules"
-        },
-        {
-          "feature": "closed_object",
-          "schema_pointer": "/properties/poller_modules/additionalProperties",
-          "instance_pointer": "/poller_modules"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/poller_modules/properties/applications/type",
-          "instance_pointer": "/poller_modules/applications"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/poller_modules/properties/arp-table/type",
-          "instance_pointer": "/poller_modules/arp-table"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/poller_modules/properties/bgp-peers/type",
-          "instance_pointer": "/poller_modules/bgp-peers"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/poller_modules/properties/cisco-asa-firewall/type",
-          "instance_pointer": "/poller_modules/cisco-asa-firewall"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/poller_modules/properties/entity-physical/type",
-          "instance_pointer": "/poller_modules/entity-physical"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/poller_modules/properties/mempools/type",
-          "instance_pointer": "/poller_modules/mempools"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/poller_modules/properties/ntp/type",
-          "instance_pointer": "/poller_modules/ntp"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/poller_modules/properties/ports/type",
-          "instance_pointer": "/poller_modules/ports"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/poller_modules/properties/processors/type",
-          "instance_pointer": "/poller_modules/processors"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/poller_modules/properties/services/type",
-          "instance_pointer": "/poller_modules/services"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/poller_modules/properties/stp/type",
-          "instance_pointer": "/poller_modules/stp"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/poller_modules/properties/vlans/type",
-          "instance_pointer": "/poller_modules/vlans"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/processor_stacked/type",
-          "instance_pointer": "/processor_stacked"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/register_mibs/type",
-          "instance_pointer": "/register_mibs"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/rfc1628_compat/type",
-          "instance_pointer": "/rfc1628_compat"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/snmp_max_oid/type",
-          "instance_pointer": "/snmp_max_oid"
+          "schema_pointer": "/properties/strategies/patternProperties/.*/properties/rooms/items/type",
+          "instance_pointer": "/strategies/backup/rooms/0"
         }
       ],
       "active_feature_tags": [
-        "anyOf",
-        "closed_object",
-        "enum",
-        "minProperties",
-        "oneOf",
-        "pattern",
+        "patternProperties",
         "required",
-        "static_local_ref",
         "type"
       ],
       "source_audit": {
         "status": "provisional_source_review_required",
         "method": "Literal occurrence triage only; booleans/null, normalization, arithmetic and paraphrase require source-based review. A hit is not proof; a miss is not a factual error.",
         "embedded_schema_spans_excluded_from_evidence": 0,
-        "leaf_count": 67,
-        "literal_hits": 36,
+        "leaf_count": 16,
+        "literal_hits": 16,
         "leaves": [
           {
-            "instance_pointer": "/os",
+            "instance_pointer": "/options/nick",
             "literal_occurrence": true,
-            "source_excerpt": "e device is a cisco ios router running the **cisco-ios** operating system, classified as a **networ"
+            "source_excerpt": "ew chatbot will operate under the nickname **chatbot01** and will be launched using the `/bin/bash`"
           },
           {
-            "instance_pointer": "/text",
+            "instance_pointer": "/options/plugins/0",
             "literal_occurrence": true,
-            "source_excerpt": "the device is a cisco ios router running the **cisco-ios** operating system, "
+            "source_excerpt": "` shell. it is equipped with three plugins—**logger**, **autoresponder**, and **analytics**—to r"
           },
           {
-            "instance_pointer": "/type",
+            "instance_pointer": "/options/plugins/1",
             "literal_occurrence": true,
-            "source_excerpt": "co-ios** operating system, classified as a **network** type and placed in the **routers** group. "
+            "source_excerpt": "is equipped with three plugins—**logger**, **autoresponder**, and **analytics**—to record activity, rep"
           },
           {
-            "instance_pointer": "/group",
+            "instance_pointer": "/options/plugins/2",
             "literal_occurrence": true,
-            "source_excerpt": "ed as a **network** type and placed in the **routers** group. it is identified by the icon file *"
+            "source_excerpt": "plugins—**logger**, **autoresponder**, and **analytics**—to record activity, reply automatically, a"
           },
           {
-            "instance_pointer": "/icon",
+            "instance_pointer": "/options/shell",
             "literal_occurrence": true,
-            "source_excerpt": "** group. it is identified by the icon file *router.png* and additionally offers *router.png* and *r"
+            "source_excerpt": "*chatbot01** and will be launched using the `/bin/bash` shell. it is equipped with three plugins—**"
           },
           {
-            "instance_pointer": "/icons/0",
+            "instance_pointer": "/options/ttl",
             "literal_occurrence": true,
-            "source_excerpt": "** group. it is identified by the icon file *router.png* and additionally offers *router.png* and *r"
+            "source_excerpt": "istics. the session time‐to‐live is set to **3600** seconds (one hour) before the bot refreshe"
           },
           {
-            "instance_pointer": "/icons/1",
+            "instance_pointer": "/strategies/default/jid",
             "literal_occurrence": true,
-            "source_excerpt": "g* and additionally offers *router.png* and *router_small.png* as selectable icons. configuration files ar"
+            "source_excerpt": " **default** strategy logs in with the jid **user@example.com**, pulling its password from the environment"
           },
           {
-            "instance_pointer": "/bad_hrSystemUptime",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/bad_if/0",
+            "instance_pointer": "/strategies/default/password_env",
             "literal_occurrence": true,
-            "source_excerpt": " registered.\n\ninterface health checks mark **loopback0** and **null0** as bad, as well as any inter"
+            "source_excerpt": "its password from the environment variable **chatbot_password**. it will monitor the users **alice@example"
           },
           {
-            "instance_pointer": "/bad_if/1",
+            "instance_pointer": "/strategies/default/people/0",
             "literal_occurrence": true,
-            "source_excerpt": "rface health checks mark **loopback0** and **null0** as bad, as well as any interface matching "
+            "source_excerpt": "tbot_password**. it will monitor the users **alice@example.com** and **bob@example.com**, and join the room"
           },
           {
-            "instance_pointer": "/bad_ifXEntry/0",
+            "instance_pointer": "/strategies/default/people/1",
             "literal_occurrence": true,
-            "source_excerpt": "erface names are displayed, and the legacy **ifxtable** entry is excluded. mount points **/dev/shm"
+            "source_excerpt": "onitor the users **alice@example.com** and **bob@example.com**, and join the rooms **general@conference.e"
           },
           {
-            "instance_pointer": "/bad_if_regexp",
+            "instance_pointer": "/strategies/default/rooms/0",
             "literal_occurrence": true,
-            "source_excerpt": " interface matching the regular expression **^gigabitethernet0/0/([2-9]|[1-9][0-9])$** or the name pattern **^(virtual|tunnel).**"
+            "source_excerpt": "nd **bob@example.com**, and join the rooms **general@conference.example.com** and **dev@conference.example.com**. the se"
           },
           {
-            "instance_pointer": "/bad_ifname_regexp",
+            "instance_pointer": "/strategies/default/rooms/1",
             "literal_occurrence": true,
-            "source_excerpt": "/([2-9]|[1-9][0-9])$** or the name pattern **^(virtual|tunnel).***. interfaces of type **softwareloopback** o"
+            "source_excerpt": "oms **general@conference.example.com** and **dev@conference.example.com**. the secondary **backup** strategy uses th"
           },
           {
-            "instance_pointer": "/bad_ifoperstatus/0",
+            "instance_pointer": "/strategies/backup/jid",
             "literal_occurrence": true,
-            "source_excerpt": "l**, and those whose operational status is **down** or **testing**, are also considered bad. c"
+            "source_excerpt": "secondary **backup** strategy uses the jid **backup@example.org**, with its password taken from **backup_pas"
           },
           {
-            "instance_pointer": "/bad_ifoperstatus/1",
+            "instance_pointer": "/strategies/backup/password_env",
             "literal_occurrence": true,
-            "source_excerpt": "se whose operational status is **down** or **testing**, are also considered bad. conversely, **gi"
+            "source_excerpt": "xample.org**, with its password taken from **backup_password**; it watches **carol@example.org** and part"
           },
           {
-            "instance_pointer": "/bad_iftype/0",
+            "instance_pointer": "/strategies/backup/people/0",
             "literal_occurrence": true,
-            "source_excerpt": "*^(virtual|tunnel).***. interfaces of type **softwareloopback** or **tunnel**, and those whose operational"
+            "source_excerpt": "taken from **backup_password**; it watches **carol@example.org** and participates in the **support@conferen"
           },
           {
-            "instance_pointer": "/bad_iftype/1",
+            "instance_pointer": "/strategies/backup/rooms/0",
             "literal_occurrence": true,
-            "source_excerpt": "-9][0-9])$** or the name pattern **^(virtual|tunnel).***. interfaces of type **softwareloopback*"
-          },
-          {
-            "instance_pointer": "/bad_snmpEngineTime",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/bad_uptime",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/config_highlighting",
-            "literal_occurrence": true,
-            "source_excerpt": "ns. configuration files are highlighted in **color**, and the snmp maximum oid is set to **.1.3"
-          },
-          {
-            "instance_pointer": "/discovery/0/sysDescr",
-            "literal_occurrence": true,
-            "source_excerpt": "\n\nduring discovery the system description **“cisco ios software, c880 software (c880data-universalk9-m), version 15.2(4)m6”** must match the pattern **cisco ios softwa"
-          },
-          {
-            "instance_pointer": "/discovery/0/sysDescr_regex",
-            "literal_occurrence": true,
-            "source_excerpt": "ersion 15.2(4)m6”** must match the pattern **cisco ios software.*version\\s([\\d\\.]+)** and the object id **.1.3.6.1.4.1.9.1.1208*"
-          },
-          {
-            "instance_pointer": "/discovery/0/sysObjectID",
-            "literal_occurrence": true,
-            "source_excerpt": "re.*version\\s([\\d\\.]+)** and the object id **.1.3.6.1.4.1.9.1.1208**. an snmp get on **.1.3.6.1.2.1.1.1.0** mus"
-          },
-          {
-            "instance_pointer": "/discovery/0/snmpget/oid",
-            "literal_occurrence": true,
-            "source_excerpt": " **.1.3.6.1.4.1.9.1.1208**. an snmp get on **.1.3.6.1.2.1.1.1.0** must return **cisco ios software**. a seco"
-          },
-          {
-            "instance_pointer": "/discovery/0/snmpget/value",
-            "literal_occurrence": true,
-            "source_excerpt": "\n\nduring discovery the system description **“cisco ios software, c880 software (c880data-universalk9-m), ver"
-          },
-          {
-            "instance_pointer": "/discovery/1/sysObjectID/0",
-            "literal_occurrence": true,
-            "source_excerpt": "re.*version\\s([\\d\\.]+)** and the object id **.1.3.6.1.4.1.9.1.1208**. an snmp get on **.1.3.6.1.2.1.1.1.0** mus"
-          },
-          {
-            "instance_pointer": "/discovery/1/sysObjectID/1",
-            "literal_occurrence": true,
-            "source_excerpt": "tid is either **.1.3.6.1.4.1.9.1.1208** or **.1.3.6.1.4.1.9.1.1210**, whose sysdescr contains **old ios**, and "
-          },
-          {
-            "instance_pointer": "/discovery/1/sysDescr_except",
-            "literal_occurrence": true,
-            "source_excerpt": ".1.4.1.9.1.1210**, whose sysdescr contains **old ios**, and where an snmp get on **.1.3.6.1.2.1.1"
-          },
-          {
-            "instance_pointer": "/discovery/1/snmpget_except/oid",
-            "literal_occurrence": true,
-            "source_excerpt": "ains **old ios**, and where an snmp get on **.1.3.6.1.2.1.1.5.0** is not equal to **false**. discovery modul"
-          },
-          {
-            "instance_pointer": "/discovery/1/snmpget_except/value",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/discovery/1/snmpget_except/op",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/discovery_modules/applications",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/discovery_modules/arp-table",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/discovery_modules/bgp-peers",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/discovery_modules/diskio",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/discovery_modules/entity-physical",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/discovery_modules/ipmi",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/discovery_modules/vlans",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/discovery_modules/wireless",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/empty_ifdescr",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/good_if/0",
-            "literal_occurrence": true,
-            "source_excerpt": "ng**, are also considered bad. conversely, **gigabitethernet0/0/0** and **gigabitethernet0/0/1** are listed as"
-          },
-          {
-            "instance_pointer": "/good_if/1",
-            "literal_occurrence": true,
-            "source_excerpt": ". conversely, **gigabitethernet0/0/0** and **gigabitethernet0/0/1** are listed as good interfaces. empty inter"
-          },
-          {
-            "instance_pointer": "/ifXmcbc",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/ifname",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/ignore_mount_string/0",
-            "literal_occurrence": true,
-            "source_excerpt": "ifxtable** entry is excluded. mount points **/dev/shm** and **/run** are ignored when scanning the"
-          },
-          {
-            "instance_pointer": "/ignore_mount_string/1",
-            "literal_occurrence": true,
-            "source_excerpt": "is excluded. mount points **/dev/shm** and **/run** are ignored when scanning the filesystem. "
-          },
-          {
-            "instance_pointer": "/mib_dir",
-            "literal_occurrence": true,
-            "source_excerpt": "1.2.1.2.2.1.2**. the mib directory used is **/usr/share/snmp/mibs**, with no extra mibs registered.\n\ninterface"
-          },
-          {
-            "instance_pointer": "/nobulk",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/over/0/graph",
-            "literal_occurrence": true,
-            "source_excerpt": " are disabled. overlays define two graphs: **cpu_util** labeled “cpu utilization” and **mem_usage*"
-          },
-          {
-            "instance_pointer": "/over/0/text",
-            "literal_occurrence": true,
-            "source_excerpt": "ays define two graphs: **cpu_util** labeled “cpu utilization” and **mem_usage** labeled “memory usage”. p"
-          },
-          {
-            "instance_pointer": "/over/1/graph",
-            "literal_occurrence": true,
-            "source_excerpt": "**cpu_util** labeled “cpu utilization” and **mem_usage** labeled “memory usage”. poller modules run"
-          },
-          {
-            "instance_pointer": "/over/1/text",
-            "literal_occurrence": true,
-            "source_excerpt": "“cpu utilization” and **mem_usage** labeled “memory usage”. poller modules run for applications, arp t"
-          },
-          {
-            "instance_pointer": "/poller_modules/applications",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/poller_modules/arp-table",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/poller_modules/bgp-peers",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/poller_modules/cisco-asa-firewall",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/poller_modules/entity-physical",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/poller_modules/mempools",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/poller_modules/ntp",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/poller_modules/ports",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/poller_modules/processors",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/poller_modules/services",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/poller_modules/stp",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/poller_modules/vlans",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/processor_stacked",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/rfc1628_compat",
-            "literal_occurrence": false,
-            "source_excerpt": null
-          },
-          {
-            "instance_pointer": "/snmp_max_oid",
-            "literal_occurrence": true,
-            "source_excerpt": "olor**, and the snmp maximum oid is set to **.1.3.6.1.2.1.2.2.1.2**. the mib directory used is **/usr/share/sn"
+            "source_excerpt": "arol@example.org** and participates in the **support@conference.example.org** room."
           }
         ]
       },
       "compiler_status": "not_run",
       "semantic_rubric_status": "not_frozen",
       "prior_exposure": "New ID and schema relative to old60; no claim of model-training holdout",
-      "selection_reason": "Fixed source quota; greedy activated-feature coverage, source-family diversity, feature breadth, stable ID. No measured outcomes, latency or compiler acceptance input."
+      "selection_reason": "Underdetermined flags replaced by fully specified dynamic-key connection strategy extraction; no schema rewriting."
     },
     {
       "id": "benchson_train-o55657",
@@ -49001,445 +47675,6 @@
       "selection_reason": "Fixed source quota; greedy activated-feature coverage, source-family diversity, feature breadth, stable ID. No measured outcomes, latency or compiler acceptance input."
     },
     {
-      "id": "sob_text-000bbd8bb3a616bd2cf563263b428a42fee526881d28af89d0e711b6839a42f9",
-      "upstream_id": "000bbd8bb3a616bd2cf563263b428a42fee526881d28af89d0e711b6839a42f9",
-      "suite": "sob_text",
-      "status": "PROVISIONAL_NOT_FOR_EVALUATION",
-      "input_text": "Angélica Vale: Angélica Vale (born Angélica María Vale Hartman on November 11, 1975 in Mexico City, Mexico) is a Mexican actress, singer, and comedian known also as the daughter of Angélica María, \"La Novia de Mexico\" (Mexico's Sweetheart), and as the daughter of comedian Raúl Vale.  She has been working as an actress for almost 30 years, but achieved fame in 2006 when she became the protagonist of \"La Fea Más Bella\" (\"The Prettiest Ugly Girl\"), a Mexican telenovela, with her real-life mother.  She starred in the webnovela \"No me hallo\" as Luchita Guerra a young woman with a big dream of becoming a singer.  Early in 2012, Vale was a team captain on the Mexican TV Show \"Parodiando\", of Televisa network.\n\nThom Tuck: Thom Tuck (born 28 March 1982) is a British actor and comedian known for being one third of comedy troupe The Penny Dreadfuls and as a Stand-up comedian nominated for the Best Newcomer award at the 2011 Edinburgh Festival Fringe.\n\nJosh Widdicombe: Joshua Michael \"Josh\" Widdicombe ( ; born 8 April 1983) is an English comedian and radio and television presenter, best known for his appearances on \"The Last Leg\" (2012–present), \"Fighting Talk\" (2014–2016), \"Insert Name Here\" (2016–present), \"Have I Got News for You\" (2014–present) and his BBC Three sitcom \"Josh\" (2015–present).\n\nAlan King: Alan King (born Irwin Alan Kniberg; December 26, 1927 – May 9, 2004) was an American actor and comedian known for his biting wit and often angry humorous rants.  King became well known as a Jewish comedian and satirist.  He was also a serious actor who appeared in a number of movies and television shows.  King wrote several books, produced films, and appeared in plays.  In later years, he helped many philanthropic causes.\n\nMark Steel: Mark Steel (born 4 July 1960) is an English comedian, broadcaster, newspaper columnist and author.  A stand-up comedian known for his left-wing beliefs (he was a long-standing member of the Socialist Workers Party) he has made many appearances on radio and television shows as a guest panellist, and has written regular columns in \"The Guardian\" and \"The Independent\".  He is perhaps best known for presenting \"The Mark Steel Lectures\", \"The Mark Steel Revolution\", \"The Mark Steel Solution\" and \"Mark Steel's in Town\".\n\nLeslie Mann: Leslie Mann (born March 26, 1972) is an American actress and comedian known for her roles in comedic films such as \"The Cable Guy\" (1996), \"George of the Jungle\" (1997), \"Big Daddy\" (1999), \"Timecode\" (2000), \"Perfume\" (2001), \"Stealing Harvard\" (2002), \"The 40-Year-Old Virgin\" (2005), \"Knocked Up\" (2007), \"17 Again\" (2009), \"Funny People\" (2009), \"Rio\" (2011), \" The Change-Up\" (2011), \"This Is 40\" (2012), \"The Bling Ring\" (2013), \"The Other Woman\" (2014), \"Vacation\" (2015), and \"How to Be Single\" (2016).\n\nSanket Bhosale: Dr.\"Sanket Bhosale\"'(born 9 May 1988) is an Indian comedian known for his works predominantly in Hindi Television.  He is able to mimic voices of many Bollywood and Hollywood actors.  He is a mimicry artist, actor, comedian, show anchor and a doctor.  He made his mimicry debut with the 2012 Laugh India Laugh.  Bhosale was among of top 10 finalists in Laugh India Laugh.  Recently he has been in the lime light by training Ranbir Kapoor to adopt the style and mannerism of Sanjay Dutt in the Bio-pic Dutt (film).\n\nBu Laia: Bu Laʻia (born as Shawn Kaui Hill in Waimanalo, Hawaii) is a Hawaiian comedian known for his use of Hawaiian pidgin and for wearing a large \"afro style\" wig and blacking out one of his front teeth while performing.  He starred in a cable television show in the early 1990s and released two comic musical albums entitled \"False Crack???\"  and \"Hawaii's Most Wanted.\"  He also attained fame—or notoriety—when he ran for governor of Hawaiʻi in 1994 (when he was too young to legally do so) and again as a member of the Natural Law Party in 2002.  He also attracted attention when he was arrested for riding a skateboard at Honolulu International Airport.  Bu is pidgin for \"Bull\".  The name \"Bu Laʻia\" is a homophone of \"Bull Liar\", a phrase meaning \"an outrageous liar\".  His name is reminiscent of the character created by Hawaiian comedian Kent Bowman, “K.K. Kaumanua” (K.K. Cow–Manure) famous for his \"Pidgin English Children's Stories,\" although Bowman's character uses the pidgin English of an earlier generation.\n\nJosh (TV series): Josh is a British sitcom created by and starring Josh Widdicombe.  A pilot episode aired in 2014 as part of the BBC \"Comedy Feeds\", and a full six-episode series aired from 11 November to 16 December 2015 on BBC Three.  A second series of \"Josh\" was released from 22 September 2016 on Three's now online-only channel.  The day of the final episode of series two on BBC One was released, the BBC announced it had commissioned a third series.\n\nThe Sinbad Show: The Sinbad Show was an American sitcom starring comedian Sinbad that premiered on September 16, 1993 on Fox.  The show's main plot is about a bachelor taking in two orphaned children.  Chuck Brown performed this sitcom's theme music.  It was canceled after one season on April 21, 1994, with two episodes left unaired.\n\nJosh is a sitcom starring a comedian known for appearing on what during 2014-2016?",
-      "schema": {
-        "type": "object",
-        "properties": {
-          "comedian_details": {
-            "type": "object",
-            "properties": {
-              "name": {
-                "type": "string"
-              },
-              "birth_year": {
-                "type": "integer"
-              }
-            },
-            "required": [
-              "name",
-              "birth_year"
-            ],
-            "additionalProperties": false
-          },
-          "sitcom_details": {
-            "type": "object",
-            "properties": {
-              "title": {
-                "type": "string"
-              },
-              "starring_comedian_name": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "title",
-              "starring_comedian_name"
-            ],
-            "additionalProperties": false
-          },
-          "comedian_appearances_in_period": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "show_title": {
-                  "type": "string"
-                },
-                "run_start_year": {
-                  "type": "integer"
-                },
-                "run_end_year": {
-                  "type": "integer"
-                }
-              },
-              "required": [
-                "show_title",
-                "run_start_year",
-                "run_end_year"
-              ],
-              "additionalProperties": false
-            }
-          },
-          "answer_show_title": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "comedian_details",
-          "sitcom_details",
-          "comedian_appearances_in_period",
-          "answer_show_title"
-        ],
-        "additionalProperties": false
-      },
-      "reference": {
-        "comedian_details": {
-          "name": "Josh Widdicombe",
-          "birth_year": 1983
-        },
-        "sitcom_details": {
-          "title": "Josh",
-          "starring_comedian_name": "Josh Widdicombe"
-        },
-        "comedian_appearances_in_period": [
-          {
-            "show_title": "The Last Leg",
-            "run_start_year": 2012,
-            "run_end_year": 2016
-          },
-          {
-            "show_title": "Fighting Talk",
-            "run_start_year": 2014,
-            "run_end_year": 2016
-          },
-          {
-            "show_title": "Insert Name Here",
-            "run_start_year": 2016,
-            "run_end_year": 2016
-          },
-          {
-            "show_title": "Have I Got News for You",
-            "run_start_year": 2014,
-            "run_end_year": 2016
-          }
-        ],
-        "answer_show_title": "Fighting Talk"
-      },
-      "upstream_record": {
-        "record_id": "000bbd8bb3a616bd2cf563263b428a42fee526881d28af89d0e711b6839a42f9",
-        "question_type": "bridge",
-        "question_difficulty": "hard",
-        "schema_complexity": "hard",
-        "source_id": "5ab8733c5542990e739ec8ff",
-        "source_dataset": "hotpotqa",
-        "source_answer": "Fighting Talk",
-        "pipeline_version": "0.1.1",
-        "context": "Angélica Vale: Angélica Vale (born Angélica María Vale Hartman on November 11, 1975 in Mexico City, Mexico) is a Mexican actress, singer, and comedian known also as the daughter of Angélica María, \"La Novia de Mexico\" (Mexico's Sweetheart), and as the daughter of comedian Raúl Vale.  She has been working as an actress for almost 30 years, but achieved fame in 2006 when she became the protagonist of \"La Fea Más Bella\" (\"The Prettiest Ugly Girl\"), a Mexican telenovela, with her real-life mother.  She starred in the webnovela \"No me hallo\" as Luchita Guerra a young woman with a big dream of becoming a singer.  Early in 2012, Vale was a team captain on the Mexican TV Show \"Parodiando\", of Televisa network.\n\nThom Tuck: Thom Tuck (born 28 March 1982) is a British actor and comedian known for being one third of comedy troupe The Penny Dreadfuls and as a Stand-up comedian nominated for the Best Newcomer award at the 2011 Edinburgh Festival Fringe.\n\nJosh Widdicombe: Joshua Michael \"Josh\" Widdicombe ( ; born 8 April 1983) is an English comedian and radio and television presenter, best known for his appearances on \"The Last Leg\" (2012–present), \"Fighting Talk\" (2014–2016), \"Insert Name Here\" (2016–present), \"Have I Got News for You\" (2014–present) and his BBC Three sitcom \"Josh\" (2015–present).\n\nAlan King: Alan King (born Irwin Alan Kniberg; December 26, 1927 – May 9, 2004) was an American actor and comedian known for his biting wit and often angry humorous rants.  King became well known as a Jewish comedian and satirist.  He was also a serious actor who appeared in a number of movies and television shows.  King wrote several books, produced films, and appeared in plays.  In later years, he helped many philanthropic causes.\n\nMark Steel: Mark Steel (born 4 July 1960) is an English comedian, broadcaster, newspaper columnist and author.  A stand-up comedian known for his left-wing beliefs (he was a long-standing member of the Socialist Workers Party) he has made many appearances on radio and television shows as a guest panellist, and has written regular columns in \"The Guardian\" and \"The Independent\".  He is perhaps best known for presenting \"The Mark Steel Lectures\", \"The Mark Steel Revolution\", \"The Mark Steel Solution\" and \"Mark Steel's in Town\".\n\nLeslie Mann: Leslie Mann (born March 26, 1972) is an American actress and comedian known for her roles in comedic films such as \"The Cable Guy\" (1996), \"George of the Jungle\" (1997), \"Big Daddy\" (1999), \"Timecode\" (2000), \"Perfume\" (2001), \"Stealing Harvard\" (2002), \"The 40-Year-Old Virgin\" (2005), \"Knocked Up\" (2007), \"17 Again\" (2009), \"Funny People\" (2009), \"Rio\" (2011), \" The Change-Up\" (2011), \"This Is 40\" (2012), \"The Bling Ring\" (2013), \"The Other Woman\" (2014), \"Vacation\" (2015), and \"How to Be Single\" (2016).\n\nSanket Bhosale: Dr.\"Sanket Bhosale\"'(born 9 May 1988) is an Indian comedian known for his works predominantly in Hindi Television.  He is able to mimic voices of many Bollywood and Hollywood actors.  He is a mimicry artist, actor, comedian, show anchor and a doctor.  He made his mimicry debut with the 2012 Laugh India Laugh.  Bhosale was among of top 10 finalists in Laugh India Laugh.  Recently he has been in the lime light by training Ranbir Kapoor to adopt the style and mannerism of Sanjay Dutt in the Bio-pic Dutt (film).\n\nBu Laia: Bu Laʻia (born as Shawn Kaui Hill in Waimanalo, Hawaii) is a Hawaiian comedian known for his use of Hawaiian pidgin and for wearing a large \"afro style\" wig and blacking out one of his front teeth while performing.  He starred in a cable television show in the early 1990s and released two comic musical albums entitled \"False Crack???\"  and \"Hawaii's Most Wanted.\"  He also attained fame—or notoriety—when he ran for governor of Hawaiʻi in 1994 (when he was too young to legally do so) and again as a member of the Natural Law Party in 2002.  He also attracted attention when he was arrested for riding a skateboard at Honolulu International Airport.  Bu is pidgin for \"Bull\".  The name \"Bu Laʻia\" is a homophone of \"Bull Liar\", a phrase meaning \"an outrageous liar\".  His name is reminiscent of the character created by Hawaiian comedian Kent Bowman, “K.K. Kaumanua” (K.K. Cow–Manure) famous for his \"Pidgin English Children's Stories,\" although Bowman's character uses the pidgin English of an earlier generation.\n\nJosh (TV series): Josh is a British sitcom created by and starring Josh Widdicombe.  A pilot episode aired in 2014 as part of the BBC \"Comedy Feeds\", and a full six-episode series aired from 11 November to 16 December 2015 on BBC Three.  A second series of \"Josh\" was released from 22 September 2016 on Three's now online-only channel.  The day of the final episode of series two on BBC One was released, the BBC announced it had commissioned a third series.\n\nThe Sinbad Show: The Sinbad Show was an American sitcom starring comedian Sinbad that premiered on September 16, 1993 on Fox.  The show's main plot is about a bachelor taking in two orphaned children.  Chuck Brown performed this sitcom's theme music.  It was canceled after one season on April 21, 1994, with two episodes left unaired.",
-        "question": "Josh is a sitcom starring a comedian known for appearing on what during 2014-2016?",
-        "json_schema": "{\"type\": \"object\", \"properties\": {\"comedian_details\": {\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\"}, \"birth_year\": {\"type\": \"integer\"}}, \"required\": [\"name\", \"birth_year\"], \"additionalProperties\": false}, \"sitcom_details\": {\"type\": \"object\", \"properties\": {\"title\": {\"type\": \"string\"}, \"starring_comedian_name\": {\"type\": \"string\"}}, \"required\": [\"title\", \"starring_comedian_name\"], \"additionalProperties\": false}, \"comedian_appearances_in_period\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"show_title\": {\"type\": \"string\"}, \"run_start_year\": {\"type\": \"integer\"}, \"run_end_year\": {\"type\": \"integer\"}}, \"required\": [\"show_title\", \"run_start_year\", \"run_end_year\"], \"additionalProperties\": false}}, \"answer_show_title\": {\"type\": \"string\"}}, \"required\": [\"comedian_details\", \"sitcom_details\", \"comedian_appearances_in_period\", \"answer_show_title\"], \"additionalProperties\": false}",
-        "candidate_response": null,
-        "ground_truth": "{\"comedian_details\": {\"name\": \"Josh Widdicombe\", \"birth_year\": 1983}, \"sitcom_details\": {\"title\": \"Josh\", \"starring_comedian_name\": \"Josh Widdicombe\"}, \"comedian_appearances_in_period\": [{\"show_title\": \"The Last Leg\", \"run_start_year\": 2012, \"run_end_year\": 2016}, {\"show_title\": \"Fighting Talk\", \"run_start_year\": 2014, \"run_end_year\": 2016}, {\"show_title\": \"Insert Name Here\", \"run_start_year\": 2016, \"run_end_year\": 2016}, {\"show_title\": \"Have I Got News for You\", \"run_start_year\": 2014, \"run_end_year\": 2016}], \"answer_show_title\": \"Fighting Talk\"}",
-        "validated_output": "{\"comedian_details\": {\"name\": \"Josh Widdicombe\", \"birth_year\": 1983}, \"sitcom_details\": {\"title\": \"Josh\", \"starring_comedian_name\": \"Josh Widdicombe\"}, \"comedian_appearances_in_period\": [{\"show_title\": \"The Last Leg\", \"run_start_year\": 2012, \"run_end_year\": 2016}, {\"show_title\": \"Fighting Talk\", \"run_start_year\": 2014, \"run_end_year\": 2016}, {\"show_title\": \"Insert Name Here\", \"run_start_year\": 2016, \"run_end_year\": 2016}, {\"show_title\": \"Have I Got News for You\", \"run_start_year\": 2014, \"run_end_year\": 2016}], \"answer_show_title\": \"Fighting Talk\"}"
-      },
-      "original_record_line": null,
-      "provenance": {
-        "dataset": "interfaze-ai/sob",
-        "revision": "c118e38abdef6a8e1beba183405c70b28ff7d5a8",
-        "file": "data/test-00000-of-00001.parquet",
-        "url": "https://huggingface.co/datasets/interfaze-ai/sob/resolve/c118e38abdef6a8e1beba183405c70b28ff7d5a8/data/test-00000-of-00001.parquet",
-        "file_sha256": "b86a475557aa65028a0d2c71aac780c8258a2a8cf15cd76e1300d9cc241c81a5",
-        "input_assembly": "Original context + two newlines + original question",
-        "license": "MIT benchmark; underlying HotpotQA CC-BY-SA-4.0"
-      },
-      "schema_sha256": "d8b1c9f181eefa5b0e89a722641f2b36d488363034fd897719aba052975ce4f3",
-      "input_sha256": "2ae8ce36b0df34bab73a66f7fdf95071dc58af5bfc9b1dfee253f34c256e947c",
-      "upstream_record_sha256": "3dab1d4bf2fb8df2807cf3951b8026b26c995df0155008bec038da102f5902eb",
-      "active_constraints": [
-        {
-          "feature": "type",
-          "schema_pointer": "/type",
-          "instance_pointer": ""
-        },
-        {
-          "feature": "required",
-          "schema_pointer": "/required",
-          "instance_pointer": ""
-        },
-        {
-          "feature": "closed_object",
-          "schema_pointer": "/additionalProperties",
-          "instance_pointer": ""
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/comedian_details/type",
-          "instance_pointer": "/comedian_details"
-        },
-        {
-          "feature": "required",
-          "schema_pointer": "/properties/comedian_details/required",
-          "instance_pointer": "/comedian_details"
-        },
-        {
-          "feature": "closed_object",
-          "schema_pointer": "/properties/comedian_details/additionalProperties",
-          "instance_pointer": "/comedian_details"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/comedian_details/properties/name/type",
-          "instance_pointer": "/comedian_details/name"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/comedian_details/properties/birth_year/type",
-          "instance_pointer": "/comedian_details/birth_year"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/sitcom_details/type",
-          "instance_pointer": "/sitcom_details"
-        },
-        {
-          "feature": "required",
-          "schema_pointer": "/properties/sitcom_details/required",
-          "instance_pointer": "/sitcom_details"
-        },
-        {
-          "feature": "closed_object",
-          "schema_pointer": "/properties/sitcom_details/additionalProperties",
-          "instance_pointer": "/sitcom_details"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/sitcom_details/properties/title/type",
-          "instance_pointer": "/sitcom_details/title"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/sitcom_details/properties/starring_comedian_name/type",
-          "instance_pointer": "/sitcom_details/starring_comedian_name"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/comedian_appearances_in_period/type",
-          "instance_pointer": "/comedian_appearances_in_period"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/type",
-          "instance_pointer": "/comedian_appearances_in_period/0"
-        },
-        {
-          "feature": "required",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/required",
-          "instance_pointer": "/comedian_appearances_in_period/0"
-        },
-        {
-          "feature": "closed_object",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/additionalProperties",
-          "instance_pointer": "/comedian_appearances_in_period/0"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/properties/show_title/type",
-          "instance_pointer": "/comedian_appearances_in_period/0/show_title"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/properties/run_start_year/type",
-          "instance_pointer": "/comedian_appearances_in_period/0/run_start_year"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/properties/run_end_year/type",
-          "instance_pointer": "/comedian_appearances_in_period/0/run_end_year"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/type",
-          "instance_pointer": "/comedian_appearances_in_period/1"
-        },
-        {
-          "feature": "required",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/required",
-          "instance_pointer": "/comedian_appearances_in_period/1"
-        },
-        {
-          "feature": "closed_object",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/additionalProperties",
-          "instance_pointer": "/comedian_appearances_in_period/1"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/properties/show_title/type",
-          "instance_pointer": "/comedian_appearances_in_period/1/show_title"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/properties/run_start_year/type",
-          "instance_pointer": "/comedian_appearances_in_period/1/run_start_year"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/properties/run_end_year/type",
-          "instance_pointer": "/comedian_appearances_in_period/1/run_end_year"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/type",
-          "instance_pointer": "/comedian_appearances_in_period/2"
-        },
-        {
-          "feature": "required",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/required",
-          "instance_pointer": "/comedian_appearances_in_period/2"
-        },
-        {
-          "feature": "closed_object",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/additionalProperties",
-          "instance_pointer": "/comedian_appearances_in_period/2"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/properties/show_title/type",
-          "instance_pointer": "/comedian_appearances_in_period/2/show_title"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/properties/run_start_year/type",
-          "instance_pointer": "/comedian_appearances_in_period/2/run_start_year"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/properties/run_end_year/type",
-          "instance_pointer": "/comedian_appearances_in_period/2/run_end_year"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/type",
-          "instance_pointer": "/comedian_appearances_in_period/3"
-        },
-        {
-          "feature": "required",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/required",
-          "instance_pointer": "/comedian_appearances_in_period/3"
-        },
-        {
-          "feature": "closed_object",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/additionalProperties",
-          "instance_pointer": "/comedian_appearances_in_period/3"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/properties/show_title/type",
-          "instance_pointer": "/comedian_appearances_in_period/3/show_title"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/properties/run_start_year/type",
-          "instance_pointer": "/comedian_appearances_in_period/3/run_start_year"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/comedian_appearances_in_period/items/properties/run_end_year/type",
-          "instance_pointer": "/comedian_appearances_in_period/3/run_end_year"
-        },
-        {
-          "feature": "type",
-          "schema_pointer": "/properties/answer_show_title/type",
-          "instance_pointer": "/answer_show_title"
-        }
-      ],
-      "active_feature_tags": [
-        "closed_object",
-        "required",
-        "type"
-      ],
-      "source_audit": {
-        "status": "provisional_source_review_required",
-        "method": "Literal occurrence triage only; booleans/null, normalization, arithmetic and paraphrase require source-based review. A hit is not proof; a miss is not a factual error.",
-        "embedded_schema_spans_excluded_from_evidence": 0,
-        "leaf_count": 17,
-        "literal_hits": 17,
-        "leaves": [
-          {
-            "instance_pointer": "/comedian_details/name",
-            "literal_occurrence": true,
-            "source_excerpt": "ward at the 2011 edinburgh festival fringe.\n\njosh widdicombe: joshua michael \"josh\" widdicombe ( ; born 8"
-          },
-          {
-            "instance_pointer": "/comedian_details/birth_year",
-            "literal_occurrence": true,
-            "source_excerpt": "a michael \"josh\" widdicombe ( ; born 8 april 1983) is an english comedian and radio and televi"
-          },
-          {
-            "instance_pointer": "/sitcom_details/title",
-            "literal_occurrence": true,
-            "source_excerpt": "ward at the 2011 edinburgh festival fringe.\n\njosh widdicombe: joshua michael \"josh\" widdicombe"
-          },
-          {
-            "instance_pointer": "/sitcom_details/starring_comedian_name",
-            "literal_occurrence": true,
-            "source_excerpt": "ward at the 2011 edinburgh festival fringe.\n\njosh widdicombe: joshua michael \"josh\" widdicombe ( ; born 8"
-          },
-          {
-            "instance_pointer": "/comedian_appearances_in_period/0/show_title",
-            "literal_occurrence": true,
-            "source_excerpt": "resenter, best known for his appearances on \"the last leg\" (2012–present), \"fighting talk\" (2014–2016)"
-          },
-          {
-            "instance_pointer": "/comedian_appearances_in_period/0/run_start_year",
-            "literal_occurrence": true,
-            "source_excerpt": " a big dream of becoming a singer.  early in 2012, vale was a team captain on the mexican tv s"
-          },
-          {
-            "instance_pointer": "/comedian_appearances_in_period/0/run_end_year",
-            "literal_occurrence": true,
-            "source_excerpt": "t leg\" (2012–present), \"fighting talk\" (2014–2016), \"insert name here\" (2016–present), \"have i"
-          },
-          {
-            "instance_pointer": "/comedian_appearances_in_period/1/show_title",
-            "literal_occurrence": true,
-            "source_excerpt": "pearances on \"the last leg\" (2012–present), \"fighting talk\" (2014–2016), \"insert name here\" (2016–prese"
-          },
-          {
-            "instance_pointer": "/comedian_appearances_in_period/1/run_start_year",
-            "literal_occurrence": true,
-            "source_excerpt": "e last leg\" (2012–present), \"fighting talk\" (2014–2016), \"insert name here\" (2016–present), \"h"
-          },
-          {
-            "instance_pointer": "/comedian_appearances_in_period/1/run_end_year",
-            "literal_occurrence": true,
-            "source_excerpt": "t leg\" (2012–present), \"fighting talk\" (2014–2016), \"insert name here\" (2016–present), \"have i"
-          },
-          {
-            "instance_pointer": "/comedian_appearances_in_period/2/show_title",
-            "literal_occurrence": true,
-            "source_excerpt": "2012–present), \"fighting talk\" (2014–2016), \"insert name here\" (2016–present), \"have i got news for you\" ("
-          },
-          {
-            "instance_pointer": "/comedian_appearances_in_period/2/run_start_year",
-            "literal_occurrence": true,
-            "source_excerpt": "t leg\" (2012–present), \"fighting talk\" (2014–2016), \"insert name here\" (2016–present), \"have i"
-          },
-          {
-            "instance_pointer": "/comedian_appearances_in_period/2/run_end_year",
-            "literal_occurrence": true,
-            "source_excerpt": "t leg\" (2012–present), \"fighting talk\" (2014–2016), \"insert name here\" (2016–present), \"have i"
-          },
-          {
-            "instance_pointer": "/comedian_appearances_in_period/3/show_title",
-            "literal_occurrence": true,
-            "source_excerpt": "4–2016), \"insert name here\" (2016–present), \"have i got news for you\" (2014–present) and his bbc three sitcom \"jo"
-          },
-          {
-            "instance_pointer": "/comedian_appearances_in_period/3/run_start_year",
-            "literal_occurrence": true,
-            "source_excerpt": "e last leg\" (2012–present), \"fighting talk\" (2014–2016), \"insert name here\" (2016–present), \"h"
-          },
-          {
-            "instance_pointer": "/comedian_appearances_in_period/3/run_end_year",
-            "literal_occurrence": true,
-            "source_excerpt": "t leg\" (2012–present), \"fighting talk\" (2014–2016), \"insert name here\" (2016–present), \"have i"
-          },
-          {
-            "instance_pointer": "/answer_show_title",
-            "literal_occurrence": true,
-            "source_excerpt": "pearances on \"the last leg\" (2012–present), \"fighting talk\" (2014–2016), \"insert name here\" (2016–prese"
-          }
-        ]
-      },
-      "compiler_status": "not_run",
-      "semantic_rubric_status": "not_frozen",
-      "prior_exposure": "New ID and schema relative to old60; no claim of model-training holdout",
-      "selection_reason": "Fixed source quota; greedy activated-feature coverage, source-family diversity, feature breadth, stable ID. No measured outcomes, latency or compiler acceptance input."
-    },
-    {
       "id": "sob_text-00101b32ce8e4828e917c53c23d45e7ffc2107dd266f621f28c1289bf12fe18e",
       "upstream_id": "00101b32ce8e4828e917c53c23d45e7ffc2107dd266f621f28c1289bf12fe18e",
       "suite": "sob_text",
@@ -50235,6 +48470,188 @@
             "instance_pointer": "/role_played",
             "literal_occurrence": true,
             "source_excerpt": "d film actress.  she appeared in the role of gerda in the 1933 nazi propaganda film \"hitlerjung"
+          }
+        ]
+      },
+      "compiler_status": "not_run",
+      "semantic_rubric_status": "not_frozen",
+      "prior_exposure": "New ID and schema relative to old60; no claim of model-training holdout",
+      "selection_reason": "Fixed source quota; greedy activated-feature coverage, source-family diversity, feature breadth, stable ID. No measured outcomes, latency or compiler acceptance input."
+    },
+    {
+      "id": "sob_text-002ce8263af89c11341713efcfe20dccb3b7cf42b237b6f9d4fd1921f61ad88d",
+      "upstream_id": "002ce8263af89c11341713efcfe20dccb3b7cf42b237b6f9d4fd1921f61ad88d",
+      "suite": "sob_text",
+      "status": "PROVISIONAL_NOT_FOR_EVALUATION",
+      "input_text": "Hershey Community Center Building: Hershey Community Center Building is a historic building located at Hershey, Dauphin County, Pennsylvania.  It was designed by noted architect Paul Philippe Cret (1876-1945), under a general plan by Milton S. Hershey (1857-1945), and built in 1932-1933.  Plans for a community theater and center were originally drawn-up by C. Emlen Urban in 1915.  It is a five story building, encompassing 190,699 square feet.  It is shaped like a distended \"E,\" with an open court in the front center and sun porches on three sides.  The building is faced in Indiana limestone.  The building houses a large theater, the Hershey Theatre (51,525 square feet) and small theater (5,535 square feet), along with a variety of recreational facilities including a gymnasium, swimming pool, game rooms, locker rooms, and showers.  The building also houses a library (6,640 square feet) and dormitories (15,970 square feet).\n\nParkwood, Philadelphia: Parkwood is a neighborhood located in the Far Northeast section of Philadelphia, Pennsylvania, United States.  The neighborhood's boundaries include the Byberry East Industrial Park to the north and northwest, Poquessing Creek to the east, Knights Road to the southeast and Woodhaven Road to the southwest.  The neighborhood was developed by in the late 1950s as a planned residential community.  The predominant housing type is the brick row house.  The Parkwood Shopping Center is a local shopping destination, while the Philadelphia Mills mall is a regional shopping destination on Knights Road to the east of Parkwood's residential area.\n\nForum (Kolkata): Forum Mall also known as Forum Courtyard is a shopping mall in the Bhowanipore area of Kolkata, India.  It was initially conceived as an office tower; 80% of the foundation was complete before it was converted into a mall.  Currently it covers 200,000 square feet of area and has 125,000 square feet of retail area, and was opened to the public with the launch of Shoppers' Stop.  Its opening was credited with turning its neighbourhood from a quiet residential area into an upmarket shopping destination.  It has been noted for its excellent layout and signage.  The mall is constructed and owned by Rahul Saraf, Chairman of SAPL.  The Mall also has a branch in Bhubaneswar named Forum Mart, and has a new addition in Howrah, Belur as Forum Rangoli Mall.\n\nNorthpark Mall (Missouri): Northpark Mall is a super regional mall located in Joplin, Missouri.  The mall opened in 1972 with 600,000 square feet, and featured 60 stores, restaurants, and other services.  Today Northpark mall is 1,080,000 square feet, and features more than 100 inline tenants, including a food court and eight anchor stores JCPenney, Sears, two Macy's locations, Dunham's Sports, TJ Maxx, Vintage Stock, and Jo-Ann Fabrics and Crafts.  Northpark Mall is the largest mall in the Joplin region and serves a trade area of nearly 500,000 people.  Freeman hospital added a soft play area in the Macy's women's court in the summer of 2014.  The mall was also the temporary home of the 11th and 12th grades of Joplin High School until August 2014, when the new high school was completed.  Northpark Mall is managed by CBL & Associates Properties.\n\nCrossgates Mall: Crossgates Mall is a shopping mall located in the Albany suburb of Guilderland, New York.  The center opened on March 4, 1984, and in October 1994 underwent a large expansion that nearly doubled its size.  Crossgates has a gross leasable area of 1700000 sqft and features over 250 stores and restaurants as well as an 18-screen IMAX Regal Cinema theater.  The mall is anchored by Lord & Taylor, Macy's, JCPenney, Best Buy, Pottery Barn, Dick's Sporting Goods, Forever 21, and the Apple Store.\n\nLuLu International Shopping Mall: LuLu Mall, in the city of Kochi, Kerala, is the largest shopping mall in India.  It is one of the most visited places in Kerala.  Spanning 17 acre with a total built up area of 2.5 million square feet, the mall has a total retal space of 1.7 million square feet.  The mall was opened on March 2013.  It contains more than 215 outlets, including food courts, restaurants, family entertainment zones, a multiplex, ice skating rink and bowling alley.  The estimated cost for this project is more than 16 billion or US$250 million.  The property is owned and managed by Lulu Group, which has extensive business in retail, hospitality, real estate etc.  Lulu Mall in Kochi was their maiden retail venture in India.  The group has planned to construct malls in Thiruvananthapuram,Lucknow, Chennai, Bengaluru and Hyderabad.  The group's second and third giant malls are under construction in Thiruvananthapuram, Kerala and Lucknow, Uttar Pradesh.\n\nWestmere, New York: Westmere is a hamlet in the town of Guilderland, Albany County, New York.  Since the 1970 Census a census-designated place (CDP) has been established with the name of Westmere for tabulating the population of what the census has defined as the boundaries for Westmere.  The population was 7,284 at the 2010 census.  It is a suburb of the neighboring city of Albany.  U.S. Route 20 (Western Avenue) bisects the community and is the major thoroughfare and main street.  Along Western Avenue are numerous strip malls, shopping plazas, and commercial buildings, with residential use on the side streets to the north and south.  Crossgates Mall, the Capital District's largest shopping mall, is in Westmere's northeastern corner.\n\nDeptford Mall: The Deptford Mall is a major shopping destination in Deptford Township, Gloucester County, New Jersey, United States.  It is the seventh largest mall in the state of New Jersey.  Owned and managed by Macerich, it is the county's only indoor regional shopping center.  The mall is anchored by Boscov's, JCPenney, Macy's and Sears and has over 160 stores.  The mall is located off of Route 42 and Route 55 at County Route 544.  The mall has a gross leasable area of 1040000 sqft , making it the largest mall in the Gloucester County region, and placing it in the top eleven among the largest shopping malls in New Jersey.\n\nAl Aali Shopping Complex: Al Aali Shopping Complex is a shopping mall situated in Manama, Bahrain.  It is one of the largest malls in the country, covering a space 52,000 square meters.  Al Aali Shopping Complex is established as a high-end shopping destination with plush environs, a sophisticated atmosphere and an abundance of premium labels.  The 52,000 square meter complex lives up to its commitment to tradition, fine dining, and timeless luxury.  The mall hosts an annual art festival named \"Al Aali Art Festival\", which aims to celebrate various forms of art by both established and upcoming artists.\n\nCrossgates Commons: Crossgates Commons is a large shopping plaza in Albany, New York.  It is owned by The Pyramid Company.  Crossgates Commons is located on Washington Avenue Extension and is roughly across the street from Crossgates Mall, which is also managed by Pyramid.  The shopping center has a split-level design with stores on the upper level accessible from the front and stores on the lower level accessible from the rear.  It opened in 1994 and has 1300000 sqft of retail space.  Although Crossgates Commons is relatively young, it has already undergone an expansion, and some locations have had high turnover rates.\n\nWhich shopping destination, managed by The Pyramid Company, has more square feet, Crossgates Commons, or Crossgates Mall?",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "manager": {
+            "type": "string",
+            "description": "The company that manages both shopping destinations."
+          },
+          "shopping_destinations": {
+            "type": "array",
+            "description": "Details of the shopping destinations being compared.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "The name of the shopping destination."
+                },
+                "total_square_feet": {
+                  "type": "integer",
+                  "description": "The total square footage of the shopping destination."
+                }
+              },
+              "required": [
+                "name",
+                "total_square_feet"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "comparison_result": {
+            "type": "string",
+            "description": "The name of the shopping destination with more square feet."
+          }
+        },
+        "required": [
+          "manager",
+          "shopping_destinations",
+          "comparison_result"
+        ],
+        "additionalProperties": false
+      },
+      "reference": {
+        "manager": "The Pyramid Company",
+        "shopping_destinations": [
+          {
+            "name": "Crossgates Mall",
+            "total_square_feet": 1700000
+          }
+        ],
+        "comparison_result": "Crossgates Mall"
+      },
+      "upstream_record": {
+        "record_id": "002ce8263af89c11341713efcfe20dccb3b7cf42b237b6f9d4fd1921f61ad88d",
+        "question_type": "bridge",
+        "question_difficulty": "hard",
+        "schema_complexity": "hard",
+        "source_id": "5a7724ea55429972597f1448",
+        "source_dataset": "hotpotqa",
+        "source_answer": "Crossgates Mall",
+        "pipeline_version": "0.1.1",
+        "context": "Hershey Community Center Building: Hershey Community Center Building is a historic building located at Hershey, Dauphin County, Pennsylvania.  It was designed by noted architect Paul Philippe Cret (1876-1945), under a general plan by Milton S. Hershey (1857-1945), and built in 1932-1933.  Plans for a community theater and center were originally drawn-up by C. Emlen Urban in 1915.  It is a five story building, encompassing 190,699 square feet.  It is shaped like a distended \"E,\" with an open court in the front center and sun porches on three sides.  The building is faced in Indiana limestone.  The building houses a large theater, the Hershey Theatre (51,525 square feet) and small theater (5,535 square feet), along with a variety of recreational facilities including a gymnasium, swimming pool, game rooms, locker rooms, and showers.  The building also houses a library (6,640 square feet) and dormitories (15,970 square feet).\n\nParkwood, Philadelphia: Parkwood is a neighborhood located in the Far Northeast section of Philadelphia, Pennsylvania, United States.  The neighborhood's boundaries include the Byberry East Industrial Park to the north and northwest, Poquessing Creek to the east, Knights Road to the southeast and Woodhaven Road to the southwest.  The neighborhood was developed by in the late 1950s as a planned residential community.  The predominant housing type is the brick row house.  The Parkwood Shopping Center is a local shopping destination, while the Philadelphia Mills mall is a regional shopping destination on Knights Road to the east of Parkwood's residential area.\n\nForum (Kolkata): Forum Mall also known as Forum Courtyard is a shopping mall in the Bhowanipore area of Kolkata, India.  It was initially conceived as an office tower; 80% of the foundation was complete before it was converted into a mall.  Currently it covers 200,000 square feet of area and has 125,000 square feet of retail area, and was opened to the public with the launch of Shoppers' Stop.  Its opening was credited with turning its neighbourhood from a quiet residential area into an upmarket shopping destination.  It has been noted for its excellent layout and signage.  The mall is constructed and owned by Rahul Saraf, Chairman of SAPL.  The Mall also has a branch in Bhubaneswar named Forum Mart, and has a new addition in Howrah, Belur as Forum Rangoli Mall.\n\nNorthpark Mall (Missouri): Northpark Mall is a super regional mall located in Joplin, Missouri.  The mall opened in 1972 with 600,000 square feet, and featured 60 stores, restaurants, and other services.  Today Northpark mall is 1,080,000 square feet, and features more than 100 inline tenants, including a food court and eight anchor stores JCPenney, Sears, two Macy's locations, Dunham's Sports, TJ Maxx, Vintage Stock, and Jo-Ann Fabrics and Crafts.  Northpark Mall is the largest mall in the Joplin region and serves a trade area of nearly 500,000 people.  Freeman hospital added a soft play area in the Macy's women's court in the summer of 2014.  The mall was also the temporary home of the 11th and 12th grades of Joplin High School until August 2014, when the new high school was completed.  Northpark Mall is managed by CBL & Associates Properties.\n\nCrossgates Mall: Crossgates Mall is a shopping mall located in the Albany suburb of Guilderland, New York.  The center opened on March 4, 1984, and in October 1994 underwent a large expansion that nearly doubled its size.  Crossgates has a gross leasable area of 1700000 sqft and features over 250 stores and restaurants as well as an 18-screen IMAX Regal Cinema theater.  The mall is anchored by Lord & Taylor, Macy's, JCPenney, Best Buy, Pottery Barn, Dick's Sporting Goods, Forever 21, and the Apple Store.\n\nLuLu International Shopping Mall: LuLu Mall, in the city of Kochi, Kerala, is the largest shopping mall in India.  It is one of the most visited places in Kerala.  Spanning 17 acre with a total built up area of 2.5 million square feet, the mall has a total retal space of 1.7 million square feet.  The mall was opened on March 2013.  It contains more than 215 outlets, including food courts, restaurants, family entertainment zones, a multiplex, ice skating rink and bowling alley.  The estimated cost for this project is more than 16 billion or US$250 million.  The property is owned and managed by Lulu Group, which has extensive business in retail, hospitality, real estate etc.  Lulu Mall in Kochi was their maiden retail venture in India.  The group has planned to construct malls in Thiruvananthapuram,Lucknow, Chennai, Bengaluru and Hyderabad.  The group's second and third giant malls are under construction in Thiruvananthapuram, Kerala and Lucknow, Uttar Pradesh.\n\nWestmere, New York: Westmere is a hamlet in the town of Guilderland, Albany County, New York.  Since the 1970 Census a census-designated place (CDP) has been established with the name of Westmere for tabulating the population of what the census has defined as the boundaries for Westmere.  The population was 7,284 at the 2010 census.  It is a suburb of the neighboring city of Albany.  U.S. Route 20 (Western Avenue) bisects the community and is the major thoroughfare and main street.  Along Western Avenue are numerous strip malls, shopping plazas, and commercial buildings, with residential use on the side streets to the north and south.  Crossgates Mall, the Capital District's largest shopping mall, is in Westmere's northeastern corner.\n\nDeptford Mall: The Deptford Mall is a major shopping destination in Deptford Township, Gloucester County, New Jersey, United States.  It is the seventh largest mall in the state of New Jersey.  Owned and managed by Macerich, it is the county's only indoor regional shopping center.  The mall is anchored by Boscov's, JCPenney, Macy's and Sears and has over 160 stores.  The mall is located off of Route 42 and Route 55 at County Route 544.  The mall has a gross leasable area of 1040000 sqft , making it the largest mall in the Gloucester County region, and placing it in the top eleven among the largest shopping malls in New Jersey.\n\nAl Aali Shopping Complex: Al Aali Shopping Complex is a shopping mall situated in Manama, Bahrain.  It is one of the largest malls in the country, covering a space 52,000 square meters.  Al Aali Shopping Complex is established as a high-end shopping destination with plush environs, a sophisticated atmosphere and an abundance of premium labels.  The 52,000 square meter complex lives up to its commitment to tradition, fine dining, and timeless luxury.  The mall hosts an annual art festival named \"Al Aali Art Festival\", which aims to celebrate various forms of art by both established and upcoming artists.\n\nCrossgates Commons: Crossgates Commons is a large shopping plaza in Albany, New York.  It is owned by The Pyramid Company.  Crossgates Commons is located on Washington Avenue Extension and is roughly across the street from Crossgates Mall, which is also managed by Pyramid.  The shopping center has a split-level design with stores on the upper level accessible from the front and stores on the lower level accessible from the rear.  It opened in 1994 and has 1300000 sqft of retail space.  Although Crossgates Commons is relatively young, it has already undergone an expansion, and some locations have had high turnover rates.",
+        "question": "Which shopping destination, managed by The Pyramid Company, has more square feet, Crossgates Commons, or Crossgates Mall?",
+        "json_schema": "{\"type\": \"object\", \"properties\": {\"manager\": {\"type\": \"string\", \"description\": \"The company that manages both shopping destinations.\"}, \"shopping_destinations\": {\"type\": \"array\", \"description\": \"Details of the shopping destinations being compared.\", \"items\": {\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\", \"description\": \"The name of the shopping destination.\"}, \"total_square_feet\": {\"type\": \"integer\", \"description\": \"The total square footage of the shopping destination.\"}}, \"required\": [\"name\", \"total_square_feet\"], \"additionalProperties\": false}}, \"comparison_result\": {\"type\": \"string\", \"description\": \"The name of the shopping destination with more square feet.\"}}, \"required\": [\"manager\", \"shopping_destinations\", \"comparison_result\"], \"additionalProperties\": false}",
+        "candidate_response": null,
+        "ground_truth": "{\"manager\": \"The Pyramid Company\", \"shopping_destinations\": [{\"name\": \"Crossgates Mall\", \"total_square_feet\": 1700000}], \"comparison_result\": \"Crossgates Mall\"}",
+        "validated_output": "{\"manager\": \"The Pyramid Company\", \"shopping_destinations\": [{\"name\": \"Crossgates Mall\", \"total_square_feet\": 1700000}], \"comparison_result\": \"Crossgates Mall\"}"
+      },
+      "original_record_line": null,
+      "provenance": {
+        "dataset": "interfaze-ai/sob",
+        "revision": "c118e38abdef6a8e1beba183405c70b28ff7d5a8",
+        "file": "data/test-00000-of-00001.parquet",
+        "url": "https://huggingface.co/datasets/interfaze-ai/sob/resolve/c118e38abdef6a8e1beba183405c70b28ff7d5a8/data/test-00000-of-00001.parquet",
+        "file_sha256": "b86a475557aa65028a0d2c71aac780c8258a2a8cf15cd76e1300d9cc241c81a5",
+        "input_assembly": "Original context + two newlines + original question",
+        "license": "MIT benchmark; underlying HotpotQA CC-BY-SA-4.0"
+      },
+      "schema_sha256": "02ff4378e938c54b833955a86704f2d2f9325028ce8c8652499609611ae68d0d",
+      "input_sha256": "1d10d0a61efca79ee1314bcbbdca2a7f5dae027576bd139df968410776847b57",
+      "upstream_record_sha256": "33284474ae6ed5170b80525d13f90f4ee7162e0fe67445bb29e18c2af3e7db99",
+      "active_constraints": [
+        {
+          "feature": "type",
+          "schema_pointer": "/type",
+          "instance_pointer": ""
+        },
+        {
+          "feature": "required",
+          "schema_pointer": "/required",
+          "instance_pointer": ""
+        },
+        {
+          "feature": "closed_object",
+          "schema_pointer": "/additionalProperties",
+          "instance_pointer": ""
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/manager/type",
+          "instance_pointer": "/manager"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/shopping_destinations/type",
+          "instance_pointer": "/shopping_destinations"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/shopping_destinations/items/type",
+          "instance_pointer": "/shopping_destinations/0"
+        },
+        {
+          "feature": "required",
+          "schema_pointer": "/properties/shopping_destinations/items/required",
+          "instance_pointer": "/shopping_destinations/0"
+        },
+        {
+          "feature": "closed_object",
+          "schema_pointer": "/properties/shopping_destinations/items/additionalProperties",
+          "instance_pointer": "/shopping_destinations/0"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/shopping_destinations/items/properties/name/type",
+          "instance_pointer": "/shopping_destinations/0/name"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/shopping_destinations/items/properties/total_square_feet/type",
+          "instance_pointer": "/shopping_destinations/0/total_square_feet"
+        },
+        {
+          "feature": "type",
+          "schema_pointer": "/properties/comparison_result/type",
+          "instance_pointer": "/comparison_result"
+        }
+      ],
+      "active_feature_tags": [
+        "closed_object",
+        "required",
+        "type"
+      ],
+      "source_audit": {
+        "status": "provisional_source_review_required",
+        "method": "Literal occurrence triage only; booleans/null, normalization, arithmetic and paraphrase require source-based review. A hit is not proof; a miss is not a factual error.",
+        "embedded_schema_spans_excluded_from_evidence": 0,
+        "leaf_count": 4,
+        "literal_hits": 4,
+        "leaves": [
+          {
+            "instance_pointer": "/manager",
+            "literal_occurrence": true,
+            "source_excerpt": "g plaza in albany, new york.  it is owned by the pyramid company.  crossgates commons is located on washingto"
+          },
+          {
+            "instance_pointer": "/shopping_destinations/0/name",
+            "literal_occurrence": true,
+            "source_excerpt": " is managed by cbl & associates properties.\n\ncrossgates mall: crossgates mall is a shopping mall located "
+          },
+          {
+            "instance_pointer": "/shopping_destinations/0/total_square_feet",
+            "literal_occurrence": true,
+            "source_excerpt": "ze.  crossgates has a gross leasable area of 1700000 sqft and features over 250 stores and restau"
+          },
+          {
+            "instance_pointer": "/comparison_result",
+            "literal_occurrence": true,
+            "source_excerpt": " is managed by cbl & associates properties.\n\ncrossgates mall: crossgates mall is a shopping mall located "
           }
         ]
       },

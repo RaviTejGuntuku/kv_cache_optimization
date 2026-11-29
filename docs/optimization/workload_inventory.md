@@ -226,3 +226,12 @@ mdonigian candidates.22 reviewed tasks compile;2 still reject.36 source rubrics
 remain. Missing/unknown source facts, equivalent timestamps, number normalization
 and free-text summaries now have explicit semantic rules independent of schema
 validity. No original task or reference was modified.
+
+Source-review batch4:29 reviewed/336 leaf facts. Replaced source-ambiguous Benchson
+o33426 with original o39256, and SOB000bbd8 with original SOB002ce826. The latter
+avoids inventing an unstated run-end-year clipping convention. Current suite stays
+60; original and replacement provenance retained, no original60 changes. Both
+replacement schemas compile on the same hashed snapshot: still53/60 overall.
+27 source-reviewed cases compile,2 reject;31 source rubrics remain. All4 current
+SOB controls reviewed, including allowance for additional correct source facts
+beyond the stored reference. Full-feature and full-readiness claims remain unwarranted.

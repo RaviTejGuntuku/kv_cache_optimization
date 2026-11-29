@@ -44,9 +44,9 @@ assertions. Thus it does not certify a format-assertion implementation profile.
 
 ## Coverage achieved and not achieved
 
-Reference-path presence: patterns24, patternProperties7, static local refs20,
-conditionals2, uniqueness3, numeric multiples4, anyOf10, oneOf12, allOf2, array
-bounds24(min)/9(max), object bounds2(min)/1(max). Counts overlap.
+Reference-path presence: patterns23, patternProperties8, static local refs19,
+conditionals2, uniqueness3, numeric multiples4, anyOf9, oneOf11, allOf2, array
+bounds24(min)/9(max), object bounds1(min)/1(max). Counts overlap.
 
 These are instantiated constraints, **not independent mutation tests or successful
 compiler executions**. Some alternatives may violate our supported composition
@@ -108,3 +108,8 @@ These are checked acquisition gaps, not a theorem that no suitable tasks exist.
 Search queries for extraction + dependentRequired/minContains did not expose a
 qualifying primary-source task. Continue sourcing or obtain explicit permission for
 separately labeled adaptations; do not silently extend upstream schemas.
+
+Source audit update:29 tasks/336 leaf facts have reviewed rubrics. Two source-defective
+candidates were replaced with unchanged upstream tasks, preserving60 and recording
+provenance in source_replacements.json. See READINESS.md;31 rubrics remain, and the
+whole suite is still provisional. Current compiler acceptance remains53/60.

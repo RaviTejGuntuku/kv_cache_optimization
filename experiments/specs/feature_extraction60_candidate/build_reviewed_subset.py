@@ -76,6 +76,10 @@ for key,claims in EVIDENCE.items():
    comparison='source_faithful_summary';notes=['Do not exact-match prose. Source:2021 minor mold, likely reduced vigor, follow-up3–5years, conditional regeneration below60%. Do not reverse conditions or invent measurements. Report omitted source details separately from wrong asserted facts.']
   if key=='eval-063' and pointer=='/inspected_last_months':notes=['Normalize twelve months to integer12.']
   if key=='eval-058' and pointer.endswith('/file_size_bytes'):notes=['Thousands separators in source are presentation only.']
+  if key=='002ce8263af89c11341713efcfe20dccb3b7cf42b237b6f9d4fd1921f61ad88d' and pointer=='/comparison_result':
+   notes=['Combine Mall1700000 sqft with Commons1300000 sqft:1700000>1300000. Winner is CrossgatesMall. Source quotation here supplies the comparison operand; the other is quoted under shopping_destinations.']
+  if task['suite']=='sob_text' and pointer.endswith(('/profession','/event_type')):
+   comparison='meaning_preserving_text';notes.append('Accept faithful paraphrases of source profession/event, not only the literal reference wording.')
   if pointer.endswith(('/timestamp','/qso_datetime','/session_date')):
    comparison='same_timestamp_instant';notes.append('Permit equivalent timezone/zero-second notation; do not invent an absent timezone.')
   if key=='o44298' and pointer=='/volume':notes=['75 percent normalizes to0.75; schema default1 is not source evidence.']
@@ -95,6 +99,7 @@ for key,claims in EVIDENCE.items():
   'array_matching':{'sensory_panel':'by panel_code','fruiting_body_clusters':'by cluster_id','gps_trace':'by timestamp; chronological sequence is meaningful','viability_test_dates':'unordered set of supplied dates','inspection_dates':'unordered dates','hive_array':'by hive_id','attachments':'by filename; tags unordered','flight_sessions':'by session_date','attachments_serials':'unordered serials','germination_rates':'by year_tested','materials_list':'by material_code'},
   'explicit_unknown_source_fields':{'eval-192':['/hive_array/2/varroa_load_ppm'],'eval-098':['/flight_sessions/1/altitude_m'],'eval-120':['/materials_list/1/supplier_batch/expiry_month'],'eval-285':['/hardness_mgL','/alkalinity_mgL']}.get(key,[]),
   'unknown_field_rule':'Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.',
+  'allowed_additional_source_facts':({'shopping_destinations':{'name':'Crossgates Commons','total_square_feet':1300000},'array_rule':'Match destinations by name; including both source destinations is semantically correct, not an extra-item failure against the one-item reference.'} if key=='002ce8263af89c11341713efcfe20dccb3b7cf42b237b6f9d4fd1921f61ad88d' else {}),
   'unsupported_claims':'New asserted facts outside rubric require source review; never automatically count them as correct.',
   'missing_evidence_policy':'For285 hardness/alkalinity were not measured: do not invent numbers. Do not use reference/schema defaults as source facts.' if key=='eval-285' else 'Do not invent source facts.'})
 # Mutations are diagnostics ONLY, never new extraction tasks or schema rewrites.

@@ -8,9 +8,9 @@
 | Independent original-schema reference validation |60/60| Exact decimal multiples; format annotations are not asserted |
 | Production-profile compiler accepted |53/60| Compilation only; not tokenizer linking or end-to-end generation |
 | Compiler rejected |7/60| All retained and reported below, no task replacement to conceal rejects |
-| Reviewed per-field source rubrics |24/60|291 leaf facts;22 compile,2 have separately recorded compiler rejections |
+| Reviewed per-field source rubrics |29/60|336 leaf facts;27 compile,2 have separately recorded compiler rejections |
 | Original-schema separating mutation checks |20|11 schema-invalid +9 schema-valid but factually wrong instances |
-| Full60 ready/frozen |No|36 source rubrics remain; production preparation/linking also remains |
+| Full60 ready/frozen |No|31 source rubrics remain; production preparation/linking also remains |
 
 ## Fixed compiler evidence
 
@@ -90,8 +90,7 @@ baseline emitted these documents. No upstream schema/input/reference was changed
 
 ## Remaining blockers, precisely
 
-1.36 per-field source rubrics are unreviewed. Keep o33426 explicitly flagged for
-  underdetermined module flags; do not treat its reference as source evidence.
+1.31 per-field source rubrics are unreviewed. Source-defective o33426 and SOB000bbd8 were replaced before freezing; originals are retained for audit.
 2.7 original schemas reject; distinguish deliberate shape exclusions from missing
   constructors before deciding task eligibility. No replacements based on wins.
 3.53 compilation successes still need artifact preparation/tokenizer linking and
@@ -143,3 +142,23 @@ schema allowance. Numeric thousands separators, written twelve, and equivalent
 timestamps are normalized; summary prose is evaluated against the source rather
 than exact reference wording. eval194's germination notes have a source-faithful
 summary rule, including the original regeneration threshold below60%.
+
+## Source review batch4 and two replacements
+
+The provisional suite remains exactly60 unmodified upstream tasks. Source audit
+replaced o33426 with Benchson o39256 (explicit dynamic-key connection strategies),
+and SOB000bbd8 with SOB002ce826 (explicit shopping-area comparison). Neither
+replacement used model outcomes. Removed records and precise source conflicts are
+retained in replaced_source_records.json/source_dispositions.json; original60 is
+unchanged. source_replacements.json records the mapping.
+
+All4 current SOB controls now have reviewed source rubrics. Total29tasks/336leaf
+facts,27 compiler-accepted and2 compiler-rejected;31 rubrics remain. The shopping
+comparison accepts both source destinations if emitted, despite a reference listing
+only the winner. This avoids penalizing additional correct source facts.
+
+Both replacement schemas compiled using the SAME hashed snapshot and policy; the
+current total remains53accepted/7rejected. compiler_acceptance.json retains2
+superseded observations, and the raw archive retains62 outputs. Current summed
+compile time27.985s combines58 original observations plus2 source-replacement
+observations; it is not a newly repeated60-task timing sweep.
