@@ -271,3 +271,22 @@ selecting null; M140 forced INSP- changes token conditioning. Current remote sou
 and results stay immutable; local fixes require CPU regressions then separate run.
 Broader baseline-control audit assigned separately; new60 source-rubric work continues.
 Live website: /optimization-original60; prompts/output/masks and historical controls.
+
+## Boundary repair and controlled prompting — 2026-11-29 23:45 UTC
+
+Native correction48f029b4f + adapter regressions0abf4149d:38/38tests pass.
+Broad frozen-artifact audit752cd3047:52/52saved outputs and51/52references
+reachable, identical to previous cohort (one historical byte-limit mismatch).
+No schema-language reachability regression observed. Current GPU cohort remains
+frozen and live (PID23420 verified at15m18s); M287/T20 both reject as intended.
+Separate boundary-only source4901795966bc60d9a919d157d7822f394d550bab archived
+and uploaded to /tmp, not deployed. Wait for current run to finish before building
+or changing GPU code. Prompt ablation follows separately, per SEMANTIC_PILOT.md;
+default prompt stays unchanged for boundary comparison.
+
+Source review9b16c5d7e accepts M076/M319 exact outputs with explicit agent audit
+provenance; raw automatic scores remain visible. Latest report39completed:
+38schema-valid,1rejection;18semanticpass/20fail/1unavailable. Partial subset only.
+New feature-suite review progressing (27/60); unsupported source-reference claims
+are marked for replacement, not made into invented rubric assumptions.
+Gates remain3/7; semantic improvement still unproven.
