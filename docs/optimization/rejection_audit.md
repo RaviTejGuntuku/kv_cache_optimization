@@ -238,6 +238,43 @@ disk round trip, runtime conformance, alternatives tests and source extraction u
 the PRODUCTION execution settings. This audit establishes mechanisms to investigate;
 it does not claim that all eight are already accepted or predict timings.
 
+## Reproduce the independent oracle checks
+
+The full schemas and base instances are the manifest's `schema` and `reference`
+fields; no schema rewrite was used. The tested instances are exact deep copies of
+those references with only the following property edits. Run from repository root:
+
+```python
+import copy, itertools, json
+from jsonschema import Draft202012Validator
+rows = json.load(open("experiments/specs/targeted_semantic60/tasks.json"))["tasks"]
+tasks = {row["id"]: row for row in rows}
+ids = ["M-eval-293", "M-eval-274", "M-eval-283", "M-eval-253",
+       "M-eval-272", "T20", "M-eval-284", "M-eval-287"]
+for key in ids:
+    assert Draft202012Validator(tasks[key]["schema"]).is_valid(tasks[key]["reference"])
+for hull, present in itertools.product(["good", "worn", "corroded", "fractured"], [False, True]):
+    task = tasks["M-eval-284"]
+    value = copy.deepcopy(task["reference"])
+    value["hull_keel_condition"] = hull
+    if not present: value.pop("corrosion_report")
+    assert Draft202012Validator(task["schema"]).is_valid(value) == (hull != "corroded" or present)
+for biotope, mode, present in itertools.product(["reef", "coldwater"],
+                                               [None, "biological", "mechanical"], [False, True]):
+    task = tasks["M-eval-287"]
+    value = copy.deepcopy(task["reference"])
+    value["biotope"] = biotope
+    if mode is None: value.pop("filtration_mode")
+    else: value["filtration_mode"] = mode
+    if not present: value.pop("biofilter")
+    residual = (not present) if mode is None else (present if mode == "biological" else True)
+    expected = residual and (biotope != "reef" or present)
+    assert Draft202012Validator(task["schema"]).is_valid(value) == expected
+```
+
+Executed with `.venv-structured-gen/bin/python`; all assertions pass. These checks
+verify interpretation of the original schemas, not new compiler acceptance.
+
 ## Schema identity
 
 SHA256 uses canonical sorted compact JSON, matching the task manifest.
