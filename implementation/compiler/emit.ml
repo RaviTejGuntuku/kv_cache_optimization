@@ -143,6 +143,7 @@ and encode_body register share (value : Plan.t) =
                 ("min_bytes", integer array.item.wire_minimum);
                 ("max_bytes", integer array.item.wire_maximum);
                 ("schema_json", `String array.item.schema_json);
+                ("contains_array", `Bool array.item.contains_array);
                 ( "transitions",
                   transitions_json array.item.wire_language.transitions );
                 ( "accepting",

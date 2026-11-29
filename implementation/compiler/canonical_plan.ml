@@ -140,6 +140,17 @@ let rec expression numeric_profile (plan : Plan.t) =
       raise
         (Unsupported "Canonical construction for this item shape is pending")
 
+(* Preserve policy-relevant structure before it becomes opaque DFA states. *)
+let rec contains_array (plan : Plan.t) =
+  match plan.node with
+  | Plan.Array _ | Plan.Tuple _ -> true
+  | Plan.Object record ->
+      List.exists (fun (slot : Plan.slot) -> contains_array slot.plan) record.slots
+  | Plan.Union branches ->
+      Plan.Nonempty.to_list branches
+      |> List.exists (fun (branch : Plan.branch) -> contains_array branch.alternative)
+  | _ -> false
+
 let compile ~numeric_profile ~max_bytes ~schema plan =
   let automaton, minimum = compile_expr (expression numeric_profile plan) in
   let maximum =
@@ -164,5 +175,6 @@ let compile ~numeric_profile ~max_bytes ~schema plan =
     wire_minimum = minimum;
     wire_maximum = maximum;
     shape;
+    contains_array = contains_array plan;
     schema_json = Json.to_string schema;
   }

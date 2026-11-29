@@ -234,6 +234,11 @@ def certify_artifact(artifact, policy=None):
         nonlocal max_exclusions
         node = deepcopy(node)
         op = node.get('op')
+        if op == 'canonical_dfa' and node.get('contains_array', False):
+            if lowering_limits.get('max_items') != limits['max_items']:
+                raise CompletionUncertified(
+                    'Canonical array domain lacks matching compiler-bound count policy; '
+                    'recompile the original schema with the requested policy')
         if op == 'call':
             old = node.get('procedure')
             if type(old) is not int or old < 0:

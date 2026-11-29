@@ -44,6 +44,7 @@ type canonical_domain = {
   wire_minimum : int;
   wire_maximum : int;
   shape : canonical_shape;
+  contains_array : bool;
   schema_json : string;
 }
 
