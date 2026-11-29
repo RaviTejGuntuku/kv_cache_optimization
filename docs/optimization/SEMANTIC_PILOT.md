@@ -1,0 +1,60 @@
+# Ours-only semantic diagnostic pilot
+
+Status: runner and CPU scheduling tests implemented; no GPU execution yet.
+This precedes SGLang migration and fresh baseline runs. The goal is measured
+semantic improvement, not a timing win against historical hardware.
+
+Model: pinned Qwen3-8B revision from implementation/experiment1_gpu.py. Reasoning
+off, mask2, original sampling settings, one generation per task, no retries.
+Initial per-document generation deadline300seconds; compiler preparation has no
+arbitrary timeout. Fresh KV per document, retained throughout JSON continuation.
+Declared default value capacity4096bytes repairs the old256-byte truncation;
+remaining execution defaults are recorded in the manifest.
+
+| Original task | Diagnostic purpose |
+|---|---|
+| B-kb_97_Normalized | Empty dictionaries and root/member fact binding |
+| B-kb_159_Normalized | Map entries and explicit false versus omitted |
+| B-o60293 | Long source string and omission; separate capacity/interface effects |
+| M-eval-052 | Explicit source measurements omitted |
+| M-eval-176 | Field-name echo instead of supplied value |
+| M-eval-219 | Enum alternatives and unique-list semantics |
+| M-eval-262 | Seven source trails mistaken for three mitigation actions |
+| M-eval-267 | Exact numeric spelling without forced perturbation |
+| M-eval-324 | Source-supported list length and omitted measurement |
+| M-eval-140 | Previously successful control |
+| T19 | Previously successful control |
+| M-eval-272 | Newly supported isolated at-least-one presence group |
+
+All12 originate in the frozen old60. Selection follows the completed source audit,
+not new model outcomes. M-eval-287/T20 are expected rejection controls checked on
+CPU, not unsupported targets to force through the model.
+
+Entry point: implementation.optimization_pilot. Default interface json_stream;
+questions is available as a separate implementation ablation if interpretation of
+results requires it. Never overwrite a cohort or silently switch an interface.
+Preflight checks the reference rubrics without loading model weights. GPU use
+requires the explicit session authorization required by AGENTS.md.
+
+Raw measurements: preparation/compile/link detail, setup, generation, validation,
+semantic scoring, CPU/GPU memory, model prefill/decode, forced/sample tokens,
+per-token removed mask mass and blocked argmax, exact token IDs and stop reason.
+The current stream prototype marks frontier tokenizer-table reuse/completion
+certification as unfinished rather than borrowing the legacy certificate claim.
+Cold preparation is measured; cache-performance comparison comes after semantic
+readiness and completed frontier persistence.
+
+Each generation is reserved before starting. An existing reservation without a
+result becomes interrupted; it is never automatically repeated. Preparation errors
+and compiler rejections are separate from generation failures. Baseline inference
+is not run. XGrammar TokenizerInfo is used only to export exact vocabulary bytes.
+
+Compare against saved old-ours and historical baseline correctness on the same
+IDs. Apply source-audited manual judgments only when the new output hash matches
+or after a fresh source-based review. Do not transplant historical labels onto new
+outputs, and do not call historical latency a matched comparison.
+
+Before GPU launch: corrected compiler rules, original-artifact stream reachability,
+exact token/mask handoff, interruption recording, feasible CPU mask cost, and
+explicit declaration/testing of completion behavior must pass. Then request one
+GPU session and run a small subset of these real tasks before extending to all12.

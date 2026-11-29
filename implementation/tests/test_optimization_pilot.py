@@ -1,0 +1,58 @@
+"""Pilot selection and no-retry scheduling without loading a model."""
+import json
+from pathlib import Path
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+from implementation.optimization_pilot import run_tasks, selected_tasks, TASKS, DIAGNOSTIC_IDS
+
+
+class OptimizationPilotTests(unittest.TestCase):
+    def test_diagnostic_selection_is_frozen_and_sourceful(self):
+        tasks=selected_tasks(TASKS,DIAGNOSTIC_IDS)
+        self.assertEqual(len(tasks),12)
+        self.assertTrue(all(t['input']['prompt_or_description'] for t in tasks))
+        self.assertIn('M-eval-140',[t['id'] for t in tasks])
+        self.assertNotIn('M-eval-287',[t['id'] for t in tasks])
+        self.assertNotIn('T20',[t['id'] for t in tasks])
+        with self.assertRaises(ValueError):selected_tasks(TASKS,['T19','T19'])
+
+    def test_existing_result_and_interrupted_reservation_never_generate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'evaluations').mkdir();(root/'started').mkdir()
+            (root/'evaluations'/'done.json').write_text('{"status":"valid_completion"}')
+            (root/'started'/'interrupted.json').write_text('{}')
+            args=SimpleNamespace(output=root)
+            with patch('implementation.optimization_pilot.resident.PreparedSchema.prepare') as prepare:
+                run_tasks(args,[{'id':'done'},{'id':'interrupted'}],None,None,None,None,None,None)
+                prepare.assert_not_called()
+            result=json.loads((root/'evaluations'/'interrupted.json').read_text())
+            self.assertEqual(result['status'],'interrupted')
+            self.assertEqual(result['retries'],0)
+
+    def test_one_ours_generation_with_fresh_reservation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            args=SimpleNamespace(output=Path(tmp),policy={},interface='json_stream',seed=0,generation_seconds=300)
+            task={'id':'test','schema':{'type':'null'}}
+            artifact=SimpleNamespace(timings={},close=lambda:None)
+            def evaluate(*pos,**kw):
+                self.assertEqual(pos[1],'ours')
+                self.assertIsNone(pos[3])  # no baseline engines
+                self.assertEqual(kw['interface'],'json_stream')
+                self.assertTrue((args.output/'started'/'test.json').exists())
+                return dict(status='valid_completion')
+            with patch('implementation.optimization_pilot.resident.PreparedSchema.prepare',return_value=artifact), \
+                 patch('implementation.optimization_pilot.resident.MemoryProbe',return_value=SimpleNamespace(finish=lambda:{})), \
+                 patch('implementation.optimization_pilot.resident.evaluate',side_effect=evaluate) as generate, \
+                 patch('implementation.optimization_pilot.finish_row',side_effect=lambda task,row,prep,condition:row):
+                run_tasks(args,[task],None,None,257,None,None,None)
+                run_tasks(args,[task],None,None,257,None,None,None)
+                self.assertEqual(generate.call_count,1)
+            result=json.loads((args.output/'evaluations'/'test.json').read_text())
+            self.assertFalse(result['reasoning'])
+            self.assertEqual(result['retries'],0)
+
+
+if __name__=='__main__':unittest.main()

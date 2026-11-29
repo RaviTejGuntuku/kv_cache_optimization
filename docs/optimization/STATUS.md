@@ -192,3 +192,17 @@ fresh baseline measurements later, not borrowed scores. Full metrics retained.
   whole-document byte allowance was used instead of local completion byte allowance.
   Fix and separate-cohort rerun in progress; these are implementation errors, not
   intended schema rejections. Raw audit retained.
+
+## Semantic pilot preparation — 2026-11-29
+
+- Added ours-only optimization_pilot entrypoint and SEMANTIC_PILOT.md:12 fixed
+  old60 diagnostic tasks, reasoning off, original model/sampling, mask2, no retries.
+  All12 reference preflight checks pass;3 scheduling tests verify reservations,
+  interruption preservation and zero baseline inference. GPU has not started.
+- Corrected native stream audit after58b409ecc:52/52 prior artifacts accept saved
+  documents;51/52 references reachable. B-o60293 alone hits its historical256-byte
+  local allowance; the new pilot declares4096. Eight prior artifacts are absent.
+  This is CPU reachability evidence, not semantic accuracy or completion proof.
+- Compiler scope fix236e2c273:34 tests pass, including original8 production
+  compilation yielding six accepts and explicit M-eval-287/T20 rejections.
+  Current-code six-case artifact roundtrip verification remains in progress.
