@@ -74,10 +74,11 @@ class NativeStreamFrontierTests(unittest.TestCase):
     call = finite.Pipeline.call
     compile = finite.Pipeline.compile
 
-    def stream(self, schema, wire, chunk=1, budget=4096, rejected=()):
+    def stream(self, schema, wire, chunk=1, budget=4096, rejected=(), artifact_mutator=None):
         import subprocess
         compiled=self.compile(schema,budget)
         self.assertEqual(compiled['status'],'compiled',compiled)
+        if artifact_mutator is not None:artifact_mutator(compiled['artifact'])
         path=self.path/'stream.json';path.write_text(exact_json(compiled['artifact']))
         process=subprocess.Popen([str(finite.RUNTIME),str(path),'--interactive-stream'],
             stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
@@ -250,6 +251,12 @@ class NativeStreamFrontierTests(unittest.TestCase):
             finally:
                 process.stdin.close();process.terminate();process.wait(timeout=5)
                 process.stdout.close();process.stderr.close()
+
+    def test_scalar_preparation_uses_local_not_document_byte_allowance(self):
+        def large_document(artifact):
+            artifact['max_output_bytes']=200000000
+            artifact['plan']['completion_max_bytes']=4
+        self.stream({'type':'string'},'"x"',artifact_mutator=large_document,rejected=('"xxx"',))
 
     def test_ambiguous_union_retains_alternatives(self):
         schema={'anyOf':[{'type':'string','pattern':'^ab$'},

@@ -337,7 +337,7 @@ class StreamFrontier {
             if(kind=="number_dfa" || kind=="string_dfa" || kind=="canonical_dfa" || kind=="string" || kind=="number") {
                 Json spec;
                 if(kind=="string") spec=string_length_dfa(node.at("min_chars").get<size_t>(),
-                    node.at("max_chars").is_null()?SIZE_MAX:node.at("max_chars").get<size_t>(),maximum);
+                    node.at("max_chars").is_null()?SIZE_MAX:node.at("max_chars").get<size_t>(),node.value("completion_max_bytes",maximum));
                 else if(kind=="number") {
                     bool integer=node.at("integer").get<bool>();
                     spec={{"transitions",Json::array()},{"accepting",Json::array()}};
