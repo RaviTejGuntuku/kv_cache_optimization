@@ -5,6 +5,41 @@ Existing reference: ../../experiments/analysis/notes/targeted60_semantic_root_ca
 Frozen baseline: experiments/results/20261129_targeted60_l40s, implementation b335f04f,
 Qwen3-8B, reasoning off, three timing repetitions. No new model result is claimed.
 
+Reproducible evidence index: `semantic_failure_evidence.json`, generated with
+`python -m experiments.analysis.audit_semantic_failures`. It covers all27
+representative failing tasks and all28 distinct outputs for those tasks; each
+entry records raw file/output/schema hashes, original/effective scores, matching
+repetition/cache conditions and exact prompt/decision/mask trace pointers. Among
+all60 tasks only B-kb_95_Normalized has differing output hashes (one interrupted
+record and five matching completed outputs). Hashes and trace pointers verified.
+Automated observations in this index are associations, not causal attribution.
+
+## Intervention order selected by initial evidence
+
+1. Preserve the numerical-spelling and larger-capacity fixes as separate code
+   cohorts; measure whether the affected facts are recovered. Do not call M286
+   fully repaired by numeric equivalence: its invented sweetener mass also needs
+   source-grounded review.
+2. Test continuous JSON-prefix generation against the frozen question interface.
+   Before model evaluation, preserve exact string wire spellings at runtime,
+   eliminate index remapping from the semantic view, and verify deterministic
+   inserted spans enter KV. Retokenizing silently is not append-only continuity.
+3. Test optional-field and dictionary continuation choices explicitly. Some
+   Benchson cases select INCLUDE, then immediately finish an empty object; merely
+   changing the presence question cannot recover those dictionary facts.
+4. Compare source-aware list continuation or whole simple-list holes to an upfront
+   COUNT commitment. A single wrong count currently creates multiple forced errors.
+5. Keep source context constant across these experiments. Test concise nonconflicting
+   question prompts as a control, not an assumed replacement for the prefix design.
+   Do not combine every intervention and then attribute improvement to one of them.
+
+Predictions: spelling/capacity fixes should repair corresponding value failures;
+prefix/object-continuation changes should reduce source-fact omissions; list changes
+should reduce count-amplified hallucinations. Unchanged successful controls and
+schema checks must remain passing. Contradicting results trigger diagnosis, not a
+weaker scorer or replacement workload. Complete the per-task and context audits
+below before resuming implementation.
+
 ## Observed mechanisms and next discriminating checks
 
 | Mechanism | Evidence | Confidence | Required test / response |

@@ -43,6 +43,8 @@ this a development-exposed suite, not an unseen generalization test.
 3. Freeze chosen implementation/config, then run new60 against unconstrained,
    XGrammar and llguidance on the same Qwen3-8B revision and hardware. Verify actual
    XGrammar jump-forward and llguidance forced-token behavior in execution traces.
+   XGrammar jump-forward is ON in the primary comparison (user reconfirmed
+   2026-11-29); it is not an optional-off baseline or an unused API setting.
    Further models are a later extension unless explicitly authorized.
 4. Retain the suite; iterate on diagnosed failures with separate code cohorts.
    Re-run targeted regressions first, full60 after meaningful verified changes.
