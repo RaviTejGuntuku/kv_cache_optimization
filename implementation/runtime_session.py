@@ -4,9 +4,12 @@ from implementation.run_semantic_tasks import RUNTIME, exact_json, parse_final
 
 
 class RuntimeSession:
-    def __init__(self, artifact, executable=RUNTIME, on_ready=None):
+    def __init__(self, artifact, executable=RUNTIME, on_ready=None, *, expose_prefix=False):
+        mode = '--interactive-prefix' if expose_prefix else '--interactive'
+        if on_ready is not None:
+            mode += '-ready'
         self.process = subprocess.Popen(
-            [str(executable), str(artifact), '--interactive-ready' if on_ready else '--interactive'],
+            [str(executable), str(artifact), mode],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
             text=True, encoding='utf-8', bufsize=1)
         if on_ready is not None:

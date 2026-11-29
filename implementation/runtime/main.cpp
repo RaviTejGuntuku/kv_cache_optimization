@@ -449,6 +449,19 @@ struct Executor {
         }
         return a;
     }
+    std::string string_answer(J request) {
+        if(expose_prefix) request["response_codec"]="json_value_text";
+        J response=answer(request);
+        if(!response.is_string()) error("MODEL_OUTPUT_INVALID","Expected a string value");
+        if(!expose_prefix) return response.dump();
+        auto wire=response.get<std::string>();
+        try {
+            if(!J::parse(wire).is_string()) error("MODEL_OUTPUT_INVALID","Expected serialized JSON string");
+        } catch(const J::parse_error&) {
+            error("MODEL_OUTPUT_INVALID","Invalid serialized JSON string");
+        }
+        return wire;
+    }
     size_t choose(const std::string& path,const std::string& kind,const J& options,const J& details=J::object()) {
         if(options.empty()) error("INVARIANT_VIOLATION","No feasible continuation");
         if(options.size()==1) return 0;
@@ -919,9 +932,7 @@ struct Executor {
                 request["domain_max_bytes"]=maximum;
                 request["max_value_bytes"]=std::min(budget,maximum);
             }
-            J value=answer(request);
-            if(!value.is_string()) error("MODEL_OUTPUT_INVALID","Expected regex-constrained string");
-            auto wire=value.dump();
+            auto wire=string_answer(request);
             if(wire.size()>budget || !dfa.accepts(wire)) error("MODEL_OUTPUT_INVALID","String violates compiled regular language");
             return wire;
         }
@@ -929,9 +940,7 @@ struct Executor {
             if(budget<2 || p.at("min_bytes").get<size_t>()>budget) error("INVARIANT_VIOLATION","String cannot fit");
             J schema={{"type","string"},{"minLength",p.at("min_chars")}};
             if(!p.at("max_chars").is_null()) schema["maxLength"]=p.at("max_chars");
-            J value=answer(J{{"path",path},{"kind","VALUE"},{"schema_constraints",schema},{"max_value_bytes",budget}});
-            if(!value.is_string()) error("MODEL_OUTPUT_INVALID","Expected a string value");
-            auto serialized=value.dump();
+            auto serialized=string_answer(J{{"path",path},{"kind","VALUE"},{"schema_constraints",schema},{"max_value_bytes",budget}});
             StringPrefix prefix(p.at("min_chars").get<size_t>(),
                 p.at("max_chars").is_null()?SIZE_MAX:p.at("max_chars").get<size_t>(),budget);
             if(!prefix.consume(serialized) || !prefix.complete())
@@ -1161,7 +1170,9 @@ int main(int argc,char** argv) {
         }
         std::string value=ex.run(a.at("plan"),budget,"");
         if(!interactive && ex.used!=answers.size()) error("MODEL_OUTPUT_INVALID","Unused responses");
-        std::cout<<"{\"status\":\"success\",\"value\":"<<value<<",\"output_bytes\":"<<value.size()<<"}\n";
+        std::cout<<"{\"status\":\"success\",\"value\":"<<value<<",\"output_bytes\":"<<value.size();
+        if(expose_prefix) std::cout<<",\"json_text\":"<<J(value).dump();
+        std::cout<<"}\n";
     } catch(const Stop& s) { std::cout<<s.response.dump()<<'\n'; return s.response.at("status")=="need_input"?2:1;
     } catch(const std::exception& e) { std::cout<<J{{"status","error"},{"code","INVALID_ARTIFACT"},{"message",e.what()}}.dump()<<'\n'; return 1; }
 }
