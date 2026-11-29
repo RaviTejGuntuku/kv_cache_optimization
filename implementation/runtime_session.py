@@ -4,8 +4,8 @@ from implementation.run_semantic_tasks import RUNTIME, exact_json, parse_final
 
 
 class RuntimeSession:
-    def __init__(self, artifact, executable=RUNTIME, on_ready=None, *, expose_prefix=False):
-        mode = '--interactive-prefix' if expose_prefix else '--interactive'
+    def __init__(self, artifact, executable=RUNTIME, on_ready=None, *, expose_prefix=False, stream=False):
+        mode = '--interactive-stream' if stream else '--interactive-prefix' if expose_prefix else '--interactive'
         if on_ready is not None:
             mode += '-ready'
         self.process = subprocess.Popen(
