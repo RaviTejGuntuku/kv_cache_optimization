@@ -8,9 +8,9 @@
 | Independent original-schema reference validation |60/60| Exact decimal multiples; format annotations are not asserted |
 | Production-profile compiler accepted |53/60| Compilation only; not tokenizer linking or end-to-end generation |
 | Compiler rejected |7/60| All retained and reported below, no task replacement to conceal rejects |
-| Reviewed per-field source rubrics |16/60|190 leaf facts;14 compile,2 have separately recorded compiler rejections |
+| Reviewed per-field source rubrics |24/60|291 leaf facts;22 compile,2 have separately recorded compiler rejections |
 | Original-schema separating mutation checks |20|11 schema-invalid +9 schema-valid but factually wrong instances |
-| Full60 ready/frozen |No|44 source rubrics remain; production preparation/linking also remains |
+| Full60 ready/frozen |No|36 source rubrics remain; production preparation/linking also remains |
 
 ## Fixed compiler evidence
 
@@ -90,7 +90,7 @@ baseline emitted these documents. No upstream schema/input/reference was changed
 
 ## Remaining blockers, precisely
 
-1.44 per-field source rubrics are unreviewed. Keep o33426 explicitly flagged for
+1.36 per-field source rubrics are unreviewed. Keep o33426 explicitly flagged for
   underdetermined module flags; do not treat its reference as source evidence.
 2.7 original schemas reject; distinguish deliberate shape exclusions from missing
   constructors before deciding task eligibility. No replacements based on wins.
@@ -129,3 +129,17 @@ Interpretation notes:
   aes-128-ctr; no cipher computation or invented data is needed.
 - API credentials in these upstream synthetic tasks are benchmark values and
   retained unchanged. No external service is contacted.
+
+## Source review batch3
+
+All12 mdonigian tasks now have source rubrics. Eight newly reviewed records
+(eval058/192/460/098/063/194/120/452) bring totals to24tasks/291leaf facts;22
+compile and2 remain compiler-rejected.36 source rubrics remain.
+
+The rubric explicitly handles missing measurements: third-hive mite load, second
+flight altitude, second material expiry, and marine hardness/alkalinity cannot be
+invented. Unknown/null versus omission is assessed semantically independently from
+schema allowance. Numeric thousands separators, written twelve, and equivalent
+timestamps are normalized; summary prose is evaluated against the source rather
+than exact reference wording. eval194's germination notes have a source-faithful
+summary rule, including the original regeneration threshold below60%.

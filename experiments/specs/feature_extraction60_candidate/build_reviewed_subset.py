@@ -72,6 +72,12 @@ for key,claims in EVIDENCE.items():
   if key=='o61781' and pointer=='/boards/0/schedulingTime/timezone':notes=['Source nonbreaking hyphen before5 denotes negative UTC offset, normalized to numeric-5.']
   if key=='o61781' and pointer=='/boards/0/sources/1/columns/source':
    comparison='meaning_preserving_label';notes=['Source says post content; accept post/content labels that represent that field, not a different property.']
+  if key=='eval-194' and pointer=='/viability_testing_notes':
+   comparison='source_faithful_summary';notes=['Do not exact-match prose. Source:2021 minor mold, likely reduced vigor, follow-up3–5years, conditional regeneration below60%. Do not reverse conditions or invent measurements. Report omitted source details separately from wrong asserted facts.']
+  if key=='eval-063' and pointer=='/inspected_last_months':notes=['Normalize twelve months to integer12.']
+  if key=='eval-058' and pointer.endswith('/file_size_bytes'):notes=['Thousands separators in source are presentation only.']
+  if pointer.endswith(('/timestamp','/qso_datetime','/session_date')):
+   comparison='same_timestamp_instant';notes.append('Permit equivalent timezone/zero-second notation; do not invent an absent timezone.')
   if key=='o44298' and pointer=='/volume':notes=['75 percent normalizes to0.75; schema default1 is not source evidence.']
   if key=='eval-342' and pointer=='/heritage_region':notes=['Map Balkan foothills to supplied enum label BalkanFoothills.']
   if key=='eval-291' and pointer=='/rind_treatment':notes=['Map washed-rind to enum washed.']
@@ -86,7 +92,9 @@ for key,claims in EVIDENCE.items():
                  'required_for_request_success':required,'notes':notes})
  reviewed.append({'id':task['id'],'input_sha256':task['input_sha256'],'schema_sha256':task['schema_sha256'],
   'status':'source_rubric_reviewed_v1','fields':fields,
-  'array_matching':{'sensory_panel':'by panel_code','fruiting_body_clusters':'by cluster_id','gps_trace':'by timestamp; chronological sequence is meaningful','viability_test_dates':'unordered set of supplied dates'},
+  'array_matching':{'sensory_panel':'by panel_code','fruiting_body_clusters':'by cluster_id','gps_trace':'by timestamp; chronological sequence is meaningful','viability_test_dates':'unordered set of supplied dates','inspection_dates':'unordered dates','hive_array':'by hive_id','attachments':'by filename; tags unordered','flight_sessions':'by session_date','attachments_serials':'unordered serials','germination_rates':'by year_tested','materials_list':'by material_code'},
+  'explicit_unknown_source_fields':{'eval-192':['/hive_array/2/varroa_load_ppm'],'eval-098':['/flight_sessions/1/altitude_m'],'eval-120':['/materials_list/1/supplier_batch/expiry_month'],'eval-285':['/hardness_mgL','/alkalinity_mgL']}.get(key,[]),
+  'unknown_field_rule':'Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.',
   'unsupported_claims':'New asserted facts outside rubric require source review; never automatically count them as correct.',
   'missing_evidence_policy':'For285 hardness/alkalinity were not measured: do not invent numbers. Do not use reference/schema defaults as source facts.' if key=='eval-285' else 'Do not invent source facts.'})
 # Mutations are diagnostics ONLY, never new extraction tasks or schema rewrites.

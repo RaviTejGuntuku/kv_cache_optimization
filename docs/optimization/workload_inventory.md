@@ -220,3 +220,9 @@ those categories separate.44 source rubrics remain. Active patternProperties val
 constraints and object-cardinality examples now have source evidence. Custom
 `$extends`/`_uniqueItems` and instance strings AT_LEAST_ONE/CAMEL_CASE are explicitly
 not counted as standard reference/uniqueness/matching/key assertions.
+
+Source-review batch3:24/60 tasks,291 per-field evidence rubrics, including all12
+mdonigian candidates.22 reviewed tasks compile;2 still reject.36 source rubrics
+remain. Missing/unknown source facts, equivalent timestamps, number normalization
+and free-text summaries now have explicit semantic rules independent of schema
+validity. No original task or reference was modified.

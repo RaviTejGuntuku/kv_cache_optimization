@@ -45,8 +45,17 @@
         "sensory_panel": "by panel_code",
         "fruiting_body_clusters": "by cluster_id",
         "gps_trace": "by timestamp; chronological sequence is meaningful",
-        "viability_test_dates": "unordered set of supplied dates"
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
       },
+      "explicit_unknown_source_fields": [],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
       "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
       "missing_evidence_policy": "Do not invent source facts."
     },
@@ -111,8 +120,17 @@
         "sensory_panel": "by panel_code",
         "fruiting_body_clusters": "by cluster_id",
         "gps_trace": "by timestamp; chronological sequence is meaningful",
-        "viability_test_dates": "unordered set of supplied dates"
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
       },
+      "explicit_unknown_source_fields": [],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
       "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
       "missing_evidence_policy": "Do not invent source facts."
     },
@@ -215,8 +233,20 @@
         "sensory_panel": "by panel_code",
         "fruiting_body_clusters": "by cluster_id",
         "gps_trace": "by timestamp; chronological sequence is meaningful",
-        "viability_test_dates": "unordered set of supplied dates"
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
       },
+      "explicit_unknown_source_fields": [
+        "/hardness_mgL",
+        "/alkalinity_mgL"
+      ],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
       "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
       "missing_evidence_policy": "For285 hardness/alkalinity were not measured: do not invent numbers. Do not use reference/schema defaults as source facts."
     },
@@ -345,8 +375,17 @@
         "sensory_panel": "by panel_code",
         "fruiting_body_clusters": "by cluster_id",
         "gps_trace": "by timestamp; chronological sequence is meaningful",
-        "viability_test_dates": "unordered set of supplied dates"
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
       },
+      "explicit_unknown_source_fields": [],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
       "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
       "missing_evidence_policy": "Do not invent source facts."
     },
@@ -427,8 +466,17 @@
         "sensory_panel": "by panel_code",
         "fruiting_body_clusters": "by cluster_id",
         "gps_trace": "by timestamp; chronological sequence is meaningful",
-        "viability_test_dates": "unordered set of supplied dates"
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
       },
+      "explicit_unknown_source_fields": [],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
       "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
       "missing_evidence_policy": "Do not invent source facts."
     },
@@ -466,9 +514,11 @@
           "path": "/gps_trace/0/timestamp",
           "expected": "2026-03-10T09:15:00Z",
           "source_quote": "45.1234,-122.9876 at 2026-03-10T09:15:00Z",
-          "comparison": "exact_scalar_value",
+          "comparison": "same_timestamp_instant",
           "required_for_request_success": true,
-          "notes": []
+          "notes": [
+            "Permit equivalent timezone/zero-second notation; do not invent an absent timezone."
+          ]
         },
         {
           "path": "/gps_trace/1/lat",
@@ -490,9 +540,11 @@
           "path": "/gps_trace/1/timestamp",
           "expected": "2026-03-10T09:17:30Z",
           "source_quote": "45.1240,-122.9870 at 2026-03-10T09:17:30Z",
-          "comparison": "exact_scalar_value",
+          "comparison": "same_timestamp_instant",
           "required_for_request_success": true,
-          "notes": []
+          "notes": [
+            "Permit equivalent timezone/zero-second notation; do not invent an absent timezone."
+          ]
         },
         {
           "path": "/gps_trace/2/lat",
@@ -514,9 +566,11 @@
           "path": "/gps_trace/2/timestamp",
           "expected": "2026-03-10T09:20:00Z",
           "source_quote": "45.1245,-122.9865 at 2026-03-10T09:20:00Z",
-          "comparison": "exact_scalar_value",
+          "comparison": "same_timestamp_instant",
           "required_for_request_success": true,
-          "notes": []
+          "notes": [
+            "Permit equivalent timezone/zero-second notation; do not invent an absent timezone."
+          ]
         },
         {
           "path": "/substrate_notes/dominant_wood_species_code",
@@ -639,8 +693,17 @@
         "sensory_panel": "by panel_code",
         "fruiting_body_clusters": "by cluster_id",
         "gps_trace": "by timestamp; chronological sequence is meaningful",
-        "viability_test_dates": "unordered set of supplied dates"
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
       },
+      "explicit_unknown_source_fields": [],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
       "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
       "missing_evidence_policy": "Do not invent source facts."
     },
@@ -687,8 +750,17 @@
         "sensory_panel": "by panel_code",
         "fruiting_body_clusters": "by cluster_id",
         "gps_trace": "by timestamp; chronological sequence is meaningful",
-        "viability_test_dates": "unordered set of supplied dates"
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
       },
+      "explicit_unknown_source_fields": [],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
       "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
       "missing_evidence_policy": "Do not invent source facts."
     },
@@ -735,8 +807,17 @@
         "sensory_panel": "by panel_code",
         "fruiting_body_clusters": "by cluster_id",
         "gps_trace": "by timestamp; chronological sequence is meaningful",
-        "viability_test_dates": "unordered set of supplied dates"
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
       },
+      "explicit_unknown_source_fields": [],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
       "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
       "missing_evidence_policy": "Do not invent source facts."
     },
@@ -777,8 +858,17 @@
         "sensory_panel": "by panel_code",
         "fruiting_body_clusters": "by cluster_id",
         "gps_trace": "by timestamp; chronological sequence is meaningful",
-        "viability_test_dates": "unordered set of supplied dates"
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
       },
+      "explicit_unknown_source_fields": [],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
       "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
       "missing_evidence_policy": "Do not invent source facts."
     },
@@ -897,8 +987,17 @@
         "sensory_panel": "by panel_code",
         "fruiting_body_clusters": "by cluster_id",
         "gps_trace": "by timestamp; chronological sequence is meaningful",
-        "viability_test_dates": "unordered set of supplied dates"
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
       },
+      "explicit_unknown_source_fields": [],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
       "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
       "missing_evidence_policy": "Do not invent source facts."
     },
@@ -1043,8 +1142,17 @@
         "sensory_panel": "by panel_code",
         "fruiting_body_clusters": "by cluster_id",
         "gps_trace": "by timestamp; chronological sequence is meaningful",
-        "viability_test_dates": "unordered set of supplied dates"
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
       },
+      "explicit_unknown_source_fields": [],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
       "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
       "missing_evidence_policy": "Do not invent source facts."
     },
@@ -1115,8 +1223,17 @@
         "sensory_panel": "by panel_code",
         "fruiting_body_clusters": "by cluster_id",
         "gps_trace": "by timestamp; chronological sequence is meaningful",
-        "viability_test_dates": "unordered set of supplied dates"
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
       },
+      "explicit_unknown_source_fields": [],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
       "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
       "missing_evidence_policy": "Do not invent source facts."
     },
@@ -1155,8 +1272,17 @@
         "sensory_panel": "by panel_code",
         "fruiting_body_clusters": "by cluster_id",
         "gps_trace": "by timestamp; chronological sequence is meaningful",
-        "viability_test_dates": "unordered set of supplied dates"
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
       },
+      "explicit_unknown_source_fields": [],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
       "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
       "missing_evidence_policy": "Do not invent source facts."
     },
@@ -1363,8 +1489,17 @@
         "sensory_panel": "by panel_code",
         "fruiting_body_clusters": "by cluster_id",
         "gps_trace": "by timestamp; chronological sequence is meaningful",
-        "viability_test_dates": "unordered set of supplied dates"
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
       },
+      "explicit_unknown_source_fields": [],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
       "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
       "missing_evidence_policy": "Do not invent source facts."
     },
@@ -1555,8 +1690,17 @@
         "sensory_panel": "by panel_code",
         "fruiting_body_clusters": "by cluster_id",
         "gps_trace": "by timestamp; chronological sequence is meaningful",
-        "viability_test_dates": "unordered set of supplied dates"
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
       },
+      "explicit_unknown_source_fields": [],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
       "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
       "missing_evidence_policy": "Do not invent source facts."
     },
@@ -1793,8 +1937,1045 @@
         "sensory_panel": "by panel_code",
         "fruiting_body_clusters": "by cluster_id",
         "gps_trace": "by timestamp; chronological sequence is meaningful",
-        "viability_test_dates": "unordered set of supplied dates"
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
       },
+      "explicit_unknown_source_fields": [],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "Do not invent source facts."
+    },
+    {
+      "id": "mdonigian-eval-058",
+      "input_sha256": "4c7e51fb5303e82b32696fbb16cff0ea8e5ceec71605d86464791384fccb0b89",
+      "schema_sha256": "4ca95ef5fb3c3d7ea4dbbbc7e5930a35dd361b235e222ce6293e4f724a85ec87",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/log_id",
+          "expected": "LOG-042857",
+          "source_quote": "Log entry LOG-042857",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/operator_callsign",
+          "expected": "VE3/AB1",
+          "source_quote": "operator VE3/AB1",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/frequency_khz",
+          "expected": 14062.5,
+          "source_quote": "14062.5 kHz",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/mode",
+          "expected": "FT8",
+          "source_quote": "FT8 contact",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/signal_report_rx",
+          "expected": "59",
+          "source_quote": "reported receiving 59",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/signal_report_tx",
+          "expected": "57",
+          "source_quote": "I sent 57",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/qso_datetime",
+          "expected": "2026-03-10T19:23:00Z",
+          "source_quote": "2026-03-10T19:23:00Z",
+          "comparison": "same_timestamp_instant",
+          "required_for_request_success": true,
+          "notes": [
+            "Permit equivalent timezone/zero-second notation; do not invent an absent timezone."
+          ]
+        },
+        {
+          "path": "/grid_locator",
+          "expected": "FN20AB",
+          "source_quote": "Maidenhead grid locator was FN20AB",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/attachments/0/filename",
+          "expected": "recording.wav",
+          "source_quote": "recording.wav (1,048,576 bytes) with SHA-256 checksum 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef tagged audio and log",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/attachments/0/file_size_bytes",
+          "expected": 1048576,
+          "source_quote": "recording.wav (1,048,576 bytes) with SHA-256 checksum 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef tagged audio and log",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": [
+            "Thousands separators in source are presentation only."
+          ]
+        },
+        {
+          "path": "/attachments/0/checksum_sha256",
+          "expected": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "source_quote": "recording.wav (1,048,576 bytes) with SHA-256 checksum 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef tagged audio and log",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/attachments/0/tags/0",
+          "expected": "audio",
+          "source_quote": "recording.wav (1,048,576 bytes) with SHA-256 checksum 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef tagged audio and log",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/attachments/0/tags/1",
+          "expected": "log",
+          "source_quote": "recording.wav (1,048,576 bytes) with SHA-256 checksum 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef tagged audio and log",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/attachments/1/filename",
+          "expected": "screenshot.png",
+          "source_quote": "screenshot.png (24,576 bytes) with SHA-256 checksum fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210 tagged image and log",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/attachments/1/file_size_bytes",
+          "expected": 24576,
+          "source_quote": "screenshot.png (24,576 bytes) with SHA-256 checksum fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210 tagged image and log",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": [
+            "Thousands separators in source are presentation only."
+          ]
+        },
+        {
+          "path": "/attachments/1/checksum_sha256",
+          "expected": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210",
+          "source_quote": "screenshot.png (24,576 bytes) with SHA-256 checksum fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210 tagged image and log",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/attachments/1/tags/0",
+          "expected": "image",
+          "source_quote": "screenshot.png (24,576 bytes) with SHA-256 checksum fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210 tagged image and log",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/attachments/1/tags/1",
+          "expected": "log",
+          "source_quote": "screenshot.png (24,576 bytes) with SHA-256 checksum fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210 tagged image and log",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/confirmed",
+          "expected": true,
+          "source_quote": "later confirmed after review of the recording",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
+      },
+      "explicit_unknown_source_fields": [],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "Do not invent source facts."
+    },
+    {
+      "id": "mdonigian-eval-192",
+      "input_sha256": "85fa503c15ba022aa5ef31169ee4c39e37fdfacbbe60d92ee78ad3ea21132dc2",
+      "schema_sha256": "72a124453ac096ee930e20d25562d25f58a20fe46b9dd64b1cdc66f414454aa2",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/apiary_code",
+          "expected": "AB-12",
+          "source_quote": "Apiary AB-12",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/inspection_dates/0",
+          "expected": "2025-05-10",
+          "source_quote": "2025-05-10, 2025-06-14, and 2025-07-20",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/inspection_dates/1",
+          "expected": "2025-06-14",
+          "source_quote": "2025-05-10, 2025-06-14, and 2025-07-20",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/inspection_dates/2",
+          "expected": "2025-07-20",
+          "source_quote": "2025-05-10, 2025-06-14, and 2025-07-20",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/hive_array/0/hive_id",
+          "expected": "H-101",
+          "source_quote": "Hive H-101 has a white-marked queen, about 8 brood frames and a Varroa load of approximately 1.5 ppm",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/hive_array/0/queen_mark_color",
+          "expected": "white",
+          "source_quote": "Hive H-101 has a white-marked queen, about 8 brood frames and a Varroa load of approximately 1.5 ppm",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/hive_array/0/brood_frame_count",
+          "expected": 8,
+          "source_quote": "Hive H-101 has a white-marked queen, about 8 brood frames and a Varroa load of approximately 1.5 ppm",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/hive_array/0/varroa_load_ppm",
+          "expected": 1.5,
+          "source_quote": "Hive H-101 has a white-marked queen, about 8 brood frames and a Varroa load of approximately 1.5 ppm",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/hive_array/1/hive_id",
+          "expected": "H-102",
+          "source_quote": "Hive H-102 is marked yellow, with 6 brood frames and negligible mite levels (~0.0 ppm)",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/hive_array/1/queen_mark_color",
+          "expected": "yellow",
+          "source_quote": "Hive H-102 is marked yellow, with 6 brood frames and negligible mite levels (~0.0 ppm)",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/hive_array/1/brood_frame_count",
+          "expected": 6,
+          "source_quote": "Hive H-102 is marked yellow, with 6 brood frames and negligible mite levels (~0.0 ppm)",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/hive_array/1/varroa_load_ppm",
+          "expected": 0.0,
+          "source_quote": "Hive H-102 is marked yellow, with 6 brood frames and negligible mite levels (~0.0 ppm)",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/hive_array/2/hive_id",
+          "expected": "H-103",
+          "source_quote": "Hive H-103 carries a red-marked queen and is strong with 10 brood frames; no Varroa measurement was taken for that colony",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/hive_array/2/queen_mark_color",
+          "expected": "red",
+          "source_quote": "Hive H-103 carries a red-marked queen and is strong with 10 brood frames; no Varroa measurement was taken for that colony",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/hive_array/2/brood_frame_count",
+          "expected": 10,
+          "source_quote": "Hive H-103 carries a red-marked queen and is strong with 10 brood frames; no Varroa measurement was taken for that colony",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/recommended_next_inspection_days",
+          "expected": 21,
+          "source_quote": "recommended next inspection is in 21 days",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
+      },
+      "explicit_unknown_source_fields": [
+        "/hive_array/2/varroa_load_ppm"
+      ],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "Do not invent source facts."
+    },
+    {
+      "id": "mdonigian-eval-460",
+      "input_sha256": "7a6f8d2a3d872967aa1b7be89388bef9c2aa86a1a6e44012f555ccff413ca537",
+      "schema_sha256": "fbeb397b29becd3670797847d61b5fe72d0f81d5dd752d56e75f2f9abb481b71",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/serial_index",
+          "expected": "TY-482901",
+          "source_quote": "marked TY-482901",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/platen_diameter_mm",
+          "expected": 240.0,
+          "source_quote": "platen diameter measures 240.0 millimeters",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/key_lever_profile",
+          "expected": "Offset-45",
+          "source_quote": "key lever profile is Offset-45",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/restoration_type",
+          "expected": "re-riveting",
+          "source_quote": "job will be a re-riveting restoration",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/patina_score",
+          "expected": 3.7,
+          "source_quote": "rated 3.7",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/required/0",
+          "expected": "lubricant",
+          "source_quote": "bring lubricant, brass shims and an oxide removal kit",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/required/1",
+          "expected": "brass shims",
+          "source_quote": "bring lubricant, brass shims and an oxide removal kit",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/required/2",
+          "expected": "oxide removal kit",
+          "source_quote": "bring lubricant, brass shims and an oxide removal kit",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/riveting/pin_gauge_mm",
+          "expected": 1.25,
+          "source_quote": "pin gauge required is 1.25 mm",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/riveting/counter_die_id",
+          "expected": "CF09-DIE",
+          "source_quote": "counter die is stamped CF09-DIE",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
+      },
+      "explicit_unknown_source_fields": [],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "Do not invent source facts."
+    },
+    {
+      "id": "mdonigian-eval-098",
+      "input_sha256": "c26d9258b79d419ef881ff5940631bc0bc94823a4d81ccd75d0afb95287147ca",
+      "schema_sha256": "5e707a173c7bce864eedb6f789c1a83a872e78e72b0413bc2c6f9d7518240a80",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/accipitridae_id",
+          "expected": "RX_12A",
+          "source_quote": "accipitridae identifier RX_12A",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/callsign_prefix",
+          "expected": "HAWK-01",
+          "source_quote": "callsign prefix HAWK-01",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/molt_cycle/molt_start_iso",
+          "expected": "2024-08-15",
+          "source_quote": "molt cycle began on 2024-08-15 with primary loss count of 5; juvenile plumage extent estimated at 37.5 percent",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/molt_cycle/primary_loss_count",
+          "expected": 5,
+          "source_quote": "molt cycle began on 2024-08-15 with primary loss count of 5; juvenile plumage extent estimated at 37.5 percent",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/molt_cycle/juvenile_plumage_extent_percent",
+          "expected": 37.5,
+          "source_quote": "molt cycle began on 2024-08-15 with primary loss count of 5; juvenile plumage extent estimated at 37.5 percent",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/flight_sessions/0/session_date",
+          "expected": "2025-06-12T09:15:00Z",
+          "source_quote": "On 2025-06-12 at 09:15Z it flew for 25 minutes at approximately 120.5 meters altitude",
+          "comparison": "same_timestamp_instant",
+          "required_for_request_success": true,
+          "notes": [
+            "Permit equivalent timezone/zero-second notation; do not invent an absent timezone."
+          ]
+        },
+        {
+          "path": "/flight_sessions/0/altitude_m",
+          "expected": 120.5,
+          "source_quote": "On 2025-06-12 at 09:15Z it flew for 25 minutes at approximately 120.5 meters altitude",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/flight_sessions/0/duration_min",
+          "expected": 25,
+          "source_quote": "On 2025-06-12 at 09:15Z it flew for 25 minutes at approximately 120.5 meters altitude",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/flight_sessions/1/session_date",
+          "expected": "2025-06-18T16:45:00-04:00",
+          "source_quote": "2025-06-18T16:45:00-04:00 lasted 40 minutes (altitude not recorded)",
+          "comparison": "same_timestamp_instant",
+          "required_for_request_success": true,
+          "notes": [
+            "Permit equivalent timezone/zero-second notation; do not invent an absent timezone."
+          ]
+        },
+        {
+          "path": "/flight_sessions/1/duration_min",
+          "expected": 40,
+          "source_quote": "2025-06-18T16:45:00-04:00 lasted 40 minutes (altitude not recorded)",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/banding_code",
+          "expected": "B-type",
+          "source_quote": "B-type banding equipment",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
+      },
+      "explicit_unknown_source_fields": [
+        "/flight_sessions/1/altitude_m"
+      ],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "Do not invent source facts."
+    },
+    {
+      "id": "mdonigian-eval-063",
+      "input_sha256": "cb035bf95d9940f7354b3897b108e87126c06e34a1112e9ae59015f62f92de71",
+      "schema_sha256": "9ec5a9c73d440cb7de44a4a7d4ee7a2a159baf60eac8d3306b35ff9427fbfae1",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/callsign_prefix",
+          "expected": "VR-AX",
+          "source_quote": "callsign VR-AX",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/antenna_gain_dbi",
+          "expected": 6.5,
+          "source_quote": "6.5 dBi of gain",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/mast_height_m",
+          "expected": 45.2,
+          "source_quote": "45.2 meter mast",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/frequency_primary_mhz",
+          "expected": 145.0,
+          "source_quote": "145.0 MHz",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/SWR_nominal",
+          "expected": 1.5,
+          "source_quote": "nominal SWR of 1.5",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/installation_year",
+          "expected": 1978,
+          "source_quote": "installed in 1978",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/feedline_type_code",
+          "expected": "LMR400",
+          "source_quote": "feedline used is LMR400",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/inspected_last_months",
+          "expected": 12,
+          "source_quote": "inspected twelve months ago",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": [
+            "Normalize twelve months to integer12."
+          ]
+        },
+        {
+          "path": "/attachments_serials/0",
+          "expected": "AS-01234",
+          "source_quote": "serials AS-01234 and AS-54321",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/attachments_serials/1",
+          "expected": "AS-54321",
+          "source_quote": "serials AS-01234 and AS-54321",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
+      },
+      "explicit_unknown_source_fields": [],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "Do not invent source facts."
+    },
+    {
+      "id": "mdonigian-eval-194",
+      "input_sha256": "820e55625682c04aa14b678acf352e72781cab1c546f0fafbca8b1c1f49d963e",
+      "schema_sha256": "6c7cd9ff2151ba3b43869848ba6a600a2e582ea0cf429b88eef12b2b5bb6faa2",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/accession_code",
+          "expected": "PRA-04567",
+          "source_quote": "PRA-04567",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/seed_bank_region",
+          "expected": "prairie_heirlooms",
+          "source_quote": "prairie_heirlooms collection",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/storage_conditions",
+          "expected": "sealed_refrigerated",
+          "source_quote": "sealed_refrigerated conditions",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/germination_rates/0/year_tested",
+          "expected": 2018,
+          "source_quote": "in 2018 a germination test of a 50-seed sample returned 78% germination",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/germination_rates/0/rate_percent",
+          "expected": 78,
+          "source_quote": "in 2018 a germination test of a 50-seed sample returned 78% germination",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/germination_rates/0/sample_count",
+          "expected": 50,
+          "source_quote": "in 2018 a germination test of a 50-seed sample returned 78% germination",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/germination_rates/1/year_tested",
+          "expected": 2021,
+          "source_quote": "in 2021 a 40-seed batch returned 64.5%",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/germination_rates/1/rate_percent",
+          "expected": 64.5,
+          "source_quote": "in 2021 a 40-seed batch returned 64.5%",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/germination_rates/1/sample_count",
+          "expected": 40,
+          "source_quote": "in 2021 a 40-seed batch returned 64.5%",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/germination_rates/2/year_tested",
+          "expected": 2024,
+          "source_quote": "in 2024 of 30 seeds returned 72% germination",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/germination_rates/2/rate_percent",
+          "expected": 72,
+          "source_quote": "in 2024 of 30 seeds returned 72% germination",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/germination_rates/2/sample_count",
+          "expected": 30,
+          "source_quote": "in 2024 of 30 seeds returned 72% germination",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/viability_testing_notes",
+          "expected": "Seeds showed variable vigor; 2021 test noted minor mold on the sample before testing which likely reduced germination; recommended follow-up testing in 3-5 years and possible small-scale regeneration if rates decline.",
+          "source_quote": "Technicians recorded that the 2021 batch showed minor mold on the sample before testing which likely reduced vigor. Recommended follow-up testing in 3–5 years and a small-scale regeneration if rates fall below 60%.",
+          "comparison": "source_faithful_summary",
+          "required_for_request_success": true,
+          "notes": [
+            "Do not exact-match prose. Source:2021 minor mold, likely reduced vigor, follow-up3–5years, conditional regeneration below60%. Do not reverse conditions or invent measurements. Report omitted source details separately from wrong asserted facts."
+          ]
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
+      },
+      "explicit_unknown_source_fields": [],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "Do not invent source facts."
+    },
+    {
+      "id": "mdonigian-eval-120",
+      "input_sha256": "9ccd49bb7aff23b1e4f07959db86401a1e35696f2d5687daf9898d4c2982b6e5",
+      "schema_sha256": "dc8dcb374dadf0719ebd1dbb8626e29b2e37289b2a907a75a58983b52cd8cb4f",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/pattern_code",
+          "expected": "FT-BX7L2",
+          "source_quote": "code FT-BX7L2",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/fly_emerger_stage",
+          "expected": "emergent",
+          "source_quote": "fly_emerger_stage is emergent",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/hook_model_code",
+          "expected": "HM-107B",
+          "source_quote": "competition hook HM-107B",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/materials_list/0/material_code",
+          "expected": "MAT-HD34",
+          "source_quote": "dark body dubbing MAT-HD34 weighing 12.5 mg from supplier batch BATCH-000321 (expiry_month 2026-07)",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/materials_list/0/quantity_mg",
+          "expected": 12.5,
+          "source_quote": "dark body dubbing MAT-HD34 weighing 12.5 mg from supplier batch BATCH-000321 (expiry_month 2026-07)",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/materials_list/0/supplier_batch/batch_id",
+          "expected": "BATCH-000321",
+          "source_quote": "dark body dubbing MAT-HD34 weighing 12.5 mg from supplier batch BATCH-000321 (expiry_month 2026-07)",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/materials_list/0/supplier_batch/expiry_month",
+          "expected": "2026-07",
+          "source_quote": "dark body dubbing MAT-HD34 weighing 12.5 mg from supplier batch BATCH-000321 (expiry_month 2026-07)",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/materials_list/1/material_code",
+          "expected": "MAT-FE02",
+          "source_quote": "fine metallic rib MAT-FE02 weighing 3 mg from supplier batch BATCH-123456 (no expiry month specified)",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/materials_list/1/quantity_mg",
+          "expected": 3,
+          "source_quote": "fine metallic rib MAT-FE02 weighing 3 mg from supplier batch BATCH-123456 (no expiry month specified)",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/materials_list/1/supplier_batch/batch_id",
+          "expected": "BATCH-123456",
+          "source_quote": "fine metallic rib MAT-FE02 weighing 3 mg from supplier batch BATCH-123456 (no expiry month specified)",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/tying_sequence/steps_count",
+          "expected": 6,
+          "source_quote": "tying_sequence comprises 6 steps and uses \"Whiting\" as the dominant_hackle throughout",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/tying_sequence/dominant_hackle",
+          "expected": "Whiting",
+          "source_quote": "tying_sequence comprises 6 steps and uses \"Whiting\" as the dominant_hackle throughout",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
+      },
+      "explicit_unknown_source_fields": [
+        "/materials_list/1/supplier_batch/expiry_month"
+      ],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "Do not invent source facts."
+    },
+    {
+      "id": "mdonigian-eval-452",
+      "input_sha256": "c06d20783a5c836a62578d9b3e5612637c78df3b78ae0cdcf0bf6536bc035459",
+      "schema_sha256": "f2ee2f4505dac27cf7105d1a671f0c7cfcfc3274f7af48bd07d0e157c0f73169",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/callsign_prefix",
+          "expected": "FALC-RT",
+          "source_quote": "callsign FALC-RT",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/properties/wing_span_mm",
+          "expected": 1250.0,
+          "source_quote": "wing span was measured at 1250 mm",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/properties/weight_g",
+          "expected": 720.5,
+          "source_quote": "mass at 720.5 g",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/properties/eye_irid_color",
+          "expected": "amber",
+          "source_quote": "iris shows a clear amber color",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/lineage/sire_tag",
+          "expected": "TAG-12345",
+          "source_quote": "sire TAG-12345 and dam TAG-67890, bred during spring 2024",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/lineage/dam_tag",
+          "expected": "TAG-67890",
+          "source_quote": "sire TAG-12345 and dam TAG-67890, bred during spring 2024",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/lineage/breeding_season",
+          "expected": "spring 2024",
+          "source_quote": "sire TAG-12345 and dam TAG-67890, bred during spring 2024",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/molt_cycle",
+          "expected": "partial",
+          "source_quote": "partial molt cycle",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/veterinary_record_id",
+          "expected": "VR-1A2B3C4D",
+          "source_quote": "veterinary file is recorded as VR-1A2B3C4D",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/release_training_score",
+          "expected": 92.5,
+          "source_quote": "release training score of 92.5",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates",
+        "inspection_dates": "unordered dates",
+        "hive_array": "by hive_id",
+        "attachments": "by filename; tags unordered",
+        "flight_sessions": "by session_date",
+        "attachments_serials": "unordered serials",
+        "germination_rates": "by year_tested",
+        "materials_list": "by material_code"
+      },
+      "explicit_unknown_source_fields": [],
+      "unknown_field_rule": "Omission or an unknown/null answer is semantically appropriate for explicitly unmeasured facts; do not fabricate a value. Schema compatibility of null is measured separately.",
       "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
       "missing_evidence_policy": "Do not invent source facts."
     }
