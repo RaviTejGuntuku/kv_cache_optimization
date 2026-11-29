@@ -17,3 +17,20 @@ Next cohort only: force complete deterministic spans, never internal prefixes of
 The next-cohort native change passes 28 prefix/frontier tests, including an independent Draft 2020-12 validator on adversarial byte-selector outputs. It covers spaces before quotes, commas and closing delimiters in constructor-generated JSON; shared enum prefixes; rejection of whitespace inside numeric/keyword lexemes; and uniqueness despite leading insignificant whitespace. The completion reservation still counts every emitted byte. Existing Python adapter tests require updating three token-count/prefix expectations because quotes are now sampled as part of the value.
 
 Scope limitation: a `canonical_dfa` covering an entire unique record still uses its existing canonical internal spelling/order. This change permits whitespace before that domain, not arbitrary internal reformatting of its object language (which would require canonicalizing duplicate-detection captures). Thus this is not a claim that every supported byte language now accepts every JSON serialization. For T09, lexical canonical key order places optional retention/slopes fields before required unit fields: selecting `unit` skips those earlier optional alternatives. The later forced closing brace is not itself evidence of alternatives being deleted.
+
+## Frozen 60-artifact regression after the fix
+
+CPU audit completed at source `0abf4149da61a3edc04975edbc2ec73438f142bf`, runtime SHA-256 `d83e0e02b3b14647bac537fb7f0c3d7ffa8bed23b78d5dcc1e197da0dd1a11ff`.
+
+| Unchanged saved-artifact probe | Before | After |
+|---|---:|---:|
+| Saved generated documents reachable | 52/52 | 52/52 |
+| References reachable through legacy serializer and frontier | 51/52 | 51/52 |
+| Tasks without an original prepared artifact | 8 | 8 |
+| Reachability-status regressions | — | 0 |
+
+The unchanged missing reference is B-o60293, whose old artifact's 256-byte string limit excludes the reference. Missing artifacts remain M-eval-253,272,274,283,284,287,293 and T20. M-eval-287/T20 are policy exclusions; the other six require separate current-compiler checks. No schemas, old artifacts, or global compiler settings were changed. This is reference/output steering on CPU, not evidence of improved model semantics.
+
+Command: `PYTHONPATH=. .venv-structured-gen/bin/python experiments/analysis/native_stream60_audit.py --output experiments/results/20261129_native_stream60_cpu_lexeme_whitespace`.
+
+Raw results remain local in that new directory; previous cohorts are intact. Combined native and Python stream integration regression: **38 tests passed** (`test_runtime_prefix` and `test_stream_generation`). Whole-record canonical DFA internal whitespace/order remains restricted as described above. Nothing was deployed to the active GPU run.
