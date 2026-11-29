@@ -1223,6 +1223,6 @@ int main(int argc,char** argv) {
         if(expose_prefix) std::cout<<",\"json_text\":"<<J(value).dump();
         std::cout<<"}\n";
     } catch(const Stop& s) { std::cout<<s.response.dump()<<'\n'; return s.response.at("status")=="need_input"?2:1;
-    } catch(const StreamUnsupported& e) { std::cout<<J{{"status","error"},{"code","STREAM_OPERATOR_UNSUPPORTED"},{"message",e.what()}}.dump()<<'\n'; return 1;
+    } catch(const StreamUnsupported& e) { std::cout<<J{{"status","error"},{"code","STREAM_OPERATOR_UNSUPPORTED"},{"phase","stream_setup"},{"message",e.what()}}.dump()<<'\n'; return 1;
     } catch(const std::exception& e) { std::cout<<J{{"status","error"},{"code","INVALID_ARTIFACT"},{"message",e.what()}}.dump()<<'\n'; return 1; }
 }

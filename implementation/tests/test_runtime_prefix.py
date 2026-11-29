@@ -74,7 +74,7 @@ class NativeStreamFrontierTests(unittest.TestCase):
     call = finite.Pipeline.call
     compile = finite.Pipeline.compile
 
-    def stream(self, schema, wire, chunk=1, budget=4096):
+    def stream(self, schema, wire, chunk=1, budget=4096, rejected=()):
         import subprocess
         compiled=self.compile(schema,budget)
         self.assertEqual(compiled['status'],'compiled',compiled)
@@ -93,6 +93,10 @@ class NativeStreamFrontierTests(unittest.TestCase):
             event=receive()
             self.assertEqual(event['status'],'need_stream_input',event)
             initial=bytes(event['prefix_bytes'])
+            bad=[candidate.encode()[len(initial):] for candidate in rejected if candidate.encode().startswith(initial)]
+            if bad:
+                mask=send({'op':'mask','vocabulary':[list(token) for token in bad]})
+                self.assertEqual(mask['allowed'],[False]*len(bad),mask)
             if desired.startswith(initial) and len(initial)<len(desired):
                 remainder=desired[len(initial):]
                 registered=send({'op':'register_vocabulary','vocabulary':[list(remainder),[],[255]]})
@@ -156,7 +160,7 @@ class NativeStreamFrontierTests(unittest.TestCase):
                                    'properties':{'x':{'type':'string','minLength':1}},'required':['x']},
                               'z':{'const':0}},'required':['a','z']}
         wire='{"a":{"x":"b"},"z":0}'
-        self.stream(schema,wire,budget=len(wire))
+        self.stream(schema,wire,budget=len(wire),rejected=('["a"]','["b","b"]'))
 
     def test_literal_objects_are_not_mistaken_for_plan_nodes(self):
         self.stream({'const':{'op':'not-a-plan','min_bytes':2}},'{"min_bytes":2,"op":"not-a-plan"}')
@@ -166,6 +170,77 @@ class NativeStreamFrontierTests(unittest.TestCase):
                 'additionalProperties':False,'dependentRequired':{'a':['b']}}
         for wire in ('{}','{"b":true}','{"a":true,"b":false}'):
             self.stream(schema,wire)
+
+    def test_counted_objects(self):
+        schema={'type':'object','properties':{'a':{'type':'boolean'},'b':{'type':'boolean'}},
+                'additionalProperties':False,'minProperties':1,'maxProperties':1}
+        self.stream(schema,'{"a":true}',rejected=('{}','{"a":true,"b":false}'));self.stream(schema,'{"b":false}')
+
+    def test_finite_matching_and_unique_arrays(self):
+        for unique in (False,True):
+            schema={'type':'array','items':{'enum':['a','b','c']},'minItems':1,'maxItems':3,
+                    'contains':{'const':'b'},'minContains':1,'maxContains':1,'uniqueItems':unique}
+            for wire in ('["b"]','["a","b"]','["b","c","a"]'):
+                self.stream(schema,wire,budget=len(wire),rejected=('["a"]','["b","b"]'))
+
+    def test_open_objects_and_key_exclusions(self):
+        schema={'type':'object','properties':{'a':{'const':1}},
+                'additionalProperties':{'type':'string'}}
+        for wire in ('{}','{"a":1}','{"k":"v"}','{"a":1,"k":"v","z":"é"}'):
+            self.stream(schema,wire,chunk=1,budget=max(24,len(wire)),rejected=('{"a":"x"}','{"k":"v","k":"w"}'))
+
+    def test_dictionary_patterns_counts_and_required_keys(self):
+        schema={'type':'object','patternProperties':{'^(a|long)$':{'const':0}},
+                'additionalProperties':False,'minProperties':2,'maxProperties':2}
+        for wire in ('{"a":0,"long":0}','{"long":0,"a":0}'):
+            self.stream(schema,wire,budget=len(wire),rejected=('{"a":0,"a":0}','{"a":0}'))
+        schema={'type':'object','patternProperties':{'^x_[a-z]+$':{'type':'string'}},
+                'additionalProperties':False,'required':['x_a'],'minProperties':2,'maxProperties':3}
+        self.stream(schema,'{"x_a":"one","x_b":"two"}',budget=40)
+
+    def test_unconstrained_json_and_open_nested_values(self):
+        for wire in ('null','42','[true,{"x":false}]','{"a":["b",2]}'):
+            self.stream({},wire,chunk=3,budget=40)
+
+    def test_unsupported_stream_operator_is_explicit(self):
+        compiled=self.compile({'type':'array','items':{'type':'string'},'uniqueItems':True,
+                               'minItems':1,'maxItems':2},40)
+        self.assertEqual(compiled['status'],'compiled',compiled)
+        path=self.path/'unsupported-stream.json';path.write_text(exact_json(compiled['artifact']))
+        process=subprocess.run([str(finite.RUNTIME),str(path),'--interactive-stream'],capture_output=True,text=True)
+        result=json.loads(process.stdout)
+        self.assertEqual(result['code'],'STREAM_OPERATOR_UNSUPPORTED',result)
+        self.assertEqual(result['phase'],'stream_setup')
+
+    def test_finite_frontier_masks_match_independent_validator(self):
+        import itertools
+        from jsonschema import Draft202012Validator
+        schemas=[
+            {'type':'array','items':{'enum':['a','b','c']},'minItems':1,'maxItems':3,
+             'uniqueItems':True,'contains':{'const':'b'},'minContains':1,'maxContains':1},
+            {'type':'object','properties':{'a':{'type':'boolean'},'b':{'type':'boolean'}},
+             'additionalProperties':False,'minProperties':1,'maxProperties':1},
+        ]
+        populations=[
+            [list(items) for n in range(4) for items in itertools.product(['a','b','c'],repeat=n)],
+            [dict((name,value) for name,value in zip(('a','b'),values) if value is not None)
+             for values in itertools.product((None,False,True),repeat=2)],
+        ]
+        for schema,population in zip(schemas,populations):
+            compiled=self.compile(schema,100);self.assertEqual(compiled['status'],'compiled',compiled)
+            path=self.path/'exhaustive-stream.json';path.write_text(exact_json(compiled['artifact']))
+            process=subprocess.Popen([str(finite.RUNTIME),str(path),'--interactive-stream'],
+                stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+            try:
+                event=json.loads(process.stdout.readline());prefix=bytes(event['prefix_bytes'])
+                wires=[exact_json(value).encode() for value in population]
+                tokens=[list(wire[len(prefix):]) if wire.startswith(prefix) else [255] for wire in wires]
+                process.stdin.write(json.dumps({'op':'mask','vocabulary':tokens})+'\n');process.stdin.flush()
+                mask=json.loads(process.stdout.readline())['allowed']
+                self.assertEqual(mask,[Draft202012Validator(schema).is_valid(value) for value in population])
+            finally:
+                process.stdin.close();process.terminate();process.wait(timeout=5)
+                process.stdout.close();process.stderr.close()
 
     def test_ambiguous_union_retains_alternatives(self):
         schema={'anyOf':[{'type':'string','pattern':'^ab$'},
