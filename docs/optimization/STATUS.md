@@ -290,3 +290,10 @@ provenance; raw automatic scores remain visible. Latest report39completed:
 New feature-suite review progressing (27/60); unsupported source-reference claims
 are marked for replacement, not made into invented rubric assumptions.
 Gates remain3/7; semantic improvement still unproven.
+
+Prompt ablation7ec204c9f is implemented, not GPU-tested: upstream default remains
+byte-identical; extraction_complete is explicit and recorded throughout pipeline.
+Combined native/adapter/prompt/scheduling suite49/49passed after integration.
+Latest locally synced report46/60:44schema-valid,2intendedrejections;18semantic
+passes,26failures,2unavailable. Website refreshed; semantic regression remains
+the primary issue. Remaining14 tasks still pending in this snapshot.
