@@ -201,3 +201,14 @@ also excluded Benchson o89629 (wifi described enabled, referencefalse) and o2027
 (conflicting bulk-disable instructions). It flags o33426 for underdetermined flags.
 Literal source occurrence is only a review lead; embedded schemas are excluded
 from evidence searches, and boolean/arithmetic/paraphrase inferences need review.
+
+### CPU readiness follow-up
+
+The provisional package now has a fixed-binary production-profile compiler audit:
+53/60 accepted,7 rejected,27.479seconds total local compiler wall time, no timeout.
+Raw outputs and SHA256 fingerprint are retained in the package. Six source rubrics
+(67 leaf facts) and13 independent separating mutations are versioned; these six
+all compile.54 rubrics and full artifact/link/runtime readiness remain unfinished.
+See `experiments/specs/feature_extraction60_candidate/READINESS.md` for exact
+profiles, all rejection diagnostics, semantic omission rules and remaining gaps.
+No entire60 freeze, GPU evaluation or full-feature coverage claim is warranted.

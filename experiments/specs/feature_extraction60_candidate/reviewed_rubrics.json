@@ -1,0 +1,649 @@
+{
+  "version": 1,
+  "status": "six_source_rubrics_frozen_not_entire_suite",
+  "rubrics": [
+    {
+      "id": "benchson_train-o39085",
+      "input_sha256": "946997ac7317d4dba1f1a1cd6da273854e26831b7b498198fbf4bf5d08d3a659",
+      "schema_sha256": "cce950269dc2fb3423a0431570f35a5295c184d7b98df034705a029b6aad742e",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/$schema",
+          "expected": "http://json-schema.org/draft-07/schema#",
+          "source_quote": "http://json-schema.org/draft-07/schema#",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/$tool",
+          "expected": "svg-patterns",
+          "source_quote": "svg-patterns",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/dist",
+          "expected": "output/patterns.ts",
+          "source_quote": "output/patterns.ts",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/url",
+          "expected": "https://gitcdn.xyz/repo/progers/Patterns-Gallery/master/index.html",
+          "source_quote": "https://gitcdn.xyz/repo/progers/Patterns-Gallery/master/index.html",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates"
+      },
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "Do not invent source facts."
+    },
+    {
+      "id": "benchson_train-o44298",
+      "input_sha256": "8326e63f0016859d058b1f0c62d0805fb46bcc76d7c7d1d16fb9572411c68d77",
+      "schema_sha256": "01e19e0a0ef1c980f53892120ec82d4cefadcfc44f1701593c7abe1c6113d9d8",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/autoPause",
+          "expected": true,
+          "source_quote": "pause automatically whenever the page loses focus",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/autoPlay",
+          "expected": false,
+          "source_quote": "will **not** start playing on its own",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/autoResume",
+          "expected": true,
+          "source_quote": "playback will resume automatically",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/loop",
+          "expected": false,
+          "source_quote": "looping is disabled",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/startTime",
+          "expected": 12.5,
+          "source_quote": "begin at 12.5 seconds",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/volume",
+          "expected": 0.75,
+          "source_quote": "75 % of the maximum volume",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": [
+            "75 percent normalizes to0.75; schema default1 is not source evidence."
+          ]
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates"
+      },
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "Do not invent source facts."
+    },
+    {
+      "id": "mdonigian-eval-285",
+      "input_sha256": "154bb1a45ed520d85418804311f9d020ed89a504e4e444ca68cc1472d6406d74",
+      "schema_sha256": "4df2c536bc1f190905c4c77850336576256e34ce72479cf5f832f76332e1c2a6",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/record_id",
+          "expected": "AQ-54321",
+          "source_quote": "record AQ-54321",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/water_matrix",
+          "expected": "marine",
+          "source_quote": "The water is marine",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/turbidity_ntu",
+          "expected": 2.5,
+          "source_quote": "Turbidity was low at 2.5 NTU",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/sedimentation_rate_mmh",
+          "expected": 0.5,
+          "source_quote": "sedimentation rate measured about 0.5 mm/h",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/temperature_celsius",
+          "expected": 24.3,
+          "source_quote": "Temperature read 24.3 °C",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/pH",
+          "expected": 8.1,
+          "source_quote": "pH 8.1",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/sampling_site/tank_id",
+          "expected": "TANK-A1B2",
+          "source_quote": "TANK-A1B2, compartment A1",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/sampling_site/compartment",
+          "expected": "A1",
+          "source_quote": "TANK-A1B2, compartment A1",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/operator_code",
+          "expected": "OP-0123",
+          "source_quote": "technician code OP-0123",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/salinity_psu",
+          "expected": 35.0,
+          "source_quote": "salinity of 35.0 PSU",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/ionic_ratio/na_to_cl",
+          "expected": 1.16,
+          "source_quote": "Na:Cl ionic ratio of 1.16",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates"
+      },
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "For285 hardness/alkalinity were not measured: do not invent numbers. Do not use reference/schema defaults as source facts."
+    },
+    {
+      "id": "mdonigian-eval-291",
+      "input_sha256": "f60293720470e905d33bc70eff3722331bfec486ca8ec3b805d393be6cec4d12",
+      "schema_sha256": "3ed60cd55e5c7f1f9811b9abf804fbde0b44e8ab339329b7e0ee4c1902c4ef90",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/cheese_matrix_id",
+          "expected": "CH-A1B2C3",
+          "source_quote": "ID CH-A1B2C3",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/aging_environment/humidity_pct",
+          "expected": 82.5,
+          "source_quote": "relative humidity held at 82.5%",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/aging_environment/temperature_c",
+          "expected": 12.8,
+          "source_quote": "roughly 12.8°C",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/aging_environment/airflow_lpm",
+          "expected": 1.5,
+          "source_quote": "airflow around 1.5 liters per minute",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": false,
+          "notes": []
+        },
+        {
+          "path": "/rind_treatment",
+          "expected": "washed",
+          "source_quote": "washed-rind treatment",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": [
+            "Map washed-rind to enum washed."
+          ]
+        },
+        {
+          "path": "/cultivar_strain",
+          "expected": "StrainB",
+          "source_quote": "culture is StrainB",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": false,
+          "notes": []
+        },
+        {
+          "path": "/aging_days",
+          "expected": 120,
+          "source_quote": "aged wheels for 120 days",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/lipolysis_index",
+          "expected": 23.7,
+          "source_quote": "index of 23.7",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": false,
+          "notes": []
+        },
+        {
+          "path": "/wash_solution/brine_salinity_pct",
+          "expected": 8.5,
+          "source_quote": "brine solution of 8.5% salinity",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/wash_solution/additives",
+          "expected": "thyme",
+          "source_quote": "a sprig of thyme in the wash",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": false,
+          "notes": []
+        },
+        {
+          "path": "/sensory_panel/0/panel_code",
+          "expected": "AB12",
+          "source_quote": "panel AB12 gave 8.5",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": false,
+          "notes": []
+        },
+        {
+          "path": "/sensory_panel/0/score",
+          "expected": 8.5,
+          "source_quote": "panel AB12 gave 8.5",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": false,
+          "notes": []
+        },
+        {
+          "path": "/sensory_panel/1/panel_code",
+          "expected": "CD03",
+          "source_quote": "panel CD03 gave 7.0",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": false,
+          "notes": []
+        },
+        {
+          "path": "/sensory_panel/1/score",
+          "expected": 7.0,
+          "source_quote": "panel CD03 gave 7.0",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": false,
+          "notes": []
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates"
+      },
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "Do not invent source facts."
+    },
+    {
+      "id": "mdonigian-eval-342",
+      "input_sha256": "dfd6343350cb07fd8c845b19e81616564e8b1df64220de6ef73ce4efe482f7b6",
+      "schema_sha256": "9e0c6745f4d64f94c5e92a84dcafd5554ba80ff1b8565f4bdfd02e3324a214ff",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/accession_tag",
+          "expected": "HS-0427",
+          "source_quote": "sample HS-0427",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/germination_rate_pct",
+          "expected": 87.5,
+          "source_quote": "germination rate of 87.5%",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/storage_moisture_pct",
+          "expected": 6.2,
+          "source_quote": "moisture content of 6.2%",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/heritage_region",
+          "expected": "BalkanFoothills",
+          "source_quote": "Balkan foothills collection",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": [
+            "Map Balkan foothills to supplied enum label BalkanFoothills."
+          ]
+        },
+        {
+          "path": "/viability_test_dates/0",
+          "expected": "2021-09-15",
+          "source_quote": "2021-09-15, 2023-04-12, and 2024-03-01",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/viability_test_dates/1",
+          "expected": "2023-04-12",
+          "source_quote": "2021-09-15, 2023-04-12, and 2024-03-01",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/viability_test_dates/2",
+          "expected": "2024-03-01",
+          "source_quote": "2021-09-15, 2023-04-12, and 2024-03-01",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/seed_coat_texture",
+          "expected": "reticulate",
+          "source_quote": "seed coat appears reticulate",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates"
+      },
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "Do not invent source facts."
+    },
+    {
+      "id": "mdonigian-eval-392",
+      "input_sha256": "d279f97f3ab956447e0f82b1ce876816edc4f698ec5450aba3f741eb504018c9",
+      "schema_sha256": "00d627f0511efd8b13b26a6b7e56c75d69e35bcbba4f14dd9c4253d66d0b1841",
+      "status": "source_rubric_reviewed_v1",
+      "fields": [
+        {
+          "path": "/forage_patch_id",
+          "expected": "FP-G7H2M",
+          "source_quote": "patch FP-G7H2M",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/gps_trace/0/lat",
+          "expected": 45.1234,
+          "source_quote": "45.1234,-122.9876 at 2026-03-10T09:15:00Z",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/gps_trace/0/lon",
+          "expected": -122.9876,
+          "source_quote": "45.1234,-122.9876 at 2026-03-10T09:15:00Z",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/gps_trace/0/timestamp",
+          "expected": "2026-03-10T09:15:00Z",
+          "source_quote": "45.1234,-122.9876 at 2026-03-10T09:15:00Z",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/gps_trace/1/lat",
+          "expected": 45.124,
+          "source_quote": "45.1240,-122.9870 at 2026-03-10T09:17:30Z",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/gps_trace/1/lon",
+          "expected": -122.987,
+          "source_quote": "45.1240,-122.9870 at 2026-03-10T09:17:30Z",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/gps_trace/1/timestamp",
+          "expected": "2026-03-10T09:17:30Z",
+          "source_quote": "45.1240,-122.9870 at 2026-03-10T09:17:30Z",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/gps_trace/2/lat",
+          "expected": 45.1245,
+          "source_quote": "45.1245,-122.9865 at 2026-03-10T09:20:00Z",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/gps_trace/2/lon",
+          "expected": -122.9865,
+          "source_quote": "45.1245,-122.9865 at 2026-03-10T09:20:00Z",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/gps_trace/2/timestamp",
+          "expected": "2026-03-10T09:20:00Z",
+          "source_quote": "45.1245,-122.9865 at 2026-03-10T09:20:00Z",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/substrate_notes/dominant_wood_species_code",
+          "expected": "FIR",
+          "source_quote": "FIR logs (code FIR)",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/substrate_notes/decay_class",
+          "expected": 3,
+          "source_quote": "moderate decay class 3",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/substrate_notes/recent_rain_mm",
+          "expected": 12.5,
+          "source_quote": "recent rainfall was about 12.5 mm",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/fruiting_body_clusters/0/cluster_id",
+          "expected": "CL-001",
+          "source_quote": "CL-001 had caps about 45 mm across with a brown spore print, a musty, slightly sweet odour and I rated edibility as caution",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/fruiting_body_clusters/0/cap_diameter_mm",
+          "expected": 45.0,
+          "source_quote": "CL-001 had caps about 45 mm across with a brown spore print, a musty, slightly sweet odour and I rated edibility as caution",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/fruiting_body_clusters/0/spore_print_color",
+          "expected": "brown",
+          "source_quote": "CL-001 had caps about 45 mm across with a brown spore print, a musty, slightly sweet odour and I rated edibility as caution",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/fruiting_body_clusters/0/odour_descriptor",
+          "expected": "musty, slightly sweet",
+          "source_quote": "CL-001 had caps about 45 mm across with a brown spore print, a musty, slightly sweet odour and I rated edibility as caution",
+          "comparison": "meaning_preserving_text",
+          "required_for_request_success": true,
+          "notes": [
+            "Require both odor attributes for cluster001; permit omission of the word odour for cluster002. Do not require verbatim wording."
+          ]
+        },
+        {
+          "path": "/fruiting_body_clusters/0/edibility_assessment",
+          "expected": "caution",
+          "source_quote": "CL-001 had caps about 45 mm across with a brown spore print, a musty, slightly sweet odour and I rated edibility as caution",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/fruiting_body_clusters/1/cluster_id",
+          "expected": "CL-002",
+          "source_quote": "CL-002 had smaller caps ~12.5 mm, white spore print, faint anise odour and edibility unknown",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/fruiting_body_clusters/1/cap_diameter_mm",
+          "expected": 12.5,
+          "source_quote": "CL-002 had smaller caps ~12.5 mm, white spore print, faint anise odour and edibility unknown",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/fruiting_body_clusters/1/spore_print_color",
+          "expected": "white",
+          "source_quote": "CL-002 had smaller caps ~12.5 mm, white spore print, faint anise odour and edibility unknown",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/fruiting_body_clusters/1/odour_descriptor",
+          "expected": "faint anise odour",
+          "source_quote": "CL-002 had smaller caps ~12.5 mm, white spore print, faint anise odour and edibility unknown",
+          "comparison": "meaning_preserving_text",
+          "required_for_request_success": true,
+          "notes": [
+            "Require both odor attributes for cluster001; permit omission of the word odour for cluster002. Do not require verbatim wording."
+          ]
+        },
+        {
+          "path": "/fruiting_body_clusters/1/edibility_assessment",
+          "expected": "unknown",
+          "source_quote": "CL-002 had smaller caps ~12.5 mm, white spore print, faint anise odour and edibility unknown",
+          "comparison": "exact_scalar_value",
+          "required_for_request_success": true,
+          "notes": []
+        },
+        {
+          "path": "/soil_pH",
+          "expected": 6.5,
+          "source_quote": "Soil pH measured 6.5",
+          "comparison": "exact_decimal_value",
+          "required_for_request_success": true,
+          "notes": []
+        }
+      ],
+      "array_matching": {
+        "sensory_panel": "by panel_code",
+        "fruiting_body_clusters": "by cluster_id",
+        "gps_trace": "by timestamp; chronological sequence is meaningful",
+        "viability_test_dates": "unordered set of supplied dates"
+      },
+      "unsupported_claims": "New asserted facts outside rubric require source review; never automatically count them as correct.",
+      "missing_evidence_policy": "Do not invent source facts."
+    }
+  ],
+  "semantic_policy": "Judge requested facts independently of schema conformance. Numeric lexical forms compare by exact value. Missing optional facts in291 lower recall but do not alone fail its required-fields request. Incorrect emitted optional facts do fail. Record schema validity separately."
+}

@@ -1,0 +1,453 @@
+{
+  "version": 1,
+  "note": "13 independent original-schema validation checks, not generated model outputs or extra benchmark tasks. Semantic labels derive from source rubrics.",
+  "checks": [
+    {
+      "id": "benchson_train-o39085",
+      "mutation": "constant",
+      "changed_path": "/$tool",
+      "instance": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$tool": "wrong-tool",
+        "dist": "output/patterns.ts",
+        "url": "https://gitcdn.xyz/repo/progers/Patterns-Gallery/master/index.html"
+      },
+      "schema_valid": false,
+      "expected_schema_valid": false,
+      "semantic_valid": false,
+      "semantic_reason": "Changed/removed a source-supported fact or duplicated an observed record.",
+      "validation_errors": [
+        {
+          "validator": "const",
+          "instance_path": [
+            "$tool"
+          ],
+          "schema_path": [
+            "properties",
+            "$tool",
+            "const"
+          ],
+          "message": "'svg-patterns' was expected"
+        }
+      ]
+    },
+    {
+      "id": "benchson_train-o39085",
+      "mutation": "semantic_wrong_output_path",
+      "changed_path": "/dist",
+      "instance": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "$tool": "svg-patterns",
+        "dist": "elsewhere.ts",
+        "url": "https://gitcdn.xyz/repo/progers/Patterns-Gallery/master/index.html"
+      },
+      "schema_valid": true,
+      "expected_schema_valid": true,
+      "semantic_valid": false,
+      "semantic_reason": "Changed/removed a source-supported fact or duplicated an observed record.",
+      "validation_errors": []
+    },
+    {
+      "id": "benchson_train-o44298",
+      "mutation": "numeric_maximum",
+      "changed_path": "/volume",
+      "instance": {
+        "autoPause": true,
+        "autoPlay": false,
+        "autoResume": true,
+        "loop": false,
+        "startTime": 12.5,
+        "volume": 1.1
+      },
+      "schema_valid": false,
+      "expected_schema_valid": false,
+      "semantic_valid": false,
+      "semantic_reason": "Changed/removed a source-supported fact or duplicated an observed record.",
+      "validation_errors": [
+        {
+          "validator": "maximum",
+          "instance_path": [
+            "volume"
+          ],
+          "schema_path": [
+            "properties",
+            "volume",
+            "maximum"
+          ],
+          "message": "1.1 is greater than the maximum of 1"
+        }
+      ]
+    },
+    {
+      "id": "benchson_train-o44298",
+      "mutation": "semantic_wrong_volume",
+      "changed_path": "/volume",
+      "instance": {
+        "autoPause": true,
+        "autoPlay": false,
+        "autoResume": true,
+        "loop": false,
+        "startTime": 12.5,
+        "volume": 0.5
+      },
+      "schema_valid": true,
+      "expected_schema_valid": true,
+      "semantic_valid": false,
+      "semantic_reason": "Changed/removed a source-supported fact or duplicated an observed record.",
+      "validation_errors": []
+    },
+    {
+      "id": "mdonigian-eval-285",
+      "mutation": "conditional_required",
+      "changed_path": "/ionic_ratio",
+      "instance": {
+        "record_id": "AQ-54321",
+        "water_matrix": "marine",
+        "turbidity_ntu": 2.5,
+        "sedimentation_rate_mmh": 0.5,
+        "temperature_celsius": 24.3,
+        "pH": 8.1,
+        "sampling_site": {
+          "tank_id": "TANK-A1B2",
+          "compartment": "A1"
+        },
+        "operator_code": "OP-0123",
+        "salinity_psu": 35.0
+      },
+      "schema_valid": false,
+      "expected_schema_valid": false,
+      "semantic_valid": false,
+      "semantic_reason": "Changed/removed a source-supported fact or duplicated an observed record.",
+      "validation_errors": [
+        {
+          "validator": "required",
+          "instance_path": [],
+          "schema_path": [
+            "then",
+            "required"
+          ],
+          "message": "'ionic_ratio' is a required property"
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-285",
+      "mutation": "semantic_wrong_salinity",
+      "changed_path": "/salinity_psu",
+      "instance": {
+        "record_id": "AQ-54321",
+        "water_matrix": "marine",
+        "turbidity_ntu": 2.5,
+        "sedimentation_rate_mmh": 0.5,
+        "temperature_celsius": 24.3,
+        "pH": 8.1,
+        "sampling_site": {
+          "tank_id": "TANK-A1B2",
+          "compartment": "A1"
+        },
+        "operator_code": "OP-0123",
+        "salinity_psu": 34,
+        "ionic_ratio": {
+          "na_to_cl": 1.16
+        }
+      },
+      "schema_valid": true,
+      "expected_schema_valid": true,
+      "semantic_valid": false,
+      "semantic_reason": "Changed/removed a source-supported fact or duplicated an observed record.",
+      "validation_errors": []
+    },
+    {
+      "id": "mdonigian-eval-291",
+      "mutation": "conditional_numeric_tightening",
+      "changed_path": "/aging_environment/humidity_pct",
+      "instance": {
+        "cheese_matrix_id": "CH-A1B2C3",
+        "aging_environment": {
+          "humidity_pct": 74,
+          "temperature_c": 12.8,
+          "airflow_lpm": 1.5
+        },
+        "rind_treatment": "washed",
+        "cultivar_strain": "StrainB",
+        "aging_days": 120,
+        "lipolysis_index": 23.7,
+        "wash_solution": {
+          "brine_salinity_pct": 8.5,
+          "additives": "thyme"
+        },
+        "sensory_panel": [
+          {
+            "panel_code": "AB12",
+            "score": 8.5
+          },
+          {
+            "panel_code": "CD03",
+            "score": 7.0
+          }
+        ]
+      },
+      "schema_valid": false,
+      "expected_schema_valid": false,
+      "semantic_valid": false,
+      "semantic_reason": "Changed/removed a source-supported fact or duplicated an observed record.",
+      "validation_errors": [
+        {
+          "validator": "minimum",
+          "instance_path": [
+            "aging_environment",
+            "humidity_pct"
+          ],
+          "schema_path": [
+            "then",
+            "properties",
+            "aging_environment",
+            "properties",
+            "humidity_pct",
+            "minimum"
+          ],
+          "message": "74 is less than the minimum of 75"
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-291",
+      "mutation": "semantic_wrong_humidity",
+      "changed_path": "/aging_environment/humidity_pct",
+      "instance": {
+        "cheese_matrix_id": "CH-A1B2C3",
+        "aging_environment": {
+          "humidity_pct": 80,
+          "temperature_c": 12.8,
+          "airflow_lpm": 1.5
+        },
+        "rind_treatment": "washed",
+        "cultivar_strain": "StrainB",
+        "aging_days": 120,
+        "lipolysis_index": 23.7,
+        "wash_solution": {
+          "brine_salinity_pct": 8.5,
+          "additives": "thyme"
+        },
+        "sensory_panel": [
+          {
+            "panel_code": "AB12",
+            "score": 8.5
+          },
+          {
+            "panel_code": "CD03",
+            "score": 7.0
+          }
+        ]
+      },
+      "schema_valid": true,
+      "expected_schema_valid": true,
+      "semantic_valid": false,
+      "semantic_reason": "Changed/removed a source-supported fact or duplicated an observed record.",
+      "validation_errors": []
+    },
+    {
+      "id": "mdonigian-eval-342",
+      "mutation": "numeric_multiple",
+      "changed_path": "/germination_rate_pct",
+      "instance": {
+        "accession_tag": "HS-0427",
+        "germination_rate_pct": 87.55,
+        "storage_moisture_pct": 6.2,
+        "heritage_region": "BalkanFoothills",
+        "viability_test_dates": [
+          "2021-09-15",
+          "2023-04-12",
+          "2024-03-01"
+        ],
+        "seed_coat_texture": "reticulate"
+      },
+      "schema_valid": false,
+      "expected_schema_valid": false,
+      "semantic_valid": false,
+      "semantic_reason": "Changed/removed a source-supported fact or duplicated an observed record.",
+      "validation_errors": [
+        {
+          "validator": "multipleOf",
+          "instance_path": [
+            "germination_rate_pct"
+          ],
+          "schema_path": [
+            "properties",
+            "germination_rate_pct",
+            "multipleOf"
+          ],
+          "message": "87.55 is not an exact multiple of 0.1"
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-342",
+      "mutation": "semantic_wrong_germination",
+      "changed_path": "/germination_rate_pct",
+      "instance": {
+        "accession_tag": "HS-0427",
+        "germination_rate_pct": 87.6,
+        "storage_moisture_pct": 6.2,
+        "heritage_region": "BalkanFoothills",
+        "viability_test_dates": [
+          "2021-09-15",
+          "2023-04-12",
+          "2024-03-01"
+        ],
+        "seed_coat_texture": "reticulate"
+      },
+      "schema_valid": true,
+      "expected_schema_valid": true,
+      "semantic_valid": false,
+      "semantic_reason": "Changed/removed a source-supported fact or duplicated an observed record.",
+      "validation_errors": []
+    },
+    {
+      "id": "mdonigian-eval-342",
+      "mutation": "unique_scalar_array",
+      "changed_path": "/viability_test_dates",
+      "instance": {
+        "accession_tag": "HS-0427",
+        "germination_rate_pct": 87.5,
+        "storage_moisture_pct": 6.2,
+        "heritage_region": "BalkanFoothills",
+        "viability_test_dates": [
+          "2021-09-15",
+          "2021-09-15"
+        ],
+        "seed_coat_texture": "reticulate"
+      },
+      "schema_valid": false,
+      "expected_schema_valid": false,
+      "semantic_valid": false,
+      "semantic_reason": "Changed/removed a source-supported fact or duplicated an observed record.",
+      "validation_errors": [
+        {
+          "validator": "uniqueItems",
+          "instance_path": [
+            "viability_test_dates"
+          ],
+          "schema_path": [
+            "properties",
+            "viability_test_dates",
+            "uniqueItems"
+          ],
+          "message": "['2021-09-15', '2021-09-15'] has non-unique elements"
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-392",
+      "mutation": "unique_record_array",
+      "changed_path": "/gps_trace",
+      "instance": {
+        "forage_patch_id": "FP-G7H2M",
+        "gps_trace": [
+          {
+            "lat": 45.1234,
+            "lon": -122.9876,
+            "timestamp": "2026-03-10T09:15:00Z"
+          },
+          {
+            "lat": 45.1234,
+            "lon": -122.9876,
+            "timestamp": "2026-03-10T09:15:00Z"
+          }
+        ],
+        "substrate_notes": {
+          "dominant_wood_species_code": "FIR",
+          "decay_class": 3,
+          "recent_rain_mm": 12.5
+        },
+        "fruiting_body_clusters": [
+          {
+            "cluster_id": "CL-001",
+            "cap_diameter_mm": 45.0,
+            "spore_print_color": "brown",
+            "odour_descriptor": "musty, slightly sweet",
+            "edibility_assessment": "caution"
+          },
+          {
+            "cluster_id": "CL-002",
+            "cap_diameter_mm": 12.5,
+            "spore_print_color": "white",
+            "odour_descriptor": "faint anise odour",
+            "edibility_assessment": "unknown"
+          }
+        ],
+        "soil_pH": 6.5
+      },
+      "schema_valid": false,
+      "expected_schema_valid": false,
+      "semantic_valid": false,
+      "semantic_reason": "Changed/removed a source-supported fact or duplicated an observed record.",
+      "validation_errors": [
+        {
+          "validator": "uniqueItems",
+          "instance_path": [
+            "gps_trace"
+          ],
+          "schema_path": [
+            "properties",
+            "gps_trace",
+            "uniqueItems"
+          ],
+          "message": "[{'lat': 45.1234, 'lon': -122.9876, 'timestamp': '2026-03-10T09:15:00Z'}, {'lat': 45.1234, 'lon': -122.9876, 'timestamp': '2026-03-10T09:15:00Z'}] has non-unique elements"
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-392",
+      "mutation": "semantic_wrong_pH",
+      "changed_path": "/soil_pH",
+      "instance": {
+        "forage_patch_id": "FP-G7H2M",
+        "gps_trace": [
+          {
+            "lat": 45.1234,
+            "lon": -122.9876,
+            "timestamp": "2026-03-10T09:15:00Z"
+          },
+          {
+            "lat": 45.124,
+            "lon": -122.987,
+            "timestamp": "2026-03-10T09:17:30Z"
+          },
+          {
+            "lat": 45.1245,
+            "lon": -122.9865,
+            "timestamp": "2026-03-10T09:20:00Z"
+          }
+        ],
+        "substrate_notes": {
+          "dominant_wood_species_code": "FIR",
+          "decay_class": 3,
+          "recent_rain_mm": 12.5
+        },
+        "fruiting_body_clusters": [
+          {
+            "cluster_id": "CL-001",
+            "cap_diameter_mm": 45.0,
+            "spore_print_color": "brown",
+            "odour_descriptor": "musty, slightly sweet",
+            "edibility_assessment": "caution"
+          },
+          {
+            "cluster_id": "CL-002",
+            "cap_diameter_mm": 12.5,
+            "spore_print_color": "white",
+            "odour_descriptor": "faint anise odour",
+            "edibility_assessment": "unknown"
+          }
+        ],
+        "soil_pH": 6.6
+      },
+      "schema_valid": true,
+      "expected_schema_valid": true,
+      "semantic_valid": false,
+      "semantic_reason": "Changed/removed a source-supported fact or duplicated an observed record.",
+      "validation_errors": []
+    }
+  ]
+}
