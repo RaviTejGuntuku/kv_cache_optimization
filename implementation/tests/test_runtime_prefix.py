@@ -130,6 +130,29 @@ class NativeStreamFrontierTests(unittest.TestCase):
             if process.poll() is None:process.terminate();process.wait(timeout=5)
             process.stdout.close();process.stderr.close()
 
+    def test_complete_value_lexemes_and_boundary_whitespace(self):
+        schema={'type':'object','properties':{'id':{'type':'string','pattern':'^INSP-[A-Z0-9]{4}$'},
+                    'count':{'type':['string','null']}},'required':['id','count'],'additionalProperties':False}
+        wire='{"id":"INSP-A1B2" , "count": "42"}'
+        events=self.stream(schema,wire,chunk=1000)
+        self.assertEqual(bytes(events[0]['prefix_bytes']),b'{"id":')
+        # The string opening and the whole regex prefix remain in the sampled token.
+        self.assertIn(32,events[0]['allowed_bytes'])
+        self.assertIn(34,events[0]['allowed_bytes'])
+
+    def test_enum_prefix_is_not_forced(self):
+        events=self.stream({'enum':['prefixA','prefixB']},'"prefixA"')
+        self.assertEqual(events[0]['prefix_bytes'],[])
+
+    def test_whitespace_does_not_split_keywords_or_numbers(self):
+        self.stream({'enum':[True,False]},' true',chunk=1000,rejected=('tr ue','tru e','fa lse'))
+        self.stream({'type':'integer','minimum':10,'maximum':20},' 12',chunk=1000,rejected=('1 2','- 12'))
+
+    def test_whitespace_does_not_bypass_string_uniqueness(self):
+        schema={'type':'array','items':{'type':'string','pattern':'^[ab]$'},
+                'uniqueItems':True,'minItems':2,'maxItems':2}
+        self.stream(schema,'[ "a" , "b" ]',chunk=1000,rejected=('[ "a", "a"]',))
+
     def test_finite_overlapping_numeric_prefixes(self):
         for wire in ('1','10'):
             self.stream({'enum':[1,10]},wire)

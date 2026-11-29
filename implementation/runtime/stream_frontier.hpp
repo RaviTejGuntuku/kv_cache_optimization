@@ -48,7 +48,20 @@ struct StreamVocabulary {
 class StreamFrontier {
     using Json=nlohmann::ordered_json;
     struct Plan { const Json* node; bool fragment=false; size_t scope=0; };
-    struct Emit { std::string bytes; size_t offset=0; };
+    struct Emit { std::string bytes; size_t offset=0; bool forceable=true; };
+    static bool whitespace(unsigned char c) {return c==' ' || c=='\t' || c=='\n' || c=='\r';}
+    static bool boundary(const Emit& e) {
+        bool quoted=false,escaped=false;
+        for(size_t i=0;i<e.offset;++i) {
+            char c=e.bytes[i];
+            if(quoted) {if(escaped) escaped=false;else if(c=='\\') escaped=true;else if(c=='"') quoted=false;}
+            else if(c=='"') quoted=true;
+        }
+        if(quoted) return false;
+        if(e.offset==0) return true;
+        auto punctuation=[](char c){return c=='{' || c=='}' || c=='[' || c==']' || c==',' || c==':';};
+        return punctuation(e.bytes[e.offset-1]) || e.bytes[e.offset-1]=='"' || punctuation(e.bytes[e.offset]);
+    }
     struct Domain {
         size_t id,state=0,used=0,maximum=0;
         std::shared_ptr<const std::vector<std::string>> excluded{};
@@ -443,7 +456,7 @@ class StreamFrontier {
         for(const auto& f:s.stack) std::visit([&](const auto& frame) {
             using T=std::decay_t<decltype(frame)>;
             out+=std::to_string(f.index())+":";
-            if constexpr(std::is_same_v<T,Emit>) out+=Json(frame.bytes).dump()+":"+std::to_string(frame.offset);
+            if constexpr(std::is_same_v<T,Emit>) out+=Json(frame.bytes).dump()+":"+std::to_string(frame.offset)+":"+std::to_string(frame.forceable);
             else if constexpr(std::is_same_v<T,Domain>) {
                 out+=std::to_string(frame.id)+":"+std::to_string(frame.state)+":"+std::to_string(frame.used)+":"+std::to_string(frame.maximum);
                 if(frame.excluded) for(const auto& word:*frame.excluded) out+=Json(word).dump();
@@ -492,7 +505,16 @@ class StreamFrontier {
                 if(emit->offset==emit->bytes.size()) pending.push_back(std::move(s));
                 else {s.stack.push_back(top);live.push_back(std::move(s));}
             } else if(const auto* domain=std::get_if<Domain>(&top)) {
-                if(domain_terminal(*domain)) pending.push_back(s);
+                if(domain_terminal(*domain)) {
+                    State finished=s;
+                    if(!finished.stack.empty()) {
+                        auto start=output.size()-domain->used;
+                        if(auto* capture=std::get_if<OpenKey>(&finished.stack.back())) capture->start=start;
+                        if(auto* capture=std::get_if<DictionaryKey>(&finished.stack.back())) capture->start=start;
+                        if(auto* capture=std::get_if<DistinctItem>(&finished.stack.back())) capture->start=start;
+                    }
+                    pending.push_back(std::move(finished));
+                }
                 s.stack.push_back(top);live.push_back(std::move(s));
             } else if(std::holds_alternative<Limit>(top)) pending.push_back(std::move(s));
             else if(std::holds_alternative<PopObject>(top)) {s.objects.pop_back();pending.push_back(std::move(s));}
@@ -678,9 +700,11 @@ class StreamFrontier {
         for(auto state:live) {
             if(state.stack.empty()) continue;
             if(auto* emit=std::get_if<Emit>(&state.stack.back())) {
-                if(static_cast<unsigned char>(emit->bytes[emit->offset])!=c) continue;
-                ++emit->offset;
+                if(whitespace(c) && boundary(*emit)) {}
+                else {if(static_cast<unsigned char>(emit->bytes[emit->offset])!=c) continue;++emit->offset;}
+                emit->forceable=false;
             } else if(auto* domain=std::get_if<Domain>(&state.stack.back())) {
+                if(domain->used==0 && whitespace(c)) {next.push_back(std::move(state));continue;}
                 int q=program->domains[domain->id].transitions[domain->state][c];
                 if(q<0 || domain->used==domain->maximum) continue;
                 domain->state=static_cast<size_t>(q);++domain->used;
@@ -744,13 +768,25 @@ public:
         return best;
     }
     Json event() {
-        std::vector<unsigned> allowed;
-        while(true) {
-            allowed.clear();
-            for(unsigned c=0;c<256;++c) if(accepts({static_cast<unsigned char>(c)})) allowed.push_back(c);
-            if(complete() || allowed.size()!=1) break;
-            byte(static_cast<unsigned char>(allowed.front()));
+        // Only complete identical spans are deterministic. Never inject a DFA
+        // prefix: its last byte can share a tokenizer token with the model choice.
+        while(!complete()) {
+            std::string span;bool force=true,first=true;
+            for(const auto& state:live) {
+                const auto* emit=state.stack.empty()?nullptr:std::get_if<Emit>(&state.stack.back());
+                if(!emit || !emit->forceable) {force=false;break;}
+                auto remaining=emit->bytes.substr(emit->offset);
+                if(first) {span=remaining;first=false;} else if(span!=remaining) {force=false;break;}
+            }
+            if(!force || span.empty()) {
+                for(auto& state:live) if(!state.stack.empty())
+                    if(auto* emit=std::get_if<Emit>(&state.stack.back())) emit->forceable=false;
+                break;
+            }
+            for(unsigned char c:span) if(!byte(c)) throw std::logic_error("STREAM_FORCED_SPAN_INVALID");
         }
+        std::vector<unsigned> allowed;
+        for(unsigned c=0;c<256;++c) if(accepts({static_cast<unsigned char>(c)})) allowed.push_back(c);
         return Json{{"status","need_stream_input"},{"protocol","json-byte-frontier-v1"},{"prefix_bytes",bytes()},{"allowed_bytes",allowed},
             {"can_finish",complete()},{"minimum_completion_bytes",minimum_completion_bytes()},{"live_continuations",live.size()}};
     }
