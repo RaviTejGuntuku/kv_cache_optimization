@@ -21,6 +21,14 @@ let coefficient ~allow_trailing_zero ~point lower upper divisor =
   let length = String.length high in
   assert (String.length low = length);
   let powers = Array.init (length + 1) power in
+  (* With r digits remaining, prefixes p and q have the same divisibility
+     condition on every suffix iff (p-q)*10^r = 0 modulo divisor. Keep the
+     residue modulo that quotient, rather than distinguishing prefixes whose
+     difference will be erased by the remaining decimal shifts. *)
+  let residue_moduli =
+    Array.init (length + 1) (fun position ->
+        Z.divexact divisor (Z.gcd divisor powers.(length - position)))
+  in
   let suffix text at =
     if at = length then Z.zero
     else Z.of_string (String.sub text at (length - at))
@@ -85,7 +93,7 @@ let coefficient ~allow_trailing_zero ~point lower upper divisor =
                residue =
                  Z.erem
                    (Z.add (Z.mul state.residue (Z.of_int 10)) (Z.of_int digit))
-                   divisor;
+                   residue_moduli.(state.position + 1);
                point_passed = state.point_passed;
              }
            in

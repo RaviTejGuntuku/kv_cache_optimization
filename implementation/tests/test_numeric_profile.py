@@ -114,6 +114,31 @@ class NumericProfileTests(unittest.TestCase):
                 self.assertEqual(state['status'],'complete',state)
                 self.assertEqual(state['wire'],'1.050')
 
+    def test_production_integer_suffix_divisibility(self):
+        profile=dict(significant_digits=16,min_order=-12,max_order=12)
+        # Broad integer domains formerly distinguished every prefix modulo
+        # 10^k, even when k trailing zero digits erase those distinctions.
+        cases=[
+            ({'type':'integer','minimum':0},
+             ['1234567890123','1234567890123.000','1234567890123000e-3'],
+             ['1234567890123.001','-1','10000000000000']),
+            ({'type':'integer','minimum':1000,'maximum':9999,'multipleOf':30},
+             ['1020.000','9990','1020000e-3'],
+             ['1000','1010.000','9999','990','10020']),
+        ]
+        for schema,valid,invalid in cases:
+            compiled=self.compile(schema,profile=profile)
+            self.assertEqual(compiled['status'],'compiled',compiled)
+            plan=compiled['artifact']['plan']
+            def accepts(wire):
+                state=0
+                for byte in wire.encode():
+                    state=plan['transitions'][state][byte]
+                    if state<0:return False
+                return plan['accepting'][state]
+            for wire in valid:self.assertTrue(accepts(wire),(schema,wire))
+            for wire in invalid:self.assertFalse(accepts(wire),(schema,wire))
+
     def test_large_exponent_bounds_do_not_expand_for_clipping(self):
         schema=dict(type='number',minimum=0,maximum=1)
         with tempfile.TemporaryDirectory() as directory:
