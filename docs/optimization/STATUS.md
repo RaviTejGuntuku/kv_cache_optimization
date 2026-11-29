@@ -138,3 +138,26 @@ fresh baseline measurements later, not borrowed scores. Full metrics retained.
 - Next: all8 production prepare/link/save/load/CPU reference generation; native
   stream frontier implementation with exact byte-token seams; source-grounded new60
   inventory. Ours-only GPU pilot remains gated on CPU integration.
+
+## Continuous model-stream CPU checkpoint — 2026-11-29
+
+- f6b282256 adds PreparedSchema.generate_stream, using native byte-frontier masks
+  and the serving Session.prefix/forward path. Source prompt appears once; exact
+  sampled token IDs and injected deterministic bytes are retained. Per-token removed
+  mass and blocked argmax are recorded; forced spans have no fabricated probability.
+- Combined stream adapter/runtime-prefix/buffer checks:27 passed. After avoiding
+  unnecessary model prefill for fully deterministic documents, all6 adapter tests
+  passed again. Includes cross-field tokens, partial UTF-8, optional fields, variable
+  list length, and prepared/disk-loaded entry points. Scripted logits, not a model
+  semantic-quality result. Frontier tokenizer tables are not yet persisted/reused;
+  adapter reports that limitation explicitly and claims no completion certificate.
+- Full Qwen vocabulary width151936: all8 original rejection targets compile, link
+  and generate their reference through strict CPU token steering.7/8 complete disk
+  roundtrip. T20 export exits with SIGKILL after observed native footprint13.9GiB;
+  export materialization is being replaced by streamed persistence. OS attribution
+  is plausible, not proven. No schema-size rejection or compiler timeout introduced.
+- New60 candidate committed78dfcd39d:40 Benchson,12 mdonigian,4 business emails,
+  4 source-grounded QA controls. Original inputs and references retained; distinct
+  new schemas. Not frozen: rubrics, acceptance and feature activation checks pending.
+  Dependency/matching-count extraction sourcing gaps remain explicitly unresolved.
+- Gates remain2/7. No GPU session launched; semantic improvement remains unmeasured.
