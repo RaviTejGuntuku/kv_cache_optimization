@@ -39,3 +39,17 @@ schema outcomes, timeouts/context errors, prompt headroom, per-token removed mas
 and generation timings. This is prompt development, not a fair fresh comparison
 against historical baseline timing. Preserve all candidates, including failures.
 The final frozen four-system/cache comparison remains on TACC.
+
+## Trace-feedback interruption and bounded recovery
+
+The trace-feedback search stopped after saving document51 because a scorer detail
+contained Decimal and the diagnostic formatter could not serialize it. This is an
+optimizer diagnostic error, not a document-generation failure. Preserve that
+cohort and its51 outputs. Fix719f42875 retains exact decimal digits in explicitly
+tagged diagnostic values;14 CPU tests and the actual failed record pass.
+
+Use a separate recovery search with seed1 and at most69 metric evaluations, so
+the interrupted plus recovery searches together use at most120 evaluations.
+The same task partitions, typed seed, masks and scorer remain unchanged. This is
+not continuation from a GEPA checkpoint and is not an answer retry: no result is
+replaced or selected as a replacement for a failed document. Report both cohorts.
