@@ -89,9 +89,47 @@ class ContextPlanTests(unittest.TestCase):
             self.assertEqual((menu.role,menu.option_count,menu.options),('contains_count',3,()))
             self.assertGreater(fold_cost(ir,lambda h:1).max_holes,0)
 
+    def test_rendered_menu_values_decode_literal_and_dispatch_wires(self):
+        p=dict(op='literal_choices',wires=['123','{"x":1}'])
+        self.assertEqual(lower(p).options,(123,{'x':1}))
+        p=dict(op='dispatch',controller='kind',branches=[
+            dict(option={'serialized_json':'"air"'},plan=scalar()),
+            dict(option='absent',plan=scalar())])
+        self.assertEqual(lower(p).children[0].options,('air','absent'))
+
     def test_singleton_finite_no_model_and_empty_repeat(self):
         self.assertEqual(fold_cost(lower(dict(op='finite',values=[None])),lambda h:1).max_holes,0)
         self.assertEqual(fold_cost(Repeat(0,Hole('VALUE','x',{},'',0,1)),lambda h:1).max_tokens,0)
+
+
+# Reuse real compiler/native CPU fixtures, asserting the static bound against
+# every actual semantic event's certified allowance (not its short scripted value).
+from implementation.tests import test_semantic_question_generation as native_fixtures
+
+
+class NativeContextBoundTests(native_fixtures.SemanticGenerationTests):
+    def test_complex_array_count_and_optional_nested_fields(self):
+        schema=dict(type='array',minItems=1,maxItems=2,items=dict(type='object',
+            properties={'name':dict(type='string',maxLength=4)},required=['name'],additionalProperties=False))
+        self.run_case(schema,['2','"a"','"b"'],[{'name':'a'},{'name':'b'}])
+
+    def run_case(self, *args, **kwargs):
+        from unittest.mock import patch
+        from implementation.prepared_schema import PreparedSchema
+        original = PreparedSchema.prepare
+        plans = []
+        def prepare(*a, **k):
+            handle = original(*a, **k)
+            plans.append(lower_context_plan(handle.artifact,handle.manifest['semantic_index_capacity']))
+            return handle
+        with patch.object(PreparedSchema, 'prepare', side_effect=prepare):
+            result, session = super().run_case(*args, **kwargs)
+        bound = fold_cost(plans[0],lambda h:h.answer_tokens)
+        observed = sum(row['hole_token_allowance'] for row in result['trace'])
+        self.assertGreaterEqual(bound.max_tokens,observed)
+        self.assertGreaterEqual(bound.max_holes,len(result['trace']))
+        self.assertGreaterEqual(bound.peak_tokens,max((r['hole_token_allowance'] for r in result['trace']),default=0))
+        return result,session
 
 
 if __name__=='__main__':unittest.main()

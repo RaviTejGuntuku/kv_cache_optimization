@@ -126,10 +126,15 @@ def lower_context_plan(artifact, semantic_index_capacity):
         elif role=='contains_count':options=()  # Symbolic range 0..max_items in node.
         elif role=='contains_partition':options=({'matches_contains':False},{'matches_contains':True})
         elif role=='additional_key_domain':options=tuple({k:d[k] for k in ('pattern','key_schema_json') if k in d} for d in p['domains'])
-        elif p['op'] in {'union','dispatch'}:options=tuple(b['option'] for b in p['branches'])
+        elif p['op'] in {'union','dispatch'}:
+            from implementation.run_semantic_tasks import parse_json
+            options=tuple(parse_json(b['option']['serialized_json'])
+                if p['op']=='dispatch' and isinstance(b['option'],dict) and 'serialized_json' in b['option']
+                else b['option'] for b in p['branches'])
         elif 'values' in p:options=tuple(p['values'])
         elif p['op']=='literal_choices':
-            options=tuple({'serialized_json':v} for v in p['wires'])
+            from implementation.run_semantic_tasks import parse_json
+            options=tuple(parse_json(v) for v in p['wires'])
         else:options=()
         return Hole('PRESENCE' if role=='presence' else 'CHOICE',p['op'],p,path,size,index_tokens,role,options,n)
     def count(p,path,size):
