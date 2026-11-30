@@ -154,18 +154,80 @@ def build_report(new_root, history=HISTORY, tasks_path=TASKS, reviews_path=REVIE
                 historical_primary_records=list(primary.values()), historical_sensitivity=sensitivity)
 
 
-def inspection_payload(record):
+def native_stream_trace(call, vocabulary=None):
+    """Inspect saved bytes and choices; never reconstruct missing logits or masks."""
+    if call.get('protocol') != 'json-byte-stream-v1':
+        return None
+    steps = call.get('mask_metrics', {}).get('per_step', [])
+    wire_hex = call.get('output_bytes_hex')
+    if wire_hex is None:
+        return dict(available=False, reason='Full output bytes were not recorded.')
+    try:
+        wire = bytes.fromhex(wire_hex)
+    except ValueError:
+        return dict(available=False, reason='Recorded output bytes are malformed.')
+    vocab = (vocabulary or {}).get('vocabulary', [])
+    eos = (vocabulary or {}).get('eos_id')
+
+    def token_info(token):
+        result = dict(id=token)
+        if token is not None and token == eos:
+            return dict(result, label='EOS', bytes_hex='', visible='[EOS]')
+        if isinstance(token, int) and 0 <= token < len(vocab):
+            piece = bytes(vocab[token])
+            result.update(bytes_hex=piece.hex(), visible=json.dumps(piece.decode('utf-8', errors='backslashreplace'), ensure_ascii=False))
+        else:
+            result['visible'] = 'Token bytes unavailable'
+        return result
+
+    forced = defaultdict(list)
+    for span in call.get('forced_spans', []):
+        forced[span['after_sampled_tokens']].append(span)
+    events = []
+    warnings = []
+    for index in range(len(steps) + 1):
+        spans = forced.get(index, [])
+        end = steps[index].get('prefix_bytes') if index < len(steps) else len(wire)
+        lengths = [len(span['bytes']) for span in spans]
+        start = end - sum(lengths) if isinstance(end, int) else None
+        for span, size in zip(spans, lengths):
+            piece = bytes(span['bytes'])
+            matches = start is not None and 0 <= start <= len(wire) and wire[start:start + size] == piece
+            if not matches:
+                warnings.append('Forced span does not match the recorded full-wire offset.')
+            events.append(dict(kind='forced', before_step=index, prefix_bytes=start,
+                               bytes_hex=piece.hex(), visible=json.dumps(piece.decode('utf-8', errors='backslashreplace'), ensure_ascii=False),
+                               token_ids=span.get('token_ids'), wire_matches=matches))
+            if start is not None:
+                start += size
+        if index == len(steps):
+            continue
+        step = steps[index]
+        offset = step.get('prefix_bytes')
+        if not isinstance(offset, int) or not 0 <= offset <= len(wire):
+            warnings.append('Sampled step prefix offset is absent or outside the recorded wire.')
+        events.append(dict(kind='sampled', step=index, prefix_bytes=offset,
+                           selected=token_info(step.get('token')), preferred=token_info(step.get('argmax_token')),
+                           argmax_blocked=step.get('argmax_blocked'), removed_mass=step.get('removed_mass'),
+                           allowed_tokens=step.get('allowed_tokens'), mask_sha256=step.get('mask_sha256')))
+    return dict(available=True, vocabulary_available=bool(vocab), output_bytes_hex=wire_hex,
+                events=events, warnings=warnings,
+                note='Prefix offsets count full JSON wire bytes, including deterministic spans. Token strings are JSON-escaped; hex is authoritative for partial UTF-8. Mask hashes/counts are recorded, not full token masks or logits.')
+
+
+def inspection_payload(record, vocabulary=None):
     """Expose original prompts/outputs and mask evidence, without timing comparisons."""
     raw = read(Path(record['source']))
     call_fields = ('phase', 'protocol', 'input_ids', 'input_text', 'output_ids', 'text',
                    'hole', 'finish_reason', 'conversation_messages', 'mask_metrics',
-                   'sampled_ids', 'forced_spans', 'schema_appended_to_prompt')
+                   'sampled_ids', 'forced_spans', 'schema_appended_to_prompt', 'output_bytes_hex')
     return {**record, **{key: raw.get(key) for key in (
         'output', 'partial_output', 'prompt', 'validation_errors', 'error',
         'generated_tokens', 'sampled_tokens', 'inserted_tokens', 'mask_metrics',
         'generation_interface')},
         'messages': raw.get('generation', {}).get('messages', []),
-        'calls': [{key: call[key] for key in call_fields if key in call}
+        'calls': [{**{key: call[key] for key in call_fields if key in call},
+                   'native_stream_trace': native_stream_trace(call, vocabulary)}
                   for call in raw.get('calls', [])]}
 
 
@@ -181,6 +243,8 @@ def write_report(report, out, new_root, history, tasks_path=TASKS):
         temporary.replace(path)
     tasks = {t['id']: t for t in read(tasks_path)['tasks']}
     current = {r['task']: r for r in report['current_records']}
+    vocabulary_path = new_root / 'vocabulary.json'
+    vocabulary = read(vocabulary_path) if vocabulary_path.exists() else None
     historical = defaultdict(list)
     for record in report['historical_primary_records']:
         historical[record['task']].append(record)
@@ -193,7 +257,7 @@ def write_report(report, out, new_root, history, tasks_path=TASKS):
         write(task_dir / f'{task_id}.json', dict(
             task=task_id, schema=task['schema'], input=task['input'], reference=task.get('reference'),
             schema_sha256=digest(task['schema']), input_sha256=digest(task['input']),
-            records=([{**inspection_payload(current[task_id]), 'cohort': 'current'}] if task_id in current else []) +
+            records=([{**inspection_payload(current[task_id], vocabulary), 'cohort': 'current'}] if task_id in current else []) +
                     [{**inspection_payload(r), 'cohort': 'historical'} for r in historical[task_id]],
             comparisons=[r for r in report['comparisons'] if r['task'] == task_id],
             historical_sensitivity=[r for r in report['historical_sensitivity'] if r['task'] == task_id]))

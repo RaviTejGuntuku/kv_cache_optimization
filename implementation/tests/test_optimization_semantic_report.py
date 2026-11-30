@@ -107,3 +107,43 @@ class SemanticReportTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class NativeTraceTests(unittest.TestCase):
+    def test_utf8_offsets_and_forced_span_interleaving(self):
+        from experiments.analysis.optimization_semantic_report import native_stream_trace
+        # The two sampled tokens split the UTF-8 character é across byte boundaries.
+        call = dict(protocol='json-byte-stream-v1', output_bytes_hex=b'"\xc3\xa9"'.hex(),
+                    forced_spans=[dict(after_sampled_tokens=0, bytes=[34], token_ids=[3]),
+                                  dict(after_sampled_tokens=2, bytes=[34], token_ids=[3])],
+                    mask_metrics=dict(per_step=[dict(token=0,argmax_token=2,prefix_bytes=1,argmax_blocked=True,removed_mass=.5),
+                                                dict(token=1,argmax_token=1,prefix_bytes=2,argmax_blocked=False)]))
+        trace = native_stream_trace(call, dict(vocabulary=[[195],[169],[],[34]],eos_id=2))
+        self.assertEqual([e['kind'] for e in trace['events']], ['forced','sampled','sampled','forced'])
+        self.assertEqual([e['prefix_bytes'] for e in trace['events']], [0,1,2,3])
+        self.assertEqual(trace['events'][1]['selected']['bytes_hex'], 'c3')
+        self.assertIn('\\xc3',trace['events'][1]['selected']['visible'])
+        self.assertEqual(trace['events'][1]['preferred']['label'], 'EOS')
+        self.assertEqual(trace['warnings'], [])
+        wire=bytes.fromhex(trace['output_bytes_hex'])
+        self.assertEqual(wire[:trace['events'][2]['prefix_bytes']],b'"\xc3')
+
+    def test_eos_only_when_known_and_missing_vocab(self):
+        from experiments.analysis.optimization_semantic_report import native_stream_trace
+        call=dict(protocol='json-byte-stream-v1',output_bytes_hex='31',
+                  mask_metrics=dict(per_step=[dict(token=2,argmax_token=2,prefix_bytes=1)]))
+        trace=native_stream_trace(call)
+        self.assertFalse(trace['vocabulary_available'])
+        self.assertNotIn('label',trace['events'][0]['selected'])
+        trace=native_stream_trace(call,dict(vocabulary=[[49],[],[]],eos_id=2))
+        self.assertEqual(trace['events'][0]['selected']['label'],'EOS')
+        self.assertEqual(trace['events'][0]['selected']['bytes_hex'],'')
+        self.assertIsNone(native_stream_trace({'protocol':'historical'}))
+        self.assertFalse(native_stream_trace({'protocol':'json-byte-stream-v1'})['available'])
+
+    def test_forced_span_mismatch_flagged(self):
+        from experiments.analysis.optimization_semantic_report import native_stream_trace
+        trace=native_stream_trace(dict(protocol='json-byte-stream-v1',output_bytes_hex='31',
+            forced_spans=[dict(after_sampled_tokens=0,bytes=[50])]))
+        self.assertFalse(trace['events'][0]['wire_matches'])
+        self.assertTrue(trace['warnings'])
