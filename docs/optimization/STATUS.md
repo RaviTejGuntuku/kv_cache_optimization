@@ -16,8 +16,9 @@ Ours emitted no schema-invalid successfuldocuments:11Mistral7contextfailures and
 Separate CPUdiskchecks failed ARTIFACT_CHECKSUM_MISMATCH whileloading the second
 savedoursbundle onbothhosts. Cold/in-memory GPUstudy iscomplete and immutable;
 diskloadreuse remains unvalidated. Preserve disklogs/bundles, investigate locally;
-no generation reruns or changes to the frozen study. Maintainedstop requested for
-bothpods after verified sync; collector can stop once shutdown finishes.
+no generation reruns or changes to the frozen study. Bothpods stopped throughmaintainedtooling after zero-diff verified sync.
+Collectorstopped; four GPUsno longerdoingbillablecompute. Lifecycleguardsremain
+enabled forstoppedstoragecleanup. Localchecksumroot-causeauditassigned; noGPUrerun.
 Resultswebsite /feature60-results holdscomplete data, timing pairs and rawtraces.
 
 ## Feature60 live status — 2026-11-30 08:04 Central
