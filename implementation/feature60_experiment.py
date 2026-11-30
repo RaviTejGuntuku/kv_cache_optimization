@@ -103,9 +103,20 @@ def close_artifact(system,artifact,baselines):
     if system=='xgrammar_ordered':baselines.compilers[system]=None
 
 
+def prompt_options(args):
+    mode = getattr(args, 'context_mode', None)
+    if mode is None:
+        return dict(interface='semantic_questions',schema_context='omit',template_bundle=template())
+    if mode not in {'independent','sequential'}:
+        raise ValueError('UNKNOWN_CONTEXT_MODE')
+    return dict(interface='semantic_questions',schema_context='omit',context_mode=mode)
+
+
 def run(args,tasks,baselines,vocabulary,tokenizer,config,model,backend,session_type):
-    bundle=template()
-    for rep,task,system,conditions in schedule(tasks,args.repetitions,args.through_repetition,args.systems):
+    ours_options=prompt_options(args)
+    through_task=getattr(args,'through_task',None)
+    stage_tasks=tasks if through_task is None else tasks[:through_task+1]
+    for rep,task,system,conditions in schedule(stage_tasks,args.repetitions,args.through_repetition,args.systems):
         artifact=None;prep=None;preparation_record=None
         try:
             for condition in conditions:
@@ -135,7 +146,7 @@ def run(args,tasks,baselines,vocabulary,tokenizer,config,model,backend,session_t
                     row=dict(status='not_run_session_limit',generation_ran=False,timing={},
                              note='Preparation completed, but less than one full document window remains')
                 else:
-                    options=dict(interface='semantic_questions',schema_context='omit',template_bundle=bundle) if system=='ours' else {}
+                    options=ours_options if system=='ours' else {}
                     row=resident.evaluate(task,system,artifact,baselines,model,tokenizer,backend,
                         session_type,args.generation_seconds,0,decoding='greedy',model_id=args.model,
                         model_revision=args.revision,weight_precision=args.weight_precision,
@@ -147,7 +158,7 @@ def run(args,tasks,baselines,vocabulary,tokenizer,config,model,backend,session_t
                 write_immutable(target,row)
                 print(f'CELL_DONE rep={rep} task={task["id"]} system={system} condition={condition} status={row["status"]} latency={row["timing"].get("output_latency_seconds")} semantic={row["semantic_score"]["status"]}',flush=True)
         finally:close_artifact(system,artifact,baselines)
-    return args.through_repetition is None or args.through_repetition>=args.repetitions-1
+    return len(stage_tasks)==len(tasks) and (args.through_repetition is None or args.through_repetition>=args.repetitions-1)
 
 
 def preflight(tasks):
@@ -186,14 +197,19 @@ def manifest(args,tasks):
     paths.update([COMPILER,RUNTIME,RUNTIME.with_name('mask-server'),TASKS,TEMPLATE,
                   Path('benchmarking/grammar_headroom/structured_generation_session.py')])
     paths.update(Path('experiments/specs/targeted_semantic60').glob('*.json'))
-    return dict(protocol='feature60-v1',platform='RunPod',model=args.model,revision=args.revision,
+    context_mode=getattr(args,'context_mode',None)
+    from implementation.context_admission import VERSION as context_version
+    return dict(protocol='feature60-short-context-v1' if context_mode else 'feature60-v1',platform='RunPod',model=args.model,revision=args.revision,
         precision=precision_settings(args.weight_precision),tasks=[t['id'] for t in tasks],
-        task_manifest_sha256=shared.digest(args.tasks),template=template().to_dict(),template_sha256=TEMPLATE_SHA,
+        task_manifest_sha256=shared.digest(args.tasks),template=None if context_mode else template().to_dict(),
+        template_sha256=None if context_mode else TEMPLATE_SHA,context_mode=context_mode,
+        prompt_backend=context_version if context_mode else 'typed-seed-template',
         rubric_version=scoring.VERSION,systems=args.systems,conditions=dict(constrained=['cold','resident'],unconstrained=['uncached']),
         repetitions=args.repetitions,generation_seconds=args.generation_seconds,seed=0,reasoning=False,
         decoding='greedy',schema_context_ours='omit',interface_ours='semantic_questions',mask_mode=2,
         baseline_forced_tokens=True,xgrammar_any_order=False,xgrammar_threads=1,
-        completion_policy=args.completion_policy,cross_document_kv=False,within_document_kv=True,
+        completion_policy=args.completion_policy,cross_document_kv=False,
+        within_document_kv='initial_source_prefix_only' if context_mode=='independent' else True,
         source_revision=args.source_revision or subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
         source_hashes={str(p):shared.digest(p) for p in sorted(paths) if p.is_file()},
         versions={p:importlib.metadata.version(p) for p in ('torch','transformers','xgrammar','llguidance','tokenizers')},
@@ -205,6 +221,9 @@ def main():
     p.add_argument('--output',type=Path,required=True);p.add_argument('--tasks',type=Path,default=TASKS)
     p.add_argument('--model',choices=MODELS,required=True);p.add_argument('--revision')
     p.add_argument('--weight-precision',choices=('bf16','nf4'))
+    p.add_argument('--through-task',type=int,help='Stop after this zero-based task index; retain full manifest for continuation')
+    p.add_argument('--context-mode',choices=('independent','sequential'),
+                   help='Use certified short questions; omit to reproduce the frozen legacy interface')
     p.add_argument('--ids',help='Comma-separated original IDs; absent means all60')
     p.add_argument('--systems',default=','.join(SYSTEMS),help='ours,xgrammar_ordered; optionally unconstrained')
     p.add_argument('--repetitions',type=int,default=1);p.add_argument('--through-repetition',type=int)
@@ -223,10 +242,12 @@ def main():
     from implementation.completion_certificate import policy_values
     args.completion_policy=policy_values({'max_value_bytes':4096})
     tasks=selected_tasks(args.tasks,args.ids);checks=preflight(tasks)
+    if args.through_task is not None and not 0<=args.through_task<len(tasks):p.error('Invalid through-task index')
     if args.dry_run:
         print(json.dumps(dict(model=args.model,revision=args.revision,precision=args.weight_precision,
             tasks=[t['id'] for t in tasks],cells=sum(len(c) for _,_,_,c in schedule(tasks,args.repetitions,args.through_repetition,args.systems)),
-            template_sha256=template().sha256,preflight=checks)));return
+            template_sha256=None if args.context_mode else template().sha256,
+            context_mode=args.context_mode,preflight=checks)));return
     if not args.container_digest:p.error('--container-digest is required')
     if not args.disk_only and args.session_deadline==float('inf'):p.error('--session-deadline required for GPU execution')
     args.output.mkdir(parents=True,exist_ok=True)

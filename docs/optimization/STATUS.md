@@ -3,6 +3,21 @@
 Updated2026-11-29. New goal contract: [GOAL.md](GOAL.md).
 User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptance entries below are historical and superseded.
 
+## Four-model retest prepared — 2026-11-30
+
+User requested XGrammar versus ours after prompt changes. Short independent
+questions and AOT context admission now route through the existing feature60
+cold/resident comparison, preserving the legacy default. New versioned manifest,
+no retries, original frozen60 and four model/precision identities retained.
+XGrammar remains ordered, one compilation thread, forced-token path enabled.
+
+103 focused tests passed before one additional staged-resume test; all9 feature60
+tests pass after adding it. Dry run schedules240 cells/model,960 total; all60
+reference rubrics pass. Two-task staging preserves the full manifest and completed
+cells, with no duplicate executions when continuing. This is CPU readiness only.
+No model improvement claim or new GPU results. Latest guard check: no live pod.
+GPU approval remains pending. Spec: experiments/specs/feature60_short_context_retest/README.md.
+
 ## Acceptance contract clarified — 2026-11-30
 
 User explicitly accepts pre-generation context/configuration refusals. Once a

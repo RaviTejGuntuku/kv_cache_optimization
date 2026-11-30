@@ -95,6 +95,37 @@ class Feature60Tests(unittest.TestCase):
             self.assertTrue(study.run(args,tasks,baselines,None,None,SimpleNamespace(vocab_size=1),None,None,None))
             self.assertEqual(len(evaluated),before)
 
+    def test_short_context_routes_only_ours_and_keeps_forced_baseline(self):
+        task=study.selected_tasks()[0]
+        with tempfile.TemporaryDirectory() as root,patch.object(study,'prepare') as prepare,patch.object(study.resident,'evaluate') as evaluate:
+            args=self.args(root,context_mode='independent')
+            prepare.side_effect=lambda *a:(SimpleNamespace(close=lambda:None),dict(status='prepared',preparation_seconds=0))
+            evaluate.side_effect=lambda *a,**kw:dict(status='execution_configuration_rejection',generation_ran=False,timing={})
+            self.assertTrue(study.run(args,[task],SimpleNamespace(compilers={}),None,None,None,None,None,None))
+            self.assertEqual(evaluate.call_count,4)
+            for call in evaluate.call_args_list:
+                system=call.args[1]
+                if system=='ours':
+                    self.assertEqual(call.kwargs['context_mode'],'independent')
+                    self.assertNotIn('template_bundle',call.kwargs)
+                else:
+                    self.assertNotIn('context_mode',call.kwargs)
+                    self.assertTrue(call.kwargs['baseline_forced_tokens'])
+            rows=[json.loads(p.read_text()) for p in Path(root).glob('rep-*/evaluations/*.json')]
+            self.assertTrue(all(r['status']=='execution_configuration_rejection' for r in rows))
+            self.assertTrue(all(r['semantic_score']['passed'] is None for r in rows))
+        with self.assertRaisesRegex(ValueError,'UNKNOWN_CONTEXT_MODE'):
+            study.prompt_options(SimpleNamespace(context_mode='unknown'))
+
+    def test_stage_stops_without_claiming_full_completion(self):
+        with tempfile.TemporaryDirectory() as root,patch.object(study,'prepare') as prepare:
+            args=self.args(root,systems=('ours',),context_mode='independent',through_task=0)
+            prepare.return_value=(None,dict(status='compiler_rejection',preparation_seconds=0))
+            self.assertFalse(study.run(args,study.selected_tasks()[:2],None,None,None,None,None,None,None))
+            rows=list(Path(root).glob('rep-*/evaluations/*.json'))
+            self.assertEqual(len(rows),2)
+            self.assertEqual({json.loads(p.read_text())['id'] for p in rows},{study.selected_tasks()[0]['id']})
+
     def test_reserved_cells_are_not_retried(self):
         task=study.selected_tasks()[0]
         with tempfile.TemporaryDirectory() as root,patch.object(study,'prepare') as prepare:
