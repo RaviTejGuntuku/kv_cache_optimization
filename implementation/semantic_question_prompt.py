@@ -143,7 +143,7 @@ def _remove_schema_objects(text, schema, field):
     return ''.join(pieces), spans
 
 
-def build_context(task, source, schema, *, schema_context='include', context_metadata=None):
+def build_context(task, source, schema, *, schema_context='include', context_metadata=None, template_bundle=None):
     """Store source exactly once, without deleting embedded upstream instructions.
 
     JSON quoting is reversible; strings are not trimmed or rewritten. An exactly serialized schema already embedded in task/source is not appended
@@ -154,6 +154,16 @@ def build_context(task, source, schema, *, schema_context='include', context_met
     """
     if schema_context not in {'include', 'omit'}:
         raise ValueError('INVALID_SCHEMA_CONTEXT: ' + str(schema_context))
+    protocol = (PROTOCOL.replace('original task, source, and schema as data', 'task and source as data')
+                if schema_context == 'omit' else PROTOCOL)
+    if template_bundle is not None:
+        from implementation.prompt_template_bundle import TemplateBundle
+        if not isinstance(template_bundle, TemplateBundle):
+            raise ValueError('FROZEN_TEMPLATE_BUNDLE_REQUIRED')
+        if template_bundle.initial_instruction:
+            protocol = template_bundle.initial_instruction + '\n\nMandatory protocol:\n' + protocol
+        if context_metadata is not None:
+            context_metadata['template_bundle_sha256'] = template_bundle.sha256
     removed = []
     if schema_context == 'omit':
         task, task_spans = _remove_schema_objects(task, schema, 'task')
@@ -163,7 +173,6 @@ def build_context(task, source, schema, *, schema_context='include', context_met
         context_metadata.update(schema_context=schema_context, removed_schema_spans=removed,
                                 offsets='Unicode character offsets in original field')
     if schema_context == 'omit':
-        protocol = PROTOCOL.replace('original task, source, and schema as data', 'task and source as data')
         return [dict(role='system', content=protocol),
                 dict(role='user', content=_json({'request_data': dict(task=task, source=source)}))]
     data = dict(task=task, source=source)
@@ -174,7 +183,7 @@ def build_context(task, source, schema, *, schema_context='include', context_met
         spelling in text for text in (task, source) if isinstance(text, str) for spelling in spellings)
     if schema is not None and not embedded:
         data['schema'] = schema
-    return [dict(role='system', content=PROTOCOL),
+    return [dict(role='system', content=protocol),
             dict(role='user', content=_json({'request_data': data}))]
 
 
@@ -311,7 +320,7 @@ def _text_question_data(packet):
     return '\n'.join(lines)
 
 
-def render_question(packet, *, schema_context='include'):
+def render_question(packet, *, schema_context='include', template_bundle=None):
     """Fixed stems, compiler metadata, and response shapes; no LLM phrasing pass."""
     if schema_context not in {'include', 'omit'}:
         raise ValueError('INVALID_SCHEMA_CONTEXT: ' + str(schema_context))
@@ -350,6 +359,11 @@ def render_question(packet, *, schema_context='include'):
                   'Each entry is {"path":PATH,"status":"present","value":VALUE}. '
                   'Only optional fields may instead use {"path":PATH,"status":"missing"}. '
                   'Do not regroup, reorder, or invent paths; explicit null, false, and zero are present values.')
+    if template_bundle is not None:
+        from implementation.prompt_template_bundle import TemplateBundle
+        if not isinstance(template_bundle, TemplateBundle):
+            raise ValueError('FROZEN_TEMPLATE_BUNDLE_REQUIRED')
+        stem = template_bundle.instruction(packet.kind.value, stem)
     return dict(role='user', content=stem + '\n' + (_text_question_data(packet) if schema_context == 'omit' else _json(data)) + '\nAnswer: ' + answer)
 
 

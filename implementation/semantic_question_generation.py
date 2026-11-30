@@ -85,14 +85,14 @@ class LocalAnswerEngine:
 
 
 def generate_semantic_questions(session, prepared, holes, linked, artifact_path, *,
-                                measure_mass=True, observer=None, schema_context='include'):
+                                measure_mass=True, observer=None, schema_context='include', template_bundle=None):
     """Reasoning off, fresh document context, exact answer tokens retained in KV."""
     if session.ids or session.calls or getattr(session, 'cache', None) is not None:
         raise ValueError('FRESH_MODEL_SESSION_REQUIRED')
     case = prepared['case']
     context_metadata = {}
     messages = build_context(case['task'], case.get('source', ''), case['schema'],
-                             schema_context=schema_context, context_metadata=context_metadata)
+                             schema_context=schema_context, context_metadata=context_metadata, template_bundle=template_bundle)
     from implementation.prompt_model_catalog import adapt_context, chat_policy
     model_id = getattr(session, 'model_id', '')
     messages = adapt_context(messages, model_id)
@@ -121,7 +121,7 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
                 result = decision
                 break
             lowered = lower_decision(case, decision, registry)
-            question = render_question(lowered.question, schema_context=schema_context)['content']
+            question = render_question(lowered.question, schema_context=schema_context, template_bundle=template_bundle)['content']
             if acknowledgement is not None:
                 question = 'Previous accepted choice:\n' + acknowledgement + '\n\n' + question
             if previous_ids is None:
