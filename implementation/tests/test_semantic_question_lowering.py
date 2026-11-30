@@ -118,8 +118,8 @@ class LoweringTests(unittest.TestCase):
         schema={'properties':{'x':leaf},'$defs':{'value':{'type':'string','minLength':2,'description':'Target description'}}}
         result=lower_decision(self.case(schema),self.decision('OPTIONAL_VALUE','/x',schema_constraints={'type':'string'}),OptionRegistry())
         self.assertEqual(result.question.field.description,'Use this field description')
-        self.assertEqual(result.question.field.restrictions['source_schema'],leaf)
-        self.assertEqual(result.question.field.restrictions['source_reference_targets']['#/$defs/value'],schema['$defs']['value'])
+        self.assertEqual(result.question.field.restrictions['source_schema'],{k:v for k,v in leaf.items() if k!='description'})
+        self.assertNotIn('source_reference_targets',result.question.field.restrictions)
 
     def test_selected_branch_ancestor_refs_keep_resolution_root(self):
         schema={'properties':{'group':{'properties':{'x':{'description':'Unselected'}}}},
@@ -143,6 +143,20 @@ class LoweringTests(unittest.TestCase):
         result=lower_decision(self.case(schema),self.decision('VALUE','/group/x',schema_constraints={'type':'string'}),OptionRegistry())
         # Existing projection remains available; no fabricated merged schema.
         self.assertNotIn('source_reference_targets',result.question.field.restrictions)
+
+    def test_compound_reference_target_not_repeated_in_question(self):
+        target={'type':'object','description':'Resource metadata.',
+                'properties':{'unneeded_'+str(i):{'type':'string'} for i in range(200)}}
+        schema={'properties':{'metadata':{'$ref':'#/$defs/metadata'}},'$defs':{'metadata':target}}
+        for kind in ('PRESENCE','CHOICE'):
+            d=self.decision(kind,'/metadata',options=['omit','include'])
+            result=lower_decision(self.case(schema),d,OptionRegistry())
+            text=render_question(result.question)['content']
+            self.assertNotIn('unneeded_',text)
+            self.assertNotIn('source_reference_targets',text)
+        result=lower_decision(self.case(schema),self.decision('CHOICE','',options=['a','b']),OptionRegistry())
+        # The repair must not introduce a second full root schema.
+        self.assertNotIn('source_reference_targets',render_question(result.question)['content'])
 
     def test_nonreference_role_projection_is_unchanged_and_cycles_stop(self):
         schema={'type':'object','properties':{'known':{'type':'string'}}}

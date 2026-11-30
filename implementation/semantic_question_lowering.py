@@ -58,7 +58,7 @@ def _source_field(schema, decision):
         return target
 
     def chain(node, document):
-        nodes, references, seen = [], {}, set()
+        nodes, references, seen = [], set(), set()
         while True:
             nodes.append(node)
             if not isinstance(node, dict) or not isinstance(node.get('$ref'), str):
@@ -75,7 +75,7 @@ def _source_field(schema, decision):
                     document = schema
             if target is None:
                 return None
-            references[ref] = deepcopy(target)
+            references.add(ref)
             node = target
 
     node, document = root, root
@@ -185,9 +185,24 @@ def lower_decision(case, decision, registry, *, choice_encoding='index'):
     local = packet['schema_constraints']['local']
     projection = _source_field(case['schema'], decision)
     description = packet.get('description') or ''
-    references = {}
     if projection is not None:
-        local, source_description, references = projection
+        source_local, source_description, _ = projection
+        # Restore descriptions without repeating compound schemas already in
+        # request_data. Keep scalar assertions and leaf reference wrappers;
+        # reference targets remain in the original context, not each question.
+        if isinstance(source_local, dict):
+            types = source_local.get('type', [])
+            types = [types] if isinstance(types, str) else types
+            compound = {'properties', 'patternProperties', 'items', 'prefixItems',
+                        '$defs', 'definitions', 'allOf', 'anyOf', 'oneOf',
+                        'additionalProperties', 'dependentSchemas', 'contains'}
+            if not compound.intersection(source_local) and (
+                    '$ref' in source_local or
+                    (types and set(types) <= {'string', 'number', 'integer', 'boolean', 'null'})):
+                local = deepcopy(source_local)
+                # The exact description is rendered once as field metadata.
+                if local.get('description') == source_description:
+                    local.pop('description', None)
         # Preserve specialized role instructions supplied by prompt_packet.
         if not description:
             description = source_description
@@ -195,8 +210,6 @@ def lower_decision(case, decision, registry, *, choice_encoding='index'):
     restrictions = {'schema': constraints}
     if local is not True and exact_json(_canonical(local)) != exact_json(_canonical(constraints)):
         restrictions['source_schema'] = deepcopy(local)
-    if references:
-        restrictions['source_reference_targets'] = references
     if packet.get('domain_restrictions'):
         restrictions['domain_restrictions'] = deepcopy(packet['domain_restrictions'])
     options = ()
