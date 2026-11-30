@@ -21,6 +21,18 @@ The existing compiler/linker still checks schema feasibility and local tokenizer
 completion. Context admission neither drops alternatives nor reduces answer
 allowances, edits sources, retries answers, or weakens masks.
 
+## User-facing acceptance boundary
+
+Successful schema compilation is only the reusable preparation stage. A request is
+accepted for generation only after schema feasibility, tokenizer-level bounded
+completion, and request-specific context admission all succeed. Before this point,
+report "cannot guarantee completion with this configuration" when admission fails.
+After this point, the required result is a complete schema-valid document; context
+exhaustion or a dead end is an implementation/contract failure, not an allowed
+fallback. The guarantee assumes the backend continues executing decode steps;
+it is not a wall-clock latency bound. Context admission is one necessary check,
+not by itself a proof of full generator correctness or completion.
+
 ## Two different context contracts
 
 | Mode | Context needed | Information visible at a hole |

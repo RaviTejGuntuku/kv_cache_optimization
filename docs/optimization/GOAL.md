@@ -26,6 +26,33 @@ Performance claims require matched settings; do not select tasks by observed win
 This clarification supersedes earlier semantic-first priorities below and in the
 optimization workflow. Existing frozen manifests and raw results remain unchanged.
 
+## Acceptance means completion — clarification, 2026-11-30
+
+The user-facing acceptance boundary is admission of a specific request, not merely
+successful schema compilation. Admission includes the schema, source/task, linked
+model/tokenizer, prompt mode, and declared execution limits. Reusable schema
+compilation alone must not be presented as acceptance of every future request.
+
+- Before acceptance: reject unsupported schemas or report that completion cannot
+  be guaranteed for this execution configuration (including context overflow).
+  A conservative refusal is allowed; do not claim it proves unsatisfiability.
+- After acceptance: produce a complete schema-valid document within the certified
+  generation limits. Every permitted model choice must preserve a feasible bounded
+  continuation; local validity without eventual completion is insufficient.
+- Accepted requests that hit context exhaustion, generation-budget exhaustion,
+  constructor dead ends, or invalid output violate the intended contract. They
+  must not be reclassified as acceptable failures or hidden by dropping rows.
+- An external wall-clock cutoff does not establish a token-bound violation, but
+  the resulting incomplete request is still not successful completion. Backend
+  outages/cancellation are separately reported execution interruptions, not valid
+  completions; progress of the serving backend is an explicit guarantee assumption.
+
+Report admission coverage separately from valid completion among admitted requests,
+with all-task outcomes retained. Target: 100% valid completion among admitted
+requests, subject to the stated backend-progress assumption. Early context refusal
+is acceptable and must not be confused with an accepted request failing later.
+These are requirements, not a claim that the current implementation proves them.
+
 ## Priority and sequence
 
 1. Checkpoint relevant project changes on main and push to origin, preserving

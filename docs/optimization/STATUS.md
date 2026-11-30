@@ -3,6 +3,16 @@
 Updated2026-11-29. New goal contract: [GOAL.md](GOAL.md).
 User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptance entries below are historical and superseded.
 
+## Acceptance contract clarified — 2026-11-30
+
+User explicitly accepts pre-generation context/configuration refusals. Once a
+request is accepted, completion with a schema-valid document is required. Schema
+compilation alone is not request admission. Track admission coverage and valid
+completion among admitted requests separately; later context failures, dead ends,
+and invalid outputs remain defects. This is the target contract, not a claim that
+all current implementation paths have been verified. See GOAL.md and
+STATIC_CONTEXT_ADMISSION.md. No runtime code or existing results changed here.
+
 ## Revised priorities — 2026-11-30
 
 User accepts trailing XGrammar on semantic accuracy. Primary objective is
