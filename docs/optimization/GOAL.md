@@ -53,6 +53,26 @@ requests, subject to the stated backend-progress assumption. Early context refus
 is acceptable and must not be confused with an accepted request failing later.
 These are requirements, not a claim that the current implementation proves them.
 
+## Universal adversarial completion gate — 2026-11-30
+
+User clarification: AOT admission must certify valid completion even for an
+adversarial learned hole-filler. Existence of a satisfying witness is insufficient.
+For every reachable runtime state and every model action permitted by the local
+mask/menu, a schema-valid continuation must remain within the remaining certified
+answer and context budgets. A finite progress measure must ensure completion even
+when the filler always prefers extending its answer or taking the longest branch.
+EOS may be forced only at an accepting local state; forced termination must never
+truncate an invalid value. Deterministic plan transitions must preserve global
+feasibility, not merely local value validity. The adversary cannot bypass masks.
+
+AOT checks and runtime invariant enforcement jointly discharge this contract.
+Adversarial tests must use the production plan/masks and include delayed EOS,
+longest branches, repeated collections and other supported interactions. Passing
+sampled adversaries is regression evidence, not a proof over every allowed action.
+Report which invariants are established and which are unverified. A wall-clock
+observation cutoff is separate from token/context boundedness and still counts as
+an incomplete experiment result; do not rename it successful completion.
+
 ## Priority and sequence
 
 1. Checkpoint relevant project changes on main and push to origin, preserving
