@@ -16,6 +16,7 @@ OPTIMIZATION_COHORTS = {
     'initial': '20261129_original60_json_stream',
     'boundary_v2': '20261129_original60_boundary_v2',
     'prompt_v3': '20261129_original60_prompt_v3',
+    'semantic_questions': '20261129_original60_semantic_questions',
 }
 
 
