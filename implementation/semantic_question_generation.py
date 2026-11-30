@@ -93,6 +93,10 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
     context_metadata = {}
     messages = build_context(case['task'], case.get('source', ''), case['schema'],
                              schema_context=schema_context, context_metadata=context_metadata)
+    from implementation.prompt_model_catalog import adapt_context, chat_policy
+    model_id = getattr(session, 'model_id', '')
+    messages = adapt_context(messages, model_id)
+    context_metadata['chat_policy'] = chat_policy(model_id)
     context_metadata['local_constraint_rendering'] = 'english' if schema_context == 'omit' else 'schema_json'
     trace, registry = [], OptionRegistry()
     previous_ids = None

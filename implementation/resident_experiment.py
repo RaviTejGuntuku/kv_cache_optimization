@@ -189,7 +189,7 @@ def disk_check(system, artifact, path, baselines, vocabulary, tokenizer, vocab_s
 
 
 def evaluate(task, system, artifact, baselines, model, tokenizer, backend, session_type, seconds, seed,
-             checkpoint=None, interface="questions", prompt_style="upstream", decoding="sampled", schema_context="include"):
+             checkpoint=None, interface="questions", prompt_style="upstream", decoding="sampled", schema_context="include", model_id=MODEL, model_revision=REVISION):
     from implementation.json_stream import validate_prompt_style
     validate_prompt_style(prompt_style, interface)
     if interface not in {"questions", "json_stream", "semantic_questions"}:
@@ -197,7 +197,7 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
     validate_schema_context(schema_context, interface)
     sampling = sampling_config(decoding)
     backend.seed_phase(seed)
-    session = session_type(model, tokenizer, MODEL, generation_seconds=seconds, instrument=True)
+    session = session_type(model, tokenizer, model_id, generation_seconds=seconds, instrument=True)
     if checkpoint is not None:
         session.checkpoint = checkpoint
     session.config.update(sampling)
@@ -208,7 +208,7 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
             # Include prompt construction/tokenization in the generation deadline.
             session.generation_started = events[event]
             session.deadline = events[event] + seconds
-    row = dict(id=task['id'], system=system, reasoning=False, mask_mode=2 if system=='ours' else None,
+    row = dict(id=task['id'], system=system, model=model_id, model_revision=model_revision, reasoning=False, mask_mode=2 if system=='ours' else None,
                schema=task['schema'], original_input=task['input'], retries=0, prompt_style=prompt_style,
                decoding=decoding, sampling=sampling, schema_context=schema_context,
                artifact_cache='resident', generation_cap_seconds=seconds, generation_ran=True)

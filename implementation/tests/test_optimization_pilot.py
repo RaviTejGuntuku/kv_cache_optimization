@@ -10,6 +10,16 @@ from implementation.optimization_pilot import run_tasks, selected_tasks, TASKS, 
 
 
 class OptimizationPilotTests(unittest.TestCase):
+    def test_model_revision_pins_and_explicit_override(self):
+        from implementation.prompt_model_catalog import pinned_revision, require_text_causal_config
+        self.assertEqual(pinned_revision('Qwen/Qwen3-14B'), '40c069824f4251a91eefaf281ebe4c544efd3e18')
+        self.assertEqual(pinned_revision('custom/model', 'a'*40), 'a'*40)
+        for revision in ('main','v1','abc'):
+            with self.assertRaisesRegex(ValueError, 'PINNED_MODEL_REVISION'):
+                pinned_revision('custom/model',revision)
+        with self.assertRaisesRegex(ValueError,'MULTIMODAL_MODEL_ADAPTER'):
+            require_text_causal_config(SimpleNamespace(text_config=object()))
+
     def test_diagnostic_selection_is_frozen_and_sourceful(self):
         full=selected_tasks(TASKS)
         self.assertEqual(len(full),60)
@@ -70,6 +80,8 @@ class OptimizationPilotTests(unittest.TestCase):
                 self.assertEqual(kw['interface'],'json_stream')
                 self.assertEqual(kw['prompt_style'],'extraction_complete')
                 self.assertEqual(kw['decoding'],'greedy')
+                self.assertEqual(kw['model_id'],'Qwen/Qwen3-8B')
+                self.assertEqual(len(kw['model_revision']),40)
                 self.assertEqual(kw['schema_context'],'include')
                 self.assertTrue((args.output/'started'/'test.json').exists())
                 return dict(status='valid_completion')

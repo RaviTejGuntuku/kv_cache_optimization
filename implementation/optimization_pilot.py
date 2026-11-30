@@ -15,6 +15,7 @@ from implementation import resident_experiment as resident
 from implementation.headroom_replay import write_immutable, export_vocabulary
 from implementation.targeted60_experiment import finish_row, save_once, preflight
 from implementation.completion_certificate import policy_values
+from implementation.prompt_model_catalog import pinned_revision, model_layout, adapt_context, chat_policy
 
 TASKS = Path('experiments/specs/targeted_semantic60/tasks.json')
 # Selected from the completed source audit, before new model results.
@@ -39,6 +40,8 @@ def run_tasks(args, tasks, tokenizer, vocabulary, vocab_size, model, backend, se
     resident.validate_schema_context(schema_context, getattr(args, "interface", "json_stream"))
     decoding = getattr(args, "decoding", "sampled")
     sampling = resident.sampling_config(decoding)
+    model_id = getattr(args, "model", resident.MODEL)
+    model_revision = pinned_revision(model_id, getattr(args, "revision", None))
     for task in tasks:
         result_path = args.output/'evaluations'/f'{task["id"]}.json'
         reserved = args.output/'started'/f'{task["id"]}.json'
@@ -46,7 +49,7 @@ def run_tasks(args, tasks, tokenizer, vocabulary, vocab_size, model, backend, se
             continue
         if reserved.exists():
             write_immutable(result_path, dict(id=task['id'], system='ours', status='interrupted',
-                generation_ran=None, retries=0, decoding=decoding, sampling=sampling, schema_context=schema_context, note='Reserved cell not rerun automatically'))
+                generation_ran=None, retries=0, model=model_id, model_revision=model_revision, decoding=decoding, sampling=sampling, schema_context=schema_context, note='Reserved cell not rerun automatically'))
             continue
         print('PREPARE '+task['id'], flush=True)
         artifact = None
@@ -70,13 +73,13 @@ def run_tasks(args, tasks, tokenizer, vocabulary, vocab_size, model, backend, se
                 row = dict(id=task['id'],system='ours',status=prep['status'],
                            generation_ran=False,preparation=prep,retries=0)
             else:
-                write_immutable(reserved,dict(started_at=time.time(),interface=args.interface,seed=args.seed,decoding=decoding,sampling=sampling,schema_context=schema_context))
+                write_immutable(reserved,dict(started_at=time.time(),model=model_id,model_revision=model_revision,interface=args.interface,seed=args.seed,decoding=decoding,sampling=sampling,schema_context=schema_context))
                 print('GENERATE '+task['id'],flush=True)
                 row = resident.evaluate(task,'ours',artifact,None,model,tokenizer,backend,
-                    session_type,args.generation_seconds,args.seed,decoding=decoding,schema_context=schema_context,interface=args.interface,prompt_style=getattr(args,'prompt_style','upstream'),
+                    session_type,args.generation_seconds,args.seed,model_id=model_id,model_revision=model_revision,decoding=decoding,schema_context=schema_context,interface=args.interface,prompt_style=getattr(args,'prompt_style','upstream'),
                     checkpoint=lambda snap:write_immutable(args.output/'checkpoints'/task['id']/f'{time.time_ns()}.json',snap))
                 row = finish_row(task,row,prep,'cold')
-            row.update(reasoning=False,seed=args.seed,retries=0,condition='cold',decoding=decoding,sampling=sampling,schema_context=schema_context,
+            row.update(model=model_id,model_revision=model_revision,reasoning=False,seed=args.seed,retries=0,condition='cold',decoding=decoding,sampling=sampling,schema_context=schema_context,
                        generation_interface=args.interface,prompt_style=getattr(args,'prompt_style','upstream'))
             write_immutable(result_path,row)
             print('RESULT '+task['id']+' '+row['status'],flush=True)
@@ -94,11 +97,14 @@ def main():
     parser.add_argument('--prompt-style',choices=['upstream','extraction_complete'],default='upstream')
     parser.add_argument('--generation-seconds',type=float,default=300)
     parser.add_argument('--seed',type=int,default=0)
+    parser.add_argument('--model',default=resident.MODEL)
+    parser.add_argument('--revision',help='Immutable model commit; known models have pinned defaults')
     parser.add_argument('--decoding',choices=['sampled','greedy'],default='sampled')
     parser.add_argument('--schema-context',choices=['include','omit'],default='include')
     parser.add_argument('--source-revision',help='Verified source commit for a synced checkout without Git metadata')
     parser.add_argument('--preflight-only',action='store_true')
     args = parser.parse_args()
+    args.revision = pinned_revision(args.model, args.revision)
     from implementation.json_stream import validate_prompt_style
     validate_prompt_style(args.prompt_style,args.interface)
     resident.validate_schema_context(args.schema_context,args.interface)
@@ -111,15 +117,32 @@ def main():
         print(json.dumps(dict(tasks=[t['id'] for t in tasks],checks=checks,systems=['ours'])));return
     import torch
     import xgrammar as xgr
-    from transformers import AutoTokenizer, AutoConfig, GenerationConfig, AutoModelForCausalLM
+    from transformers import AutoTokenizer, AutoConfig, GenerationConfig, AutoModelForCausalLM, AutoModelForImageTextToText
     from benchmarking.grammar_headroom import structured_generation_session as backend
     if not torch.cuda.is_available() or torch.cuda.device_count()!=1:
         raise RuntimeError('Exactly one visible GPU required')
     torch.set_num_threads(8)
     sources = list(Path('implementation').glob('*.py')) + [resident.COMPILER,resident.RUNTIME,
         resident.RUNTIME.with_name('mask-server'),Path(backend.__file__)]
-    manifest = dict(protocol='ours-semantic-pilot-v1',systems=['ours'],model=resident.MODEL,
-        model_revision=resident.REVISION,reasoning=False,interface=args.interface,prompt_style=args.prompt_style,
+    config = AutoConfig.from_pretrained(args.model,revision=args.revision)
+    text_config, loader_name = model_layout(config)
+    tokenizer = AutoTokenizer.from_pretrained(args.model,revision=args.revision)
+    generation = GenerationConfig.from_pretrained(args.model,revision=args.revision)
+    eos = set(generation.eos_token_id if isinstance(generation.eos_token_id,list) else [generation.eos_token_id])
+    if None in eos:
+        raise ValueError('MODEL_EOS_REQUIRED')
+    # Verify the actual conversation shape before allocating model weights.
+    messages = [dict(role='user',content='source')]
+    if args.interface != 'json_stream':
+        messages = [dict(role='system',content='protocol')] + messages
+        messages += [dict(role='assistant',content='1'),dict(role='user',content='next question')]
+    if args.interface != 'json_stream':
+        messages = adapt_context(messages, args.model)
+    tokenizer.apply_chat_template(messages,tokenize=True,add_generation_prompt=True,
+                                  enable_thinking=False,date_string='09 Nov 2026')
+    template = tokenizer.get_chat_template()
+    manifest = dict(protocol='ours-semantic-pilot-v1',systems=['ours'],model=args.model,
+        model_revision=args.revision,reasoning=False,interface=args.interface,prompt_style=args.prompt_style,
         seed=args.seed,decoding=args.decoding,schema_context=args.schema_context,sampling=resident.sampling_config(args.decoding),completion_policy=args.policy,
         generation_seconds=args.generation_seconds,repetitions=1,retries=0,
         cross_document_kv=False,within_document_kv=True,
@@ -127,29 +150,36 @@ def main():
         tasks=[t['id'] for t in tasks],task_manifest_sha256=hashlib.sha256(args.tasks.read_bytes()).hexdigest(),
         source_revision=args.source_revision or subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
         source_hashes={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources},
+        model_metadata=dict(model_type=config.model_type,architectures=config.architectures,
+            loader=loader_name,context_tokens=text_config.max_position_embeddings,chat_policy=chat_policy(args.model),
+            vocab_size=text_config.vocab_size,tokenizer_size=len(tokenizer),eos_token_ids=sorted(eos),
+            tokenizer_class=type(tokenizer).__name__,chat_template_sha256=hashlib.sha256(template.encode()).hexdigest(),
+            generation_config=generation.to_dict(),chat_template_kwargs=dict(enable_thinking=False,date_string='09 Nov 2026')),
         versions={p:importlib.metadata.version(p) for p in ('torch','transformers','xgrammar')},
         semantic_preflight=checks,comparison='saved historical correctness only; no paired timing claim')
     args.output.mkdir(parents=True,exist_ok=True)
     save_once(args.output/'manifest.json',manifest)
-    tokenizer = AutoTokenizer.from_pretrained(resident.MODEL,revision=resident.REVISION)
-    config = AutoConfig.from_pretrained(resident.MODEL,revision=resident.REVISION)
-    generation = GenerationConfig.from_pretrained(resident.MODEL,revision=resident.REVISION)
-    eos = set(generation.eos_token_id if isinstance(generation.eos_token_id,list) else [generation.eos_token_id])
     # Token-byte export only: no baseline grammar compilation or model generation.
-    info = xgr.TokenizerInfo.from_huggingface(tokenizer,vocab_size=config.vocab_size,stop_token_ids=sorted(eos))
+    info = xgr.TokenizerInfo.from_huggingface(tokenizer,vocab_size=text_config.vocab_size,stop_token_ids=sorted(eos))
     vocabulary = args.output/'vocabulary.json'
     export_vocabulary(info,tokenizer,eos,vocabulary)
     start = time.monotonic()
-    model = AutoModelForCausalLM.from_pretrained(resident.MODEL,revision=resident.REVISION,
+    loader = AutoModelForCausalLM if loader_name == 'AutoModelForCausalLM' else AutoModelForImageTextToText
+    model = loader.from_pretrained(args.model,revision=args.revision,
         dtype=torch.bfloat16,attn_implementation='sdpa',device_map={'':'cuda:0'}).eval()
+    if loader_name == 'AutoModelForImageTextToText':
+        # Session uses a flat context attribute; forward still consumes the
+        # official multimodal config and its unmodified text/vision subconfigs.
+        model.config.max_position_embeddings = text_config.max_position_embeddings
     write_immutable(args.output/'startups'/f'{time.time_ns()}.json',dict(
-        model_load_seconds=time.monotonic()-start,gpu=torch.cuda.get_device_name(0)))
+        model_load_seconds=time.monotonic()-start,gpu=torch.cuda.get_device_name(0),
+        model=args.model,model_revision=args.revision))
     session_type = resident.timed_session_class(backend)
-    warmup = session_type(model,tokenizer,resident.MODEL,generation_seconds=60,instrument=True)
+    warmup = session_type(model,tokenizer,args.model,generation_seconds=60,instrument=True)
     warmup.generate(tokenizer.encode('Hello',add_special_tokens=False),1,phase='final')
     warmup.cache=warmup.logits=None
     del warmup
-    run_tasks(args,tasks,tokenizer,vocabulary,config.vocab_size,model,backend,session_type)
+    run_tasks(args,tasks,tokenizer,vocabulary,text_config.vocab_size,model,backend,session_type)
 
 
 if __name__=='__main__':main()

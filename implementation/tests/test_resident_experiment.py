@@ -28,6 +28,19 @@ class Tokenizer:
 class ResidentTests(unittest.TestCase):
     task = dict(id='test', schema={'type':'null'}, input={'prompt_or_description':'Return null'})
 
+    def test_explicit_model_identity_reaches_session_and_result(self):
+        names = []
+        class NamedSession(Session):
+            def __init__(self, model, tokenizer, name, **kwargs):
+                names.append(name)
+                super().__init__(model, tokenizer, name, **kwargs)
+        row = evaluate(self.task, 'unconstrained', None, None, None, Tokenizer(),
+            SimpleNamespace(seed_phase=lambda _:None), NamedSession, 300, 0,
+            model_id='Qwen/Qwen3-14B', model_revision='a'*40)
+        self.assertEqual(names,['Qwen/Qwen3-14B'])
+        self.assertEqual(row['model'],'Qwen/Qwen3-14B')
+        self.assertEqual(row['model_revision'],'a'*40)
+
     def test_decoding_settings_and_baseline_diagnostics(self):
         from implementation.resident_experiment import SAMPLING, sampling_config
         self.assertEqual(sampling_config(), SAMPLING)
