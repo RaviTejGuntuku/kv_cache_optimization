@@ -22,7 +22,7 @@ Finite indices remain stable across repeated item menus. A removed alternative l
 
 The stable-index DFA is prepared and sealed with the artifact. Its capacity is derived from the number of plan sites and maximum menu width, bounding the union of their alternatives without enumerating execution paths. It is not a schema rejection threshold. Runtime excludes currently unavailable IDs.
 
-The DFA has logarithmic state count in this capacity, but this implementation enumerates unavailable IDs at question setup. That setup is linear in capacity (with set membership for the current menu), not logarithmic. Optimize only after the semantic evaluation identifies whether it matters.
+The DFA has logarithmic state count in this capacity, but this implementation enumerates unavailable IDs at question setup and checks membership in the current menu. Setup therefore scales with capacity times menu size, not logarithmically. Optimize only after the semantic evaluation identifies whether it matters.
 
 ## Context and masks
 
