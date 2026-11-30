@@ -3,6 +3,17 @@
 Updated2026-11-29. New goal contract: [GOAL.md](GOAL.md).
 User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptance entries below are historical and superseded.
 
+## Platform steering: RunPod development, TACC final comparison
+
+User selected RunPod for prompt optimization/follow-up tests. TACC job1180916
+cancelled while pending; no GPU evaluations ran. Original pilot source and split
+remain frozen. No current RunPod pod was found for the previous session name.
+Two matching >=48GB GPUs, <=$2/hour each, up to4hours proposed; specific billed
+session approval required before provisioning. GEPA is implemented and CPU-tested,
+not yet model-tested. Final frozen four-system/four-model evaluation stays onTACC.
+Actual forced-token baseline loop and new60scorer now CPU-tested; root integration
+and GPU checks remain gates, not claimed measured wins.
+
 ## TACC GEPA pilot — current
 
 User directly authorized real automatic prompt optimization, multi-model12 and

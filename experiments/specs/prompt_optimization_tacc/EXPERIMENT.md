@@ -1,8 +1,10 @@
-# TACC deterministic prompt optimization and frozen comparison
+# Deterministic prompt optimization and frozen comparison
 
 Authorized by the user's direct request to use an automatic optimizer, evaluate
 templates on the development12 and original60, then compare four systems/models.
-This is implementation authorization; no RunPod session is authorized or needed.
+This is implementation authorization. Platform update: user selected RunPod for
+optimization/follow-up tests and TACC for the frozen final comparison. A specific
+RunPod billed session still requires approval before provisioning.
 
 ## Stage A: actually optimize, then measure transfer
 
@@ -80,7 +82,21 @@ no logits have no fabricated removed mass. Save exact prompts, outputs and hashe
 Five-minute generation ceilings remain explicit censoring; repeated loops are
 preserved, not retried. Allocation cutoffs are administrative, separate failures.
 
-## TACC lifecycle and pilot gates
+## Platform update and lifecycle gates
+
+The first TACC pilot job1180916 was cancelled while pending, at the user's
+request to move follow-up work to RunPod. No model evaluations ran. Use the same
+GEPA/renderer/split contract on RunPod, preserving hardware/software provenance;
+the existing driver module name does not imply that results were measured on TACC.
+Proposed RunPod session: two matching GPUs with at least48GB each, at up to
+$2/hour/GPU plus storage, up to4hours, lifecycle guard enabled. Start with
+a real GEPA pilot; after verifying raw artifacts locally, parallelize candidate
+search/validation across workers. Evaluate fixed12 on four models, then original60
+confirmation for selected candidates. Never select winners on the final new60.
+
+The section below records the original TACC pilot plan and applies to future
+TACC smoke tests, not an instruction to resubmit the cancelled optimization job.
+
 
 First planned allocation: one node, gh-dev, one hour, only after local tests,
 authenticated SSH, pinned-image availability and runtime checks. State node count,
