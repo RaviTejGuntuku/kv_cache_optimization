@@ -3,6 +3,22 @@
 Updated2026-11-29. New goal contract: [GOAL.md](GOAL.md).
 User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptance entries below are historical and superseded.
 
+## RunPod allocated; three-way pilot queued — 2026-11-30 12:02 Central
+
+Pod gb71marpcwvgw7:4xA100-SXM4-80GB, secure pool, actual$8.76/hour total.
+User approved the$2.19/GPU-hour increase. Four-hour deadline1796075947
+(2026-11-30 15:59:07 Central); maintained guard remains enabled. Source upload
+needed no-owner/no-group for shared-volume permissions; fixed maintained sync-up.
+Targeted apt installation recovered bootstrap upgrade failure. Setup is active;
+pilot launcher waits for compiler/runtime build and all pinned model downloads.
+No evaluation rows yet. Source/config hashes recorded by runner; no retries.
+
+Local results:experiments/results/20261130_short_context60_comparison, synced every
+60seconds by bounded collector. Remote:/workspace/short-context60. Pilot runs
+--through-task1 for all4models, retaining the full60 manifest; after inspecting
+pilot results continue without that flag, skipping already completed cells.
+Systems:ours,xgrammar_ordered,unconstrained;300cells/model,1200total.
+
 ## Provisioning retried — 2026-11-30 11:10 Central
 
 On renewed user request, retried4xL40S secure,4xRTX PRO6000 Blackwell96GB
