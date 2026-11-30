@@ -53,9 +53,10 @@ class SemanticQuestionPromptTests(unittest.TestCase):
     def test_optional_value_separates_missing_from_explicit_values(self):
         packet = Question(Kind.OPTIONAL_VALUE, Field('/density',restrictions={'type':['number','null']}))
         prompt = render_question(packet)['content']
-        self.assertIn('"status":"present","value":VALUE',prompt)
-        self.assertIn('"status":"missing"',prompt)
-        self.assertIn('null, false, zero, or empty value is present',prompt)
+        self.assertIn('supported scalar as JSON, without a wrapper',prompt)
+        self.assertIn('{"missing":true}',prompt)
+        self.assertIn('null, false, zero, or empty string is present',prompt)
+        self.assertNotIn('"status"',prompt)
         self.assertIn('include source-supported information',prompt)
 
     def test_list_is_one_complete_answer_without_count_question(self):

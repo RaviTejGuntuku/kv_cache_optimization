@@ -13,14 +13,14 @@ class Kind(str, Enum):
     CATEGORY = 'category'
     VALUE = 'value'
     OPTIONAL_VALUE = 'optional_value'
-    SIMPLE_LIST = 'simple_list'
+    SIMPLE_LIST = 'simple_list'  # Scalar items only; complex lists are decomposed by the compiler.
     GROUP = 'group'
 
 
 @dataclass(frozen=True)
 class Option:
     id: str
-    index: int
+    index: int  # Stable prompt index; integration maps it to the current runtime option index.
     value: Any
     description: str = ''
 
@@ -79,7 +79,9 @@ PROTOCOL = (
     'only the current question using its answer contract. Do not output field names '
     'instead of their values. Preserve source identifiers exactly. Include all '
     'requested source-supported list items; do not invent facts or filler items. '
-    'Missing information is different from an explicit null, false, zero, or empty value. '
+    'For an optional scalar question, return the supported scalar itself; return '
+    '{"missing":true} only when information is missing or excluded by the request. '
+    'Explicit null, false, zero, and empty strings are present values, not missing. '
     'A resolved_choice message acknowledges a previously selected semantic value; '
     'its index is not the value. Output only the specified JSON answer, without prose '
     'or markdown. The runtime assembles the final document.'
@@ -129,12 +131,13 @@ def render_question(packet):
     elif packet.kind == Kind.OPTIONAL_VALUE:
         stem = ('Does the request and source support including this optional field? '
                 'Follow the requested inclusion policy; otherwise include source-supported information.')
-        answer = ('If supported: {"status":"present","value":VALUE}. '
-                  'If information is missing or the request excludes the field: {"status":"missing"}. '
-                  'An explicitly supported null, false, zero, or empty value is present, not missing.')
+        answer = ('The supported scalar as JSON, without a wrapper. '
+                  'If information is missing or the request excludes the field: {"missing":true}. '
+                  'An explicitly supported null, false, zero, or empty string is present; '
+                  'return that scalar itself. The missing sentinel is an object, never a scalar value.')
     elif packet.kind == Kind.SIMPLE_LIST:
         stem = 'What is the complete list of requested source-supported values for this field?'
-        answer = ('One complete JSON array of values. Include every requested source-supported item; '
+        answer = ('One complete JSON array of scalar values. Include every requested source-supported item; '
                   'do not answer with a count or add filler to reach a count. Follow the requested order '
                   'when specified; otherwise retain source order.')
     else:
@@ -148,7 +151,11 @@ def render_question(packet):
 
 
 def acknowledge_choice(packet, answer):
-    """Resolve a validated category answer to explicit stable ID and semantic value."""
+    """Resolve a prompt answer to stable identity and semantic value.
+
+    The returned index is the stable prompt index, not necessarily the current
+    runtime option index. The integration layer performs that remapping.
+    """
     if packet.kind != Kind.CATEGORY:
         raise ValueError('ACKNOWLEDGEMENT_REQUIRES_CATEGORY')
     if packet.choice_encoding == 'index':
