@@ -1,5 +1,6 @@
 """Real-schema fixture reachability and atomic optional dependency bookkeeping."""
 import json
+from decimal import Decimal
 from pathlib import Path
 import tempfile
 import unittest
@@ -12,7 +13,7 @@ from implementation.schema_validation import validator_for
 
 class SemanticQuestionFixtures(unittest.TestCase):
     def test_real_task_questions_are_atomic_at_targeted_paths(self):
-        tasks={t['id']:t for t in json.loads(TASKS.read_text())['tasks']}
+        tasks={t['id']:t for t in json.loads(TASKS.read_text(),parse_float=Decimal)['tasks']}
         for identity in IDENTITIES:
             with self.subTest(identity=identity):
                 result=fixture(tasks[identity])
