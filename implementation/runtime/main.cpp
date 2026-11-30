@@ -16,6 +16,7 @@
 #include "fresh_string.hpp"
 #include "string_length_dfa.hpp"
 #include "stream_frontier.hpp"
+#include "local_answer.hpp"
 using J = nlohmann::ordered_json;
 struct Stop { J response; };
 void error(const std::string& code, const std::string& detail) {
@@ -410,7 +411,8 @@ struct Executor {
     J answers; size_t used=0; J committed=J::object(); J unconstrained_number=J::object();
     J procedures=J::array();
     J selected_contains=J::object();
-    bool interactive=false, expose_prefix=false;
+    bool interactive=false, expose_prefix=false, semantic=false;
+    LocalAnswers local_answers{};
     std::string json_prefix{};
     bool object_fragment=false, leading_comma=false;
     struct PrefixScope {
@@ -449,6 +451,104 @@ struct Executor {
             throw Stop{J{{"status","error"},{"code",code},{"path",request.at("path")},{"reported_by","hole_filler"}}};
         }
         return a;
+    }
+    std::optional<std::string> local_answer(const J& plan,size_t budget,const std::string& path,
+                                            bool allow_missing=false,bool allow_value=true) {
+        auto frontiers=local_answers.start(plan,budget,allow_value,allow_missing);
+        if(frontiers.empty()) error("INVARIANT_VIOLATION","No feasible local answer");
+        auto complete=[&](){return std::any_of(frontiers.begin(),frontiers.end(),[](const auto& f){return f.complete();});};
+        auto allowance=[&](){size_t n=0;for(const auto& f:frontiers) n=std::max(n,f.remaining_byte_allowance());return n;};
+        auto bound=[&]()->J {return local_answers.vocabulary && local_answers.vocabulary->byte_coverage()==256
+            && allowance()<SIZE_MAX?J(allowance()+1):J(nullptr);};
+        auto bytes=[](const J& values) {
+            if(!values.is_array()) error("INVALID_REQUEST","Token bytes must be an array");
+            std::vector<unsigned char> result;
+            for(const auto& value:values) {
+                if(!value.is_number_integer() || value.get<int64_t>()<0 || value.get<int64_t>()>255)
+                    error("INVALID_REQUEST","Token byte outside 0..255");
+                result.push_back(static_cast<unsigned char>(value.get<int>()));
+            }
+            return result;
+        };
+        std::vector<unsigned char> prefix;
+        auto accept=[&](const std::vector<unsigned char>& token) {
+            std::vector<StreamFrontier> next;
+            for(auto f:frontiers) if(f.accept(token)) next.push_back(std::move(f));
+            if(next.empty()) error("MODEL_OUTPUT_INVALID","Answer leaves the feasible local frontier");
+            frontiers=std::move(next);prefix.insert(prefix.end(),token.begin(),token.end());
+        };
+        J request={{"status","need_input"},{"kind",allow_missing?"OPTIONAL_VALUE":"LIST_VALUE"},
+            {"path",path},{"answer_index",used},{"committed",committed},{"response_codec","json_value_text"},
+            {"semantic_protocol","local-answer-v1"},{"local_frontier",true},
+            {"allow_missing",allow_missing},{"allow_value",allow_value},
+            {"value_max_bytes",budget},{"max_value_bytes",allowance()},
+            {"schema_constraints",LocalAnswers::constraints(plan)}};
+        if(expose_prefix) request["json_prefix"]=json_prefix;
+        if(interactive) std::cout<<request.dump()<<'\n'<<std::flush;
+        while(true) {
+            J command;
+            if(interactive) {
+                std::string line;if(!std::getline(std::cin,line)) error("INPUT_ERROR","Local answer stream closed");
+                try {command=J::parse(line);} catch(const J::parse_error&) {error("MODEL_OUTPUT_INVALID","Invalid local answer command");}
+            } else {
+                if(used==answers.size()) throw Stop{request};command=answers.at(used);
+            }
+            if(command.is_object() && command.contains("failure")) {
+                const std::vector<std::string> allowed={"EVIDENCE_MISSING","EVIDENCE_AMBIGUOUS","SOURCE_SCHEMA_CONFLICT","ANSWER_OUTSIDE_LIMITS","MODEL_REFUSED"};
+                if(command.size()!=1 || !command["failure"].is_string() ||
+                   std::find(allowed.begin(),allowed.end(),command["failure"].get<std::string>())==allowed.end())
+                    error("MODEL_OUTPUT_INVALID","Unknown local failure event");
+                throw Stop{J{{"status","error"},{"code",command["failure"]},{"path",path},{"reported_by","hole_filler"}}};
+            }
+            bool finish=false;
+            if(command.is_string()) {
+                if(!prefix.empty()) error("MODEL_OUTPUT_INVALID","Whole answer after partial token answer");
+                const auto wire=command.get<std::string>();accept({wire.begin(),wire.end()});finish=true;
+            } else if(command.is_object() && command.contains("op")) {
+                const auto operation=command.at("op").get<std::string>();
+                if(operation=="register_vocabulary") {
+                    std::vector<std::vector<unsigned char>> vocabulary;
+                    for(const auto& token:command.at("vocabulary")) vocabulary.push_back(bytes(token));
+                    auto eos=command.value("eos_ids",std::vector<size_t>{});
+                    if(command.contains("eos_id")) eos.push_back(command.at("eos_id").get<size_t>());
+                    local_answers.vocabulary=std::make_unique<StreamVocabulary>(vocabulary,eos);
+                    std::cout<<J{{"status","stream_vocabulary"},{"size",vocabulary.size()},
+                        {"single_byte_coverage",local_answers.vocabulary->byte_coverage()},
+                        {"completion_token_upper_bound",bound()}}.dump()<<'\n'<<std::flush;
+                } else if(operation=="mask") {
+                    J mask=J::array();
+                    if(command.contains("vocabulary")) {
+                        for(const auto& token:command.at("vocabulary")) {
+                            const auto wire=bytes(token);bool allowed=false;
+                            for(const auto& f:frontiers) allowed=allowed || f.accepts(wire);
+                            mask.push_back(allowed);
+                        }
+                    } else {
+                        if(!local_answers.vocabulary) error("INVALID_REQUEST","Register vocabulary before mask");
+                        std::vector<bool> allowed(local_answers.vocabulary->size,false);
+                        for(const auto& f:frontiers) {
+                            const auto part=f.mask(*local_answers.vocabulary);
+                            for(size_t i=0;i<part.size();++i) allowed[i]=allowed[i] || part[i];
+                        }
+                        mask=allowed;
+                    }
+                    std::cout<<J{{"status","stream_mask"},{"allowed",mask},{"can_finish",complete()},
+                        {"completion_token_upper_bound",bound()}}.dump()<<'\n'<<std::flush;
+                } else if(operation=="accept") {
+                    accept(bytes(command.at("bytes")));size_t minimum=SIZE_MAX;
+                    for(const auto& f:frontiers) minimum=std::min(minimum,f.minimum_completion_bytes());
+                    std::cout<<J{{"status","need_local_input"},{"prefix_bytes",prefix},{"can_finish",complete()},
+                        {"minimum_completion_bytes",minimum},{"completion_token_upper_bound",bound()}}.dump()<<'\n'<<std::flush;
+                } else if(operation=="finish") finish=true;
+                else error("INVALID_REQUEST","Unknown local answer operation");
+            } else error("MODEL_OUTPUT_INVALID","Expected serialized local answer or command");
+            if(finish) {
+                if(!complete()) error("MODEL_OUTPUT_INCOMPLETE","Local answer is incomplete");
+                ++used;std::string wire(prefix.begin(),prefix.end());
+                if(allow_missing && J::parse(wire)==J{{"missing",true}}) return std::nullopt;
+                return wire;
+            }
+        }
     }
     std::string string_answer(J request) {
         if(expose_prefix) request["response_codec"]="json_value_text";
@@ -515,6 +615,11 @@ struct Executor {
         auto array_position=[&](const std::string& body,size_t index) {
             if(expose_prefix) json_prefix=base+"["+body+(index?",":"");
         };
+        if(semantic && LocalAnswers::list(p)) {
+            auto value=local_answer(p,budget,path);
+            if(!value) error("INVARIANT_VIOLATION","Required list omitted");
+            return *value;
+        }
         if(p.at("op")=="dictionary") {
             const auto& domains=p.at("domains");std::vector<TableDfa> languages;
             for(const auto& domain:domains) languages.emplace_back(domain);
@@ -1020,8 +1125,13 @@ struct Executor {
                 auto minimum_value=slot.at("plan").at("min_bytes").get<size_t>();
                 bool fits=tail>=0 && overhead<=budget && static_cast<size_t>(tail)<=budget-overhead
                     && minimum_value<=budget-overhead-static_cast<size_t>(tail);
-                bool include=slot.at("required").get<bool>();
-                if(!include) {
+                bool include=slot.at("required").get<bool>();std::optional<std::string> atomic;
+                bool omit_fits=omit_cost>=0 && 2+body.size()+static_cast<size_t>(omit_cost)<=budget;
+                if(!include && semantic && omit_fits && (LocalAnswers::scalar(slot.at("plan")) || LocalAnswers::list(slot.at("plan")))) {
+                    atomic=local_answer(slot.at("plan"),fits?budget-overhead-static_cast<size_t>(tail):0,
+                                        path+"/"+pointer(name),true,fits);
+                    include=atomic.has_value();
+                } else if(!include) {
                     J options=J::array();std::vector<bool> choices;
                     if(omit_cost>=0 && 2+body.size()+static_cast<size_t>(omit_cost)<=budget) {
                         options.push_back("omit");choices.push_back(false);
@@ -1033,7 +1143,7 @@ struct Executor {
                 if(include) {
                     if(!fits) error("INVARIANT_VIOLATION","Required counted field cannot fit");
                     object_position(body,J(name).dump()+":");
-                    auto value=run(slot.at("plan"),budget-overhead-static_cast<size_t>(tail),
+                    auto value=atomic?*atomic:run(slot.at("plan"),budget-overhead-static_cast<size_t>(tail),
                                    path+"/"+pointer(name),nesting);
                     if(emitted++) body+=',';
                     body+=J(name).dump()+":"+value;
@@ -1063,8 +1173,11 @@ struct Executor {
             };
             auto overhead=reserve(true);
             bool fits=compatible && overhead<=budget && s.at("plan").at("min_bytes").get<size_t>()<=budget-overhead;
-            bool include=required[i];
-            if(!include) {
+            bool include=required[i];std::optional<std::string> atomic;
+            if(!include && semantic && (LocalAnswers::scalar(s.at("plan")) || LocalAnswers::list(s.at("plan")))) {
+                atomic=local_answer(s.at("plan"),fits?budget-overhead:0,path+"/"+pointer(name),true,fits);
+                include=atomic.has_value();
+            } else if(!include) {
                 J options=J::array({"omit"}); if(fits) options.push_back("include");
                 include=choose(path+"/"+pointer(name),"PRESENCE",options)==1;
             }
@@ -1072,7 +1185,7 @@ struct Executor {
                 if(!fits) error("INVARIANT_VIOLATION","Required field cannot fit");
                 required=candidate;
                 object_position(body,J(name).dump()+":");
-                auto value=run(s.at("plan"),budget-overhead,path+"/"+pointer(name),nesting);
+                auto value=atomic?*atomic:run(s.at("plan"),budget-overhead,path+"/"+pointer(name),nesting);
                 if(emitted++) body+=',';
                 body+=J(name).dump()+":"+value;
                 committed[path+"/"+pointer(name)]=J{{"serialized_json",value}};
@@ -1139,10 +1252,11 @@ int main(int argc,char** argv) {
     try {
         if(argc!=3) error("INVALID_REQUEST","Usage: schema-runtime ARTIFACT ANSWERS_FILE_OR_--interactive");
         const std::string mode=argv[2];
+        const bool semantic=mode=="--interactive-semantic" || mode=="--interactive-semantic-ready";
         const bool stream=mode=="--interactive-stream" || mode=="--interactive-stream-ready";
         const bool expose_prefix=mode=="--interactive-prefix" || mode=="--interactive-prefix-ready";
-        const bool report_ready=mode=="--interactive-ready" || mode=="--interactive-prefix-ready" || mode=="--interactive-stream-ready";
-        const bool interactive=report_ready || expose_prefix || stream || mode=="--interactive";
+        const bool report_ready=mode=="--interactive-ready" || mode=="--interactive-prefix-ready" || mode=="--interactive-stream-ready" || mode=="--interactive-semantic-ready";
+        const bool interactive=semantic || report_ready || expose_prefix || stream || mode=="--interactive";
         J a=load(argv[1],true);
         if((a.at("version")!="value-plan-v31" && a.at("version")!="value-plan-v32" && a.at("version")!="value-plan-v33" && a.at("version")!="value-plan-v34") || a.at("cost_model")!="compact-utf8-json-bytes-v1") error("INVALID_ARTIFACT","Version mismatch");
         auto b=a.at("max_output_bytes");
@@ -1163,7 +1277,12 @@ int main(int argc,char** argv) {
         const auto& number=a.at("unconstrained_number");
         if((number.at("op")!="number" && number.at("op")!="number_dfa") || number.at("integer")!=false || check_plan(number)!=1)
             error("INVALID_ARTIFACT","Invalid unrestricted numeric constructor");
-        Executor ex{answers};ex.procedures=procedures;ex.unconstrained_number=number;ex.interactive=interactive;ex.expose_prefix=expose_prefix;
+        Executor ex{answers};ex.procedures=procedures;ex.unconstrained_number=number;ex.interactive=interactive;ex.expose_prefix=expose_prefix;ex.semantic=semantic;
+        if(semantic) {
+            ex.local_answers.prepare(a.at("plan"),budget);
+            ex.local_answers.prepare(ex.procedures,budget);
+            ex.local_answers.prepare_missing();
+        }
         std::unique_ptr<StreamFrontier> stream_frontier;
         if(stream) stream_frontier=std::make_unique<StreamFrontier>(a);
         if(report_ready) {

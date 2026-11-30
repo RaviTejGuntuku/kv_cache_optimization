@@ -746,6 +746,9 @@ public:
         };
         visit(0,*this);return allowed;
     }
+    bool restrict_budget(size_t budget) {
+        maximum=std::min(maximum,budget);normalize();return !live.empty();
+    }
     size_t remaining_byte_allowance() const {return maximum-output.size();}
     bool accept(const std::vector<unsigned char>& token) {
         if(!accepts(token)) return false;
