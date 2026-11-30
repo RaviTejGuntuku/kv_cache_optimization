@@ -389,3 +389,5 @@ Remote root/work logs `/workspace/semantic-questions60`; new local cohort
 - Remote root `/workspace/semantic-maps60`; new local result cohort `experiments/results/20261129_original60_semantic_maps`. Original semantic-question results immutable.
 - Preparation underway. Guard sync-up initially lacked nested parent directories; those were created and maintained sync rerun. No model generation or results affected.
 - Website cohort `semantic_maps`; pending until raw outputs sync and derived reports are generated locally.
+
+- Scope correction during analysis: frozen scalar-map candidate also expands union metadata in non-map optional questions (B451 host; B831 averageValue). No code or raw results changed mid-run. The cohort is labeled as combined grouping+metadata, not a clean map-only ablation; masks remain subject to independent audit.
