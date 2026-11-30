@@ -1364,7 +1364,7 @@ int main(int argc,char** argv) {
         }
         std::string value=ex.run(a.at("plan"),budget,"");
         if(!interactive && ex.used!=answers.size()) error("MODEL_OUTPUT_INVALID","Unused responses");
-        std::cout<<"{\"status\":\"success\",\"value\":"<<value<<",\"output_bytes\":"<<value.size();
+        std::cout<<"{\"status\":\"success\",\"value\":"<<compact_stream_response_value(value)<<",\"output_bytes\":"<<value.size();
         if(expose_prefix) std::cout<<",\"json_text\":"<<J(value).dump();
         std::cout<<"}\n";
     } catch(const Stop& s) { std::cout<<s.response.dump()<<'\n'; return s.response.at("status")=="need_input"?2:1;
