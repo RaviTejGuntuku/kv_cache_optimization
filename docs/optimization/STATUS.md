@@ -3,6 +3,24 @@
 Updated2026-11-29. New goal contract: [GOAL.md](GOAL.md).
 User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptance entries below are historical and superseded.
 
+## Local adversarial context sweep running — 2026-11-30 12:40 Central
+
+Foreground session9588 runs60 frozen schemas serially for qwen8,qwen14,mistral7,
+nemo12 using actual synced vocabularies and cached tokenizers, no model weights.
+Current independent short-question backend, native masks2, original source and
+production policy unchanged. Four context settings/task: below/exact certificate
+bound (must refuse before native/filler), native window (admission-only), bound+1
+(adversarial execution). Planned960 context records,240 adversarial executions.
+
+Execution observation cap120seconds; incomplete is not a pass or certificate
+failure. No compilation cutoff. Save per-task immutable outputs; one worker and
+one torch thread to respect the8GiB laptop. Runtime source frozen for sweep.
+Results:experiments/results/20261130_adversarial_context60/main. Pilot M253/M140
+at30seconds correctly refused2boundary settings but observed-incomplete above
+bound. Synthetic enum control with actualQwen vocabulary completed validly and
+refused both undersized windows; this control is not a benchmark task. Two unit
+tests passed. No whole-workload completion guarantee claim from these early tests.
+
 ## Pilot generating; Qwen full runs started — 2026-11-30
 
 Remote integration45 tests passed (one skipped). Qwen8/14 each finished10pilot
