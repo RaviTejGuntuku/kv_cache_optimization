@@ -202,6 +202,8 @@ def main():
                 if not path.is_file():
                     self.send_error(404, 'Prompt-mode report not generated yet');return
                 content=path.read_bytes();kind='text/html; charset=utf-8'
+            elif u.path=='/feature-coverage60':
+                content=Path('experiments/specs/feature_coverage60_candidate/index.html').read_bytes();kind='text/html; charset=utf-8'
             elif u.path.startswith('/prompt-mode-report/'):
                 directory=Path('experiments/results/20261129_prompt_modes/report').resolve()
                 path=(directory/u.path.split('/',2)[2]).resolve()
