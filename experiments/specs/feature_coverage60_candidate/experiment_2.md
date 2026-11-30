@@ -1,7 +1,7 @@
 # Experiment 2: new feature-focused60 — configuration for user review
 
 Status: PROPOSED, 2026-11-30 Central. No final-study GPU job is authorized or
-launched by this document. This proposal supersedes the old targeted60 workload,
+launched by this document. If approved, this proposal replaces the old targeted60 workload,
 sampled decoding and 24B fourth model in sequential_mask_comparison/experiment_2.md.
 Those historical experiments remain immutable. Prompt development stops at the
 38-pass configuration; do not select prompts using new60 outcomes.

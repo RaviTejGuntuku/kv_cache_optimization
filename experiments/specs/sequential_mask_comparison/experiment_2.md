@@ -1,5 +1,9 @@
 # Experiment 2: paper evaluation on 60 substantive tasks
 
+2026-11-30: the user is now reviewing the [new feature-focused60 configuration](../feature_coverage60_candidate/experiment_2.md).
+The targeted60, sampling and model settings below describe the earlier design;
+retain them as history rather than using them for the proposed new study.
+
 Updated 2026-11-29. Authoritative design; supersedes experiment2.md and older
 Experiment2 matrices in experiment.md. This document does not launch GPU jobs.
 Platform: TACC. Scope: all four original models. Stage execution with Qwen3-8B first, then
