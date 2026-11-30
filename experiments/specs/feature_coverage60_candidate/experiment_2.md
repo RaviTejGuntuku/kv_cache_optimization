@@ -1,8 +1,9 @@
-# Experiment 2: new feature-focused60 — configuration for user review
+# Experiment 2: approved feature-focused60 — ours versus XGrammar
 
-Status: PROPOSED, 2026-11-30 Central. No final-study GPU job is authorized or
-launched by this document. If approved, this proposal replaces the old targeted60 workload,
-sampled decoding and 24B fourth model in sequential_mask_comparison/experiment_2.md.
+Status: APPROVED by the user, 2026-11-30 Central. Priority is ours versus
+XGrammar across four models, with one measurement per cache condition and no
+repetitions. This study replaces the old targeted60 workload, sampled decoding
+and 24B fourth model in sequential_mask_comparison/experiment_2.md.
 Those historical experiments remain immutable. Prompt development stops at the
 38-pass configuration; do not select prompts using new60 outcomes.
 
@@ -61,7 +62,7 @@ mask2. This is the unchanged seed that achieved38/60 reviewed semantics on origi
 not a GEPA-learned improvement and not evidence of a maximum achievable score.
 Use this same template across models; model-specific prompt tuning is not primary.
 
-Baseline models receive the same complete upstream task/source, full original
+XGrammar receives the same complete upstream task/source, full original
 schema, and a fixed whole-document/direct-answer instruction. Ours receives the
 same source and deterministic field questions with descriptions/restrictions/options,
 without the raw schema. Interface differences are part of the proposed system.
@@ -73,10 +74,11 @@ Never expose references, rubric answers or source-review corrections to generati
 |---|---|
 | Ours | Compiled deterministic structure plus local constrained semantic holes; mask2 |
 | XGrammar0.2.8 | any_order=false,strict_mode=false,max_threads=1; actual forced-token/jump-forward execution ON |
-| llguidance1.9.1 | lenient=false,coerce_one_of=false; actual forced-token execution ON where available |
-| Unconstrained | Same model/source/schema, ordinary whole-document decoding; no schema mask |
 
-Pin all packages, compiler/runtime source and container digest after TACC smoke
+llguidance and unconstrained decoding are deferred; they are not part of the
+approved primary matrix. Do not delay this comparison to run them.
+
+Pin all packages, compiler/runtime source and container digest after RunPod smoke
 checks. The current matched Transformers/resident harness is the execution layer;
 this is not a measurement of SGLang server throughput or Strata. Forced-token
 integration is CPU-tested; real GPU instrumentation must pass before the main run.
@@ -90,35 +92,33 @@ remain resident and their one-time initialization is reported separately.
 
 Resident: retain the immutable prepared artifact; create fresh mutable request state
 and KV, then generate. Ours reuses PreparedSchema/native linked tables; XGrammar
-reuses CompiledGrammar with a new matcher; llguidance deep-copies a pristine prepared
-matcher. Deferred/lazy backend work remains charged to the request that performs it.
-Never count grammar-string storage alone as compiled llguidance reuse.
+reuses CompiledGrammar with a new matcher. Deferred/lazy backend work remains
+charged to the request that performs it.
 
-Unconstrained has no schema-artifact cache. Run it once per task/model/repetition,
-not twice under artificial cold/warm labels; the same result may appear in both plots.
-
-- Stage1: 60tasks x4models x(3constrained systems x2conditions +1unconstrained)
-  =1680scheduled cells. Rejections occupy cells but do not invoke the model.
-- Target3 timing repetitions:5040scheduled cells total. Finish one complete
-  repetition first; size additional allocation from measured pilot data.
-- Repetitions are timing measurements, not retries or independent semantic trials.
-  Save every result, report any nondeterministic output differences; never take best-of3.
+- 60tasks x4models x2systems x2cache conditions = 960 scheduled cells,
+  or 240 per model. Rejections occupy cells but do not invoke the model.
+- Exactly one measurement per cell. No repetitions, retries, repair or best-answer
+  selection. Cold and resident executions are distinct cache conditions.
+- Save both outputs; report any output difference between cache conditions.
+  Do not treat the two conditions as independent semantic trials.
 - Rotate/balance system and cache-condition order within each model. Cold artifacts
   must actually be fresh regardless of order; record cache hits and artifact hashes.
-- Primary per-task timing is median of3 with range. With one completed repetition,
-  explicitly label single-run latency; do not invent timing confidence intervals.
+- Primary per-task timing is single-run latency, explicitly labeled as such.
+  There is no per-cell variance estimate or timing confidence interval.
 
 Disk diagnostics: time file read/deserialization, integrity/compatibility checks,
 native table restoration, private runtime-plan materialization and fresh request
-setup. Ours and XGrammar have disk artifacts; llguidance compiled-parser disk
-serialization is unavailable in the pinned API. Measure these CPU paths separately
-with repeats and report OS page-cache conditions. Test loaded/resident equivalence.
+setup. Ours and XGrammar have disk artifacts. Measure these CPU paths separately
+once per schema/system; report OS page-cache conditions. The current diagnostic
+saves immediately before loading, so it is not a cold filesystem-cache measurement.
+Test loaded/resident equivalence.
 Do not label load-time-plus-resident-generation sums as measured disk end-to-end.
 The primary GPU matrix has cold and resident conditions, not a third disk condition.
 
-These60 have distinct schemas. Repeated identical tasks demonstrate artifact reuse
-and timing variability, not semantic generalization to different documents under
-one schema. Amortization at N=1,5,10,100 is a labeled projection, not measured traffic.
+These60 have distinct schemas. Running each task in cold and resident conditions
+demonstrates artifact reuse, not semantic generalization to different documents
+under one schema. Amortization at N=1,5,10,100 is a labeled projection, not measured
+traffic. This study does not estimate repetition-to-repetition timing variability.
 
 ## Limits and conformance contract
 
@@ -197,8 +197,10 @@ blind to system using the same source policy; preserve automatic and reviewed la
 Primary denominator: all60 tasks for each model/system/condition. Report schema-valid
 completion, semantic pass and joint success, plus semantic fail/unresolved/unassessable.
 Distinguish compiler rejection, preparation/profile failure, invalid JSON, schema
-violation, runtime error, context exhaustion and generation deadline. Repetition is
-a diagnostic attached to an outcome, not a substitute for the actual finish reason.
+violation, runtime error, context exhaustion and generation deadline. Repetitive
+output is a diagnostic attached to an outcome, not a substitute for the actual
+finish reason. Interrupted reserved cells remain interrupted; resumption does not
+automatically rerun them.
 
 Show per-model outcome bars/error heatmaps, cold/resident request-time breakdown,
 success-versus-time curves, paired-valid latency comparisons with denominator,
@@ -210,32 +212,43 @@ not substituted for end-to-end model task results. No headline compiler-acceptan
 
 ## Platform, pilot and remaining gates
 
-Final platform: TACC Vista. Proposed full scale is4identical GH GPUs, one model per
-GPU, with all four systems for that model measured on its same GPU. One-node-per-GPU
-regular gh partition is the intended layout, subject to allocation checks. No
-submission in this critique turn; state requested nodes/partition/runtime before
-submission. Queue delay is separate from experiment execution. Do not publish
-cross-platform RunPod-vs-TACC latency comparisons.
+Final platform: RunPod, using four identical NVIDIA L40S GPUs arranged as two
+pods with two GPUs each. One model worker per GPU; ours and XGrammar for that
+model use the same GPU. Each worker sees exactly one assigned GPU. The quoted
+rate is $1.09 per GPU-hour ($4.36/hour for four GPUs, plus applicable storage).
+The maintained lifecycle guard remains enabled within the approved session.
+Record actual pod/GPU identities and the container digest in the run artifacts.
+
+The two workers on each pod share host CPU and memory resources. Record that
+concurrency when interpreting compilation and setup latency; one measurement per
+cell cannot characterize host-contention variance. Do not combine historical
+TACC or other hardware timings with this cohort as if hardware were controlled.
 
 Start with a real5-task Qwen8 integration/timing pilot on the same intended stack:
 benchson_test-sp_18_Normalized,mdonigian-eval-276,mdonigian-eval-392,
 mdonigian-eval-140,benchson_test-kb_899_Normalized. These cover rejection,
 conditional enforcement, uniqueness/numeric constraints, shared small and larger
-source contexts. One repetition gives35scheduled cells, including cache conditions.
+source contexts. The pilot has 20 scheduled cells: 5 tasks x 2 systems x 2 cache conditions.
 Verify real forced spans, fresh document state, cached mask equivalence, scorer
 routing, per-token mass, independent timing and memory on actual GPU execution.
 If fixes change code/configuration, retain pilot separately and freeze a new main
 cohort rather than mixing versions. Brief model-load/precision smoke checks are
-also required for each model on Vista, particularly NF4 on ARM/GH.
+also required for each model on the actual RunPod image, particularly Nemo NF4
+and Mistral tokenizer dependencies. A passing CPU test is not a GPU pilot result.
 
-Remaining implementation gates: final manifest/scorer adapter in comparison runner;
-real GPU forced-token checks; fresh cold-cache/reset checks; prepared-artifact
-load/equivalence across tokenizers; per-model context/resource preflight; recording
-all source/model/package/container/rubric hashes. Existing CPU checks do not mean
-this final four-system runner has already passed on Vista.
+Runner: implementation/feature60_experiment.py. It freezes the60-task manifest
+and typed prompt bundle, uses feature_coverage60_scoring, enables actual XGrammar
+forced decoding, rotates system/cache order, and records source/model/package/
+container/rubric identities. Cold preparation is fresh even when resident runs first.
+CPU schedule, cache, scoring, resume and native forced-decoding tests pass.
+
+Remaining execution gates: real GPU forced-token/mass/timing checks; prepared-
+artifact load/equivalence across tokenizers; per-model context/resource checks;
+and verification of synced measurements. CPU evidence alone does not establish
+that this final comparison has passed on RunPod.
 
 Estimate full runtime from pilot component times and observed failures before
 requesting the full walltime. No credible precise completion promise yet. At the
-300s ceiling, Stage1 generation alone has a loose worst case140GPU-hours (35hours
-on4GPUs), plus preparation; this is not the expected runtime. Report the measured
-estimate and queue status, then choose allocation duration accordingly.
+300s ceiling, generation alone has a loose worst case 80 GPU-hours (20 hours on
+4 GPUs), plus preparation; this is not the expected runtime. Report the measured
+pilot estimate and resource status before scaling the full run.
