@@ -3,6 +3,35 @@
 Updated2026-11-29. New goal contract: [GOAL.md](GOAL.md).
 User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptance entries below are historical and superseded.
 
+## TACC GEPA pilot — current
+
+User directly authorized real automatic prompt optimization, multi-model12 and
+original60 confirmation, then frozen four-system cache-on/off comparison. TACC
+replaces RunPod for this work; no new RunPod session.
+
+- Implemented pinned GEPA0.1.4 with actual reflection/evaluator integration,
+  deterministic frozen template bundles and unchanged schema enforcement.
+- CPU integration uses the real GEPA search with fake model feedback; it is not
+  a semantic improvement result. Renderer/native/driver regression checks pass.
+- Frozen pilot source97a836f89d1b0939f077b15ea254d1f68007c959 transferred.
+- TACC job1180916: one gh-dev node, one hour, accountCCR26042. Latest observed
+  statePENDING(Priority). Lowercase account submission rejected before job creation;
+  standard allocation checker identified uppercase project spelling, which passed.
+- Run20261130T045200Z__prompt_optimization_tacc_pilot; Qwen3-8B BF16,
+  reasoningoff, hidden schema, greedy, mask2, no document retries. GEPA pilot
+  budget12 metric evaluations,4validationcases,35trainingcases; fixed12screen
+  excluded from training. Pilot optimizes globalinstruction first.
+- No new GPU results or GEPA semantic gains yet. Original60 best36/60 reviewed;
+  frozen12 screen best9/12 reviewed with all12schema-valid.
+- New feature-focused60:2XGrammar rejections,28enforcement counterexamples,
+  30sharedcontrols; allCPUprepared, scorerintegrationpending, noGPUclaims.
+- Context headroom now logged; no source truncation, no claim of fullholecontext
+  reservation. Final comparison still gated on real baseline jump-forward wiring,
+  source-reviewed scoring and NemoNF4Vista compatibility.
+
+See experiments/specs/prompt_optimization_tacc/EXPERIMENT.md for the design.
+The older activity snapshots below are historical, not current resource status.
+
 ## Active prompt-mode comparison — 2026-11-29 evening
 
 Direct user authorization: two matching L40S GPUs, $1.09/hour each, one hour maximum, guard enabled. Pod `gh66cuy4i0s98p`; hard deadline2026-11-30 04:22:20UTC. Automatic optimization goal remains paused.
