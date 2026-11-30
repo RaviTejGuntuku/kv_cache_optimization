@@ -38,3 +38,27 @@ class FeatureReportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);self.assertEqual(build(root),[])
             self.assertIn('No experiment manifests synced',(root/'report/index.html').read_text())
+
+    def test_compact_masks_and_exact_pairing(self):
+        from experiments.analysis.feature60_report import mask_aggregates,paired_latency
+        self.assertEqual(mask_aggregates(dict(steps=2,removed_mass_sum=.3,per_step=[{'mask':'large'}])),dict(steps=2,removed_mass_sum=.3))
+        base=dict(id='a',system='ours',condition='cold',repetition=0,status='valid_completion',schema=True,timing={'output_latency_seconds':2})
+        rows=[base,{**base,'system':'xgrammar_ordered','timing':{'output_latency_seconds':3}},
+              {**base,'id':'only_ours','timing':{'output_latency_seconds':100}},
+              {**base,'condition':'resident'},
+              {**base,'system':'xgrammar_ordered','condition':'resident','schema':False}]
+        result=paired_latency(rows)
+        self.assertEqual(result[0]['paired_cells'],1)
+        self.assertEqual(result[0]['ours_mean'],2)
+        self.assertEqual(result[0]['ours_faster'],1)
+        self.assertEqual(result[1]['paired_cells'],0)
+        self.assertIsNone(result[1]['ours_mean'])
+
+    def test_pilot_main_remain_separate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for phase in ['pilot','main']:
+                (root/phase).mkdir();self.fixture(root/phase)
+            reports=build(root)
+            self.assertEqual({r['phase'] for r in reports},{'PILOT','MAIN'})
+            self.assertEqual(len(reports),2)

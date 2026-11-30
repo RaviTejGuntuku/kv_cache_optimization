@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import hashlib
 from html import escape
 import json
+import math
 from pathlib import Path
 import shutil
 from statistics import mean
@@ -25,6 +26,36 @@ def numeric_mean(rows,key):
     return dict(mean=mean(values) if values else None,n=len(values))
 
 
+def mask_aggregates(metrics):
+    """Keep scalar summaries, leaving per-token traces in raw/detail artifacts."""
+    if not isinstance(metrics,dict):
+        return None
+    return {key:value for key,value in metrics.items() if not isinstance(value,(list,dict))}
+
+
+def paired_latency(rows):
+    cells={(r['id'],r['condition'],r['repetition'],r['system']):r for r in rows}
+    result=[]
+    for condition in ('cold','resident'):
+        pairs=[]
+        for r in rows:
+            if r['system']!='ours' or r['condition']!=condition:
+                continue
+            baseline=cells.get((r['id'],condition,r['repetition'],'xgrammar_ordered'))
+            if not baseline or any(x['schema'] is not True or x['status']!='valid_completion' for x in (r,baseline)):
+                continue
+            ours=r['timing'].get('output_latency_seconds');xgrammar=baseline['timing'].get('output_latency_seconds')
+            if not all(isinstance(t,(int,float)) and not isinstance(t,bool) and math.isfinite(t) and t>0 for t in (ours,xgrammar)):
+                continue
+            pairs.append(dict(id=r['id'],repetition=r['repetition'],ours_seconds=ours,xgrammar_seconds=xgrammar))
+        result.append(dict(condition=condition,paired_cells=len(pairs),distinct_tasks=len({p['id'] for p in pairs}),
+            ours_mean=mean(p['ours_seconds'] for p in pairs) if pairs else None,
+            xgrammar_mean=mean(p['xgrammar_seconds'] for p in pairs) if pairs else None,
+            ours_faster=sum(p['ours_seconds']<p['xgrammar_seconds'] for p in pairs),
+            ties=sum(p['ours_seconds']==p['xgrammar_seconds'] for p in pairs),pairs=pairs))
+    return result
+
+
 def summarize(directory):
     manifest=read(directory/'manifest.json')
     reviews=read(directory/'source_review.json').get('decisions',[]) if (directory/'source_review.json').exists() else []
@@ -41,7 +72,7 @@ def summarize(directory):
         rows.append(dict(id=r['id'],system=r['system'],condition=r['condition'],repetition=r['repetition'],
                          status=r['status'],schema=r.get('schema_valid'),semantic=r.get('semantic_score',{}).get('passed'),
                          reviewed=reviewed,timing=r.get('timing',{}),cpu_memory=r.get('cpu_memory'),
-                         gpu_memory=r.get('gpu_memory'),mask_metrics=r.get('mask_metrics'),source=str(path)))
+                         gpu_memory=r.get('gpu_memory'),mask_metrics=mask_aggregates(r.get('mask_metrics')),source=str(path)))
     groups=[]
     for system in manifest['systems']:
         conditions=['uncached'] if system=='unconstrained' else ['cold','resident']
@@ -58,7 +89,7 @@ def summarize(directory):
                 reviewed_unknown=sum(r['reviewed'] not in ('pass','fail') for r in selected),
                 outcomes=dict(Counter(r['status'] for r in selected)),
                 timing={k:numeric_mean(completed,k) for k in ('schema_preparation_seconds','resident_request_seconds','output_latency_seconds','semantic_scoring_seconds')}))
-    return dict(manifest=manifest,groups=groups,rows=rows)
+    return dict(manifest=manifest,groups=groups,rows=rows,paired_latency=paired_latency(rows))
 
 
 def build(root):
@@ -73,8 +104,8 @@ def build(root):
     body+='<p>Report generated '+datetime.now(timezone.utc).isoformat()+'. <a href="/feature60-report/summary.json">Download summary</a></p>'
     if not manifests:body+='<section>No experiment manifests synced yet. Results pending; no denominator inferred.</section>'
     for mp in manifests:
-        report=summarize(mp.parent);reports.append(report);m=report['manifest']
-        body+='<section><h2>'+escape(m['model'])+' · '+escape(mp.parent.relative_to(root).as_posix())+'</h2><p>'+link(mp,'Exact manifest')+' · '+str(m['repetitions'])+' repetition(s) · reasoning '+str(m.get('reasoning'))+'</p>'
+        report=summarize(mp.parent);report['phase']='PILOT' if 'pilot' in mp.parent.relative_to(root).parts else 'MAIN' if 'main' in mp.parent.relative_to(root).parts else 'UNSPECIFIED PHASE';reports.append(report);m=report['manifest']
+        body+='<section><h2>'+report['phase']+' · '+escape(m['model'])+' · '+escape(mp.parent.relative_to(root).as_posix())+'</h2><p>'+link(mp,'Exact manifest')+' · '+str(m['repetitions'])+' repetition(s) · reasoning '+str(m.get('reasoning'))+'</p>'
         body+='<div class="scroll"><table><tr><th>System / cache</th><th>Observed / scheduled</th><th>Schema pass / fail</th><th>Automatic semantic pass / fail / unknown</th><th>Joint pass</th><th>Reviewed pass / fail / unknown</th><th>Mean preparation</th><th>Mean request</th><th>Mean output latency</th></tr>'
         for g in report['groups']:
             values=[g['system']+' / '+g['condition'],f"{g['observed']} / {g['scheduled']}",f"{g['schema_pass']} / {g['schema_fail']}",f"{g['semantic_pass']} / {g['semantic_fail']} / {g['semantic_unknown']}",g['joint_pass'],f"{g['reviewed_pass']} / {g['reviewed_fail']} / {g['reviewed_unknown']}"]
@@ -82,6 +113,14 @@ def build(root):
                 t=g['timing'][k];values.append('Not recorded' if t['mean'] is None else f"{t['mean']:.3f}s (n={t['n']})")
             body+='<tr>'+''.join('<td>'+text(v)+'</td>' for v in values)+'</tr>'
         body+='</table></div>'+details('Rejections, errors, deadlines and other outcomes by setting',[{k:g[k] for k in ('system','condition','pending','outcomes')} for g in report['groups']])
+        body+='<h3>Matched schema-valid latency · this model and phase only</h3><p>Both methods must finish schema-valid on the same task, cache condition and repetition. Semantic validity is not required for this timing subset. Pilot and main are never pooled.</p><table><tr><th>Cache</th><th>Pairs / distinct tasks</th><th>Ours mean</th><th>XGrammar mean</th><th>Ours faster / ties</th></tr>'
+        for pair in report['paired_latency']:
+            values=[pair['condition'],f"{pair['paired_cells']} / {pair['distinct_tasks']}",
+                    'Not available' if pair['ours_mean'] is None else f"{pair['ours_mean']:.3f}s",
+                    'Not available' if pair['xgrammar_mean'] is None else f"{pair['xgrammar_mean']:.3f}s",
+                    f"{pair['ours_faster']} / {pair['ties']}"]
+            body+='<tr>'+''.join('<td>'+text(v)+'</td>' for v in values)+'</tr>'
+        body+='</table>'+details('Exact paired task timings',report['paired_latency'])
         body+=details('Configuration and measurement identity',{k:v for k,v in m.items() if k!='source_hashes'})
         body+='<h3>Per-task results and measurements</h3><div class="scroll"><table><tr><th>Task</th><th>System / cache</th><th>Outcome</th><th>Schema</th><th>Semantic</th><th>Latency excluding validation</th><th>Evidence</th></tr>'
         for r in report['rows']:
