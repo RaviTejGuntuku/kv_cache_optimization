@@ -201,7 +201,7 @@ def lower_context_plan(artifact, semantic_index_capacity):
                     parts.append(Repeat(n-len(p['prefix']),visit(p['tail'],cp,cs)))
                 result=Sequence(tuple(parts));memo[key]=result;return result
             elif op in {'unique_array','matching_array'}:
-                if op=='matching_array':parts.append(choice(p,path,size,n+1,'contains_count'))
+                parts.append(choice(p,path,size,n+1,'contains_count'))
                 item=choice(p,cp,cs,len(p['values']),'unique_item')
             elif op=='distinct_array':item=hole(p['item'],cp,cs)
             else:

@@ -77,7 +77,7 @@ class ContextPlanTests(unittest.TestCase):
         record=dict(op='canonical_dfa',shape='object',completion_max_bytes=20)
         for op in ('unique_array','matching_array'):
             p=dict(op=op,values=[{'x':1},{'x':2}],min_items=0,max_items=2,completion_max_bytes=50)
-            self.assertGreater(fold_cost(lower(p),lambda h:1).max_holes,0)
+            self.assertEqual(fold_cost(lower(p),lambda h:1).max_holes,4)
         p=dict(op='distinct_array',item=record,min_items=0,max_items=2,completion_max_bytes=50)
         self.assertEqual(fold_cost(lower(p),lambda h:1).max_holes,3)
         for op in ('partitioned_array','distinct_matching_array'):
