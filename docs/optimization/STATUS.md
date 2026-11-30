@@ -3,7 +3,7 @@
 Updated2026-11-29. New goal contract: [GOAL.md](GOAL.md).
 User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptance entries below are historical and superseded.
 
-## Current RunPod comparison — 2026-11-30 06:20 Central
+## Current RunPod comparison — 2026-11-30 06:26 Central
 
 User approved four GPUs, then prioritized ours versus XGrammar only and no
 repetitions. Frozen60 ×4models ×2systems ×cold/resident =960 evaluations.
@@ -12,10 +12,14 @@ has actual forced-token decoding enabled. Initial five-task pilot remains separa
 
 Two live pods, each2×L40S48GB: tj4utje7mook6m and877htdxgwo1ou1, $2.18/h each
 ($4.36/h total plus storage). Four-hour guards enabled, deadlines16:06:33UTC and
-16:06:46UTC. Native dependencies/model downloads underway; generation not launched
-yet. Source393323101, raw destinationexperiments/results/20261130_feature60_comparison.
+16:06:46UTC. Source60a08e490; raw destinationexperiments/results/20261130_feature60_comparison.
+Native setup complete onbothhosts; Qwen8five-taskpilot running. Threeothermodels
+completedone-real-taskGPUchecks and startedfull60. Mainmatrixstilloneexecution
+percachecondition; diagnosticpilots remainseparate frommainmeasurements.
 32 CPU regression checks pass. Validation memory separated from generator memory;
-initial prompt construction charged to generation consistently. GPU pilot remains gate.
+initial prompt construction charged to generation consistently. GPU artifact checks passed18completedrecords,348actualXGrammarforcedtokens,
+exactmaskbitset/selected-tokenchecks, cold/residentrecords, andvalidationexclusion.
+Resultswebsitehttp://127.0.0.1:8771/feature60-results nowserves syncedrawrecords.
 
 The snapshots below are historical and superseded where they conflict with this
 current scope. The user accepts38/60 old-suite reviewed semantic passes as the

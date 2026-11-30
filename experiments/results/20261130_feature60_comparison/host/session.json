@@ -1,0 +1,36 @@
+{
+  "source_revision": "60a08e490d05eb7828aa1064ff8a00ca572f6686",
+  "source_archive_sha256": "04601331808276a1e6db87d383b10e8a37bc7fe12ea1fea3c5556ab0e4c342c4",
+  "image_tag": "runpod/pytorch:2.8.0-py3.11-cuda12.8.1-cudnn-devel-ubuntu22.04",
+  "registry_tag_digest": "sha256:cb154fcca15d1d6ce858cfa672b76505e30861ef981d28ec94bd44168767d853",
+  "digest_note": "Registry tag resolution; not independently verified running container ID",
+  "pods": [
+    {
+      "id": "tj4utje7mook6m",
+      "gpu_count": 2,
+      "gpu": "NVIDIA L40S",
+      "hourly_usd": 2.18,
+      "deadline_unix": 1796054793
+    },
+    {
+      "id": "877htdxgwo1ou1",
+      "gpu_count": 2,
+      "gpu": "NVIDIA L40S",
+      "hourly_usd": 2.18,
+      "deadline_unix": 1796054806
+    }
+  ],
+  "systems": [
+    "ours",
+    "xgrammar_ordered"
+  ],
+  "repetitions": 1,
+  "models": 4,
+  "tasks": 60,
+  "conditions": [
+    "cold",
+    "resident"
+  ],
+  "cells": 960,
+  "pilot_separate": true
+}
