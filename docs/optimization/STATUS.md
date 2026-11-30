@@ -356,3 +356,25 @@ not GPU-evaluated. Trace viewer d3079ad6b exposes exact token/forced-span eviden
 New provisional60 source review e1f054cab now60/60,1437rubric records,60/60CPU
 compile; linking/runtime/scorer/feature-sourcing gaps still prevent fullfreeze.
 Gates remain3/7.
+
+## Deterministic semantic questions — authorized original60 run
+
+New user-authorized work is on `codex/semantic-question-lowering`; the earlier
+automatic goal remains paused. The new interface has atomic optional scalar/list
+answers, whole simple lists, stable category indices, resolved-value acknowledgments,
+and local constructor masks. Complex records remain decomposed. See
+SEMANTIC_QUESTIONS.md for the exact implemented scope and limitations.
+
+40 focused CPU tests pass; existing sequential/artifact regression checks also
+pass. All original60 schemas retain the expected dispositions:58 compile/certify
+and reach native semantic ready, M287/T20 reject,0 discrepancies. Original M052,
+M262,M219 references remain reachable. Real Qwen vocabulary smoke on M262 passes
+all scripted target tokens and schema validation. None establishes model accuracy.
+
+User approved one >=24GB RunPod GPU <=$2/h for <=2h, reasoning off, ours only,
+original60,no retries. Created njqivbu3nd6ux7 (L40S48GB,$1.09/h plus storage),
+2026-11-30 00:59:03UTC. Guard remains enabled, deadline02:59:03UTC.
+Frozen generation source4eb8ee2b8d1611113cdc9df791b57dfd5bda4850; source archive
+SHA256ed516c293805286e6f23177e1ca7e0fda8b87fb2850b2abeaf9185dd9a7842bc.
+Remote root/work logs `/workspace/semantic-questions60`; new local cohort
+`experiments/results/20261129_original60_semantic_questions`. No baseline reruns.

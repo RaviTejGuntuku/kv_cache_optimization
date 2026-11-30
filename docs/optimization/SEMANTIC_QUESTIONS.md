@@ -22,6 +22,8 @@ Finite indices remain stable across repeated item menus. A removed alternative l
 
 The stable-index DFA is prepared and sealed with the artifact. Its capacity is derived from the number of plan sites and maximum menu width, bounding the union of their alternatives without enumerating execution paths. It is not a schema rejection threshold. Runtime excludes currently unavailable IDs.
 
+The DFA has logarithmic state count in this capacity, but this implementation enumerates unavailable IDs at question setup. That setup is linear in capacity (with set membership for the current menu), not logarithmic. Optimize only after the semantic evaluation identifies whether it matters.
+
 ## Context and masks
 
 The first request contains a system protocol and the original task/source/schema as request data. Upstream instructions to produce a full document remain visible, but the system protocol explicitly restricts each reply to the current question. Exact embedded schema spellings are not duplicated. Source instructions are not removed using ad hoc text rules.
