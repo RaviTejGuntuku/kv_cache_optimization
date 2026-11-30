@@ -147,9 +147,15 @@ class LocalEvaluator:
         # Diagnostic facts are reflection-only. They never enter the generation prompt.
         feedback = dict(status=row['status'], semantic={**semantic, 'issues': semantic.get('issues', [])[:8]},
                         error=row.get('error'))
+        if getattr(self.args, 'reflection_feedback', 'scored_issues') == 'traces':
+            from implementation.prompt_reflection_feedback import build_reflection_feedback, serialize_feedback
+            feedback = build_reflection_feedback(task, row, raw_path=str(cell/'result.json'))
+            feedback_text = serialize_feedback(feedback)
+        else:
+            feedback_text = json.dumps(feedback, default=str)
         print(f'RESULT {task["id"]} {row["status"]} semantic={semantic.get("passed")}', flush=True)
         return dict(status=row['status'], semantic_pass=semantic.get('passed'),
-                    schema_valid=row.get('schema_valid'), feedback=json.dumps(feedback, default=str),
+                    schema_valid=row.get('schema_valid'), feedback=feedback_text,
                     evidence=dict(raw_path=str(cell/'result.json'), task=task['id']))
 
     def reflect(self, messages):
@@ -190,6 +196,7 @@ def main():
     p.add_argument('--weight-precision', choices=['bf16','nf4'], default='bf16')
     p.add_argument('--budget', type=int, default=12)
     p.add_argument('--reflection-minibatch-size', type=int, default=1)
+    p.add_argument('--reflection-feedback', choices=['scored_issues','traces'], default='scored_issues')
     p.add_argument('--split', type=Path, default=Path('experiments/specs/prompt_optimization_tacc/split.json'))
     p.add_argument('--tasks', type=Path, default=Path('experiments/specs/targeted_semantic60/tasks.json'))
     p.add_argument('--template', type=Path)
@@ -218,7 +225,8 @@ def main():
         source_revision=a.source_revision, split=split, seed=a.seed, schema_context=a.schema_context,
         reasoning=False, retries=0, mask_mode=2, generation_seconds=a.generation_seconds,
         session_deadline=a.session_deadline, metric_budget=a.budget,
-        reflection_minibatch_size=a.reflection_minibatch_size, template=bundle.to_dict(),
+        reflection_minibatch_size=a.reflection_minibatch_size, reflection_feedback=a.reflection_feedback,
+        template=bundle.to_dict(),
         task_manifest_sha256=split['task_manifest_sha256']))
     evaluator = LocalEvaluator(a)
     try:
