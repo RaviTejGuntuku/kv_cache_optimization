@@ -199,7 +199,8 @@ def main():
                 directory=Path('experiments/results/20261130_feature60_comparison/report').resolve()
                 relative='index.html' if u.path=='/feature60-results' else u.path.split('/',2)[2]
                 path=(directory/relative).resolve()
-                kinds={'.html':'text/html; charset=utf-8','.json':'application/json'}
+                kinds={'.html':'text/html; charset=utf-8','.json':'application/json',
+                       '.png':'image/png','.svg':'image/svg+xml'}
                 if not path.is_relative_to(directory) or path.suffix not in kinds or not path.is_file():
                     self.send_error(404);return
                 content=path.read_bytes();kind=kinds[path.suffix]
