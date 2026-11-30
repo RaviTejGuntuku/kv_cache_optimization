@@ -98,7 +98,15 @@ class MeasuredMask:
         probabilities = torch.softmax(original.float() / (self.temperature or 1), dim=-1)
         if not torch.isfinite(probabilities).all():
             raise RuntimeError('NONFINITE_PREMASK_DISTRIBUTION')
-        self.steps.append(dict(removed_mass=float(probabilities[~allowed].sum().item()),
+        import base64
+        import zlib
+        import numpy as np
+        packed = np.packbits(allowed.detach().cpu().numpy(), bitorder='little').tobytes()
+        self.steps.append(dict(argmax_token=int(original.argmax().item()),
+            mask_bits_zlib_base64=base64.b64encode(zlib.compress(packed)).decode('ascii'),
+            mask_encoding='zlib-base64-packbits-little', mask_vocab_size=int(allowed.numel()),
+            mask_packed_sha256=hashlib.sha256(packed).hexdigest(),
+            removed_mass=float(probabilities[~allowed].sum().item()),
             argmax_blocked=not bool(allowed[original.argmax()].item()),
             eos_allowed=any(bool(allowed[t].item()) for t in self.eos),
             allowed_tokens=int(allowed.sum().item())))
@@ -106,6 +114,7 @@ class MeasuredMask:
 
     def accept(self, token):
         self.engine.accept(token)
+        self.steps[-1]['token'] = int(token)
 
     @property
     def metrics(self):
