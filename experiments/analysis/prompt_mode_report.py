@@ -92,7 +92,10 @@ def build_report(root, spec_path, *, scorer=score, source_review=None):
                 decision=overlay.get((task_id,result['output_sha256']))
                 result.update(reviewed_semantic=result['semantic'],source_review=None)
                 if decision is not None:
-                    _require(decision['input_sha256'],result['input_sha256'],task_id+'/review input')
+                    # Review files identify the input using the frozen benchmark's
+                    # hash convention; the report also keeps its own canonical hash.
+                    expected_input_hash=tasks[task_id].get('input_sha256',result['input_sha256'])
+                    _require(decision['input_sha256'],expected_input_hash,task_id+'/review input')
                     statuses={'semantic_pass':'pass','semantic_fail':'fail','needs_review':'needs_review','unavailable':'unavailable'}
                     reviewed=statuses[decision['status']]
                     if reviewed=='pass' and result['parse_status']!='parsed':
