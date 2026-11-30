@@ -28,10 +28,26 @@ Relabeling ignored constraints as compiler rejections would be incorrect.
  fixture probes. 13 receive native value rejection; 15 cannot be supplied by the
  fixture provider because the runtime requires missing conditional fields or
  incompatible choices. These are reachability checks, not a universal proof.
-- All 60 have source-review evidence: 26 existing original 60 rubrics, 28 earlier
- candidate-source reviews, 6 new source reviews. **An executable scoring adapter is
- still needed: 34 new rubrics plus identity-checked alias mapping for the 26 reused tasks.** Do not run a paper semantic sweep treating
- missing rubrics as passes.
+- All 60 now have an executable semantic adapter in
+ `implementation/feature_coverage60_scoring.py`: 26 identity-checked aliases to the
+ unchanged original scorer, 28 detailed source-reviewed rubrics, and 6 additional
+ source reviews. All 60 original references pass CPU rubric checks; source-fact
+ mutations fail. This is scorer validation, **not model semantic accuracy**.
+- The adapter checks original schema/input/reference identity, then scores factual
+ content independently of schema conformance. It supports reviewed keyed-record
+ matching, exact decimal values, timezone equivalence, known-unknown fields,
+ embedded JSON formatting, source-specific typography, HTTP framing and the
+ source-equivalent 19-digit string identifier. Arbitrary paraphrases or additional
+ claims remain `unscored` for review; they are never automatic passes.
+- Source-reviewed unordered sets assess membership; repeated copies of the same
+ fact can preserve semantic membership while separately failing `uniqueItems`.
+ Ordered measurements and GPS traces retain order; machine windows retain the
+ correct dates-to-machine relationship. These are distinct correctness measures.
+- **Runner integration remains explicit:** call
+ `implementation.feature_coverage60_scoring.score(task, parsed_value)` for this
+ candidate suite. The old runner is not changed by this adapter. The frozen
+ `tasks.json`/HTML readiness labels describe the earlier CPU snapshot and are
+ retained unchanged; this README records the later scoring milestone.
 
 No GPU inference was run for this suite. Compilation/startup/reference reachability
 are not empirical semantic accuracy, completion rate, or latency superiority.
@@ -88,3 +104,13 @@ excluded under the current project policy; this is not a claim that all such sch
 would have different semantics. Format assertions are not enabled. Tests use exact
 decimal multiple validation. CPU matcher vocabulary is 256 byte tokens plus EOS;
 actual Qwen tokenizer preparation is measured separately.
+
+Semantic adapter regression tests:
+
+```sh
+.venv-structured-gen/bin/python -m unittest implementation.tests.test_feature_coverage60_scoring -v
+```
+
+The adapter is a conservative source-fact checker, not an official upstream scorer
+or a complete natural-language entailment judge. Frozen exact-output review
+corrections from older model runs are not transferred to new answers.
