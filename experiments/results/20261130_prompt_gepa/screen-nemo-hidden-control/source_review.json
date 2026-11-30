@@ -1,0 +1,1031 @@
+{
+  "version": "source-review-v1",
+  "scope": "All 12 completed Nemo NF4 control documents, plus separate Qwen pilot diagnostic. Source-grounded manual review; no scorer or raw-data modification.",
+  "identity_digest": "json.dumps(sort_keys=True,separators=(comma,colon),ensure_ascii=True) UTF8 SHA256; output uses exact wire UTF8 SHA256",
+  "manifest": "experiments/specs/targeted_semantic60/tasks.json",
+  "manifest_sha256": "a7b13ee6001b6cffeb7520c04e9996dcba77a065729a9fb1bf072c755bf0566a",
+  "counts": {
+    "completed": 12,
+    "schema_valid": 12,
+    "automatic_pass": 3,
+    "automatic_fail": 9,
+    "reviewed_pass": 4,
+    "reviewed_fail": 8
+  },
+  "decisions": [
+    {
+      "task_id": "M-eval-140",
+      "input_sha256": "34a70030ad98edae14604443856afdf2f7e016aec2fec8d4ae071a0bb46ecd4a",
+      "schema_sha256": "429451a54d6fe239e7eca83d5503cd76aa29cbe589b2992823ed3463e160af8c",
+      "output_sha256": "cf59ea851747bc3f5fa525c9fd0703f247c09dd0fb64a12a9bb3e40f1d71c95d",
+      "raw_result": "experiments/results/20261130_prompt_gepa/screen-nemo-hidden-control/documents/00001/result.json",
+      "raw_result_sha256": "284765609b57324619fc6969dbd217ffc42e661f22a4a4f9a6e8ef586e4a9be8",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_fail",
+        "passed": false,
+        "field_counts": {
+          "pass": 8,
+          "fail": 1
+        },
+        "issues": [
+          {
+            "path": "/keel_bonding_resistance_ohm",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": 2.7,
+            "actual": null
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "classification": "actual_failure",
+      "reason": "Omits explicitly measured keel bonding resistance 2.7 ohm.",
+      "source_quotes": [
+        {
+          "quote": "keel bonding resistance measured 2.7 ohm",
+          "start": 227,
+          "end": 267
+        }
+      ]
+    },
+    {
+      "task_id": "S03",
+      "input_sha256": "eb5d8ab99dfb3af39167d8adba38b73af849487777c610aaf3ca7e865749db8f",
+      "schema_sha256": "6519506aba944f02cacc3dc3f25343bbb3e470717f1f51feeeb56495d432051c",
+      "output_sha256": "2b0e3327577f194e08cb5011d4f7b707ad0d628b8dbf82c46bccc422cbc808e3",
+      "raw_result": "experiments/results/20261130_prompt_gepa/screen-nemo-hidden-control/documents/00002/result.json",
+      "raw_result_sha256": "5512868ad1aae49103de412ebacf362d2e9e800bb75e9eaf68eca68973bce4ff",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_pass",
+        "passed": true,
+        "field_counts": {
+          "pass": 5
+        },
+        "issues": [],
+        "exact_reference_match": false
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "All supplied dive facts preserved.",
+      "source_quotes": [
+        {
+          "quote": "decompression_stop: true",
+          "start": 1067,
+          "end": 1091
+        },
+        {
+          "quote": "stop_duration_min: 18",
+          "start": 1094,
+          "end": 1115
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-176",
+      "input_sha256": "5166a7cae99df9b7bea38b0ec6e2b51d09595cd5d271011935236daadf81ee60",
+      "schema_sha256": "1990aa07ccaee78f080aa909a47efa203644ca140ac37e4a2b96ee98d2c2b77e",
+      "output_sha256": "dcb517ad143ae2a656ee10b5407a8b00219a18dc0a552581b033ac06d90a5c9d",
+      "raw_result": "experiments/results/20261130_prompt_gepa/screen-nemo-hidden-control/documents/00003/result.json",
+      "raw_result_sha256": "f48aff5d59e43da2a7e8200d89cba4376da9377c616439691e177b39e5dc0ebf",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_fail",
+        "passed": false,
+        "field_counts": {
+          "pass": 9,
+          "fail": 1
+        },
+        "issues": [
+          {
+            "path": "/wing_profile",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "middle-distance",
+            "actual": null
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "classification": "actual_failure",
+      "reason": "Omits explicitly requested middle-distance wing_profile.",
+      "source_quotes": [
+        {
+          "quote": "middle-distance wing profile",
+          "start": 235,
+          "end": 263
+        },
+        {
+          "quote": "include wing_profile",
+          "start": 1627,
+          "end": 1647
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-052",
+      "input_sha256": "b23bfb29df5081ffac214c9238c7c868973bda004a7a9c0a7175ca9951567c02",
+      "schema_sha256": "a6802bcc4639a7261635657eb69c9ad16b7a50e66ed0114568e21eff6da956f8",
+      "output_sha256": "bb11c202e612d0cd5d4490a30a3a7e94129c9a9bcaab5fc3f5b0959b43ca2394",
+      "raw_result": "experiments/results/20261130_prompt_gepa/screen-nemo-hidden-control/documents/00004/result.json",
+      "raw_result_sha256": "ca98254167a67ce44ba1fbe874ec4026ecccbc93a0fbb5309c9b1c8c7b78a5cf",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_pass",
+        "passed": true,
+        "field_counts": {
+          "pass": 11
+        },
+        "issues": [],
+        "exact_reference_match": false
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "Source measurements and marker list preserved; 320.0 and 320 represent the same numeric value.",
+      "source_quotes": [
+        {
+          "quote": "320.0 features per kilometer",
+          "start": 531,
+          "end": 559
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-262",
+      "input_sha256": "bf4af9b3f20ac0aacb707b8cf5fcbaa321ce6c339d23928ee641fd019425d914",
+      "schema_sha256": "471c58a99f3056d1bf1a06c6a409e70d4042f5536feafef02c999d0151f70aaa",
+      "output_sha256": "017ffd5e568bd69638d177168d67b7c92c738f87487c543010603a5f5b566e23",
+      "raw_result": "experiments/results/20261130_prompt_gepa/screen-nemo-hidden-control/documents/00005/result.json",
+      "raw_result_sha256": "dee9e8355b37a1146d305ca348cc24183437aa491f7a2eb49241fb555d32e280",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_fail",
+        "passed": false,
+        "field_counts": {
+          "pass": 4,
+          "fail": 1
+        },
+        "issues": [
+          {
+            "path": "/mitigation_actions",
+            "reason": "collection_cardinality",
+            "disposition": "fail",
+            "expected": 3,
+            "actual": 4
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "pass",
+      "classification": "valid_regrouping",
+      "reason": "Four actions preserve all source actions: waterbars and recontouring are split into separate items. Schema does not require exactly three.",
+      "source_quotes": [
+        {
+          "quote": "installing waterbars and recontouring each skid trail to prevent erosion",
+          "start": 469,
+          "end": 541
+        },
+        {
+          "quote": "performing targeted subsoiling on compacted sections to restore soil porosity",
+          "start": 547,
+          "end": 624
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-253",
+      "input_sha256": "c94fe98ff67ba5c0a5740211ba35c52295463c0f762b5c6b84e1ceda18046796",
+      "schema_sha256": "6417db45e8c6dc0e9232c76f1a82b84bc9af5463b4a37f0de6b72c9928c49f63",
+      "output_sha256": "ec2aa45492ddd15b0699c73c52eda4322ddc60b867364007ece5edb0d525b343",
+      "raw_result": "experiments/results/20261130_prompt_gepa/screen-nemo-hidden-control/documents/00006/result.json",
+      "raw_result_sha256": "1b99eab7fe7bfb1cba0b4219fe5bf3f5168cb120be0743ea80a03a305d073b57",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_pass",
+        "passed": true,
+        "field_counts": {
+          "pass": 3
+        },
+        "issues": [],
+        "exact_reference_match": true
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "Precision mode, STMR and 42.5 preserved, correctly excludes bark score.",
+      "source_quotes": [
+        {
+          "quote": "scoring_mode as \"precision\"",
+          "start": 205,
+          "end": 232
+        },
+        {
+          "quote": "must not include bark_crispness_score",
+          "start": 1557,
+          "end": 1594
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-286",
+      "input_sha256": "3954ad3729483805f32be93f9c6d8b26e2273d3414211737a8bd5b06750c7436",
+      "schema_sha256": "454e4638864c1080f16704356398ba6071476c0311b038ae6e1c6981b50540ae",
+      "output_sha256": "3e307bba313d0607ab8a58269cf454c8ac7c9caefc754c24c8f20d73b5fa3d24",
+      "raw_result": "experiments/results/20261130_prompt_gepa/screen-nemo-hidden-control/documents/00007/result.json",
+      "raw_result_sha256": "410ef5f527b6219ffd8b4f9b45080eb84270ecfc0078ecdcd7f86732c929e0d0",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_fail",
+        "passed": false,
+        "field_counts": {
+          "pass": 8,
+          "fail": 2,
+          "review": 1
+        },
+        "issues": [
+          {
+            "path": "/tea_varietal",
+            "reason": "reference_fact_mismatch",
+            "disposition": "fail",
+            "expected": "herbal",
+            "actual": "black"
+          },
+          {
+            "path": "/sweetening_method",
+            "reason": "reference_fact_mismatch",
+            "disposition": "fail",
+            "expected": "juice",
+            "actual": "sucrose"
+          },
+          {
+            "path": "/sweetener_mass_g",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": 1
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "classification": "actual_failure",
+      "reason": "Chooses black tea and sucrose despite herbal and juice in source; invents sweetener_mass_g=1.",
+      "source_quotes": [
+        {
+          "quote": "We used an herbal tea base",
+          "start": 203,
+          "end": 229
+        },
+        {
+          "quote": "For sweetening we added pressed apple-pear juice",
+          "start": 313,
+          "end": 361
+        },
+        {
+          "quote": "No cane sugar, honey, or maple syrup was used.",
+          "start": 421,
+          "end": 467
+        }
+      ]
+    },
+    {
+      "task_id": "T17",
+      "input_sha256": "d700718af43e327a6feaab6c84fd74f50b819ea7b2e0b5a02a608ccb0f51dbab",
+      "schema_sha256": "e73f48ff2a51c59e0a49b27f04335f606c83a32d55c0b7da052f93be78754f68",
+      "output_sha256": "33d31fc23112b8a7586fd9edef58f8dc59420373ca190c0ab50fc77479575de3",
+      "raw_result": "experiments/results/20261130_prompt_gepa/screen-nemo-hidden-control/documents/00008/result.json",
+      "raw_result_sha256": "b4cea8d0a3b4d9bf09927637052426eff27e46cde6e9bc3cb9eec6aee24b4544",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_fail",
+        "passed": false,
+        "field_counts": {
+          "pass": 15,
+          "fail": 2
+        },
+        "issues": [
+          {
+            "path": "/sample_events/1/notes",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": null,
+            "actual": null
+          },
+          {
+            "path": "/required",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "sample_events",
+            "actual": null
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "classification": "actual_failure",
+      "reason": "Omits literal data property required=sample_events and second sample notes=null; schema optionality does not erase supplied facts.",
+      "source_quotes": [
+        {
+          "quote": "required: sample_events",
+          "start": 851,
+          "end": 874
+        }
+      ]
+    },
+    {
+      "task_id": "T03",
+      "input_sha256": "d129a27c3945e3304f166a99ba2e59cb404fd22bdcd4772e8f2c8a4652e67f40",
+      "schema_sha256": "98a10670980544017c3d572df316a7cd4a8eb7b98d62ac33cc8df1c39977115c",
+      "output_sha256": "767b0365a6d6e177ba24f5faf231fe877c34d206300b3b3a99e4b03dde014bd7",
+      "raw_result": "experiments/results/20261130_prompt_gepa/screen-nemo-hidden-control/documents/00009/result.json",
+      "raw_result_sha256": "42cdd4e8e11bc2d6e0e8f510ab5e2d8b5961cbd233c3519be4a2d8a640161d7e",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_fail",
+        "passed": false,
+        "field_counts": {
+          "pass": 7,
+          "fail": 1
+        },
+        "issues": [
+          {
+            "path": "/0/role",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "admin",
+            "actual": null
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "classification": "actual_failure",
+      "reason": "Omits user_001 admin role.",
+      "source_quotes": [
+        {
+          "quote": "holds the **admin** role",
+          "start": 185,
+          "end": 209
+        }
+      ]
+    },
+    {
+      "task_id": "B-kb_159_Normalized",
+      "input_sha256": "9186331bcd670c46bec4aa0c3684323f8184a9b507cc3f630579c32521b69917",
+      "schema_sha256": "1902d7344e233f82ee364986990b1937a3a7ec47f1803807eb1dd10794da47c5",
+      "output_sha256": "a2cd71c26677b41fd66c9eb489ff55921ed3c45159fc7ad45b7b0d82efc570ee",
+      "raw_result": "experiments/results/20261130_prompt_gepa/screen-nemo-hidden-control/documents/00010/result.json",
+      "raw_result_sha256": "3c3e365b4269e5b57075766003b9dc3d9f485c7bea24ff2e73f2a79a5c0fd28b",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_fail",
+        "passed": false,
+        "field_counts": {
+          "fail": 7,
+          "pass": 5,
+          "review": 2
+        },
+        "issues": [
+          {
+            "path": "/apiVersion",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "storage.k8s.io/v1",
+            "actual": null
+          },
+          {
+            "path": "/metadata/name",
+            "reason": "reference_fact_mismatch",
+            "disposition": "fail",
+            "expected": "example.csi.driver",
+            "actual": "example-csi-driver"
+          },
+          {
+            "path": "/metadata/annotations/description",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "Example CSI driver for testing",
+            "actual": null
+          },
+          {
+            "path": "/metadata/annotations/example.com~1csi-driver",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": "Example CSI driver for testing."
+          },
+          {
+            "path": "/metadata/resourceVersion",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "1",
+            "actual": null
+          },
+          {
+            "path": "/metadata/creationTimestamp",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "2023-10-01T12:34:56Z",
+            "actual": null
+          },
+          {
+            "path": "/spec/attachRequired",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": true,
+            "actual": null
+          },
+          {
+            "path": "/spec/podInfoOnMount",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": false,
+            "actual": null
+          },
+          {
+            "path": "/spec/driver",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": "example.com/example-csi-driver"
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "classification": "actual_failure",
+      "reason": "Changes driver name dots to hyphens, omits explicit metadata and boolean flags, invents spec.driver. Alternative annotation key is not independently a failure: source does not name that key.",
+      "source_quotes": [
+        {
+          "quote": "example.csi.driver",
+          "start": 35,
+          "end": 53
+        },
+        {
+          "quote": "Example CSI driver for testing",
+          "start": 492,
+          "end": 522
+        }
+      ]
+    },
+    {
+      "task_id": "B-kb_899_Normalized",
+      "input_sha256": "1bb5ce159d9abe1bc0c65a615f90636c189b3a8d92bd118c7281337ef8da2e55",
+      "schema_sha256": "2595d361b109763586cb8fd636685a0110e39f4f628ee8feb9e8156a5db63faa",
+      "output_sha256": "4672a62aded855e71e87867876e096da48f957a27bf7de6cbd076a3bf6617bdc",
+      "raw_result": "experiments/results/20261130_prompt_gepa/screen-nemo-hidden-control/documents/00011/result.json",
+      "raw_result_sha256": "4488302183a8ceb9011132d7a06dcf20b2924a3e8b90fb75e1cfb341ea26a899",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_fail",
+        "passed": false,
+        "field_counts": {
+          "fail": 19,
+          "pass": 23,
+          "review": 16
+        },
+        "issues": [
+          {
+            "path": "/apiVersion",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "node.k8s.io/v1alpha1",
+            "actual": null
+          },
+          {
+            "path": "/metadata/selfLink",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "/apis/node.k8s.io/v1alpha1/runtimeclasses",
+            "actual": null
+          },
+          {
+            "path": "/metadata/resourceVersion",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "10234",
+            "actual": null
+          },
+          {
+            "path": "/items/0/apiVersion",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "node.k8s.io/v1alpha1",
+            "actual": null
+          },
+          {
+            "path": "/items/0/metadata/resourceVersion",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "1",
+            "actual": null
+          },
+          {
+            "path": "/items/0/metadata/creationTimestamp",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "2023-11-15T08:30:00Z",
+            "actual": null
+          },
+          {
+            "path": "/items/0/metadata/annotations/description",
+            "reason": "Paraphrase or changed fact requires source review",
+            "disposition": "review",
+            "expected": "RuntimeClass for high‑performance workloads",
+            "actual": "RuntimeClass for high-performance workloads"
+          },
+          {
+            "path": "/items/0/metadata/generation",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": 1
+          },
+          {
+            "path": "/items/0/spec/scheduling/tolerations/0/key",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "node.kubernetes.io/memory-pressure",
+            "actual": null
+          },
+          {
+            "path": "/items/0/spec/scheduling/tolerations/0/operator",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "Exists",
+            "actual": null
+          },
+          {
+            "path": "/items/0/spec/scheduling/tolerations/1/operator",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "Equal",
+            "actual": null
+          },
+          {
+            "path": "/items/0/spec/scheduling/tolerations/1/value",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "true",
+            "actual": null
+          },
+          {
+            "path": "/items/0/spec/scheduling/resource",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": "big"
+          },
+          {
+            "path": "/items/0/spec/priority",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": 20
+          },
+          {
+            "path": "/items/0/apiVersion: ",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": "node.k8s.io/v1alpha1"
+          },
+          {
+            "path": "/items/0/status",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": {}
+          },
+          {
+            "path": "/items/0/items",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": [
+              {}
+            ]
+          },
+          {
+            "path": "/items/1/apiVersion",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "node.k8s.io/v1alpha1",
+            "actual": null
+          },
+          {
+            "path": "/items/1/metadata/resourceVersion",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "2",
+            "actual": null
+          },
+          {
+            "path": "/items/1/metadata/creationTimestamp",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "2024-02-01T12:45:27Z",
+            "actual": null
+          },
+          {
+            "path": "/items/1/metadata/labels/environment",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "staging",
+            "actual": null
+          },
+          {
+            "path": "/items/1/metadata/annotations/description",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "RuntimeClass using a sandboxed runtime",
+            "actual": null
+          },
+          {
+            "path": "/items/1/spec/scheduling/nodeSelector/node.kubernetes.io~1arch",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": "amd64"
+          },
+          {
+            "path": "/items/1/spec/scheduling/tolerations/0/key",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "node.kubernetes.io/unreachable",
+            "actual": null
+          },
+          {
+            "path": "/items/1/spec/scheduling/tolerations/0/operator",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "Exists",
+            "actual": null
+          },
+          {
+            "path": "/items/1/spec/scheduling/tolerations/0/effect",
+            "reason": "reference_fact_mismatch",
+            "disposition": "fail",
+            "expected": "NoExecute",
+            "actual": "NoSchedule"
+          },
+          {
+            "path": "/items/1/spec/scheduling/tolerations/0/tolerationSeconds",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "path": "/items/1/spec/scheduling/priority",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": 20
+          },
+          {
+            "path": "/items/1/spec/overhead",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": {
+              "podFixed": {
+                "cpu": "150m",
+                "memory": "256Mi",
+                "ephemeral-storage": "1Gi"
+              }
+            }
+          },
+          {
+            "path": "/items/1/spec/status",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": {}
+          },
+          {
+            "path": "/items/1/spec/apiVersion",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": "node.k8s.io/v1alpha1"
+          },
+          {
+            "path": "/items/1/spec/items",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": [
+              {}
+            ]
+          },
+          {
+            "path": "/items/1/apiVersion: ",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": "node.k8s.io/v1alpha1"
+          },
+          {
+            "path": "/items/1/status",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": {}
+          },
+          {
+            "path": "/items/1/items",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": [
+              {}
+            ]
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "classification": "actual_failure",
+      "reason": "Omits list/record metadata and toleration facts; changes second record NoExecute to NoSchedule and copies unsupported overhead into it; adds unsupported fields. Harmless hyphen normalization is not the reason for failure.",
+      "source_quotes": [
+        {
+          "quote": "/apis/node.k8s.io/v1alpha1/runtimeclasses",
+          "start": 106,
+          "end": 147
+        },
+        {
+          "quote": "NoExecute",
+          "start": 1026,
+          "end": 1035
+        },
+        {
+          "quote": "tolerationSeconds",
+          "start": 1037,
+          "end": 1054
+        }
+      ]
+    },
+    {
+      "task_id": "B-kb_1095_Normalized",
+      "input_sha256": "5ecf8e88b242ef11d74b7c9a18096bfe29dbb0f76cfef748b6453db12a2cc19b",
+      "schema_sha256": "53b2e3d7d5b6001635acadeefdabb587983d6cd7956741762835e4e5d8353751",
+      "output_sha256": "d08fba048c91aacf4a9f6240984e7bfab6a1ea7d0ca37baf4c30393f212a1063",
+      "raw_result": "experiments/results/20261130_prompt_gepa/screen-nemo-hidden-control/documents/00012/result.json",
+      "raw_result_sha256": "4be1faa36485e98c547ff7be808df9a7ef83ba8f6bbeccd7ab92e08d6732feb5",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_fail",
+        "passed": false,
+        "field_counts": {
+          "pass": 11,
+          "fail": 16,
+          "review": 1
+        },
+        "issues": [
+          {
+            "path": "/clientConfig/service/path",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "/validate",
+            "actual": null
+          },
+          {
+            "path": "/clientConfig/service/port",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": 443,
+            "actual": null
+          },
+          {
+            "path": "/clientConfig/caBundle",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCg==",
+            "actual": null
+          },
+          {
+            "path": "/failurePolicy",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "Fail",
+            "actual": null
+          },
+          {
+            "path": "/namespaceSelector/matchExpressions/0/values",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": [
+              "prod",
+              "staging"
+            ],
+            "actual": null
+          },
+          {
+            "path": "/objectSelector/matchLabels",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": {
+              "app": "myapp"
+            },
+            "actual": null
+          },
+          {
+            "path": "/objectSelector/matchExpressions",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": [
+              {
+                "key": "app",
+                "operator": "In"
+              }
+            ]
+          },
+          {
+            "path": "/rules/0/apiGroups",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": [
+              "apps"
+            ],
+            "actual": null
+          },
+          {
+            "path": "/rules/0/apiVersions",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": [
+              "v1"
+            ],
+            "actual": null
+          },
+          {
+            "path": "/rules/0/resources",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": [
+              "deployments",
+              "deployments/status"
+            ],
+            "actual": null
+          },
+          {
+            "path": "/rules/0/scope",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "Namespaced",
+            "actual": null
+          },
+          {
+            "path": "/rules/1/apiGroups",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": [
+              ""
+            ],
+            "actual": null
+          },
+          {
+            "path": "/rules/1/apiVersions",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": [
+              "v1"
+            ],
+            "actual": null
+          },
+          {
+            "path": "/rules/1/resources",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": [
+              "pods"
+            ],
+            "actual": null
+          },
+          {
+            "path": "/rules/1/scope",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "*",
+            "actual": null
+          },
+          {
+            "path": "/sideEffects",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "None",
+            "actual": null
+          },
+          {
+            "path": "/timeoutSeconds",
+            "reason": "reference_fact_mismatch",
+            "disposition": "fail",
+            "expected": 10,
+            "actual": 30
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "classification": "actual_failure",
+      "reason": "Changes timeout 10 to 30; omits service endpoint, CA bundle, selector/resource and policy facts.",
+      "source_quotes": [
+        {
+          "quote": "time out after **10** seconds",
+          "start": 1181,
+          "end": 1210
+        },
+        {
+          "quote": "**app=myapp**",
+          "start": 757,
+          "end": 770
+        },
+        {
+          "quote": "**/validate**",
+          "start": 254,
+          "end": 267
+        }
+      ]
+    }
+  ],
+  "additional_diagnostics": [
+    {
+      "task_id": "M-eval-219",
+      "cohort": "pilot-hidden-qwen8",
+      "excluded_from_nemo_counts": true,
+      "input_sha256": "e8855f4a0b7d06f6fc1c1a7339aadc3e1231e25800e441862eefcdfb9c2425e1",
+      "schema_sha256": "06a1b030403a3f70f74d4cf18bcf8ebd3860063b0601082dad7eaef0d0193cdc",
+      "output_sha256": "c5f0039860543ce6345153a0e6036d9dbb46aefd88ce143ad7cd26f42e342775",
+      "raw_result": "experiments/results/20261130_prompt_gepa/pilot-hidden-qwen8/documents/00002/result.json",
+      "raw_result_sha256": "3f5934b2820fbc150432093f1c657b4502d6a23636085fdfaf7a20bba7d25da6",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "unscored",
+        "passed": null,
+        "field_counts": {
+          "pass": 24,
+          "review": 1
+        },
+        "issues": [
+          {
+            "path": "/notes_ref",
+            "reason": "Paraphrase or changed fact requires source review",
+            "disposition": "review",
+            "expected": "Field notes reference C12.",
+            "actual": "C12”</think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think></think>"
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "reason": "notes_ref contains 511 repeated </think> strings rather than a faithful source reference. The source sentence itself satisfies minLength 10; this is not a valid paraphrase.",
+      "source_quotes": [
+        "Field notes reference C12."
+      ],
+      "repeated_think_tag_count": 511
+    }
+  ]
+}
