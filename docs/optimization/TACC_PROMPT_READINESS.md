@@ -25,7 +25,7 @@ runner have passed a GPU pilot.
 
 ## Concrete blockers and checks
 
-1. **SSH/MFA:** authenticated read-only checks now pass using the existing control socket. Remote image SHA matches the historical pin; ARM scratch toolchain READY and base overlay `7caf608cacdd` are present. Account `ccr26042` has `qdefault`; prior job1176025 used it.
+1. **SSH/MFA:** authenticated read-only checks now pass using the existing control socket. Remote image SHA matches the historical pin; ARM scratch toolchain READY and base overlay `7caf608cacdd` are present. Account `CCR26042` has `qdefault`; prior job1176025 used it.
 2. **GEPA:** pin0.1.4 and its dependencies in the new optimizer requirements.
    The new `requirements-optimizer.txt` pins GEPA0.1.4; existing `requirements-smoke.txt` does not include it. Use a separate hashed
    scratch overlay and verify versions; no global package upgrades or image build.
@@ -102,7 +102,7 @@ Example submission contract (not executed by this audit):
 # Inside the authenticated Vista shell, after code sync and test approval:
 export RUN_NAME="$(date -u +%Y%m%dT%H%M%SZ)__prompt_optimization_tacc_pilot"
 export SOURCE_REVISION=<verified-40-character-source-commit>
-sbatch --account=ccr26042 --partition=gh-dev --nodes=1 --ntasks=1 \
+sbatch --account=CCR26042 --partition=gh-dev --nodes=1 --ntasks=1 \
   --cpus-per-task=8 --time=01:00:00 --job-name=prompt-gepa-pilot \
   --output="$SCRATCH/${RUN_NAME}-%j.out" \
   --error="$SCRATCH/${RUN_NAME}-%j.err" \
