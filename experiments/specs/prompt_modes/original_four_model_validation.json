@@ -26,25 +26,35 @@
   "cross_document_kv": false,
   "within_document_kv": true,
   "reviews": "experiments/specs/targeted_semantic60/semantic_maps_source_review.json",
-  "protocol": "original-four-prompt-validation-v1",
+  "protocol": "four-model-prompt-validation-lighter-mistral-v1",
   "status": "prepared_not_launched",
-  "source_revision": "5940366226eacafb0c3d7fe9f0ee6eb5af5e8812",
+  "source_revision": "842a8bd2d6d2d2d3d74d9ef9f4c7f524b9c67a23",
   "models": [
     {
       "model": "Qwen/Qwen3-8B",
-      "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "weight_precision": "bf16"
     },
     {
       "model": "Qwen/Qwen3-14B",
-      "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+      "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+      "weight_precision": "bf16"
     },
     {
       "model": "mistralai/Mistral-7B-Instruct-v0.3",
-      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71"
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "weight_precision": "bf16"
     },
     {
-      "model": "mistralai/Mistral-Small-24B-Instruct-2501",
-      "revision": "9527884be6e5616bdd54de542f9ae13384489724"
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+      "weight_precision": "nf4",
+      "quantization": {
+        "bits": 4,
+        "format": "nf4",
+        "double_quant": true,
+        "compute_dtype": "bfloat16"
+      }
     }
   ],
   "configs": [
@@ -61,11 +71,11 @@
   ],
   "documents": 96,
   "dtype": "bfloat16",
-  "quantization": null,
+  "quantization": "Explicitly model-dependent; NemoNF4, otherthreeBF16",
   "attention": "sdpa",
-  "hardware": "Two matching NVIDIA GPUs with80GB ormore; additional session permission required",
+  "hardware": "Two matching L40S GPUs; one additional hour requires explicit authorization",
   "purpose": "Validate schema-visible versus schema-hidden deterministic questions across originalfourmodels; new hardware/cohort kept separate from Qwen8screen",
-  "chat_policy": "Native except Mistral7 protocol is deterministically anchored in firstuser message to preserve append-only KV",
+  "chat_policy": "NativeQwen; deterministic system-in-first-user forMistral7/Nemo12",
   "schema_invariant": "Any successful document independently validates against originalschema; errors/rejections recorded, no outputrepair or document retries",
   "semantic_review": "Frozenautomatic scores plus explicit exact-output/source-hash review, keptseparate",
   "task_exposure": "Original12 development screen; not held-out or full60result",
@@ -79,5 +89,7 @@
     "per_token_removed_mass_raw_logit_softmax_greedy",
     "artifact_and_generator_memory",
     "actual_prompt_chains"
-  ]
+  ],
+  "model_substitution": "User declined80GB GPUs; replace historical MistralSmall24BF16 with MistralNemo12NF4, never pool their results",
+  "reuse": "Qwen8 matching semantic-question cells may reference currentL40Sscreen with source-version difference disclosed; newmodelcells neveroverwriteorpool old24Bresults"
 }
