@@ -458,7 +458,7 @@ sync_local_to_remote() {
   for path in $SYNC_UP_PATHS; do
     if [[ -e "$LOCAL_REPO_ROOT/$path" ]]; then
       log "sync-up path: $path"
-      rsync -az --delete-delay --partial \
+      rsync -az --no-owner --no-group --delete-delay --partial \
         --exclude '.git/' \
         --exclude 'implementation/_build/' \
         --exclude 'implementation/build*/' \
