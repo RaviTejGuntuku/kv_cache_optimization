@@ -159,7 +159,12 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
                                     temperature=temperature, measure=measure_mass)
             else:
                 budget = linked.token_allowance(decision)
-                engine = linked.make_engine(decision, 2, temperature=temperature, measure=measure_mass)
+                # This study measures mass removed by the ACTUAL full local mask.
+                # The optional legacy syntax shadow uses integer lexical forms
+                # narrower than JSON Schema integer values (e.g. 3.0), and must
+                # not abort a valid answer or be treated as a sound superset.
+                engine = linked.make_engine(decision, 2, temperature=temperature, measure=False)
+                engine.measure = measure_mass
             setup_seconds = time.perf_counter() - setup_start
             mask_prepare_seconds += setup_seconds
             entry.update(hole_token_allowance=budget, mask_prepare_seconds=setup_seconds)

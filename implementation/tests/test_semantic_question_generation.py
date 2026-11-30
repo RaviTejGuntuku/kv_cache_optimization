@@ -55,14 +55,14 @@ class SemanticGenerationTests(unittest.TestCase):
             for invalid in ('', '-1', '+1', '00', '01', '0.0', ' 0'):
                 self.assertFalse(accepts(invalid))
 
-    def run_case(self, schema, answers, expected):
+    def run_case(self, schema, answers, expected, *, measure_mass=False):
         with tempfile.TemporaryDirectory() as tmp:
             vocabulary = Path(tmp)/'vocabulary.json'
             vocabulary.write_text(json.dumps(dict(vocabulary=[[i] for i in range(256)]+[[]], eos_id=256)))
             tokenizer = Tokenizer()
             handle = PreparedSchema.prepare(schema, vocabulary, tokenizer, 257,
                 completion_policy=dict(max_value_bytes=64, max_items=8, max_properties=8, max_key_bytes=16),
-                measure_mass=False)
+                measure_mass=measure_mass)
             try:
                 session = ScriptedAnswers(tokenizer, answers)
                 result = handle.generate_semantic(session, 'Extract the supplied record. Produce JSON.',
@@ -86,6 +86,15 @@ class SemanticGenerationTests(unittest.TestCase):
         result, _ = self.run_case(schema, ['320.0'], {'density':320})
         self.assertEqual([t['decision']['kind'] for t in result['trace']], ['OPTIONAL_VALUE'])
         self.run_case(schema, ['{"missing":true}'], {})
+
+    def test_full_mask_mass_does_not_depend_on_narrow_integer_syntax_shadow(self):
+        result, _ = self.run_case({'type':'integer','minimum':0,'maximum':5}, ['3.0'], 3,
+                                  measure_mass=True)
+        metrics = result['trace'][0]['mask_metrics']
+        self.assertTrue(metrics['enabled'])
+        self.assertEqual(metrics['steps'], 4)
+        self.assertEqual(metrics['argmax_blocked_steps'], 0)
+        self.assertNotIn('syntax_removed_mass_sum', metrics)
 
     def test_optional_null_false_zero_are_not_missing(self):
         for typ, wire, value in [('null','null',None), ('boolean','false',False), ('integer','0',0)]:

@@ -52,6 +52,8 @@ Run ours only on all original 60 tasks: Qwen3-8B, reasoning off, mask2, one gene
 
 Record compilation/preparation, generator initialization, generation and independent validation separately; CPU/GPU memory; generated tokens; full prompt chains; raw output; per-token removed probability mass and blocked argmax diagnostics. Keep a separate output directory and frozen source/runtime hashes. Report improvements and regressions, not just a net score. M-eval-287 and T20 remain deliberate policy rejections.
 
+The initial GPU pilot exposed a legacy diagnostic bug: its auxiliary integer-syntax mask excludes legal integer-valued decimal spellings such as `3.0`, causing a false `FULL_MASK_NOT_SUBSET_OF_SYNTAX_MASK` error. The corrected interface records probability mass removed by the actual full local mask only, without this auxiliary comparison. The enforced full mask is unchanged. Preserve the stopped pilot separately; run the corrected version in a fresh results directory, with no within-document retries or repairs.
+
 ```sh
 .venv-structured-gen/bin/python -m implementation.optimization_pilot \
   --interface semantic_questions \
