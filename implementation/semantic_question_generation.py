@@ -86,7 +86,8 @@ class LocalAnswerEngine:
 
 
 def generate_semantic_questions(session, prepared, holes, linked, artifact_path, *,
-                                measure_mass=True, observer=None, schema_context='include', template_bundle=None):
+                                measure_mass=True, observer=None, schema_context='include', template_bundle=None,
+                                context_mode=None):
     """Reasoning off, fresh document context, exact answer tokens retained in KV."""
     if session.ids or session.calls or getattr(session, 'cache', None) is not None:
         raise ValueError('FRESH_MODEL_SESSION_REQUIRED')
@@ -96,6 +97,20 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
     model_id = getattr(session, 'model_id', '')
     context_metadata['chat_policy'] = chat_policy(model_id)
     context_metadata['local_constraint_rendering'] = 'english' if schema_context == 'omit' else 'schema_json'
+    observe = observer or (lambda _: None)
+    admission = None
+    if context_mode is not None:
+        if template_bundle is not None:
+            raise ValueError('STATIC_CONTEXT_TEMPLATE_BUNDLE_UNSUPPORTED')
+        from implementation.context_admission import ContextAdmission, short_question, short_ack
+        observe('context_admission_start')
+        admission = ContextAdmission(linked.artifact, linked.manifest['semantic_index_capacity'],
+            case, session.tokenizer, session.context, mode=context_mode, model_id=model_id,
+            schema_context=schema_context)
+        observe('context_admission_done')
+        context_metadata.update(context_mode=context_mode, prompt_backend=admission.certificate['version'],
+            local_constraint_rendering='shallow_json', context_admission={key:admission.certificate[key] for key in
+                ('identity', 'status', 'required_context_tokens', 'context_limit')})
     trace, registry = [], OptionRegistry()
     previous_ids = None
     acknowledgement = None
@@ -103,7 +118,6 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
     registered = False
     generated_tokens = 0
     mask_prepare_seconds = 0.
-    observe = observer or (lambda _: None)
     vocabulary = [bytes(v) for v in holes.vocabulary_bytes]
     for token in set(getattr(session.tokenizer, 'all_special_ids', [])) | set(session.eos):
         if 0 <= token < len(vocabulary):
@@ -122,20 +136,26 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
                 result = decision
                 break
             lowered = lower_decision(case, decision, registry)
-            question = render_question(lowered.question, schema_context=schema_context, template_bundle=template_bundle)['content']
+            question = (short_question(case, decision, lowered) if admission else
+                        render_question(lowered.question, schema_context=schema_context, template_bundle=template_bundle)['content'])
             if acknowledgement is not None:
-                question = 'Previous accepted choice:\n' + acknowledgement + '\n\n' + question
-            if previous_ids is None:
+                question = (acknowledgement + question if admission else
+                            'Previous accepted choice:\n' + acknowledgement + '\n\n' + question)
+            if admission and context_mode == 'independent':
+                messages = deepcopy(admission.messages)
+                messages[-1]['content'] += '\n\n' + question
+            elif previous_ids is None:
                 messages[-1]['content'] += '\n\n' + question
             else:
                 messages.append(dict(role='user', content=question))
-            ids = append_prompt_ids(session.tokenizer, messages, previous_ids, reasoning=False)
+            ids = (admission.prompt_ids(question, previous_ids) if admission else
+                   append_prompt_ids(session.tokenizer, messages, previous_ids, reasoning=False))
             entry = dict(protocol=PROTOCOL, schema_context=schema_context, context_metadata=deepcopy(context_metadata), decision=deepcopy(decision), question=question,
                          lowering=lowered.metadata, model_call_started=False,
                          input_tokens=len(ids), cached_prefix_tokens=common_prefix_length(ids, session.ids),
                          context_budget=dict(model_context_tokens=session.context,
                              input_tokens=len(ids),remaining_answer_tokens=max(0,session.context-len(ids)),
-                             certified_hole_allowance=None,full_hole_reservation=False,source_truncated=False))
+                             certified_hole_allowance=None,full_hole_reservation=admission is not None,source_truncated=False))
             trace.append(entry)
             if len(ids) >= session.context:
                 result = dict(status='error', code='CONTEXT_LIMIT_EXCEEDED')
@@ -183,6 +203,12 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
             entry.update(hole_token_allowance=budget, mask_prepare_seconds=setup_seconds)
             entry['context_budget'].update(certified_hole_allowance=budget,
                 maximum_allowance_exceeds_remaining_context=budget>max(0,session.context-len(ids)))
+            if admission:
+                try:
+                    admission.check_call(ids, budget)
+                except BaseException:
+                    engine.close()
+                    raise
             before = len(session.calls)
             try:
                 entry['model_call_started'] = True
@@ -221,7 +247,8 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
                     if type(answer) is not int or answer not in lowered.stable_to_runtime:
                         result = dict(status='error', code='MODEL_OUTPUT_INVALID', message='Not a supplied option index')
                         break
-                    acknowledgement = acknowledge_choice(lowered.question, answer, schema_context=schema_context)['content']
+                    acknowledgement = (short_ack(decision, lowered, answer) if admission and context_mode == 'sequential'
+                        else None if admission else acknowledge_choice(lowered.question, answer, schema_context=schema_context)['content'])
                     answer = lowered.stable_to_runtime[answer]
                 elif decision.get('response_codec') in ('json_number_text', 'json_object_text', 'json_value_text'):
                     answer = wire
@@ -238,4 +265,6 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
                 mask_metrics=aggregate_mask_metrics(trace), generated_tokens=generated_tokens,
                 sampled_tokens=generated_tokens, inserted_tokens=0,
                 semantic_mask_setup_seconds=mask_prepare_seconds, reasoning_enabled=False, retries=0,
-                completion_guarantee='local-constructor-byte-bounds; operational failure remains possible')
+                context_certificate=admission.certificate if admission else None,
+                completion_guarantee=('local-constructor-and-context-bounds; wall-clock and infrastructure failures remain possible'
+                    if admission else 'local-constructor-byte-bounds; operational failure remains possible'))

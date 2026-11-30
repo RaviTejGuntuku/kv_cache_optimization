@@ -198,7 +198,7 @@ def disk_check(system, artifact, path, baselines, vocabulary, tokenizer, vocab_s
 
 
 def evaluate(task, system, artifact, baselines, model, tokenizer, backend, session_type, seconds, seed,
-             checkpoint=None, interface="questions", prompt_style="upstream", decoding="sampled", schema_context="include", model_id=MODEL, model_revision=REVISION, weight_precision="bf16", template_bundle=None, baseline_forced_tokens=False):
+             checkpoint=None, interface="questions", prompt_style="upstream", decoding="sampled", schema_context="include", model_id=MODEL, model_revision=REVISION, weight_precision="bf16", template_bundle=None, baseline_forced_tokens=False, context_mode=None):
     if type(baseline_forced_tokens) is not bool:
         raise ValueError('baseline_forced_tokens must be a boolean')
     if baseline_forced_tokens and system not in {'xgrammar_ordered', 'llguidance'}:
@@ -208,6 +208,8 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
     if interface not in {"questions", "json_stream", "semantic_questions"}:
         raise ValueError("UNKNOWN_GENERATION_INTERFACE: "+interface)
     validate_schema_context(schema_context, interface)
+    if context_mode is not None and (system != 'ours' or interface != 'semantic_questions' or context_mode not in {'sequential','independent'}):
+        raise ValueError('STATIC_CONTEXT_REQUIRES_OURS_SEMANTIC_QUESTIONS')
     from implementation.prompt_model_catalog import precision_settings
     precision = precision_settings(weight_precision)
     sampling = sampling_config(decoding)
@@ -233,6 +235,8 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
                decoding=decoding, sampling=sampling, schema_context=schema_context,
                baseline_forced_tokens=baseline_forced_tokens,
                artifact_cache='resident', generation_cap_seconds=seconds, generation_ran=True)
+    if context_mode is not None:
+        row['context_mode'] = context_mode
     if template_bundle is not None:
         if interface != 'semantic_questions' or system != 'ours':
             raise ValueError('TEMPLATE_REQUIRES_SEMANTIC_QUESTIONS')
@@ -254,6 +258,8 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
             row['generation_interface'] = interface
             options = ({'prompt_style': prompt_style, 'schema_context': schema_context} if interface == 'json_stream' else
                        {'schema_context': schema_context, **({'template_bundle': template_bundle} if template_bundle is not None else {})} if interface == 'semantic_questions' else {})
+            if context_mode is not None:
+                options['context_mode'] = context_mode
             result = generate(session, instruction(task), task_id=task['id'], observer=observe, **options)
             row.update(generation=result, output=result.get('output', ''),
                        schema_valid=result['schema_valid'], status=classify_ours(result))
@@ -296,6 +302,8 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
             observe('validation_done')
     except Exception as error:
         row.update(status=classify_exception(error), error=str(error), error_type=type(error).__name__)
+        if getattr(error, 'status', None) == 'execution_configuration_rejected':
+            row.update(context_certificate=error.certificate, generation_ran=False)
     finally:
         session.sync()
         ended = time.monotonic()
@@ -307,6 +315,8 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
             validation_seconds=(events.get('validation_done', ended)-events['validation_start']
                                 if 'validation_start' in events else None),
             validated_request_seconds=ended-started)
+        if 'context_admission_start' in events:
+            row['timing']['context_admission_seconds'] = events.get('context_admission_done', ended)-events['context_admission_start']
         row['calls'], row['work'] = session.calls, session.counters
         row['components'] = session.measured_components()
         final_memory = memory.finish()

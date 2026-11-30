@@ -85,6 +85,7 @@ def classify_exception(error):
     if isinstance(error,AssertionError) and 'SCHEMA_VIOLATING_SUCCESS' in str(error):
         return 'invalid_output'
     status=getattr(error,'status','')
+    if status=='execution_configuration_rejected':return 'execution_configuration_rejection'
     if status=='unsupported_schema':return 'compiler_rejection'
     if status=='context_limit':return 'context_exhaustion'
     if status=='reasoning_incomplete':return 'reasoning_incomplete'
