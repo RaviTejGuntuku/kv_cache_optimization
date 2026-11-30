@@ -104,5 +104,12 @@
     "total_hourly_usd": 2.18,
     "maximum_seconds": 3600,
     "stop_at_epoch": 1796012540
+  },
+  "confirmation": {
+    "condition": "Only after all96 screening cells finish, if approved session time remains",
+    "selection": "Lexicographic: most schema-valid completions, then most reviewed semantic passes, then lowest aggregate generation time; unresolved semantic reviews preclude a definitive winner",
+    "tasks": "Remaining48 tasks in original60 manifest order; screen outputs reused for the first12, no regeneration",
+    "label": "Development confirmation, not held-out generalization",
+    "budget": "Same two GPUs and original one-hour deadline; unfinished confirmation cells reported pending"
   }
 }
