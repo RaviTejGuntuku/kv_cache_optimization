@@ -228,6 +228,8 @@ def main():
     p.add_argument('--systems',default=','.join(SYSTEMS),help='ours,xgrammar_ordered; optionally unconstrained')
     p.add_argument('--repetitions',type=int,default=1);p.add_argument('--through-repetition',type=int)
     p.add_argument('--generation-seconds',type=float,default=300)
+    p.add_argument('--max-value-bytes',type=int,default=4096,
+                   help='Declared execution limit; use a new result directory when changing it')
     p.add_argument('--session-deadline',type=float,default=float('inf'),help='Unix lease deadline; required for GPU')
     p.add_argument('--source-revision');p.add_argument('--container-digest')
     p.add_argument('--dry-run',action='store_true');p.add_argument('--disk-only',action='store_true')
@@ -240,7 +242,7 @@ def main():
     if args.weight_precision!=MODELS[args.model]:p.error('Frozen model precision required')
     if args.repetitions not in (1,2,3) or args.generation_seconds!=300 or (args.through_repetition is not None and not 0<=args.through_repetition<args.repetitions):p.error('Frozen study limits required')
     from implementation.completion_certificate import policy_values
-    args.completion_policy=policy_values({'max_value_bytes':4096})
+    args.completion_policy=policy_values({'max_value_bytes':args.max_value_bytes})
     tasks=selected_tasks(args.tasks,args.ids);checks=preflight(tasks)
     if args.through_task is not None and not 0<=args.through_task<len(tasks):p.error('Invalid through-task index')
     if args.dry_run:

@@ -121,8 +121,12 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--model',choices=MODELS,required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--ids');p.add_argument('--seconds',type=float,default=120);p.add_argument('--seed',type=int,default=0)
+    p.add_argument('--max-value-bytes',type=int,default=4096,
+                   help='Explicit execution policy; recorded in the immutable manifest')
     a=p.parse_args();torch.set_num_threads(1)
     if a.seconds<=0:p.error('Positive observation duration required')
+    from implementation.completion_certificate import policy_values
+    policy=policy_values({**POLICY,'max_value_bytes':a.max_value_bytes})
     from transformers import AutoTokenizer,AutoConfig
     model=MODELS[a.model];revision=pinned_revision(model)
     tokenizer=AutoTokenizer.from_pretrained(model,revision=revision,local_files_only=True)
@@ -130,7 +134,7 @@ def main():
     vocab_path=VOCAB_ROOT/a.model/'vocabulary.json';raw=json.loads(vocab_path.read_text())
     vocabulary=[v.encode() if isinstance(v,str) else bytes(v) for v in raw['vocabulary']]
     tasks=feature.selected_tasks(ids=a.ids)
-    manifest=dict(protocol='adversarial-context60-v1',model=model,revision=revision,task_ids=[t['id'] for t in tasks],policy=POLICY,
+    manifest=dict(protocol='adversarial-context60-v1',model=model,revision=revision,task_ids=[t['id'] for t in tasks],policy=policy,
         context_mode='independent',schema_context='omit',mask_mode=2,weights_loaded=False,retries=0,seed=a.seed,
         observation_seconds=a.seconds,native_window=config.max_position_embeddings,
         compiler_sha256=hashlib.sha256(COMPILER.read_bytes()).hexdigest(),runtime_sha256=hashlib.sha256(RUNTIME.read_bytes()).hexdigest(),
@@ -151,7 +155,7 @@ def main():
         immutable(reservation,dict(started_at=time.time()))
         print('PREPARE',index+1,len(tasks),task['id'],flush=True);start=time.monotonic();handle=None
         try:
-            handle=PreparedSchema.prepare(task['schema'],vocab_path,tokenizer,len(vocabulary),completion_policy=POLICY,mask_mode=2,measure_mass=False)
+            handle=PreparedSchema.prepare(task['schema'],vocab_path,tokenizer,len(vocabulary),completion_policy=policy,mask_mode=2,measure_mass=False)
             prepared=time.monotonic()-start
             print('EXECUTE',task['id'],'prepare_seconds',round(prepared,2),flush=True)
             row=run_task(handle,task,tokenizer,vocabulary,raw['eos_id'],model,config.max_position_embeddings,a.seconds,a.seed)
