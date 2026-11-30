@@ -186,10 +186,12 @@ def summarize(directory):
     return dict(manifest=manifest,groups=groups,rows=rows,paired_latency=paired_latency(rows),paired_tokens=paired_tokens(rows))
 
 
-def build(root):
+def build(root, live=False):
     out=root/'report';out.mkdir(parents=True,exist_ok=True)
     manifests=[p for p in sorted(root.rglob('manifest.json')) if not p.is_relative_to(out) and read(p).get('protocol') in {'feature60-v1','feature60-short-context-v1'}]
     reports=[]
+    def urls(html):
+        return html.replace('/feature60-report/','/feature60-live-report/').replace('/feature60-results','/feature60-live-results') if live else html
     def link(path,label):
         relative=path.relative_to(root);target=out/'raw'/relative
         target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(path,target)
@@ -244,17 +246,20 @@ def build(root):
                 content+=details('Call '+str(index+1)+' · prompt',call.get('input_text',call.get('prompt','Not recorded')))
                 content+=details('Call '+str(index+1)+' · output',call.get('text',call.get('output','Not recorded')))
                 content+=details('Call '+str(index+1)+' · mask mass',call.get('mask_metrics','Not recorded'))
-            (out/slug).write_text(page(r['id']+' · '+r['system']+' / '+r['condition'],content).replace('/gepa-results','/feature60-results').replace('GEPA overview','Feature60 overview'))
+            (out/slug).write_text(urls(page(r['id']+' · '+r['system']+' / '+r['condition'],content).replace('/gepa-results','/feature60-results').replace('GEPA overview','Feature60 overview')))
             values=[r['id'],r['system']+' / '+r['condition'],r['status'],r['schema'],r['semantic'],r['timing'].get('output_latency_seconds','Not recorded'),' / '.join(str(r['tokens'][k]) if r['tokens'][k] is not None else 'Not recorded' for k in ('sampled_tokens','inserted_tokens','generated_tokens'))]
             body+='<tr>'+''.join('<td>'+text(v)+'</td>' for v in values)+'<td><a href="/feature60-report/'+slug+'">Output, prompts, memory + masks</a></td></tr>'
         body+='</table></div></section>'
     (out/'summary.json').write_text(json.dumps(reports,indent=2)+'\n')
     from experiments.analysis.feature60_overview import render_overview
-    body=render_overview(reports,out)+body
-    (out/'index.html').write_text(page('Feature60 · comparison results',body).replace('/gepa-results','/feature60-results').replace('GEPA overview','Feature60 overview'))
+    from experiments.analysis.feature60_outcome_plots import render_outcomes
+    body=render_outcomes(reports,out)+(render_overview(reports,out) if not live else '')+body
+    if live:body='<section><h1>Live short-context rerun · ours / XGrammar / unconstrained</h1><p>New implementation cohort; incomplete results are provisional. <a href="/feature60-results">Previous completed study</a></p></section>'+body
+    (out/'index.html').write_text(urls(page('Feature60 · comparison results',body).replace('/gepa-results','/feature60-results').replace('GEPA overview','Feature60 overview')).replace('<a href="/feature60-live-results">Previous completed study','<a href="/feature60-results">Previous completed study'))
     return reports
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('root',type=Path,nargs='?',default=ROOT)
-    args=parser.parse_args();print(json.dumps([{'model':r['manifest']['model'],'groups':r['groups']} for r in build(args.root)],indent=2))
+    parser.add_argument('--live',action='store_true',help='Separate new-cohort website routes')
+    args=parser.parse_args();print(json.dumps([{'model':r['manifest']['model'],'groups':r['groups']} for r in build(args.root,live=args.live)],indent=2))
