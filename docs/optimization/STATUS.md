@@ -3,6 +3,17 @@
 Updated2026-11-29. New goal contract: [GOAL.md](GOAL.md).
 User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptance entries below are historical and superseded.
 
+## Active prompt-mode comparison — 2026-11-29 evening
+
+Direct user authorization: two matching L40S GPUs, $1.09/hour each, one hour maximum, guard enabled. Pod `gh66cuy4i0s98p`; hard deadline2026-11-30 04:22:20UTC. Automatic optimization goal remains paused.
+
+- Frozen source `cceadac867f2052a83b1ec654d6e7183a9d47ca2`; matrix in `experiments/specs/prompt_modes/20261129_matrix.json`.
+- Twelve development tasks × eight modes =96 documents: interface × schema visibility × greedy/sampled. Qwen3-8B, reasoning off, full local masks, per-token mass, no retries. No fresh baseline generation.
+- All12 CPU compile/certify/prepare/start in both interfaces;44 combined regressions pass. CPU checks are not a global proof of implementation correctness.
+- Raw results sync locally under `experiments/results/20261129_prompt_modes`; report at http://127.0.0.1:8771/prompt-mode-results . Separate observed and common-completed comparisons.
+- Prefix/include/greedy S03 shows unintended property-name generation followed by repeated whitespace. Preserve this measured failure; no mid-cohort fixes.
+- Once all96screen cells complete, remaining approved time may evaluate selectedmode on remaining48original60tasks under the preregistered ranking. The12-task screen does not replace full60confirmation.
+
 ## Current stage
 
 Gates **3/7 verified** under the broader goal. The automatic optimization goal remains paused; current work follows direct user requests. The original60 semantic-question GPU run is complete and synced. Its RunPod session has stopped. The separately approved scalar-map follow-up is also complete and its GPU has stopped after verified sync.
