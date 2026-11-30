@@ -51,6 +51,29 @@ class GEPAIntegration(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,'SCHEMA_INVALID_SUCCESS'):
                 self.run_optimizer(Path(tmp)/'run',evaluator=evaluator)
 
+    def test_real_gepa_multiple_example_minibatch_respects_budget(self):
+        calls=[]
+        def evaluator(candidate,task):
+            calls.append(task['id'])
+            return dict(status='success',schema_valid=True,
+                        semantic_pass='source evidence' in candidate['value'],feedback='Use source evidence.')
+        with tempfile.TemporaryDirectory() as tmp:
+            result=optimize_templates({'value':'Extract accurately.'},
+                [{'id':'train-a'},{'id':'train-b'},{'id':'train-c'}],[{'id':'valid-d'}],
+                evaluator=evaluator,reflection=lambda messages:json.dumps({'value':'Extract using source evidence.'}),
+                run_dir=Path(tmp)/'run',max_metric_calls=8,reflection_minibatch_size=3)
+            self.assertEqual(result['validation_score'],1)
+            self.assertEqual(result['reflection_minibatch_size'],3)
+            self.assertEqual(result['metric_calls'],8)
+            self.assertEqual(len(calls),8)
+            self.assertEqual(result['reflection_calls'],1)
+
+    def test_minibatch_size_must_be_positive_integer(self):
+        for size in (0,-1,True,1.5):
+            with tempfile.TemporaryDirectory() as tmp:
+                with self.assertRaisesRegex(ValueError,'POSITIVE_REFLECTION'):
+                    self.run_optimizer(Path(tmp)/'run',reflection_minibatch_size=size)
+
     def test_partitions_and_seed_validation(self):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaisesRegex(ValueError,'CONTAMINATION'):

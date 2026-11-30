@@ -24,7 +24,7 @@ def _digest(value):
 
 def optimize_templates(seed_candidate, trainset, valset, *, evaluator, reflection,
                        run_dir, max_metric_calls=12, seed=0, candidate_validator=None,
-                       forbidden_terms=(), max_reflection_calls=None):
+                       forbidden_terms=(), max_reflection_calls=None, reflection_minibatch_size=1):
     """Optimize generic strings; new immutable directory per run, no resumes.
 
     Returns manifest with frozen candidate, score, ancestry, and actual call count.
@@ -34,6 +34,8 @@ def optimize_templates(seed_candidate, trainset, valset, *, evaluator, reflectio
     from gepa.core.adapter import EvaluationBatch
     if importlib.metadata.version('gepa') != GEPA_VERSION:
         raise ValueError('GEPA_VERSION_MISMATCH')
+    if type(reflection_minibatch_size) is not int or reflection_minibatch_size < 1:
+        raise ValueError('POSITIVE_REFLECTION_MINIBATCH_SIZE_REQUIRED')
     if not trainset or not valset or max_metric_calls < len(valset):
         raise ValueError('NONEMPTY_PARTITIONS_AND_SEED_EVALUATION_BUDGET_REQUIRED')
     ids=[t['id'] for t in trainset+valset]
@@ -116,9 +118,9 @@ def optimize_templates(seed_candidate, trainset, valset, *, evaluator, reflectio
     # Reserve one parent minibatch, one proposal minibatch and full validation.
     # GEPA can stop earlier; the adapter additionally enforces actual evaluator calls.
     def stop(_):
-        return state['metric_calls']+2+len(valset)>max_metric_calls or state['reflection_calls']>=reflection_limit
+        return state['metric_calls']+2*reflection_minibatch_size+len(valset)>max_metric_calls or state['reflection_calls']>=reflection_limit
     settings=dict(gepa_version=GEPA_VERSION,seed=seed,max_metric_calls=max_metric_calls,
-                  max_reflection_calls=reflection_limit,train_ids=[t['id'] for t in trainset],
+                  max_reflection_calls=reflection_limit,reflection_minibatch_size=reflection_minibatch_size,train_ids=[t['id'] for t in trainset],
                   validation_ids=[t['id'] for t in valset],seed_candidate=seed_candidate,
                   measurement='injected evaluator; no claim of GPU measurement from this adapter alone',
                   contamination_screen='Structural and exact-term screening, not a proof of semantic genericness; callers must supply source-specific forbidden_terms and candidate_validator as needed.')
@@ -126,7 +128,7 @@ def optimize_templates(seed_candidate, trainset, valset, *, evaluator, reflectio
     try:
         result=gepa.optimize(seed_candidate=deepcopy(seed_candidate),trainset=trainset,valset=valset,
             adapter=Adapter(),custom_candidate_proposer=propose,max_metric_calls=max_metric_calls,
-            reflection_minibatch_size=1,skip_perfect_score=False,module_selector='round_robin',
+            reflection_minibatch_size=reflection_minibatch_size,skip_perfect_score=False,module_selector='round_robin',
             seed=seed,run_dir=str(destination/'gepa'),stop_callbacks=stop,raise_on_exception=True,
             cache_evaluation=False,use_merge=False,display_progress_bar=False)
         validate(result.best_candidate)
