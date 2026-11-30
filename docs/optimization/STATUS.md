@@ -339,3 +339,20 @@ launch boundary_v2/prompt_v3 merely because the automatic goal continues. No new
 cohort has started. Finish/preserve current original60, sync, then stop unused GPU.
 Do not mark the overall goal paused without explicit user instruction; independent
 source audits, results preservation and design documentation remain useful.
+
+## Original60 complete; GPU stopped — 2026-11-30 00:02 UTC
+
+All60 result records synced locally. Final initial-stream outcomes:56schema-valid,
+2generation_deadline (B-kb1028/B-o60293),2intended compilerrejections (M287/T20).
+Semantics18pass/37fail/1review/4unavailable; versus oldours5repairs,13regressions,
+12stablepasses,19persistentfailures,11noncomparable. No semantic improvement.
+
+Maintained --stop tooling synced entire remote checkout, verified0remainingdiffs,
+and stopped e647g8ch1gx0uo at00:01:42UTC. Resolve subsequently reports EXITED.
+Guard remains enabled; no new run/session started. New billed session requires
+explicit approval. Boundary/prompt cohorts are held for architecture discussion.
+Controller-first compiler93713b37a has3focused+60regression tests anddunepass;
+not GPU-evaluated. Trace viewer d3079ad6b exposes exact token/forced-span evidence.
+New provisional60 source review e1f054cab now60/60,1437rubric records,60/60CPU
+compile; linking/runtime/scorer/feature-sourcing gaps still prevent fullfreeze.
+Gates remain3/7.
