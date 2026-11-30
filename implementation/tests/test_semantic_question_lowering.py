@@ -91,6 +91,17 @@ class LoweringTests(unittest.TestCase):
         self.assertIn(str(number),build_context('task','',case['schema'])[1]['content'])
         self.assertEqual(acknowledge_choice(result.question,0)['role'],'user')
 
+    def test_compact_native_constraints_do_not_hide_source_bounds_or_item_enums(self):
+        for local, native in [
+            ({'type':'number','minimum':Decimal('0.01'),'maximum':10}, {'type':'number'}),
+            ({'type':'array','items':{'enum':['a','b']},'uniqueItems':True}, {'type':'array'})]:
+            case=self.case({'type':'object','properties':{'x':local}})
+            result=lower_decision(case,self.decision('OPTIONAL_VALUE','/x',schema_constraints=native),OptionRegistry())
+            self.assertEqual(result.question.field.restrictions['schema'],native)
+            self.assertEqual(result.question.field.restrictions['source_schema'],local)
+        same=lower_decision(self.case({'type':'number'}),self.decision('VALUE','',schema_constraints={'type':'number'}),OptionRegistry())
+        self.assertNotIn('source_schema',same.question.field.restrictions)
+
     def test_unknown_native_kind_explicit(self):
         with self.assertRaisesRegex(ValueError,'UNSUPPORTED_SEMANTIC_DECISION'):
             lower_decision(self.case({}),self.decision('MYSTERY',''),OptionRegistry())

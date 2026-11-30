@@ -113,6 +113,8 @@ def lower_decision(case, decision, registry, *, choice_encoding='index'):
         if isinstance(resolved, dict):
             description = resolved.get('description', '')
     restrictions = {'schema': constraints}
+    if local is not True and exact_json(_canonical(local)) != exact_json(_canonical(constraints)):
+        restrictions['source_schema'] = deepcopy(local)
     if packet.get('domain_restrictions'):
         restrictions['domain_restrictions'] = deepcopy(packet['domain_restrictions'])
     options = ()
