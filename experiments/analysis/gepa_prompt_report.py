@@ -35,6 +35,17 @@ def events(path):
     return result
 
 
+def evaluation_selection(name, manifest):
+    """Explicit manifest IDs first; legacy cohort names encode the confirmed plan."""
+    if isinstance(manifest.get('selected_ids'), list):
+        return manifest['selected_ids'], 'Manifest selected_ids'
+    if name.startswith('original60-'):
+        return manifest.get('split', {}).get('confirmation'), 'Original 60 · legacy original60- name selects manifest confirmation split'
+    if name.startswith('screen-'):
+        return manifest.get('split', {}).get('screen'), 'Fixed screen · legacy screen- name selects manifest screen split'
+    return None, 'Selection unknown: no selected_ids or recognized legacy cohort prefix'
+
+
 def summarize(directory):
     manifest = read(directory / 'manifest.json', {})
     frozen = read(directory / 'optimizer/frozen_candidate.json', {})
@@ -55,12 +66,13 @@ def summarize(directory):
                               status=row.get('status'), schema_valid=row.get('schema_valid'),
                               automatic_semantic=score.get('passed') if isinstance(score, dict) else None))
     stage = manifest.get('stage')
-    screen_ids = manifest.get('split', {}).get('screen', [])
+    selected_ids, selection_label = evaluation_selection(directory.name, manifest)
+    screen_ids = selected_ids or []
     grouped = Counter(d['task'] for d in documents)
     eligible = [d for d in documents if d['task'] in screen_ids and grouped[d['task']] == 1]
     screen = None
-    if stage == 'evaluate':
-        screen = dict(scheduled=len(screen_ids), observed=len(eligible),
+    if stage == 'evaluate' and selected_ids is not None:
+        screen = dict(selection=selection_label, scheduled=len(screen_ids), observed=len(eligible),
                       pending=len(set(screen_ids) - {d['task'] for d in documents}),
                       duplicate_task_ids=[t for t,n in grouped.items() if n > 1],
                       unexpected_task_ids=[t for t in grouped if t not in screen_ids],
@@ -81,7 +93,9 @@ def summarize(directory):
                 validation_scores=frozen.get('validation_scores',[]),
                 frozen_candidate=frozen.get('candidate'), events=history, documents=documents,
                 source_review=review if review else None,
-                screen=screen, completed=(directory/'completed.json').exists())
+                evaluation=screen,
+                screen=screen if directory.name.startswith('screen-') else None,
+                selection_label=selection_label, completed=(directory/'completed.json').exists())
 
 
 def text(value):
@@ -109,7 +123,7 @@ def build(root):
         return '/gepa-report/raw/'+quote(relative.as_posix())
     def link(path,label):
         return '<a href="'+raw_link(path)+'">'+escape(label)+'</a>' if path.exists() else escape(label+' · not synced')
-    body='<section class="notice"><h2>Three different quantities</h2><p><b>GEPA metric calls</b> are development evaluations and can repeat tasks and candidates. They are not independent benchmark successes. <b>Validation score</b> is the optimizer’s automatic development score over the stated validation set (currently four tasks). <b>Model screening</b> is a separate 12-task evaluation; it is not the validation score or a source-reviewed semantic result.</p><p>Source review is shown separately only when a saved decision matches the exact result and task manifest hashes. No new semantic adjudication is performed here. The earlier best 12-task result is a separate experiment and is not pooled into this page.</p></section>'
+    body='<section class="notice"><h2>Three different quantities</h2><p><b>GEPA metric calls</b> are development evaluations and can repeat tasks and candidates. They are not independent benchmark successes. <b>Validation score</b> is the optimizer’s automatic development score over the stated validation set (currently four tasks). <b>Evaluation cohorts</b> use explicitly selected tasks: the fixed 12-task screen or the original 60-task suite; it is not the validation score or a source-reviewed semantic result.</p><p>Source review is shown separately only when a saved decision matches the exact result and task manifest hashes. No new semantic adjudication is performed here. The earlier best 12-task result is a separate experiment and is not pooled into this page.</p></section>'
     body+='<p class="muted">Generated from locally synced evidence at '+datetime.now(timezone.utc).isoformat()+'. Refresh after the report is regenerated.</p>'
     for report in reports:
         directory=root/report['name'];m=report['manifest'];body+='<section><h2>'+escape(report['name'])+'</h2><p>'+escape(str(m.get('model')))+' · '+escape(str(m.get('weight_precision')))+' · schema context '+escape(str(m.get('schema_context')))+' · '+('completed marker present' if report['completed'] else 'partial / no completion marker')+'</p>'
@@ -131,8 +145,9 @@ def build(root):
             for path in sorted((directory/'reflection').glob('*.json')):
                 body+='<p>'+link(path,'Exact reflection prompt + response '+path.stem)+'</p>'
         else:
-            screen=report['screen']
-            body+='<h3>Separate model screen</h3>'+details('Screen counts (automatic, no source review)',screen)
+            screen=report['evaluation']
+            body+='<h3>'+escape(report['selection_label'])+'</h3>'+details('Evaluation counts (automatic and source review separate)',screen)
+            if screen is None:body+='<p>Scheduled denominator unknown. Saved documents remain inspectable; no accuracy denominator inferred from their count.</p>'
             if screen:body+=f'<p>{screen["observed"]} unique completed records / {screen["scheduled"]} scheduled tasks; {screen["pending"]} not yet observed. Schema passes: {screen["schema_pass"]}; automatic semantic passes: {screen["automatic_pass"]}, failures: {screen["automatic_fail"]}, unresolved: {screen["automatic_unresolved"]}.</p>'
             if screen:body+=f'<p><b>Separate source review:</b> {screen["reviewed_pass"]} passes, {screen["reviewed_fail"]} failures, {screen["reviewed_unknown"]} unknown among {screen["observed"]} observed documents. This does not overwrite automatic results.</p>'
         if report['source_review']:
@@ -160,4 +175,4 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root',type=Path,nargs='?',default=DEFAULT_ROOT)
     args=parser.parse_args();report=build(args.root)
-    print(json.dumps([{k:r[k] for k in ['name','metric_calls','reflection_calls','saved_documents','screen']} for r in report],indent=2))
+    print(json.dumps([{k:r[k] for k in ['name','metric_calls','reflection_calls','saved_documents','evaluation']} for r in report],indent=2))

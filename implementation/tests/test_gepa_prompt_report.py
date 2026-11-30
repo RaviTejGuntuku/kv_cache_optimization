@@ -8,7 +8,7 @@ from experiments.analysis.gepa_prompt_report import build, events, summarize
 
 class GepaReportTests(unittest.TestCase):
     def fixture(self, root, stage='optimize'):
-        d=root/'pilot';d.mkdir()
+        d=root/('screen-fixture' if stage=='evaluate' else 'pilot');d.mkdir()
         (d/'manifest.json').write_text(json.dumps(dict(stage=stage,model='model',split=dict(screen=['a','b'],validation=['v1','v2','v3','v4']))))
         return d
 
@@ -63,3 +63,21 @@ class GepaReportTests(unittest.TestCase):
             report=build(root)
             self.assertEqual(report[0]['name'],'future-trace-search')
             self.assertIn('(no improvement)',(root/'report/index.html').read_text())
+
+    def test_original60_uses_confirmed_plan_not_observed_count(self):
+        from experiments.analysis.gepa_prompt_report import evaluation_selection
+        manifest=dict(stage='evaluate',split=dict(screen=['a'],confirmation=['a','b','c']))
+        self.assertEqual(evaluation_selection('original60-seed',manifest)[0],['a','b','c'])
+        self.assertEqual(evaluation_selection('screen-control',manifest)[0],['a'])
+        self.assertIsNone(evaluation_selection('unknown-evaluate',manifest)[0])
+        self.assertEqual(evaluation_selection('original60-seed',{**manifest,'selected_ids':['b']})[0],['b'])
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);d=root/'original60-seed';d.mkdir()
+            (d/'manifest.json').write_text(json.dumps(manifest))
+            self.document(d,'00001','b')
+            result=summarize(d)
+            self.assertIsNone(result['screen'])
+            self.assertEqual(result['evaluation']['scheduled'],3)
+            self.assertEqual(result['evaluation']['observed'],1)
+            self.assertEqual(result['evaluation']['unexpected_task_ids'],[])
+            self.assertEqual(result['evaluation']['pending'],2)
