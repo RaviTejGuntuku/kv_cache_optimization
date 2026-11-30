@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from enum import Enum
 import json
 from typing import Any
+from implementation.run_semantic_tasks import exact_json
 
 
 class Kind(str, Enum):
@@ -68,7 +69,13 @@ class Question:
 
 
 def _json(value):
-    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False)
+    def ordered(v):
+        if isinstance(v, dict):
+            return {k: ordered(item) for k, item in sorted(v.items())}
+        if isinstance(v, (list, tuple)):
+            return [ordered(item) for item in v]
+        return v
+    return exact_json(ordered(value))
 
 
 PROTOCOL = (
@@ -79,9 +86,9 @@ PROTOCOL = (
     'only the current question using its answer contract. Do not output field names '
     'instead of their values. Preserve source identifiers exactly. Include all '
     'requested source-supported list items; do not invent facts or filler items. '
-    'For an optional scalar question, return the supported scalar itself; return '
+    'For an optional value question, return the supported value itself; return '
     '{"missing":true} only when information is missing or excluded by the request. '
-    'Explicit null, false, zero, and empty strings are present values, not missing. '
+    'Explicit null, false, zero, and empty strings or arrays are present values, not missing. '
     'A resolved_choice message acknowledges a previously selected semantic value; '
     'its index is not the value. Output only the specified JSON answer, without prose '
     'or markdown. The runtime assembles the final document.'
@@ -96,8 +103,9 @@ def build_context(task, source, schema):
     arbitrary prose pruning or schema-text parsing is performed.
     """
     data = dict(task=task, source=source)
-    spellings = (_json(schema), json.dumps(schema), json.dumps(schema, ensure_ascii=False),
-                 json.dumps(schema, ensure_ascii=False, indent=2))
+    normalized = json.loads(exact_json(schema))
+    spellings = (_json(schema), json.dumps(normalized), json.dumps(normalized, ensure_ascii=False),
+                 json.dumps(normalized, ensure_ascii=False, indent=2))
     embedded = isinstance(schema, dict) and any(
         spelling in text for text in (task, source) if isinstance(text, str) for spelling in spellings)
     if schema is not None and not embedded:
@@ -131,10 +139,10 @@ def render_question(packet):
     elif packet.kind == Kind.OPTIONAL_VALUE:
         stem = ('Does the request and source support including this optional field? '
                 'Follow the requested inclusion policy; otherwise include source-supported information.')
-        answer = ('The supported scalar as JSON, without a wrapper. '
+        answer = ('The supported field value as JSON, without a wrapper (scalar or simple array, as allowed by the restrictions). '
                   'If information is missing or the request excludes the field: {"missing":true}. '
-                  'An explicitly supported null, false, zero, or empty string is present; '
-                  'return that scalar itself. The missing sentinel is an object, never a scalar value.')
+                  'An explicitly supported null, false, zero, or empty string or array is present; '
+                  'return that value itself. For an array, include every requested source-supported item. The missing sentinel is an object, distinct from the supported scalar or array.')
     elif packet.kind == Kind.SIMPLE_LIST:
         stem = 'What is the complete list of requested source-supported values for this field?'
         answer = ('One complete JSON array of scalar values. Include every requested source-supported item; '
@@ -154,7 +162,9 @@ def acknowledge_choice(packet, answer):
     """Resolve a prompt answer to stable identity and semantic value.
 
     The returned index is the stable prompt index, not necessarily the current
-    runtime option index. The integration layer performs that remapping.
+    runtime option index. The integration layer performs that remapping. Append
+    this acknowledgement to the NEXT user message; never replace the actual
+    assistant answer or rewrite its cached conversation tokens.
     """
     if packet.kind != Kind.CATEGORY:
         raise ValueError('ACKNOWLEDGEMENT_REQUIRES_CATEGORY')
@@ -165,5 +175,5 @@ def acknowledge_choice(packet, answer):
     if len(matches) != 1:
         raise ValueError('ANSWER_NOT_A_SUPPLIED_OPTION')
     selected = matches[0]
-    return dict(role='assistant', content=_json({'resolved_choice': dict(
+    return dict(role='user', content=_json({'resolved_choice': dict(
         path=packet.field.path, id=selected.id, index=selected.index, value=selected.value)}))
