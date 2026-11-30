@@ -706,3 +706,28 @@ Remote root/work logs `/workspace/semantic-questions60`; new local cohort
 - Post-run metadata-repair gate:61focused/integration/report tests pass. Cumulative exact-Qwen trace replay then found B899 grows29,453→36,047input tokens (32,768window); this full-description variant is NOT approved for deployment. A deterministic concise annotation gloss is being tested, with complete schema/descriptions retained in initialcontext and masks untouched.
 
 - Final CPU repair gate: concise leading-sentence gloss applies only to newly recovered missing descriptions; complete initial schema and all constraints stay unchanged. Pinned-Qwen replay of58cases/1,065calls reproduces oldinputIDs exactly in the control and keeps every repaired savedpath within32,768. Largest repaired context30,964including savedoutput,1,804tokens headroom. This does not guarantee identical future model paths. No additional GPU session started.
+
+## V2 preservation and pre-GPU budget gate — 2026-11-30 14:24 Central
+
+User requested current results preserved as v2, semantic sweep, then a new run
+only after all target tasks pass local AOT admission and adversarial completion.
+New contract recorded in V3_COMPLETION_GATE.md. No new GPU cohort launched.
+Existing v2 Mistral/Nemo workers remain active within their original guarded lease.
+
+Frozen v2 snapshot: experiments/results/20261130_short_context60_v2, 985/1200
+records at capture; Qwen cohorts complete, other models partial. Semantic sweep
+keeps original outputs/scores immutable; summary is a separate derived artifact.
+Admission refusals and deadlines are unscored, not semantic successes.
+
+Framing defect repaired in fa48882de: legal newline whitespace inside semantic
+values no longer breaks NDJSON transport. 54 regressions pass. GPU source remains
+unchanged. Earlier local adversarial sweep stopped and marked revision-transition;
+its partial results are not a single-revision completion proof.
+
+New explicit 256-byte default budget audit across all60/fourtokenizers is running
+in experiments/results/20261130_budget256_admission. Collection bounds unchanged.
+All60 reference scalar wire sizes are <=256 bytes (diagnostic, not full reference
+reachability). M262 pilot admission bound8091 tokens versus ~69531 previously.
+Actual adversarial M042 passes under corrected runtime with boundary refusals;
+M262 actual adversarial execution pending. Full CPU sweep follows passing pilot.
+No universal guarantee or all60 completion gate claimed yet.
