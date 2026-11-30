@@ -33,3 +33,9 @@ Five unique task/output pairs have **no completed document** because of a deadli
 Across the 32 unique pairs: **11 source-reviewed passes, 16 fails, 5 unavailable**. These are deduplicated review counts, not per-configuration benchmark rates. Eight of the passes already passed automatically; the three changes above are proposed scoring corrections.
 
 The matrix was still running at review time. This is an initial auditable overlay, not final coverage of 96 cells. Update it once all results are locally synced; preserve prior exact-hash decisions and inspect every new unique output. Apply the overlay explicitly and present automatic and reviewed results separately. Only compare configurations on their common completed task intersection.
+
+## Refresh: 74 synced cells
+
+Reviewed six additional unique outputs, bringing coverage to **74 cells / 38 unique pairs**. All prior 32 verdicts are preserved. The new decisions are one source-faithful M176 pass and five failures: empty T03 user list, two B1095 policy/field corruption variants, and two B899 missing endpoint/record variants. There are no new paraphrase corrections in this refresh.
+
+Updated deduplicated totals: **12 passes, 21 fails, 5 unavailable**. These remain mode-neutral review totals, not a configuration ranking. The same three proposed automatic-score corrections above remain. Input hashes use the report's canonical `json.dumps(sort_keys=True,separators=(comma,colon),ensure_ascii=True)` UTF-8 SHA-256 convention; content and prior verdicts are unchanged. The final 96-cell review is still pending.
