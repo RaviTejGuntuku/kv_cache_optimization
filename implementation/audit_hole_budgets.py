@@ -27,11 +27,21 @@ def summarize_certificate(certificate):
     return result
 
 
+def reference_sizes(value, path=''):
+    """Diagnostic sizes only: schema-specific bounds can override policy defaults."""
+    from implementation.run_semantic_tasks import exact_json
+    if isinstance(value, dict):
+        return [r for k,v in value.items() for r in reference_sizes(v,path+'/'+str(k))]
+    if isinstance(value, list):
+        return [r for i,v in enumerate(value) for r in reference_sizes(v,path+'/'+str(i))]
+    return [dict(path=path, wire_bytes=len(exact_json(value).encode()))]
+
+
 def audit_task(task, tokenizer, model, window, vocab_path, vocab_size, limit):
     policy = dict(POLICY, max_value_bytes=limit)
     handle = None
     started = time.monotonic()
-    row = dict(id=task['id'], policy=policy)
+    row = dict(id=task['id'], policy=policy, reference_scalars_over_default=[r for r in reference_sizes(task.get('reference')) if r['wire_bytes'] > limit], reference_size_note='Size diagnostic only; schema minimum/maximum and finite domains may override this default. Not a reachability proof.')
     try:
         handle = PreparedSchema.prepare(task['schema'], vocab_path, tokenizer, vocab_size,
             completion_policy=policy, mask_mode=2, measure_mass=False)
