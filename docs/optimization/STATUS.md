@@ -3,6 +3,28 @@
 Updated2026-11-29. New goal contract: [GOAL.md](GOAL.md).
 User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptance entries below are historical and superseded.
 
+## User steering: freeze prompts and review new60 protocol — 2026-11-30
+
+User accepts38/60 as a practical stopping point and redirects priority to new60.
+Freeze the typed-seed hidden semantic questions, greedy/reasoningoff/mask2;
+no further prompt selection using new60 results. This is not a maximum-quality claim.
+Original60 complete:58schema-valid,2expectedrejects,38reviewedsemanticpass,
+19fail,1unresolved; fixed12subset9pass/3fail. Automatic scores retained separately.
+Trace recovery completed64evaluations/10reflections; retainedseed .75 validation,
+no demonstratedGEPA improvement. Prior interrupted51-output tracecohort retained.
+
+New experimental configuration is proposed for critique, not launched:
+experiments/specs/feature_coverage60_candidate/experiment_2.md.60external tasks,
+4models/4systems, cold+resident constrained modes, unconstrained once;1680cells
+per repetition, target3timing repetitions, finalplatformTACC. Driver/scorer routing,
+actualGPU forced-span checks and platform smoke tests remain gates.
+
+Existing authorized RunPod development: Qwen14 visible/hidden screens completed;
+Mistral7 screen stopped before generation because sentencepiece/protobuf tokenizer
+support is missing. The queued screen chain halted; this is infrastructure failure,
+not a model semantic result. Original60 empty-bundle control already running on
+GPU0 remains separate; no results-based prompt switch for new60. Guard remainson.
+
 ## Live RunPod GEPA session
 
 User approved two L40S GPUs, $2.18/hour total plus storage, guard deadline
