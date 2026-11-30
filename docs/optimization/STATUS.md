@@ -731,3 +731,20 @@ reachability). M262 pilot admission bound8091 tokens versus ~69531 previously.
 Actual adversarial M042 passes under corrected runtime with boundary refusals;
 M262 actual adversarial execution pending. Full CPU sweep follows passing pilot.
 No universal guarantee or all60 completion gate claimed yet.
+
+## M286 adversarial conformance investigation — 2026-11-30
+
+The reported SCHEMA_VIOLATING_SEMANTIC_SUCCESS was reproduced and isolated to
+an independent validation-oracle false negative: generated Decimal('1.200')
+was compared against schema maximum Python float1.2. Under JSON decimal numeric
+semantics these are equal. Root independently parsed the original schema with
+Decimal and validated the unchanged saved output: zero schema errors. Its herbal
+conditional and sweetener branch requirements are satisfied.
+
+Fix exact bound/equality assertions in the independent oracle, not the generated
+output, compiler plan or token masks. Preserve raw failed test and save corrected
+production-adversary rerun separately. Bounds-neighbor tests must still reject
+actual excesses and exclusive-bound equality. Numeric core/oracle regression
+suite34passed during investigation. Full corrected replay and equality regressions
+pending; no universal proof or completed GPU gate claimed. Remaining CPU observation
+timeouts and large static-menu context refusals remain separate unresolved gates.
