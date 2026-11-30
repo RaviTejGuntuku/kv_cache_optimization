@@ -3,6 +3,23 @@
 Updated2026-11-29. New goal contract: [GOAL.md](GOAL.md).
 User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptance entries below are historical and superseded.
 
+## Feature60 generation complete — 2026-11-30 08:20 Central
+
+All960/960main evaluations completed and synced. Cold/resident correctness agrees.
+Schema-valid per60: ours/QG8=60 vsXG49; Qwen14=60 vs53;
+Mistral7=49 vs51; Nemo12NF4=59 vs52. Automaticsemanticpassesrespectively
+26vs21,33vs23,14vs25,8vs21. These are not source-reviewedfinalsemantic scores.
+Ours emitted no schema-invalid successfuldocuments:11Mistral7contextfailures and
+1Nemodeadline remain. XGper240model-taskpairs:8compilerrejections,13deadlines,
+12schema-invalid and2invalidJSON,205valid. Ours228valid/240.
+
+Separate CPUdiskchecks failed ARTIFACT_CHECKSUM_MISMATCH whileloading the second
+savedoursbundle onbothhosts. Cold/in-memory GPUstudy iscomplete and immutable;
+diskloadreuse remains unvalidated. Preserve disklogs/bundles, investigate locally;
+no generation reruns or changes to the frozen study. Maintainedstop requested for
+bothpods after verified sync; collector can stop once shutdown finishes.
+Resultswebsite /feature60-results holdscomplete data, timing pairs and rawtraces.
+
 ## Feature60 live status — 2026-11-30 08:04 Central
 
 Latest synced main study:876/960evaluations (91.25%); pilots excluded.
