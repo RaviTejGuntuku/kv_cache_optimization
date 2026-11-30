@@ -131,7 +131,10 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
             ids = append_prompt_ids(session.tokenizer, messages, previous_ids, reasoning=False)
             entry = dict(protocol=PROTOCOL, schema_context=schema_context, context_metadata=deepcopy(context_metadata), decision=deepcopy(decision), question=question,
                          lowering=lowered.metadata, model_call_started=False,
-                         input_tokens=len(ids), cached_prefix_tokens=common_prefix_length(ids, session.ids))
+                         input_tokens=len(ids), cached_prefix_tokens=common_prefix_length(ids, session.ids),
+                         context_budget=dict(model_context_tokens=session.context,
+                             input_tokens=len(ids),remaining_answer_tokens=max(0,session.context-len(ids)),
+                             certified_hole_allowance=None,full_hole_reservation=False,source_truncated=False))
             trace.append(entry)
             if len(ids) >= session.context:
                 result = dict(status='error', code='CONTEXT_LIMIT_EXCEEDED')
@@ -175,6 +178,8 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
             setup_seconds = time.perf_counter() - setup_start
             mask_prepare_seconds += setup_seconds
             entry.update(hole_token_allowance=budget, mask_prepare_seconds=setup_seconds)
+            entry['context_budget'].update(certified_hole_allowance=budget,
+                maximum_allowance_exceeds_remaining_context=budget>max(0,session.context-len(ids)))
             before = len(session.calls)
             try:
                 entry['model_call_started'] = True
@@ -183,7 +188,7 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
                 entry['mask_metrics'] = deepcopy(engine.metrics)
                 if len(session.calls) > before:
                     last = session.calls[-1]
-                    last.update(protocol=PROTOCOL, schema_context=schema_context, conversation_messages=deepcopy(messages),
+                    last.update(protocol=PROTOCOL, schema_context=schema_context, context_budget=deepcopy(entry['context_budget']), conversation_messages=deepcopy(messages),
                                 hole=dict(target=decision['path'], kind=decision['kind'], index=len(trace)-1),
                                 mask_metrics=entry['mask_metrics'], lowering=lowered.metadata)
                     entry['call'] = last
