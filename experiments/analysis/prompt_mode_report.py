@@ -26,12 +26,14 @@ def _summary(rows, scheduled):
     latency = [r['output_latency_seconds'] for r in rows if isinstance(r.get('output_latency_seconds'),(int,float))]
     return dict(observed=len(rows),pending=scheduled-len(rows),
         schema=dict(Counter(r['schema'] for r in rows)), semantic=dict(Counter(r['semantic'] for r in rows)),
+        reviewed_semantic=dict(Counter(r.get('reviewed_semantic',r['semantic']) for r in rows)),
+        source_reviewed=sum(r.get('source_review') is not None for r in rows),
         outcomes=dict(Counter(r['status'] for r in rows)),
         output_latency_seconds=dict(measured=len(latency),median=statistics.median(latency) if latency else None,
                                     total=sum(latency) if latency else None))
 
 
-def build_report(root, spec_path, *, scorer=score):
+def build_report(root, spec_path, *, scorer=score, source_review=None):
     root, spec_path = Path(root), Path(spec_path)
     spec=read(spec_path)
     _unique(spec['tasks'],'scheduled tasks')
@@ -44,6 +46,13 @@ def build_report(root, spec_path, *, scorer=score):
     if not set(spec['tasks']) <= tasks.keys():
         raise ValueError('Unknown scheduled task')
     reviews=read(Path(spec['reviews'])).get('decisions',[])
+    overlay={}
+    if source_review is not None:
+        for decision in read(Path(source_review))['decisions']:
+            key=(decision['task'],decision['output_sha256'])
+            if key in overlay:
+                raise ValueError('Duplicate source review: '+str(key))
+            overlay[key]=decision
     configurations={}
     checks=('model','model_revision','source_revision','reasoning','seed','repetitions','retries',
             'generation_seconds','prompt_style','cross_document_kv','within_document_kv','task_manifest_sha256')
@@ -80,10 +89,21 @@ def build_report(root, spec_path, *, scorer=score):
                     if 'schema' not in row or 'original_input' not in row:
                         raise ValueError('Generated result lacks schema/input identity: '+task_id)
                 result=evaluate(row,tasks[task_id],reviews,scorer=scorer)
+                decision=overlay.get((task_id,result['output_sha256']))
+                result.update(reviewed_semantic=result['semantic'],source_review=None)
+                if decision is not None:
+                    _require(decision['input_sha256'],result['input_sha256'],task_id+'/review input')
+                    statuses={'semantic_pass':'pass','semantic_fail':'fail','needs_review':'needs_review','unavailable':'unavailable'}
+                    reviewed=statuses[decision['status']]
+                    if reviewed=='pass' and result['parse_status']!='parsed':
+                        raise ValueError('Cannot promote a missing document: '+task_id)
+                    result.update(reviewed_semantic=reviewed,source_review=decision)
                 result.update(output=row.get('output'),schema_document=tasks[task_id]['schema'],
                     original_input=tasks[task_id]['input'],source=tasks[task_id].get('source'),
                     calls=[{k:c.get(k) for k in ('conversation_messages','input_text','text','mask_metrics','seconds')} for c in row.get('calls',[])],
-                    error=row.get('generation',{}).get('result',{}),
+                    error=dict(message=row.get('error'),error_type=row.get('error_type'),
+                               runtime_result=row.get('generation',{}).get('result',{}),
+                               partial_output=row.get('partial_output')),
                     prompts=[c.get('conversation_messages',c.get('input_text')) for c in row.get('calls',[])],
                     timing=row.get('timing',{}),mask_metrics=row.get('mask_metrics'),
                     sampling=row.get('sampling',manifest.get('sampling')),
@@ -100,6 +120,8 @@ def build_report(root, spec_path, *, scorer=score):
     for data in configurations.values():
         data['matched_summary']=_summary([data['records'][task] for task in matched],len(matched))
     return dict(protocol=spec['protocol'],spec=str(spec_path),spec_sha256=hashlib.sha256(spec_path.read_bytes()).hexdigest(),
+        source_review=str(source_review) if source_review else None,
+        source_review_sha256=hashlib.sha256(Path(source_review).read_bytes()).hexdigest() if source_review else None,
         task_order=spec['tasks'],matched_completed_tasks=matched,configurations=configurations,
         interpretation='Development diagnostic; compare only the common completed task intersection. No winner selected. Missing measurements are null, not zero.',
         mass_interpretation='Removed mass is grouped by decoding configuration: sampled uses temperature 0.6 before top-k/top-p; greedy uses raw-logit softmax (temperature 1). Do not interpret cross-decoding mass differences as a causal restrictiveness comparison.')
@@ -111,7 +133,7 @@ def render_html(report):
     for name,data in report['configurations'].items():
         s=data['summary'];m=data['matched_summary']
         cells.append('<tr>'+''.join('<td>'+esc(v)+'</td>' for v in
-            (name,s['observed'],s['pending'],s['schema'],s['semantic'],m['schema'],m['semantic'],m['output_latency_seconds']))+'</tr>')
+            (name,s['observed'],s['pending'],s['schema'],s['semantic'],s['reviewed_semantic'],m['schema'],m['reviewed_semantic'],m['output_latency_seconds']))+'</tr>')
     details=[]
     for task in report['task_order']:
         details.append('<h2>'+esc(task)+'</h2><table><tr><th>Configuration</th><th>Outcome</th><th>Evidence</th></tr>')
@@ -120,9 +142,9 @@ def render_html(report):
             if row is None:
                 details.append('<tr><td>'+esc(name)+'</td><td>Pending</td><td></td></tr>');continue
             evidence='<a href="/prompt-mode-report/details/'+detail_filename(name,task)+'">Inspect output, source, errors and prompts</a>'
-            details.append('<tr><td>'+esc(name)+'</td><td>'+esc(f"{row['status']}; schema {row['schema']}; semantic {row['semantic']}")+'</td><td>'+evidence+'</td></tr>')
+            details.append('<tr><td>'+esc(name)+'</td><td>'+esc(f"{row['status']}; schema {row['schema']}; frozen semantic {row['semantic']}; reviewed {row['reviewed_semantic']}")+'</td><td>'+evidence+'</td></tr>')
         details.append('</table>')
-    return '<!doctype html><meta charset="utf-8"><title>Prompt-mode comparison</title><style>body{font:15px system-ui;margin:24px}td,th{border:1px solid #ccc;padding:8px;vertical-align:top}table{border-collapse:collapse;width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere}details{max-width:900px}</style><h1>Prompt-mode comparison</h1><p>'+esc(report['interpretation'])+'</p><p>'+esc(report['mass_interpretation'])+'</p><p>Common completed tasks: '+esc(len(report['matched_completed_tasks']))+'</p><table><tr><th>Configuration</th><th>Observed</th><th>Pending</th><th>All observed schema</th><th>All observed semantics</th><th>Matched schema</th><th>Matched semantics</th><th>Matched latency (seconds)</th></tr>'+''.join(cells)+'</table>'+''.join(details)
+    return '<!doctype html><meta charset="utf-8"><title>Prompt-mode comparison</title><style>body{font:15px system-ui;margin:24px}td,th{border:1px solid #ccc;padding:8px;vertical-align:top}table{border-collapse:collapse;width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere}details{max-width:900px}</style><h1>Prompt-mode comparison</h1><p>'+esc(report['interpretation'])+'</p><p>Explicit source review: '+esc(report.get('source_review') or 'none')+'; frozen scores retained. Not every new output has been reviewed yet.</p><p>'+esc(report['mass_interpretation'])+'</p><p>Common completed tasks: '+esc(len(report['matched_completed_tasks']))+'</p><table><tr><th>Configuration</th><th>Observed</th><th>Pending</th><th>All observed schema</th><th>Frozen semantic scoring</th><th>With explicit source review</th><th>Matched schema</th><th>Matched reviewed semantics</th><th>Matched latency (seconds)</th></tr>'+''.join(cells)+'</table>'+''.join(details)
 
 
 def detail_filename(config, task):
@@ -161,7 +183,7 @@ def render_detail(config, row):
     if source is not None:
         parts.append(section('Source',source,text=isinstance(source,str)))
     for title,key in [('Schema','schema_document'),('Semantic scoring','automatic_semantic'),
-                      ('Exact-output review','adjudication'),('Runtime result/errors','error'),
+                      ('Frozen exact-output review','adjudication'),('Additional source review','source_review'),('Runtime result/errors','error'),
                       ('Timing','timing'),('Sampling configuration','sampling'),('Aggregate mask measurements','mask_metrics')]:
         parts.append(section(title,row.get(key)))
     parts.append('<h2>Model calls</h2>')
@@ -195,8 +217,9 @@ def main():
     parser.add_argument('root',type=Path)
     parser.add_argument('--spec',type=Path,default=Path('experiments/specs/prompt_modes/20261129_matrix.json'))
     parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--source-review',type=Path,help='Explicit exact-output overlay; frozen scores remain visible')
     args=parser.parse_args()
-    report=build_report(args.root,args.spec)
+    report=build_report(args.root,args.spec,source_review=args.source_review)
     # Derived files cannot replace raw inputs.
     if args.out.resolve()==args.root.resolve() or args.out.resolve() in [p.resolve() for p in args.root.glob('*/evaluations')]:
         raise ValueError('Use a separate derived report directory')

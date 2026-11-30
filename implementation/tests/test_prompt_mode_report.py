@@ -90,5 +90,34 @@ class PromptModeReportTests(unittest.TestCase):
         self.assertIn('Raw source SHA-256',detail)
         self.assertEqual(path.read_bytes(),before)
 
+    def test_explicit_review_is_symmetric_and_keeps_frozen_scores(self):
+        base=self.report()['configurations']['c0']['records']['a']
+        review=self.root/'overlay.json'
+        decision=dict(task='a',output_sha256=base['output_sha256'],
+                      input_sha256=base['input_sha256'],status='semantic_pass')
+        review.write_text(json.dumps({'decisions':[decision]}))
+        before={str(p):p.read_bytes() for p in self.raw.rglob('*.json')}
+        report=build_report(self.raw,self.specfile,source_review=review,
+                            scorer=lambda task,value:{'passed':False})
+        for config in report['configurations'].values():
+            row=config['records']['a']
+            self.assertEqual(row['semantic'],'fail')
+            self.assertEqual(row['reviewed_semantic'],'pass')
+        self.assertEqual(before,{str(p):p.read_bytes() for p in self.raw.rglob('*.json')})
+        decision['input_sha256']='wrong'
+        review.write_text(json.dumps({'decisions':[decision]}))
+        with self.assertRaisesRegex(ValueError,'review input'):
+            build_report(self.raw,self.specfile,source_review=review)
+
+    def test_review_cannot_promote_missing_document(self):
+        path=self.raw/'c0'/'evaluations'/'a.json';row=json.loads(path.read_text())
+        row['output']=None;path.write_text(json.dumps(row))
+        base=self.report()['configurations']['c0']['records']['a']
+        review=self.root/'overlay.json'
+        review.write_text(json.dumps({'decisions':[dict(task='a',output_sha256=None,
+            input_sha256=base['input_sha256'],status='semantic_pass')]}))
+        with self.assertRaisesRegex(ValueError,'missing document'):
+            build_report(self.raw,self.specfile,source_review=review)
+
 
 if __name__=='__main__':unittest.main()
