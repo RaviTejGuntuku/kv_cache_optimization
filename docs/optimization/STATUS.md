@@ -3,6 +3,21 @@
 Updated2026-11-29. New goal contract: [GOAL.md](GOAL.md).
 User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptance entries below are historical and superseded.
 
+## Pilot generating; Qwen full runs started — 2026-11-30
+
+Remote integration45 tests passed (one skipped). Qwen8/14 each finished10pilot
+cells:ours4valid,XGrammar4compiler rejections (int64 converter limit),plain2valid.
+Verified local synced raw outputs, context certificates and mask measurements.
+Full Qwen schedules now running; completed pilot cells skipped, no retries.
+Mistral7/Nemo first ours cold cell hit300s observation deadline; retained as
+incomplete. Resident pilot still running. Conditional continuation waits for all
+10pilot cells, verifies instrumentation and refuses to scale on ours invalid
+output or unexpected runtime errors; known wall-clock cutoffs remain reported.
+
+Collector foreground tool session92505 syncs every60s through approved deadline.
+Live page:/feature60-live-results. This empirical study is separate from the
+universal legal-action adversarial completion audit now in progress.
+
 ## RunPod allocated; three-way pilot queued — 2026-11-30 12:02 Central
 
 Pod gb71marpcwvgw7:4xA100-SXM4-80GB, secure pool, actual$8.76/hour total.
