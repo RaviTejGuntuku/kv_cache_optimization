@@ -1,0 +1,431 @@
+{
+  "id": "mdonigian-eval-342",
+  "upstream_id": "eval-342",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Paragraph:\nIn our latest accession we labeled the sample HS-0427 and recorded a germination rate of 87.5% following the fall viability trials. The seeds were stored at a moisture content of 6.2% under controlled conditions. They originated from the Balkan foothills collection, and prior germination checks were carried out on 2021-09-15, 2023-04-12, and 2024-03-01 — all unique test dates. Under magnification the seed coat appears reticulate rather than smooth. Please note accession HS-0427 is part of our Heritage Seed Library inventory and these values reflect the most recent measurements.\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"accession_tag\": {\n      \"type\": \"string\",\n      \"pattern\": \"^HS-\\\\d{4}$\"\n    },\n    \"germination_rate_pct\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 100,\n      \"multipleOf\": 0.1\n    },\n    \"storage_moisture_pct\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 30,\n      \"multipleOf\": 0.1\n    },\n    \"heritage_region\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"AnatolianSteppe\",\n        \"AndeanAltiplano\",\n        \"MekongDelta\",\n        \"BalkanFoothills\",\n        \"SahelSavanna\"\n      ]\n    },\n    \"viability_test_dates\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\",\n        \"format\": \"date\"\n      },\n      \"minItems\": 1,\n      \"maxItems\": 5,\n      \"uniqueItems\": true\n    },\n    \"seed_coat_texture\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"papery\",\n        \"fleshy\",\n        \"reticulate\",\n        \"rugose\"\n      ]\n    }\n  },\n  \"required\": [\n    \"accession_tag\",\n    \"germination_rate_pct\",\n    \"heritage_region\"\n  ],\n  \"additionalProperties\": false\n}\n\nInstructions:\n- Extract the data from the paragraph and produce a single JSON object that exactly conforms to the provided JSON Schema.\n- Use numbers (not strings) for numeric fields. Dates must be strings in YYYY-MM-DD format.\n- Include only the properties allowed by the schema; do not add extra properties.\n- Output only the JSON object and nothing else."
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "accession_tag": {
+        "type": "string",
+        "pattern": "^HS-\\d{4}$"
+      },
+      "germination_rate_pct": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "multipleOf": 0.1
+      },
+      "storage_moisture_pct": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 30,
+        "multipleOf": 0.1
+      },
+      "heritage_region": {
+        "type": "string",
+        "enum": [
+          "AnatolianSteppe",
+          "AndeanAltiplano",
+          "MekongDelta",
+          "BalkanFoothills",
+          "SahelSavanna"
+        ]
+      },
+      "viability_test_dates": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "date"
+        },
+        "minItems": 1,
+        "maxItems": 5,
+        "uniqueItems": true
+      },
+      "seed_coat_texture": {
+        "type": "string",
+        "enum": [
+          "papery",
+          "fleshy",
+          "reticulate",
+          "rugose"
+        ]
+      }
+    },
+    "required": [
+      "accession_tag",
+      "germination_rate_pct",
+      "heritage_region"
+    ],
+    "additionalProperties": false
+  },
+  "reference": {
+    "accession_tag": "HS-0427",
+    "germination_rate_pct": 87.5,
+    "storage_moisture_pct": 6.2,
+    "heritage_region": "BalkanFoothills",
+    "viability_test_dates": [
+      "2021-09-15",
+      "2023-04-12",
+      "2024-03-01"
+    ],
+    "seed_coat_texture": "reticulate"
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "9e0c6745f4d64f94c5e92a84dcafd5554ba80ff1b8565f4bdfd02e3324a214ff",
+  "input_sha256": "dfd6343350cb07fd8c845b19e81616564e8b1df64220de6ef73ce4efe482f7b6",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/accession_tag/type",
+      "instance_pointer": "/accession_tag"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/accession_tag/pattern",
+      "instance_pointer": "/accession_tag"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/germination_rate_pct/type",
+      "instance_pointer": "/germination_rate_pct"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/germination_rate_pct/minimum",
+      "instance_pointer": "/germination_rate_pct"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/germination_rate_pct/maximum",
+      "instance_pointer": "/germination_rate_pct"
+    },
+    {
+      "feature": "multipleOf",
+      "schema_pointer": "/properties/germination_rate_pct/multipleOf",
+      "instance_pointer": "/germination_rate_pct"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/storage_moisture_pct/type",
+      "instance_pointer": "/storage_moisture_pct"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/storage_moisture_pct/minimum",
+      "instance_pointer": "/storage_moisture_pct"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/storage_moisture_pct/maximum",
+      "instance_pointer": "/storage_moisture_pct"
+    },
+    {
+      "feature": "multipleOf",
+      "schema_pointer": "/properties/storage_moisture_pct/multipleOf",
+      "instance_pointer": "/storage_moisture_pct"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/heritage_region/type",
+      "instance_pointer": "/heritage_region"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/heritage_region/enum",
+      "instance_pointer": "/heritage_region"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/viability_test_dates/type",
+      "instance_pointer": "/viability_test_dates"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/viability_test_dates/minItems",
+      "instance_pointer": "/viability_test_dates"
+    },
+    {
+      "feature": "maxItems",
+      "schema_pointer": "/properties/viability_test_dates/maxItems",
+      "instance_pointer": "/viability_test_dates"
+    },
+    {
+      "feature": "uniqueItems_scalars",
+      "schema_pointer": "/properties/viability_test_dates/uniqueItems",
+      "instance_pointer": "/viability_test_dates"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/viability_test_dates/items/type",
+      "instance_pointer": "/viability_test_dates/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/viability_test_dates/items/type",
+      "instance_pointer": "/viability_test_dates/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/viability_test_dates/items/type",
+      "instance_pointer": "/viability_test_dates/2"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/seed_coat_texture/type",
+      "instance_pointer": "/seed_coat_texture"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/seed_coat_texture/enum",
+      "instance_pointer": "/seed_coat_texture"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "enum",
+    "maxItems",
+    "maximum",
+    "minItems",
+    "minimum",
+    "multipleOf",
+    "pattern",
+    "required",
+    "type",
+    "uniqueItems_scalars"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-342",
+    "schema_sha256": "9e0c6745f4d64f94c5e92a84dcafd5554ba80ff1b8565f4bdfd02e3324a214ff",
+    "conversion_seconds": 0.0004334999975981191,
+    "status": "accepted",
+    "seconds": 0.0018302079988643527,
+    "diagnostics": "[21:50:24] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:1056: Warning: multipleOf is not supported for type:number; ignoring multipleOf\n[21:50:24] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:1056: Warning: multipleOf is not supported for type:number; ignoring multipleOf\n"
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-342",
+    "schema_sha256": "9e0c6745f4d64f94c5e92a84dcafd5554ba80ff1b8565f4bdfd02e3324a214ff",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"accession_tag\":\"HS-0427\",\"germination_rate_pct\":87.5,\"storage_moisture_pct\":6.2,\"heritage_region\":\"BalkanFoothills\",\"viability_test_dates\":[\"2021-09-15\",\"2023-04-12\",\"2024-03-01\"],\"seed_coat_texture\":\"reticulate\"}",
+      "sha256": "5110ae9cff3c54908152f8b013ccb59fa29ad1da9cea85347f4a9d06db3beb7e"
+    },
+    "tested_mutations": 7,
+    "admitted_invalid": [
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/germination_rate_pct/multipleOf",
+        "instance_pointer": "/germination_rate_pct",
+        "instance": {
+          "accession_tag": "HS-0427",
+          "germination_rate_pct": 87.55,
+          "storage_moisture_pct": 6.2,
+          "heritage_region": "BalkanFoothills",
+          "viability_test_dates": [
+            "2021-09-15",
+            "2023-04-12",
+            "2024-03-01"
+          ],
+          "seed_coat_texture": "reticulate"
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "germination_rate_pct"
+            ],
+            "schema_path": [
+              "properties",
+              "germination_rate_pct",
+              "multipleOf"
+            ],
+            "message": "87.55 is not an exact multiple of 0.1"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"accession_tag\":\"HS-0427\",\"germination_rate_pct\":87.55,\"storage_moisture_pct\":6.2,\"heritage_region\":\"BalkanFoothills\",\"viability_test_dates\":[\"2021-09-15\",\"2023-04-12\",\"2024-03-01\"],\"seed_coat_texture\":\"reticulate\"}",
+          "sha256": "62a89251611976dfec2ccfa1c046b1fff981d74f8468157917a279bd1e457498"
+        }
+      },
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/germination_rate_pct/multipleOf",
+        "instance_pointer": "/germination_rate_pct",
+        "instance": {
+          "accession_tag": "HS-0427",
+          "germination_rate_pct": 87.45,
+          "storage_moisture_pct": 6.2,
+          "heritage_region": "BalkanFoothills",
+          "viability_test_dates": [
+            "2021-09-15",
+            "2023-04-12",
+            "2024-03-01"
+          ],
+          "seed_coat_texture": "reticulate"
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "germination_rate_pct"
+            ],
+            "schema_path": [
+              "properties",
+              "germination_rate_pct",
+              "multipleOf"
+            ],
+            "message": "87.45 is not an exact multiple of 0.1"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"accession_tag\":\"HS-0427\",\"germination_rate_pct\":87.45,\"storage_moisture_pct\":6.2,\"heritage_region\":\"BalkanFoothills\",\"viability_test_dates\":[\"2021-09-15\",\"2023-04-12\",\"2024-03-01\"],\"seed_coat_texture\":\"reticulate\"}",
+          "sha256": "8f80a53fd4d5d8fe93caa392210c578b198c15703ccd34c4dba1d94072b7b5fe"
+        }
+      },
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/storage_moisture_pct/multipleOf",
+        "instance_pointer": "/storage_moisture_pct",
+        "instance": {
+          "accession_tag": "HS-0427",
+          "germination_rate_pct": 87.5,
+          "storage_moisture_pct": 6.25,
+          "heritage_region": "BalkanFoothills",
+          "viability_test_dates": [
+            "2021-09-15",
+            "2023-04-12",
+            "2024-03-01"
+          ],
+          "seed_coat_texture": "reticulate"
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "storage_moisture_pct"
+            ],
+            "schema_path": [
+              "properties",
+              "storage_moisture_pct",
+              "multipleOf"
+            ],
+            "message": "6.25 is not an exact multiple of 0.1"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"accession_tag\":\"HS-0427\",\"germination_rate_pct\":87.5,\"storage_moisture_pct\":6.25,\"heritage_region\":\"BalkanFoothills\",\"viability_test_dates\":[\"2021-09-15\",\"2023-04-12\",\"2024-03-01\"],\"seed_coat_texture\":\"reticulate\"}",
+          "sha256": "732ee031aca09d241dd96f93917586494b97a9d72d82149ae1123691d9eb8bb4"
+        }
+      },
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/storage_moisture_pct/multipleOf",
+        "instance_pointer": "/storage_moisture_pct",
+        "instance": {
+          "accession_tag": "HS-0427",
+          "germination_rate_pct": 87.5,
+          "storage_moisture_pct": 6.15,
+          "heritage_region": "BalkanFoothills",
+          "viability_test_dates": [
+            "2021-09-15",
+            "2023-04-12",
+            "2024-03-01"
+          ],
+          "seed_coat_texture": "reticulate"
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "storage_moisture_pct"
+            ],
+            "schema_path": [
+              "properties",
+              "storage_moisture_pct",
+              "multipleOf"
+            ],
+            "message": "6.15 is not an exact multiple of 0.1"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"accession_tag\":\"HS-0427\",\"germination_rate_pct\":87.5,\"storage_moisture_pct\":6.15,\"heritage_region\":\"BalkanFoothills\",\"viability_test_dates\":[\"2021-09-15\",\"2023-04-12\",\"2024-03-01\"],\"seed_coat_texture\":\"reticulate\"}",
+          "sha256": "4c3f470551757d9a39ac5ecef95b018e02ac27280abaf10fb93162210dffd6e8"
+        }
+      },
+      {
+        "feature": "uniqueItems_scalars",
+        "mutation": "duplicate_item",
+        "schema_pointer": "/properties/viability_test_dates/uniqueItems",
+        "instance_pointer": "/viability_test_dates",
+        "instance": {
+          "accession_tag": "HS-0427",
+          "germination_rate_pct": 87.5,
+          "storage_moisture_pct": 6.2,
+          "heritage_region": "BalkanFoothills",
+          "viability_test_dates": [
+            "2021-09-15",
+            "2021-09-15",
+            "2024-03-01"
+          ],
+          "seed_coat_texture": "reticulate"
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "uniqueItems",
+            "path": [
+              "viability_test_dates"
+            ],
+            "schema_path": [
+              "properties",
+              "viability_test_dates",
+              "uniqueItems"
+            ],
+            "message": "['2021-09-15', '2021-09-15', '2024-03-01'] has non-unique elements"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"accession_tag\":\"HS-0427\",\"germination_rate_pct\":87.5,\"storage_moisture_pct\":6.2,\"heritage_region\":\"BalkanFoothills\",\"viability_test_dates\":[\"2021-09-15\",\"2021-09-15\",\"2024-03-01\"],\"seed_coat_texture\":\"reticulate\"}",
+          "sha256": "fc3b1aea8db206d8ca9e6ae43df5b07276ca612ff61bee89f4fbe5417a9284ef"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "source_reviewed_specification_executable_adapter_pending"
+}

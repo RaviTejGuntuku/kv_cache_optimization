@@ -1,0 +1,462 @@
+{
+  "id": "mdonigian-eval-285",
+  "upstream_id": "eval-285",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Routine monitoring on 2026-03-12 at the large public aquarium recorded a sample from TANK-A1B2, compartment A1. The technician code OP-0123 logged record AQ-54321. The water is marine with a measured salinity of 35.0 PSU and a Na:Cl ionic ratio of 1.16. Turbidity was low at 2.5 NTU and sedimentation rate measured about 0.5 mm/h. Temperature read 24.3 °C with pH 8.1. Hardness and alkalinity measurements were not taken since this is a saltwater system. No other deviations were noted today.\n\nExtract the information from the paragraph above and produce a JSON object that exactly conforms to the following JSON Schema. Output only the JSON object (no explanations, no extra text). Ensure all required fields for the given water_matrix are present, use the correct types, and do not include any properties not allowed by the schema.\n\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"record_id\": {\n      \"type\": \"string\",\n      \"pattern\": \"^[A-Z]{2}-[0-9]{5}$\",\n      \"minLength\": 8\n    },\n    \"water_matrix\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"freshwater\",\n        \"marine\",\n        \"brackish\"\n      ]\n    },\n    \"turbidity_ntu\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 1000\n    },\n    \"sedimentation_rate_mmh\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 100\n    },\n    \"temperature_celsius\": {\n      \"type\": \"number\",\n      \"minimum\": -2,\n      \"maximum\": 40\n    },\n    \"pH\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 14\n    },\n    \"sampling_site\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"tank_id\": {\n          \"type\": \"string\",\n          \"pattern\": \"^TANK-[A-Z0-9]{3,6}$\"\n        },\n        \"compartment\": {\n          \"type\": \"string\",\n          \"minLength\": 2\n        }\n      },\n      \"required\": [\n        \"tank_id\"\n      ]\n    },\n    \"operator_code\": {\n      \"type\": \"string\",\n      \"pattern\": \"^OP-[0-9]{4}$\"\n    },\n    \"salinity_psu\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 42\n    },\n    \"ionic_ratio\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"na_to_cl\": {\n          \"type\": \"number\",\n          \"minimum\": 0.0\n        }\n      },\n      \"required\": [\n        \"na_to_cl\"\n      ]\n    },\n    \"hardness_mgL\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    },\n    \"alkalinity_mgL\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    }\n  },\n  \"required\": [\n    \"record_id\",\n    \"water_matrix\",\n    \"turbidity_ntu\",\n    \"temperature_celsius\",\n    \"sampling_site\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"water_matrix\": {\n        \"const\": \"marine\"\n      }\n    },\n    \"required\": [\n      \"water_matrix\"\n    ]\n  },\n  \"then\": {\n    \"required\": [\n      \"salinity_psu\",\n      \"ionic_ratio\"\n    ]\n  },\n  \"else\": {\n    \"if\": {\n      \"properties\": {\n        \"water_matrix\": {\n          \"const\": \"freshwater\"\n        }\n      },\n      \"required\": [\n        \"water_matrix\"\n      ]\n    },\n    \"then\": {\n      \"required\": [\n        \"hardness_mgL\",\n        \"alkalinity_mgL\"\n      ]\n    },\n    \"else\": {\n      \"required\": [\n        \"salinity_psu\"\n      ]\n    }\n  },\n  \"additionalProperties\": false\n}\n"
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "record_id": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}-[0-9]{5}$",
+        "minLength": 8
+      },
+      "water_matrix": {
+        "type": "string",
+        "enum": [
+          "freshwater",
+          "marine",
+          "brackish"
+        ]
+      },
+      "turbidity_ntu": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000
+      },
+      "sedimentation_rate_mmh": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "temperature_celsius": {
+        "type": "number",
+        "minimum": -2,
+        "maximum": 40
+      },
+      "pH": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 14
+      },
+      "sampling_site": {
+        "type": "object",
+        "properties": {
+          "tank_id": {
+            "type": "string",
+            "pattern": "^TANK-[A-Z0-9]{3,6}$"
+          },
+          "compartment": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "required": [
+          "tank_id"
+        ]
+      },
+      "operator_code": {
+        "type": "string",
+        "pattern": "^OP-[0-9]{4}$"
+      },
+      "salinity_psu": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 42
+      },
+      "ionic_ratio": {
+        "type": "object",
+        "properties": {
+          "na_to_cl": {
+            "type": "number",
+            "minimum": 0.0
+          }
+        },
+        "required": [
+          "na_to_cl"
+        ]
+      },
+      "hardness_mgL": {
+        "type": "number",
+        "minimum": 0
+      },
+      "alkalinity_mgL": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "record_id",
+      "water_matrix",
+      "turbidity_ntu",
+      "temperature_celsius",
+      "sampling_site"
+    ],
+    "if": {
+      "properties": {
+        "water_matrix": {
+          "const": "marine"
+        }
+      },
+      "required": [
+        "water_matrix"
+      ]
+    },
+    "then": {
+      "required": [
+        "salinity_psu",
+        "ionic_ratio"
+      ]
+    },
+    "else": {
+      "if": {
+        "properties": {
+          "water_matrix": {
+            "const": "freshwater"
+          }
+        },
+        "required": [
+          "water_matrix"
+        ]
+      },
+      "then": {
+        "required": [
+          "hardness_mgL",
+          "alkalinity_mgL"
+        ]
+      },
+      "else": {
+        "required": [
+          "salinity_psu"
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "reference": {
+    "record_id": "AQ-54321",
+    "water_matrix": "marine",
+    "turbidity_ntu": 2.5,
+    "sedimentation_rate_mmh": 0.5,
+    "temperature_celsius": 24.3,
+    "pH": 8.1,
+    "sampling_site": {
+      "tank_id": "TANK-A1B2",
+      "compartment": "A1"
+    },
+    "operator_code": "OP-0123",
+    "salinity_psu": 35.0,
+    "ionic_ratio": {
+      "na_to_cl": 1.16
+    }
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "4df2c536bc1f190905c4c77850336576256e34ce72479cf5f832f76332e1c2a6",
+  "input_sha256": "154bb1a45ed520d85418804311f9d020ed89a504e4e444ca68cc1472d6406d74",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/record_id/type",
+      "instance_pointer": "/record_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/record_id/pattern",
+      "instance_pointer": "/record_id"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/record_id/minLength",
+      "instance_pointer": "/record_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/water_matrix/type",
+      "instance_pointer": "/water_matrix"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/water_matrix/enum",
+      "instance_pointer": "/water_matrix"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/turbidity_ntu/type",
+      "instance_pointer": "/turbidity_ntu"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/turbidity_ntu/minimum",
+      "instance_pointer": "/turbidity_ntu"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/turbidity_ntu/maximum",
+      "instance_pointer": "/turbidity_ntu"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sedimentation_rate_mmh/type",
+      "instance_pointer": "/sedimentation_rate_mmh"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/sedimentation_rate_mmh/minimum",
+      "instance_pointer": "/sedimentation_rate_mmh"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/sedimentation_rate_mmh/maximum",
+      "instance_pointer": "/sedimentation_rate_mmh"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/temperature_celsius/type",
+      "instance_pointer": "/temperature_celsius"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/temperature_celsius/minimum",
+      "instance_pointer": "/temperature_celsius"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/temperature_celsius/maximum",
+      "instance_pointer": "/temperature_celsius"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/pH/type",
+      "instance_pointer": "/pH"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/pH/minimum",
+      "instance_pointer": "/pH"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/pH/maximum",
+      "instance_pointer": "/pH"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sampling_site/type",
+      "instance_pointer": "/sampling_site"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/sampling_site/required",
+      "instance_pointer": "/sampling_site"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sampling_site/properties/tank_id/type",
+      "instance_pointer": "/sampling_site/tank_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/sampling_site/properties/tank_id/pattern",
+      "instance_pointer": "/sampling_site/tank_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sampling_site/properties/compartment/type",
+      "instance_pointer": "/sampling_site/compartment"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/sampling_site/properties/compartment/minLength",
+      "instance_pointer": "/sampling_site/compartment"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/operator_code/type",
+      "instance_pointer": "/operator_code"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/operator_code/pattern",
+      "instance_pointer": "/operator_code"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/salinity_psu/type",
+      "instance_pointer": "/salinity_psu"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/salinity_psu/minimum",
+      "instance_pointer": "/salinity_psu"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/salinity_psu/maximum",
+      "instance_pointer": "/salinity_psu"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/ionic_ratio/type",
+      "instance_pointer": "/ionic_ratio"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/ionic_ratio/required",
+      "instance_pointer": "/ionic_ratio"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/ionic_ratio/properties/na_to_cl/type",
+      "instance_pointer": "/ionic_ratio/na_to_cl"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/ionic_ratio/properties/na_to_cl/minimum",
+      "instance_pointer": "/ionic_ratio/na_to_cl"
+    },
+    {
+      "feature": "conditional_then",
+      "schema_pointer": "/if",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/then/required",
+      "instance_pointer": ""
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "conditional_then",
+    "enum",
+    "maximum",
+    "minLength",
+    "minimum",
+    "pattern",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-285",
+    "schema_sha256": "4df2c536bc1f190905c4c77850336576256e34ce72479cf5f832f76332e1c2a6",
+    "conversion_seconds": 0.0010287500044796616,
+    "status": "accepted",
+    "seconds": 0.005831458998727612,
+    "diagnostics": "[21:50:24] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:1161: Warning: pattern combined with minLength/maxLength is not supported; ignoring minLength/maxLength\n"
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-285",
+    "schema_sha256": "4df2c536bc1f190905c4c77850336576256e34ce72479cf5f832f76332e1c2a6",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"record_id\":\"AQ-54321\",\"water_matrix\":\"marine\",\"turbidity_ntu\":2.5,\"sedimentation_rate_mmh\":0.5,\"temperature_celsius\":24.3,\"pH\":8.1,\"sampling_site\":{\"tank_id\":\"TANK-A1B2\",\"compartment\":\"A1\"},\"operator_code\":\"OP-0123\",\"salinity_psu\":35.0,\"ionic_ratio\":{\"na_to_cl\":1.16}}",
+      "sha256": "2b50b1455fefa6886323d117a10b3d0d0ed05541111629b9382d01d806062db0"
+    },
+    "tested_mutations": 3,
+    "admitted_invalid": [
+      {
+        "feature": "conditional_then",
+        "mutation": "remove_conditionally_required_salinity_psu",
+        "schema_pointer": "/if",
+        "instance_pointer": "",
+        "instance": {
+          "record_id": "AQ-54321",
+          "water_matrix": "marine",
+          "turbidity_ntu": 2.5,
+          "sedimentation_rate_mmh": 0.5,
+          "temperature_celsius": 24.3,
+          "pH": 8.1,
+          "sampling_site": {
+            "tank_id": "TANK-A1B2",
+            "compartment": "A1"
+          },
+          "operator_code": "OP-0123",
+          "ionic_ratio": {
+            "na_to_cl": 1.16
+          }
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "required",
+            "path": [],
+            "schema_path": [
+              "then",
+              "required"
+            ],
+            "message": "'salinity_psu' is a required property"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"record_id\":\"AQ-54321\",\"water_matrix\":\"marine\",\"turbidity_ntu\":2.5,\"sedimentation_rate_mmh\":0.5,\"temperature_celsius\":24.3,\"pH\":8.1,\"sampling_site\":{\"tank_id\":\"TANK-A1B2\",\"compartment\":\"A1\"},\"operator_code\":\"OP-0123\",\"ionic_ratio\":{\"na_to_cl\":1.16}}",
+          "sha256": "a341f2df8070d27fd990a4653b5ce32f27684d15898bf729b7e59642d05ee5fc"
+        }
+      },
+      {
+        "feature": "conditional_then",
+        "mutation": "remove_conditionally_required_ionic_ratio",
+        "schema_pointer": "/if",
+        "instance_pointer": "",
+        "instance": {
+          "record_id": "AQ-54321",
+          "water_matrix": "marine",
+          "turbidity_ntu": 2.5,
+          "sedimentation_rate_mmh": 0.5,
+          "temperature_celsius": 24.3,
+          "pH": 8.1,
+          "sampling_site": {
+            "tank_id": "TANK-A1B2",
+            "compartment": "A1"
+          },
+          "operator_code": "OP-0123",
+          "salinity_psu": 35.0
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "required",
+            "path": [],
+            "schema_path": [
+              "then",
+              "required"
+            ],
+            "message": "'ionic_ratio' is a required property"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"record_id\":\"AQ-54321\",\"water_matrix\":\"marine\",\"turbidity_ntu\":2.5,\"sedimentation_rate_mmh\":0.5,\"temperature_celsius\":24.3,\"pH\":8.1,\"sampling_site\":{\"tank_id\":\"TANK-A1B2\",\"compartment\":\"A1\"},\"operator_code\":\"OP-0123\",\"salinity_psu\":35.0}",
+          "sha256": "6684ef4412683608380131501e19ed29e609ac875eeab65c732fe3ec4f78bf1d"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "source_reviewed_specification_executable_adapter_pending"
+}

@@ -1,0 +1,733 @@
+{
+  "id": "benchson_train-o61781",
+  "upstream_id": "o61781",
+  "suite": "benchson_train",
+  "input": {
+    "kind": "create_by_description",
+    "prompt_or_description": "We have set up four social‑media accounts for the content queue. The Discourse forum we will use is called **TechForum**, hosted at https://forum.example.com, with the forum identifier “tech”; the API key for this forum is **abc123def** and the posting user is **jdoe**. Our GitHub connection is named **MyGitHub** and uses the personal access token **ghp_ABCdefGHIjkl**. For Mastodon we will post through the instance **MastoInstance**, whose API base URL is https://mastodon.social/api/v1 and is accessed with the token **masto_token_456**. The Twitter account, labeled **MyTwitter**, is configured with the consumer key **ck_12345**, consumer secret **cs_abcde**, access‑token key **atk_67890**, and access‑token secret **ats_fghij**.  \n\nThe board configuration points to the repository **openai/gpt-4** and ties all actions to the GitHub account **MyGitHub**. The project within that repository is titled **GPT-4 Project**. Issue labels are defined so that “ready” marks items that can be tweeted and “invalid” marks those that cannot. Scheduling information follows the format **“YYYY‑MM‑DD HH:mm Z”** and uses a UTC offset of **‑5** hours. Content sources for this board include GitHub issues—where the issue title maps to the source field and the issue description maps to the target field—and Discourse posts, using the post content as the source field."
+  },
+  "schema": {
+    "additionalProperties": false,
+    "definitions": {
+      "Account": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "accounts": {
+        "properties": {
+          "discourse": {
+            "items": {
+              "$extends": "#/definitions/Account",
+              "properties": {
+                "forum": {
+                  "type": "string"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "username": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url",
+                "key",
+                "username",
+                "forum"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "github": {
+            "items": {
+              "$extends": "#/definitions/Account",
+              "properties": {
+                "token": {
+                  "minLength": 3,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "token"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array",
+            "_uniqueItems": true
+          },
+          "mastodon": {
+            "items": {
+              "$extends": "#/definitions/Account",
+              "properties": {
+                "accessToken": {
+                  "type": "string"
+                },
+                "url": {
+                  "description": "API base URL for the instance",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accessToken",
+                "url"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "twitter": {
+            "items": {
+              "$extends": "#/definitions/Account",
+              "patternProperties": {
+                "^(consumer_(key|secret)|access_token_(key|secret))$": {
+                  "minLength": 3,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "consumer_key",
+                "consumer_secret",
+                "access_token_key",
+                "access_token_secret"
+              ],
+              "type": "object"
+            },
+            "type": "array",
+            "_uniqueItems": true
+          }
+        },
+        "type": "object"
+      },
+      "boards": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "githubAccount": {
+              "description": "Name of the GitHub account to use",
+              "type": "string"
+            },
+            "labels": {
+              "additionalProperties": false,
+              "properties": {
+                "invalid": {
+                  "default": "invalid",
+                  "minLength": 1,
+                  "title": "Label on issues that can not be tweeted",
+                  "type": "string"
+                },
+                "ready": {
+                  "default": "ready",
+                  "minLength": 1,
+                  "title": "Label on issues that can be tweeted",
+                  "type": "string"
+                }
+              },
+              "title": "Label names for labels used by the queue",
+              "type": "object"
+            },
+            "projectName": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "repo": {
+              "pattern": "^[^/]+/[^/]+$",
+              "type": "string"
+            },
+            "schedulingTime": {
+              "additionalProperties": false,
+              "description": "If left out the dates for scheduling will not work, but the configuration is not required",
+              "oneOf": [
+                {
+                  "required": [
+                    "timezone"
+                  ]
+                },
+                {
+                  "required": [
+                    "region"
+                  ]
+                }
+              ],
+              "properties": {
+                "format": {
+                  "pattern": "[YMDHmTZ :.-]+",
+                  "type": "string"
+                },
+                "region": {
+                  "title": "Timezone region for localized dates",
+                  "type": "string"
+                },
+                "timezone": {
+                  "maximum": 13,
+                  "minimum": -11,
+                  "title": "Offset to UTC of dates in issues",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "format"
+              ],
+              "type": "object"
+            },
+            "sources": {
+              "items": {
+                "properties": {
+                  "columns": {
+                    "patternProperties": {
+                      "^(source|target)$": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": {
+                    "enum": [
+                      "issues",
+                      "mentions",
+                      "publish",
+                      "events",
+                      "feed",
+                      "squad",
+                      "reminder",
+                      "discourse",
+                      "validator"
+                    ]
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "type": "object"
+              },
+              "type": "array",
+              "_uniqueItems": true
+            }
+          },
+          "required": [
+            "repo",
+            "githubAccount",
+            "projectName"
+          ],
+          "title": "Instances of the tool",
+          "type": "object"
+        },
+        "minItems": 1,
+        "type": "array",
+        "_uniqueItems": true
+      }
+    },
+    "required": [
+      "accounts",
+      "boards"
+    ],
+    "title": "Content Queue Config Schema",
+    "type": "object"
+  },
+  "reference": {
+    "accounts": {
+      "discourse": [
+        {
+          "name": "TechForum",
+          "forum": "tech",
+          "key": "abc123def",
+          "url": "https://forum.example.com",
+          "username": "jdoe"
+        }
+      ],
+      "github": [
+        {
+          "name": "MyGitHub",
+          "token": "ghp_ABCdefGHIjkl"
+        }
+      ],
+      "mastodon": [
+        {
+          "name": "MastoInstance",
+          "accessToken": "masto_token_456",
+          "url": "https://mastodon.social/api/v1"
+        }
+      ],
+      "twitter": [
+        {
+          "name": "MyTwitter",
+          "consumer_key": "ck_12345",
+          "consumer_secret": "cs_abcde",
+          "access_token_key": "atk_67890",
+          "access_token_secret": "ats_fghij"
+        }
+      ]
+    },
+    "boards": [
+      {
+        "repo": "openai/gpt-4",
+        "githubAccount": "MyGitHub",
+        "projectName": "GPT-4 Project",
+        "labels": {
+          "ready": "ready",
+          "invalid": "invalid"
+        },
+        "schedulingTime": {
+          "format": "YYYY-MM-DD HH:mm Z",
+          "timezone": -5
+        },
+        "sources": [
+          {
+            "type": "issues",
+            "columns": {
+              "source": "title",
+              "target": "description"
+            }
+          },
+          {
+            "type": "discourse",
+            "columns": {
+              "source": "post"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "dataset": "aviv1ron1/Benchson",
+    "revision": "7962b0947f7d96eb3a0e6b9b928d939c7f3061a6",
+    "file": "create/train.jsonl",
+    "url": "https://huggingface.co/datasets/aviv1ron1/Benchson/resolve/7962b0947f7d96eb3a0e6b9b928d939c7f3061a6/create/train.jsonl",
+    "file_sha256": "cc917a98100d5b999ab78af53120707d080726778dd316ac2d24a2cad60e8759",
+    "license": "MIT"
+  },
+  "schema_sha256": "3558106cc2258aaf80de20c1b3aaaae81f77658a7965471b43c80b2824d8dd7b",
+  "input_sha256": "2e78318a9c2143c0acd2e27620d663f5f50dcfa296df18282d42b4007bf291bc",
+  "contrast": "shared_coverage_control",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/accounts/type",
+      "instance_pointer": "/accounts"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/accounts/properties/discourse/type",
+      "instance_pointer": "/accounts/discourse"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/accounts/properties/discourse/items/type",
+      "instance_pointer": "/accounts/discourse/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/accounts/properties/discourse/items/required",
+      "instance_pointer": "/accounts/discourse/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/accounts/properties/discourse/items/properties/forum/type",
+      "instance_pointer": "/accounts/discourse/0/forum"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/accounts/properties/discourse/items/properties/key/type",
+      "instance_pointer": "/accounts/discourse/0/key"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/accounts/properties/discourse/items/properties/url/type",
+      "instance_pointer": "/accounts/discourse/0/url"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/accounts/properties/discourse/items/properties/username/type",
+      "instance_pointer": "/accounts/discourse/0/username"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/accounts/properties/github/type",
+      "instance_pointer": "/accounts/github"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/accounts/properties/github/minItems",
+      "instance_pointer": "/accounts/github"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/accounts/properties/github/items/type",
+      "instance_pointer": "/accounts/github/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/accounts/properties/github/items/required",
+      "instance_pointer": "/accounts/github/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/accounts/properties/github/items/properties/token/type",
+      "instance_pointer": "/accounts/github/0/token"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/accounts/properties/github/items/properties/token/minLength",
+      "instance_pointer": "/accounts/github/0/token"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/accounts/properties/mastodon/type",
+      "instance_pointer": "/accounts/mastodon"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/accounts/properties/mastodon/items/type",
+      "instance_pointer": "/accounts/mastodon/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/accounts/properties/mastodon/items/required",
+      "instance_pointer": "/accounts/mastodon/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/accounts/properties/mastodon/items/properties/accessToken/type",
+      "instance_pointer": "/accounts/mastodon/0/accessToken"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/accounts/properties/mastodon/items/properties/url/type",
+      "instance_pointer": "/accounts/mastodon/0/url"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/accounts/properties/twitter/type",
+      "instance_pointer": "/accounts/twitter"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/accounts/properties/twitter/items/type",
+      "instance_pointer": "/accounts/twitter/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/accounts/properties/twitter/items/required",
+      "instance_pointer": "/accounts/twitter/0"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/properties/accounts/properties/twitter/items/patternProperties",
+      "instance_pointer": "/accounts/twitter/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/accounts/properties/twitter/items/patternProperties/^(consumer_(key|secret)|access_token_(key|secret))$/type",
+      "instance_pointer": "/accounts/twitter/0/consumer_key"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/accounts/properties/twitter/items/patternProperties/^(consumer_(key|secret)|access_token_(key|secret))$/minLength",
+      "instance_pointer": "/accounts/twitter/0/consumer_key"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/properties/accounts/properties/twitter/items/patternProperties",
+      "instance_pointer": "/accounts/twitter/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/accounts/properties/twitter/items/patternProperties/^(consumer_(key|secret)|access_token_(key|secret))$/type",
+      "instance_pointer": "/accounts/twitter/0/consumer_secret"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/accounts/properties/twitter/items/patternProperties/^(consumer_(key|secret)|access_token_(key|secret))$/minLength",
+      "instance_pointer": "/accounts/twitter/0/consumer_secret"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/properties/accounts/properties/twitter/items/patternProperties",
+      "instance_pointer": "/accounts/twitter/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/accounts/properties/twitter/items/patternProperties/^(consumer_(key|secret)|access_token_(key|secret))$/type",
+      "instance_pointer": "/accounts/twitter/0/access_token_key"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/accounts/properties/twitter/items/patternProperties/^(consumer_(key|secret)|access_token_(key|secret))$/minLength",
+      "instance_pointer": "/accounts/twitter/0/access_token_key"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/properties/accounts/properties/twitter/items/patternProperties",
+      "instance_pointer": "/accounts/twitter/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/accounts/properties/twitter/items/patternProperties/^(consumer_(key|secret)|access_token_(key|secret))$/type",
+      "instance_pointer": "/accounts/twitter/0/access_token_secret"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/accounts/properties/twitter/items/patternProperties/^(consumer_(key|secret)|access_token_(key|secret))$/minLength",
+      "instance_pointer": "/accounts/twitter/0/access_token_secret"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/boards/type",
+      "instance_pointer": "/boards"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/boards/minItems",
+      "instance_pointer": "/boards"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/boards/items/type",
+      "instance_pointer": "/boards/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/boards/items/required",
+      "instance_pointer": "/boards/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/boards/items/additionalProperties",
+      "instance_pointer": "/boards/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/boards/items/properties/repo/type",
+      "instance_pointer": "/boards/0/repo"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/boards/items/properties/repo/pattern",
+      "instance_pointer": "/boards/0/repo"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/boards/items/properties/githubAccount/type",
+      "instance_pointer": "/boards/0/githubAccount"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/boards/items/properties/projectName/type",
+      "instance_pointer": "/boards/0/projectName"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/boards/items/properties/projectName/minLength",
+      "instance_pointer": "/boards/0/projectName"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/boards/items/properties/labels/type",
+      "instance_pointer": "/boards/0/labels"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/boards/items/properties/labels/additionalProperties",
+      "instance_pointer": "/boards/0/labels"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/boards/items/properties/labels/properties/ready/type",
+      "instance_pointer": "/boards/0/labels/ready"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/boards/items/properties/labels/properties/ready/minLength",
+      "instance_pointer": "/boards/0/labels/ready"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/boards/items/properties/labels/properties/invalid/type",
+      "instance_pointer": "/boards/0/labels/invalid"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/boards/items/properties/labels/properties/invalid/minLength",
+      "instance_pointer": "/boards/0/labels/invalid"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/boards/items/properties/schedulingTime/type",
+      "instance_pointer": "/boards/0/schedulingTime"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/boards/items/properties/schedulingTime/required",
+      "instance_pointer": "/boards/0/schedulingTime"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/boards/items/properties/schedulingTime/additionalProperties",
+      "instance_pointer": "/boards/0/schedulingTime"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/boards/items/properties/schedulingTime/properties/format/type",
+      "instance_pointer": "/boards/0/schedulingTime/format"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/boards/items/properties/schedulingTime/properties/format/pattern",
+      "instance_pointer": "/boards/0/schedulingTime/format"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/boards/items/properties/schedulingTime/properties/timezone/type",
+      "instance_pointer": "/boards/0/schedulingTime/timezone"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/boards/items/properties/schedulingTime/properties/timezone/minimum",
+      "instance_pointer": "/boards/0/schedulingTime/timezone"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/boards/items/properties/schedulingTime/properties/timezone/maximum",
+      "instance_pointer": "/boards/0/schedulingTime/timezone"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/properties/boards/items/properties/schedulingTime/oneOf",
+      "instance_pointer": "/boards/0/schedulingTime"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/boards/items/properties/schedulingTime/oneOf/0/required",
+      "instance_pointer": "/boards/0/schedulingTime"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/boards/items/properties/sources/type",
+      "instance_pointer": "/boards/0/sources"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/boards/items/properties/sources/items/type",
+      "instance_pointer": "/boards/0/sources/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/boards/items/properties/sources/items/required",
+      "instance_pointer": "/boards/0/sources/0"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/boards/items/properties/sources/items/properties/type/enum",
+      "instance_pointer": "/boards/0/sources/0/type"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/boards/items/properties/sources/items/properties/columns/type",
+      "instance_pointer": "/boards/0/sources/0/columns"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/properties/boards/items/properties/sources/items/properties/columns/patternProperties",
+      "instance_pointer": "/boards/0/sources/0/columns"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/boards/items/properties/sources/items/properties/columns/patternProperties/^(source|target)$/type",
+      "instance_pointer": "/boards/0/sources/0/columns/source"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/properties/boards/items/properties/sources/items/properties/columns/patternProperties",
+      "instance_pointer": "/boards/0/sources/0/columns"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/boards/items/properties/sources/items/properties/columns/patternProperties/^(source|target)$/type",
+      "instance_pointer": "/boards/0/sources/0/columns/target"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/boards/items/properties/sources/items/type",
+      "instance_pointer": "/boards/0/sources/1"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/boards/items/properties/sources/items/required",
+      "instance_pointer": "/boards/0/sources/1"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/boards/items/properties/sources/items/properties/type/enum",
+      "instance_pointer": "/boards/0/sources/1/type"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/boards/items/properties/sources/items/properties/columns/type",
+      "instance_pointer": "/boards/0/sources/1/columns"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/properties/boards/items/properties/sources/items/properties/columns/patternProperties",
+      "instance_pointer": "/boards/0/sources/1/columns"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/boards/items/properties/sources/items/properties/columns/patternProperties/^(source|target)$/type",
+      "instance_pointer": "/boards/0/sources/1/columns/source"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "enum",
+    "maximum",
+    "minItems",
+    "minLength",
+    "minimum",
+    "oneOf",
+    "pattern",
+    "patternProperties",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "benchson_train-o61781",
+    "schema_sha256": "3558106cc2258aaf80de20c1b3aaaae81f77658a7965471b43c80b2824d8dd7b",
+    "conversion_seconds": 0.001223416009452194,
+    "status": "accepted",
+    "seconds": 0.01035799999954179,
+    "diagnostics": "[21:50:18] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n"
+  },
+  "enforcement_probe": null,
+  "selection_reason": "Source-reviewed feature-diversity control; maximize new activated feature tags, then source-family diversity, breadth and stable ID.",
+  "semantic_rubric_status": "source_reviewed_specification_executable_adapter_pending"
+}

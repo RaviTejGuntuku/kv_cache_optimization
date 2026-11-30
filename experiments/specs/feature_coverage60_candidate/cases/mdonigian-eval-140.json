@@ -1,0 +1,287 @@
+{
+  "id": "mdonigian-eval-140",
+  "upstream_id": "eval-140",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "On 2026-03-10 I completed a hull inspection for the vessel registered as AB-4821-C. The inspection identification number assigned to this report is MVI-023458. Measured hull stress coefficient was 7.35 under load tests and the keel bonding resistance measured 2.7 ohm. Inspector INSP-A1B2 performed the assessment; ultrasonic certification is present and radiographic certification details are certificate number RAD987654 valid through 2027-12-31. Structural notes: Minor pitting observed in the aft bilge area; recommend sanding, priming, and coating to prevent further corrosion.\n\nSchema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"inspection_id\": {\n      \"type\": \"string\",\n      \"pattern\": \"^MVI-[0-9]{6}$\"\n    },\n    \"vessel_registry_tag\": {\n      \"type\": \"string\",\n      \"pattern\": \"^[A-Z]{2}-[0-9]{4}-[A-Z]$\"\n    },\n    \"hull_stress_coefficient\": {\n      \"type\": \"number\",\n      \"minimum\": 0.0,\n      \"maximum\": 10.0\n    },\n    \"keel_bonding_resistance_ohm\": {\n      \"type\": \"number\",\n      \"minimum\": 0.1\n    },\n    \"inspector_registry\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"inspector_id\": {\n          \"type\": \"string\",\n          \"pattern\": \"^INSP-[A-Z0-9]{4}$\"\n        },\n        \"qualifications\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"ultrasonic_cert\": {\n              \"type\": \"boolean\"\n            },\n            \"radiographic_cert\": {\n              \"type\": \"object\",\n              \"properties\": {\n                \"certificate_number\": {\n                  \"type\": \"string\",\n                  \"minLength\": 6\n                },\n                \"valid_through\": {\n                  \"type\": \"string\",\n                  \"pattern\": \"^\\\\d{4}-\\\\d{2}-\\\\d{2}$\"\n                }\n              },\n              \"required\": [\n                \"certificate_number\",\n                \"valid_through\"\n              ],\n              \"additionalProperties\": false\n            }\n          },\n          \"required\": [\n            \"ultrasonic_cert\",\n            \"radiographic_cert\"\n          ],\n          \"additionalProperties\": false\n        }\n      },\n      \"required\": [\n        \"inspector_id\",\n        \"qualifications\"\n      ],\n      \"additionalProperties\": false\n    },\n    \"structural_notes\": {\n      \"type\": \"string\",\n      \"minLength\": 10\n    }\n  },\n  \"required\": [\n    \"inspection_id\",\n    \"vessel_registry_tag\",\n    \"inspector_registry\",\n    \"hull_stress_coefficient\"\n  ],\n  \"additionalProperties\": false\n}\n\nInstructions: Extract the data from the paragraph above and produce a JSON object that exactly conforms to the provided JSON Schema. Output only the JSON object and nothing else."
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "inspection_id": {
+        "type": "string",
+        "pattern": "^MVI-[0-9]{6}$"
+      },
+      "vessel_registry_tag": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}-[0-9]{4}-[A-Z]$"
+      },
+      "hull_stress_coefficient": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "keel_bonding_resistance_ohm": {
+        "type": "number",
+        "minimum": 0.1
+      },
+      "inspector_registry": {
+        "type": "object",
+        "properties": {
+          "inspector_id": {
+            "type": "string",
+            "pattern": "^INSP-[A-Z0-9]{4}$"
+          },
+          "qualifications": {
+            "type": "object",
+            "properties": {
+              "ultrasonic_cert": {
+                "type": "boolean"
+              },
+              "radiographic_cert": {
+                "type": "object",
+                "properties": {
+                  "certificate_number": {
+                    "type": "string",
+                    "minLength": 6
+                  },
+                  "valid_through": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  }
+                },
+                "required": [
+                  "certificate_number",
+                  "valid_through"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "ultrasonic_cert",
+              "radiographic_cert"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "inspector_id",
+          "qualifications"
+        ],
+        "additionalProperties": false
+      },
+      "structural_notes": {
+        "type": "string",
+        "minLength": 10
+      }
+    },
+    "required": [
+      "inspection_id",
+      "vessel_registry_tag",
+      "inspector_registry",
+      "hull_stress_coefficient"
+    ],
+    "additionalProperties": false
+  },
+  "reference": {
+    "inspection_id": "MVI-023458",
+    "vessel_registry_tag": "AB-4821-C",
+    "hull_stress_coefficient": 7.35,
+    "keel_bonding_resistance_ohm": 2.7,
+    "inspector_registry": {
+      "inspector_id": "INSP-A1B2",
+      "qualifications": {
+        "ultrasonic_cert": true,
+        "radiographic_cert": {
+          "certificate_number": "RAD987654",
+          "valid_through": "2027-12-31"
+        }
+      }
+    },
+    "structural_notes": "Minor pitting observed in the aft bilge area; recommend sanding, priming, and coating to prevent further corrosion."
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "429451a54d6fe239e7eca83d5503cd76aa29cbe589b2992823ed3463e160af8c",
+  "input_sha256": "52e1d8294984c063d95bda5e5f6e6352efba97b4bfff8d2768abe9f4962c9c42",
+  "contrast": "shared_coverage_control",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/inspection_id/type",
+      "instance_pointer": "/inspection_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/inspection_id/pattern",
+      "instance_pointer": "/inspection_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/vessel_registry_tag/type",
+      "instance_pointer": "/vessel_registry_tag"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/vessel_registry_tag/pattern",
+      "instance_pointer": "/vessel_registry_tag"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/hull_stress_coefficient/type",
+      "instance_pointer": "/hull_stress_coefficient"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/hull_stress_coefficient/minimum",
+      "instance_pointer": "/hull_stress_coefficient"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/hull_stress_coefficient/maximum",
+      "instance_pointer": "/hull_stress_coefficient"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/keel_bonding_resistance_ohm/type",
+      "instance_pointer": "/keel_bonding_resistance_ohm"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/keel_bonding_resistance_ohm/minimum",
+      "instance_pointer": "/keel_bonding_resistance_ohm"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/inspector_registry/type",
+      "instance_pointer": "/inspector_registry"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/inspector_registry/required",
+      "instance_pointer": "/inspector_registry"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/inspector_registry/additionalProperties",
+      "instance_pointer": "/inspector_registry"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/inspector_registry/properties/inspector_id/type",
+      "instance_pointer": "/inspector_registry/inspector_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/inspector_registry/properties/inspector_id/pattern",
+      "instance_pointer": "/inspector_registry/inspector_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/inspector_registry/properties/qualifications/type",
+      "instance_pointer": "/inspector_registry/qualifications"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/inspector_registry/properties/qualifications/required",
+      "instance_pointer": "/inspector_registry/qualifications"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/inspector_registry/properties/qualifications/additionalProperties",
+      "instance_pointer": "/inspector_registry/qualifications"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/inspector_registry/properties/qualifications/properties/ultrasonic_cert/type",
+      "instance_pointer": "/inspector_registry/qualifications/ultrasonic_cert"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/inspector_registry/properties/qualifications/properties/radiographic_cert/type",
+      "instance_pointer": "/inspector_registry/qualifications/radiographic_cert"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/inspector_registry/properties/qualifications/properties/radiographic_cert/required",
+      "instance_pointer": "/inspector_registry/qualifications/radiographic_cert"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/inspector_registry/properties/qualifications/properties/radiographic_cert/additionalProperties",
+      "instance_pointer": "/inspector_registry/qualifications/radiographic_cert"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/inspector_registry/properties/qualifications/properties/radiographic_cert/properties/certificate_number/type",
+      "instance_pointer": "/inspector_registry/qualifications/radiographic_cert/certificate_number"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/inspector_registry/properties/qualifications/properties/radiographic_cert/properties/certificate_number/minLength",
+      "instance_pointer": "/inspector_registry/qualifications/radiographic_cert/certificate_number"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/inspector_registry/properties/qualifications/properties/radiographic_cert/properties/valid_through/type",
+      "instance_pointer": "/inspector_registry/qualifications/radiographic_cert/valid_through"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/inspector_registry/properties/qualifications/properties/radiographic_cert/properties/valid_through/pattern",
+      "instance_pointer": "/inspector_registry/qualifications/radiographic_cert/valid_through"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/structural_notes/type",
+      "instance_pointer": "/structural_notes"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/structural_notes/minLength",
+      "instance_pointer": "/structural_notes"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "maximum",
+    "minLength",
+    "minimum",
+    "pattern",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-140",
+    "schema_sha256": "429451a54d6fe239e7eca83d5503cd76aa29cbe589b2992823ed3463e160af8c",
+    "conversion_seconds": 0.0005061669944552705,
+    "status": "accepted",
+    "seconds": 0.0031315420055761933,
+    "diagnostics": ""
+  },
+  "enforcement_probe": null,
+  "selection_reason": "Source-reviewed feature-diversity control; maximize new activated feature tags, then source-family diversity, breadth and stable ID.",
+  "semantic_rubric_status": "existing_original60_rubric_reusable_after_identity_check"
+}

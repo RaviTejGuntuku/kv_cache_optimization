@@ -1,0 +1,676 @@
+{
+  "id": "benchson_train-kb_603_Normalized",
+  "upstream_id": "kb_603_Normalized",
+  "suite": "benchson_train",
+  "input": {
+    "kind": "create_by_description",
+    "prompt_or_description": "The network policy applies to all pods labelled **app=myapp** and further filtered by the label expression that requires the **environment** label to be either **prod** or **staging**. Inbound traffic is permitted from two sources: firstly, any IP address within the CIDR block **10.0.0.0/24**, except for the single host **10.0.0.5/32**; secondly, pods that carry the label **role=api** and reside in namespaces labelled **team=frontend**. Allowed inbound ports are TCP 80 and the named TCP port **metrics**.\n\nOutbound traffic from the selected pods is allowed only to destinations in the CIDR block **192.168.1.0/24**, and must use TCP port 443. The policy explicitly covers both **Ingress** and **Egress** traffic types."
+  },
+  "schema": {
+    "definitions": {
+      "https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_IPBlock": {
+        "description": "IPBlock describes a particular CIDR (Ex. \"192.168.1.1/24\",\"2001:db9::/64\") that is allowed to the pods matched by a NetworkPolicySpec's podSelector. The except entry describes CIDRs that should not be included within this rule.",
+        "properties": {
+          "cidr": {
+            "description": "CIDR is a string representing the IP Block Valid examples are \"192.168.1.1/24\" or \"2001:db9::/64\"",
+            "type": "string"
+          },
+          "except": {
+            "description": "Except is a slice of CIDRs that should not be included within an IP Block Valid examples are \"192.168.1.1/24\" or \"2001:db9::/64\" Except values will be rejected if they are outside the CIDR range",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "cidr"
+        ],
+        "type": "object"
+      },
+      "https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyEgressRule": {
+        "description": "NetworkPolicyEgressRule describes a particular set of traffic that is allowed out of pods matched by a NetworkPolicySpec's podSelector. The traffic must match both ports and to. This type is beta-level in 1.8",
+        "properties": {
+          "ports": {
+            "description": "List of destination ports for outgoing traffic. Each item in this list is combined using a logical OR. If this field is empty or missing, this rule matches all ports (traffic not restricted by port). If this field is present and contains at least one item, then this rule allows traffic only if the traffic matches at least one port in the list.",
+            "items": {
+              "$ref": "#/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyPort"
+            },
+            "type": "array"
+          },
+          "to": {
+            "description": "List of destinations for outgoing traffic of pods selected for this rule. Items in this list are combined using a logical OR operation. If this field is empty or missing, this rule matches all destinations (traffic not restricted by destination). If this field is present and contains at least one item, this rule allows traffic only if the traffic matches at least one item in the to list.",
+            "items": {
+              "$ref": "#/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyPeer"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyIngressRule": {
+        "description": "NetworkPolicyIngressRule describes a particular set of traffic that is allowed to the pods matched by a NetworkPolicySpec's podSelector. The traffic must match both ports and from.",
+        "properties": {
+          "from": {
+            "description": "List of sources which should be able to access the pods selected for this rule. Items in this list are combined using a logical OR operation. If this field is empty or missing, this rule matches all sources (traffic not restricted by source). If this field is present and contains at least one item, this rule allows traffic only if the traffic matches at least one item in the from list.",
+            "items": {
+              "$ref": "#/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyPeer"
+            },
+            "type": "array"
+          },
+          "ports": {
+            "description": "List of ports which should be made accessible on the pods selected for this rule. Each item in this list is combined using a logical OR. If this field is empty or missing, this rule matches all ports (traffic not restricted by port). If this field is present and contains at least one item, then this rule allows traffic only if the traffic matches at least one port in the list.",
+            "items": {
+              "$ref": "#/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyPort"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyPeer": {
+        "description": "NetworkPolicyPeer describes a peer to allow traffic to/from. Only certain combinations of fields are allowed",
+        "properties": {
+          "ipBlock": {
+            "$ref": "#/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_IPBlock",
+            "description": "IPBlock defines policy on a particular IPBlock. If this field is set then neither of the other fields can be."
+          },
+          "namespaceSelector": {
+            "$ref": "#/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelector",
+            "description": "Selects Namespaces using cluster-scoped labels. This field follows standard label selector semantics; if present but empty, it selects all namespaces.\n\nIf PodSelector is also set, then the NetworkPolicyPeer as a whole selects the Pods matching PodSelector in the Namespaces selected by NamespaceSelector. Otherwise it selects all Pods in the Namespaces selected by NamespaceSelector."
+          },
+          "podSelector": {
+            "$ref": "#/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelector",
+            "description": "This is a label selector which selects Pods. This field follows standard label selector semantics; if present but empty, it selects all pods.\n\nIf NamespaceSelector is also set, then the NetworkPolicyPeer as a whole selects the Pods matching PodSelector in the Namespaces selected by NamespaceSelector. Otherwise it selects the Pods matching PodSelector in the policy's own Namespace."
+          }
+        },
+        "type": "object"
+      },
+      "https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyPort": {
+        "description": "NetworkPolicyPort describes a port to allow traffic on",
+        "properties": {
+          "port": {
+            "$ref": "#/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_util_intstr_IntOrString",
+            "description": "The port on the given protocol. This can either be a numerical or named port on a pod. If this field is not provided, this matches all port names and numbers."
+          },
+          "protocol": {
+            "description": "The protocol (TCP, UDP, or SCTP) which traffic must match. If not specified, this field defaults to TCP.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelector": {
+        "description": "A label selector is a label query over a set of resources. The result of matchLabels and matchExpressions are ANDed. An empty label selector matches all objects. A null label selector matches no objects.",
+        "properties": {
+          "matchExpressions": {
+            "description": "matchExpressions is a list of label selector requirements. The requirements are ANDed.",
+            "items": {
+              "$ref": "#/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelectorRequirement"
+            },
+            "type": "array"
+          },
+          "matchLabels": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels map is equivalent to an element of matchExpressions, whose key field is \"key\", the operator is \"In\", and the values array contains only \"value\". The requirements are ANDed.",
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelectorRequirement": {
+        "description": "A label selector requirement is a selector that contains values, a key, and an operator that relates the key and values.",
+        "properties": {
+          "key": {
+            "description": "key is the label key that the selector applies to.",
+            "type": "string",
+            "x-kubernetes-patch-merge-key": "key",
+            "x-kubernetes-patch-strategy": "merge"
+          },
+          "operator": {
+            "description": "operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists and DoesNotExist.",
+            "type": "string"
+          },
+          "values": {
+            "description": "values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "key",
+          "operator"
+        ],
+        "type": "object"
+      },
+      "https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_util_intstr_IntOrString": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    },
+    "description": "NetworkPolicySpec provides the specification of a NetworkPolicy",
+    "properties": {
+      "egress": {
+        "description": "List of egress rules to be applied to the selected pods. Outgoing traffic is allowed if there are no NetworkPolicies selecting the pod (and cluster policy otherwise allows the traffic), OR if the traffic matches at least one egress rule across all of the NetworkPolicy objects whose podSelector matches the pod. If this field is empty then this NetworkPolicy limits all outgoing traffic (and serves solely to ensure that the pods it selects are isolated by default). This field is beta-level in 1.8",
+        "items": {
+          "$ref": "#/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyEgressRule"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "ingress": {
+        "description": "List of ingress rules to be applied to the selected pods. Traffic is allowed to a pod if there are no NetworkPolicies selecting the pod (and cluster policy otherwise allows the traffic), OR if the traffic source is the pod's local node, OR if the traffic matches at least one ingress rule across all of the NetworkPolicy objects whose podSelector matches the pod. If this field is empty then this NetworkPolicy does not allow any traffic (and serves solely to ensure that the pods it selects are isolated by default)",
+        "items": {
+          "$ref": "#/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyIngressRule"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "podSelector": {
+        "$ref": "#/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelector",
+        "description": "Selects the pods to which this NetworkPolicy object applies. The array of ingress rules is applied to any pods selected by this field. Multiple network policies can select the same set of pods. In this case, the ingress rules for each are combined additively. This field is NOT optional and follows standard label selector semantics. An empty podSelector matches all pods in this namespace."
+      },
+      "policyTypes": {
+        "description": "List of rule types that the NetworkPolicy relates to. Valid options are \"Ingress\", \"Egress\", or \"Ingress,Egress\". If this field is not specified, it will default based on the existence of Ingress or Egress rules; policies that contain an Egress section are assumed to affect Egress, and all policies (whether or not they contain an Ingress section) are assumed to affect Ingress. If you want to write an egress-only policy, you must explicitly specify policyTypes [ \"Egress\" ]. Likewise, if you want to write a policy that specifies that no egress is allowed, you must specify a policyTypes value that include \"Egress\" (since such a policy would not include an Egress section and would otherwise default to just [ \"Ingress\" ]). This field is beta-level in 1.8",
+        "items": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "podSelector"
+    ],
+    "type": "object"
+  },
+  "reference": {
+    "podSelector": {
+      "matchLabels": {
+        "app": "myapp"
+      },
+      "matchExpressions": [
+        {
+          "key": "environment",
+          "operator": "In",
+          "values": [
+            "prod",
+            "staging"
+          ]
+        }
+      ]
+    },
+    "ingress": [
+      {
+        "from": [
+          {
+            "ipBlock": {
+              "cidr": "10.0.0.0/24",
+              "except": [
+                "10.0.0.5/32"
+              ]
+            }
+          },
+          {
+            "namespaceSelector": {
+              "matchLabels": {
+                "team": "frontend"
+              }
+            },
+            "podSelector": {
+              "matchLabels": {
+                "role": "api"
+              }
+            }
+          }
+        ],
+        "ports": [
+          {
+            "port": 80,
+            "protocol": "TCP"
+          },
+          {
+            "port": "metrics",
+            "protocol": "TCP"
+          }
+        ]
+      }
+    ],
+    "egress": [
+      {
+        "to": [
+          {
+            "ipBlock": {
+              "cidr": "192.168.1.0/24"
+            }
+          }
+        ],
+        "ports": [
+          {
+            "port": 443,
+            "protocol": "TCP"
+          }
+        ]
+      }
+    ],
+    "policyTypes": [
+      "Ingress",
+      "Egress"
+    ]
+  },
+  "provenance": {
+    "dataset": "aviv1ron1/Benchson",
+    "revision": "7962b0947f7d96eb3a0e6b9b928d939c7f3061a6",
+    "file": "create/train.jsonl",
+    "url": "https://huggingface.co/datasets/aviv1ron1/Benchson/resolve/7962b0947f7d96eb3a0e6b9b928d939c7f3061a6/create/train.jsonl",
+    "file_sha256": "cc917a98100d5b999ab78af53120707d080726778dd316ac2d24a2cad60e8759",
+    "license": "MIT"
+  },
+  "schema_sha256": "95be59d562c667cdabeda144a4aef19a924ea82ddcf49656158ec9ff0f794bc6",
+  "input_sha256": "99058d84f6219f086e48a7c2093235ad40056d31e759220a481faf073bb59fd4",
+  "contrast": "shared_coverage_control",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/properties/podSelector/$ref",
+      "instance_pointer": "/podSelector"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelector/type",
+      "instance_pointer": "/podSelector"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelector/properties/matchLabels/type",
+      "instance_pointer": "/podSelector/matchLabels"
+    },
+    {
+      "feature": "typed_additionalProperties",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelector/properties/matchLabels/additionalProperties",
+      "instance_pointer": "/podSelector/matchLabels"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelector/properties/matchLabels/additionalProperties/type",
+      "instance_pointer": "/podSelector/matchLabels/app"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelector/properties/matchExpressions/type",
+      "instance_pointer": "/podSelector/matchExpressions"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelector/properties/matchExpressions/items/$ref",
+      "instance_pointer": "/podSelector/matchExpressions/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelectorRequirement/type",
+      "instance_pointer": "/podSelector/matchExpressions/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelectorRequirement/required",
+      "instance_pointer": "/podSelector/matchExpressions/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelectorRequirement/properties/key/type",
+      "instance_pointer": "/podSelector/matchExpressions/0/key"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelectorRequirement/properties/operator/type",
+      "instance_pointer": "/podSelector/matchExpressions/0/operator"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelectorRequirement/properties/values/type",
+      "instance_pointer": "/podSelector/matchExpressions/0/values"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelectorRequirement/properties/values/items/type",
+      "instance_pointer": "/podSelector/matchExpressions/0/values/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelectorRequirement/properties/values/items/type",
+      "instance_pointer": "/podSelector/matchExpressions/0/values/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/ingress/type",
+      "instance_pointer": "/ingress"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/properties/ingress/items/$ref",
+      "instance_pointer": "/ingress/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyIngressRule/type",
+      "instance_pointer": "/ingress/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyIngressRule/properties/from/type",
+      "instance_pointer": "/ingress/0/from"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyIngressRule/properties/from/items/$ref",
+      "instance_pointer": "/ingress/0/from/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyPeer/type",
+      "instance_pointer": "/ingress/0/from/0"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyPeer/properties/ipBlock/$ref",
+      "instance_pointer": "/ingress/0/from/0/ipBlock"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_IPBlock/type",
+      "instance_pointer": "/ingress/0/from/0/ipBlock"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_IPBlock/required",
+      "instance_pointer": "/ingress/0/from/0/ipBlock"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_IPBlock/properties/cidr/type",
+      "instance_pointer": "/ingress/0/from/0/ipBlock/cidr"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_IPBlock/properties/except/type",
+      "instance_pointer": "/ingress/0/from/0/ipBlock/except"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_IPBlock/properties/except/items/type",
+      "instance_pointer": "/ingress/0/from/0/ipBlock/except/0"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyIngressRule/properties/from/items/$ref",
+      "instance_pointer": "/ingress/0/from/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyPeer/type",
+      "instance_pointer": "/ingress/0/from/1"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyPeer/properties/namespaceSelector/$ref",
+      "instance_pointer": "/ingress/0/from/1/namespaceSelector"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelector/type",
+      "instance_pointer": "/ingress/0/from/1/namespaceSelector"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelector/properties/matchLabels/type",
+      "instance_pointer": "/ingress/0/from/1/namespaceSelector/matchLabels"
+    },
+    {
+      "feature": "typed_additionalProperties",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelector/properties/matchLabels/additionalProperties",
+      "instance_pointer": "/ingress/0/from/1/namespaceSelector/matchLabels"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelector/properties/matchLabels/additionalProperties/type",
+      "instance_pointer": "/ingress/0/from/1/namespaceSelector/matchLabels/team"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyPeer/properties/podSelector/$ref",
+      "instance_pointer": "/ingress/0/from/1/podSelector"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelector/type",
+      "instance_pointer": "/ingress/0/from/1/podSelector"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelector/properties/matchLabels/type",
+      "instance_pointer": "/ingress/0/from/1/podSelector/matchLabels"
+    },
+    {
+      "feature": "typed_additionalProperties",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelector/properties/matchLabels/additionalProperties",
+      "instance_pointer": "/ingress/0/from/1/podSelector/matchLabels"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_apis_meta_v1_LabelSelector/properties/matchLabels/additionalProperties/type",
+      "instance_pointer": "/ingress/0/from/1/podSelector/matchLabels/role"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyIngressRule/properties/ports/type",
+      "instance_pointer": "/ingress/0/ports"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyIngressRule/properties/ports/items/$ref",
+      "instance_pointer": "/ingress/0/ports/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyPort/type",
+      "instance_pointer": "/ingress/0/ports/0"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyPort/properties/port/$ref",
+      "instance_pointer": "/ingress/0/ports/0/port"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_util_intstr_IntOrString/oneOf",
+      "instance_pointer": "/ingress/0/ports/0/port"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_util_intstr_IntOrString/oneOf/1/type",
+      "instance_pointer": "/ingress/0/ports/0/port"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyPort/properties/protocol/type",
+      "instance_pointer": "/ingress/0/ports/0/protocol"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyIngressRule/properties/ports/items/$ref",
+      "instance_pointer": "/ingress/0/ports/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyPort/type",
+      "instance_pointer": "/ingress/0/ports/1"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyPort/properties/port/$ref",
+      "instance_pointer": "/ingress/0/ports/1/port"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_util_intstr_IntOrString/oneOf",
+      "instance_pointer": "/ingress/0/ports/1/port"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_util_intstr_IntOrString/oneOf/0/type",
+      "instance_pointer": "/ingress/0/ports/1/port"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyPort/properties/protocol/type",
+      "instance_pointer": "/ingress/0/ports/1/protocol"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/egress/type",
+      "instance_pointer": "/egress"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/properties/egress/items/$ref",
+      "instance_pointer": "/egress/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyEgressRule/type",
+      "instance_pointer": "/egress/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyEgressRule/properties/to/type",
+      "instance_pointer": "/egress/0/to"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyEgressRule/properties/to/items/$ref",
+      "instance_pointer": "/egress/0/to/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyPeer/type",
+      "instance_pointer": "/egress/0/to/0"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyPeer/properties/ipBlock/$ref",
+      "instance_pointer": "/egress/0/to/0/ipBlock"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_IPBlock/type",
+      "instance_pointer": "/egress/0/to/0/ipBlock"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_IPBlock/required",
+      "instance_pointer": "/egress/0/to/0/ipBlock"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_IPBlock/properties/cidr/type",
+      "instance_pointer": "/egress/0/to/0/ipBlock/cidr"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyEgressRule/properties/ports/type",
+      "instance_pointer": "/egress/0/ports"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyEgressRule/properties/ports/items/$ref",
+      "instance_pointer": "/egress/0/ports/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyPort/type",
+      "instance_pointer": "/egress/0/ports/0"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyPort/properties/port/$ref",
+      "instance_pointer": "/egress/0/ports/0/port"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_util_intstr_IntOrString/oneOf",
+      "instance_pointer": "/egress/0/ports/0/port"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_apimachinery_pkg_util_intstr_IntOrString/oneOf/1/type",
+      "instance_pointer": "/egress/0/ports/0/port"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/https:__kubernetesjsonschema_dev_master__defs_json_defs_io_k8s_api_networking_v1_NetworkPolicyPort/properties/protocol/type",
+      "instance_pointer": "/egress/0/ports/0/protocol"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/policyTypes/type",
+      "instance_pointer": "/policyTypes"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/policyTypes/items/type",
+      "instance_pointer": "/policyTypes/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/policyTypes/items/type",
+      "instance_pointer": "/policyTypes/1"
+    }
+  ],
+  "active_feature_tags": [
+    "oneOf",
+    "required",
+    "static_local_ref",
+    "type",
+    "typed_additionalProperties"
+  ],
+  "xgrammar": {
+    "id": "benchson_train-kb_603_Normalized",
+    "schema_sha256": "95be59d562c667cdabeda144a4aef19a924ea82ddcf49656158ec9ff0f794bc6",
+    "conversion_seconds": 0.001037583002471365,
+    "status": "accepted",
+    "seconds": 0.013715291992411949,
+    "diagnostics": ""
+  },
+  "enforcement_probe": null,
+  "selection_reason": "Source-reviewed feature-diversity control; maximize new activated feature tags, then source-family diversity, breadth and stable ID.",
+  "semantic_rubric_status": "source_reviewed_specification_executable_adapter_pending"
+}

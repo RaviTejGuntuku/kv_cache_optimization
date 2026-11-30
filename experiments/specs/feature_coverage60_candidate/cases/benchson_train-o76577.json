@@ -1,0 +1,702 @@
+{
+  "id": "benchson_train-o76577",
+  "upstream_id": "o76577",
+  "suite": "benchson_train",
+  "input": {
+    "kind": "create_by_description",
+    "prompt_or_description": "The new virtual server will be placed in the **Common** partition and will listen on **10.0.0.10:443**. It is configured to operate in **TCP** mode with a **round-robin** load‑balancing algorithm, and the traffic will be terminated using the F5 SSL profile named **clientssl**.\n\nOn the backend side the service is identified as **myService** running on port **8080**. A single HTTP health monitor is attached: it sends the request `GET /health HTTP/1.1␍␍`, checks every **30 seconds**, and times out after **5 seconds** if no response is received."
+  },
+  "schema": {
+    "additionalProperties": false,
+    "definitions": {
+      "backendType": {
+        "additionalProperties": false,
+        "properties": {
+          "healthMonitors": {
+            "items": {
+              "$ref": "#/definitions/healthMonitorType"
+            },
+            "type": "array"
+          },
+          "serviceName": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "servicePort": {
+            "$ref": "#/definitions/portType"
+          }
+        },
+        "required": [
+          "serviceName",
+          "servicePort"
+        ],
+        "type": "object"
+      },
+      "frontendIAppType": {
+        "additionalProperties": false,
+        "properties": {
+          "iapp": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "iappOptions": {
+            "additionalProperties": false,
+            "patternProperties": {
+              "^[a-zA-Z0-9_-]+$": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "iappPoolMemberTable": {
+            "additionalProperties": false,
+            "properties": {
+              "columns": {
+                "items": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/definitions/iappAddressType"
+                    },
+                    {
+                      "$ref": "#/definitions/iappPortType"
+                    },
+                    {
+                      "$ref": "#/definitions/iappValueType"
+                    }
+                  ]
+                },
+                "type": "array"
+              },
+              "name": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "columns"
+            ],
+            "type": "object"
+          },
+          "iappTables": {
+            "additionalProperties": false,
+            "patternProperties": {
+              "^[a-zA-Z0-9_-]+$": {
+                "$ref": "#/definitions/iappTableType"
+              }
+            },
+            "type": "object"
+          },
+          "iappVariables": {
+            "additionalProperties": false,
+            "patternProperties": {
+              "^[a-zA-Z0-9_-]+$": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "partition": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "partition",
+          "iapp",
+          "iappOptions",
+          "iappVariables",
+          "iappPoolMemberTable"
+        ],
+        "type": "object"
+      },
+      "frontendVSType": {
+        "additionalProperties": false,
+        "properties": {
+          "balance": {
+            "enum": [
+              "dynamic-ratio-member",
+              "dynamic-ratio-node",
+              "fastest-app-response",
+              "fastest-node",
+              "least-connections-member",
+              "least-connections-node",
+              "least-sessions",
+              "observed-member",
+              "observed-node",
+              "predictive-member",
+              "predictive-node",
+              "ratio-least-connections-member",
+              "ratio-least-connections-node",
+              "ratio-member",
+              "ratio-node",
+              "round-robin",
+              "ratio-session",
+              "weighted-least-connections-member",
+              "weighted-least-connections-node"
+            ],
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "http",
+              "tcp"
+            ],
+            "type": "string"
+          },
+          "partition": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "sslProfile": {
+            "$ref": "#/definitions/sslProfileType"
+          },
+          "virtualAddress": {
+            "$ref": "#/definitions/virtualAddressType"
+          }
+        },
+        "required": [
+          "partition",
+          "virtualAddress"
+        ],
+        "type": "object"
+      },
+      "healthMonitorType": {
+        "additionalProperties": false,
+        "properties": {
+          "interval": {
+            "maximum": 86400,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "protocol": {
+            "enum": [
+              "http",
+              "tcp"
+            ],
+            "type": "string"
+          },
+          "send": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "timeout": {
+            "maximum": 86400,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "protocol"
+        ],
+        "type": "object"
+      },
+      "iappAddressType": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "IPAddress"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "iappPortType": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "Port"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "iappTableType": {
+        "additionalProperties": false,
+        "properties": {
+          "columns": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "rows": {
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "columns",
+          "rows"
+        ],
+        "type": "object"
+      },
+      "iappValueType": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "value": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "value"
+        ],
+        "type": "object"
+      },
+      "portType": {
+        "maximum": 65535,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "sslProfileType": {
+        "additionalProperties": false,
+        "properties": {
+          "f5ProfileName": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "f5ProfileName"
+        ],
+        "type": "object"
+      },
+      "virtualAddressType": {
+        "additionalProperties": false,
+        "properties": {
+          "bindAddr": {
+            "anyOf": [
+              {
+                "format": "ipv4"
+              },
+              {
+                "format": "ipv6"
+              }
+            ]
+          },
+          "port": {
+            "$ref": "#/definitions/portType"
+          }
+        },
+        "required": [
+          "bindAddr",
+          "port"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "virtualServer": {
+        "additionalProperties": false,
+        "properties": {
+          "backend": {
+            "$ref": "#/definitions/backendType"
+          },
+          "frontend": {
+            "oneOf": [
+              {
+                "$ref": "#/definitions/frontendIAppType"
+              },
+              {
+                "$ref": "#/definitions/frontendVSType"
+              }
+            ]
+          }
+        },
+        "required": [
+          "backend",
+          "frontend"
+        ],
+        "type": "object"
+      }
+    },
+    "required": [
+      "virtualServer"
+    ],
+    "type": "object"
+  },
+  "reference": {
+    "virtualServer": {
+      "backend": {
+        "serviceName": "myService",
+        "servicePort": 8080,
+        "healthMonitors": [
+          {
+            "protocol": "http",
+            "interval": 30,
+            "timeout": 5,
+            "send": "GET /health HTTP/1.1\r\n\r\n"
+          }
+        ]
+      },
+      "frontend": {
+        "partition": "Common",
+        "virtualAddress": {
+          "bindAddr": "10.0.0.10",
+          "port": 443
+        },
+        "mode": "tcp",
+        "balance": "round-robin",
+        "sslProfile": {
+          "f5ProfileName": "clientssl"
+        }
+      }
+    }
+  },
+  "provenance": {
+    "dataset": "aviv1ron1/Benchson",
+    "revision": "7962b0947f7d96eb3a0e6b9b928d939c7f3061a6",
+    "file": "create/train.jsonl",
+    "url": "https://huggingface.co/datasets/aviv1ron1/Benchson/resolve/7962b0947f7d96eb3a0e6b9b928d939c7f3061a6/create/train.jsonl",
+    "file_sha256": "cc917a98100d5b999ab78af53120707d080726778dd316ac2d24a2cad60e8759",
+    "license": "MIT"
+  },
+  "schema_sha256": "3e30e695feea86c3e5164daa9cf71c8cc1606983a9be38cf3014c3ac2effdf42",
+  "input_sha256": "cf7da52c5f052f3415423abd2930684f77eb917b43e0c6434cfe4bb5f1918ff0",
+  "contrast": "shared_coverage_control",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/virtualServer/type",
+      "instance_pointer": "/virtualServer"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/virtualServer/required",
+      "instance_pointer": "/virtualServer"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/virtualServer/additionalProperties",
+      "instance_pointer": "/virtualServer"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/properties/virtualServer/properties/backend/$ref",
+      "instance_pointer": "/virtualServer/backend"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/backendType/type",
+      "instance_pointer": "/virtualServer/backend"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/definitions/backendType/required",
+      "instance_pointer": "/virtualServer/backend"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/backendType/additionalProperties",
+      "instance_pointer": "/virtualServer/backend"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/backendType/properties/serviceName/type",
+      "instance_pointer": "/virtualServer/backend/serviceName"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/definitions/backendType/properties/serviceName/minLength",
+      "instance_pointer": "/virtualServer/backend/serviceName"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/backendType/properties/servicePort/$ref",
+      "instance_pointer": "/virtualServer/backend/servicePort"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/portType/type",
+      "instance_pointer": "/virtualServer/backend/servicePort"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/definitions/portType/minimum",
+      "instance_pointer": "/virtualServer/backend/servicePort"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/definitions/portType/maximum",
+      "instance_pointer": "/virtualServer/backend/servicePort"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/backendType/properties/healthMonitors/type",
+      "instance_pointer": "/virtualServer/backend/healthMonitors"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/backendType/properties/healthMonitors/items/$ref",
+      "instance_pointer": "/virtualServer/backend/healthMonitors/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthMonitorType/type",
+      "instance_pointer": "/virtualServer/backend/healthMonitors/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/definitions/healthMonitorType/required",
+      "instance_pointer": "/virtualServer/backend/healthMonitors/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/healthMonitorType/additionalProperties",
+      "instance_pointer": "/virtualServer/backend/healthMonitors/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthMonitorType/properties/protocol/type",
+      "instance_pointer": "/virtualServer/backend/healthMonitors/0/protocol"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/definitions/healthMonitorType/properties/protocol/enum",
+      "instance_pointer": "/virtualServer/backend/healthMonitors/0/protocol"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthMonitorType/properties/interval/type",
+      "instance_pointer": "/virtualServer/backend/healthMonitors/0/interval"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/definitions/healthMonitorType/properties/interval/minimum",
+      "instance_pointer": "/virtualServer/backend/healthMonitors/0/interval"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/definitions/healthMonitorType/properties/interval/maximum",
+      "instance_pointer": "/virtualServer/backend/healthMonitors/0/interval"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthMonitorType/properties/timeout/type",
+      "instance_pointer": "/virtualServer/backend/healthMonitors/0/timeout"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/definitions/healthMonitorType/properties/timeout/minimum",
+      "instance_pointer": "/virtualServer/backend/healthMonitors/0/timeout"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/definitions/healthMonitorType/properties/timeout/maximum",
+      "instance_pointer": "/virtualServer/backend/healthMonitors/0/timeout"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthMonitorType/properties/send/type",
+      "instance_pointer": "/virtualServer/backend/healthMonitors/0/send"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/definitions/healthMonitorType/properties/send/minLength",
+      "instance_pointer": "/virtualServer/backend/healthMonitors/0/send"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/properties/virtualServer/properties/frontend/oneOf",
+      "instance_pointer": "/virtualServer/frontend"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/properties/virtualServer/properties/frontend/oneOf/1/$ref",
+      "instance_pointer": "/virtualServer/frontend"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/frontendVSType/type",
+      "instance_pointer": "/virtualServer/frontend"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/definitions/frontendVSType/required",
+      "instance_pointer": "/virtualServer/frontend"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/frontendVSType/additionalProperties",
+      "instance_pointer": "/virtualServer/frontend"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/frontendVSType/properties/partition/type",
+      "instance_pointer": "/virtualServer/frontend/partition"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/definitions/frontendVSType/properties/partition/minLength",
+      "instance_pointer": "/virtualServer/frontend/partition"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/frontendVSType/properties/virtualAddress/$ref",
+      "instance_pointer": "/virtualServer/frontend/virtualAddress"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/virtualAddressType/type",
+      "instance_pointer": "/virtualServer/frontend/virtualAddress"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/definitions/virtualAddressType/required",
+      "instance_pointer": "/virtualServer/frontend/virtualAddress"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/virtualAddressType/additionalProperties",
+      "instance_pointer": "/virtualServer/frontend/virtualAddress"
+    },
+    {
+      "feature": "anyOf",
+      "schema_pointer": "/definitions/virtualAddressType/properties/bindAddr/anyOf",
+      "instance_pointer": "/virtualServer/frontend/virtualAddress/bindAddr"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/virtualAddressType/properties/port/$ref",
+      "instance_pointer": "/virtualServer/frontend/virtualAddress/port"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/portType/type",
+      "instance_pointer": "/virtualServer/frontend/virtualAddress/port"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/definitions/portType/minimum",
+      "instance_pointer": "/virtualServer/frontend/virtualAddress/port"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/definitions/portType/maximum",
+      "instance_pointer": "/virtualServer/frontend/virtualAddress/port"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/frontendVSType/properties/mode/type",
+      "instance_pointer": "/virtualServer/frontend/mode"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/definitions/frontendVSType/properties/mode/enum",
+      "instance_pointer": "/virtualServer/frontend/mode"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/frontendVSType/properties/balance/type",
+      "instance_pointer": "/virtualServer/frontend/balance"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/definitions/frontendVSType/properties/balance/enum",
+      "instance_pointer": "/virtualServer/frontend/balance"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/frontendVSType/properties/sslProfile/$ref",
+      "instance_pointer": "/virtualServer/frontend/sslProfile"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/sslProfileType/type",
+      "instance_pointer": "/virtualServer/frontend/sslProfile"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/definitions/sslProfileType/required",
+      "instance_pointer": "/virtualServer/frontend/sslProfile"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/sslProfileType/additionalProperties",
+      "instance_pointer": "/virtualServer/frontend/sslProfile"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/sslProfileType/properties/f5ProfileName/type",
+      "instance_pointer": "/virtualServer/frontend/sslProfile/f5ProfileName"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/definitions/sslProfileType/properties/f5ProfileName/minLength",
+      "instance_pointer": "/virtualServer/frontend/sslProfile/f5ProfileName"
+    }
+  ],
+  "active_feature_tags": [
+    "anyOf",
+    "closed_object",
+    "enum",
+    "maximum",
+    "minLength",
+    "minimum",
+    "oneOf",
+    "required",
+    "static_local_ref",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "benchson_train-o76577",
+    "schema_sha256": "3e30e695feea86c3e5164daa9cf71c8cc1606983a9be38cf3014c3ac2effdf42",
+    "conversion_seconds": 0.001115874998504296,
+    "status": "accepted",
+    "seconds": 0.005510750008397736,
+    "diagnostics": "[21:50:19] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n[21:50:19] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n"
+  },
+  "enforcement_probe": null,
+  "selection_reason": "Source-reviewed feature-diversity control; maximize new activated feature tags, then source-family diversity, breadth and stable ID.",
+  "semantic_rubric_status": "source_reviewed_specification_executable_adapter_pending"
+}

@@ -1,0 +1,1513 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "vocabulary_sha256": "b0cadb5c400c5729b11eb315ebdff70fd87f6557cfe25f35e3f24bfc0f001061",
+  "completion_policy": {
+    "max_value_bytes": 4096
+  },
+  "mask_mode": 2,
+  "measure_mass": true,
+  "scope": "CPU preparation and native execution with scripted fixtures; not learned generation or empirical semantic accuracy.",
+  "results": [
+    {
+      "id": "benchson_test-sp_18_Normalized",
+      "schema_sha256": "3c183dce4e6edde82ec1b53a378a49de9b21c8906bd859a1036cb4145bb85942",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 1.9070044579857495,
+        "mask_prepare_seconds": 2.5157730840001022,
+        "prepare_seconds": 4.689158707988099,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 5.220458083000267,
+      "reference_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_OUTPUT_INVALID",
+        "holes": 202
+      }
+    },
+    {
+      "id": "benchson_train-o19187",
+      "schema_sha256": "460ef0d153930a950df641ae929b23aae7a3c44913d181505fafcf3f92a25402",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 1.7992983339936472,
+        "mask_prepare_seconds": 6.899139917004504,
+        "prepare_seconds": 8.943107792001683,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 9.488694250001572,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 52
+      }
+    },
+    {
+      "id": "benchson_train-sp_332_Normalized",
+      "schema_sha256": "f9996883181d85e6aea9f3d3498b9d0a61563946d347ec9a486f15f3c4244426",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.5641006670048228,
+        "mask_prepare_seconds": 1.584456249998766,
+        "prepare_seconds": 2.377414124988718,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 2.796479583004839,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 6
+      },
+      "invalid_probe_identity": {
+        "feature": "maxLength",
+        "instance_sha256": "870073b37ac96bc9a4e576b8d51f2f73752896aa0471e6d9bc6e11be4c018fe4"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_OUTPUT_INVALID",
+        "holes": 6
+      }
+    },
+    {
+      "id": "mdonigian-eval-042",
+      "schema_sha256": "30bf2842eb888c5d60bfc5592782cfbca2f67100956313e099263c2376bf0a1c",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.5995946250041015,
+        "mask_prepare_seconds": 0.8084000829985598,
+        "prepare_seconds": 1.6304896249930607,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 1.7446942499955185,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 12
+      },
+      "invalid_probe_identity": {
+        "feature": "uniqueItems_scalars",
+        "instance_sha256": "26cfd7ead12bfed7d93ad087cdc806a0769c1bbbed67d70a3b71779fd836030b"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_OUTPUT_INVALID",
+        "holes": 5
+      }
+    },
+    {
+      "id": "mdonigian-eval-052",
+      "schema_sha256": "a6802bcc4639a7261635657eb69c9ad16b7a50e66ed0114568e21eff6da956f8",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.6609444999921834,
+        "mask_prepare_seconds": 7.4986857079929905,
+        "prepare_seconds": 8.38905287500529,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 8.599842833995353,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 15
+      },
+      "invalid_probe_identity": {
+        "feature": "uniqueItems_scalars",
+        "instance_sha256": "6744113fb84471ec41d6155d5c187b032a928df7caec2e12247a0c3f0f77cc93"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_OUTPUT_INVALID",
+        "holes": 13
+      }
+    },
+    {
+      "id": "mdonigian-eval-063",
+      "schema_sha256": "9ec5a9c73d440cb7de44a4a7d4ee7a2a159baf60eac8d3306b35ff9427fbfae1",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.50299766700482,
+        "mask_prepare_seconds": 1.134444583003642,
+        "prepare_seconds": 1.8581876669923076,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 2.0099068749987055,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 15
+      },
+      "invalid_probe_identity": {
+        "feature": "uniqueItems_scalars",
+        "instance_sha256": "b10abfd6760a6528e68a06efcbd77c35d1bb35fad63f4f2b8f3e000028504835"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_OUTPUT_INVALID",
+        "holes": 15
+      }
+    },
+    {
+      "id": "mdonigian-eval-219",
+      "schema_sha256": "06a1b030403a3f70f74d4cf18bcf8ebd3860063b0601082dad7eaef0d0193cdc",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 1.157765208001365,
+        "mask_prepare_seconds": 3.7500880000006873,
+        "prepare_seconds": 5.183388874997036,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 5.47025608299009,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 44
+      },
+      "invalid_probe_identity": {
+        "feature": "uniqueItems_scalars",
+        "instance_sha256": "667d8bd4eb3c645239fe8bc292230c61ddb86747bdf05d86763ec8ce0b9479d8"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_BACKEND_ERROR",
+        "holes": 28
+      }
+    },
+    {
+      "id": "mdonigian-eval-253",
+      "schema_sha256": "6417db45e8c6dc0e9232c76f1a82b84bc9af5463b4a37f0de6b72c9928c49f63",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 1.0052154579898342,
+        "mask_prepare_seconds": 2.182118625001749,
+        "prepare_seconds": 3.416921916999854,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 3.6209621250018245,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 5
+      },
+      "invalid_probe_identity": {
+        "feature": "conditional_then",
+        "instance_sha256": "2f1b7329489bfe261a49fba8e0e6a009ade95a82d0c53d3da499f33825d04bb3"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_BACKEND_ERROR",
+        "holes": 2
+      }
+    },
+    {
+      "id": "mdonigian-eval-255",
+      "schema_sha256": "b48ec304f53c4ab09226fae2f49f86274c85607d14a4cac0a53dbbec68bd7162",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.8734150830132421,
+        "mask_prepare_seconds": 0.7834652500023367,
+        "prepare_seconds": 1.8834785409999313,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 2.0545823749998817,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 5
+      },
+      "invalid_probe_identity": {
+        "feature": "conditional_then",
+        "instance_sha256": "d01d788143228f463dafa3aa7a5a36f03ba274f273d3493a9301c3dfaa95b986"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_BACKEND_ERROR",
+        "holes": 3
+      }
+    },
+    {
+      "id": "mdonigian-eval-262",
+      "schema_sha256": "471c58a99f3056d1bf1a06c6a409e70d4042f5536feafef02c999d0151f70aaa",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.8373557500017341,
+        "mask_prepare_seconds": 1.2812762499961536,
+        "prepare_seconds": 2.3535900419956306,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 2.584499374992447,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 9
+      },
+      "invalid_probe_identity": {
+        "feature": "conditional_then",
+        "instance_sha256": "1bbaaf0eb3b98bda728ee4e4a17fb8ad0f460169778178ba9642c740b416abb8"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_BACKEND_ERROR",
+        "holes": 3
+      }
+    },
+    {
+      "id": "mdonigian-eval-269",
+      "schema_sha256": "b0527adf9dcfa6f8751e21177f08b1709697ae6fc3469e6724d369f14ea87ec9",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.6317934169928776,
+        "mask_prepare_seconds": 0.963454124997952,
+        "prepare_seconds": 1.8339546250062995,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 2.0178042500047013,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 11
+      },
+      "invalid_probe_identity": {
+        "feature": "conditional_then",
+        "instance_sha256": "4f8e66c6a80f8a3862af677cb924336c21e698c21c67c5486ad34c14fcf34189"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_BACKEND_ERROR",
+        "holes": 4
+      }
+    },
+    {
+      "id": "mdonigian-eval-272",
+      "schema_sha256": "06d47c714684300c609a5a23bc8b700428d0c9857e300c677f90d3f3db331eb5",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.9427711249882123,
+        "mask_prepare_seconds": 2.289596000002348,
+        "prepare_seconds": 3.51668258299469,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 4.982669500008342,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 12
+      },
+      "invalid_probe_identity": {
+        "feature": "uniqueItems_scalars",
+        "instance_sha256": "492cbe1b2c133ffb6c160a26f8ca6c960906ba80a0b36012b209ff87591b132b"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_OUTPUT_INVALID",
+        "holes": 10
+      }
+    },
+    {
+      "id": "mdonigian-eval-274",
+      "schema_sha256": "fcb9bf7e3bf8bdd854b1e8008e2fd1c66551a986d7390a52daefcd9588b4c261",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.7842386669944972,
+        "mask_prepare_seconds": 1.1805529590055812,
+        "prepare_seconds": 2.178793458006112,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 2.4171277500136057,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 13
+      },
+      "invalid_probe_identity": {
+        "feature": "conditional_then",
+        "instance_sha256": "0c772cd5c6fda1bc9d0f6e10e26e1f6c367467a5b9be2daadbc2dc853fffd80c"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_BACKEND_ERROR",
+        "holes": 3
+      }
+    },
+    {
+      "id": "mdonigian-eval-276",
+      "schema_sha256": "7ce04be372a4b2ed2c0dd789c12d419d52e5bcb9d567a69f01951de0c28ae454",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.7245149160007713,
+        "mask_prepare_seconds": 1.0420077500020852,
+        "prepare_seconds": 2.0092427079944173,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 2.1941792080033338,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 7
+      },
+      "invalid_probe_identity": {
+        "feature": "conditional_then",
+        "instance_sha256": "fd8b86937c12a50799448f4981c34752df20d1854cde79b86aeef872229cf725"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_BACKEND_ERROR",
+        "holes": 1
+      }
+    },
+    {
+      "id": "mdonigian-eval-283",
+      "schema_sha256": "be712a0d5346b696567e851c091e2c79c5925d4751722f7637e1aff84e3358f3",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.7662757500074804,
+        "mask_prepare_seconds": 0.8968469169922173,
+        "prepare_seconds": 1.9113601670105709,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 2.0702097500034142,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 9
+      },
+      "invalid_probe_identity": {
+        "feature": "conditional_then",
+        "instance_sha256": "907bb503bb73e812da716b9f69cd9352ed248c7c2bb35ca4fa6edbd15899e9d3"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_BACKEND_ERROR",
+        "holes": 4
+      }
+    },
+    {
+      "id": "mdonigian-eval-284",
+      "schema_sha256": "df4bd292f397c8375e8d6c11eb51b0aea585bc74f1c81a78c22a17632b358cfe",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.7785645840049256,
+        "mask_prepare_seconds": 1.1393962919974001,
+        "prepare_seconds": 2.1631130000023404,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 2.364919459010707,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 12
+      },
+      "invalid_probe_identity": {
+        "feature": "conditional_then",
+        "instance_sha256": "fe4a39ddbd976102686e84a503882049648063143f3f1150d57b20cc3c2ae24d"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_BACKEND_ERROR",
+        "holes": 1
+      }
+    },
+    {
+      "id": "mdonigian-eval-285",
+      "schema_sha256": "4df2c536bc1f190905c4c77850336576256e34ce72479cf5f832f76332e1c2a6",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 2.029097249993356,
+        "mask_prepare_seconds": 2.7828368329937803,
+        "prepare_seconds": 5.047726082993904,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 5.567487208012608,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 19
+      },
+      "invalid_probe_identity": {
+        "feature": "conditional_then",
+        "instance_sha256": "a341f2df8070d27fd990a4653b5ce32f27684d15898bf729b7e59642d05ee5fc"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_BACKEND_ERROR",
+        "holes": 8
+      }
+    },
+    {
+      "id": "mdonigian-eval-291",
+      "schema_sha256": "3ed60cd55e5c7f1f9811b9abf804fbde0b44e8ab339329b7e0ee4c1902c4ef90",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 1.9749034159904113,
+        "mask_prepare_seconds": 3.1539278330019442,
+        "prepare_seconds": 5.365800874991692,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 6.196581583004445,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 25
+      },
+      "invalid_probe_identity": {
+        "feature": "conditional_then",
+        "instance_sha256": "cb1e8c404d9efb601541899a2b912748e9c0d4307f7f40aba6e45c054233e28d"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_BACKEND_ERROR",
+        "holes": 8
+      }
+    },
+    {
+      "id": "mdonigian-eval-293",
+      "schema_sha256": "c8d1e7ca27b74462ad2b990d93cea912a0b1dd9799dfe73f6570cd9dfc622954",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.9536743750068126,
+        "mask_prepare_seconds": 1.4850000840087887,
+        "prepare_seconds": 2.684317541003111,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 2.952042666991474,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 11
+      },
+      "invalid_probe_identity": {
+        "feature": "conditional_then",
+        "instance_sha256": "99429ed491f85101d64da8357e8b2e6d59fa4e3b15928f34892a8cdbf2d969c1"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_BACKEND_ERROR",
+        "holes": 4
+      }
+    },
+    {
+      "id": "mdonigian-eval-296",
+      "schema_sha256": "8830dd4e91be9bffc29aa70b9f35b8bb0c92e0875a9098384a912ab03500e3f4",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 2.228831625005114,
+        "mask_prepare_seconds": 4.3691477090033,
+        "prepare_seconds": 6.8957774589944165,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 7.548559333998128,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 15
+      },
+      "invalid_probe_identity": {
+        "feature": "conditional_then",
+        "instance_sha256": "ddaf021ddac91389b00a4eebfe37aa2390eaecfe2350fc9b09e278b5cea27eac"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_BACKEND_ERROR",
+        "holes": 0
+      }
+    },
+    {
+      "id": "mdonigian-eval-304",
+      "schema_sha256": "4d8848b32ad736ccd1f5b5116a11440c8556f859f17f419094d15f3fedf7b105",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.8426387080107816,
+        "mask_prepare_seconds": 0.9420801249943906,
+        "prepare_seconds": 2.0147616660105996,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 2.1538937500008615,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 22
+      },
+      "invalid_probe_identity": {
+        "feature": "conditional_then",
+        "instance_sha256": "8c421d65c406089c466747a3252fc1359eef8a912903a31b2bf2266b810b3c69"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_BACKEND_ERROR",
+        "holes": 4
+      }
+    },
+    {
+      "id": "mdonigian-eval-319",
+      "schema_sha256": "21899118134c0cf23a9322e16f9d7688bb14a790acdc93bf3202ddf7512d8b28",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.9437035000009928,
+        "mask_prepare_seconds": 0.7913435000082245,
+        "prepare_seconds": 2.003348875005031,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 2.184301959001459,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 6
+      },
+      "invalid_probe_identity": {
+        "feature": "conditional_then",
+        "instance_sha256": "4d8ba405935372ddc78e3d0cf6e978acf6227b537f7b4604e61472db5a2c3e74"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_BACKEND_ERROR",
+        "holes": 3
+      }
+    },
+    {
+      "id": "mdonigian-eval-342",
+      "schema_sha256": "9e0c6745f4d64f94c5e92a84dcafd5554ba80ff1b8565f4bdfd02e3324a214ff",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.348931917003938,
+        "mask_prepare_seconds": 1.7031285419943742,
+        "prepare_seconds": 2.2859737089893315,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 2.662638167006662,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 12
+      },
+      "invalid_probe_identity": {
+        "feature": "multipleOf",
+        "instance_sha256": "62a89251611976dfec2ccfa1c046b1fff981d74f8468157917a279bd1e457498"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_OUTPUT_INVALID",
+        "holes": 2
+      }
+    },
+    {
+      "id": "mdonigian-eval-361",
+      "schema_sha256": "0cff8512c1beb292f44b4427e3cfa3f45c2c04bfc98b1c876d084d6e3bb4d398",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.4410097920044791,
+        "mask_prepare_seconds": 0.9266726250061765,
+        "prepare_seconds": 1.6152646249975078,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 1.7713990839984035,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 10
+      },
+      "invalid_probe_identity": {
+        "feature": "multipleOf",
+        "instance_sha256": "78ac30e18bc707ea2e2f709ea82f851ffbd96ff3f0f1f1514ba6340aeb899b34"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_OUTPUT_INVALID",
+        "holes": 2
+      }
+    },
+    {
+      "id": "mdonigian-eval-369",
+      "schema_sha256": "c1a6a2a8593cfd8498be8ee42e116502def60b39b92731f8394386d0d8ea49ee",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 1.284444832999725,
+        "mask_prepare_seconds": 1.927577750000637,
+        "prepare_seconds": 3.4329636670008767,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 3.7447095829993486,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 13
+      },
+      "invalid_probe_identity": {
+        "feature": "multipleOf",
+        "instance_sha256": "10e3c40d4c7b15d845e6d08fe1324775878a8eb693dda2c71c51b5e71bbeaf89"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_OUTPUT_INVALID",
+        "holes": 2
+      }
+    },
+    {
+      "id": "mdonigian-eval-386",
+      "schema_sha256": "7cf1d9272d2fa8eaafc3b6b501a98a59e43ad1e188fef1927335df01b9011828",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.42938699999649543,
+        "mask_prepare_seconds": 1.1489273329934804,
+        "prepare_seconds": 1.7937042499979725,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 1.9494965839985525,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 16
+      },
+      "invalid_probe_identity": {
+        "feature": "multipleOf",
+        "instance_sha256": "cef518361a317859312eecf700df508496b8103b0ee3e63d496e94db48a73ea4"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_OUTPUT_INVALID",
+        "holes": 2
+      }
+    },
+    {
+      "id": "mdonigian-eval-392",
+      "schema_sha256": "00d627f0511efd8b13b26a6b7e56c75d69e35bcbba4f14dd9c4253d66d0b1841",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 1.8199603329994716,
+        "mask_prepare_seconds": 3.900008833006723,
+        "prepare_seconds": 6.103111874996102,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 6.765005916997325,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 26
+      },
+      "invalid_probe_identity": {
+        "feature": "uniqueItems_records",
+        "instance_sha256": "99a16fff274cbf8ff9b5c0b5108ec93c8043a97e3e101a7de7561d341caa2d68"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_OUTPUT_INVALID",
+        "holes": 4
+      }
+    },
+    {
+      "id": "mdonigian-eval-402",
+      "schema_sha256": "fa3845d7f2566724f632af7abe9e2238b8d1f5bb193995d94f1d577424d0a311",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.5004930419963785,
+        "mask_prepare_seconds": 1.275936541002011,
+        "prepare_seconds": 1.9880425840092357,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 2.1739216660062084,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 24
+      },
+      "invalid_probe_identity": {
+        "feature": "multipleOf",
+        "instance_sha256": "e5e260c39bbcf374734bd8f87d1c5dbb94fa850d98608a7b95e27c4fb651cc5d"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_OUTPUT_INVALID",
+        "holes": 2
+      }
+    },
+    {
+      "id": "mdonigian-eval-452",
+      "schema_sha256": "f2ee2f4505dac27cf7105d1a671f0c7cfcfc3274f7af48bd07d0e157c0f73169",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.314296500000637,
+        "mask_prepare_seconds": 0.6847471249930095,
+        "prepare_seconds": 1.2267089169909013,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 1.3264948340074625,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 15
+      },
+      "invalid_probe_identity": {
+        "feature": "multipleOf",
+        "instance_sha256": "fb5b793b1ed2fab2afbd52dbb73d270f413a2f355a61f95abb8966db9bf46298"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_OUTPUT_INVALID",
+        "holes": 10
+      }
+    },
+    {
+      "id": "mdonigian-eval-478",
+      "schema_sha256": "e4c854e625f3aec45ced81ceaacc0e88f254b39e4504a850d652123aecf084d2",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.957036292005796,
+        "mask_prepare_seconds": 3.4579924999998184,
+        "prepare_seconds": 4.633576874999562,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 4.870715166995069,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 18
+      },
+      "invalid_probe_identity": {
+        "feature": "multipleOf",
+        "instance_sha256": "bcb1abc2b9ac8452048db7e86aac9cc75ee4decfdc51927c0947797edaf65034"
+      },
+      "invalid_runtime": {
+        "accepted_value": false,
+        "status": "error",
+        "code": "MODEL_OUTPUT_INVALID",
+        "holes": 2
+      }
+    },
+    {
+      "id": "benchson_train-sp_353_Normalized",
+      "schema_sha256": "a6a11b9b3c6edf60a9682217d2ecb5f0e8a3edadb2bbf17faf5e7b97b6f738b5",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 1.2474798330076737,
+        "mask_prepare_seconds": 2.1337101660028566,
+        "prepare_seconds": 3.60564374999376,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 3.9779373340134043,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 28
+      }
+    },
+    {
+      "id": "benchson_train-o61781",
+      "schema_sha256": "3558106cc2258aaf80de20c1b3aaaae81f77658a7965471b43c80b2824d8dd7b",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 1.0430489999998827,
+        "mask_prepare_seconds": 3.0191789160016924,
+        "prepare_seconds": 4.282556750011281,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 4.601472374997684,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 75
+      }
+    },
+    {
+      "id": "benchson_train-o89496",
+      "schema_sha256": "ad3a3698d8ab6075a3c59beaa7771546ce79914cd90826b60cb90dd52a0c8efa",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 1.6423726659995737,
+        "mask_prepare_seconds": 1.8419242499949178,
+        "prepare_seconds": 3.690189000000828,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 4.076400458987337,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 139
+      }
+    },
+    {
+      "id": "mdonigian-eval-286",
+      "schema_sha256": "454e4638864c1080f16704356398ba6071476c0311b038ae6e1c6981b50540ae",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.7295613329915795,
+        "mask_prepare_seconds": 1.3926225420000264,
+        "prepare_seconds": 2.3388187500095228,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 2.600243708002381,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 13
+      }
+    },
+    {
+      "id": "benchson_train-ctfd",
+      "schema_sha256": "3d29da3df8f49b5c6f02527d04ae036fd8c74b2e7d432a4d1ce8909953bb0b49",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.881208750011865,
+        "mask_prepare_seconds": 1.2215282090037363,
+        "prepare_seconds": 2.320247333002044,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 2.63196312499349,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 165
+      }
+    },
+    {
+      "id": "benchson_train-o76577",
+      "schema_sha256": "3e30e695feea86c3e5164daa9cf71c8cc1606983a9be38cf3014c3ac2effdf42",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 1.082926832998055,
+        "mask_prepare_seconds": 2.576353917000233,
+        "prepare_seconds": 3.899827290995745,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 4.247095457991236,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 23
+      }
+    },
+    {
+      "id": "benchson_train-sp_310_Normalized",
+      "schema_sha256": "b2a10bec3ea30ac96c5aa11f9fd094e17519f0953d72668b7d19ce90f54aa3ad",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 1.6448030829924392,
+        "mask_prepare_seconds": 2.785147999995388,
+        "prepare_seconds": 4.715236290998291,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 5.136996084009297,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 30
+      }
+    },
+    {
+      "id": "benchson_train-sp_375_Normalized",
+      "schema_sha256": "258287e21ec44c1f9bfabb15d4ad4247ff95399a4f09cb3367a2ce794f7f5303",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 1.0855462079925928,
+        "mask_prepare_seconds": 1.4673395410063677,
+        "prepare_seconds": 2.803455417000805,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 3.875918791993172,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 27
+      }
+    },
+    {
+      "id": "benchson_test-kb_899_Normalized",
+      "schema_sha256": "2595d361b109763586cb8fd636685a0110e39f4f628ee8feb9e8156a5db63faa",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 1.2984461250016466,
+        "mask_prepare_seconds": 1.7327921670075739,
+        "prepare_seconds": 3.266477625002153,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 3.9054303750017425,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 158
+      }
+    },
+    {
+      "id": "benchson_train-kb_529_Normalized",
+      "schema_sha256": "ae7b9f0dacd41b3faf2351bc72e8ba171a2524a18caef1fd3c3e5d4dc4048c05",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 1.5181221249949886,
+        "mask_prepare_seconds": 1.5379415420029545,
+        "prepare_seconds": 3.324584749992937,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 3.7305899579951074,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 103
+      }
+    },
+    {
+      "id": "benchson_train-o6344",
+      "schema_sha256": "4302adecacedec2df5ffd3e633051ebaecc394fbe4ef4cd902d0a3dc7f728af4",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.8540461669908836,
+        "mask_prepare_seconds": 0.800054999999702,
+        "prepare_seconds": 1.8982752919982886,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 2.1084400419931626,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 58
+      }
+    },
+    {
+      "id": "benchson_train-o6345",
+      "schema_sha256": "0aa25ad691e112ff30b14bfe355653e0a16e236c7cccae7d0b978650d5363a17",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 1.4079869170091115,
+        "mask_prepare_seconds": 1.6741006249940256,
+        "prepare_seconds": 3.296356458013179,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 3.8094615409936523,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 155
+      }
+    },
+    {
+      "id": "benchson_train-o6346",
+      "schema_sha256": "e0cf5d6e423d7281edeb74b8cfd6f27596ab58bdcd667628a3cbb692393bbe0f",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 1.3771073339885334,
+        "mask_prepare_seconds": 1.5995549999934155,
+        "prepare_seconds": 3.191529834002722,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 3.6903458329907153,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 147
+      }
+    },
+    {
+      "id": "benchson_train-o6347",
+      "schema_sha256": "f14f49f05c35041de309a81b222a8f65c007c3a80c293ac817c4bd7307bb8549",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 1.3951388330024201,
+        "mask_prepare_seconds": 2.2039628339989576,
+        "prepare_seconds": 3.80754199999501,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 4.6447721250006,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 191
+      }
+    },
+    {
+      "id": "benchson_train-o83357",
+      "schema_sha256": "005ee12758d6e82dc174601d9de1b99ea3ac3ac9a7ac4508c7433b54858bba0e",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.6836400830070488,
+        "mask_prepare_seconds": 0.9981233750004321,
+        "prepare_seconds": 1.8945440419920487,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 2.0905369160027476,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 32
+      }
+    },
+    {
+      "id": "benchson_train-o83838",
+      "schema_sha256": "78c330ca8e2df5d04af85c04f58484cca26a118dea3abffc45ec546d6e6b7592",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 2.826346582995029,
+        "mask_prepare_seconds": 4.784449333004886,
+        "prepare_seconds": 7.8303562910004985,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 8.641175666998606,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 323
+      }
+    },
+    {
+      "id": "benchson_train-kb_556_Normalized",
+      "schema_sha256": "2ec55f8d58b1887a65839d00d4cabfd61e79fe340ceb29af88fafe0a9bd6a6a4",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 1.303564792004181,
+        "mask_prepare_seconds": 1.5685765420057578,
+        "prepare_seconds": 3.082893166996655,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 3.4873366249958053,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 24
+      }
+    },
+    {
+      "id": "benchson_train-kb_603_Normalized",
+      "schema_sha256": "95be59d562c667cdabeda144a4aef19a924ea82ddcf49656158ec9ff0f794bc6",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.8908177499979502,
+        "mask_prepare_seconds": 1.4546134999982314,
+        "prepare_seconds": 2.5783080410037655,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 2.959978750004666,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 91
+      }
+    },
+    {
+      "id": "benchson_train-o39137",
+      "schema_sha256": "5e9c9ca1ac06f8844d098bece35b1f4481cafe4d54c3e64b2f2e16be4f70a5be",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.011630082997726277,
+        "mask_prepare_seconds": 0.28364404100284446,
+        "prepare_seconds": 0.5411507919925498,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 0.5676780000067083,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 24
+      }
+    },
+    {
+      "id": "benchson_test-kb_451_Normalized",
+      "schema_sha256": "c1707b4f82093f6f12fb3f7d98d4f431e45ccbf0d68d23581c52c50024d7e024",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.7739045409980463,
+        "mask_prepare_seconds": 1.126018541996018,
+        "prepare_seconds": 2.1224020829977235,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 2.3331768750067567,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 31
+      }
+    },
+    {
+      "id": "benchson_train-o39256",
+      "schema_sha256": "0c0715f968230780beb567903d04df7e855128264a8c4c572d574b2e033b438c",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 1.065426250002929,
+        "mask_prepare_seconds": 1.0319106670067413,
+        "prepare_seconds": 2.3876018750015646,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 2.585413916996913,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 39
+      }
+    },
+    {
+      "id": "mdonigian-eval-324",
+      "schema_sha256": "a783ca5cf9f76a83b372836e1a85ce5763b68cdb50df7ab99cae43715be3541f",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 1.3941454170126235,
+        "mask_prepare_seconds": 1.7461416669975733,
+        "prepare_seconds": 3.394361458005733,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 3.6707515829912154,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 15
+      }
+    },
+    {
+      "id": "mdonigian-eval-058",
+      "schema_sha256": "4ca95ef5fb3c3d7ea4dbbbc7e5930a35dd361b235e222ce6293e4f724a85ec87",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.49078016700514127,
+        "mask_prepare_seconds": 1.2146558329986874,
+        "prepare_seconds": 2.001009667001199,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 2.130734209000366,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 28
+      }
+    },
+    {
+      "id": "mdonigian-eval-290",
+      "schema_sha256": "9f2b0e33a12a4d83e6b3a7690bb49306c28404c274a3606ec405e54257f8a177",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 1.1615878750017146,
+        "mask_prepare_seconds": 1.8682192090054741,
+        "prepare_seconds": 3.306695874998695,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 4.033406917005777,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 8
+      }
+    },
+    {
+      "id": "mdonigian-eval-460",
+      "schema_sha256": "fbeb397b29becd3670797847d61b5fe72d0f81d5dd752d56e75f2f9abb481b71",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.40277416599565186,
+        "mask_prepare_seconds": 0.9587823749898234,
+        "prepare_seconds": 1.6335594589909306,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 1.72326625000278,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 14
+      }
+    },
+    {
+      "id": "mdonigian-eval-120",
+      "schema_sha256": "dc8dcb374dadf0719ebd1dbb8626e29b2e37289b2a907a75a58983b52cd8cb4f",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.47781904198927805,
+        "mask_prepare_seconds": 0.9911549579992425,
+        "prepare_seconds": 1.6926072079950245,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 1.7967812910064822,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 18
+      }
+    },
+    {
+      "id": "mdonigian-eval-267",
+      "schema_sha256": "48e82ba08c495ce6ded1e149f7ca9cfa5d6b763d770f06645ade734814934315",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.7477987919992302,
+        "mask_prepare_seconds": 0.8403435000072932,
+        "prepare_seconds": 1.818811042001471,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 1.9953095829987433,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 11
+      }
+    },
+    {
+      "id": "mdonigian-eval-277",
+      "schema_sha256": "35a1eed32f9b9c9461ac4d5c02159f5742ecbb70f7428fd950ef4b1ce1ce255f",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.8398340419953456,
+        "mask_prepare_seconds": 1.0429573330038693,
+        "prepare_seconds": 2.116524541997933,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 2.311452417008695,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 9
+      }
+    },
+    {
+      "id": "mdonigian-eval-462",
+      "schema_sha256": "9f063736e0679b35a23d30365217d855113625df697f397d7b7e033b980ae86d",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.3532067499909317,
+        "mask_prepare_seconds": 1.0252168340084609,
+        "prepare_seconds": 1.6124143749912037,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 1.7374730839947006,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 11
+      }
+    },
+    {
+      "id": "mdonigian-eval-140",
+      "schema_sha256": "429451a54d6fe239e7eca83d5503cd76aa29cbe589b2992823ed3463e160af8c",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.30862079199869186,
+        "mask_prepare_seconds": 1.0104995000001509,
+        "prepare_seconds": 1.5661996660055593,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 1.937057624993031,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 11
+      }
+    }
+  ],
+  "measurement_batches": [
+    {
+      "file": "runtime_preflight_initial.json",
+      "sha256": "ac8784c5c84bed7f0bf9f63d7aed4fb3728507bc44f357e26c45dc1440dd8bc3"
+    },
+    {
+      "file": "runtime_preflight_replacement.json",
+      "sha256": "c9073f052c450fc09c6b7d3d3137c789697026dcdb9d34a9d826e0eda0853794"
+    }
+  ],
+  "compiler_sha256": "9caf75d122fc621e2d75b1aaf3036b8d1e067a85dc948714a9a6be8e20f618d1",
+  "runtime_sha256": "0ffe4a85edec26806f4c875768fbb85c422364b2c13b7a57702833cc544a5024",
+  "mask_server_sha256": "1ea2f4dcf9021917c0baee23628b55ae3079f5693818ec3b1a1587eb7255f7b7",
+  "summary": {
+    "prepared": 60,
+    "exact_reference_reachable": 59,
+    "source_equivalent_string_identifier_reachable": 1,
+    "invalid_probes_blocked": 28,
+    "note": "Combined unchanged59 measurements plus one replacement; not a contiguous timing sweep. Conditional missing-field fixtures may fail because the test provider cannot answer required fields. This is reachability evidence, not a universal proof."
+  }
+}

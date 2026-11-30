@@ -1,0 +1,389 @@
+{
+  "id": "mdonigian-eval-452",
+  "upstream_id": "eval-452",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Observation text:\n\nAt the RT mews, the bird logged under callsign FALC-RT was evaluated today. Its wing span was measured at 1250 mm and mass at 720.5 g; the iris shows a clear amber color. Lineage is confirmed with sire TAG-12345 and dam TAG-67890, bred during spring 2024. The bird has entered a partial molt cycle this season and showed steady feather replacement across the shoulders. The veterinary file is recorded as VR-1A2B3C4D and contains vaccination and wing-check notes. Release training progressed very well through recall and lure work, culminating in an assessed release training score of 92.5. Caretakers noted good appetite and steady weight, and all identifiers follow standard tagging conventions.\n\nTask:\nExtract the information from the observation text above and produce a single JSON object that exactly conforms to the following JSON Schema. The output must include only the JSON object (no explanations, no additional keys, no surrounding text). Ensure types, formats, and constraints match the schema precisely.\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"additionalProperties\": false,\n  \"properties\": {\n    \"callsign_prefix\": {\n      \"type\": \"string\",\n      \"pattern\": \"^FALC-[A-Z]{2,3}$\"\n    },\n    \"properties\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"properties\": {\n        \"wing_span_mm\": {\n          \"type\": \"number\",\n          \"minimum\": 1\n        },\n        \"weight_g\": {\n          \"type\": \"number\",\n          \"minimum\": 1\n        },\n        \"eye_irid_color\": {\n          \"type\": \"string\",\n          \"pattern\": \"^[a-z]{3,20}$\"\n        }\n      },\n      \"required\": [\n        \"wing_span_mm\",\n        \"weight_g\"\n      ]\n    },\n    \"lineage\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"properties\": {\n        \"sire_tag\": {\n          \"type\": \"string\",\n          \"pattern\": \"^TAG-\\\\d{5}$\"\n        },\n        \"dam_tag\": {\n          \"type\": \"string\",\n          \"pattern\": \"^TAG-\\\\d{5}$\"\n        },\n        \"breeding_season\": {\n          \"type\": \"string\",\n          \"pattern\": \"^(spring|summer|autumn|winter)\\\\s\\\\d{4}$\"\n        }\n      },\n      \"required\": [\n        \"sire_tag\",\n        \"dam_tag\"\n      ]\n    },\n    \"molt_cycle\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"none\",\n        \"partial\",\n        \"complete\"\n      ]\n    },\n    \"veterinary_record_id\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ],\n      \"pattern\": \"^VR-[0-9A-Z]{8}$\"\n    },\n    \"release_training_score\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 100,\n      \"multipleOf\": 0.5\n    }\n  },\n  \"required\": [\n    \"callsign_prefix\",\n    \"properties\",\n    \"lineage\",\n    \"release_training_score\"\n  ]\n}\n\nRequired output rules:\n- Output a single JSON object that validates against the schema above.\n- Do not include any additional properties beyond those allowed by the schema.\n- Use null for veterinary_record_id only if no ID is present (otherwise provide the string).\n- Ensure eye_irid_color uses only lowercase letters (3–20 chars) if present.\n- Numeric values must be numbers (not strings) and respect minimums, maximums, and multipleOf constraints.\n\nProduce the JSON now."
+  },
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "callsign_prefix": {
+        "type": "string",
+        "pattern": "^FALC-[A-Z]{2,3}$"
+      },
+      "properties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "wing_span_mm": {
+            "type": "number",
+            "minimum": 1
+          },
+          "weight_g": {
+            "type": "number",
+            "minimum": 1
+          },
+          "eye_irid_color": {
+            "type": "string",
+            "pattern": "^[a-z]{3,20}$"
+          }
+        },
+        "required": [
+          "wing_span_mm",
+          "weight_g"
+        ]
+      },
+      "lineage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sire_tag": {
+            "type": "string",
+            "pattern": "^TAG-\\d{5}$"
+          },
+          "dam_tag": {
+            "type": "string",
+            "pattern": "^TAG-\\d{5}$"
+          },
+          "breeding_season": {
+            "type": "string",
+            "pattern": "^(spring|summer|autumn|winter)\\s\\d{4}$"
+          }
+        },
+        "required": [
+          "sire_tag",
+          "dam_tag"
+        ]
+      },
+      "molt_cycle": {
+        "type": "string",
+        "enum": [
+          "none",
+          "partial",
+          "complete"
+        ]
+      },
+      "veterinary_record_id": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "pattern": "^VR-[0-9A-Z]{8}$"
+      },
+      "release_training_score": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "multipleOf": 0.5
+      }
+    },
+    "required": [
+      "callsign_prefix",
+      "properties",
+      "lineage",
+      "release_training_score"
+    ]
+  },
+  "reference": {
+    "callsign_prefix": "FALC-RT",
+    "properties": {
+      "wing_span_mm": 1250.0,
+      "weight_g": 720.5,
+      "eye_irid_color": "amber"
+    },
+    "lineage": {
+      "sire_tag": "TAG-12345",
+      "dam_tag": "TAG-67890",
+      "breeding_season": "spring 2024"
+    },
+    "molt_cycle": "partial",
+    "veterinary_record_id": "VR-1A2B3C4D",
+    "release_training_score": 92.5
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "f2ee2f4505dac27cf7105d1a671f0c7cfcfc3274f7af48bd07d0e157c0f73169",
+  "input_sha256": "c06d20783a5c836a62578d9b3e5612637c78df3b78ae0cdcf0bf6536bc035459",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/callsign_prefix/type",
+      "instance_pointer": "/callsign_prefix"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/callsign_prefix/pattern",
+      "instance_pointer": "/callsign_prefix"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/properties/type",
+      "instance_pointer": "/properties"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/properties/required",
+      "instance_pointer": "/properties"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/properties/additionalProperties",
+      "instance_pointer": "/properties"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/properties/properties/wing_span_mm/type",
+      "instance_pointer": "/properties/wing_span_mm"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/properties/properties/wing_span_mm/minimum",
+      "instance_pointer": "/properties/wing_span_mm"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/properties/properties/weight_g/type",
+      "instance_pointer": "/properties/weight_g"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/properties/properties/weight_g/minimum",
+      "instance_pointer": "/properties/weight_g"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/properties/properties/eye_irid_color/type",
+      "instance_pointer": "/properties/eye_irid_color"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/properties/properties/eye_irid_color/pattern",
+      "instance_pointer": "/properties/eye_irid_color"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/lineage/type",
+      "instance_pointer": "/lineage"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/lineage/required",
+      "instance_pointer": "/lineage"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/lineage/additionalProperties",
+      "instance_pointer": "/lineage"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/lineage/properties/sire_tag/type",
+      "instance_pointer": "/lineage/sire_tag"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/lineage/properties/sire_tag/pattern",
+      "instance_pointer": "/lineage/sire_tag"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/lineage/properties/dam_tag/type",
+      "instance_pointer": "/lineage/dam_tag"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/lineage/properties/dam_tag/pattern",
+      "instance_pointer": "/lineage/dam_tag"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/lineage/properties/breeding_season/type",
+      "instance_pointer": "/lineage/breeding_season"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/lineage/properties/breeding_season/pattern",
+      "instance_pointer": "/lineage/breeding_season"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/molt_cycle/type",
+      "instance_pointer": "/molt_cycle"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/molt_cycle/enum",
+      "instance_pointer": "/molt_cycle"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/veterinary_record_id/type",
+      "instance_pointer": "/veterinary_record_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/veterinary_record_id/pattern",
+      "instance_pointer": "/veterinary_record_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/release_training_score/type",
+      "instance_pointer": "/release_training_score"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/release_training_score/minimum",
+      "instance_pointer": "/release_training_score"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/release_training_score/maximum",
+      "instance_pointer": "/release_training_score"
+    },
+    {
+      "feature": "multipleOf",
+      "schema_pointer": "/properties/release_training_score/multipleOf",
+      "instance_pointer": "/release_training_score"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "enum",
+    "maximum",
+    "minimum",
+    "multipleOf",
+    "pattern",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-452",
+    "schema_sha256": "f2ee2f4505dac27cf7105d1a671f0c7cfcfc3274f7af48bd07d0e157c0f73169",
+    "conversion_seconds": 0.0006807089957874268,
+    "status": "accepted",
+    "seconds": 0.0025636249920353293,
+    "diagnostics": "[21:50:24] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:1056: Warning: multipleOf is not supported for type:number; ignoring multipleOf\n"
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-452",
+    "schema_sha256": "f2ee2f4505dac27cf7105d1a671f0c7cfcfc3274f7af48bd07d0e157c0f73169",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"callsign_prefix\":\"FALC-RT\",\"properties\":{\"wing_span_mm\":1250.0,\"weight_g\":720.5,\"eye_irid_color\":\"amber\"},\"lineage\":{\"sire_tag\":\"TAG-12345\",\"dam_tag\":\"TAG-67890\",\"breeding_season\":\"spring 2024\"},\"molt_cycle\":\"partial\",\"veterinary_record_id\":\"VR-1A2B3C4D\",\"release_training_score\":92.5}",
+      "sha256": "1b56366e815dde4657cc8d93678c051591c998a19aec97b7ced2e5f60342870b"
+    },
+    "tested_mutations": 3,
+    "admitted_invalid": [
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/release_training_score/multipleOf",
+        "instance_pointer": "/release_training_score",
+        "instance": {
+          "callsign_prefix": "FALC-RT",
+          "properties": {
+            "wing_span_mm": 1250.0,
+            "weight_g": 720.5,
+            "eye_irid_color": "amber"
+          },
+          "lineage": {
+            "sire_tag": "TAG-12345",
+            "dam_tag": "TAG-67890",
+            "breeding_season": "spring 2024"
+          },
+          "molt_cycle": "partial",
+          "veterinary_record_id": "VR-1A2B3C4D",
+          "release_training_score": 92.75
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "release_training_score"
+            ],
+            "schema_path": [
+              "properties",
+              "release_training_score",
+              "multipleOf"
+            ],
+            "message": "92.75 is not an exact multiple of 0.5"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"callsign_prefix\":\"FALC-RT\",\"properties\":{\"wing_span_mm\":1250.0,\"weight_g\":720.5,\"eye_irid_color\":\"amber\"},\"lineage\":{\"sire_tag\":\"TAG-12345\",\"dam_tag\":\"TAG-67890\",\"breeding_season\":\"spring 2024\"},\"molt_cycle\":\"partial\",\"veterinary_record_id\":\"VR-1A2B3C4D\",\"release_training_score\":92.75}",
+          "sha256": "fb5b793b1ed2fab2afbd52dbb73d270f413a2f355a61f95abb8966db9bf46298"
+        }
+      },
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/release_training_score/multipleOf",
+        "instance_pointer": "/release_training_score",
+        "instance": {
+          "callsign_prefix": "FALC-RT",
+          "properties": {
+            "wing_span_mm": 1250.0,
+            "weight_g": 720.5,
+            "eye_irid_color": "amber"
+          },
+          "lineage": {
+            "sire_tag": "TAG-12345",
+            "dam_tag": "TAG-67890",
+            "breeding_season": "spring 2024"
+          },
+          "molt_cycle": "partial",
+          "veterinary_record_id": "VR-1A2B3C4D",
+          "release_training_score": 92.25
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "release_training_score"
+            ],
+            "schema_path": [
+              "properties",
+              "release_training_score",
+              "multipleOf"
+            ],
+            "message": "92.25 is not an exact multiple of 0.5"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"callsign_prefix\":\"FALC-RT\",\"properties\":{\"wing_span_mm\":1250.0,\"weight_g\":720.5,\"eye_irid_color\":\"amber\"},\"lineage\":{\"sire_tag\":\"TAG-12345\",\"dam_tag\":\"TAG-67890\",\"breeding_season\":\"spring 2024\"},\"molt_cycle\":\"partial\",\"veterinary_record_id\":\"VR-1A2B3C4D\",\"release_training_score\":92.25}",
+          "sha256": "ffaabdae64ed4480033830d8e96fcceb9abcf1948f6528d944773683bba14f1f"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "source_reviewed_specification_executable_adapter_pending"
+}

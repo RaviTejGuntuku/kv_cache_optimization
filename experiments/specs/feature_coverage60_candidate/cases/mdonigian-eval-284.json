@@ -1,0 +1,405 @@
+{
+  "id": "mdonigian-eval-284",
+  "upstream_id": "eval-284",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "During the recent niche survey on 2026-02-15 the inspector recorded inspection ID MSI-TRX-0247 for the tanker \"Valeria\". The vessel's IMO number is 9345678 and it is classed as a tanker. Hull and keel assessment indicated \"corroded\" plating with average hull thickness measured at 18.5 mm. The corrosion assessment estimated anode loss at 42.5% and located two penetration sites on the midship section. Ballast tank slam was observed and confirmed (yes). Because this is a tanker, the hazardous materials certificate was checked and the certificate ID is HZ-9KM4P. No other notable defects were recorded in this inspection.\n\nExtract the information above as a JSON object that exactly conforms to the following JSON schema. Include only the fields allowed by the schema and ensure all types, patterns, enums, and conditional requirements are satisfied. Output only the JSON object, with no additional explanation or text.\n\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"inspection_id\": {\n      \"type\": \"string\",\n      \"pattern\": \"^MSI-[A-Z]{3}-[0-9]{4}$\"\n    },\n    \"vessel_imo\": {\n      \"type\": \"string\",\n      \"pattern\": \"^[0-9]{7}$\"\n    },\n    \"vessel_type\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"cargo\",\n        \"sail\",\n        \"tanker\",\n        \"research\"\n      ]\n    },\n    \"hull_keel_condition\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"good\",\n        \"worn\",\n        \"corroded\",\n        \"fractured\"\n      ]\n    },\n    \"hull_thickness_mm\": {\n      \"type\": \"number\",\n      \"minimum\": 1\n    },\n    \"ballast_tank_slam\": {\n      \"type\": \"boolean\"\n    },\n    \"corrosion_report\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"anode_loss_pct\": {\n          \"type\": \"number\",\n          \"minimum\": 0,\n          \"maximum\": 100\n        },\n        \"penetration_sites\": {\n          \"type\": \"integer\",\n          \"minimum\": 0\n        }\n      },\n      \"required\": [\n        \"anode_loss_pct\"\n      ],\n      \"additionalProperties\": false\n    },\n    \"hazmat_certificate_id\": {\n      \"type\": \"string\",\n      \"pattern\": \"^HZ-[A-Z0-9]{5}$\"\n    }\n  },\n  \"required\": [\n    \"inspection_id\",\n    \"vessel_imo\",\n    \"vessel_type\",\n    \"hull_keel_condition\"\n  ],\n  \"additionalProperties\": false,\n  \"if\": {\n    \"properties\": {\n      \"vessel_type\": {\n        \"const\": \"tanker\"\n      }\n    },\n    \"required\": [\n      \"vessel_type\"\n    ]\n  },\n  \"then\": {\n    \"required\": [\n      \"hazmat_certificate_id\"\n    ],\n    \"properties\": {\n      \"hazmat_certificate_id\": {\n        \"minLength\": 1\n      }\n    }\n  },\n  \"anyOf\": [\n    {\n      \"if\": {\n        \"properties\": {\n          \"hull_keel_condition\": {\n            \"enum\": [\n              \"corroded\",\n              \"fractured\"\n            ]\n          }\n        },\n        \"required\": [\n          \"hull_keel_condition\"\n        ]\n      },\n      \"then\": {\n        \"required\": [\n          \"corrosion_report\"\n        ]\n      }\n    },\n    {\n      \"not\": {\n        \"properties\": {\n          \"hull_keel_condition\": {\n            \"const\": \"corroded\"\n          }\n        },\n        \"required\": [\n          \"hull_keel_condition\"\n        ]\n      }\n    }\n  ]\n}\n"
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "inspection_id": {
+        "type": "string",
+        "pattern": "^MSI-[A-Z]{3}-[0-9]{4}$"
+      },
+      "vessel_imo": {
+        "type": "string",
+        "pattern": "^[0-9]{7}$"
+      },
+      "vessel_type": {
+        "type": "string",
+        "enum": [
+          "cargo",
+          "sail",
+          "tanker",
+          "research"
+        ]
+      },
+      "hull_keel_condition": {
+        "type": "string",
+        "enum": [
+          "good",
+          "worn",
+          "corroded",
+          "fractured"
+        ]
+      },
+      "hull_thickness_mm": {
+        "type": "number",
+        "minimum": 1
+      },
+      "ballast_tank_slam": {
+        "type": "boolean"
+      },
+      "corrosion_report": {
+        "type": "object",
+        "properties": {
+          "anode_loss_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "penetration_sites": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "anode_loss_pct"
+        ],
+        "additionalProperties": false
+      },
+      "hazmat_certificate_id": {
+        "type": "string",
+        "pattern": "^HZ-[A-Z0-9]{5}$"
+      }
+    },
+    "required": [
+      "inspection_id",
+      "vessel_imo",
+      "vessel_type",
+      "hull_keel_condition"
+    ],
+    "additionalProperties": false,
+    "if": {
+      "properties": {
+        "vessel_type": {
+          "const": "tanker"
+        }
+      },
+      "required": [
+        "vessel_type"
+      ]
+    },
+    "then": {
+      "required": [
+        "hazmat_certificate_id"
+      ],
+      "properties": {
+        "hazmat_certificate_id": {
+          "minLength": 1
+        }
+      }
+    },
+    "anyOf": [
+      {
+        "if": {
+          "properties": {
+            "hull_keel_condition": {
+              "enum": [
+                "corroded",
+                "fractured"
+              ]
+            }
+          },
+          "required": [
+            "hull_keel_condition"
+          ]
+        },
+        "then": {
+          "required": [
+            "corrosion_report"
+          ]
+        }
+      },
+      {
+        "not": {
+          "properties": {
+            "hull_keel_condition": {
+              "const": "corroded"
+            }
+          },
+          "required": [
+            "hull_keel_condition"
+          ]
+        }
+      }
+    ]
+  },
+  "reference": {
+    "inspection_id": "MSI-TRX-0247",
+    "vessel_imo": "9345678",
+    "vessel_type": "tanker",
+    "hull_keel_condition": "corroded",
+    "hull_thickness_mm": 18.5,
+    "ballast_tank_slam": true,
+    "corrosion_report": {
+      "anode_loss_pct": 42.5,
+      "penetration_sites": 2
+    },
+    "hazmat_certificate_id": "HZ-9KM4P"
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "df4bd292f397c8375e8d6c11eb51b0aea585bc74f1c81a78c22a17632b358cfe",
+  "input_sha256": "5cb1048fab59222ff51f67127c0cfceedf219984ae7541315e3a00000be1bd65",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/inspection_id/type",
+      "instance_pointer": "/inspection_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/inspection_id/pattern",
+      "instance_pointer": "/inspection_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/vessel_imo/type",
+      "instance_pointer": "/vessel_imo"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/vessel_imo/pattern",
+      "instance_pointer": "/vessel_imo"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/vessel_type/type",
+      "instance_pointer": "/vessel_type"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/vessel_type/enum",
+      "instance_pointer": "/vessel_type"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/hull_keel_condition/type",
+      "instance_pointer": "/hull_keel_condition"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/hull_keel_condition/enum",
+      "instance_pointer": "/hull_keel_condition"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/hull_thickness_mm/type",
+      "instance_pointer": "/hull_thickness_mm"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/hull_thickness_mm/minimum",
+      "instance_pointer": "/hull_thickness_mm"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/ballast_tank_slam/type",
+      "instance_pointer": "/ballast_tank_slam"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/corrosion_report/type",
+      "instance_pointer": "/corrosion_report"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/corrosion_report/required",
+      "instance_pointer": "/corrosion_report"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/corrosion_report/additionalProperties",
+      "instance_pointer": "/corrosion_report"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/corrosion_report/properties/anode_loss_pct/type",
+      "instance_pointer": "/corrosion_report/anode_loss_pct"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/corrosion_report/properties/anode_loss_pct/minimum",
+      "instance_pointer": "/corrosion_report/anode_loss_pct"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/corrosion_report/properties/anode_loss_pct/maximum",
+      "instance_pointer": "/corrosion_report/anode_loss_pct"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/corrosion_report/properties/penetration_sites/type",
+      "instance_pointer": "/corrosion_report/penetration_sites"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/corrosion_report/properties/penetration_sites/minimum",
+      "instance_pointer": "/corrosion_report/penetration_sites"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/hazmat_certificate_id/type",
+      "instance_pointer": "/hazmat_certificate_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/hazmat_certificate_id/pattern",
+      "instance_pointer": "/hazmat_certificate_id"
+    },
+    {
+      "feature": "conditional_then",
+      "schema_pointer": "/if",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/then/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/then/properties/hazmat_certificate_id/minLength",
+      "instance_pointer": "/hazmat_certificate_id"
+    },
+    {
+      "feature": "anyOf",
+      "schema_pointer": "/anyOf",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "conditional_then",
+      "schema_pointer": "/anyOf/0/if",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/anyOf/0/then/required",
+      "instance_pointer": ""
+    }
+  ],
+  "active_feature_tags": [
+    "anyOf",
+    "closed_object",
+    "conditional_then",
+    "enum",
+    "maximum",
+    "minLength",
+    "minimum",
+    "pattern",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-284",
+    "schema_sha256": "df4bd292f397c8375e8d6c11eb51b0aea585bc74f1c81a78c22a17632b358cfe",
+    "conversion_seconds": 0.00020979200780857354,
+    "status": "accepted",
+    "seconds": 0.0006934999983059242,
+    "diagnostics": ""
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-284",
+    "schema_sha256": "df4bd292f397c8375e8d6c11eb51b0aea585bc74f1c81a78c22a17632b358cfe",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"inspection_id\":\"MSI-TRX-0247\",\"vessel_imo\":\"9345678\",\"vessel_type\":\"tanker\",\"hull_keel_condition\":\"corroded\",\"hull_thickness_mm\":18.5,\"ballast_tank_slam\":true,\"corrosion_report\":{\"anode_loss_pct\":42.5,\"penetration_sites\":2},\"hazmat_certificate_id\":\"HZ-9KM4P\"}",
+      "sha256": "6b4965a654372f673d79fc99fd03e9442bf642b8f391a9b40cb5d1d104b8f0c0"
+    },
+    "tested_mutations": 2,
+    "admitted_invalid": [
+      {
+        "feature": "conditional_then",
+        "mutation": "remove_conditionally_required_hazmat_certificate_id",
+        "schema_pointer": "/if",
+        "instance_pointer": "",
+        "instance": {
+          "inspection_id": "MSI-TRX-0247",
+          "vessel_imo": "9345678",
+          "vessel_type": "tanker",
+          "hull_keel_condition": "corroded",
+          "hull_thickness_mm": 18.5,
+          "ballast_tank_slam": true,
+          "corrosion_report": {
+            "anode_loss_pct": 42.5,
+            "penetration_sites": 2
+          }
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "required",
+            "path": [],
+            "schema_path": [
+              "then",
+              "required"
+            ],
+            "message": "'hazmat_certificate_id' is a required property"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"inspection_id\":\"MSI-TRX-0247\",\"vessel_imo\":\"9345678\",\"vessel_type\":\"tanker\",\"hull_keel_condition\":\"corroded\",\"hull_thickness_mm\":18.5,\"ballast_tank_slam\":true,\"corrosion_report\":{\"anode_loss_pct\":42.5,\"penetration_sites\":2}}",
+          "sha256": "fe4a39ddbd976102686e84a503882049648063143f3f1150d57b20cc3c2ae24d"
+        }
+      },
+      {
+        "feature": "conditional_then",
+        "mutation": "remove_conditionally_required_corrosion_report",
+        "schema_pointer": "/anyOf/0/if",
+        "instance_pointer": "",
+        "instance": {
+          "inspection_id": "MSI-TRX-0247",
+          "vessel_imo": "9345678",
+          "vessel_type": "tanker",
+          "hull_keel_condition": "corroded",
+          "hull_thickness_mm": 18.5,
+          "ballast_tank_slam": true,
+          "hazmat_certificate_id": "HZ-9KM4P"
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "anyOf",
+            "path": [],
+            "schema_path": [
+              "anyOf"
+            ],
+            "message": "{'inspection_id': 'MSI-TRX-0247', 'vessel_imo': '9345678', 'vessel_type': 'tanker', 'hull_keel_condition': 'corroded', 'hull_thickness_mm': 18.5, 'ballast_tank_slam': True, 'hazmat_certificate_id': 'HZ-9KM4P'} is not valid under any of the given schemas"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"inspection_id\":\"MSI-TRX-0247\",\"vessel_imo\":\"9345678\",\"vessel_type\":\"tanker\",\"hull_keel_condition\":\"corroded\",\"hull_thickness_mm\":18.5,\"ballast_tank_slam\":true,\"hazmat_certificate_id\":\"HZ-9KM4P\"}",
+          "sha256": "2c920dc072bb5f20ffb464196e533aade88908fac1a86e4e30559724765d80e2"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "existing_original60_rubric_reusable_after_identity_check"
+}

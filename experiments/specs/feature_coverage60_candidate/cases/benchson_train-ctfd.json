@@ -1,0 +1,1528 @@
+{
+  "id": "benchson_train-ctfd",
+  "upstream_id": "ctfd",
+  "suite": "benchson_train",
+  "input": {
+    "kind": "create_by_description",
+    "prompt_or_description": "The CyberHeist CTF 2026 will be presented under the name “CyberHeist CTF 2026” with the description “An exciting capture the flag event focusing on web and binary exploitation.” The default language for participants is English (en). The contest is administered by Alice Admin (alice@example.com) whose password is set to **SuperSecret123!**, and it will run in team mode, allowing up to 200 teams of five members each, with a maximum of 1,000 registered users. Email addresses must belong to either example.com or school.edu, and all registrations will require email verification. Teams can be created by players, may be disbanded only when inactive, and users are not allowed to change their display names. To curb brute‑force attempts, the platform limits invalid submissions to ten per minute per user or team.\n\nThe visual theme uses the assets located at assets/logo.png for the logo, assets/icon.png for the small icon, and the theme is identified as “cyber” with the primary color #1a73e8. Header, footer and additional theme settings are loaded from assets/header.html, assets/footer.html and assets/theme.json respectively. The site’s robots.txt is defined as:\n\n```\nUser-agent: *\nDisallow: /admin/\n```\n\nTwo additional pages are published: a markdown Welcome page at route /welcome with the content “# Welcome to CyberHeist CTF!\\nGet ready to hack.” and an HTML Rules page at route /rules containing “<h2>Rules</h2><p>All participants must follow the code of conduct.</p>”. Both pages are live, visible to all users and do not require authentication.\n\nIntegration with MajorLeagueCyber is configured using client ID mlc-client-12345 and client secret mlc-secret-abcde. Visibility settings are fully public for challenges, accounts, the scoreboard and registration, and the event is not paused. HTML sanitization is enabled and the registration code required to join the CTF is CTF2026CODE. Email communications are sent from noreply@cyberheist.ctf via the SMTP server smtp.mailtrap.io on port 2525 using the credentials user123 / pass123, with TLS/SSL enabled (no STARTTLS). The registration email bears the subject “Welcome to CyberHeist CTF!” and body “Thank you for registering. Your account is now active.”; the confirmation email has subject “Confirm your email” and body “Please click the link to confirm your email address.”; the new‑account email reads “New account created” / “Your account has been created successfully.”; password‑reset emails use the subjects “Password Reset Request” and “Password Reset Successful” with bodies “Click the link to reset your password.” and “Your password has been reset.” respectively. The competition starts at 2026-07-01T09:00:00Z, ends at 2026-07-07T17:00:00Z, freezes at 2026-07-07T15:00:00Z, and participants are allowed to view challenges after the end. Social sharing of solved challenges is enabled. Legal documents are linked at https://cyberheist.ctf/tos (content assets/tos.md) for the Terms of Service and https://cyberheist.ctf/privacy (content assets/privacy.md) for the Privacy Policy."
+  },
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://json.schemastore.org/ctfd.json",
+    "$ref": "#/$defs/Config",
+    "$defs": {
+      "Accounts": {
+        "properties": {
+          "domain_whitelist": {
+            "type": "string",
+            "description": "The domain whitelist (a list separated by colons) to allow users to have email addresses from."
+          },
+          "verify_emails": {
+            "type": "boolean",
+            "description": "Whether to verify emails once a user register or not."
+          },
+          "team_creation": {
+            "type": "boolean",
+            "description": "Whether to allow team creation by players or not."
+          },
+          "team_size": {
+            "type": "integer",
+            "description": "Maximum size (number of players) in a team."
+          },
+          "num_teams": {
+            "type": "integer",
+            "description": "The total number of teams allowed."
+          },
+          "num_users": {
+            "type": "integer",
+            "description": "The total number of users allowed."
+          },
+          "team_disbanding": {
+            "type": "string",
+            "description": "Whether to allow teams to be disbanded or not. Could be inactive_only or disabled."
+          },
+          "incorrect_submissions_per_minutes": {
+            "type": "integer",
+            "description": "Maximum number of invalid submissions per minute (per user/team). We suggest you use it as part of an anti-brute-force strategy (rate limiting)."
+          },
+          "name_changes": {
+            "type": "boolean",
+            "description": "Whether a user can change its name or not."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "description": "Accounts parameters, like rate limiting or default permissions."
+      },
+      "Admin": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The administrator name. Immutable, or need the administrator to change the CTFd data AND the configuration file."
+          },
+          "email": {
+            "type": "string",
+            "description": "The administrator email address. Immutable, or need the administrator to change the CTFd data AND the configuration file."
+          },
+          "password": {
+            "$ref": "#/$defs/FromEnv",
+            "description": "The administrator password, recommended to use the varenvs. Immutable, or need the administrator to change the CTFd data AND the configuration file."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "email",
+          "password"
+        ],
+        "description": "Admin accesses."
+      },
+      "Appearance": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The name of your CTF, displayed as is."
+          },
+          "description": {
+            "type": "string",
+            "description": "The description of your CTF, displayed as is."
+          },
+          "default_locale": {
+            "type": "string",
+            "description": "The default language for the users."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "description"
+        ],
+        "description": "Appearance of the CTFd."
+      },
+      "Config": {
+        "properties": {
+          "appearance": {
+            "$ref": "#/$defs/Appearance"
+          },
+          "theme": {
+            "$ref": "#/$defs/Theme"
+          },
+          "accounts": {
+            "$ref": "#/$defs/Accounts"
+          },
+          "pages": {
+            "$ref": "#/$defs/Pages"
+          },
+          "major_league_cyber": {
+            "$ref": "#/$defs/MajorLeagueCyber"
+          },
+          "settings": {
+            "$ref": "#/$defs/Settings"
+          },
+          "security": {
+            "$ref": "#/$defs/Security"
+          },
+          "email": {
+            "$ref": "#/$defs/Email"
+          },
+          "time": {
+            "$ref": "#/$defs/Time"
+          },
+          "social": {
+            "$ref": "#/$defs/Social"
+          },
+          "legal": {
+            "$ref": "#/$defs/Legal"
+          },
+          "admin": {
+            "$ref": "#/$defs/Admin"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "users",
+              "teams"
+            ],
+            "description": "The mode of your CTFd, either users or teams.",
+            "default": "users"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "appearance",
+          "admin"
+        ]
+      },
+      "Email": {
+        "properties": {
+          "registration": {
+            "$ref": "#/$defs/EmailContent",
+            "description": "The registration email."
+          },
+          "confirmation": {
+            "$ref": "#/$defs/EmailContent",
+            "description": "The confirmation email."
+          },
+          "new_account": {
+            "$ref": "#/$defs/EmailContent",
+            "description": "The new account email."
+          },
+          "password_reset": {
+            "$ref": "#/$defs/EmailContent",
+            "description": "The password reset email."
+          },
+          "password_reset_confirmation": {
+            "$ref": "#/$defs/EmailContent",
+            "description": "The password reset confirmation email."
+          },
+          "from": {
+            "type": "string",
+            "description": "The 'From:' to sent to mail with."
+          },
+          "server": {
+            "type": "string",
+            "description": "The mail server to use."
+          },
+          "port": {
+            "type": "string",
+            "description": "The mail server port to reach."
+          },
+          "username": {
+            "type": "string",
+            "description": "The username to log in to the mail server."
+          },
+          "password": {
+            "type": "string",
+            "description": "The password to log in to the mail server."
+          },
+          "tls_ssl": {
+            "type": "boolean",
+            "description": "Whether to turn on TLS/SSL or not."
+          },
+          "starttls": {
+            "type": "boolean",
+            "description": "Whether to turn on STARTTLS or not."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "description": "Email rules and server credentials."
+      },
+      "EmailContent": {
+        "properties": {
+          "subject": {
+            "type": "string",
+            "description": "Subject of the email."
+          },
+          "body": {
+            "type": "string",
+            "description": "Body (or content) or the email."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object"
+      },
+      "ExternalReference": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "The URL to access the content."
+          },
+          "content": {
+            "$ref": "#/$defs/File",
+            "description": "The content of the reference."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object"
+      },
+      "File": {
+        "oneOf": [
+          {
+            "properties": {
+              "from_file": {
+                "type": "string",
+                "description": "The file to import content from."
+              }
+            },
+            "type": "object"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "FromEnv": {
+        "oneOf": [
+          {
+            "properties": {
+              "from_env": {
+                "type": "string",
+                "description": "The environment variable to look at."
+              }
+            },
+            "type": "object"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "Legal": {
+        "properties": {
+          "tos": {
+            "$ref": "#/$defs/ExternalReference",
+            "description": "The Terms of Services."
+          },
+          "privacy_policy": {
+            "$ref": "#/$defs/ExternalReference",
+            "description": "The Privacy Policy."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "description": "Legal contents for players."
+      },
+      "MajorLeagueCyber": {
+        "properties": {
+          "client_id": {
+            "type": "string",
+            "description": "The MajorLeagueCyber OAuth ClientID."
+          },
+          "client_secret": {
+            "type": "string",
+            "description": "The MajorLeagueCyber OAuth Client Secret."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "description": "MajorLeagueCyber credentials to register the CTF."
+      },
+      "Page": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Title of the page."
+          },
+          "route": {
+            "type": "string",
+            "description": "Route to serve."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "markdown",
+              "html"
+            ],
+            "description": "Format to consume the content.",
+            "default": "markdown"
+          },
+          "content": {
+            "$ref": "#/$defs/File",
+            "description": "The page content. If you need to use images, please use an external CDN to make sure the content is replicable."
+          },
+          "draft": {
+            "type": "boolean",
+            "description": "Set the page as a draft.",
+            "default": false
+          },
+          "hidden": {
+            "type": "boolean",
+            "description": "Hide or show the page to users.",
+            "default": false
+          },
+          "auth_required": {
+            "type": "boolean",
+            "description": "Configure whether the page require authentication or not.",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "route",
+          "content"
+        ],
+        "description": "Page to configure and display on the CTFd."
+      },
+      "Pages": {
+        "properties": {
+          "robots_txt": {
+            "$ref": "#/$defs/File",
+            "description": "Define the /robots.txt file content, for web crawlers indexing."
+          },
+          "additional": {
+            "items": {
+              "$ref": "#/$defs/Page"
+            },
+            "type": "array"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "description": "Pages global configuration."
+      },
+      "Security": {
+        "properties": {
+          "html_sanitization": {
+            "type": "boolean",
+            "description": "Whether to turn on HTML sanitization or not."
+          },
+          "registration_code": {
+            "type": "string",
+            "description": "The registration code (secret) to join the CTF."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "description": "Security of contents and accesses."
+      },
+      "Settings": {
+        "properties": {
+          "challenge_visibility": {
+            "type": "string",
+            "enum": [
+              "public",
+              "private",
+              "admins"
+            ],
+            "description": "The visibility for the challenges. Please refer to CTFd documentation (https://docs.ctfd.io/docs/settings/visibility-settings/).",
+            "default": "private"
+          },
+          "account_visibility": {
+            "type": "string",
+            "enum": [
+              "public",
+              "private",
+              "admins"
+            ],
+            "description": "The visibility for the accounts. Please refer to CTFd documentation (https://docs.ctfd.io/docs/settings/visibility-settings/).",
+            "default": "public"
+          },
+          "score_visibility": {
+            "type": "string",
+            "enum": [
+              "public",
+              "private",
+              "admins"
+            ],
+            "description": "The visibility for the scoreboard. Please refer to CTFd documentation (https://docs.ctfd.io/docs/settings/visibility-settings/).",
+            "default": "public"
+          },
+          "registration_visibility": {
+            "type": "string",
+            "enum": [
+              "public",
+              "private",
+              "admins"
+            ],
+            "description": "The visibility for the registration. Please refer to CTFd documentation (https://docs.ctfd.io/docs/settings/visibility-settings/).",
+            "default": "public"
+          },
+          "paused": {
+            "type": "boolean",
+            "description": "Whether the CTFd is paused or not."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "description": "Settings for resources visibility."
+      },
+      "Social": {
+        "properties": {
+          "shares": {
+            "type": "boolean",
+            "description": "Whether to enable users share they solved a challenge or not."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "description": "Social network configuration."
+      },
+      "Theme": {
+        "properties": {
+          "logo": {
+            "$ref": "#/$defs/File",
+            "description": "The frontend logo."
+          },
+          "small_icon": {
+            "$ref": "#/$defs/File",
+            "description": "The frontend small icon."
+          },
+          "name": {
+            "type": "string",
+            "description": "The frontend theme name.",
+            "default": "core-beta"
+          },
+          "color": {
+            "type": "string",
+            "description": "The frontend theme color."
+          },
+          "header": {
+            "$ref": "#/$defs/File",
+            "description": "The frontend header."
+          },
+          "footer": {
+            "$ref": "#/$defs/File",
+            "description": "The frontend footer."
+          },
+          "settings": {
+            "$ref": "#/$defs/File",
+            "description": "The frontend settings (JSON)."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "description": "Theme displayed to end-users."
+      },
+      "Time": {
+        "properties": {
+          "start": {
+            "type": "string",
+            "description": "The start timestamp at which the CTFd will open."
+          },
+          "end": {
+            "type": "string",
+            "description": "The end timestamp at which the CTFd will close."
+          },
+          "freeze": {
+            "type": "string",
+            "description": "The freeze timestamp at which the CTFd will remain open but won't accept any further submissions."
+          },
+          "view_after": {
+            "type": "boolean",
+            "description": "Whether allows users to view challenges after end or not."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "description": "Time settings of the CTF."
+      }
+    }
+  },
+  "reference": {
+    "appearance": {
+      "name": "CyberHeist CTF 2026",
+      "description": "An exciting capture the flag event focusing on web and binary exploitation.",
+      "default_locale": "en"
+    },
+    "admin": {
+      "name": "Alice Admin",
+      "email": "alice@example.com",
+      "password": "SuperSecret123!"
+    },
+    "accounts": {
+      "domain_whitelist": "example.com:school.edu",
+      "verify_emails": true,
+      "team_creation": true,
+      "team_size": 5,
+      "num_teams": 200,
+      "num_users": 1000,
+      "team_disbanding": "inactive_only",
+      "incorrect_submissions_per_minutes": 10,
+      "name_changes": false
+    },
+    "theme": {
+      "logo": "assets/logo.png",
+      "small_icon": "assets/icon.png",
+      "name": "cyber",
+      "color": "#1a73e8",
+      "header": "assets/header.html",
+      "footer": "assets/footer.html",
+      "settings": "assets/theme.json"
+    },
+    "pages": {
+      "robots_txt": "User-agent: *\nDisallow: /admin/",
+      "additional": [
+        {
+          "title": "Welcome",
+          "route": "/welcome",
+          "format": "markdown",
+          "content": "# Welcome to CyberHeist CTF!\nGet ready to hack.\n",
+          "draft": false,
+          "hidden": false,
+          "auth_required": false
+        },
+        {
+          "title": "Rules",
+          "route": "/rules",
+          "format": "html",
+          "content": "<h2>Rules</h2><p>All participants must follow the code of conduct.</p>",
+          "draft": false,
+          "hidden": false,
+          "auth_required": false
+        }
+      ]
+    },
+    "major_league_cyber": {
+      "client_id": "mlc-client-12345",
+      "client_secret": "mlc-secret-abcde"
+    },
+    "settings": {
+      "challenge_visibility": "public",
+      "account_visibility": "public",
+      "score_visibility": "public",
+      "registration_visibility": "public",
+      "paused": false
+    },
+    "security": {
+      "html_sanitization": true,
+      "registration_code": "CTF2026CODE"
+    },
+    "email": {
+      "from": "noreply@cyberheist.ctf",
+      "server": "smtp.mailtrap.io",
+      "port": "2525",
+      "username": "user123",
+      "password": "pass123",
+      "tls_ssl": true,
+      "starttls": false,
+      "registration": {
+        "subject": "Welcome to CyberHeist CTF!",
+        "body": "Thank you for registering. Your account is now active."
+      },
+      "confirmation": {
+        "subject": "Confirm your email",
+        "body": "Please click the link to confirm your email address."
+      },
+      "new_account": {
+        "subject": "New account created",
+        "body": "Your account has been created successfully."
+      },
+      "password_reset": {
+        "subject": "Password Reset Request",
+        "body": "Click the link to reset your password."
+      },
+      "password_reset_confirmation": {
+        "subject": "Password Reset Successful",
+        "body": "Your password has been reset."
+      }
+    },
+    "time": {
+      "start": "2026-07-01T09:00:00Z",
+      "end": "2026-07-07T17:00:00Z",
+      "freeze": "2026-07-07T15:00:00Z",
+      "view_after": true
+    },
+    "social": {
+      "shares": true
+    },
+    "legal": {
+      "tos": {
+        "url": "https://cyberheist.ctf/tos",
+        "content": "assets/tos.md"
+      },
+      "privacy_policy": {
+        "url": "https://cyberheist.ctf/privacy",
+        "content": "assets/privacy.md"
+      }
+    },
+    "mode": "teams"
+  },
+  "provenance": {
+    "dataset": "aviv1ron1/Benchson",
+    "revision": "7962b0947f7d96eb3a0e6b9b928d939c7f3061a6",
+    "file": "create/train.jsonl",
+    "url": "https://huggingface.co/datasets/aviv1ron1/Benchson/resolve/7962b0947f7d96eb3a0e6b9b928d939c7f3061a6/create/train.jsonl",
+    "file_sha256": "cc917a98100d5b999ab78af53120707d080726778dd316ac2d24a2cad60e8759",
+    "license": "MIT"
+  },
+  "schema_sha256": "3d29da3df8f49b5c6f02527d04ae036fd8c74b2e7d432a4d1ce8909953bb0b49",
+  "input_sha256": "4d2747b54266a146ce70cc5ce3cf888b8cc21698f5d4fd47256c2152ba4b29f1",
+  "contrast": "shared_coverage_control",
+  "active_constraints": [
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$ref",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Config/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/$defs/Config/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/$defs/Config/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Config/properties/appearance/$ref",
+      "instance_pointer": "/appearance"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Appearance/type",
+      "instance_pointer": "/appearance"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/$defs/Appearance/required",
+      "instance_pointer": "/appearance"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/$defs/Appearance/additionalProperties",
+      "instance_pointer": "/appearance"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Appearance/properties/name/type",
+      "instance_pointer": "/appearance/name"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Appearance/properties/description/type",
+      "instance_pointer": "/appearance/description"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Appearance/properties/default_locale/type",
+      "instance_pointer": "/appearance/default_locale"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Config/properties/admin/$ref",
+      "instance_pointer": "/admin"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Admin/type",
+      "instance_pointer": "/admin"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/$defs/Admin/required",
+      "instance_pointer": "/admin"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/$defs/Admin/additionalProperties",
+      "instance_pointer": "/admin"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Admin/properties/name/type",
+      "instance_pointer": "/admin/name"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Admin/properties/email/type",
+      "instance_pointer": "/admin/email"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Admin/properties/password/$ref",
+      "instance_pointer": "/admin/password"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/$defs/FromEnv/oneOf",
+      "instance_pointer": "/admin/password"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/FromEnv/oneOf/1/type",
+      "instance_pointer": "/admin/password"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Config/properties/accounts/$ref",
+      "instance_pointer": "/accounts"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Accounts/type",
+      "instance_pointer": "/accounts"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/$defs/Accounts/additionalProperties",
+      "instance_pointer": "/accounts"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Accounts/properties/domain_whitelist/type",
+      "instance_pointer": "/accounts/domain_whitelist"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Accounts/properties/verify_emails/type",
+      "instance_pointer": "/accounts/verify_emails"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Accounts/properties/team_creation/type",
+      "instance_pointer": "/accounts/team_creation"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Accounts/properties/team_size/type",
+      "instance_pointer": "/accounts/team_size"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Accounts/properties/num_teams/type",
+      "instance_pointer": "/accounts/num_teams"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Accounts/properties/num_users/type",
+      "instance_pointer": "/accounts/num_users"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Accounts/properties/team_disbanding/type",
+      "instance_pointer": "/accounts/team_disbanding"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Accounts/properties/incorrect_submissions_per_minutes/type",
+      "instance_pointer": "/accounts/incorrect_submissions_per_minutes"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Accounts/properties/name_changes/type",
+      "instance_pointer": "/accounts/name_changes"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Config/properties/theme/$ref",
+      "instance_pointer": "/theme"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Theme/type",
+      "instance_pointer": "/theme"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/$defs/Theme/additionalProperties",
+      "instance_pointer": "/theme"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Theme/properties/logo/$ref",
+      "instance_pointer": "/theme/logo"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/$defs/File/oneOf",
+      "instance_pointer": "/theme/logo"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/File/oneOf/1/type",
+      "instance_pointer": "/theme/logo"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Theme/properties/small_icon/$ref",
+      "instance_pointer": "/theme/small_icon"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/$defs/File/oneOf",
+      "instance_pointer": "/theme/small_icon"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/File/oneOf/1/type",
+      "instance_pointer": "/theme/small_icon"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Theme/properties/name/type",
+      "instance_pointer": "/theme/name"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Theme/properties/color/type",
+      "instance_pointer": "/theme/color"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Theme/properties/header/$ref",
+      "instance_pointer": "/theme/header"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/$defs/File/oneOf",
+      "instance_pointer": "/theme/header"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/File/oneOf/1/type",
+      "instance_pointer": "/theme/header"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Theme/properties/footer/$ref",
+      "instance_pointer": "/theme/footer"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/$defs/File/oneOf",
+      "instance_pointer": "/theme/footer"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/File/oneOf/1/type",
+      "instance_pointer": "/theme/footer"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Theme/properties/settings/$ref",
+      "instance_pointer": "/theme/settings"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/$defs/File/oneOf",
+      "instance_pointer": "/theme/settings"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/File/oneOf/1/type",
+      "instance_pointer": "/theme/settings"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Config/properties/pages/$ref",
+      "instance_pointer": "/pages"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Pages/type",
+      "instance_pointer": "/pages"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/$defs/Pages/additionalProperties",
+      "instance_pointer": "/pages"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Pages/properties/robots_txt/$ref",
+      "instance_pointer": "/pages/robots_txt"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/$defs/File/oneOf",
+      "instance_pointer": "/pages/robots_txt"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/File/oneOf/1/type",
+      "instance_pointer": "/pages/robots_txt"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Pages/properties/additional/type",
+      "instance_pointer": "/pages/additional"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Pages/properties/additional/items/$ref",
+      "instance_pointer": "/pages/additional/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Page/type",
+      "instance_pointer": "/pages/additional/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/$defs/Page/required",
+      "instance_pointer": "/pages/additional/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/$defs/Page/additionalProperties",
+      "instance_pointer": "/pages/additional/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Page/properties/title/type",
+      "instance_pointer": "/pages/additional/0/title"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Page/properties/route/type",
+      "instance_pointer": "/pages/additional/0/route"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Page/properties/format/type",
+      "instance_pointer": "/pages/additional/0/format"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/$defs/Page/properties/format/enum",
+      "instance_pointer": "/pages/additional/0/format"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Page/properties/content/$ref",
+      "instance_pointer": "/pages/additional/0/content"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/$defs/File/oneOf",
+      "instance_pointer": "/pages/additional/0/content"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/File/oneOf/1/type",
+      "instance_pointer": "/pages/additional/0/content"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Page/properties/draft/type",
+      "instance_pointer": "/pages/additional/0/draft"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Page/properties/hidden/type",
+      "instance_pointer": "/pages/additional/0/hidden"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Page/properties/auth_required/type",
+      "instance_pointer": "/pages/additional/0/auth_required"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Pages/properties/additional/items/$ref",
+      "instance_pointer": "/pages/additional/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Page/type",
+      "instance_pointer": "/pages/additional/1"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/$defs/Page/required",
+      "instance_pointer": "/pages/additional/1"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/$defs/Page/additionalProperties",
+      "instance_pointer": "/pages/additional/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Page/properties/title/type",
+      "instance_pointer": "/pages/additional/1/title"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Page/properties/route/type",
+      "instance_pointer": "/pages/additional/1/route"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Page/properties/format/type",
+      "instance_pointer": "/pages/additional/1/format"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/$defs/Page/properties/format/enum",
+      "instance_pointer": "/pages/additional/1/format"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Page/properties/content/$ref",
+      "instance_pointer": "/pages/additional/1/content"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/$defs/File/oneOf",
+      "instance_pointer": "/pages/additional/1/content"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/File/oneOf/1/type",
+      "instance_pointer": "/pages/additional/1/content"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Page/properties/draft/type",
+      "instance_pointer": "/pages/additional/1/draft"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Page/properties/hidden/type",
+      "instance_pointer": "/pages/additional/1/hidden"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Page/properties/auth_required/type",
+      "instance_pointer": "/pages/additional/1/auth_required"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Config/properties/major_league_cyber/$ref",
+      "instance_pointer": "/major_league_cyber"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/MajorLeagueCyber/type",
+      "instance_pointer": "/major_league_cyber"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/$defs/MajorLeagueCyber/additionalProperties",
+      "instance_pointer": "/major_league_cyber"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/MajorLeagueCyber/properties/client_id/type",
+      "instance_pointer": "/major_league_cyber/client_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/MajorLeagueCyber/properties/client_secret/type",
+      "instance_pointer": "/major_league_cyber/client_secret"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Config/properties/settings/$ref",
+      "instance_pointer": "/settings"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Settings/type",
+      "instance_pointer": "/settings"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/$defs/Settings/additionalProperties",
+      "instance_pointer": "/settings"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Settings/properties/challenge_visibility/type",
+      "instance_pointer": "/settings/challenge_visibility"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/$defs/Settings/properties/challenge_visibility/enum",
+      "instance_pointer": "/settings/challenge_visibility"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Settings/properties/account_visibility/type",
+      "instance_pointer": "/settings/account_visibility"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/$defs/Settings/properties/account_visibility/enum",
+      "instance_pointer": "/settings/account_visibility"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Settings/properties/score_visibility/type",
+      "instance_pointer": "/settings/score_visibility"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/$defs/Settings/properties/score_visibility/enum",
+      "instance_pointer": "/settings/score_visibility"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Settings/properties/registration_visibility/type",
+      "instance_pointer": "/settings/registration_visibility"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/$defs/Settings/properties/registration_visibility/enum",
+      "instance_pointer": "/settings/registration_visibility"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Settings/properties/paused/type",
+      "instance_pointer": "/settings/paused"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Config/properties/security/$ref",
+      "instance_pointer": "/security"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Security/type",
+      "instance_pointer": "/security"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/$defs/Security/additionalProperties",
+      "instance_pointer": "/security"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Security/properties/html_sanitization/type",
+      "instance_pointer": "/security/html_sanitization"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Security/properties/registration_code/type",
+      "instance_pointer": "/security/registration_code"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Config/properties/email/$ref",
+      "instance_pointer": "/email"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Email/type",
+      "instance_pointer": "/email"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/$defs/Email/additionalProperties",
+      "instance_pointer": "/email"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Email/properties/from/type",
+      "instance_pointer": "/email/from"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Email/properties/server/type",
+      "instance_pointer": "/email/server"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Email/properties/port/type",
+      "instance_pointer": "/email/port"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Email/properties/username/type",
+      "instance_pointer": "/email/username"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Email/properties/password/type",
+      "instance_pointer": "/email/password"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Email/properties/tls_ssl/type",
+      "instance_pointer": "/email/tls_ssl"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Email/properties/starttls/type",
+      "instance_pointer": "/email/starttls"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Email/properties/registration/$ref",
+      "instance_pointer": "/email/registration"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/EmailContent/type",
+      "instance_pointer": "/email/registration"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/$defs/EmailContent/additionalProperties",
+      "instance_pointer": "/email/registration"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/EmailContent/properties/subject/type",
+      "instance_pointer": "/email/registration/subject"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/EmailContent/properties/body/type",
+      "instance_pointer": "/email/registration/body"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Email/properties/confirmation/$ref",
+      "instance_pointer": "/email/confirmation"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/EmailContent/type",
+      "instance_pointer": "/email/confirmation"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/$defs/EmailContent/additionalProperties",
+      "instance_pointer": "/email/confirmation"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/EmailContent/properties/subject/type",
+      "instance_pointer": "/email/confirmation/subject"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/EmailContent/properties/body/type",
+      "instance_pointer": "/email/confirmation/body"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Email/properties/new_account/$ref",
+      "instance_pointer": "/email/new_account"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/EmailContent/type",
+      "instance_pointer": "/email/new_account"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/$defs/EmailContent/additionalProperties",
+      "instance_pointer": "/email/new_account"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/EmailContent/properties/subject/type",
+      "instance_pointer": "/email/new_account/subject"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/EmailContent/properties/body/type",
+      "instance_pointer": "/email/new_account/body"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Email/properties/password_reset/$ref",
+      "instance_pointer": "/email/password_reset"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/EmailContent/type",
+      "instance_pointer": "/email/password_reset"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/$defs/EmailContent/additionalProperties",
+      "instance_pointer": "/email/password_reset"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/EmailContent/properties/subject/type",
+      "instance_pointer": "/email/password_reset/subject"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/EmailContent/properties/body/type",
+      "instance_pointer": "/email/password_reset/body"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Email/properties/password_reset_confirmation/$ref",
+      "instance_pointer": "/email/password_reset_confirmation"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/EmailContent/type",
+      "instance_pointer": "/email/password_reset_confirmation"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/$defs/EmailContent/additionalProperties",
+      "instance_pointer": "/email/password_reset_confirmation"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/EmailContent/properties/subject/type",
+      "instance_pointer": "/email/password_reset_confirmation/subject"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/EmailContent/properties/body/type",
+      "instance_pointer": "/email/password_reset_confirmation/body"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Config/properties/time/$ref",
+      "instance_pointer": "/time"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Time/type",
+      "instance_pointer": "/time"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/$defs/Time/additionalProperties",
+      "instance_pointer": "/time"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Time/properties/start/type",
+      "instance_pointer": "/time/start"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Time/properties/end/type",
+      "instance_pointer": "/time/end"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Time/properties/freeze/type",
+      "instance_pointer": "/time/freeze"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Time/properties/view_after/type",
+      "instance_pointer": "/time/view_after"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Config/properties/social/$ref",
+      "instance_pointer": "/social"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Social/type",
+      "instance_pointer": "/social"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/$defs/Social/additionalProperties",
+      "instance_pointer": "/social"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Social/properties/shares/type",
+      "instance_pointer": "/social/shares"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Config/properties/legal/$ref",
+      "instance_pointer": "/legal"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Legal/type",
+      "instance_pointer": "/legal"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/$defs/Legal/additionalProperties",
+      "instance_pointer": "/legal"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Legal/properties/tos/$ref",
+      "instance_pointer": "/legal/tos"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/ExternalReference/type",
+      "instance_pointer": "/legal/tos"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/$defs/ExternalReference/additionalProperties",
+      "instance_pointer": "/legal/tos"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/ExternalReference/properties/url/type",
+      "instance_pointer": "/legal/tos/url"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/ExternalReference/properties/content/$ref",
+      "instance_pointer": "/legal/tos/content"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/$defs/File/oneOf",
+      "instance_pointer": "/legal/tos/content"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/File/oneOf/1/type",
+      "instance_pointer": "/legal/tos/content"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/Legal/properties/privacy_policy/$ref",
+      "instance_pointer": "/legal/privacy_policy"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/ExternalReference/type",
+      "instance_pointer": "/legal/privacy_policy"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/$defs/ExternalReference/additionalProperties",
+      "instance_pointer": "/legal/privacy_policy"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/ExternalReference/properties/url/type",
+      "instance_pointer": "/legal/privacy_policy/url"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/$defs/ExternalReference/properties/content/$ref",
+      "instance_pointer": "/legal/privacy_policy/content"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/$defs/File/oneOf",
+      "instance_pointer": "/legal/privacy_policy/content"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/File/oneOf/1/type",
+      "instance_pointer": "/legal/privacy_policy/content"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/$defs/Config/properties/mode/type",
+      "instance_pointer": "/mode"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/$defs/Config/properties/mode/enum",
+      "instance_pointer": "/mode"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "enum",
+    "oneOf",
+    "required",
+    "static_local_ref",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "benchson_train-ctfd",
+    "schema_sha256": "3d29da3df8f49b5c6f02527d04ae036fd8c74b2e7d432a4d1ce8909953bb0b49",
+    "conversion_seconds": 0.005280209006741643,
+    "status": "accepted",
+    "seconds": 0.020292583998525515,
+    "diagnostics": "[21:50:23] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n[21:50:23] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n"
+  },
+  "enforcement_probe": null,
+  "selection_reason": "Source-reviewed feature-diversity control; maximize new activated feature tags, then source-family diversity, breadth and stable ID.",
+  "semantic_rubric_status": "source_reviewed_specification_executable_adapter_pending"
+}

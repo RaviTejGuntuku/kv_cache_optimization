@@ -1,0 +1,276 @@
+{
+  "id": "mdonigian-eval-274",
+  "upstream_id": "eval-274",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "At the county tying contest, tyer tag tz_angler7 entered a nymph pattern tied on a size 12 hook. He explicitly labeled the pattern family as \"nymph\" and specified a 2.8 mm brass bead head to ensure the fly sinks at the intended rate in the competition waters. Materials included in his write-up are pheasant tail fibers, peacock herl, fine copper wire, micro dubbing and UTC 70 thread; he also noted the use of a short-shank heavy-gauge hook behind the bead. Hook size is given as 12 to comply with class rules. No floating coating was used because the pattern's purpose is to sink. Judges can verify his bead size and materials in the submission.\n\nExtract the information from the paragraph above and produce a JSON object that exactly conforms to the following JSON Schema. Output only the JSON object (no extra text, no explanations). Ensure types match the schema (integers for hook_size, numbers for bead_head_mm, booleans where applicable) and include only the schema property names.\n\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"tyer_tag\": {\n      \"type\": \"string\",\n      \"pattern\": \"^[a-z0-9_.-]{4,30}$\"\n    },\n    \"hook_size\": {\n      \"type\": \"integer\",\n      \"minimum\": 4,\n      \"maximum\": 32\n    },\n    \"pattern_family\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"dry\",\n        \"nymph\",\n        \"streamer\",\n        \"emergent\"\n      ]\n    },\n    \"materials\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      },\n      \"minItems\": 1\n    },\n    \"bead_head_mm\": {\n      \"type\": \"number\",\n      \"minimum\": 0.5\n    },\n    \"floating_coating\": {\n      \"type\": \"boolean\"\n    }\n  },\n  \"required\": [\n    \"tyer_tag\",\n    \"hook_size\",\n    \"pattern_family\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"pattern_family\": {\n        \"const\": \"nymph\"\n      }\n    },\n    \"required\": [\n      \"pattern_family\"\n    ]\n  },\n  \"then\": {\n    \"required\": [\n      \"bead_head_mm\"\n    ]\n  },\n  \"else\": {\n    \"if\": {\n      \"properties\": {\n        \"pattern_family\": {\n          \"const\": \"dry\"\n        }\n      },\n      \"required\": [\n        \"pattern_family\"\n      ]\n    },\n    \"then\": {\n      \"required\": [\n        \"floating_coating\"\n      ]\n    }\n  }\n}\n"
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "tyer_tag": {
+        "type": "string",
+        "pattern": "^[a-z0-9_.-]{4,30}$"
+      },
+      "hook_size": {
+        "type": "integer",
+        "minimum": 4,
+        "maximum": 32
+      },
+      "pattern_family": {
+        "type": "string",
+        "enum": [
+          "dry",
+          "nymph",
+          "streamer",
+          "emergent"
+        ]
+      },
+      "materials": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1
+      },
+      "bead_head_mm": {
+        "type": "number",
+        "minimum": 0.5
+      },
+      "floating_coating": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "tyer_tag",
+      "hook_size",
+      "pattern_family"
+    ],
+    "if": {
+      "properties": {
+        "pattern_family": {
+          "const": "nymph"
+        }
+      },
+      "required": [
+        "pattern_family"
+      ]
+    },
+    "then": {
+      "required": [
+        "bead_head_mm"
+      ]
+    },
+    "else": {
+      "if": {
+        "properties": {
+          "pattern_family": {
+            "const": "dry"
+          }
+        },
+        "required": [
+          "pattern_family"
+        ]
+      },
+      "then": {
+        "required": [
+          "floating_coating"
+        ]
+      }
+    }
+  },
+  "reference": {
+    "tyer_tag": "tz_angler7",
+    "hook_size": 12,
+    "pattern_family": "nymph",
+    "materials": [
+      "pheasant tail fibers",
+      "peacock herl",
+      "fine copper wire",
+      "micro dubbing",
+      "UTC 70 thread"
+    ],
+    "bead_head_mm": 2.8
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "fcb9bf7e3bf8bdd854b1e8008e2fd1c66551a986d7390a52daefcd9588b4c261",
+  "input_sha256": "50747d3b30646f24f2a894b6008de9e7d20142af289e95b5eb5352dfed1d3b4b",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/tyer_tag/type",
+      "instance_pointer": "/tyer_tag"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/tyer_tag/pattern",
+      "instance_pointer": "/tyer_tag"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/hook_size/type",
+      "instance_pointer": "/hook_size"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/hook_size/minimum",
+      "instance_pointer": "/hook_size"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/hook_size/maximum",
+      "instance_pointer": "/hook_size"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/pattern_family/type",
+      "instance_pointer": "/pattern_family"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/pattern_family/enum",
+      "instance_pointer": "/pattern_family"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/materials/type",
+      "instance_pointer": "/materials"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/materials/minItems",
+      "instance_pointer": "/materials"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/materials/items/type",
+      "instance_pointer": "/materials/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/materials/items/type",
+      "instance_pointer": "/materials/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/materials/items/type",
+      "instance_pointer": "/materials/2"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/materials/items/type",
+      "instance_pointer": "/materials/3"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/materials/items/type",
+      "instance_pointer": "/materials/4"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/bead_head_mm/type",
+      "instance_pointer": "/bead_head_mm"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/bead_head_mm/minimum",
+      "instance_pointer": "/bead_head_mm"
+    },
+    {
+      "feature": "conditional_then",
+      "schema_pointer": "/if",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/then/required",
+      "instance_pointer": ""
+    }
+  ],
+  "active_feature_tags": [
+    "conditional_then",
+    "enum",
+    "maximum",
+    "minItems",
+    "minimum",
+    "pattern",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-274",
+    "schema_sha256": "fcb9bf7e3bf8bdd854b1e8008e2fd1c66551a986d7390a52daefcd9588b4c261",
+    "conversion_seconds": 0.0006023329915478826,
+    "status": "accepted",
+    "seconds": 0.006312332989182323,
+    "diagnostics": ""
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-274",
+    "schema_sha256": "fcb9bf7e3bf8bdd854b1e8008e2fd1c66551a986d7390a52daefcd9588b4c261",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"tyer_tag\":\"tz_angler7\",\"hook_size\":12,\"pattern_family\":\"nymph\",\"materials\":[\"pheasant tail fibers\",\"peacock herl\",\"fine copper wire\",\"micro dubbing\",\"UTC 70 thread\"],\"bead_head_mm\":2.8}",
+      "sha256": "ab8030750e611c216042f8bb42a2d77f59cf8ea29db3f6a4ad0e4a007bd33646"
+    },
+    "tested_mutations": 1,
+    "admitted_invalid": [
+      {
+        "feature": "conditional_then",
+        "mutation": "remove_conditionally_required_bead_head_mm",
+        "schema_pointer": "/if",
+        "instance_pointer": "",
+        "instance": {
+          "tyer_tag": "tz_angler7",
+          "hook_size": 12,
+          "pattern_family": "nymph",
+          "materials": [
+            "pheasant tail fibers",
+            "peacock herl",
+            "fine copper wire",
+            "micro dubbing",
+            "UTC 70 thread"
+          ]
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "required",
+            "path": [],
+            "schema_path": [
+              "then",
+              "required"
+            ],
+            "message": "'bead_head_mm' is a required property"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"tyer_tag\":\"tz_angler7\",\"hook_size\":12,\"pattern_family\":\"nymph\",\"materials\":[\"pheasant tail fibers\",\"peacock herl\",\"fine copper wire\",\"micro dubbing\",\"UTC 70 thread\"]}",
+          "sha256": "0c772cd5c6fda1bc9d0f6e10e26e1f6c367467a5b9be2daadbc2dc853fffd80c"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "existing_original60_rubric_reusable_after_identity_check"
+}

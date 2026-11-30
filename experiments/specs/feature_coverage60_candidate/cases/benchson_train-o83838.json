@@ -1,0 +1,1783 @@
+{
+  "id": "benchson_train-o83838",
+  "upstream_id": "o83838",
+  "suite": "benchson_train",
+  "input": {
+    "kind": "create_by_description",
+    "prompt_or_description": "The deployment uses Compose version 3.9 and defines two services: a web front‑end and a database back‑end. The **web** service runs the image *nginx:latest* in a container named **web_container**, exposing port *80:80* and mounting the read‑only volume **web_data:/usr/share/nginx/html**. It is attached to the **frontend** network, inherits the environment variable **ENV=production**, and depends on the **db** service. The container is set to always restart and includes a health check that executes `CMD curl -f http://localhost` every 30 seconds, timing out after 10 seconds, with three retries and the check enabled. A descriptive label `com.example.description=Web service` is also attached.\n\nThe **db** service is built from the local directory **./db** using the Dockerfile named *Dockerfile*; the build receives the argument **POSTGRES_VERSION=13** and carries the label `com.example.build=postgres`. It runs in a container called **db_container**, sets **POSTGRES_PASSWORD=example** in its environment, and stores data in the volume **db_data:/var/lib/postgresql/data** on the **backend** network. Memory is limited to **512m** with a swap limit of **1g**, and the service enforces file‑descriptor ulimits of soft 1024 and hard 2048. Logging is configured with the **json-file** driver and a maximum size of **10m**. Its health check runs `CMD pg_isready -U postgres` on the same 30‑second interval, 10‑second timeout, five retries, and is enabled. The service carries the label `com.example.description=Database service`.\n\nTwo custom networks are defined. **frontend** uses the **bridge** driver with IPAM set to the default driver, a subnet of **172.20.0.0/16**, and a gateway of **172.20.0.1**. **backend** also uses the **bridge** driver but is marked as internal. Finally, two named volumes are declared: **db_data** and **web_data**, both using the **local** driver. The **db_data** volume is labeled `com.example.type=database`, while **web_data** carries the label `com.example.type=static`."
+  },
+  "schema": {
+    "additionalProperties": false,
+    "definitions": {
+      "blkio_limit": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "rate": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "blkio_weight": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "constraints": {
+        "service": {
+          "anyOf": [
+            {
+              "required": [
+                "build"
+              ]
+            },
+            {
+              "required": [
+                "image"
+              ]
+            }
+          ],
+          "id": "#/definitions/constraints/service",
+          "properties": {
+            "build": {
+              "required": [
+                "context"
+              ]
+            }
+          }
+        }
+      },
+      "healthcheck": {
+        "additionalProperties": false,
+        "id": "#/definitions/healthcheck",
+        "properties": {
+          "disable": {
+            "type": "boolean"
+          },
+          "interval": {
+            "type": "string"
+          },
+          "retries": {
+            "type": "number"
+          },
+          "test": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            ]
+          },
+          "timeout": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ipam_config": {
+        "additionalProperties": false,
+        "id": "#/definitions/ipam_config",
+        "properties": {
+          "aux_addresses": {
+            "additionalProperties": false,
+            "patternProperties": {
+              "^.+$": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "gateway": {
+            "type": "string"
+          },
+          "ip_range": {
+            "type": "string"
+          },
+          "subnet": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "labels": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "patternProperties": {
+              ".+": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "_uniqueItems": true
+          }
+        ]
+      },
+      "list_of_strings": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "_uniqueItems": true
+      },
+      "list_or_dict": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "patternProperties": {
+              ".+": {
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "type": "object"
+          },
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "_uniqueItems": true
+          }
+        ]
+      },
+      "network": {
+        "additionalProperties": false,
+        "id": "#/definitions/network",
+        "properties": {
+          "driver": {
+            "type": "string"
+          },
+          "driver_opts": {
+            "patternProperties": {
+              "^.+$": {
+                "type": [
+                  "string",
+                  "number"
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "enable_ipv6": {
+            "type": "boolean"
+          },
+          "external": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "type": [
+              "boolean",
+              "object"
+            ]
+          },
+          "internal": {
+            "type": "boolean"
+          },
+          "ipam": {
+            "additionalProperties": false,
+            "properties": {
+              "config": {
+                "items": {
+                  "$ref": "#/definitions/ipam_config"
+                },
+                "type": "array"
+              },
+              "driver": {
+                "type": "string"
+              },
+              "options": {
+                "additionalProperties": false,
+                "patternProperties": {
+                  "^.+$": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "type": "object"
+          },
+          "labels": {
+            "$ref": "#/definitions/labels"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "service": {
+        "additionalProperties": false,
+        "dependencies": {
+          "memswap_limit": [
+            "mem_limit"
+          ]
+        },
+        "id": "#/definitions/service",
+        "properties": {
+          "blkio_config": {
+            "additionalProperties": false,
+            "properties": {
+              "device_read_bps": {
+                "items": {
+                  "$ref": "#/definitions/blkio_limit"
+                },
+                "type": "array"
+              },
+              "device_read_iops": {
+                "items": {
+                  "$ref": "#/definitions/blkio_limit"
+                },
+                "type": "array"
+              },
+              "device_write_bps": {
+                "items": {
+                  "$ref": "#/definitions/blkio_limit"
+                },
+                "type": "array"
+              },
+              "device_write_iops": {
+                "items": {
+                  "$ref": "#/definitions/blkio_limit"
+                },
+                "type": "array"
+              },
+              "weight": {
+                "type": "integer"
+              },
+              "weight_device": {
+                "items": {
+                  "$ref": "#/definitions/blkio_weight"
+                },
+                "type": "array"
+              }
+            },
+            "type": "object"
+          },
+          "build": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "args": {
+                    "$ref": "#/definitions/list_or_dict"
+                  },
+                  "context": {
+                    "type": "string"
+                  },
+                  "dockerfile": {
+                    "type": "string"
+                  },
+                  "isolation": {
+                    "type": "string"
+                  },
+                  "labels": {
+                    "$ref": "#/definitions/labels"
+                  }
+                },
+                "type": "object"
+              }
+            ]
+          },
+          "cap_add": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "_uniqueItems": true
+          },
+          "cap_drop": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "_uniqueItems": true
+          },
+          "cgroup_parent": {
+            "type": "string"
+          },
+          "command": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            ]
+          },
+          "container_name": {
+            "type": "string"
+          },
+          "cpu_period": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "cpu_quota": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "cpu_shares": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "cpuset": {
+            "type": "string"
+          },
+          "depends_on": {
+            "oneOf": [
+              {
+                "$ref": "#/definitions/list_of_strings"
+              },
+              {
+                "additionalProperties": false,
+                "patternProperties": {
+                  "^[a-zA-Z0-9._-]+$": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "condition": {
+                        "enum": [
+                          "service_started",
+                          "service_healthy"
+                        ],
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "condition"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "type": "object"
+              }
+            ]
+          },
+          "devices": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "_uniqueItems": true
+          },
+          "dns": {
+            "$ref": "#/definitions/string_or_list"
+          },
+          "dns_opt": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "_uniqueItems": true
+          },
+          "dns_search": {
+            "$ref": "#/definitions/string_or_list"
+          },
+          "domainname": {
+            "type": "string"
+          },
+          "entrypoint": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            ]
+          },
+          "env_file": {
+            "$ref": "#/definitions/string_or_list"
+          },
+          "environment": {
+            "$ref": "#/definitions/list_or_dict"
+          },
+          "expose": {
+            "items": {
+              "format": "expose",
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "type": "array",
+            "_uniqueItems": true
+          },
+          "extends": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "file": {
+                    "type": "string"
+                  },
+                  "service": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "service"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "external_links": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "_uniqueItems": true
+          },
+          "extra_hosts": {
+            "$ref": "#/definitions/list_or_dict"
+          },
+          "group_add": {
+            "items": {
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "type": "array",
+            "_uniqueItems": true
+          },
+          "healthcheck": {
+            "$ref": "#/definitions/healthcheck"
+          },
+          "hostname": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          },
+          "ipc": {
+            "type": "string"
+          },
+          "isolation": {
+            "type": "string"
+          },
+          "labels": {
+            "$ref": "#/definitions/labels"
+          },
+          "links": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "_uniqueItems": true
+          },
+          "logging": {
+            "additionalProperties": false,
+            "properties": {
+              "driver": {
+                "type": "string"
+              },
+              "options": {
+                "type": "object"
+              }
+            },
+            "type": "object"
+          },
+          "mac_address": {
+            "type": "string"
+          },
+          "mem_limit": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "mem_reservation": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "mem_swappiness": {
+            "type": "integer"
+          },
+          "memswap_limit": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "network_mode": {
+            "type": "string"
+          },
+          "networks": {
+            "oneOf": [
+              {
+                "$ref": "#/definitions/list_of_strings"
+              },
+              {
+                "additionalProperties": false,
+                "patternProperties": {
+                  "^[a-zA-Z0-9._-]+$": {
+                    "oneOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "aliases": {
+                            "$ref": "#/definitions/list_of_strings"
+                          },
+                          "ipv4_address": {
+                            "type": "string"
+                          },
+                          "ipv6_address": {
+                            "type": "string"
+                          },
+                          "link_local_ips": {
+                            "$ref": "#/definitions/list_of_strings"
+                          },
+                          "priority": {
+                            "type": "number"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "type": "object"
+              }
+            ]
+          },
+          "oom_kill_disable": {
+            "type": "boolean"
+          },
+          "oom_score_adj": {
+            "maximum": 1000,
+            "minimum": -1000,
+            "type": "integer"
+          },
+          "pid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pids_limit": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "ports": {
+            "items": {
+              "format": "ports",
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "type": "array",
+            "_uniqueItems": true
+          },
+          "privileged": {
+            "type": "boolean"
+          },
+          "read_only": {
+            "type": "boolean"
+          },
+          "restart": {
+            "type": "string"
+          },
+          "security_opt": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "_uniqueItems": true
+          },
+          "shm_size": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "stdin_open": {
+            "type": "boolean"
+          },
+          "stop_grace_period": {
+            "_format": "duration",
+            "type": "string"
+          },
+          "stop_signal": {
+            "type": "string"
+          },
+          "storage_opt": {
+            "type": "object"
+          },
+          "sysctls": {
+            "$ref": "#/definitions/list_or_dict"
+          },
+          "tmpfs": {
+            "$ref": "#/definitions/string_or_list"
+          },
+          "tty": {
+            "type": "boolean"
+          },
+          "ulimits": {
+            "patternProperties": {
+              "^[a-z]+$": {
+                "oneOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "hard": {
+                        "type": "integer"
+                      },
+                      "soft": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "soft",
+                      "hard"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "user": {
+            "type": "string"
+          },
+          "userns_mode": {
+            "type": "string"
+          },
+          "volume_driver": {
+            "type": "string"
+          },
+          "volumes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "_uniqueItems": true
+          },
+          "volumes_from": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "_uniqueItems": true
+          },
+          "working_dir": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "string_or_list": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "$ref": "#/definitions/list_of_strings"
+          }
+        ]
+      },
+      "volume": {
+        "additionalProperties": false,
+        "id": "#/definitions/volume",
+        "properties": {
+          "driver": {
+            "type": "string"
+          },
+          "driver_opts": {
+            "patternProperties": {
+              "^.+$": {
+                "type": [
+                  "string",
+                  "number"
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "external": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "type": [
+              "boolean",
+              "object"
+            ]
+          },
+          "labels": {
+            "$ref": "#/definitions/labels"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": [
+          "object",
+          "null"
+        ]
+      }
+    },
+    "patternProperties": {
+      "^x-": {}
+    },
+    "properties": {
+      "networks": {
+        "id": "#/properties/networks",
+        "patternProperties": {
+          "^[a-zA-Z0-9._-]+$": {
+            "$ref": "#/definitions/network"
+          }
+        },
+        "type": "object"
+      },
+      "services": {
+        "additionalProperties": false,
+        "id": "#/properties/services",
+        "patternProperties": {
+          "^[a-zA-Z0-9._-]+$": {
+            "$ref": "#/definitions/service"
+          }
+        },
+        "type": "object"
+      },
+      "version": {
+        "type": "string"
+      },
+      "volumes": {
+        "additionalProperties": false,
+        "id": "#/properties/volumes",
+        "patternProperties": {
+          "^[a-zA-Z0-9._-]+$": {
+            "$ref": "#/definitions/volume"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "type": "object"
+  },
+  "reference": {
+    "version": "3.9",
+    "services": {
+      "web": {
+        "image": "nginx:latest",
+        "container_name": "web_container",
+        "ports": [
+          "80:80"
+        ],
+        "environment": {
+          "ENV": "production"
+        },
+        "volumes": [
+          "web_data:/usr/share/nginx/html:ro"
+        ],
+        "networks": [
+          "frontend"
+        ],
+        "depends_on": [
+          "db"
+        ],
+        "restart": "always",
+        "healthcheck": {
+          "test": [
+            "CMD",
+            "curl",
+            "-f",
+            "http://localhost"
+          ],
+          "interval": "30s",
+          "timeout": "10s",
+          "retries": 3,
+          "disable": false
+        },
+        "labels": {
+          "com.example.description": "Web service"
+        }
+      },
+      "db": {
+        "build": {
+          "context": "./db",
+          "dockerfile": "Dockerfile",
+          "args": {
+            "POSTGRES_VERSION": "13"
+          },
+          "labels": {
+            "com.example.build": "postgres"
+          }
+        },
+        "container_name": "db_container",
+        "environment": {
+          "POSTGRES_PASSWORD": "example"
+        },
+        "volumes": [
+          "db_data:/var/lib/postgresql/data"
+        ],
+        "networks": [
+          "backend"
+        ],
+        "mem_limit": "512m",
+        "memswap_limit": "1g",
+        "ulimits": {
+          "nofile": {
+            "soft": 1024,
+            "hard": 2048
+          }
+        },
+        "logging": {
+          "driver": "json-file",
+          "options": {
+            "max-size": "10m"
+          }
+        },
+        "healthcheck": {
+          "test": [
+            "CMD",
+            "pg_isready",
+            "-U",
+            "postgres"
+          ],
+          "interval": "30s",
+          "timeout": "10s",
+          "retries": 5,
+          "disable": false
+        },
+        "labels": {
+          "com.example.description": "Database service"
+        }
+      }
+    },
+    "networks": {
+      "frontend": {
+        "driver": "bridge",
+        "ipam": {
+          "driver": "default",
+          "config": [
+            {
+              "subnet": "172.20.0.0/16",
+              "gateway": "172.20.0.1"
+            }
+          ]
+        }
+      },
+      "backend": {
+        "driver": "bridge",
+        "internal": true
+      }
+    },
+    "volumes": {
+      "db_data": {
+        "driver": "local",
+        "labels": {
+          "com.example.type": "database"
+        }
+      },
+      "web_data": {
+        "driver": "local",
+        "labels": {
+          "com.example.type": "static"
+        }
+      }
+    }
+  },
+  "provenance": {
+    "dataset": "aviv1ron1/Benchson",
+    "revision": "7962b0947f7d96eb3a0e6b9b928d939c7f3061a6",
+    "file": "create/train.jsonl",
+    "url": "https://huggingface.co/datasets/aviv1ron1/Benchson/resolve/7962b0947f7d96eb3a0e6b9b928d939c7f3061a6/create/train.jsonl",
+    "file_sha256": "cc917a98100d5b999ab78af53120707d080726778dd316ac2d24a2cad60e8759",
+    "license": "MIT"
+  },
+  "schema_sha256": "78c330ca8e2df5d04af85c04f58484cca26a118dea3abffc45ec546d6e6b7592",
+  "input_sha256": "8d024f1d3b3804315e370361f3bfeab28b52c8c514c20b951a58d0a3645fc7c6",
+  "contrast": "shared_coverage_control",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/version/type",
+      "instance_pointer": "/version"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/services/type",
+      "instance_pointer": "/services"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/services/additionalProperties",
+      "instance_pointer": "/services"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/properties/services/patternProperties",
+      "instance_pointer": "/services"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/properties/services/patternProperties/^[a-zA-Z0-9._-]+$/$ref",
+      "instance_pointer": "/services/web"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/type",
+      "instance_pointer": "/services/web"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/service/additionalProperties",
+      "instance_pointer": "/services/web"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/properties/image/type",
+      "instance_pointer": "/services/web/image"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/properties/container_name/type",
+      "instance_pointer": "/services/web/container_name"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/properties/ports/type",
+      "instance_pointer": "/services/web/ports"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/properties/ports/items/type",
+      "instance_pointer": "/services/web/ports/0"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/service/properties/environment/$ref",
+      "instance_pointer": "/services/web/environment"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/definitions/list_or_dict/oneOf",
+      "instance_pointer": "/services/web/environment"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/list_or_dict/oneOf/0/type",
+      "instance_pointer": "/services/web/environment"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/list_or_dict/oneOf/0/additionalProperties",
+      "instance_pointer": "/services/web/environment"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/definitions/list_or_dict/oneOf/0/patternProperties",
+      "instance_pointer": "/services/web/environment"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/list_or_dict/oneOf/0/patternProperties/.+/type",
+      "instance_pointer": "/services/web/environment/ENV"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/properties/volumes/type",
+      "instance_pointer": "/services/web/volumes"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/properties/volumes/items/type",
+      "instance_pointer": "/services/web/volumes/0"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/definitions/service/properties/networks/oneOf",
+      "instance_pointer": "/services/web/networks"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/service/properties/networks/oneOf/0/$ref",
+      "instance_pointer": "/services/web/networks"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/list_of_strings/type",
+      "instance_pointer": "/services/web/networks"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/list_of_strings/items/type",
+      "instance_pointer": "/services/web/networks/0"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/definitions/service/properties/depends_on/oneOf",
+      "instance_pointer": "/services/web/depends_on"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/service/properties/depends_on/oneOf/0/$ref",
+      "instance_pointer": "/services/web/depends_on"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/list_of_strings/type",
+      "instance_pointer": "/services/web/depends_on"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/list_of_strings/items/type",
+      "instance_pointer": "/services/web/depends_on/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/properties/restart/type",
+      "instance_pointer": "/services/web/restart"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/service/properties/healthcheck/$ref",
+      "instance_pointer": "/services/web/healthcheck"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthcheck/type",
+      "instance_pointer": "/services/web/healthcheck"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/healthcheck/additionalProperties",
+      "instance_pointer": "/services/web/healthcheck"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/definitions/healthcheck/properties/test/oneOf",
+      "instance_pointer": "/services/web/healthcheck/test"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthcheck/properties/test/oneOf/1/type",
+      "instance_pointer": "/services/web/healthcheck/test"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthcheck/properties/test/oneOf/1/items/type",
+      "instance_pointer": "/services/web/healthcheck/test/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthcheck/properties/test/oneOf/1/items/type",
+      "instance_pointer": "/services/web/healthcheck/test/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthcheck/properties/test/oneOf/1/items/type",
+      "instance_pointer": "/services/web/healthcheck/test/2"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthcheck/properties/test/oneOf/1/items/type",
+      "instance_pointer": "/services/web/healthcheck/test/3"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthcheck/properties/interval/type",
+      "instance_pointer": "/services/web/healthcheck/interval"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthcheck/properties/timeout/type",
+      "instance_pointer": "/services/web/healthcheck/timeout"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthcheck/properties/retries/type",
+      "instance_pointer": "/services/web/healthcheck/retries"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthcheck/properties/disable/type",
+      "instance_pointer": "/services/web/healthcheck/disable"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/service/properties/labels/$ref",
+      "instance_pointer": "/services/web/labels"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/definitions/labels/oneOf",
+      "instance_pointer": "/services/web/labels"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/labels/oneOf/0/type",
+      "instance_pointer": "/services/web/labels"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/labels/oneOf/0/additionalProperties",
+      "instance_pointer": "/services/web/labels"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/definitions/labels/oneOf/0/patternProperties",
+      "instance_pointer": "/services/web/labels"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/labels/oneOf/0/patternProperties/.+/type",
+      "instance_pointer": "/services/web/labels/com.example.description"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/properties/services/patternProperties",
+      "instance_pointer": "/services"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/properties/services/patternProperties/^[a-zA-Z0-9._-]+$/$ref",
+      "instance_pointer": "/services/db"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/type",
+      "instance_pointer": "/services/db"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/service/additionalProperties",
+      "instance_pointer": "/services/db"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/definitions/service/properties/build/oneOf",
+      "instance_pointer": "/services/db/build"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/properties/build/oneOf/1/type",
+      "instance_pointer": "/services/db/build"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/service/properties/build/oneOf/1/additionalProperties",
+      "instance_pointer": "/services/db/build"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/properties/build/oneOf/1/properties/context/type",
+      "instance_pointer": "/services/db/build/context"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/properties/build/oneOf/1/properties/dockerfile/type",
+      "instance_pointer": "/services/db/build/dockerfile"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/service/properties/build/oneOf/1/properties/args/$ref",
+      "instance_pointer": "/services/db/build/args"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/definitions/list_or_dict/oneOf",
+      "instance_pointer": "/services/db/build/args"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/list_or_dict/oneOf/0/type",
+      "instance_pointer": "/services/db/build/args"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/list_or_dict/oneOf/0/additionalProperties",
+      "instance_pointer": "/services/db/build/args"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/definitions/list_or_dict/oneOf/0/patternProperties",
+      "instance_pointer": "/services/db/build/args"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/list_or_dict/oneOf/0/patternProperties/.+/type",
+      "instance_pointer": "/services/db/build/args/POSTGRES_VERSION"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/service/properties/build/oneOf/1/properties/labels/$ref",
+      "instance_pointer": "/services/db/build/labels"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/definitions/labels/oneOf",
+      "instance_pointer": "/services/db/build/labels"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/labels/oneOf/0/type",
+      "instance_pointer": "/services/db/build/labels"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/labels/oneOf/0/additionalProperties",
+      "instance_pointer": "/services/db/build/labels"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/definitions/labels/oneOf/0/patternProperties",
+      "instance_pointer": "/services/db/build/labels"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/labels/oneOf/0/patternProperties/.+/type",
+      "instance_pointer": "/services/db/build/labels/com.example.build"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/properties/container_name/type",
+      "instance_pointer": "/services/db/container_name"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/service/properties/environment/$ref",
+      "instance_pointer": "/services/db/environment"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/definitions/list_or_dict/oneOf",
+      "instance_pointer": "/services/db/environment"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/list_or_dict/oneOf/0/type",
+      "instance_pointer": "/services/db/environment"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/list_or_dict/oneOf/0/additionalProperties",
+      "instance_pointer": "/services/db/environment"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/definitions/list_or_dict/oneOf/0/patternProperties",
+      "instance_pointer": "/services/db/environment"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/list_or_dict/oneOf/0/patternProperties/.+/type",
+      "instance_pointer": "/services/db/environment/POSTGRES_PASSWORD"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/properties/volumes/type",
+      "instance_pointer": "/services/db/volumes"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/properties/volumes/items/type",
+      "instance_pointer": "/services/db/volumes/0"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/definitions/service/properties/networks/oneOf",
+      "instance_pointer": "/services/db/networks"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/service/properties/networks/oneOf/0/$ref",
+      "instance_pointer": "/services/db/networks"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/list_of_strings/type",
+      "instance_pointer": "/services/db/networks"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/list_of_strings/items/type",
+      "instance_pointer": "/services/db/networks/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/properties/mem_limit/type",
+      "instance_pointer": "/services/db/mem_limit"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/properties/memswap_limit/type",
+      "instance_pointer": "/services/db/memswap_limit"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/properties/ulimits/type",
+      "instance_pointer": "/services/db/ulimits"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/definitions/service/properties/ulimits/patternProperties",
+      "instance_pointer": "/services/db/ulimits"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/definitions/service/properties/ulimits/patternProperties/^[a-z]+$/oneOf",
+      "instance_pointer": "/services/db/ulimits/nofile"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/properties/ulimits/patternProperties/^[a-z]+$/oneOf/1/type",
+      "instance_pointer": "/services/db/ulimits/nofile"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/definitions/service/properties/ulimits/patternProperties/^[a-z]+$/oneOf/1/required",
+      "instance_pointer": "/services/db/ulimits/nofile"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/service/properties/ulimits/patternProperties/^[a-z]+$/oneOf/1/additionalProperties",
+      "instance_pointer": "/services/db/ulimits/nofile"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/properties/ulimits/patternProperties/^[a-z]+$/oneOf/1/properties/soft/type",
+      "instance_pointer": "/services/db/ulimits/nofile/soft"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/properties/ulimits/patternProperties/^[a-z]+$/oneOf/1/properties/hard/type",
+      "instance_pointer": "/services/db/ulimits/nofile/hard"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/properties/logging/type",
+      "instance_pointer": "/services/db/logging"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/service/properties/logging/additionalProperties",
+      "instance_pointer": "/services/db/logging"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/properties/logging/properties/driver/type",
+      "instance_pointer": "/services/db/logging/driver"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/service/properties/logging/properties/options/type",
+      "instance_pointer": "/services/db/logging/options"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/service/properties/healthcheck/$ref",
+      "instance_pointer": "/services/db/healthcheck"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthcheck/type",
+      "instance_pointer": "/services/db/healthcheck"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/healthcheck/additionalProperties",
+      "instance_pointer": "/services/db/healthcheck"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/definitions/healthcheck/properties/test/oneOf",
+      "instance_pointer": "/services/db/healthcheck/test"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthcheck/properties/test/oneOf/1/type",
+      "instance_pointer": "/services/db/healthcheck/test"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthcheck/properties/test/oneOf/1/items/type",
+      "instance_pointer": "/services/db/healthcheck/test/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthcheck/properties/test/oneOf/1/items/type",
+      "instance_pointer": "/services/db/healthcheck/test/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthcheck/properties/test/oneOf/1/items/type",
+      "instance_pointer": "/services/db/healthcheck/test/2"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthcheck/properties/test/oneOf/1/items/type",
+      "instance_pointer": "/services/db/healthcheck/test/3"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthcheck/properties/interval/type",
+      "instance_pointer": "/services/db/healthcheck/interval"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthcheck/properties/timeout/type",
+      "instance_pointer": "/services/db/healthcheck/timeout"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthcheck/properties/retries/type",
+      "instance_pointer": "/services/db/healthcheck/retries"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/healthcheck/properties/disable/type",
+      "instance_pointer": "/services/db/healthcheck/disable"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/service/properties/labels/$ref",
+      "instance_pointer": "/services/db/labels"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/definitions/labels/oneOf",
+      "instance_pointer": "/services/db/labels"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/labels/oneOf/0/type",
+      "instance_pointer": "/services/db/labels"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/labels/oneOf/0/additionalProperties",
+      "instance_pointer": "/services/db/labels"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/definitions/labels/oneOf/0/patternProperties",
+      "instance_pointer": "/services/db/labels"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/labels/oneOf/0/patternProperties/.+/type",
+      "instance_pointer": "/services/db/labels/com.example.description"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/networks/type",
+      "instance_pointer": "/networks"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/properties/networks/patternProperties",
+      "instance_pointer": "/networks"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/properties/networks/patternProperties/^[a-zA-Z0-9._-]+$/$ref",
+      "instance_pointer": "/networks/frontend"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/network/type",
+      "instance_pointer": "/networks/frontend"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/network/additionalProperties",
+      "instance_pointer": "/networks/frontend"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/network/properties/driver/type",
+      "instance_pointer": "/networks/frontend/driver"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/network/properties/ipam/type",
+      "instance_pointer": "/networks/frontend/ipam"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/network/properties/ipam/additionalProperties",
+      "instance_pointer": "/networks/frontend/ipam"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/network/properties/ipam/properties/driver/type",
+      "instance_pointer": "/networks/frontend/ipam/driver"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/network/properties/ipam/properties/config/type",
+      "instance_pointer": "/networks/frontend/ipam/config"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/network/properties/ipam/properties/config/items/$ref",
+      "instance_pointer": "/networks/frontend/ipam/config/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/ipam_config/type",
+      "instance_pointer": "/networks/frontend/ipam/config/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/ipam_config/additionalProperties",
+      "instance_pointer": "/networks/frontend/ipam/config/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/ipam_config/properties/subnet/type",
+      "instance_pointer": "/networks/frontend/ipam/config/0/subnet"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/ipam_config/properties/gateway/type",
+      "instance_pointer": "/networks/frontend/ipam/config/0/gateway"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/properties/networks/patternProperties",
+      "instance_pointer": "/networks"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/properties/networks/patternProperties/^[a-zA-Z0-9._-]+$/$ref",
+      "instance_pointer": "/networks/backend"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/network/type",
+      "instance_pointer": "/networks/backend"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/network/additionalProperties",
+      "instance_pointer": "/networks/backend"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/network/properties/driver/type",
+      "instance_pointer": "/networks/backend/driver"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/network/properties/internal/type",
+      "instance_pointer": "/networks/backend/internal"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/volumes/type",
+      "instance_pointer": "/volumes"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/volumes/additionalProperties",
+      "instance_pointer": "/volumes"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/properties/volumes/patternProperties",
+      "instance_pointer": "/volumes"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/properties/volumes/patternProperties/^[a-zA-Z0-9._-]+$/$ref",
+      "instance_pointer": "/volumes/db_data"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/volume/type",
+      "instance_pointer": "/volumes/db_data"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/volume/additionalProperties",
+      "instance_pointer": "/volumes/db_data"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/volume/properties/driver/type",
+      "instance_pointer": "/volumes/db_data/driver"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/volume/properties/labels/$ref",
+      "instance_pointer": "/volumes/db_data/labels"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/definitions/labels/oneOf",
+      "instance_pointer": "/volumes/db_data/labels"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/labels/oneOf/0/type",
+      "instance_pointer": "/volumes/db_data/labels"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/labels/oneOf/0/additionalProperties",
+      "instance_pointer": "/volumes/db_data/labels"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/definitions/labels/oneOf/0/patternProperties",
+      "instance_pointer": "/volumes/db_data/labels"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/labels/oneOf/0/patternProperties/.+/type",
+      "instance_pointer": "/volumes/db_data/labels/com.example.type"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/properties/volumes/patternProperties",
+      "instance_pointer": "/volumes"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/properties/volumes/patternProperties/^[a-zA-Z0-9._-]+$/$ref",
+      "instance_pointer": "/volumes/web_data"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/volume/type",
+      "instance_pointer": "/volumes/web_data"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/volume/additionalProperties",
+      "instance_pointer": "/volumes/web_data"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/volume/properties/driver/type",
+      "instance_pointer": "/volumes/web_data/driver"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/volume/properties/labels/$ref",
+      "instance_pointer": "/volumes/web_data/labels"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/definitions/labels/oneOf",
+      "instance_pointer": "/volumes/web_data/labels"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/labels/oneOf/0/type",
+      "instance_pointer": "/volumes/web_data/labels"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/labels/oneOf/0/additionalProperties",
+      "instance_pointer": "/volumes/web_data/labels"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/definitions/labels/oneOf/0/patternProperties",
+      "instance_pointer": "/volumes/web_data/labels"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/labels/oneOf/0/patternProperties/.+/type",
+      "instance_pointer": "/volumes/web_data/labels/com.example.type"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "oneOf",
+    "patternProperties",
+    "required",
+    "static_local_ref",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "benchson_train-o83838",
+    "schema_sha256": "78c330ca8e2df5d04af85c04f58484cca26a118dea3abffc45ec546d6e6b7592",
+    "conversion_seconds": 0.0025632500037318096,
+    "status": "accepted",
+    "seconds": 0.018626832999871112,
+    "diagnostics": "[21:50:19] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n[21:50:19] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n[21:50:19] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n[21:50:19] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n[21:50:19] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n[21:50:19] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n[21:50:19] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n[21:50:19] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n[21:50:19] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n[21:50:19] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n"
+  },
+  "enforcement_probe": null,
+  "selection_reason": "Source-reviewed feature-diversity control; maximize new activated feature tags, then source-family diversity, breadth and stable ID.",
+  "semantic_rubric_status": "source_reviewed_specification_executable_adapter_pending"
+}

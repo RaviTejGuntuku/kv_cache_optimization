@@ -1,0 +1,538 @@
+{
+  "id": "benchson_train-sp_310_Normalized",
+  "upstream_id": "sp_310_Normalized",
+  "suite": "benchson_train",
+  "input": {
+    "kind": "create_by_description",
+    "prompt_or_description": "The recovery flow called **fix-missing-email** is designed to catch events where the email address does not meet the expected format. It runs a test on the `$.email` field using the regular expression **^[^@]+@[^@]+\\.[^@]+$**; any record that fails this check is flagged for correction.  \n\nFor those flagged records, the flow replaces the invalid or missing email with the placeholder **unknown@example.com** and then removes the temporary identifier stored at `$.tempId`. This ensures that the cleaned events retain a syntactically valid email while discarding transient data."
+  },
+  "schema": {
+    "description": "Schema for an array of recovery scenarios",
+    "minProperties": 1,
+    "patternProperties": {
+      "^iglu:": {
+        "items": {
+          "properties": {
+            "conditions": {
+              "description": "Conditions required to apply steps for specific Bad Row type",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "from": {
+                    "description": "Source type to cast from",
+                    "type": "string"
+                  },
+                  "match": {
+                    "description": "An expression applied when replacing field’s values with new value",
+                    "type": "string"
+                  },
+                  "op": {
+                    "description": "Transformation operation to perform",
+                    "enum": [
+                      "Cast",
+                      "Remove",
+                      "Replace",
+                      "Test"
+                    ],
+                    "type": "string"
+                  },
+                  "path": {
+                    "description": "JSON Path to object",
+                    "type": "string"
+                  },
+                  "to": {
+                    "description": "Target type to cast to",
+                    "type": "string"
+                  },
+                  "value": {
+                    "description": "A value to match against",
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "description": "Compare against static value",
+                        "properties": {
+                          "value": {
+                            "type": [
+                              "array",
+                              "number",
+                              "object",
+                              "string"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "description": "Compare against regular expression",
+                        "properties": {
+                          "regex": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "regex"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "description": "Compare size",
+                        "properties": {
+                          "size": {
+                            "oneOf": [
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "eq": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "eq"
+                                ]
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "lt": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "lt"
+                                ]
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "gt": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "gt"
+                                ]
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "op",
+                  "path"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "name": {
+              "description": "A slug name for recovery flow",
+              "minLength": 1,
+              "pattern": "^(([a-zA-Z0-9]+)(-?))+$",
+              "type": "string"
+            },
+            "steps": {
+              "description": "Steps to be applied for specific Bad Row type",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "from": {
+                    "description": "Source type to cast from",
+                    "type": "string"
+                  },
+                  "match": {
+                    "description": "An expression applied when replacing field’s values with new value",
+                    "type": "string"
+                  },
+                  "op": {
+                    "description": "Transformation operation to perform",
+                    "enum": [
+                      "Cast",
+                      "Remove",
+                      "Replace",
+                      "Test"
+                    ],
+                    "type": "string"
+                  },
+                  "path": {
+                    "description": "JSON Path to object",
+                    "type": "string"
+                  },
+                  "to": {
+                    "description": "Target type to cast to",
+                    "type": "string"
+                  },
+                  "value": {
+                    "description": "A value to match against",
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "description": "Compare against static value",
+                        "properties": {
+                          "value": {
+                            "type": [
+                              "array",
+                              "number",
+                              "object",
+                              "string"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "description": "Compare against regular expression",
+                        "properties": {
+                          "regex": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "regex"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "description": "Compare size",
+                        "properties": {
+                          "size": {
+                            "oneOf": [
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "eq": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "eq"
+                                ]
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "lt": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "lt"
+                                ]
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "gt": {
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "gt"
+                                ]
+                              }
+                            ],
+                            "type": "object"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "op",
+                  "path"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "name",
+            "conditions",
+            "steps"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "self": {
+      "format": "jsonschema",
+      "name": "recoveries",
+      "vendor": "com.snowplowanalytics.snowplow",
+      "version": "3-0-0"
+    },
+    "type": "object"
+  },
+  "reference": {
+    "iglu:com.snowplowanalytics.snowplow/recoveries/jsonschema/3-0-0": [
+      {
+        "name": "fix-missing-email",
+        "conditions": [
+          {
+            "op": "Test",
+            "path": "$.email",
+            "value": {
+              "regex": "^[^@]+@[^@]+\\.[^@]+$"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "op": "Replace",
+            "path": "$.email",
+            "value": "unknown@example.com"
+          },
+          {
+            "op": "Remove",
+            "path": "$.tempId"
+          }
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "dataset": "aviv1ron1/Benchson",
+    "revision": "7962b0947f7d96eb3a0e6b9b928d939c7f3061a6",
+    "file": "create/train.jsonl",
+    "url": "https://huggingface.co/datasets/aviv1ron1/Benchson/resolve/7962b0947f7d96eb3a0e6b9b928d939c7f3061a6/create/train.jsonl",
+    "file_sha256": "cc917a98100d5b999ab78af53120707d080726778dd316ac2d24a2cad60e8759",
+    "license": "MIT"
+  },
+  "schema_sha256": "b2a10bec3ea30ac96c5aa11f9fd094e17519f0953d72668b7d19ce90f54aa3ad",
+  "input_sha256": "aad3c75dd1010a137d6e6aea1fc310d282656ef7ee8ba44c7adddbfb3a33a936",
+  "contrast": "shared_coverage_control",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "minProperties",
+      "schema_pointer": "/minProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/patternProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/patternProperties/^iglu:/type",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/patternProperties/^iglu:/items/type",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/patternProperties/^iglu:/items/required",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/name/type",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/name"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/name/pattern",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/name"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/name/minLength",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/name"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/conditions/type",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/conditions"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/conditions/items/type",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/conditions/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/conditions/items/required",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/conditions/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/conditions/items/additionalProperties",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/conditions/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/conditions/items/properties/op/type",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/conditions/0/op"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/conditions/items/properties/op/enum",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/conditions/0/op"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/conditions/items/properties/path/type",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/conditions/0/path"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/conditions/items/properties/value/oneOf",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/conditions/0/value"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/conditions/items/properties/value/oneOf/2/type",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/conditions/0/value"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/conditions/items/properties/value/oneOf/2/required",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/conditions/0/value"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/conditions/items/properties/value/oneOf/2/additionalProperties",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/conditions/0/value"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/conditions/items/properties/value/oneOf/2/properties/regex/type",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/conditions/0/value/regex"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/steps/type",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/steps"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/steps/items/type",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/steps/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/steps/items/required",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/steps/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/steps/items/additionalProperties",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/steps/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/steps/items/properties/op/type",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/steps/0/op"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/steps/items/properties/op/enum",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/steps/0/op"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/steps/items/properties/path/type",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/steps/0/path"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/steps/items/properties/value/oneOf",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/steps/0/value"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/steps/items/properties/value/oneOf/0/type",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/steps/0/value"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/steps/items/type",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/steps/1"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/steps/items/required",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/steps/1"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/steps/items/additionalProperties",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/steps/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/steps/items/properties/op/type",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/steps/1/op"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/steps/items/properties/op/enum",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/steps/1/op"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/patternProperties/^iglu:/items/properties/steps/items/properties/path/type",
+      "instance_pointer": "/iglu:com.snowplowanalytics.snowplow~1recoveries~1jsonschema~13-0-0/0/steps/1/path"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "enum",
+    "minLength",
+    "minProperties",
+    "oneOf",
+    "pattern",
+    "patternProperties",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "benchson_train-sp_310_Normalized",
+    "schema_sha256": "b2a10bec3ea30ac96c5aa11f9fd094e17519f0953d72668b7d19ce90f54aa3ad",
+    "conversion_seconds": 0.0014102919958531857,
+    "status": "accepted",
+    "seconds": 0.004798750000190921,
+    "diagnostics": "[21:50:22] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n[21:50:22] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n[21:50:22] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:1161: Warning: pattern combined with minLength/maxLength is not supported; ignoring minLength/maxLength\n"
+  },
+  "enforcement_probe": {
+    "id": "benchson_train-sp_310_Normalized",
+    "schema_sha256": "b2a10bec3ea30ac96c5aa11f9fd094e17519f0953d72668b7d19ce90f54aa3ad",
+    "reference_independently_valid": true,
+    "reference_admission": null,
+    "tested_mutations": 2,
+    "admitted_invalid": []
+  },
+  "selection_reason": "Source-reviewed feature-diversity control; maximize new activated feature tags, then source-family diversity, breadth and stable ID.",
+  "semantic_rubric_status": "source_reviewed_specification_executable_adapter_pending"
+}

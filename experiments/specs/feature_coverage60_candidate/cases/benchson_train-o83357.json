@@ -1,0 +1,356 @@
+{
+  "id": "benchson_train-o83357",
+  "upstream_id": "o83357",
+  "suite": "benchson_train",
+  "input": {
+    "kind": "create_by_description",
+    "prompt_or_description": "Before starting the deployment, run the preparation command `npm install` to fetch all required packages. Then copy the built assets from the **build/** directory into the web root at **/var/www/html**. In addition, transfer the configuration files **config.yaml** and **settings.json** into **/etc/config** so the application can pick up the correct settings. Use **/tmp/app_deploy** as the temporary working directory for any intermediate files.\n\nThe application should connect to the PostgreSQL database located at **db.example.com** on port **5432**, using the credentials **user = app_user**, **password = s3cr3tP@ssw0rd**, and accessing the database named **app_db**. After deployment, execute the test suite with `npm test -- --coverage`; both **unit** and **integration** test tags must be included. The process is configured to pause only when a failure occurs."
+  },
+  "schema": {
+    "properties": {
+      "beforeCmd": {
+        "type": "string"
+      },
+      "copySources": {
+        "items": {
+          "properties": {
+            "destination": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source": {
+              "oneOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                }
+              ]
+            }
+          },
+          "required": [
+            "destination",
+            "source"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "db": {
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "pass": {
+            "type": "string"
+          },
+          "port": {
+            "type": "integer"
+          },
+          "user": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "host",
+          "port",
+          "user",
+          "pass",
+          "name"
+        ],
+        "type": "object"
+      },
+      "pause": {
+        "enum": [
+          "never",
+          "onFailure",
+          "always"
+        ],
+        "type": "string"
+      },
+      "testCmd": {
+        "type": "string"
+      },
+      "testTags": {
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "tmpDir": {
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "type": "object"
+  },
+  "reference": {
+    "beforeCmd": "npm install",
+    "copySources": [
+      {
+        "destination": "/var/www/html",
+        "source": "build/"
+      },
+      {
+        "destination": "/etc/config",
+        "source": [
+          "config.yaml",
+          "settings.json"
+        ]
+      }
+    ],
+    "db": {
+      "host": "db.example.com",
+      "port": 5432,
+      "user": "app_user",
+      "pass": "s3cr3tP@ssw0rd",
+      "name": "app_db"
+    },
+    "pause": "onFailure",
+    "testCmd": "npm test -- --coverage",
+    "testTags": [
+      "unit",
+      "integration"
+    ],
+    "tmpDir": "/tmp/app_deploy"
+  },
+  "provenance": {
+    "dataset": "aviv1ron1/Benchson",
+    "revision": "7962b0947f7d96eb3a0e6b9b928d939c7f3061a6",
+    "file": "create/train.jsonl",
+    "url": "https://huggingface.co/datasets/aviv1ron1/Benchson/resolve/7962b0947f7d96eb3a0e6b9b928d939c7f3061a6/create/train.jsonl",
+    "file_sha256": "cc917a98100d5b999ab78af53120707d080726778dd316ac2d24a2cad60e8759",
+    "license": "MIT"
+  },
+  "schema_sha256": "005ee12758d6e82dc174601d9de1b99ea3ac3ac9a7ac4508c7433b54858bba0e",
+  "input_sha256": "44efd9be7c766b64c16752125f6168dfd89b9b2e622e41ac4f75f857a0de2196",
+  "contrast": "shared_coverage_control",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/beforeCmd/type",
+      "instance_pointer": "/beforeCmd"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/copySources/type",
+      "instance_pointer": "/copySources"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/copySources/items/type",
+      "instance_pointer": "/copySources/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/copySources/items/required",
+      "instance_pointer": "/copySources/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/copySources/items/properties/destination/type",
+      "instance_pointer": "/copySources/0/destination"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/copySources/items/properties/destination/minLength",
+      "instance_pointer": "/copySources/0/destination"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/properties/copySources/items/properties/source/oneOf",
+      "instance_pointer": "/copySources/0/source"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/copySources/items/properties/source/oneOf/0/type",
+      "instance_pointer": "/copySources/0/source"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/copySources/items/properties/source/oneOf/0/minLength",
+      "instance_pointer": "/copySources/0/source"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/copySources/items/type",
+      "instance_pointer": "/copySources/1"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/copySources/items/required",
+      "instance_pointer": "/copySources/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/copySources/items/properties/destination/type",
+      "instance_pointer": "/copySources/1/destination"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/copySources/items/properties/destination/minLength",
+      "instance_pointer": "/copySources/1/destination"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/properties/copySources/items/properties/source/oneOf",
+      "instance_pointer": "/copySources/1/source"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/copySources/items/properties/source/oneOf/1/type",
+      "instance_pointer": "/copySources/1/source"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/copySources/items/properties/source/oneOf/1/minItems",
+      "instance_pointer": "/copySources/1/source"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/copySources/items/properties/source/oneOf/1/items/type",
+      "instance_pointer": "/copySources/1/source/0"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/copySources/items/properties/source/oneOf/1/items/minLength",
+      "instance_pointer": "/copySources/1/source/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/copySources/items/properties/source/oneOf/1/items/type",
+      "instance_pointer": "/copySources/1/source/1"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/copySources/items/properties/source/oneOf/1/items/minLength",
+      "instance_pointer": "/copySources/1/source/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/db/type",
+      "instance_pointer": "/db"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/db/required",
+      "instance_pointer": "/db"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/db/properties/host/type",
+      "instance_pointer": "/db/host"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/db/properties/port/type",
+      "instance_pointer": "/db/port"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/db/properties/user/type",
+      "instance_pointer": "/db/user"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/db/properties/pass/type",
+      "instance_pointer": "/db/pass"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/db/properties/name/type",
+      "instance_pointer": "/db/name"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/pause/type",
+      "instance_pointer": "/pause"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/pause/enum",
+      "instance_pointer": "/pause"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/testCmd/type",
+      "instance_pointer": "/testCmd"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/testTags/type",
+      "instance_pointer": "/testTags"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/testTags/minItems",
+      "instance_pointer": "/testTags"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/testTags/items/type",
+      "instance_pointer": "/testTags/0"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/testTags/items/minLength",
+      "instance_pointer": "/testTags/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/testTags/items/type",
+      "instance_pointer": "/testTags/1"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/testTags/items/minLength",
+      "instance_pointer": "/testTags/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/tmpDir/type",
+      "instance_pointer": "/tmpDir"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/tmpDir/minLength",
+      "instance_pointer": "/tmpDir"
+    }
+  ],
+  "active_feature_tags": [
+    "enum",
+    "minItems",
+    "minLength",
+    "oneOf",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "benchson_train-o83357",
+    "schema_sha256": "005ee12758d6e82dc174601d9de1b99ea3ac3ac9a7ac4508c7433b54858bba0e",
+    "conversion_seconds": 0.0005799170030513778,
+    "status": "accepted",
+    "seconds": 0.007401542010484263,
+    "diagnostics": "[21:50:19] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n"
+  },
+  "enforcement_probe": null,
+  "selection_reason": "Source-reviewed feature-diversity control; maximize new activated feature tags, then source-family diversity, breadth and stable ID.",
+  "semantic_rubric_status": "source_reviewed_specification_executable_adapter_pending"
+}

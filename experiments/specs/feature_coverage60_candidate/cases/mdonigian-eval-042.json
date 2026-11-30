@@ -1,0 +1,266 @@
+{
+  "id": "mdonigian-eval-042",
+  "upstream_id": "eval-042",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Extract the data from the passage below and return a single JSON object that exactly conforms to the provided JSON Schema. Only include the properties defined in the schema; do not add extra fields. Use proper JSON types (numbers as numbers, integers for frame IDs). Output only the JSON object and nothing else.\n\nText to extract from:\nDuring today's inspection of apiary hive R-042 I estimated varroa infestation at 3.5% across the colony. The queen, clearly marked R-042, was active and producing well. I measured comb spacing at 12 mm between frames and noted the brood nest humidity was about 62% relative humidity. To help stores I fed 2.5 kg of sugar in two small portions. For disease monitoring I removed three sample frames, numbered 0, 2 and 5, and sent them for lab analysis. Overall the colony looked strong, with adequate food stores and brood, though the low varroa level suggests continued monitoring.\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"hive_varroa_load_perc\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 100\n    },\n    \"comb_spacing_mm\": {\n      \"type\": \"number\",\n      \"minimum\": 10\n    },\n    \"queen_mark_code\": {\n      \"type\": \"string\",\n      \"pattern\": \"^[A-Z]{1}-\\\\d{3}$\"\n    },\n    \"brood_humidity_relative\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 100\n    },\n    \"sugar_feeding_kg\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    },\n    \"sample_frame_ids\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"integer\",\n        \"minimum\": 0\n      },\n      \"minItems\": 1,\n      \"uniqueItems\": true\n    }\n  },\n  \"required\": [\n    \"hive_varroa_load_perc\",\n    \"queen_mark_code\",\n    \"sample_frame_ids\"\n  ],\n  \"additionalProperties\": false\n}\n\nInstruction: Parse the text and produce the corresponding JSON object that validates against the schema above. Include all fields present in the text. Do not include any explanatory text or surrounding code blocks; only emit the JSON object."
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "hive_varroa_load_perc": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "comb_spacing_mm": {
+        "type": "number",
+        "minimum": 10
+      },
+      "queen_mark_code": {
+        "type": "string",
+        "pattern": "^[A-Z]{1}-\\d{3}$"
+      },
+      "brood_humidity_relative": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "sugar_feeding_kg": {
+        "type": "number",
+        "minimum": 0
+      },
+      "sample_frame_ids": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "hive_varroa_load_perc",
+      "queen_mark_code",
+      "sample_frame_ids"
+    ],
+    "additionalProperties": false
+  },
+  "reference": {
+    "hive_varroa_load_perc": 3.5,
+    "comb_spacing_mm": 12,
+    "queen_mark_code": "R-042",
+    "brood_humidity_relative": 62,
+    "sugar_feeding_kg": 2.5,
+    "sample_frame_ids": [
+      0,
+      2,
+      5
+    ]
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "30bf2842eb888c5d60bfc5592782cfbca2f67100956313e099263c2376bf0a1c",
+  "input_sha256": "5d60cfdd996cc41e9d1c75d9b662b022a818ce6e538b2968b9f347e7e19a4ef8",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/hive_varroa_load_perc/type",
+      "instance_pointer": "/hive_varroa_load_perc"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/hive_varroa_load_perc/minimum",
+      "instance_pointer": "/hive_varroa_load_perc"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/hive_varroa_load_perc/maximum",
+      "instance_pointer": "/hive_varroa_load_perc"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/comb_spacing_mm/type",
+      "instance_pointer": "/comb_spacing_mm"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/comb_spacing_mm/minimum",
+      "instance_pointer": "/comb_spacing_mm"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/queen_mark_code/type",
+      "instance_pointer": "/queen_mark_code"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/queen_mark_code/pattern",
+      "instance_pointer": "/queen_mark_code"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/brood_humidity_relative/type",
+      "instance_pointer": "/brood_humidity_relative"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/brood_humidity_relative/minimum",
+      "instance_pointer": "/brood_humidity_relative"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/brood_humidity_relative/maximum",
+      "instance_pointer": "/brood_humidity_relative"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sugar_feeding_kg/type",
+      "instance_pointer": "/sugar_feeding_kg"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/sugar_feeding_kg/minimum",
+      "instance_pointer": "/sugar_feeding_kg"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sample_frame_ids/type",
+      "instance_pointer": "/sample_frame_ids"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/sample_frame_ids/minItems",
+      "instance_pointer": "/sample_frame_ids"
+    },
+    {
+      "feature": "uniqueItems_scalars",
+      "schema_pointer": "/properties/sample_frame_ids/uniqueItems",
+      "instance_pointer": "/sample_frame_ids"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sample_frame_ids/items/type",
+      "instance_pointer": "/sample_frame_ids/0"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/sample_frame_ids/items/minimum",
+      "instance_pointer": "/sample_frame_ids/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sample_frame_ids/items/type",
+      "instance_pointer": "/sample_frame_ids/1"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/sample_frame_ids/items/minimum",
+      "instance_pointer": "/sample_frame_ids/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sample_frame_ids/items/type",
+      "instance_pointer": "/sample_frame_ids/2"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/sample_frame_ids/items/minimum",
+      "instance_pointer": "/sample_frame_ids/2"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "maximum",
+    "minItems",
+    "minimum",
+    "pattern",
+    "required",
+    "type",
+    "uniqueItems_scalars"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-042",
+    "schema_sha256": "30bf2842eb888c5d60bfc5592782cfbca2f67100956313e099263c2376bf0a1c",
+    "conversion_seconds": 0.0004785000055562705,
+    "status": "accepted",
+    "seconds": 0.0017785000090952963,
+    "diagnostics": ""
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-042",
+    "schema_sha256": "30bf2842eb888c5d60bfc5592782cfbca2f67100956313e099263c2376bf0a1c",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"hive_varroa_load_perc\":3.5,\"comb_spacing_mm\":12,\"queen_mark_code\":\"R-042\",\"brood_humidity_relative\":62,\"sugar_feeding_kg\":2.5,\"sample_frame_ids\":[0,2,5]}",
+      "sha256": "b957db99288ea6784a81d3ca3e6f6f7dde6cacfc623d07d1f413de2aa893a2fa"
+    },
+    "tested_mutations": 1,
+    "admitted_invalid": [
+      {
+        "feature": "uniqueItems_scalars",
+        "mutation": "duplicate_item",
+        "schema_pointer": "/properties/sample_frame_ids/uniqueItems",
+        "instance_pointer": "/sample_frame_ids",
+        "instance": {
+          "hive_varroa_load_perc": 3.5,
+          "comb_spacing_mm": 12,
+          "queen_mark_code": "R-042",
+          "brood_humidity_relative": 62,
+          "sugar_feeding_kg": 2.5,
+          "sample_frame_ids": [
+            0,
+            0,
+            5
+          ]
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "uniqueItems",
+            "path": [
+              "sample_frame_ids"
+            ],
+            "schema_path": [
+              "properties",
+              "sample_frame_ids",
+              "uniqueItems"
+            ],
+            "message": "[0, 0, 5] has non-unique elements"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"hive_varroa_load_perc\":3.5,\"comb_spacing_mm\":12,\"queen_mark_code\":\"R-042\",\"brood_humidity_relative\":62,\"sugar_feeding_kg\":2.5,\"sample_frame_ids\":[0,0,5]}",
+          "sha256": "26cfd7ead12bfed7d93ad087cdc806a0769c1bbbed67d70a3b71779fd836030b"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "existing_original60_rubric_reusable_after_identity_check"
+}

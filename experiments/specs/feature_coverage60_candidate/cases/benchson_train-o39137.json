@@ -1,0 +1,299 @@
+{
+  "id": "benchson_train-o39137",
+  "upstream_id": "o39137",
+  "suite": "benchson_train",
+  "input": {
+    "kind": "create_by_description",
+    "prompt_or_description": "Hi team,\n\nFor the upcoming universal build of **my‑app**, we’ll be targeting the standard browser configuration (`my-app:build`) and the server bundle (`my-app:server`). Before each run the output directory will be cleared, as the `deleteOutputPath` flag is set to true, while verbose logging remains disabled. The file‑loader will not emit files (`fileLoaderEmitFile` = false), and we’re keeping the legacy whitelist of external dependencies limited to **express** and **cors**.\n\nThe build will also apply two file replacements: the environment file `src/environments/environment.ts` will be swapped out for the production version `src/environments/environment.prod.ts`, and the generic file `original.txt` will be replaced with `replacement.txt`. We’re using the partial Webpack configurations located at `webpack.browser.config.js` for the browser side and `webpack.server.config.js` for the server side. Let me know if any adjustments are needed."
+  },
+  "schema": {
+    "additionalProperties": false,
+    "definitions": {
+      "fileReplacement": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "replaceWith": {
+                "type": "string"
+              },
+              "src": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "src",
+              "replaceWith"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "replace": {
+                "type": "string"
+              },
+              "with": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "replace",
+              "with"
+            ],
+            "type": "object"
+          }
+        ]
+      }
+    },
+    "description": "Universal target options for Build Facade.",
+    "properties": {
+      "browserTarget": {
+        "description": "Target to browser.",
+        "type": "string"
+      },
+      "bundleDependenciesWhitelist": {
+        "description": "DEPRECATED use \"externalDependencies\" in server builder",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "deleteOutputPath": {
+        "default": true,
+        "description": "Delete the output path before building.",
+        "type": "boolean"
+      },
+      "fileLoaderEmitFile": {
+        "default": false,
+        "description": "DEPRECATED server builder doesn't emit any file since angular v9",
+        "type": "boolean"
+      },
+      "fileReplacements": {
+        "default": [],
+        "description": "Replace files with other files in the build.",
+        "items": {
+          "$ref": "#/definitions/fileReplacement"
+        },
+        "type": "array"
+      },
+      "partialBrowserConfig": {
+        "description": "Partial webpack config for browser.",
+        "type": "string"
+      },
+      "partialServerConfig": {
+        "description": "Partial webpack config for server.",
+        "type": "string"
+      },
+      "serverTarget": {
+        "description": "Target to server.",
+        "type": "string"
+      },
+      "verbose": {
+        "default": false,
+        "description": "Adds more details to output logging.",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "browserTarget",
+      "serverTarget"
+    ],
+    "title": "Universal Target",
+    "type": "object"
+  },
+  "reference": {
+    "browserTarget": "my-app:build",
+    "serverTarget": "my-app:server",
+    "deleteOutputPath": true,
+    "verbose": false,
+    "fileLoaderEmitFile": false,
+    "bundleDependenciesWhitelist": [
+      "express",
+      "cors"
+    ],
+    "fileReplacements": [
+      {
+        "src": "src/environments/environment.ts",
+        "replaceWith": "src/environments/environment.prod.ts"
+      },
+      {
+        "replace": "original.txt",
+        "with": "replacement.txt"
+      }
+    ],
+    "partialBrowserConfig": "webpack.browser.config.js",
+    "partialServerConfig": "webpack.server.config.js"
+  },
+  "provenance": {
+    "dataset": "aviv1ron1/Benchson",
+    "revision": "7962b0947f7d96eb3a0e6b9b928d939c7f3061a6",
+    "file": "create/train.jsonl",
+    "url": "https://huggingface.co/datasets/aviv1ron1/Benchson/resolve/7962b0947f7d96eb3a0e6b9b928d939c7f3061a6/create/train.jsonl",
+    "file_sha256": "cc917a98100d5b999ab78af53120707d080726778dd316ac2d24a2cad60e8759",
+    "license": "MIT"
+  },
+  "schema_sha256": "5e9c9ca1ac06f8844d098bece35b1f4481cafe4d54c3e64b2f2e16be4f70a5be",
+  "input_sha256": "419a2e0a4ab02ad40c25c724bcd1f4d178cea72f7e6616570600a280d7b79f8e",
+  "contrast": "shared_coverage_control",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/browserTarget/type",
+      "instance_pointer": "/browserTarget"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/serverTarget/type",
+      "instance_pointer": "/serverTarget"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/deleteOutputPath/type",
+      "instance_pointer": "/deleteOutputPath"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/verbose/type",
+      "instance_pointer": "/verbose"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/fileLoaderEmitFile/type",
+      "instance_pointer": "/fileLoaderEmitFile"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/bundleDependenciesWhitelist/type",
+      "instance_pointer": "/bundleDependenciesWhitelist"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/bundleDependenciesWhitelist/items/type",
+      "instance_pointer": "/bundleDependenciesWhitelist/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/bundleDependenciesWhitelist/items/type",
+      "instance_pointer": "/bundleDependenciesWhitelist/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/fileReplacements/type",
+      "instance_pointer": "/fileReplacements"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/properties/fileReplacements/items/$ref",
+      "instance_pointer": "/fileReplacements/0"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/definitions/fileReplacement/oneOf",
+      "instance_pointer": "/fileReplacements/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/fileReplacement/oneOf/0/type",
+      "instance_pointer": "/fileReplacements/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/definitions/fileReplacement/oneOf/0/required",
+      "instance_pointer": "/fileReplacements/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/fileReplacement/oneOf/0/additionalProperties",
+      "instance_pointer": "/fileReplacements/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/fileReplacement/oneOf/0/properties/src/type",
+      "instance_pointer": "/fileReplacements/0/src"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/fileReplacement/oneOf/0/properties/replaceWith/type",
+      "instance_pointer": "/fileReplacements/0/replaceWith"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/properties/fileReplacements/items/$ref",
+      "instance_pointer": "/fileReplacements/1"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/definitions/fileReplacement/oneOf",
+      "instance_pointer": "/fileReplacements/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/fileReplacement/oneOf/1/type",
+      "instance_pointer": "/fileReplacements/1"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/definitions/fileReplacement/oneOf/1/required",
+      "instance_pointer": "/fileReplacements/1"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/fileReplacement/oneOf/1/additionalProperties",
+      "instance_pointer": "/fileReplacements/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/fileReplacement/oneOf/1/properties/replace/type",
+      "instance_pointer": "/fileReplacements/1/replace"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/fileReplacement/oneOf/1/properties/with/type",
+      "instance_pointer": "/fileReplacements/1/with"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/partialBrowserConfig/type",
+      "instance_pointer": "/partialBrowserConfig"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/partialServerConfig/type",
+      "instance_pointer": "/partialServerConfig"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "oneOf",
+    "required",
+    "static_local_ref",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "benchson_train-o39137",
+    "schema_sha256": "5e9c9ca1ac06f8844d098bece35b1f4481cafe4d54c3e64b2f2e16be4f70a5be",
+    "conversion_seconds": 0.00031216700153890997,
+    "status": "accepted",
+    "seconds": 0.0014490419998764992,
+    "diagnostics": "[21:50:19] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n"
+  },
+  "enforcement_probe": null,
+  "selection_reason": "Source-reviewed feature-diversity control; maximize new activated feature tags, then source-family diversity, breadth and stable ID.",
+  "semantic_rubric_status": "source_reviewed_specification_executable_adapter_pending"
+}

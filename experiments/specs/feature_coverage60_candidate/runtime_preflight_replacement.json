@@ -1,0 +1,33 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "vocabulary_sha256": "b0cadb5c400c5729b11eb315ebdff70fd87f6557cfe25f35e3f24bfc0f001061",
+  "completion_policy": {
+    "max_value_bytes": 4096
+  },
+  "mask_mode": 2,
+  "measure_mass": true,
+  "scope": "CPU preparation and native execution with scripted fixtures; not learned generation or empirical semantic accuracy.",
+  "results": [
+    {
+      "id": "mdonigian-eval-140",
+      "schema_sha256": "429451a54d6fe239e7eca83d5503cd76aa29cbe589b2992823ed3463e160af8c",
+      "preparation": "prepared",
+      "timings": {
+        "compile_seconds": 0.30862079199869186,
+        "mask_prepare_seconds": 1.0104995000001509,
+        "prepare_seconds": 1.5661996660055593,
+        "mode": "cold"
+      },
+      "semantic_start": "need_input",
+      "stream_start": "need_stream_input",
+      "seconds": 1.937057624993031,
+      "reference_runtime": {
+        "accepted_value": true,
+        "status": "success",
+        "code": null,
+        "holes": 11
+      }
+    }
+  ]
+}

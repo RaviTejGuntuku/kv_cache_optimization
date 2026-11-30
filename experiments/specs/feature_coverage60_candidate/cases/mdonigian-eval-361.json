@@ -1,0 +1,357 @@
+{
+  "id": "mdonigian-eval-361",
+  "upstream_id": "eval-361",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Log entry:\nYesterday I worked DX/KD2FOX on 14195.0 kHz using SSB. The exchange was brief but clear; I recorded the contact time as 2026-03-11T18:23:00Z (UTC). His signal into my receiver measured about -73 dBm. He gave his grid as FN20BR and mentioned his vertical antenna was approximately 12.5 m above the ground. The prefix DX/ indicated a temporary operation from his end. I logged the frequency (14195.0 kHz), the mode (SSB), the UTC timestamp (2026-03-11T18:23:00Z), the signal report, grid locator, and antenna height for my station log.\n\nTask: Extract the information from the text above and produce a single JSON object that conforms exactly to the following JSON Schema. Output only the JSON object (no extra text, no explanation). Ensure types and formats match the schema and do not include any properties not listed.\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"additionalProperties\": false,\n  \"properties\": {\n    \"callsign_prefix\": {\n      \"type\": \"string\",\n      \"pattern\": \"^([A-Z]{1,3}\\\\/)?[A-Z0-9]{3,6}$\"\n    },\n    \"frequency_khz\": {\n      \"type\": \"number\",\n      \"minimum\": 0.1,\n      \"maximum\": 300000,\n      \"multipleOf\": 0.1\n    },\n    \"modulation\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"CW\",\n        \"SSB\",\n        \"FM\",\n        \"AM\",\n        \"FT8\",\n        \"PSK31\"\n      ]\n    },\n    \"signal_report_rssi_dbm\": {\n      \"type\": \"integer\",\n      \"minimum\": -140,\n      \"maximum\": 0\n    },\n    \"contact_time\": {\n      \"type\": \"string\",\n      \"format\": \"date-time\"\n    },\n    \"grid_locator\": {\n      \"type\": \"string\",\n      \"pattern\": \"^[A-R]{2}[0-9]{2}[A-X]{2}$\"\n    },\n    \"antenna_height_m\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 200,\n      \"multipleOf\": 0.1\n    }\n  },\n  \"required\": [\n    \"callsign_prefix\",\n    \"frequency_khz\",\n    \"modulation\",\n    \"contact_time\"\n  ]\n}\n"
+  },
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "callsign_prefix": {
+        "type": "string",
+        "pattern": "^([A-Z]{1,3}\\/)?[A-Z0-9]{3,6}$"
+      },
+      "frequency_khz": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 300000,
+        "multipleOf": 0.1
+      },
+      "modulation": {
+        "type": "string",
+        "enum": [
+          "CW",
+          "SSB",
+          "FM",
+          "AM",
+          "FT8",
+          "PSK31"
+        ]
+      },
+      "signal_report_rssi_dbm": {
+        "type": "integer",
+        "minimum": -140,
+        "maximum": 0
+      },
+      "contact_time": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "grid_locator": {
+        "type": "string",
+        "pattern": "^[A-R]{2}[0-9]{2}[A-X]{2}$"
+      },
+      "antenna_height_m": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 200,
+        "multipleOf": 0.1
+      }
+    },
+    "required": [
+      "callsign_prefix",
+      "frequency_khz",
+      "modulation",
+      "contact_time"
+    ]
+  },
+  "reference": {
+    "callsign_prefix": "DX/KD2FOX",
+    "frequency_khz": 14195.0,
+    "modulation": "SSB",
+    "signal_report_rssi_dbm": -73,
+    "contact_time": "2026-03-11T18:23:00Z",
+    "grid_locator": "FN20BR",
+    "antenna_height_m": 12.5
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "0cff8512c1beb292f44b4427e3cfa3f45c2c04bfc98b1c876d084d6e3bb4d398",
+  "input_sha256": "a68c0102795b8da30540d2b4ae09ab0655a2fd33748a24282bf377a0e305c503",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/callsign_prefix/type",
+      "instance_pointer": "/callsign_prefix"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/callsign_prefix/pattern",
+      "instance_pointer": "/callsign_prefix"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/frequency_khz/type",
+      "instance_pointer": "/frequency_khz"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/frequency_khz/minimum",
+      "instance_pointer": "/frequency_khz"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/frequency_khz/maximum",
+      "instance_pointer": "/frequency_khz"
+    },
+    {
+      "feature": "multipleOf",
+      "schema_pointer": "/properties/frequency_khz/multipleOf",
+      "instance_pointer": "/frequency_khz"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/modulation/type",
+      "instance_pointer": "/modulation"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/modulation/enum",
+      "instance_pointer": "/modulation"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/signal_report_rssi_dbm/type",
+      "instance_pointer": "/signal_report_rssi_dbm"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/signal_report_rssi_dbm/minimum",
+      "instance_pointer": "/signal_report_rssi_dbm"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/signal_report_rssi_dbm/maximum",
+      "instance_pointer": "/signal_report_rssi_dbm"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/contact_time/type",
+      "instance_pointer": "/contact_time"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/grid_locator/type",
+      "instance_pointer": "/grid_locator"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/grid_locator/pattern",
+      "instance_pointer": "/grid_locator"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/antenna_height_m/type",
+      "instance_pointer": "/antenna_height_m"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/antenna_height_m/minimum",
+      "instance_pointer": "/antenna_height_m"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/antenna_height_m/maximum",
+      "instance_pointer": "/antenna_height_m"
+    },
+    {
+      "feature": "multipleOf",
+      "schema_pointer": "/properties/antenna_height_m/multipleOf",
+      "instance_pointer": "/antenna_height_m"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "enum",
+    "maximum",
+    "minimum",
+    "multipleOf",
+    "pattern",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-361",
+    "schema_sha256": "0cff8512c1beb292f44b4427e3cfa3f45c2c04bfc98b1c876d084d6e3bb4d398",
+    "conversion_seconds": 0.0006613330042455345,
+    "status": "accepted",
+    "seconds": 0.0023558329994557425,
+    "diagnostics": "[21:50:24] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:1056: Warning: multipleOf is not supported for type:number; ignoring multipleOf\n[21:50:24] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:1056: Warning: multipleOf is not supported for type:number; ignoring multipleOf\n"
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-361",
+    "schema_sha256": "0cff8512c1beb292f44b4427e3cfa3f45c2c04bfc98b1c876d084d6e3bb4d398",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"callsign_prefix\":\"DX/KD2FOX\",\"frequency_khz\":14195.0,\"modulation\":\"SSB\",\"signal_report_rssi_dbm\":-73,\"contact_time\":\"2026-03-11T18:23:00Z\",\"grid_locator\":\"FN20BR\",\"antenna_height_m\":12.5}",
+      "sha256": "f84b60820f3546f2299ec7e35d40c97ae357b64a95ec33e26d7c988ae3ca34d1"
+    },
+    "tested_mutations": 6,
+    "admitted_invalid": [
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/frequency_khz/multipleOf",
+        "instance_pointer": "/frequency_khz",
+        "instance": {
+          "callsign_prefix": "DX/KD2FOX",
+          "frequency_khz": 14195.05,
+          "modulation": "SSB",
+          "signal_report_rssi_dbm": -73,
+          "contact_time": "2026-03-11T18:23:00Z",
+          "grid_locator": "FN20BR",
+          "antenna_height_m": 12.5
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "frequency_khz"
+            ],
+            "schema_path": [
+              "properties",
+              "frequency_khz",
+              "multipleOf"
+            ],
+            "message": "14195.05 is not an exact multiple of 0.1"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"callsign_prefix\":\"DX/KD2FOX\",\"frequency_khz\":14195.05,\"modulation\":\"SSB\",\"signal_report_rssi_dbm\":-73,\"contact_time\":\"2026-03-11T18:23:00Z\",\"grid_locator\":\"FN20BR\",\"antenna_height_m\":12.5}",
+          "sha256": "78ac30e18bc707ea2e2f709ea82f851ffbd96ff3f0f1f1514ba6340aeb899b34"
+        }
+      },
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/frequency_khz/multipleOf",
+        "instance_pointer": "/frequency_khz",
+        "instance": {
+          "callsign_prefix": "DX/KD2FOX",
+          "frequency_khz": 14194.95,
+          "modulation": "SSB",
+          "signal_report_rssi_dbm": -73,
+          "contact_time": "2026-03-11T18:23:00Z",
+          "grid_locator": "FN20BR",
+          "antenna_height_m": 12.5
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "frequency_khz"
+            ],
+            "schema_path": [
+              "properties",
+              "frequency_khz",
+              "multipleOf"
+            ],
+            "message": "14194.95 is not an exact multiple of 0.1"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"callsign_prefix\":\"DX/KD2FOX\",\"frequency_khz\":14194.95,\"modulation\":\"SSB\",\"signal_report_rssi_dbm\":-73,\"contact_time\":\"2026-03-11T18:23:00Z\",\"grid_locator\":\"FN20BR\",\"antenna_height_m\":12.5}",
+          "sha256": "4d121dc6715e57bd4154cc0a61a669995a2d0cda3aac343df62acee8f68ae8ad"
+        }
+      },
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/antenna_height_m/multipleOf",
+        "instance_pointer": "/antenna_height_m",
+        "instance": {
+          "callsign_prefix": "DX/KD2FOX",
+          "frequency_khz": 14195.0,
+          "modulation": "SSB",
+          "signal_report_rssi_dbm": -73,
+          "contact_time": "2026-03-11T18:23:00Z",
+          "grid_locator": "FN20BR",
+          "antenna_height_m": 12.55
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "antenna_height_m"
+            ],
+            "schema_path": [
+              "properties",
+              "antenna_height_m",
+              "multipleOf"
+            ],
+            "message": "12.55 is not an exact multiple of 0.1"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"callsign_prefix\":\"DX/KD2FOX\",\"frequency_khz\":14195.0,\"modulation\":\"SSB\",\"signal_report_rssi_dbm\":-73,\"contact_time\":\"2026-03-11T18:23:00Z\",\"grid_locator\":\"FN20BR\",\"antenna_height_m\":12.55}",
+          "sha256": "a54642f22dbee560780f165a70d407486d2f2168538c16b53fb4293a4a486894"
+        }
+      },
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/antenna_height_m/multipleOf",
+        "instance_pointer": "/antenna_height_m",
+        "instance": {
+          "callsign_prefix": "DX/KD2FOX",
+          "frequency_khz": 14195.0,
+          "modulation": "SSB",
+          "signal_report_rssi_dbm": -73,
+          "contact_time": "2026-03-11T18:23:00Z",
+          "grid_locator": "FN20BR",
+          "antenna_height_m": 12.45
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "antenna_height_m"
+            ],
+            "schema_path": [
+              "properties",
+              "antenna_height_m",
+              "multipleOf"
+            ],
+            "message": "12.45 is not an exact multiple of 0.1"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"callsign_prefix\":\"DX/KD2FOX\",\"frequency_khz\":14195.0,\"modulation\":\"SSB\",\"signal_report_rssi_dbm\":-73,\"contact_time\":\"2026-03-11T18:23:00Z\",\"grid_locator\":\"FN20BR\",\"antenna_height_m\":12.45}",
+          "sha256": "19268831ef7cc107a2b22a00b4860f132b980d050a20292cbe203bd9d99ce4e7"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "new_source_reviewed_specification_executable_adapter_pending"
+}

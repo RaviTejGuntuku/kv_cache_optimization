@@ -1,0 +1,294 @@
+{
+  "id": "mdonigian-eval-276",
+  "upstream_id": "eval-276",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Text to extract:\n\nAt the small aging room managed by affineur AF123, we have been monitoring a batch of farmhouse Tomme. This lot is labeled TOMME-07 and uses a washed rind technique; the team washes each wheel every 3 days with brine and cultures to build the desired surface flora. For traceability, the milk was unpasteurized — the wheels are raw — and were assigned batch trace BT-20250304-77 at milking. All handling notes, dates, and wash schedule are logged in the ledger. Please record the affineur identifier, varietal code, rind treatment, wash frequency, pasteurization status and the batch trace code for regulatory compliance.\n\nJSON Schema (use this to validate the output):\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"affineur_id\": {\n      \"type\": \"string\",\n      \"pattern\": \"^[A-Z0-9]{2,12}$\"\n    },\n    \"cheese_varietal_code\": {\n      \"type\": \"string\",\n      \"pattern\": \"^[A-Z]{2,6}-[0-9]{2}$\"\n    },\n    \"rind_treatment\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"washed\",\n        \"natural\",\n        \"bloomy\",\n        \"brined\"\n      ]\n    },\n    \"wash_frequency_days\": {\n      \"type\": \"integer\",\n      \"minimum\": 1\n    },\n    \"pasteurization_status\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"raw\",\n        \"pasteurized\"\n      ]\n    },\n    \"batch_trace_code\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"affineur_id\",\n    \"cheese_varietal_code\",\n    \"rind_treatment\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"rind_treatment\": {\n        \"const\": \"washed\"\n      }\n    },\n    \"required\": [\n      \"rind_treatment\"\n    ]\n  },\n  \"then\": {\n    \"required\": [\n      \"wash_frequency_days\"\n    ]\n  },\n  \"else\": {\n    \"not\": {\n      \"required\": [\n        \"wash_frequency_days\"\n      ]\n    }\n  },\n  \"allOf\": [\n    {\n      \"if\": {\n        \"properties\": {\n          \"pasteurization_status\": {\n            \"const\": \"raw\"\n          }\n        },\n        \"required\": [\n          \"pasteurization_status\"\n        ]\n      },\n      \"then\": {\n        \"required\": [\n          \"batch_trace_code\"\n        ]\n      }\n    }\n  ]\n}\n\nInstructions:\n- Extract the information from the provided text and produce a single JSON object that exactly conforms to the given JSON Schema.\n- Include all required fields and any conditionally required fields implied by the schema (for example, wash_frequency_days if rind_treatment is \"washed\", and batch_trace_code if pasteurization_status is \"raw\").\n- Use the exact field names from the schema and the correct JSON types.\n- Output only the JSON object and nothing else (no explanations, no surrounding text)."
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "affineur_id": {
+        "type": "string",
+        "pattern": "^[A-Z0-9]{2,12}$"
+      },
+      "cheese_varietal_code": {
+        "type": "string",
+        "pattern": "^[A-Z]{2,6}-[0-9]{2}$"
+      },
+      "rind_treatment": {
+        "type": "string",
+        "enum": [
+          "washed",
+          "natural",
+          "bloomy",
+          "brined"
+        ]
+      },
+      "wash_frequency_days": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "pasteurization_status": {
+        "type": "string",
+        "enum": [
+          "raw",
+          "pasteurized"
+        ]
+      },
+      "batch_trace_code": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "affineur_id",
+      "cheese_varietal_code",
+      "rind_treatment"
+    ],
+    "if": {
+      "properties": {
+        "rind_treatment": {
+          "const": "washed"
+        }
+      },
+      "required": [
+        "rind_treatment"
+      ]
+    },
+    "then": {
+      "required": [
+        "wash_frequency_days"
+      ]
+    },
+    "else": {
+      "not": {
+        "required": [
+          "wash_frequency_days"
+        ]
+      }
+    },
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "pasteurization_status": {
+              "const": "raw"
+            }
+          },
+          "required": [
+            "pasteurization_status"
+          ]
+        },
+        "then": {
+          "required": [
+            "batch_trace_code"
+          ]
+        }
+      }
+    ]
+  },
+  "reference": {
+    "affineur_id": "AF123",
+    "cheese_varietal_code": "TOMME-07",
+    "rind_treatment": "washed",
+    "wash_frequency_days": 3,
+    "pasteurization_status": "raw",
+    "batch_trace_code": "BT-20250304-77"
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "7ce04be372a4b2ed2c0dd789c12d419d52e5bcb9d567a69f01951de0c28ae454",
+  "input_sha256": "1d1c9d82d6e0bd03a39ae319e76f8074f4bbff2909df4f98034c2a3aa88556de",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/affineur_id/type",
+      "instance_pointer": "/affineur_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/affineur_id/pattern",
+      "instance_pointer": "/affineur_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cheese_varietal_code/type",
+      "instance_pointer": "/cheese_varietal_code"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/cheese_varietal_code/pattern",
+      "instance_pointer": "/cheese_varietal_code"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/rind_treatment/type",
+      "instance_pointer": "/rind_treatment"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/rind_treatment/enum",
+      "instance_pointer": "/rind_treatment"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/wash_frequency_days/type",
+      "instance_pointer": "/wash_frequency_days"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/wash_frequency_days/minimum",
+      "instance_pointer": "/wash_frequency_days"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/pasteurization_status/type",
+      "instance_pointer": "/pasteurization_status"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/pasteurization_status/enum",
+      "instance_pointer": "/pasteurization_status"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/batch_trace_code/type",
+      "instance_pointer": "/batch_trace_code"
+    },
+    {
+      "feature": "conditional_then",
+      "schema_pointer": "/if",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/then/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "allOf",
+      "schema_pointer": "/allOf",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "conditional_then",
+      "schema_pointer": "/allOf/0/if",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/allOf/0/then/required",
+      "instance_pointer": ""
+    }
+  ],
+  "active_feature_tags": [
+    "allOf",
+    "conditional_then",
+    "enum",
+    "minimum",
+    "pattern",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-276",
+    "schema_sha256": "7ce04be372a4b2ed2c0dd789c12d419d52e5bcb9d567a69f01951de0c28ae454",
+    "conversion_seconds": 0.00019241600239183754,
+    "status": "accepted",
+    "seconds": 0.0006523750053020194,
+    "diagnostics": ""
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-276",
+    "schema_sha256": "7ce04be372a4b2ed2c0dd789c12d419d52e5bcb9d567a69f01951de0c28ae454",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"affineur_id\":\"AF123\",\"cheese_varietal_code\":\"TOMME-07\",\"rind_treatment\":\"washed\",\"wash_frequency_days\":3,\"pasteurization_status\":\"raw\",\"batch_trace_code\":\"BT-20250304-77\"}",
+      "sha256": "e32442d7f31b4a6fa9234f7b01b602ab57dd539f2509fe5fc655c42448b828e3"
+    },
+    "tested_mutations": 2,
+    "admitted_invalid": [
+      {
+        "feature": "conditional_then",
+        "mutation": "remove_conditionally_required_wash_frequency_days",
+        "schema_pointer": "/if",
+        "instance_pointer": "",
+        "instance": {
+          "affineur_id": "AF123",
+          "cheese_varietal_code": "TOMME-07",
+          "rind_treatment": "washed",
+          "pasteurization_status": "raw",
+          "batch_trace_code": "BT-20250304-77"
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "required",
+            "path": [],
+            "schema_path": [
+              "then",
+              "required"
+            ],
+            "message": "'wash_frequency_days' is a required property"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"affineur_id\":\"AF123\",\"cheese_varietal_code\":\"TOMME-07\",\"rind_treatment\":\"washed\",\"pasteurization_status\":\"raw\",\"batch_trace_code\":\"BT-20250304-77\"}",
+          "sha256": "fd8b86937c12a50799448f4981c34752df20d1854cde79b86aeef872229cf725"
+        }
+      },
+      {
+        "feature": "conditional_then",
+        "mutation": "remove_conditionally_required_batch_trace_code",
+        "schema_pointer": "/allOf/0/if",
+        "instance_pointer": "",
+        "instance": {
+          "affineur_id": "AF123",
+          "cheese_varietal_code": "TOMME-07",
+          "rind_treatment": "washed",
+          "wash_frequency_days": 3,
+          "pasteurization_status": "raw"
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "required",
+            "path": [],
+            "schema_path": [
+              "allOf",
+              0,
+              "then",
+              "required"
+            ],
+            "message": "'batch_trace_code' is a required property"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"affineur_id\":\"AF123\",\"cheese_varietal_code\":\"TOMME-07\",\"rind_treatment\":\"washed\",\"wash_frequency_days\":3,\"pasteurization_status\":\"raw\"}",
+          "sha256": "7a5973c20fbd18448f75c1bdd66f19cc759e10252738272aae59e405e23ad0c8"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "existing_original60_rubric_reusable_after_identity_check"
+}

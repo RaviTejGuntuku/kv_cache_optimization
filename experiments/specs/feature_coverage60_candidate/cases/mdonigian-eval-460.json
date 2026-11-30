@@ -1,0 +1,268 @@
+{
+  "id": "mdonigian-eval-460",
+  "upstream_id": "eval-460",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Below is a short technical description. Extract the data it contains and return a single JSON object that exactly matches the provided JSON Schema (no additional properties, all patterns and constraints must be respected). Output only the JSON object and nothing else.\n\nText:\nI inspected an early 20th-century hand press marked TY-482901 and noted that the platen diameter measures 240.0 millimeters across. The key lever profile is Offset-45 and it looks original to the machine. The job will be a re-riveting restoration rather than rebushing or re-enameling. Surface patina is moderate, rated 3.7 on a 0–10 scale. For the work, bring lubricant, brass shims and an oxide removal kit. Riveting specifics were recorded: the pin gauge required is 1.25 mm and the counter die is stamped CF09-DIE on the tool. Proceed with re-riveting after verifying the die fit.\n\nSchema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"serial_index\": {\n      \"type\": \"string\",\n      \"pattern\": \"^TY-\\\\d{6}$\"\n    },\n    \"platen_diameter_mm\": {\n      \"type\": \"number\",\n      \"minimum\": 1\n    },\n    \"key_lever_profile\": {\n      \"type\": \"string\",\n      \"minLength\": 5\n    },\n    \"restoration_type\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"rebushing\",\n        \"re-riveting\",\n        \"re-enameling\"\n      ]\n    },\n    \"patina_score\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 10\n    },\n    \"required\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\",\n        \"minLength\": 3\n      },\n      \"minItems\": 1\n    },\n    \"riveting\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"pin_gauge_mm\": {\n          \"type\": \"number\",\n          \"minimum\": 0.1\n        },\n        \"counter_die_id\": {\n          \"type\": \"string\",\n          \"pattern\": \"^[A-Z]{2}[0-9]{2}-DIE$\"\n        }\n      },\n      \"required\": [\n        \"pin_gauge_mm\",\n        \"counter_die_id\"\n      ],\n      \"additionalProperties\": false\n    }\n  },\n  \"required\": [\n    \"serial_index\",\n    \"platen_diameter_mm\",\n    \"restoration_type\",\n    \"riveting\"\n  ],\n  \"additionalProperties\": false\n}\n\nRequirements for your output:\n- Produce one JSON object that conforms exactly to the schema above.\n- Include only the properties that are allowable by the schema. Do not add extra keys.\n- Ensure string patterns, string lengths, numeric ranges, and array constraints are satisfied.\n- Do not include any explanatory text; return only the JSON object.\n"
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "serial_index": {
+        "type": "string",
+        "pattern": "^TY-\\d{6}$"
+      },
+      "platen_diameter_mm": {
+        "type": "number",
+        "minimum": 1
+      },
+      "key_lever_profile": {
+        "type": "string",
+        "minLength": 5
+      },
+      "restoration_type": {
+        "type": "string",
+        "enum": [
+          "rebushing",
+          "re-riveting",
+          "re-enameling"
+        ]
+      },
+      "patina_score": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10
+      },
+      "required": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 3
+        },
+        "minItems": 1
+      },
+      "riveting": {
+        "type": "object",
+        "properties": {
+          "pin_gauge_mm": {
+            "type": "number",
+            "minimum": 0.1
+          },
+          "counter_die_id": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}[0-9]{2}-DIE$"
+          }
+        },
+        "required": [
+          "pin_gauge_mm",
+          "counter_die_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "serial_index",
+      "platen_diameter_mm",
+      "restoration_type",
+      "riveting"
+    ],
+    "additionalProperties": false
+  },
+  "reference": {
+    "serial_index": "TY-482901",
+    "platen_diameter_mm": 240.0,
+    "key_lever_profile": "Offset-45",
+    "restoration_type": "re-riveting",
+    "patina_score": 3.7,
+    "required": [
+      "lubricant",
+      "brass shims",
+      "oxide removal kit"
+    ],
+    "riveting": {
+      "pin_gauge_mm": 1.25,
+      "counter_die_id": "CF09-DIE"
+    }
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "fbeb397b29becd3670797847d61b5fe72d0f81d5dd752d56e75f2f9abb481b71",
+  "input_sha256": "7a6f8d2a3d872967aa1b7be89388bef9c2aa86a1a6e44012f555ccff413ca537",
+  "contrast": "shared_coverage_control",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/serial_index/type",
+      "instance_pointer": "/serial_index"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/serial_index/pattern",
+      "instance_pointer": "/serial_index"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/platen_diameter_mm/type",
+      "instance_pointer": "/platen_diameter_mm"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/platen_diameter_mm/minimum",
+      "instance_pointer": "/platen_diameter_mm"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/key_lever_profile/type",
+      "instance_pointer": "/key_lever_profile"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/key_lever_profile/minLength",
+      "instance_pointer": "/key_lever_profile"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/restoration_type/type",
+      "instance_pointer": "/restoration_type"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/restoration_type/enum",
+      "instance_pointer": "/restoration_type"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/patina_score/type",
+      "instance_pointer": "/patina_score"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/patina_score/minimum",
+      "instance_pointer": "/patina_score"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/patina_score/maximum",
+      "instance_pointer": "/patina_score"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/required/type",
+      "instance_pointer": "/required"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/required/minItems",
+      "instance_pointer": "/required"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/required/items/type",
+      "instance_pointer": "/required/0"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/required/items/minLength",
+      "instance_pointer": "/required/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/required/items/type",
+      "instance_pointer": "/required/1"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/required/items/minLength",
+      "instance_pointer": "/required/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/required/items/type",
+      "instance_pointer": "/required/2"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/required/items/minLength",
+      "instance_pointer": "/required/2"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/riveting/type",
+      "instance_pointer": "/riveting"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/riveting/required",
+      "instance_pointer": "/riveting"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/riveting/additionalProperties",
+      "instance_pointer": "/riveting"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/riveting/properties/pin_gauge_mm/type",
+      "instance_pointer": "/riveting/pin_gauge_mm"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/riveting/properties/pin_gauge_mm/minimum",
+      "instance_pointer": "/riveting/pin_gauge_mm"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/riveting/properties/counter_die_id/type",
+      "instance_pointer": "/riveting/counter_die_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/riveting/properties/counter_die_id/pattern",
+      "instance_pointer": "/riveting/counter_die_id"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "enum",
+    "maximum",
+    "minItems",
+    "minLength",
+    "minimum",
+    "pattern",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-460",
+    "schema_sha256": "fbeb397b29becd3670797847d61b5fe72d0f81d5dd752d56e75f2f9abb481b71",
+    "conversion_seconds": 0.000578042003326118,
+    "status": "accepted",
+    "seconds": 0.002501333990949206,
+    "diagnostics": ""
+  },
+  "enforcement_probe": null,
+  "selection_reason": "Source-reviewed feature-diversity control; maximize new activated feature tags, then source-family diversity, breadth and stable ID.",
+  "semantic_rubric_status": "source_reviewed_specification_executable_adapter_pending"
+}

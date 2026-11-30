@@ -1,0 +1,342 @@
+{
+  "id": "mdonigian-eval-063",
+  "upstream_id": "eval-063",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Paragraph:\nAt the vintage community radio site operated under callsign VR-AX, the antenna assembly installed in 1978 sits atop a 45.2 meter mast and is tuned primarily for 145.0 MHz operation. The antenna provides about 6.5 dBi of gain and shows a nominal SWR of 1.5 on the main feed. The feedline used is LMR400, and the system was inspected twelve months ago during routine maintenance; the inspection included SWR measurements and connector checks and all measurements were recorded. Two original accessory units were noted with serials AS-01234 and AS-54321. The installation paperwork confirms compliance with heritage preservation requirements while preserving original cabling and feed geometry.\n\nSchema (use this exact schema to validate the extracted JSON):\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"callsign_prefix\": {\n      \"type\": \"string\",\n      \"pattern\": \"^VR-[A-Z]{2}$\"\n    },\n    \"antenna_gain_dbi\": {\n      \"type\": \"number\",\n      \"minimum\": -10.0,\n      \"maximum\": 20.0\n    },\n    \"mast_height_m\": {\n      \"type\": \"number\",\n      \"minimum\": 0.1,\n      \"maximum\": 200.0\n    },\n    \"frequency_primary_mhz\": {\n      \"type\": \"number\",\n      \"minimum\": 10.0,\n      \"maximum\": 3000.0\n    },\n    \"SWR_nominal\": {\n      \"type\": \"number\",\n      \"minimum\": 1.0,\n      \"maximum\": 10.0\n    },\n    \"installation_year\": {\n      \"type\": \"integer\",\n      \"minimum\": 1900,\n      \"maximum\": 2026\n    },\n    \"feedline_type_code\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"LMR400\",\n        \"RG58\",\n        \"RG213\",\n        \"WEAVE\",\n        \"COAX\"\n      ]\n    },\n    \"inspected_last_months\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 60\n    },\n    \"attachments_serials\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\",\n        \"pattern\": \"^AS-\\\\d{5}$\"\n      },\n      \"minItems\": 0,\n      \"maxItems\": 10,\n      \"uniqueItems\": true\n    }\n  },\n  \"required\": [\n    \"callsign_prefix\",\n    \"frequency_primary_mhz\",\n    \"mast_height_m\",\n    \"antenna_gain_dbi\",\n    \"installation_year\"\n  ],\n  \"additionalProperties\": false\n}\n\nTask:\nExtract the information from the paragraph above and produce a single JSON object that exactly conforms to the provided schema. Use the schema types and property names as given. Do not add any additional properties. Return only the JSON object as the model output (no explanatory text)."
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "callsign_prefix": {
+        "type": "string",
+        "pattern": "^VR-[A-Z]{2}$"
+      },
+      "antenna_gain_dbi": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 20.0
+      },
+      "mast_height_m": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 200.0
+      },
+      "frequency_primary_mhz": {
+        "type": "number",
+        "minimum": 10.0,
+        "maximum": 3000.0
+      },
+      "SWR_nominal": {
+        "type": "number",
+        "minimum": 1.0,
+        "maximum": 10.0
+      },
+      "installation_year": {
+        "type": "integer",
+        "minimum": 1900,
+        "maximum": 2026
+      },
+      "feedline_type_code": {
+        "type": "string",
+        "enum": [
+          "LMR400",
+          "RG58",
+          "RG213",
+          "WEAVE",
+          "COAX"
+        ]
+      },
+      "inspected_last_months": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 60
+      },
+      "attachments_serials": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^AS-\\d{5}$"
+        },
+        "minItems": 0,
+        "maxItems": 10,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "callsign_prefix",
+      "frequency_primary_mhz",
+      "mast_height_m",
+      "antenna_gain_dbi",
+      "installation_year"
+    ],
+    "additionalProperties": false
+  },
+  "reference": {
+    "callsign_prefix": "VR-AX",
+    "antenna_gain_dbi": 6.5,
+    "mast_height_m": 45.2,
+    "frequency_primary_mhz": 145.0,
+    "SWR_nominal": 1.5,
+    "installation_year": 1978,
+    "feedline_type_code": "LMR400",
+    "inspected_last_months": 12,
+    "attachments_serials": [
+      "AS-01234",
+      "AS-54321"
+    ]
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "9ec5a9c73d440cb7de44a4a7d4ee7a2a159baf60eac8d3306b35ff9427fbfae1",
+  "input_sha256": "cb035bf95d9940f7354b3897b108e87126c06e34a1112e9ae59015f62f92de71",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/callsign_prefix/type",
+      "instance_pointer": "/callsign_prefix"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/callsign_prefix/pattern",
+      "instance_pointer": "/callsign_prefix"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/antenna_gain_dbi/type",
+      "instance_pointer": "/antenna_gain_dbi"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/antenna_gain_dbi/minimum",
+      "instance_pointer": "/antenna_gain_dbi"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/antenna_gain_dbi/maximum",
+      "instance_pointer": "/antenna_gain_dbi"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/mast_height_m/type",
+      "instance_pointer": "/mast_height_m"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/mast_height_m/minimum",
+      "instance_pointer": "/mast_height_m"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/mast_height_m/maximum",
+      "instance_pointer": "/mast_height_m"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/frequency_primary_mhz/type",
+      "instance_pointer": "/frequency_primary_mhz"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/frequency_primary_mhz/minimum",
+      "instance_pointer": "/frequency_primary_mhz"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/frequency_primary_mhz/maximum",
+      "instance_pointer": "/frequency_primary_mhz"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/SWR_nominal/type",
+      "instance_pointer": "/SWR_nominal"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/SWR_nominal/minimum",
+      "instance_pointer": "/SWR_nominal"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/SWR_nominal/maximum",
+      "instance_pointer": "/SWR_nominal"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/installation_year/type",
+      "instance_pointer": "/installation_year"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/installation_year/minimum",
+      "instance_pointer": "/installation_year"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/installation_year/maximum",
+      "instance_pointer": "/installation_year"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/feedline_type_code/type",
+      "instance_pointer": "/feedline_type_code"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/feedline_type_code/enum",
+      "instance_pointer": "/feedline_type_code"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/inspected_last_months/type",
+      "instance_pointer": "/inspected_last_months"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/inspected_last_months/minimum",
+      "instance_pointer": "/inspected_last_months"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/inspected_last_months/maximum",
+      "instance_pointer": "/inspected_last_months"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/attachments_serials/type",
+      "instance_pointer": "/attachments_serials"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/attachments_serials/minItems",
+      "instance_pointer": "/attachments_serials"
+    },
+    {
+      "feature": "maxItems",
+      "schema_pointer": "/properties/attachments_serials/maxItems",
+      "instance_pointer": "/attachments_serials"
+    },
+    {
+      "feature": "uniqueItems_scalars",
+      "schema_pointer": "/properties/attachments_serials/uniqueItems",
+      "instance_pointer": "/attachments_serials"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/attachments_serials/items/type",
+      "instance_pointer": "/attachments_serials/0"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/attachments_serials/items/pattern",
+      "instance_pointer": "/attachments_serials/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/attachments_serials/items/type",
+      "instance_pointer": "/attachments_serials/1"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/attachments_serials/items/pattern",
+      "instance_pointer": "/attachments_serials/1"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "enum",
+    "maxItems",
+    "maximum",
+    "minItems",
+    "minimum",
+    "pattern",
+    "required",
+    "type",
+    "uniqueItems_scalars"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-063",
+    "schema_sha256": "9ec5a9c73d440cb7de44a4a7d4ee7a2a159baf60eac8d3306b35ff9427fbfae1",
+    "conversion_seconds": 0.0006791250052629039,
+    "status": "accepted",
+    "seconds": 0.004778540998813696,
+    "diagnostics": ""
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-063",
+    "schema_sha256": "9ec5a9c73d440cb7de44a4a7d4ee7a2a159baf60eac8d3306b35ff9427fbfae1",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"callsign_prefix\":\"VR-AX\",\"antenna_gain_dbi\":6.5,\"mast_height_m\":45.2,\"frequency_primary_mhz\":145.0,\"SWR_nominal\":1.5,\"installation_year\":1978,\"feedline_type_code\":\"LMR400\",\"inspected_last_months\":12,\"attachments_serials\":[\"AS-01234\",\"AS-54321\"]}",
+      "sha256": "c1af1a9f748a611adb35f80fb68f51e2d2cb3f0c12790d6edf4510c3ea3ebfef"
+    },
+    "tested_mutations": 1,
+    "admitted_invalid": [
+      {
+        "feature": "uniqueItems_scalars",
+        "mutation": "duplicate_item",
+        "schema_pointer": "/properties/attachments_serials/uniqueItems",
+        "instance_pointer": "/attachments_serials",
+        "instance": {
+          "callsign_prefix": "VR-AX",
+          "antenna_gain_dbi": 6.5,
+          "mast_height_m": 45.2,
+          "frequency_primary_mhz": 145.0,
+          "SWR_nominal": 1.5,
+          "installation_year": 1978,
+          "feedline_type_code": "LMR400",
+          "inspected_last_months": 12,
+          "attachments_serials": [
+            "AS-01234",
+            "AS-01234"
+          ]
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "uniqueItems",
+            "path": [
+              "attachments_serials"
+            ],
+            "schema_path": [
+              "properties",
+              "attachments_serials",
+              "uniqueItems"
+            ],
+            "message": "['AS-01234', 'AS-01234'] has non-unique elements"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"callsign_prefix\":\"VR-AX\",\"antenna_gain_dbi\":6.5,\"mast_height_m\":45.2,\"frequency_primary_mhz\":145.0,\"SWR_nominal\":1.5,\"installation_year\":1978,\"feedline_type_code\":\"LMR400\",\"inspected_last_months\":12,\"attachments_serials\":[\"AS-01234\",\"AS-01234\"]}",
+          "sha256": "b10abfd6760a6528e68a06efcbd77c35d1bb35fad63f4f2b8f3e000028504835"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "source_reviewed_specification_executable_adapter_pending"
+}

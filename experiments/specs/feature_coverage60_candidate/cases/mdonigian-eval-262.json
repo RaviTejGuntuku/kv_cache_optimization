@@ -1,0 +1,277 @@
+{
+  "id": "mdonigian-eval-262",
+  "upstream_id": "eval-262",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Paragraph:\nIn Coupe TR0456, the crew completed a planned clearcut across 12 hectares targeting mature stands marked for removal. The operation removed approximately 2350.5 cubic meters of merchantable timber. During the harvest, the team constructed seven skid trails to efficiently extract logs to the landing. To reduce long-term site impacts they will implement mitigation measures including scheduling heavy-machine work during the driest windows to limit rutting, installing waterbars and recontouring each skid trail to prevent erosion, and performing targeted subsoiling on compacted sections to restore soil porosity. All other operational notes confirm that the area and volumes are within permit limits and that environmental monitoring will follow the mitigation plan.\n\nSchema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"coupe_id\": {\n      \"type\": \"string\",\n      \"pattern\": \"^[A-Z]{2}\\\\d{3,6}$\"\n    },\n    \"harvest_type\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"clearcut\",\n        \"selective\",\n        \"shelterwood\"\n      ]\n    },\n    \"timber_volume_m3\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    },\n    \"skid_trail_count\": {\n      \"type\": \"integer\",\n      \"minimum\": 0\n    },\n    \"soil_compaction_index\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 1\n    },\n    \"mitigation_actions\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      },\n      \"minItems\": 0\n    }\n  },\n  \"required\": [\n    \"coupe_id\",\n    \"harvest_type\",\n    \"timber_volume_m3\"\n  ],\n  \"additionalProperties\": false,\n  \"if\": {\n    \"properties\": {\n      \"harvest_type\": {\n        \"const\": \"clearcut\"\n      }\n    }\n  },\n  \"then\": {\n    \"required\": [\n      \"skid_trail_count\",\n      \"mitigation_actions\"\n    ]\n  },\n  \"else\": {\n    \"required\": [\n      \"soil_compaction_index\"\n    ]\n  }\n}\n\nExtraction task:\nRead the paragraph above and extract the data required by the provided JSON Schema. Produce a single JSON object that exactly matches the schema: include only the schema properties, use the correct types (numbers as numbers, integers as integers, arrays where required), and satisfy all required and conditional fields. If harvest_type is \"clearcut\", include skid_trail_count and mitigation_actions. Do not include any additional properties. Output only the JSON object and nothing else."
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "coupe_id": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}\\d{3,6}$"
+      },
+      "harvest_type": {
+        "type": "string",
+        "enum": [
+          "clearcut",
+          "selective",
+          "shelterwood"
+        ]
+      },
+      "timber_volume_m3": {
+        "type": "number",
+        "minimum": 0
+      },
+      "skid_trail_count": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "soil_compaction_index": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "mitigation_actions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 0
+      }
+    },
+    "required": [
+      "coupe_id",
+      "harvest_type",
+      "timber_volume_m3"
+    ],
+    "additionalProperties": false,
+    "if": {
+      "properties": {
+        "harvest_type": {
+          "const": "clearcut"
+        }
+      }
+    },
+    "then": {
+      "required": [
+        "skid_trail_count",
+        "mitigation_actions"
+      ]
+    },
+    "else": {
+      "required": [
+        "soil_compaction_index"
+      ]
+    }
+  },
+  "reference": {
+    "coupe_id": "TR0456",
+    "harvest_type": "clearcut",
+    "timber_volume_m3": 2350.5,
+    "skid_trail_count": 7,
+    "mitigation_actions": [
+      "schedule heavy-machine work during the driest windows to limit rutting",
+      "install waterbars and recontour each skid trail to prevent erosion",
+      "perform targeted subsoiling on compacted sections to restore soil porosity"
+    ]
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "471c58a99f3056d1bf1a06c6a409e70d4042f5536feafef02c999d0151f70aaa",
+  "input_sha256": "22243d59a6735cfc70b304b0eabc540d1eb5dee13953924f55f469a0e2218df3",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/coupe_id/type",
+      "instance_pointer": "/coupe_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/coupe_id/pattern",
+      "instance_pointer": "/coupe_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/harvest_type/type",
+      "instance_pointer": "/harvest_type"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/harvest_type/enum",
+      "instance_pointer": "/harvest_type"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/timber_volume_m3/type",
+      "instance_pointer": "/timber_volume_m3"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/timber_volume_m3/minimum",
+      "instance_pointer": "/timber_volume_m3"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/skid_trail_count/type",
+      "instance_pointer": "/skid_trail_count"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/skid_trail_count/minimum",
+      "instance_pointer": "/skid_trail_count"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/mitigation_actions/type",
+      "instance_pointer": "/mitigation_actions"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/mitigation_actions/minItems",
+      "instance_pointer": "/mitigation_actions"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/mitigation_actions/items/type",
+      "instance_pointer": "/mitigation_actions/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/mitigation_actions/items/type",
+      "instance_pointer": "/mitigation_actions/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/mitigation_actions/items/type",
+      "instance_pointer": "/mitigation_actions/2"
+    },
+    {
+      "feature": "conditional_then",
+      "schema_pointer": "/if",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/then/required",
+      "instance_pointer": ""
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "conditional_then",
+    "enum",
+    "minItems",
+    "minimum",
+    "pattern",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-262",
+    "schema_sha256": "471c58a99f3056d1bf1a06c6a409e70d4042f5536feafef02c999d0151f70aaa",
+    "conversion_seconds": 0.0004312919918447733,
+    "status": "accepted",
+    "seconds": 0.0016300829884130508,
+    "diagnostics": ""
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-262",
+    "schema_sha256": "471c58a99f3056d1bf1a06c6a409e70d4042f5536feafef02c999d0151f70aaa",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"coupe_id\":\"TR0456\",\"harvest_type\":\"clearcut\",\"timber_volume_m3\":2350.5,\"skid_trail_count\":7,\"mitigation_actions\":[\"schedule heavy-machine work during the driest windows to limit rutting\",\"install waterbars and recontour each skid trail to prevent erosion\",\"perform targeted subsoiling on compacted sections to restore soil porosity\"]}",
+      "sha256": "c418f9ca0a2142ec2172a2091f33438217da6a7d81709ddfa85678919824bf77"
+    },
+    "tested_mutations": 2,
+    "admitted_invalid": [
+      {
+        "feature": "conditional_then",
+        "mutation": "remove_conditionally_required_skid_trail_count",
+        "schema_pointer": "/if",
+        "instance_pointer": "",
+        "instance": {
+          "coupe_id": "TR0456",
+          "harvest_type": "clearcut",
+          "timber_volume_m3": 2350.5,
+          "mitigation_actions": [
+            "schedule heavy-machine work during the driest windows to limit rutting",
+            "install waterbars and recontour each skid trail to prevent erosion",
+            "perform targeted subsoiling on compacted sections to restore soil porosity"
+          ]
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "required",
+            "path": [],
+            "schema_path": [
+              "then",
+              "required"
+            ],
+            "message": "'skid_trail_count' is a required property"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"coupe_id\":\"TR0456\",\"harvest_type\":\"clearcut\",\"timber_volume_m3\":2350.5,\"mitigation_actions\":[\"schedule heavy-machine work during the driest windows to limit rutting\",\"install waterbars and recontour each skid trail to prevent erosion\",\"perform targeted subsoiling on compacted sections to restore soil porosity\"]}",
+          "sha256": "1bbaaf0eb3b98bda728ee4e4a17fb8ad0f460169778178ba9642c740b416abb8"
+        }
+      },
+      {
+        "feature": "conditional_then",
+        "mutation": "remove_conditionally_required_mitigation_actions",
+        "schema_pointer": "/if",
+        "instance_pointer": "",
+        "instance": {
+          "coupe_id": "TR0456",
+          "harvest_type": "clearcut",
+          "timber_volume_m3": 2350.5,
+          "skid_trail_count": 7
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "required",
+            "path": [],
+            "schema_path": [
+              "then",
+              "required"
+            ],
+            "message": "'mitigation_actions' is a required property"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"coupe_id\":\"TR0456\",\"harvest_type\":\"clearcut\",\"timber_volume_m3\":2350.5,\"skid_trail_count\":7}",
+          "sha256": "f3336b484e43b039bcb36be5817bc7722bcea2eddf1e83830072c61128fb9415"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "existing_original60_rubric_reusable_after_identity_check"
+}

@@ -1,0 +1,156 @@
+{
+  "id": "mdonigian-eval-255",
+  "upstream_id": "eval-255",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Extract the required fields from the following text and output a JSON object that exactly conforms to the given JSON Schema. Output only the JSON object, no extra text.\n\nText:\nDuring the latest maturation run the wheel was placed in cave aisle North Passage 3, where it will be monitored closely. The team scheduled an affinage period of 16 weeks to reach the target creaminess and rind development. On the latest check the rind exhibited a clear microlattice structure, so rind_microlattice is true for this batch. Because that microlattice formation is associated with the specific starter culture, the lab recorded the culture_lineage as \"Lactococcus lactis subsp. cremoris - Alpine strain CL-17\". Standard temperature and humidity profiles were maintained throughout, and the batch was logged into inventory under the designated aisle.\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"cave_aisle\": {\n      \"type\": \"string\"\n    },\n    \"affinage_weeks\": {\n      \"type\": \"number\"\n    },\n    \"rind_microlattice\": {\n      \"type\": \"boolean\"\n    },\n    \"culture_lineage\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"cave_aisle\",\n    \"affinage_weeks\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"rind_microlattice\": {\n        \"const\": true\n      }\n    }\n  },\n  \"then\": {\n    \"required\": [\n      \"culture_lineage\"\n    ]\n  }\n}\n\nPlease produce the JSON now."
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "cave_aisle": {
+        "type": "string"
+      },
+      "affinage_weeks": {
+        "type": "number"
+      },
+      "rind_microlattice": {
+        "type": "boolean"
+      },
+      "culture_lineage": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "cave_aisle",
+      "affinage_weeks"
+    ],
+    "if": {
+      "properties": {
+        "rind_microlattice": {
+          "const": true
+        }
+      }
+    },
+    "then": {
+      "required": [
+        "culture_lineage"
+      ]
+    }
+  },
+  "reference": {
+    "cave_aisle": "North Passage 3",
+    "affinage_weeks": 16,
+    "rind_microlattice": true,
+    "culture_lineage": "Lactococcus lactis subsp. cremoris - Alpine strain CL-17"
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "b48ec304f53c4ab09226fae2f49f86274c85607d14a4cac0a53dbbec68bd7162",
+  "input_sha256": "6bfb1f28683c9b71be119fb84e2b6f5e596292d4bd3b457349f7bfc6c7990343",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cave_aisle/type",
+      "instance_pointer": "/cave_aisle"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/affinage_weeks/type",
+      "instance_pointer": "/affinage_weeks"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/rind_microlattice/type",
+      "instance_pointer": "/rind_microlattice"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/culture_lineage/type",
+      "instance_pointer": "/culture_lineage"
+    },
+    {
+      "feature": "conditional_then",
+      "schema_pointer": "/if",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/then/required",
+      "instance_pointer": ""
+    }
+  ],
+  "active_feature_tags": [
+    "conditional_then",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-255",
+    "schema_sha256": "b48ec304f53c4ab09226fae2f49f86274c85607d14a4cac0a53dbbec68bd7162",
+    "conversion_seconds": 0.00027350000164005905,
+    "status": "accepted",
+    "seconds": 0.00414104200899601,
+    "diagnostics": ""
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-255",
+    "schema_sha256": "b48ec304f53c4ab09226fae2f49f86274c85607d14a4cac0a53dbbec68bd7162",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"cave_aisle\":\"North Passage 3\",\"affinage_weeks\":16,\"rind_microlattice\":true,\"culture_lineage\":\"Lactococcus lactis subsp. cremoris - Alpine strain CL-17\"}",
+      "sha256": "b209f44f32288dd92f9b700006db470362699c55cbafea1df80b8e4704445d2d"
+    },
+    "tested_mutations": 1,
+    "admitted_invalid": [
+      {
+        "feature": "conditional_then",
+        "mutation": "remove_conditionally_required_culture_lineage",
+        "schema_pointer": "/if",
+        "instance_pointer": "",
+        "instance": {
+          "cave_aisle": "North Passage 3",
+          "affinage_weeks": 16,
+          "rind_microlattice": true
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "required",
+            "path": [],
+            "schema_path": [
+              "then",
+              "required"
+            ],
+            "message": "'culture_lineage' is a required property"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"cave_aisle\":\"North Passage 3\",\"affinage_weeks\":16,\"rind_microlattice\":true}",
+          "sha256": "d01d788143228f463dafa3aa7a5a36f03ba274f273d3493a9301c3dfaa95b986"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "existing_original60_rubric_reusable_after_identity_check"
+}

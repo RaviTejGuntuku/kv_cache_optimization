@@ -1,0 +1,248 @@
+{
+  "id": "mdonigian-eval-277",
+  "upstream_id": "eval-277",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Field plan FR-THR-09 outlines the upcoming shelterwood harvest in compartment RM12. The plan specifies maintaining an average basal area of 29.4 m2/ha across the treatment area while aiming to remove a target volume of 7500 cubic meters of timber. To preserve biodiversity and structure, the prescription requires a retention patch of trees totaling 1.75 hectares within the compartment; crews should leave this unharvested to maintain habitat continuity. No other silvicultural treatments are proposed. Please extract the relevant fields from the paragraph below and produce a JSON object that exactly matches the provided JSON Schema.\n\nParagraph:\nField plan FR-THR-09 outlines the upcoming shelterwood harvest in compartment RM12. The plan specifies maintaining an average basal area of 29.4 m2/ha across the treatment area while aiming to remove a target volume of 7500 cubic meters of timber. To preserve biodiversity and structure, the prescription requires a retention patch of trees totaling 1.75 hectares within the compartment; crews should leave this unharvested to maintain habitat continuity. No other silvicultural treatments are proposed.\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"plan_id\": {\n      \"type\": \"string\",\n      \"pattern\": \"^FR-[A-Z]{3}-\\\\d{2}$\"\n    },\n    \"compartment_id\": {\n      \"type\": \"string\",\n      \"pattern\": \"^[A-Z]{2}\\\\d{2}$\"\n    },\n    \"harvest_type\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"clearcut\",\n        \"thinning\",\n        \"shelterwood\"\n      ]\n    },\n    \"basal_area_m2_ha\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    },\n    \"target_volume_m3\": {\n      \"type\": \"integer\",\n      \"minimum\": 1\n    },\n    \"retention_patch\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"patch_area_ha\": {\n          \"type\": \"number\",\n          \"minimum\": 0\n        }\n      },\n      \"required\": [\n        \"patch_area_ha\"\n      ],\n      \"additionalProperties\": false\n    },\n    \"thinning_intensity_pct\": {\n      \"type\": \"number\",\n      \"minimum\": 10,\n      \"maximum\": 90\n    },\n    \"buffer_width_m\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    }\n  },\n  \"required\": [\n    \"plan_id\",\n    \"harvest_type\",\n    \"target_volume_m3\",\n    \"basal_area_m2_ha\"\n  ],\n  \"additionalProperties\": false,\n  \"oneOf\": [\n    {\n      \"properties\": {\n        \"harvest_type\": {\n          \"const\": \"thinning\"\n        }\n      },\n      \"required\": [\n        \"thinning_intensity_pct\"\n      ]\n    },\n    {\n      \"properties\": {\n        \"harvest_type\": {\n          \"const\": \"clearcut\"\n        }\n      },\n      \"required\": [\n        \"buffer_width_m\"\n      ]\n    },\n    {\n      \"properties\": {\n        \"harvest_type\": {\n          \"const\": \"shelterwood\"\n        }\n      },\n      \"required\": [\n        \"retention_patch\"\n      ]\n    }\n  ]\n}\n\nInstructions: Extract the values from the paragraph and output a single JSON object that validates against the schema above. Include only properties allowed by the schema and ensure numeric types and required fields match the schema exactly. Output ONLY the JSON object and nothing else."
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "plan_id": {
+        "type": "string",
+        "pattern": "^FR-[A-Z]{3}-\\d{2}$"
+      },
+      "compartment_id": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}\\d{2}$"
+      },
+      "harvest_type": {
+        "type": "string",
+        "enum": [
+          "clearcut",
+          "thinning",
+          "shelterwood"
+        ]
+      },
+      "basal_area_m2_ha": {
+        "type": "number",
+        "minimum": 0
+      },
+      "target_volume_m3": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "retention_patch": {
+        "type": "object",
+        "properties": {
+          "patch_area_ha": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "patch_area_ha"
+        ],
+        "additionalProperties": false
+      },
+      "thinning_intensity_pct": {
+        "type": "number",
+        "minimum": 10,
+        "maximum": 90
+      },
+      "buffer_width_m": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "plan_id",
+      "harvest_type",
+      "target_volume_m3",
+      "basal_area_m2_ha"
+    ],
+    "additionalProperties": false,
+    "oneOf": [
+      {
+        "properties": {
+          "harvest_type": {
+            "const": "thinning"
+          }
+        },
+        "required": [
+          "thinning_intensity_pct"
+        ]
+      },
+      {
+        "properties": {
+          "harvest_type": {
+            "const": "clearcut"
+          }
+        },
+        "required": [
+          "buffer_width_m"
+        ]
+      },
+      {
+        "properties": {
+          "harvest_type": {
+            "const": "shelterwood"
+          }
+        },
+        "required": [
+          "retention_patch"
+        ]
+      }
+    ]
+  },
+  "reference": {
+    "plan_id": "FR-THR-09",
+    "compartment_id": "RM12",
+    "harvest_type": "shelterwood",
+    "basal_area_m2_ha": 29.4,
+    "target_volume_m3": 7500,
+    "retention_patch": {
+      "patch_area_ha": 1.75
+    }
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "35a1eed32f9b9c9461ac4d5c02159f5742ecbb70f7428fd950ef4b1ce1ce255f",
+  "input_sha256": "9e721d053cb023c3df0037e6e1188e74126529bd3f31306bbb26aa9eb4fc263b",
+  "contrast": "shared_coverage_control",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/plan_id/type",
+      "instance_pointer": "/plan_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/plan_id/pattern",
+      "instance_pointer": "/plan_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/compartment_id/type",
+      "instance_pointer": "/compartment_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/compartment_id/pattern",
+      "instance_pointer": "/compartment_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/harvest_type/type",
+      "instance_pointer": "/harvest_type"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/harvest_type/enum",
+      "instance_pointer": "/harvest_type"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/basal_area_m2_ha/type",
+      "instance_pointer": "/basal_area_m2_ha"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/basal_area_m2_ha/minimum",
+      "instance_pointer": "/basal_area_m2_ha"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/target_volume_m3/type",
+      "instance_pointer": "/target_volume_m3"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/target_volume_m3/minimum",
+      "instance_pointer": "/target_volume_m3"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/retention_patch/type",
+      "instance_pointer": "/retention_patch"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/retention_patch/required",
+      "instance_pointer": "/retention_patch"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/retention_patch/additionalProperties",
+      "instance_pointer": "/retention_patch"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/retention_patch/properties/patch_area_ha/type",
+      "instance_pointer": "/retention_patch/patch_area_ha"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/retention_patch/properties/patch_area_ha/minimum",
+      "instance_pointer": "/retention_patch/patch_area_ha"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/oneOf",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/oneOf/2/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "const",
+      "schema_pointer": "/oneOf/2/properties/harvest_type/const",
+      "instance_pointer": "/harvest_type"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "const",
+    "enum",
+    "minimum",
+    "oneOf",
+    "pattern",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-277",
+    "schema_sha256": "35a1eed32f9b9c9461ac4d5c02159f5742ecbb70f7428fd950ef4b1ce1ce255f",
+    "conversion_seconds": 0.0003310409956611693,
+    "status": "accepted",
+    "seconds": 0.0034759160043904558,
+    "diagnostics": "[21:50:24] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n"
+  },
+  "enforcement_probe": null,
+  "selection_reason": "Source-reviewed feature-diversity control; maximize new activated feature tags, then source-family diversity, breadth and stable ID.",
+  "semantic_rubric_status": "existing_original60_rubric_reusable_after_identity_check"
+}

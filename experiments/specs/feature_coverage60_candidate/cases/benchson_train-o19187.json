@@ -1,0 +1,692 @@
+{
+  "id": "benchson_train-o19187",
+  "upstream_id": "o19187",
+  "suite": "benchson_train",
+  "input": {
+    "kind": "create_by_description",
+    "prompt_or_description": "The job trace **12345_0** belongs to user **user_abcdefghijklmnopqrstuvwxyz1234567890ABC** (User ID 12345) and was recorded at Unix time 1622547800. For this job there is a single event (task index 0) with scheduling class 1 and priority 5. The event type is 2 and, as required by the “different‑machine” constraint, the task was placed on machine 7. Resource requests for this task are 0.5 of a CPU core, 0.3 of the normalized disk capacity, and 0.4 of the normalized RAM capacity; no information is missing (missing_info = 0). All other event fields mirror the job identifiers (job_id = 12345, user_name = user_abcdefghijklmnopqrstuvwxyz1234567890ABC).  \n\nAcross the trace the average allocated resources were measured at 0.6 of a core, 0.7 of disk, and 0.8 of RAM. The job is classified as a **batch** workload. Its timing parameters are: released at 1622547000, system time recorded at 1622547800, start deadline at 1622549000, and completion deadline at 1622550000, with a requested execution time of 120 seconds. The job requested 4 CPU cores, 100 GB of disk space, and 2048 MB of RAM, and it experienced a waiting time of 30 seconds before scheduling."
+  },
+  "schema": {
+    "additionalProperties": false,
+    "definitions": {},
+    "properties": {
+      "traces": {
+        "_id": "trace/properties/traces",
+        "items": {
+          "_id": "trace/properties/traces/items",
+          "additionalProperties": false,
+          "properties": {
+            "avg_alloc_resources": {
+              "_id": "trace/properties/traces/items/properties/avg_alloc_resources",
+              "additionalProperties": false,
+              "properties": {
+                "avg_norm_alloc_cores": {
+                  "_id": "trace/properties/traces/items/properties/avg_alloc_resources/properties/avg_norm_alloc_cores",
+                  "type": "number"
+                },
+                "avg_norm_alloc_disk": {
+                  "_id": "trace/properties/traces/items/properties/avg_alloc_resources/properties/avg_norm_alloc_disk",
+                  "type": "number"
+                },
+                "avg_norm_alloc_ram": {
+                  "_id": "trace/properties/traces/items/properties/avg_alloc_resources/properties/avg_norm_alloc_ram",
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            "events": {
+              "_id": "trace/properties/traces/items/properties/events",
+              "items": {
+                "_id": "trace/properties/traces/items/properties/events/items",
+                "additionalProperties": false,
+                "properties": {
+                  "constraints": {
+                    "_id": "trace/properties/traces/items/properties/events/items/properties/constraints",
+                    "description": "Indicates that a task must be scheduled to execute on a different machine than any other currently running task in the job.",
+                    "title": "Different Machine Constraint",
+                    "type": "boolean"
+                  },
+                  "event_type": {
+                    "_id": "trace/properties/traces/items/properties/events/items/properties/event_type",
+                    "description": "Value of the type of event.",
+                    "maximum": 8,
+                    "minimum": 0,
+                    "title": "Event Type",
+                    "type": "integer"
+                  },
+                  "job_id": {
+                    "_id": "trace/properties/traces/items/properties/events/items/properties/job_id",
+                    "description": "Integer representing the Job ID which the trace belongs to.",
+                    "maximum": 3.6893488147419103e+19,
+                    "minimum": 0,
+                    "title": "Job ID",
+                    "type": "integer"
+                  },
+                  "machine_id": {
+                    "_id": "trace/properties/traces/items/properties/events/items/properties/machine_id",
+                    "description": "Indicates the machine onto which the task was scheduled.",
+                    "maximum": 3.6893488147419103e+19,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "missing_info": {
+                    "_id": "trace/properties/traces/items/properties/events/items/properties/missing_info",
+                    "default": 0,
+                    "description": "Field that represents if there is missing info. Typically if resource request fields are empty",
+                    "title": "Missing info",
+                    "type": "integer"
+                  },
+                  "norm_req_cores": {
+                    "_id": "trace/properties/traces/items/properties/events/items/properties/norm_req_cores",
+                    "description": "The normalized CPU cores resource request, from 0 to 1.",
+                    "maximum": 1,
+                    "minimum": 0,
+                    "title": "Resource request for CPU",
+                    "type": "number"
+                  },
+                  "norm_req_disk": {
+                    "_id": "trace/properties/traces/items/properties/events/items/properties/norm_req_disk",
+                    "description": "The normalized disk resource request, from 0 to 1.",
+                    "maximum": 1,
+                    "minimum": 0,
+                    "title": "Resource request for local disk space",
+                    "type": "number"
+                  },
+                  "norm_req_ram": {
+                    "_id": "trace/properties/traces/items/properties/events/items/properties/norm_req_ram",
+                    "description": "The normalized RAM resource request, from 0 to 1.",
+                    "maximum": 1,
+                    "minimum": 0,
+                    "title": "Resource request for RAM",
+                    "type": "number"
+                  },
+                  "priority": {
+                    "_id": "trace/properties/traces/items/properties/events/items/properties/priority",
+                    "description": "Normalized priority starting from 0, 0 being the lowest priority.",
+                    "minimum": 0,
+                    "title": "Priority",
+                    "type": "integer"
+                  },
+                  "scheduling_class": {
+                    "_id": "trace/properties/traces/items/properties/events/items/properties/scheduling_class",
+                    "description": "Roughtly represents how latency-sensitive a job is. The higher the value the more sensitive it is.",
+                    "maximum": 3,
+                    "minimum": 0,
+                    "title": "Scheduling class",
+                    "type": "integer"
+                  },
+                  "task_index": {
+                    "_id": "trace/properties/traces/items/properties/events/items/properties/task_index",
+                    "description": "Task Index Within the Job. A job can have multiple tasks associated with it.",
+                    "maximum": 3.6893488147419103e+19,
+                    "minimum": 0,
+                    "title": "Task Index Within the Job",
+                    "type": "integer"
+                  },
+                  "timestamp": {
+                    "_id": "trace/properties/traces/items/properties/events/items/properties/timestamp",
+                    "description": "The time in which the event ocurred.",
+                    "maximum": 3.6893488147419103e+19,
+                    "minimum": 0,
+                    "title": "Timestamp",
+                    "type": "integer"
+                  },
+                  "user_name": {
+                    "_id": "trace/properties/traces/items/properties/events/items/properties/user_id",
+                    "description": "An opaque name representing the user which the submitted job belongs to.",
+                    "maxLength": 45,
+                    "minLength": 44,
+                    "title": "User Name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "scheduling_class",
+                  "user_name",
+                  "job_id",
+                  "timestamp",
+                  "task_index",
+                  "priority",
+                  "event_type"
+                ],
+                "type": "object"
+              },
+              "minItems": 1,
+              "type": "array",
+              "_uniqueItems": true
+            },
+            "factors": {
+              "_id": "trace/properties/traces/items/properties/factors",
+              "additionalProperties": false,
+              "properties": {
+                "class": {
+                  "_id": "trace/properties/traces/items/properties/factors/properties/class",
+                  "type": "string"
+                },
+                "completion_deadline": {
+                  "_id": "trace/properties/traces/items/properties/factors/properties/completion_deadline",
+                  "type": "integer"
+                },
+                "released_time": {
+                  "_id": "trace/properties/traces/items/properties/factors/properties/released_time",
+                  "type": "integer"
+                },
+                "req_cores": {
+                  "_id": "trace/properties/traces/items/properties/factors/properties/req_cores",
+                  "type": "integer"
+                },
+                "req_disk": {
+                  "_id": "trace/properties/traces/items/properties/factors/properties/req_disk",
+                  "type": "integer"
+                },
+                "req_ram": {
+                  "_id": "trace/properties/traces/items/properties/factors/properties/req_ram",
+                  "type": "integer"
+                },
+                "req_time": {
+                  "_id": "trace/properties/traces/items/properties/factors/properties/req_time",
+                  "type": "integer"
+                },
+                "start_deadline": {
+                  "_id": "trace/properties/traces/items/properties/factors/properties/start_deadline",
+                  "type": "integer"
+                },
+                "system_time": {
+                  "_id": "trace/properties/traces/items/properties/factors/properties/system_time",
+                  "type": "integer"
+                },
+                "waiting_time": {
+                  "_id": "trace/properties/traces/items/properties/factors/properties/waiting_time",
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "job_id": {
+              "_id": "trace/properties/traces/items/properties/job_id",
+              "description": "Integer representing the Job ID which the trace belongs to.",
+              "maximum": 3.6893488147419103e+19,
+              "minimum": 0,
+              "title": "Job ID",
+              "type": "integer"
+            },
+            "trace_id": {
+              "_id": "trace/properties/traces/items/properties/trace_id",
+              "description": "Result of concatenating task_index to job_id. Custom application identifier.",
+              "maxLength": 100,
+              "minLength": 1,
+              "title": "Trace ID",
+              "type": "string"
+            },
+            "user_name": {
+              "_id": "trace/properties/traces/items/properties/user_id",
+              "description": "An opaque name representing the user which the submitted job belongs to.",
+              "maxLength": 45,
+              "minLength": 44,
+              "title": "User Name",
+              "type": "string"
+            }
+          },
+          "required": [
+            "user_name",
+            "job_id",
+            "trace_id",
+            "events"
+          ],
+          "type": "object"
+        },
+        "minItems": 1,
+        "type": "array",
+        "_uniqueItems": true
+      }
+    },
+    "required": [
+      "traces"
+    ],
+    "type": "object"
+  },
+  "reference": {
+    "traces": [
+      {
+        "user_name": "user_abcdefghijklmnopqrstuvwxyz1234567890ABC",
+        "job_id": 12345,
+        "trace_id": "12345_0",
+        "events": [
+          {
+            "scheduling_class": 1,
+            "user_name": "user_abcdefghijklmnopqrstuvwxyz1234567890ABC",
+            "job_id": 12345,
+            "timestamp": 1622547800,
+            "task_index": 0,
+            "priority": 5,
+            "event_type": 2,
+            "constraints": true,
+            "machine_id": 7,
+            "missing_info": 0,
+            "norm_req_cores": 0.5,
+            "norm_req_disk": 0.3,
+            "norm_req_ram": 0.4
+          }
+        ],
+        "avg_alloc_resources": {
+          "avg_norm_alloc_cores": 0.6,
+          "avg_norm_alloc_disk": 0.7,
+          "avg_norm_alloc_ram": 0.8
+        },
+        "factors": {
+          "class": "batch",
+          "completion_deadline": 1622550000,
+          "released_time": 1622547000,
+          "req_cores": 4,
+          "req_disk": 100,
+          "req_ram": 2048,
+          "req_time": 120,
+          "start_deadline": 1622549000,
+          "system_time": 1622547800,
+          "waiting_time": 30
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "dataset": "aviv1ron1/Benchson",
+    "revision": "7962b0947f7d96eb3a0e6b9b928d939c7f3061a6",
+    "file": "create/train.jsonl",
+    "url": "https://huggingface.co/datasets/aviv1ron1/Benchson/resolve/7962b0947f7d96eb3a0e6b9b928d939c7f3061a6/create/train.jsonl",
+    "file_sha256": "cc917a98100d5b999ab78af53120707d080726778dd316ac2d24a2cad60e8759",
+    "license": "MIT"
+  },
+  "schema_sha256": "460ef0d153930a950df641ae929b23aae7a3c44913d181505fafcf3f92a25402",
+  "input_sha256": "cab215ddd9ea1400d49639e692fb98329f362112b7e041e145f4925fc9a93106",
+  "contrast": "xgrammar_rejection",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/type",
+      "instance_pointer": "/traces"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/traces/minItems",
+      "instance_pointer": "/traces"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/type",
+      "instance_pointer": "/traces/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/traces/items/required",
+      "instance_pointer": "/traces/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/traces/items/additionalProperties",
+      "instance_pointer": "/traces/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/user_name/type",
+      "instance_pointer": "/traces/0/user_name"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/traces/items/properties/user_name/minLength",
+      "instance_pointer": "/traces/0/user_name"
+    },
+    {
+      "feature": "maxLength",
+      "schema_pointer": "/properties/traces/items/properties/user_name/maxLength",
+      "instance_pointer": "/traces/0/user_name"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/job_id/type",
+      "instance_pointer": "/traces/0/job_id"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/traces/items/properties/job_id/minimum",
+      "instance_pointer": "/traces/0/job_id"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/traces/items/properties/job_id/maximum",
+      "instance_pointer": "/traces/0/job_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/trace_id/type",
+      "instance_pointer": "/traces/0/trace_id"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/traces/items/properties/trace_id/minLength",
+      "instance_pointer": "/traces/0/trace_id"
+    },
+    {
+      "feature": "maxLength",
+      "schema_pointer": "/properties/traces/items/properties/trace_id/maxLength",
+      "instance_pointer": "/traces/0/trace_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/events/type",
+      "instance_pointer": "/traces/0/events"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/traces/items/properties/events/minItems",
+      "instance_pointer": "/traces/0/events"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/events/items/type",
+      "instance_pointer": "/traces/0/events/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/traces/items/properties/events/items/required",
+      "instance_pointer": "/traces/0/events/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/traces/items/properties/events/items/additionalProperties",
+      "instance_pointer": "/traces/0/events/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/scheduling_class/type",
+      "instance_pointer": "/traces/0/events/0/scheduling_class"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/scheduling_class/minimum",
+      "instance_pointer": "/traces/0/events/0/scheduling_class"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/scheduling_class/maximum",
+      "instance_pointer": "/traces/0/events/0/scheduling_class"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/user_name/type",
+      "instance_pointer": "/traces/0/events/0/user_name"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/user_name/minLength",
+      "instance_pointer": "/traces/0/events/0/user_name"
+    },
+    {
+      "feature": "maxLength",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/user_name/maxLength",
+      "instance_pointer": "/traces/0/events/0/user_name"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/job_id/type",
+      "instance_pointer": "/traces/0/events/0/job_id"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/job_id/minimum",
+      "instance_pointer": "/traces/0/events/0/job_id"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/job_id/maximum",
+      "instance_pointer": "/traces/0/events/0/job_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/timestamp/type",
+      "instance_pointer": "/traces/0/events/0/timestamp"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/timestamp/minimum",
+      "instance_pointer": "/traces/0/events/0/timestamp"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/timestamp/maximum",
+      "instance_pointer": "/traces/0/events/0/timestamp"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/task_index/type",
+      "instance_pointer": "/traces/0/events/0/task_index"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/task_index/minimum",
+      "instance_pointer": "/traces/0/events/0/task_index"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/task_index/maximum",
+      "instance_pointer": "/traces/0/events/0/task_index"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/priority/type",
+      "instance_pointer": "/traces/0/events/0/priority"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/priority/minimum",
+      "instance_pointer": "/traces/0/events/0/priority"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/event_type/type",
+      "instance_pointer": "/traces/0/events/0/event_type"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/event_type/minimum",
+      "instance_pointer": "/traces/0/events/0/event_type"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/event_type/maximum",
+      "instance_pointer": "/traces/0/events/0/event_type"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/constraints/type",
+      "instance_pointer": "/traces/0/events/0/constraints"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/machine_id/type",
+      "instance_pointer": "/traces/0/events/0/machine_id"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/machine_id/minimum",
+      "instance_pointer": "/traces/0/events/0/machine_id"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/machine_id/maximum",
+      "instance_pointer": "/traces/0/events/0/machine_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/missing_info/type",
+      "instance_pointer": "/traces/0/events/0/missing_info"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/norm_req_cores/type",
+      "instance_pointer": "/traces/0/events/0/norm_req_cores"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/norm_req_cores/minimum",
+      "instance_pointer": "/traces/0/events/0/norm_req_cores"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/norm_req_cores/maximum",
+      "instance_pointer": "/traces/0/events/0/norm_req_cores"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/norm_req_disk/type",
+      "instance_pointer": "/traces/0/events/0/norm_req_disk"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/norm_req_disk/minimum",
+      "instance_pointer": "/traces/0/events/0/norm_req_disk"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/norm_req_disk/maximum",
+      "instance_pointer": "/traces/0/events/0/norm_req_disk"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/norm_req_ram/type",
+      "instance_pointer": "/traces/0/events/0/norm_req_ram"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/norm_req_ram/minimum",
+      "instance_pointer": "/traces/0/events/0/norm_req_ram"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/traces/items/properties/events/items/properties/norm_req_ram/maximum",
+      "instance_pointer": "/traces/0/events/0/norm_req_ram"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/avg_alloc_resources/type",
+      "instance_pointer": "/traces/0/avg_alloc_resources"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/traces/items/properties/avg_alloc_resources/additionalProperties",
+      "instance_pointer": "/traces/0/avg_alloc_resources"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/avg_alloc_resources/properties/avg_norm_alloc_cores/type",
+      "instance_pointer": "/traces/0/avg_alloc_resources/avg_norm_alloc_cores"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/avg_alloc_resources/properties/avg_norm_alloc_disk/type",
+      "instance_pointer": "/traces/0/avg_alloc_resources/avg_norm_alloc_disk"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/avg_alloc_resources/properties/avg_norm_alloc_ram/type",
+      "instance_pointer": "/traces/0/avg_alloc_resources/avg_norm_alloc_ram"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/factors/type",
+      "instance_pointer": "/traces/0/factors"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/traces/items/properties/factors/additionalProperties",
+      "instance_pointer": "/traces/0/factors"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/factors/properties/class/type",
+      "instance_pointer": "/traces/0/factors/class"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/factors/properties/completion_deadline/type",
+      "instance_pointer": "/traces/0/factors/completion_deadline"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/factors/properties/released_time/type",
+      "instance_pointer": "/traces/0/factors/released_time"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/factors/properties/req_cores/type",
+      "instance_pointer": "/traces/0/factors/req_cores"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/factors/properties/req_disk/type",
+      "instance_pointer": "/traces/0/factors/req_disk"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/factors/properties/req_ram/type",
+      "instance_pointer": "/traces/0/factors/req_ram"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/factors/properties/req_time/type",
+      "instance_pointer": "/traces/0/factors/req_time"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/factors/properties/start_deadline/type",
+      "instance_pointer": "/traces/0/factors/start_deadline"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/factors/properties/system_time/type",
+      "instance_pointer": "/traces/0/factors/system_time"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/traces/items/properties/factors/properties/waiting_time/type",
+      "instance_pointer": "/traces/0/factors/waiting_time"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "maxLength",
+    "maximum",
+    "minItems",
+    "minLength",
+    "minimum",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "benchson_train-o19187",
+    "schema_sha256": "460ef0d153930a950df641ae929b23aae7a3c44913d181505fafcf3f92a25402",
+    "status": "rejected",
+    "error_type": "RuntimeError",
+    "error": "[21:50:17] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:936: Check failed: (val <= MAX_INT64_AS_DOUBLE) is false: Integer exceeds maximum limit\n",
+    "seconds": 0.0045139589929021895,
+    "diagnostics": ""
+  },
+  "enforcement_probe": null,
+  "selection_reason": "Verified XGrammar integer-bound conversion rejection; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "source_reviewed_specification_executable_adapter_pending"
+}

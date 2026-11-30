@@ -1,0 +1,236 @@
+{
+  "id": "mdonigian-eval-462",
+  "upstream_id": "eval-462",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Text to extract:\n\nAccession HSLIB-MT-042857 is a traditional landrace submitted to our regional Heritage Seed Library following field trials in the upland plots. In controlled germination assays the seed lot averaged 87.5% viable seedlings. After harvest the seed packets were stored in the community cold room at about 45% relative humidity and have been kept there for 18 months. The material was logged with source registry entry GRC:004321 and cataloged with full notes. Collector RLJ supplied field notes and confirmed that a photograph and GPS coordinates are included with the accession documentation. Please record this accession as a landrace with the attached documentation.\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"accession_tag\": {\n      \"type\": \"string\",\n      \"pattern\": \"^HSLIB-[A-Z]{2}-\\\\d{6}$\"\n    },\n    \"type\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"landrace\",\n        \"heirloom\",\n        \"wild\",\n        \"experimental\"\n      ]\n    },\n    \"germination_rate_pct\": {\n      \"type\": \"number\",\n      \"minimum\": 1,\n      \"maximum\": 100\n    },\n    \"storage_conditions\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"relative_humidity_pct\": {\n          \"type\": \"number\",\n          \"minimum\": 1,\n          \"maximum\": 100\n        },\n        \"months_stored\": {\n          \"type\": \"integer\",\n          \"minimum\": 1\n        }\n      },\n      \"required\": [\n        \"relative_humidity_pct\",\n        \"months_stored\"\n      ],\n      \"additionalProperties\": false\n    },\n    \"source_registry\": {\n      \"type\": \"string\",\n      \"pattern\": \"^[A-Z]{3}:[0-9]{3,6}$\"\n    },\n    \"required\": {\n      \"type\": \"string\",\n      \"minLength\": 1\n    },\n    \"collector_initials\": {\n      \"type\": \"string\",\n      \"pattern\": \"^[A-Z]{2,4}$\"\n    }\n  },\n  \"required\": [\n    \"accession_tag\",\n    \"type\",\n    \"germination_rate_pct\",\n    \"storage_conditions\"\n  ],\n  \"additionalProperties\": false\n}\n\nInstructions:\n- Extract the information from the text and produce a single JSON object that conforms exactly to the provided JSON Schema.\n- Output only the JSON object (no explanatory text).\n- Do not add any fields not defined in the schema. Use the correct types and formats for each field."
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "accession_tag": {
+        "type": "string",
+        "pattern": "^HSLIB-[A-Z]{2}-\\d{6}$"
+      },
+      "type": {
+        "type": "string",
+        "enum": [
+          "landrace",
+          "heirloom",
+          "wild",
+          "experimental"
+        ]
+      },
+      "germination_rate_pct": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "storage_conditions": {
+        "type": "object",
+        "properties": {
+          "relative_humidity_pct": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "months_stored": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "relative_humidity_pct",
+          "months_stored"
+        ],
+        "additionalProperties": false
+      },
+      "source_registry": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}:[0-9]{3,6}$"
+      },
+      "required": {
+        "type": "string",
+        "minLength": 1
+      },
+      "collector_initials": {
+        "type": "string",
+        "pattern": "^[A-Z]{2,4}$"
+      }
+    },
+    "required": [
+      "accession_tag",
+      "type",
+      "germination_rate_pct",
+      "storage_conditions"
+    ],
+    "additionalProperties": false
+  },
+  "reference": {
+    "accession_tag": "HSLIB-MT-042857",
+    "type": "landrace",
+    "germination_rate_pct": 87.5,
+    "storage_conditions": {
+      "relative_humidity_pct": 45,
+      "months_stored": 18
+    },
+    "source_registry": "GRC:004321",
+    "required": "photograph and GPS coordinates included",
+    "collector_initials": "RLJ"
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "9f063736e0679b35a23d30365217d855113625df697f397d7b7e033b980ae86d",
+  "input_sha256": "253c6beeeb60c6116288ebf44ffe57cceb71050936a739ac62d98c8cb9760477",
+  "contrast": "shared_coverage_control",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/accession_tag/type",
+      "instance_pointer": "/accession_tag"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/accession_tag/pattern",
+      "instance_pointer": "/accession_tag"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/type/type",
+      "instance_pointer": "/type"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/type/enum",
+      "instance_pointer": "/type"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/germination_rate_pct/type",
+      "instance_pointer": "/germination_rate_pct"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/germination_rate_pct/minimum",
+      "instance_pointer": "/germination_rate_pct"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/germination_rate_pct/maximum",
+      "instance_pointer": "/germination_rate_pct"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/storage_conditions/type",
+      "instance_pointer": "/storage_conditions"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/storage_conditions/required",
+      "instance_pointer": "/storage_conditions"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/storage_conditions/additionalProperties",
+      "instance_pointer": "/storage_conditions"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/storage_conditions/properties/relative_humidity_pct/type",
+      "instance_pointer": "/storage_conditions/relative_humidity_pct"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/storage_conditions/properties/relative_humidity_pct/minimum",
+      "instance_pointer": "/storage_conditions/relative_humidity_pct"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/storage_conditions/properties/relative_humidity_pct/maximum",
+      "instance_pointer": "/storage_conditions/relative_humidity_pct"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/storage_conditions/properties/months_stored/type",
+      "instance_pointer": "/storage_conditions/months_stored"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/storage_conditions/properties/months_stored/minimum",
+      "instance_pointer": "/storage_conditions/months_stored"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/source_registry/type",
+      "instance_pointer": "/source_registry"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/source_registry/pattern",
+      "instance_pointer": "/source_registry"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/required/type",
+      "instance_pointer": "/required"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/required/minLength",
+      "instance_pointer": "/required"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/collector_initials/type",
+      "instance_pointer": "/collector_initials"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/collector_initials/pattern",
+      "instance_pointer": "/collector_initials"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "enum",
+    "maximum",
+    "minLength",
+    "minimum",
+    "pattern",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-462",
+    "schema_sha256": "9f063736e0679b35a23d30365217d855113625df697f397d7b7e033b980ae86d",
+    "conversion_seconds": 0.00045008299639448524,
+    "status": "accepted",
+    "seconds": 0.001972166995983571,
+    "diagnostics": ""
+  },
+  "enforcement_probe": null,
+  "selection_reason": "Source-reviewed feature-diversity control; maximize new activated feature tags, then source-family diversity, breadth and stable ID.",
+  "semantic_rubric_status": "existing_original60_rubric_reusable_after_identity_check"
+}

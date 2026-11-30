@@ -1,0 +1,404 @@
+{
+  "id": "mdonigian-eval-324",
+  "upstream_id": "eval-324",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Read the following production note and extract the required fields as a JSON object that exactly conforms to the provided JSON Schema. Output only the JSON object, no extra text.\n\nProduction note:\nKB-A1B2C is a small-batch kombucha I bottled last week. The starter tea was measured at 12.5 °Brix before pitching. The SCOBY has a noticeable open structure and I estimate porosity around 0.72. During fermentation I logged pH values of 5.8, then 3.6 and finally 3.2 as it approached bottling. This batch is now in bottle_cond and I conditioned it to a carbonation level of about 2.1 g/L CO2. Temperature was maintained with controlled equipment set to 22.0 °C during conditioning. Tasting notes: Lightly sweet, tangy apple notes with moderate effervescence and a clean finish.\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"batch_code\": {\n      \"type\": \"string\",\n      \"pattern\": \"^KB-[A-Z0-9]{5}$\"\n    },\n    \"SCOBY_porosity\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 1\n    },\n    \"kombucha_pH_profile\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"number\",\n        \"minimum\": 0,\n        \"maximum\": 14\n      },\n      \"minItems\": 2\n    },\n    \"fermentation_stage\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"primary\",\n        \"secondary\",\n        \"bottle_cond\"\n      ]\n    },\n    \"starter_tea_brix\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 30\n    },\n    \"carbonation_co2_g_per_l\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    },\n    \"temperature_control\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"mode\": {\n          \"type\": \"string\",\n          \"enum\": [\n            \"ambient\",\n            \"controlled\"\n          ]\n        },\n        \"setpoint_c\": {\n          \"type\": \"number\"\n        }\n      },\n      \"required\": [\n        \"mode\"\n      ],\n      \"additionalProperties\": false\n    },\n    \"tasting_notes\": {\n      \"type\": \"string\",\n      \"minLength\": 5\n    }\n  },\n  \"required\": [\n    \"batch_code\",\n    \"fermentation_stage\",\n    \"kombucha_pH_profile\",\n    \"starter_tea_brix\"\n  ],\n  \"additionalProperties\": false,\n  \"if\": {\n    \"properties\": {\n      \"fermentation_stage\": {\n        \"const\": \"bottle_cond\"\n      }\n    },\n    \"required\": [\n      \"fermentation_stage\"\n    ]\n  },\n  \"then\": {\n    \"required\": [\n      \"carbonation_co2_g_per_l\"\n    ],\n    \"properties\": {\n      \"carbonation_co2_g_per_l\": {\n        \"minimum\": 0.5\n      }\n    }\n  },\n  \"else\": {\n    \"not\": {\n      \"required\": [\n        \"carbonation_co2_g_per_l\"\n      ]\n    }\n  },\n  \"anyOf\": [\n    {\n      \"properties\": {\n        \"temperature_control\": {\n          \"properties\": {\n            \"mode\": {\n              \"const\": \"ambient\"\n            }\n          }\n        }\n      }\n    },\n    {\n      \"properties\": {\n        \"temperature_control\": {\n          \"properties\": {\n            \"mode\": {\n              \"const\": \"controlled\"\n            },\n            \"setpoint_c\": {\n              \"type\": \"number\"\n            }\n          },\n          \"required\": [\n            \"mode\",\n            \"setpoint_c\"\n          ]\n        }\n      }\n    }\n  ]\n}\n\nReturn a single JSON object that matches the schema and contains the data from the production note."
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "batch_code": {
+        "type": "string",
+        "pattern": "^KB-[A-Z0-9]{5}$"
+      },
+      "SCOBY_porosity": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "kombucha_pH_profile": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 14
+        },
+        "minItems": 2
+      },
+      "fermentation_stage": {
+        "type": "string",
+        "enum": [
+          "primary",
+          "secondary",
+          "bottle_cond"
+        ]
+      },
+      "starter_tea_brix": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 30
+      },
+      "carbonation_co2_g_per_l": {
+        "type": "number",
+        "minimum": 0
+      },
+      "temperature_control": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "ambient",
+              "controlled"
+            ]
+          },
+          "setpoint_c": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "additionalProperties": false
+      },
+      "tasting_notes": {
+        "type": "string",
+        "minLength": 5
+      }
+    },
+    "required": [
+      "batch_code",
+      "fermentation_stage",
+      "kombucha_pH_profile",
+      "starter_tea_brix"
+    ],
+    "additionalProperties": false,
+    "if": {
+      "properties": {
+        "fermentation_stage": {
+          "const": "bottle_cond"
+        }
+      },
+      "required": [
+        "fermentation_stage"
+      ]
+    },
+    "then": {
+      "required": [
+        "carbonation_co2_g_per_l"
+      ],
+      "properties": {
+        "carbonation_co2_g_per_l": {
+          "minimum": 0.5
+        }
+      }
+    },
+    "else": {
+      "not": {
+        "required": [
+          "carbonation_co2_g_per_l"
+        ]
+      }
+    },
+    "anyOf": [
+      {
+        "properties": {
+          "temperature_control": {
+            "properties": {
+              "mode": {
+                "const": "ambient"
+              }
+            }
+          }
+        }
+      },
+      {
+        "properties": {
+          "temperature_control": {
+            "properties": {
+              "mode": {
+                "const": "controlled"
+              },
+              "setpoint_c": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "mode",
+              "setpoint_c"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "reference": {
+    "batch_code": "KB-A1B2C",
+    "SCOBY_porosity": 0.72,
+    "kombucha_pH_profile": [
+      5.8,
+      3.6,
+      3.2
+    ],
+    "fermentation_stage": "bottle_cond",
+    "starter_tea_brix": 12.5,
+    "carbonation_co2_g_per_l": 2.1,
+    "temperature_control": {
+      "mode": "controlled",
+      "setpoint_c": 22.0
+    },
+    "tasting_notes": "Lightly sweet, tangy apple notes with moderate effervescence and a clean finish."
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "a783ca5cf9f76a83b372836e1a85ce5763b68cdb50df7ab99cae43715be3541f",
+  "input_sha256": "4f05b99aab90abdaae9ad690bee6236713b083a8d979c6478e20d8268529be02",
+  "contrast": "shared_coverage_control",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/batch_code/type",
+      "instance_pointer": "/batch_code"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/batch_code/pattern",
+      "instance_pointer": "/batch_code"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/SCOBY_porosity/type",
+      "instance_pointer": "/SCOBY_porosity"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/SCOBY_porosity/minimum",
+      "instance_pointer": "/SCOBY_porosity"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/SCOBY_porosity/maximum",
+      "instance_pointer": "/SCOBY_porosity"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/kombucha_pH_profile/type",
+      "instance_pointer": "/kombucha_pH_profile"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/kombucha_pH_profile/minItems",
+      "instance_pointer": "/kombucha_pH_profile"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/kombucha_pH_profile/items/type",
+      "instance_pointer": "/kombucha_pH_profile/0"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/kombucha_pH_profile/items/minimum",
+      "instance_pointer": "/kombucha_pH_profile/0"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/kombucha_pH_profile/items/maximum",
+      "instance_pointer": "/kombucha_pH_profile/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/kombucha_pH_profile/items/type",
+      "instance_pointer": "/kombucha_pH_profile/1"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/kombucha_pH_profile/items/minimum",
+      "instance_pointer": "/kombucha_pH_profile/1"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/kombucha_pH_profile/items/maximum",
+      "instance_pointer": "/kombucha_pH_profile/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/kombucha_pH_profile/items/type",
+      "instance_pointer": "/kombucha_pH_profile/2"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/kombucha_pH_profile/items/minimum",
+      "instance_pointer": "/kombucha_pH_profile/2"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/kombucha_pH_profile/items/maximum",
+      "instance_pointer": "/kombucha_pH_profile/2"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/fermentation_stage/type",
+      "instance_pointer": "/fermentation_stage"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/fermentation_stage/enum",
+      "instance_pointer": "/fermentation_stage"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/starter_tea_brix/type",
+      "instance_pointer": "/starter_tea_brix"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/starter_tea_brix/minimum",
+      "instance_pointer": "/starter_tea_brix"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/starter_tea_brix/maximum",
+      "instance_pointer": "/starter_tea_brix"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/carbonation_co2_g_per_l/type",
+      "instance_pointer": "/carbonation_co2_g_per_l"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/carbonation_co2_g_per_l/minimum",
+      "instance_pointer": "/carbonation_co2_g_per_l"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/temperature_control/type",
+      "instance_pointer": "/temperature_control"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/temperature_control/required",
+      "instance_pointer": "/temperature_control"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/temperature_control/additionalProperties",
+      "instance_pointer": "/temperature_control"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/temperature_control/properties/mode/type",
+      "instance_pointer": "/temperature_control/mode"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/temperature_control/properties/mode/enum",
+      "instance_pointer": "/temperature_control/mode"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/temperature_control/properties/setpoint_c/type",
+      "instance_pointer": "/temperature_control/setpoint_c"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/tasting_notes/type",
+      "instance_pointer": "/tasting_notes"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/tasting_notes/minLength",
+      "instance_pointer": "/tasting_notes"
+    },
+    {
+      "feature": "conditional_then",
+      "schema_pointer": "/if",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/then/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/then/properties/carbonation_co2_g_per_l/minimum",
+      "instance_pointer": "/carbonation_co2_g_per_l"
+    },
+    {
+      "feature": "anyOf",
+      "schema_pointer": "/anyOf",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/anyOf/1/properties/temperature_control/required",
+      "instance_pointer": "/temperature_control"
+    },
+    {
+      "feature": "const",
+      "schema_pointer": "/anyOf/1/properties/temperature_control/properties/mode/const",
+      "instance_pointer": "/temperature_control/mode"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/anyOf/1/properties/temperature_control/properties/setpoint_c/type",
+      "instance_pointer": "/temperature_control/setpoint_c"
+    }
+  ],
+  "active_feature_tags": [
+    "anyOf",
+    "closed_object",
+    "conditional_then",
+    "const",
+    "enum",
+    "maximum",
+    "minItems",
+    "minLength",
+    "minimum",
+    "pattern",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-324",
+    "schema_sha256": "a783ca5cf9f76a83b372836e1a85ce5763b68cdb50df7ab99cae43715be3541f",
+    "conversion_seconds": 0.00037283300480339676,
+    "status": "accepted",
+    "seconds": 0.00487487499776762,
+    "diagnostics": ""
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-324",
+    "schema_sha256": "a783ca5cf9f76a83b372836e1a85ce5763b68cdb50df7ab99cae43715be3541f",
+    "reference_independently_valid": true,
+    "reference_admission": null,
+    "tested_mutations": 1,
+    "admitted_invalid": []
+  },
+  "selection_reason": "Source-reviewed feature-diversity control; maximize new activated feature tags, then source-family diversity, breadth and stable ID.",
+  "semantic_rubric_status": "existing_original60_rubric_reusable_after_identity_check"
+}

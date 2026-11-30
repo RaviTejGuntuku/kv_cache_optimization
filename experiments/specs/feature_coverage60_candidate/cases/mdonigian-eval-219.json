@@ -1,0 +1,664 @@
+{
+  "id": "mdonigian-eval-219",
+  "upstream_id": "eval-219",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Paragraph:\n\nDuring the late summer survey at PD-2026A our team recorded three distinct finds in adjacent strata. The first specimen, tagged FOS-A1B2C, is a small theropoda cluster with specimen_count 3 recovered at depth 145.5 cm and preserved as permineralized bone. Nearby we found a shell bed with tag FOS-9Z8Y7, identified as bivalvia with specimen_count 24 at roughly 12 cm depth, represented by a mold_cast impression. A larger isolated tooth, FOS-ABCDE, was cataloged as mammalia, specimen_count 1 from 650 cm down, showing compression preservation. Dating methods applied included biostratigraphy, radiocarbon and paleomagnetism. Lead field worker RKV badge 0273 led the trench effort. The sediment was predominantly silt with organic_content_pct 3.7, site orientation 142 degrees. Field notes reference C12.\n\nSchema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"site_code\": {\n      \"type\": \"string\",\n      \"pattern\": \"^PD-[0-9]{4}[A-Z]$\"\n    },\n    \"strata_records\": {\n      \"type\": \"array\",\n      \"minItems\": 1,\n      \"maxItems\": 50,\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"fossil_tag\": {\n            \"type\": \"string\",\n            \"pattern\": \"^FOS-[A-Z0-9]{5}$\"\n          },\n          \"taxon_group\": {\n            \"type\": \"string\",\n            \"enum\": [\n              \"theropoda\",\n              \"ornithopoda\",\n              \"ceratopsia\",\n              \"mammalia\",\n              \"bivalvia\",\n              \"gastropoda\",\n              \"trilobita\"\n            ]\n          },\n          \"specimen_count\": {\n            \"type\": \"integer\",\n            \"minimum\": 1,\n            \"maximum\": 1000\n          },\n          \"depth_cm\": {\n            \"type\": \"number\",\n            \"minimum\": 0,\n            \"maximum\": 2000\n          },\n          \"preservation\": {\n            \"type\": \"string\",\n            \"enum\": [\n              \"permineralized\",\n              \"mold_cast\",\n              \"authigenic_replacement\",\n              \"compression\"\n            ]\n          }\n        },\n        \"required\": [\n          \"fossil_tag\",\n          \"taxon_group\",\n          \"specimen_count\"\n        ]\n      }\n    },\n    \"dating_methods\": {\n      \"type\": \"array\",\n      \"minItems\": 1,\n      \"uniqueItems\": true,\n      \"items\": {\n        \"type\": \"string\",\n        \"enum\": [\n          \"radiocarbon\",\n          \"argon-argon\",\n          \"uranium-series\",\n          \"biostratigraphy\",\n          \"paleomagnetism\"\n        ]\n      }\n    },\n    \"lead_field_worker\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"callsign_prefix\": {\n          \"type\": \"string\",\n          \"pattern\": \"^[A-Z]{3}$\"\n        },\n        \"badge_number\": {\n          \"type\": \"string\",\n          \"pattern\": \"^[0-9]{4}$\"\n        }\n      },\n      \"required\": [\n        \"callsign_prefix\",\n        \"badge_number\"\n      ]\n    },\n    \"sediment_matrix\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"grain_size\": {\n          \"type\": \"string\",\n          \"enum\": [\n            \"clay\",\n            \"silt\",\n            \"sand\",\n            \"gravel\"\n          ]\n        },\n        \"organic_content_pct\": {\n          \"type\": \"number\",\n          \"minimum\": 0,\n          \"maximum\": 100\n        }\n      }\n    },\n    \"site_orientation_deg\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 359\n    },\n    \"notes_ref\": {\n      \"type\": \"string\",\n      \"minLength\": 10\n    }\n  },\n  \"required\": [\n    \"site_code\",\n    \"strata_records\",\n    \"dating_methods\",\n    \"lead_field_worker\"\n  ]\n}\n\nTask:\nExtract the information from the paragraph and produce a single JSON object that exactly conforms to the schema above. Output only the JSON object (no explanations or extra text). Ensure arrays and values match the constraints and patterns in the schema."
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "site_code": {
+        "type": "string",
+        "pattern": "^PD-[0-9]{4}[A-Z]$"
+      },
+      "strata_records": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 50,
+        "items": {
+          "type": "object",
+          "properties": {
+            "fossil_tag": {
+              "type": "string",
+              "pattern": "^FOS-[A-Z0-9]{5}$"
+            },
+            "taxon_group": {
+              "type": "string",
+              "enum": [
+                "theropoda",
+                "ornithopoda",
+                "ceratopsia",
+                "mammalia",
+                "bivalvia",
+                "gastropoda",
+                "trilobita"
+              ]
+            },
+            "specimen_count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "depth_cm": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2000
+            },
+            "preservation": {
+              "type": "string",
+              "enum": [
+                "permineralized",
+                "mold_cast",
+                "authigenic_replacement",
+                "compression"
+              ]
+            }
+          },
+          "required": [
+            "fossil_tag",
+            "taxon_group",
+            "specimen_count"
+          ]
+        }
+      },
+      "dating_methods": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "radiocarbon",
+            "argon-argon",
+            "uranium-series",
+            "biostratigraphy",
+            "paleomagnetism"
+          ]
+        }
+      },
+      "lead_field_worker": {
+        "type": "object",
+        "properties": {
+          "callsign_prefix": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "badge_number": {
+            "type": "string",
+            "pattern": "^[0-9]{4}$"
+          }
+        },
+        "required": [
+          "callsign_prefix",
+          "badge_number"
+        ]
+      },
+      "sediment_matrix": {
+        "type": "object",
+        "properties": {
+          "grain_size": {
+            "type": "string",
+            "enum": [
+              "clay",
+              "silt",
+              "sand",
+              "gravel"
+            ]
+          },
+          "organic_content_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      },
+      "site_orientation_deg": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 359
+      },
+      "notes_ref": {
+        "type": "string",
+        "minLength": 10
+      }
+    },
+    "required": [
+      "site_code",
+      "strata_records",
+      "dating_methods",
+      "lead_field_worker"
+    ]
+  },
+  "reference": {
+    "site_code": "PD-2026A",
+    "strata_records": [
+      {
+        "fossil_tag": "FOS-A1B2C",
+        "taxon_group": "theropoda",
+        "specimen_count": 3,
+        "depth_cm": 145.5,
+        "preservation": "permineralized"
+      },
+      {
+        "fossil_tag": "FOS-9Z8Y7",
+        "taxon_group": "bivalvia",
+        "specimen_count": 24,
+        "depth_cm": 12,
+        "preservation": "mold_cast"
+      },
+      {
+        "fossil_tag": "FOS-ABCDE",
+        "taxon_group": "mammalia",
+        "specimen_count": 1,
+        "depth_cm": 650,
+        "preservation": "compression"
+      }
+    ],
+    "dating_methods": [
+      "biostratigraphy",
+      "radiocarbon",
+      "paleomagnetism"
+    ],
+    "lead_field_worker": {
+      "callsign_prefix": "RKV",
+      "badge_number": "0273"
+    },
+    "sediment_matrix": {
+      "grain_size": "silt",
+      "organic_content_pct": 3.7
+    },
+    "site_orientation_deg": 142,
+    "notes_ref": "Field notes reference C12."
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "06a1b030403a3f70f74d4cf18bcf8ebd3860063b0601082dad7eaef0d0193cdc",
+  "input_sha256": "6c21cf458edf515a6ddcfeac6c1a187b418e88521bcc6e7c9f3153227002e089",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/site_code/type",
+      "instance_pointer": "/site_code"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/site_code/pattern",
+      "instance_pointer": "/site_code"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strata_records/type",
+      "instance_pointer": "/strata_records"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/strata_records/minItems",
+      "instance_pointer": "/strata_records"
+    },
+    {
+      "feature": "maxItems",
+      "schema_pointer": "/properties/strata_records/maxItems",
+      "instance_pointer": "/strata_records"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strata_records/items/type",
+      "instance_pointer": "/strata_records/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/strata_records/items/required",
+      "instance_pointer": "/strata_records/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strata_records/items/properties/fossil_tag/type",
+      "instance_pointer": "/strata_records/0/fossil_tag"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/strata_records/items/properties/fossil_tag/pattern",
+      "instance_pointer": "/strata_records/0/fossil_tag"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strata_records/items/properties/taxon_group/type",
+      "instance_pointer": "/strata_records/0/taxon_group"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/strata_records/items/properties/taxon_group/enum",
+      "instance_pointer": "/strata_records/0/taxon_group"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strata_records/items/properties/specimen_count/type",
+      "instance_pointer": "/strata_records/0/specimen_count"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/strata_records/items/properties/specimen_count/minimum",
+      "instance_pointer": "/strata_records/0/specimen_count"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/strata_records/items/properties/specimen_count/maximum",
+      "instance_pointer": "/strata_records/0/specimen_count"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strata_records/items/properties/depth_cm/type",
+      "instance_pointer": "/strata_records/0/depth_cm"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/strata_records/items/properties/depth_cm/minimum",
+      "instance_pointer": "/strata_records/0/depth_cm"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/strata_records/items/properties/depth_cm/maximum",
+      "instance_pointer": "/strata_records/0/depth_cm"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strata_records/items/properties/preservation/type",
+      "instance_pointer": "/strata_records/0/preservation"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/strata_records/items/properties/preservation/enum",
+      "instance_pointer": "/strata_records/0/preservation"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strata_records/items/type",
+      "instance_pointer": "/strata_records/1"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/strata_records/items/required",
+      "instance_pointer": "/strata_records/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strata_records/items/properties/fossil_tag/type",
+      "instance_pointer": "/strata_records/1/fossil_tag"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/strata_records/items/properties/fossil_tag/pattern",
+      "instance_pointer": "/strata_records/1/fossil_tag"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strata_records/items/properties/taxon_group/type",
+      "instance_pointer": "/strata_records/1/taxon_group"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/strata_records/items/properties/taxon_group/enum",
+      "instance_pointer": "/strata_records/1/taxon_group"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strata_records/items/properties/specimen_count/type",
+      "instance_pointer": "/strata_records/1/specimen_count"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/strata_records/items/properties/specimen_count/minimum",
+      "instance_pointer": "/strata_records/1/specimen_count"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/strata_records/items/properties/specimen_count/maximum",
+      "instance_pointer": "/strata_records/1/specimen_count"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strata_records/items/properties/depth_cm/type",
+      "instance_pointer": "/strata_records/1/depth_cm"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/strata_records/items/properties/depth_cm/minimum",
+      "instance_pointer": "/strata_records/1/depth_cm"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/strata_records/items/properties/depth_cm/maximum",
+      "instance_pointer": "/strata_records/1/depth_cm"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strata_records/items/properties/preservation/type",
+      "instance_pointer": "/strata_records/1/preservation"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/strata_records/items/properties/preservation/enum",
+      "instance_pointer": "/strata_records/1/preservation"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strata_records/items/type",
+      "instance_pointer": "/strata_records/2"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/strata_records/items/required",
+      "instance_pointer": "/strata_records/2"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strata_records/items/properties/fossil_tag/type",
+      "instance_pointer": "/strata_records/2/fossil_tag"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/strata_records/items/properties/fossil_tag/pattern",
+      "instance_pointer": "/strata_records/2/fossil_tag"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strata_records/items/properties/taxon_group/type",
+      "instance_pointer": "/strata_records/2/taxon_group"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/strata_records/items/properties/taxon_group/enum",
+      "instance_pointer": "/strata_records/2/taxon_group"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strata_records/items/properties/specimen_count/type",
+      "instance_pointer": "/strata_records/2/specimen_count"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/strata_records/items/properties/specimen_count/minimum",
+      "instance_pointer": "/strata_records/2/specimen_count"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/strata_records/items/properties/specimen_count/maximum",
+      "instance_pointer": "/strata_records/2/specimen_count"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strata_records/items/properties/depth_cm/type",
+      "instance_pointer": "/strata_records/2/depth_cm"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/strata_records/items/properties/depth_cm/minimum",
+      "instance_pointer": "/strata_records/2/depth_cm"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/strata_records/items/properties/depth_cm/maximum",
+      "instance_pointer": "/strata_records/2/depth_cm"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strata_records/items/properties/preservation/type",
+      "instance_pointer": "/strata_records/2/preservation"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/strata_records/items/properties/preservation/enum",
+      "instance_pointer": "/strata_records/2/preservation"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/dating_methods/type",
+      "instance_pointer": "/dating_methods"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/dating_methods/minItems",
+      "instance_pointer": "/dating_methods"
+    },
+    {
+      "feature": "uniqueItems_scalars",
+      "schema_pointer": "/properties/dating_methods/uniqueItems",
+      "instance_pointer": "/dating_methods"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/dating_methods/items/type",
+      "instance_pointer": "/dating_methods/0"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/dating_methods/items/enum",
+      "instance_pointer": "/dating_methods/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/dating_methods/items/type",
+      "instance_pointer": "/dating_methods/1"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/dating_methods/items/enum",
+      "instance_pointer": "/dating_methods/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/dating_methods/items/type",
+      "instance_pointer": "/dating_methods/2"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/dating_methods/items/enum",
+      "instance_pointer": "/dating_methods/2"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/lead_field_worker/type",
+      "instance_pointer": "/lead_field_worker"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/lead_field_worker/required",
+      "instance_pointer": "/lead_field_worker"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/lead_field_worker/properties/callsign_prefix/type",
+      "instance_pointer": "/lead_field_worker/callsign_prefix"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/lead_field_worker/properties/callsign_prefix/pattern",
+      "instance_pointer": "/lead_field_worker/callsign_prefix"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/lead_field_worker/properties/badge_number/type",
+      "instance_pointer": "/lead_field_worker/badge_number"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/lead_field_worker/properties/badge_number/pattern",
+      "instance_pointer": "/lead_field_worker/badge_number"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sediment_matrix/type",
+      "instance_pointer": "/sediment_matrix"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sediment_matrix/properties/grain_size/type",
+      "instance_pointer": "/sediment_matrix/grain_size"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/sediment_matrix/properties/grain_size/enum",
+      "instance_pointer": "/sediment_matrix/grain_size"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sediment_matrix/properties/organic_content_pct/type",
+      "instance_pointer": "/sediment_matrix/organic_content_pct"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/sediment_matrix/properties/organic_content_pct/minimum",
+      "instance_pointer": "/sediment_matrix/organic_content_pct"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/sediment_matrix/properties/organic_content_pct/maximum",
+      "instance_pointer": "/sediment_matrix/organic_content_pct"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/site_orientation_deg/type",
+      "instance_pointer": "/site_orientation_deg"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/site_orientation_deg/minimum",
+      "instance_pointer": "/site_orientation_deg"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/site_orientation_deg/maximum",
+      "instance_pointer": "/site_orientation_deg"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/notes_ref/type",
+      "instance_pointer": "/notes_ref"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/notes_ref/minLength",
+      "instance_pointer": "/notes_ref"
+    }
+  ],
+  "active_feature_tags": [
+    "enum",
+    "maxItems",
+    "maximum",
+    "minItems",
+    "minLength",
+    "minimum",
+    "pattern",
+    "required",
+    "type",
+    "uniqueItems_scalars"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-219",
+    "schema_sha256": "06a1b030403a3f70f74d4cf18bcf8ebd3860063b0601082dad7eaef0d0193cdc",
+    "conversion_seconds": 0.0013398749870248139,
+    "status": "accepted",
+    "seconds": 0.020171958996797912,
+    "diagnostics": ""
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-219",
+    "schema_sha256": "06a1b030403a3f70f74d4cf18bcf8ebd3860063b0601082dad7eaef0d0193cdc",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"site_code\":\"PD-2026A\",\"strata_records\":[{\"fossil_tag\":\"FOS-A1B2C\",\"taxon_group\":\"theropoda\",\"specimen_count\":3,\"depth_cm\":145.5,\"preservation\":\"permineralized\"},{\"fossil_tag\":\"FOS-9Z8Y7\",\"taxon_group\":\"bivalvia\",\"specimen_count\":24,\"depth_cm\":12,\"preservation\":\"mold_cast\"},{\"fossil_tag\":\"FOS-ABCDE\",\"taxon_group\":\"mammalia\",\"specimen_count\":1,\"depth_cm\":650,\"preservation\":\"compression\"}],\"dating_methods\":[\"biostratigraphy\",\"radiocarbon\",\"paleomagnetism\"],\"lead_field_worker\":{\"callsign_prefix\":\"RKV\",\"badge_number\":\"0273\"},\"sediment_matrix\":{\"grain_size\":\"silt\",\"organic_content_pct\":3.7},\"site_orientation_deg\":142,\"notes_ref\":\"Field notes reference C12.\"}",
+      "sha256": "de35661049ade77c442b007c81da96e4e3bf5027d3c5f53e32765f5a81605c17"
+    },
+    "tested_mutations": 1,
+    "admitted_invalid": [
+      {
+        "feature": "uniqueItems_scalars",
+        "mutation": "duplicate_item",
+        "schema_pointer": "/properties/dating_methods/uniqueItems",
+        "instance_pointer": "/dating_methods",
+        "instance": {
+          "site_code": "PD-2026A",
+          "strata_records": [
+            {
+              "fossil_tag": "FOS-A1B2C",
+              "taxon_group": "theropoda",
+              "specimen_count": 3,
+              "depth_cm": 145.5,
+              "preservation": "permineralized"
+            },
+            {
+              "fossil_tag": "FOS-9Z8Y7",
+              "taxon_group": "bivalvia",
+              "specimen_count": 24,
+              "depth_cm": 12,
+              "preservation": "mold_cast"
+            },
+            {
+              "fossil_tag": "FOS-ABCDE",
+              "taxon_group": "mammalia",
+              "specimen_count": 1,
+              "depth_cm": 650,
+              "preservation": "compression"
+            }
+          ],
+          "dating_methods": [
+            "biostratigraphy",
+            "biostratigraphy",
+            "paleomagnetism"
+          ],
+          "lead_field_worker": {
+            "callsign_prefix": "RKV",
+            "badge_number": "0273"
+          },
+          "sediment_matrix": {
+            "grain_size": "silt",
+            "organic_content_pct": 3.7
+          },
+          "site_orientation_deg": 142,
+          "notes_ref": "Field notes reference C12."
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "uniqueItems",
+            "path": [
+              "dating_methods"
+            ],
+            "schema_path": [
+              "properties",
+              "dating_methods",
+              "uniqueItems"
+            ],
+            "message": "['biostratigraphy', 'biostratigraphy', 'paleomagnetism'] has non-unique elements"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"site_code\":\"PD-2026A\",\"strata_records\":[{\"fossil_tag\":\"FOS-A1B2C\",\"taxon_group\":\"theropoda\",\"specimen_count\":3,\"depth_cm\":145.5,\"preservation\":\"permineralized\"},{\"fossil_tag\":\"FOS-9Z8Y7\",\"taxon_group\":\"bivalvia\",\"specimen_count\":24,\"depth_cm\":12,\"preservation\":\"mold_cast\"},{\"fossil_tag\":\"FOS-ABCDE\",\"taxon_group\":\"mammalia\",\"specimen_count\":1,\"depth_cm\":650,\"preservation\":\"compression\"}],\"dating_methods\":[\"biostratigraphy\",\"biostratigraphy\",\"paleomagnetism\"],\"lead_field_worker\":{\"callsign_prefix\":\"RKV\",\"badge_number\":\"0273\"},\"sediment_matrix\":{\"grain_size\":\"silt\",\"organic_content_pct\":3.7},\"site_orientation_deg\":142,\"notes_ref\":\"Field notes reference C12.\"}",
+          "sha256": "667d8bd4eb3c645239fe8bc292230c61ddb86747bdf05d86763ec8ce0b9479d8"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "existing_original60_rubric_reusable_after_identity_check"
+}

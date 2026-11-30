@@ -1,0 +1,421 @@
+{
+  "id": "mdonigian-eval-296",
+  "upstream_id": "eval-296",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Observation report:\nOur team cooked a brisket from pit batch PB-7A3X9 using hickory as the primary wood species. Before cooking we injected the flat with a solution containing 2.5% salt and roughly 10 g per liter of sugar to enhance flavor and retention. The bark formed cleanly and scored an 8 out of 10 for integrity, and the final presentation earned an 18 out of 20 from the judges. When trimmed, the flat-to-point ratio measured about 0.35, and the laboratory moisture test recorded a final moisture content of 42%. There were no ribs in this turn-in, and smoke ring measurements were not taken for this entry.\n\nPlease extract the data from the paragraph above and return a single JSON object that conforms to the following JSON Schema (do not include any additional text):\n\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"pit_batch\": {\n      \"type\": \"string\",\n      \"pattern\": \"^PB-[A-Z0-9]{5}$\"\n    },\n    \"wood_species\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"hickory\",\n        \"oak\",\n        \"mesquite\",\n        \"fruitwood\",\n        \"pecan\"\n      ]\n    },\n    \"injection_solution\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"salt_pct\": {\n          \"type\": \"number\",\n          \"minimum\": 0,\n          \"maximum\": 5\n        },\n        \"sugar_g_per_l\": {\n          \"type\": \"number\",\n          \"minimum\": 0\n        }\n      },\n      \"required\": [\n        \"salt_pct\"\n      ]\n    },\n    \"bark_integrity_score\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 10\n    },\n    \"smoke_ring_mm\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 30\n    },\n    \"presentation_score\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 20\n    },\n    \"turn_in_category\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"pulled_pork\",\n        \"brisket\",\n        \"ribs\",\n        \"chicken\"\n      ]\n    },\n    \"flat_point_ratio\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 1\n    },\n    \"moisture_content_pct\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 100\n    }\n  },\n  \"required\": [\n    \"pit_batch\",\n    \"wood_species\",\n    \"bark_integrity_score\",\n    \"turn_in_category\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"turn_in_category\": {\n        \"const\": \"brisket\"\n      }\n    }\n  },\n  \"then\": {\n    \"required\": [\n      \"flat_point_ratio\",\n      \"moisture_content_pct\"\n    ],\n    \"properties\": {\n      \"flat_point_ratio\": {\n        \"minimum\": 0.05\n      },\n      \"moisture_content_pct\": {\n        \"maximum\": 50\n      }\n    }\n  },\n  \"else\": {},\n  \"allOf\": [\n    {\n      \"if\": {\n        \"properties\": {\n          \"turn_in_category\": {\n            \"const\": \"ribs\"\n          }\n        }\n      },\n      \"then\": {\n        \"properties\": {\n          \"smoke_ring_mm\": {\n            \"minimum\": 3\n          }\n        },\n        \"required\": [\n          \"smoke_ring_mm\"\n        ]\n      }\n    }\n  ]\n}\n\nOutput requirements:\n- Produce only the JSON object (no explanation, no surrounding text).\n- Ensure the output validates against the schema exactly.\n- Use appropriate JSON types (numbers for numeric fields, integers where specified).\n\nExtract and output the JSON now."
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "pit_batch": {
+        "type": "string",
+        "pattern": "^PB-[A-Z0-9]{5}$"
+      },
+      "wood_species": {
+        "type": "string",
+        "enum": [
+          "hickory",
+          "oak",
+          "mesquite",
+          "fruitwood",
+          "pecan"
+        ]
+      },
+      "injection_solution": {
+        "type": "object",
+        "properties": {
+          "salt_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "sugar_g_per_l": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "salt_pct"
+        ]
+      },
+      "bark_integrity_score": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 10
+      },
+      "smoke_ring_mm": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 30
+      },
+      "presentation_score": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 20
+      },
+      "turn_in_category": {
+        "type": "string",
+        "enum": [
+          "pulled_pork",
+          "brisket",
+          "ribs",
+          "chicken"
+        ]
+      },
+      "flat_point_ratio": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "moisture_content_pct": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      }
+    },
+    "required": [
+      "pit_batch",
+      "wood_species",
+      "bark_integrity_score",
+      "turn_in_category"
+    ],
+    "if": {
+      "properties": {
+        "turn_in_category": {
+          "const": "brisket"
+        }
+      }
+    },
+    "then": {
+      "required": [
+        "flat_point_ratio",
+        "moisture_content_pct"
+      ],
+      "properties": {
+        "flat_point_ratio": {
+          "minimum": 0.05
+        },
+        "moisture_content_pct": {
+          "maximum": 50
+        }
+      }
+    },
+    "else": {},
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "turn_in_category": {
+              "const": "ribs"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "smoke_ring_mm": {
+              "minimum": 3
+            }
+          },
+          "required": [
+            "smoke_ring_mm"
+          ]
+        }
+      }
+    ]
+  },
+  "reference": {
+    "pit_batch": "PB-7A3X9",
+    "wood_species": "hickory",
+    "injection_solution": {
+      "salt_pct": 2.5,
+      "sugar_g_per_l": 10
+    },
+    "bark_integrity_score": 8,
+    "presentation_score": 18,
+    "turn_in_category": "brisket",
+    "flat_point_ratio": 0.35,
+    "moisture_content_pct": 42
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "8830dd4e91be9bffc29aa70b9f35b8bb0c92e0875a9098384a912ab03500e3f4",
+  "input_sha256": "83c2d35ec968a00d3a3d1139222155c7b9fe6787c09711cef882a40145b72dbe",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/pit_batch/type",
+      "instance_pointer": "/pit_batch"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/pit_batch/pattern",
+      "instance_pointer": "/pit_batch"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/wood_species/type",
+      "instance_pointer": "/wood_species"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/wood_species/enum",
+      "instance_pointer": "/wood_species"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/injection_solution/type",
+      "instance_pointer": "/injection_solution"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/injection_solution/required",
+      "instance_pointer": "/injection_solution"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/injection_solution/properties/salt_pct/type",
+      "instance_pointer": "/injection_solution/salt_pct"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/injection_solution/properties/salt_pct/minimum",
+      "instance_pointer": "/injection_solution/salt_pct"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/injection_solution/properties/salt_pct/maximum",
+      "instance_pointer": "/injection_solution/salt_pct"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/injection_solution/properties/sugar_g_per_l/type",
+      "instance_pointer": "/injection_solution/sugar_g_per_l"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/injection_solution/properties/sugar_g_per_l/minimum",
+      "instance_pointer": "/injection_solution/sugar_g_per_l"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/bark_integrity_score/type",
+      "instance_pointer": "/bark_integrity_score"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/bark_integrity_score/minimum",
+      "instance_pointer": "/bark_integrity_score"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/bark_integrity_score/maximum",
+      "instance_pointer": "/bark_integrity_score"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/presentation_score/type",
+      "instance_pointer": "/presentation_score"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/presentation_score/minimum",
+      "instance_pointer": "/presentation_score"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/presentation_score/maximum",
+      "instance_pointer": "/presentation_score"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/turn_in_category/type",
+      "instance_pointer": "/turn_in_category"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/turn_in_category/enum",
+      "instance_pointer": "/turn_in_category"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/flat_point_ratio/type",
+      "instance_pointer": "/flat_point_ratio"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/flat_point_ratio/minimum",
+      "instance_pointer": "/flat_point_ratio"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/flat_point_ratio/maximum",
+      "instance_pointer": "/flat_point_ratio"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/moisture_content_pct/type",
+      "instance_pointer": "/moisture_content_pct"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/moisture_content_pct/minimum",
+      "instance_pointer": "/moisture_content_pct"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/moisture_content_pct/maximum",
+      "instance_pointer": "/moisture_content_pct"
+    },
+    {
+      "feature": "conditional_then",
+      "schema_pointer": "/if",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/then/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/then/properties/flat_point_ratio/minimum",
+      "instance_pointer": "/flat_point_ratio"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/then/properties/moisture_content_pct/maximum",
+      "instance_pointer": "/moisture_content_pct"
+    },
+    {
+      "feature": "allOf",
+      "schema_pointer": "/allOf",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "conditional_else",
+      "schema_pointer": "/allOf/0/if",
+      "instance_pointer": ""
+    }
+  ],
+  "active_feature_tags": [
+    "allOf",
+    "conditional_else",
+    "conditional_then",
+    "enum",
+    "maximum",
+    "minimum",
+    "pattern",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-296",
+    "schema_sha256": "8830dd4e91be9bffc29aa70b9f35b8bb0c92e0875a9098384a912ab03500e3f4",
+    "conversion_seconds": 0.0002060839906334877,
+    "status": "accepted",
+    "seconds": 0.0006175000016810372,
+    "diagnostics": ""
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-296",
+    "schema_sha256": "8830dd4e91be9bffc29aa70b9f35b8bb0c92e0875a9098384a912ab03500e3f4",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"pit_batch\":\"PB-7A3X9\",\"wood_species\":\"hickory\",\"injection_solution\":{\"salt_pct\":2.5,\"sugar_g_per_l\":10},\"bark_integrity_score\":8,\"presentation_score\":18,\"turn_in_category\":\"brisket\",\"flat_point_ratio\":0.35,\"moisture_content_pct\":42}",
+      "sha256": "09d33f8e783f104cd30ea707f677a1d1e91dfe8d7010668a15ffd8dbd83f5f4c"
+    },
+    "tested_mutations": 2,
+    "admitted_invalid": [
+      {
+        "feature": "conditional_then",
+        "mutation": "remove_conditionally_required_flat_point_ratio",
+        "schema_pointer": "/if",
+        "instance_pointer": "",
+        "instance": {
+          "pit_batch": "PB-7A3X9",
+          "wood_species": "hickory",
+          "injection_solution": {
+            "salt_pct": 2.5,
+            "sugar_g_per_l": 10
+          },
+          "bark_integrity_score": 8,
+          "presentation_score": 18,
+          "turn_in_category": "brisket",
+          "moisture_content_pct": 42
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "required",
+            "path": [],
+            "schema_path": [
+              "then",
+              "required"
+            ],
+            "message": "'flat_point_ratio' is a required property"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"pit_batch\":\"PB-7A3X9\",\"wood_species\":\"hickory\",\"injection_solution\":{\"salt_pct\":2.5,\"sugar_g_per_l\":10},\"bark_integrity_score\":8,\"presentation_score\":18,\"turn_in_category\":\"brisket\",\"moisture_content_pct\":42}",
+          "sha256": "ddaf021ddac91389b00a4eebfe37aa2390eaecfe2350fc9b09e278b5cea27eac"
+        }
+      },
+      {
+        "feature": "conditional_then",
+        "mutation": "remove_conditionally_required_moisture_content_pct",
+        "schema_pointer": "/if",
+        "instance_pointer": "",
+        "instance": {
+          "pit_batch": "PB-7A3X9",
+          "wood_species": "hickory",
+          "injection_solution": {
+            "salt_pct": 2.5,
+            "sugar_g_per_l": 10
+          },
+          "bark_integrity_score": 8,
+          "presentation_score": 18,
+          "turn_in_category": "brisket",
+          "flat_point_ratio": 0.35
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "required",
+            "path": [],
+            "schema_path": [
+              "then",
+              "required"
+            ],
+            "message": "'moisture_content_pct' is a required property"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"pit_batch\":\"PB-7A3X9\",\"wood_species\":\"hickory\",\"injection_solution\":{\"salt_pct\":2.5,\"sugar_g_per_l\":10},\"bark_integrity_score\":8,\"presentation_score\":18,\"turn_in_category\":\"brisket\",\"flat_point_ratio\":0.35}",
+          "sha256": "882d695d59b88913bd057f0e98a663423313a8b477cf0b5a73b54c77d2292673"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "existing_original60_rubric_reusable_after_identity_check"
+}

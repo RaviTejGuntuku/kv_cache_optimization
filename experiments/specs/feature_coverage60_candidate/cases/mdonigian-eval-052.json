@@ -1,0 +1,331 @@
+{
+  "id": "mdonigian-eval-052",
+  "upstream_id": "eval-052",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Text to extract from:\nDuring the latest subterranean mapping of Passage CAVE-TR08 we recorded a continuous traverse of 1280.5 meters. Average ceiling height along the surveyed stretch measured 4.25 m with several low constrictions down to 0.6 m and high domes approaching 7.8 m; the working average used for reporting was 4.25 m. The survey was performed overnight under headlamps and logging equipment, so this was a night-time survey. Detailed laser scanning produced 4523000 points across the passage. Speleothem count averaged 320.0 features per kilometer, and water chemistry returned a total dissolved ion concentration of 142.3 mg/L. We placed four waypoint markers at positions 3, 7, 15 and 22 along the traverse for future reference.\n\nSchema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"cave_passage_code\": {\n      \"type\": \"string\",\n      \"pattern\": \"^CAVE-[A-Z]{2}\\\\d{2}$\"\n    },\n    \"surveyed_length_m\": {\n      \"type\": \"number\",\n      \"minimum\": 0.1,\n      \"maximum\": 50000.0\n    },\n    \"ceiling_height_m\": {\n      \"type\": \"number\",\n      \"minimum\": 0.05,\n      \"maximum\": 100.0\n    },\n    \"speleothem_density_per_km\": {\n      \"type\": \"number\",\n      \"minimum\": 0.0,\n      \"maximum\": 10000.0\n    },\n    \"dissolved_ion_total_mg_l\": {\n      \"type\": \"number\",\n      \"minimum\": 0.0,\n      \"maximum\": 10000.0\n    },\n    \"laser_scan_points_count\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 10000000\n    },\n    \"waypoint_markers\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"integer\",\n        \"minimum\": 1\n      },\n      \"minItems\": 1,\n      \"maxItems\": 100,\n      \"uniqueItems\": true\n    },\n    \"survey_night_time\": {\n      \"type\": \"boolean\"\n    }\n  },\n  \"required\": [\n    \"cave_passage_code\",\n    \"surveyed_length_m\",\n    \"ceiling_height_m\",\n    \"laser_scan_points_count\",\n    \"survey_night_time\"\n  ],\n  \"additionalProperties\": false\n}\n\nInstructions:\nExtract the values from the provided text and produce a single JSON object that exactly conforms to the schema above. Use the property names exactly as in the schema. Do not include any additional keys or any explanatory text. Ensure numeric values are numbers (not strings), laser_scan_points_count and waypoint_markers items are integers, and survey_night_time is a boolean. If a value is present in the text, include it in the JSON. Output only the JSON object."
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "cave_passage_code": {
+        "type": "string",
+        "pattern": "^CAVE-[A-Z]{2}\\d{2}$"
+      },
+      "surveyed_length_m": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 50000.0
+      },
+      "ceiling_height_m": {
+        "type": "number",
+        "minimum": 0.05,
+        "maximum": 100.0
+      },
+      "speleothem_density_per_km": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10000.0
+      },
+      "dissolved_ion_total_mg_l": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10000.0
+      },
+      "laser_scan_points_count": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 10000000
+      },
+      "waypoint_markers": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minItems": 1,
+        "maxItems": 100,
+        "uniqueItems": true
+      },
+      "survey_night_time": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "cave_passage_code",
+      "surveyed_length_m",
+      "ceiling_height_m",
+      "laser_scan_points_count",
+      "survey_night_time"
+    ],
+    "additionalProperties": false
+  },
+  "reference": {
+    "cave_passage_code": "CAVE-TR08",
+    "surveyed_length_m": 1280.5,
+    "ceiling_height_m": 4.25,
+    "speleothem_density_per_km": 320.0,
+    "dissolved_ion_total_mg_l": 142.3,
+    "laser_scan_points_count": 4523000,
+    "waypoint_markers": [
+      3,
+      7,
+      15,
+      22
+    ],
+    "survey_night_time": true
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "a6802bcc4639a7261635657eb69c9ad16b7a50e66ed0114568e21eff6da956f8",
+  "input_sha256": "8f40a4b4ba089872764a43235fae08a68c8dbbd37ba0f7075a46722e99490fa6",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cave_passage_code/type",
+      "instance_pointer": "/cave_passage_code"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/cave_passage_code/pattern",
+      "instance_pointer": "/cave_passage_code"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/surveyed_length_m/type",
+      "instance_pointer": "/surveyed_length_m"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/surveyed_length_m/minimum",
+      "instance_pointer": "/surveyed_length_m"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/surveyed_length_m/maximum",
+      "instance_pointer": "/surveyed_length_m"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/ceiling_height_m/type",
+      "instance_pointer": "/ceiling_height_m"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/ceiling_height_m/minimum",
+      "instance_pointer": "/ceiling_height_m"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/ceiling_height_m/maximum",
+      "instance_pointer": "/ceiling_height_m"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/speleothem_density_per_km/type",
+      "instance_pointer": "/speleothem_density_per_km"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/speleothem_density_per_km/minimum",
+      "instance_pointer": "/speleothem_density_per_km"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/speleothem_density_per_km/maximum",
+      "instance_pointer": "/speleothem_density_per_km"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/dissolved_ion_total_mg_l/type",
+      "instance_pointer": "/dissolved_ion_total_mg_l"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/dissolved_ion_total_mg_l/minimum",
+      "instance_pointer": "/dissolved_ion_total_mg_l"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/dissolved_ion_total_mg_l/maximum",
+      "instance_pointer": "/dissolved_ion_total_mg_l"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/laser_scan_points_count/type",
+      "instance_pointer": "/laser_scan_points_count"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/laser_scan_points_count/minimum",
+      "instance_pointer": "/laser_scan_points_count"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/laser_scan_points_count/maximum",
+      "instance_pointer": "/laser_scan_points_count"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/waypoint_markers/type",
+      "instance_pointer": "/waypoint_markers"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/waypoint_markers/minItems",
+      "instance_pointer": "/waypoint_markers"
+    },
+    {
+      "feature": "maxItems",
+      "schema_pointer": "/properties/waypoint_markers/maxItems",
+      "instance_pointer": "/waypoint_markers"
+    },
+    {
+      "feature": "uniqueItems_scalars",
+      "schema_pointer": "/properties/waypoint_markers/uniqueItems",
+      "instance_pointer": "/waypoint_markers"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/waypoint_markers/items/type",
+      "instance_pointer": "/waypoint_markers/0"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/waypoint_markers/items/minimum",
+      "instance_pointer": "/waypoint_markers/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/waypoint_markers/items/type",
+      "instance_pointer": "/waypoint_markers/1"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/waypoint_markers/items/minimum",
+      "instance_pointer": "/waypoint_markers/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/waypoint_markers/items/type",
+      "instance_pointer": "/waypoint_markers/2"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/waypoint_markers/items/minimum",
+      "instance_pointer": "/waypoint_markers/2"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/waypoint_markers/items/type",
+      "instance_pointer": "/waypoint_markers/3"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/waypoint_markers/items/minimum",
+      "instance_pointer": "/waypoint_markers/3"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/survey_night_time/type",
+      "instance_pointer": "/survey_night_time"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "maxItems",
+    "maximum",
+    "minItems",
+    "minimum",
+    "pattern",
+    "required",
+    "type",
+    "uniqueItems_scalars"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-052",
+    "schema_sha256": "a6802bcc4639a7261635657eb69c9ad16b7a50e66ed0114568e21eff6da956f8",
+    "conversion_seconds": 0.0007131669990485534,
+    "status": "accepted",
+    "seconds": 0.0034082089987350628,
+    "diagnostics": ""
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-052",
+    "schema_sha256": "a6802bcc4639a7261635657eb69c9ad16b7a50e66ed0114568e21eff6da956f8",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"cave_passage_code\":\"CAVE-TR08\",\"surveyed_length_m\":1280.5,\"ceiling_height_m\":4.25,\"speleothem_density_per_km\":320.0,\"dissolved_ion_total_mg_l\":142.3,\"laser_scan_points_count\":4523000,\"waypoint_markers\":[3,7,15,22],\"survey_night_time\":true}",
+      "sha256": "e704defd6d2467eed72079dab91d08865d6035396ed0a197d77487f3b23b5490"
+    },
+    "tested_mutations": 1,
+    "admitted_invalid": [
+      {
+        "feature": "uniqueItems_scalars",
+        "mutation": "duplicate_item",
+        "schema_pointer": "/properties/waypoint_markers/uniqueItems",
+        "instance_pointer": "/waypoint_markers",
+        "instance": {
+          "cave_passage_code": "CAVE-TR08",
+          "surveyed_length_m": 1280.5,
+          "ceiling_height_m": 4.25,
+          "speleothem_density_per_km": 320.0,
+          "dissolved_ion_total_mg_l": 142.3,
+          "laser_scan_points_count": 4523000,
+          "waypoint_markers": [
+            3,
+            3,
+            15,
+            22
+          ],
+          "survey_night_time": true
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "uniqueItems",
+            "path": [
+              "waypoint_markers"
+            ],
+            "schema_path": [
+              "properties",
+              "waypoint_markers",
+              "uniqueItems"
+            ],
+            "message": "[3, 3, 15, 22] has non-unique elements"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"cave_passage_code\":\"CAVE-TR08\",\"surveyed_length_m\":1280.5,\"ceiling_height_m\":4.25,\"speleothem_density_per_km\":320.0,\"dissolved_ion_total_mg_l\":142.3,\"laser_scan_points_count\":4523000,\"waypoint_markers\":[3,3,15,22],\"survey_night_time\":true}",
+          "sha256": "6744113fb84471ec41d6155d5c187b032a928df7caec2e12247a0c3f0f77cc93"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "existing_original60_rubric_reusable_after_identity_check"
+}

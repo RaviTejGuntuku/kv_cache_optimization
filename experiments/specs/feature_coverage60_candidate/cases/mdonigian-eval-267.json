@@ -1,0 +1,228 @@
+{
+  "id": "mdonigian-eval-267",
+  "upstream_id": "eval-267",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Paragraph to extract from:\nDuring the scheduled drydock survey aboard vessel HULL-8721A, the structural inspection focused on hull plating condition along the starboard bilge and midships sections. The inspection class was recorded as structural. Using a calibrated ultrasonic gauge we took five spot thickness readings in microns: 2100.5, 2098.0, 2110, 2105.25 and 2099.75. Visual assessment noted no through-thickness corrosion, and weld seams appeared sound. The port side was not measured during this pass because access was limited; follow-up measurements are planned. No hydrographic or safety-specific measurements were taken during this visit. All readings were taken at ambient temperature and logged against the hull station markers for future comparison.\n\nJSON Schema (use this to validate the extracted JSON):\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"vessel_hull_code\": {\n      \"type\": \"string\"\n    },\n    \"inspection_class\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"structural\",\n        \"safety\",\n        \"hydrographic\"\n      ]\n    },\n    \"turbidity_ntu\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    },\n    \"bilge_sedimentation_rate\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    },\n    \"plating_micron_measurements\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"number\",\n        \"minimum\": 0\n      },\n      \"minItems\": 1,\n      \"maxItems\": 10\n    }\n  },\n  \"required\": [\n    \"vessel_hull_code\",\n    \"inspection_class\"\n  ],\n  \"oneOf\": [\n    {\n      \"properties\": {\n        \"inspection_class\": {\n          \"const\": \"structural\"\n        }\n      },\n      \"required\": [\n        \"plating_micron_measurements\"\n      ]\n    },\n    {\n      \"properties\": {\n        \"inspection_class\": {\n          \"const\": \"hydrographic\"\n        }\n      },\n      \"required\": [\n        \"turbidity_ntu\"\n      ]\n    },\n    {\n      \"properties\": {\n        \"inspection_class\": {\n          \"const\": \"safety\"\n        }\n      },\n      \"required\": [\n        \"bilge_sedimentation_rate\"\n      ]\n    }\n  ]\n}\n\nTask: Extract the required information from the paragraph above and produce a JSON object that exactly conforms to the provided schema. Include only the fields that are present and relevant based on the paragraph. Because the paragraph indicates a structural inspection, the output must include plating_micron_measurements and must not include hydrographic or safety-only fields. Output only the JSON object and nothing else."
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "vessel_hull_code": {
+        "type": "string"
+      },
+      "inspection_class": {
+        "type": "string",
+        "enum": [
+          "structural",
+          "safety",
+          "hydrographic"
+        ]
+      },
+      "turbidity_ntu": {
+        "type": "number",
+        "minimum": 0
+      },
+      "bilge_sedimentation_rate": {
+        "type": "number",
+        "minimum": 0
+      },
+      "plating_micron_measurements": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": 0
+        },
+        "minItems": 1,
+        "maxItems": 10
+      }
+    },
+    "required": [
+      "vessel_hull_code",
+      "inspection_class"
+    ],
+    "oneOf": [
+      {
+        "properties": {
+          "inspection_class": {
+            "const": "structural"
+          }
+        },
+        "required": [
+          "plating_micron_measurements"
+        ]
+      },
+      {
+        "properties": {
+          "inspection_class": {
+            "const": "hydrographic"
+          }
+        },
+        "required": [
+          "turbidity_ntu"
+        ]
+      },
+      {
+        "properties": {
+          "inspection_class": {
+            "const": "safety"
+          }
+        },
+        "required": [
+          "bilge_sedimentation_rate"
+        ]
+      }
+    ]
+  },
+  "reference": {
+    "vessel_hull_code": "HULL-8721A",
+    "inspection_class": "structural",
+    "plating_micron_measurements": [
+      2100.5,
+      2098.0,
+      2110,
+      2105.25,
+      2099.75
+    ]
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "48e82ba08c495ce6ded1e149f7ca9cfa5d6b763d770f06645ade734814934315",
+  "input_sha256": "74c9a4f88a079428dafa2d67c9151be9c1985189449ccb30559fc0c30967f8fd",
+  "contrast": "shared_coverage_control",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/vessel_hull_code/type",
+      "instance_pointer": "/vessel_hull_code"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/inspection_class/type",
+      "instance_pointer": "/inspection_class"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/inspection_class/enum",
+      "instance_pointer": "/inspection_class"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/plating_micron_measurements/type",
+      "instance_pointer": "/plating_micron_measurements"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/plating_micron_measurements/minItems",
+      "instance_pointer": "/plating_micron_measurements"
+    },
+    {
+      "feature": "maxItems",
+      "schema_pointer": "/properties/plating_micron_measurements/maxItems",
+      "instance_pointer": "/plating_micron_measurements"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/plating_micron_measurements/items/type",
+      "instance_pointer": "/plating_micron_measurements/0"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/plating_micron_measurements/items/minimum",
+      "instance_pointer": "/plating_micron_measurements/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/plating_micron_measurements/items/type",
+      "instance_pointer": "/plating_micron_measurements/1"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/plating_micron_measurements/items/minimum",
+      "instance_pointer": "/plating_micron_measurements/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/plating_micron_measurements/items/type",
+      "instance_pointer": "/plating_micron_measurements/2"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/plating_micron_measurements/items/minimum",
+      "instance_pointer": "/plating_micron_measurements/2"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/plating_micron_measurements/items/type",
+      "instance_pointer": "/plating_micron_measurements/3"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/plating_micron_measurements/items/minimum",
+      "instance_pointer": "/plating_micron_measurements/3"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/plating_micron_measurements/items/type",
+      "instance_pointer": "/plating_micron_measurements/4"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/plating_micron_measurements/items/minimum",
+      "instance_pointer": "/plating_micron_measurements/4"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/oneOf",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/oneOf/0/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "const",
+      "schema_pointer": "/oneOf/0/properties/inspection_class/const",
+      "instance_pointer": "/inspection_class"
+    }
+  ],
+  "active_feature_tags": [
+    "const",
+    "enum",
+    "maxItems",
+    "minItems",
+    "minimum",
+    "oneOf",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-267",
+    "schema_sha256": "48e82ba08c495ce6ded1e149f7ca9cfa5d6b763d770f06645ade734814934315",
+    "conversion_seconds": 0.00033629199606366456,
+    "status": "accepted",
+    "seconds": 0.00416104200121481,
+    "diagnostics": "[21:50:24] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n"
+  },
+  "enforcement_probe": null,
+  "selection_reason": "Source-reviewed feature-diversity control; maximize new activated feature tags, then source-family diversity, breadth and stable ID.",
+  "semantic_rubric_status": "existing_original60_rubric_reusable_after_identity_check"
+}

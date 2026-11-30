@@ -1,0 +1,605 @@
+{
+  "id": "benchson_train-o89496",
+  "upstream_id": "o89496",
+  "suite": "benchson_train",
+  "input": {
+    "kind": "create_by_description",
+    "prompt_or_description": "Version 1 of the workflow configuration defines a DAG named **example_dag** located at */usr/local/airflow/dags/example.py*. The DAG is described as “An example DAG showing basic configuration.” and its default view is set to **graph**. Concurrency is limited to **16** parallel runs, and the DAG is created in a paused state (is_paused_upon_creation = true). It is not a sub‑DAG (is_subdag = false), does not perform catch‑up runs (catchup = false), and is oriented left‑to‑right (orientation = LR). The schedule interval follows the cron expression **“0 12 * * *”**, with a start date of **1672531200** (epoch seconds) and an end date of **1735689600** (epoch seconds). The DAG runs in the **UTC** timezone, allows a maximum of **3** active runs at once, and carries the tags **example** and **test**. Access control grants the **admin** role both “can_read” and “can_edit” permissions. Default arguments specify an owner of **airflow** and a single retry (retries = 1). Additional parameters include **example_param** set to “value”. The overall DAG run timeout is **3600** seconds.\n\nThe documentation Markdown attached to the DAG reads:\n\n```\n## Documentation\nThis DAG is used for demonstration purposes.\n```\n\nThe workflow contains two tasks. The first is a **DummyOperator** (module *airflow.operators.dummy*) with task ID **start**, rendered with a UI background color **#ffefeb** and foreground color **#000000**; it has no template fields, does not depend on past runs, and does not push XComs. The second is a **BashOperator** (module *airflow.operators.bash*) with task ID **run_bash**, displayed with UI colors **#0000ff** (background) and **#ffffff** (foreground). It defines a single template field, **bash_command**, whose command is `echo \"Hello World\"`. Like the first task, it does not depend on past runs and does not push XComs."
+  },
+  "schema": {
+    "allOf": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "__version": {
+            "exclusiveMinimum": 0,
+            "type": "integer"
+          },
+          "dag": {
+            "$ref": "#/definitions/dag"
+          }
+        },
+        "required": [
+          "__version",
+          "dag"
+        ],
+        "type": "object"
+      }
+    ],
+    "definitions": {
+      "color": {
+        "pattern": "^#[a-fA-F0-9]{3,6}$",
+        "type": "string"
+      },
+      "dag": {
+        "additionalProperties": false,
+        "properties": {
+          "_access_control": {
+            "$ref": "#/definitions/dict"
+          },
+          "_concurrency": {
+            "type": "number"
+          },
+          "_dag_id": {
+            "type": "string"
+          },
+          "_default_view": {
+            "type": "string"
+          },
+          "_description": {
+            "type": "string"
+          },
+          "catchup": {
+            "type": "boolean"
+          },
+          "dagrun_timeout": {
+            "$ref": "#/definitions/timedelta"
+          },
+          "default_args": {
+            "$ref": "#/definitions/dict"
+          },
+          "doc_md": {
+            "type": "string"
+          },
+          "end_date": {
+            "$ref": "#/definitions/datetime"
+          },
+          "fileloc": {
+            "type": "string"
+          },
+          "is_paused_upon_creation": {
+            "type": "boolean"
+          },
+          "is_subdag": {
+            "type": "boolean"
+          },
+          "max_active_runs": {
+            "type": "number"
+          },
+          "orientation": {
+            "type": "string"
+          },
+          "params": {
+            "$ref": "#/definitions/dict"
+          },
+          "schedule_interval": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/definitions/typed_timedelta"
+              },
+              {
+                "$ref": "#/definitions/typed_relativedelta"
+              }
+            ]
+          },
+          "start_date": {
+            "$ref": "#/definitions/datetime"
+          },
+          "tags": {
+            "type": "array"
+          },
+          "tasks": {
+            "$ref": "#/definitions/tasks"
+          },
+          "timezone": {
+            "$ref": "#/definitions/timezone"
+          }
+        },
+        "required": [
+          "_dag_id",
+          "fileloc",
+          "tasks"
+        ],
+        "type": "object"
+      },
+      "datetime": {
+        "description": "A date time, stored as fractional seconds since the epoch",
+        "type": "number"
+      },
+      "dict": {
+        "description": "A python dictionary containing values of any type",
+        "type": "object"
+      },
+      "extra_links": {
+        "items": {
+          "maxProperties": 1,
+          "minProperties": 1,
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "operator": {
+        "$comment": "A task/operator in a DAG",
+        "additionalProperties": true,
+        "properties": {
+          "_downstream_task_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "_operator_extra_links": {
+            "$ref": "#/definitions/extra_links"
+          },
+          "_task_module": {
+            "type": "string"
+          },
+          "_task_type": {
+            "type": "string"
+          },
+          "depends_on_past": {
+            "type": "boolean"
+          },
+          "do_xcom_push": {
+            "type": "boolean"
+          },
+          "end_date": {
+            "$ref": "#/definitions/datetime"
+          },
+          "execution_timeout": {
+            "$ref": "#/definitions/timedelta"
+          },
+          "executor_config": {
+            "$ref": "#/definitions/dict"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "params": {
+            "$ref": "#/definitions/dict"
+          },
+          "pool": {
+            "type": "string"
+          },
+          "pool_slots": {
+            "type": "number"
+          },
+          "priority_weight": {
+            "type": "number"
+          },
+          "queue": {
+            "type": "string"
+          },
+          "retries": {
+            "type": "number"
+          },
+          "retry_delay": {
+            "$ref": "#/definitions/timedelta"
+          },
+          "retry_exponential_backoff": {
+            "type": "boolean"
+          },
+          "start_date": {
+            "$ref": "#/definitions/datetime"
+          },
+          "subdag": {
+            "$ref": "#/definitions/dag"
+          },
+          "task_id": {
+            "type": "string"
+          },
+          "template_fields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "trigger_rule": {
+            "type": "string"
+          },
+          "ui_color": {
+            "$ref": "#/definitions/color"
+          },
+          "ui_fgcolor": {
+            "$ref": "#/definitions/color"
+          },
+          "wait_for_downstream": {
+            "type": "boolean"
+          },
+          "weight_rule": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "_task_type",
+          "_task_module",
+          "task_id",
+          "ui_color",
+          "ui_fgcolor",
+          "template_fields"
+        ],
+        "type": "object"
+      },
+      "tasks": {
+        "additionalProperties": {
+          "$ref": "#/definitions/operator"
+        },
+        "type": "array"
+      },
+      "timedelta": {
+        "minimum": 0,
+        "type": "number"
+      },
+      "timezone": {
+        "type": "string"
+      },
+      "typed_relativedelta": {
+        "description": "A dateutil.relativedelta.relativedelta object",
+        "properties": {
+          "__type": {
+            "const": "relativedelta",
+            "type": "string"
+          },
+          "__var": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "properties": {
+              "weekday": {
+                "items": {
+                  "type": "integer"
+                },
+                "maxItems": 2,
+                "minItems": 1,
+                "type": "array"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "typed_timedelta": {
+        "additionalProperties": false,
+        "properties": {
+          "__type": {
+            "const": "timedelta",
+            "type": "string"
+          },
+          "__var": {
+            "$ref": "#/definitions/timedelta"
+          }
+        },
+        "required": [
+          "__type",
+          "__var"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "object"
+  },
+  "reference": {
+    "__version": 1,
+    "dag": {
+      "_dag_id": "example_dag",
+      "fileloc": "/usr/local/airflow/dags/example.py",
+      "_access_control": {
+        "admin": [
+          "can_read",
+          "can_edit"
+        ]
+      },
+      "_concurrency": 16,
+      "_default_view": "graph",
+      "_description": "An example DAG showing basic configuration.",
+      "catchup": false,
+      "dagrun_timeout": 3600,
+      "default_args": {
+        "owner": "airflow",
+        "retries": 1
+      },
+      "doc_md": "## Documentation\nThis DAG is used for demonstration purposes.",
+      "end_date": 1735689600,
+      "is_paused_upon_creation": true,
+      "is_subdag": false,
+      "max_active_runs": 3,
+      "orientation": "LR",
+      "params": {
+        "example_param": "value"
+      },
+      "schedule_interval": "0 12 * * *",
+      "start_date": 1672531200,
+      "tags": [
+        "example",
+        "test"
+      ],
+      "timezone": "UTC",
+      "tasks": [
+        {
+          "_task_type": "DummyOperator",
+          "_task_module": "airflow.operators.dummy",
+          "task_id": "start",
+          "ui_color": "#ffefeb",
+          "ui_fgcolor": "#000000",
+          "template_fields": [],
+          "depends_on_past": false,
+          "do_xcom_push": false
+        },
+        {
+          "_task_type": "BashOperator",
+          "_task_module": "airflow.operators.bash",
+          "task_id": "run_bash",
+          "ui_color": "#0000ff",
+          "ui_fgcolor": "#ffffff",
+          "template_fields": [
+            "bash_command"
+          ],
+          "bash_command": "echo \"Hello World\"",
+          "depends_on_past": false,
+          "do_xcom_push": false
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "dataset": "aviv1ron1/Benchson",
+    "revision": "7962b0947f7d96eb3a0e6b9b928d939c7f3061a6",
+    "file": "create/train.jsonl",
+    "url": "https://huggingface.co/datasets/aviv1ron1/Benchson/resolve/7962b0947f7d96eb3a0e6b9b928d939c7f3061a6/create/train.jsonl",
+    "file_sha256": "cc917a98100d5b999ab78af53120707d080726778dd316ac2d24a2cad60e8759",
+    "license": "MIT"
+  },
+  "schema_sha256": "ad3a3698d8ab6075a3c59beaa7771546ce79914cd90826b60cb90dd52a0c8efa",
+  "input_sha256": "4b4982693be220bf218f91c1d1c932c0cdd11ff45d98d8b50ff28df8035da06e",
+  "contrast": "shared_coverage_control",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "allOf",
+      "schema_pointer": "/allOf",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/allOf/0/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/allOf/0/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/allOf/0/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/allOf/0/properties/__version/type",
+      "instance_pointer": "/__version"
+    },
+    {
+      "feature": "exclusiveMinimum",
+      "schema_pointer": "/allOf/0/properties/__version/exclusiveMinimum",
+      "instance_pointer": "/__version"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/allOf/0/properties/dag/$ref",
+      "instance_pointer": "/dag"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/dag/type",
+      "instance_pointer": "/dag"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/definitions/dag/required",
+      "instance_pointer": "/dag"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/dag/additionalProperties",
+      "instance_pointer": "/dag"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/dag/properties/_dag_id/type",
+      "instance_pointer": "/dag/_dag_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/dag/properties/fileloc/type",
+      "instance_pointer": "/dag/fileloc"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/dag/properties/_access_control/$ref",
+      "instance_pointer": "/dag/_access_control"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/dict/type",
+      "instance_pointer": "/dag/_access_control"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/dag/properties/_concurrency/type",
+      "instance_pointer": "/dag/_concurrency"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/dag/properties/_default_view/type",
+      "instance_pointer": "/dag/_default_view"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/dag/properties/_description/type",
+      "instance_pointer": "/dag/_description"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/dag/properties/catchup/type",
+      "instance_pointer": "/dag/catchup"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/dag/properties/dagrun_timeout/$ref",
+      "instance_pointer": "/dag/dagrun_timeout"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/timedelta/type",
+      "instance_pointer": "/dag/dagrun_timeout"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/definitions/timedelta/minimum",
+      "instance_pointer": "/dag/dagrun_timeout"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/dag/properties/default_args/$ref",
+      "instance_pointer": "/dag/default_args"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/dict/type",
+      "instance_pointer": "/dag/default_args"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/dag/properties/doc_md/type",
+      "instance_pointer": "/dag/doc_md"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/dag/properties/end_date/$ref",
+      "instance_pointer": "/dag/end_date"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/datetime/type",
+      "instance_pointer": "/dag/end_date"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/dag/properties/is_paused_upon_creation/type",
+      "instance_pointer": "/dag/is_paused_upon_creation"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/dag/properties/is_subdag/type",
+      "instance_pointer": "/dag/is_subdag"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/dag/properties/max_active_runs/type",
+      "instance_pointer": "/dag/max_active_runs"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/dag/properties/orientation/type",
+      "instance_pointer": "/dag/orientation"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/dag/properties/params/$ref",
+      "instance_pointer": "/dag/params"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/dict/type",
+      "instance_pointer": "/dag/params"
+    },
+    {
+      "feature": "anyOf",
+      "schema_pointer": "/definitions/dag/properties/schedule_interval/anyOf",
+      "instance_pointer": "/dag/schedule_interval"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/dag/properties/schedule_interval/anyOf/1/type",
+      "instance_pointer": "/dag/schedule_interval"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/dag/properties/start_date/$ref",
+      "instance_pointer": "/dag/start_date"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/datetime/type",
+      "instance_pointer": "/dag/start_date"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/dag/properties/tags/type",
+      "instance_pointer": "/dag/tags"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/dag/properties/timezone/$ref",
+      "instance_pointer": "/dag/timezone"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/timezone/type",
+      "instance_pointer": "/dag/timezone"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/dag/properties/tasks/$ref",
+      "instance_pointer": "/dag/tasks"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/tasks/type",
+      "instance_pointer": "/dag/tasks"
+    }
+  ],
+  "active_feature_tags": [
+    "allOf",
+    "anyOf",
+    "closed_object",
+    "exclusiveMinimum",
+    "minimum",
+    "required",
+    "static_local_ref",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "benchson_train-o89496",
+    "schema_sha256": "ad3a3698d8ab6075a3c59beaa7771546ce79914cd90826b60cb90dd52a0c8efa",
+    "conversion_seconds": 0.0007502499938709661,
+    "status": "accepted",
+    "seconds": 0.004825874988455325,
+    "diagnostics": ""
+  },
+  "enforcement_probe": null,
+  "selection_reason": "Source-reviewed feature-diversity control; maximize new activated feature tags, then source-family diversity, breadth and stable ID.",
+  "semantic_rubric_status": "source_reviewed_specification_executable_adapter_pending"
+}

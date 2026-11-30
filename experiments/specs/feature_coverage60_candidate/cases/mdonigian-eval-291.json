@@ -1,0 +1,505 @@
+{
+  "id": "mdonigian-eval-291",
+  "upstream_id": "eval-291",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Here is a description of a single cheese aging record. Extract the required fields and produce a single JSON object that exactly conforms to the provided JSON Schema (below). Return only the JSON object and no extra text.\n\nText:\nIn a recent batch of washed-rind artisan cheese (ID CH-A1B2C3) we aged wheels for 120 days in a cool, humid cellar maintained at roughly 12.8°C with airflow around 1.5 liters per minute and relative humidity held at 82.5%. We used a washed-rind treatment, applying a mild brine solution of 8.5% salinity with a sprig of thyme in the wash. The cultivar/strain used in the milk culture is StrainB. Mid-aging lipolysis testing registered an index of 23.7. A trained sensory panel of two tasters scored the wheels: panel AB12 gave 8.5 for overall quality and panel CD03 gave 7.0. No other additives were used and the aging protocol followed standard HACCP guidelines.\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"cheese_matrix_id\": {\n      \"type\": \"string\",\n      \"pattern\": \"^CH-[A-Z0-9]{6}$\"\n    },\n    \"aging_environment\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"humidity_pct\": {\n          \"type\": \"number\",\n          \"minimum\": 0,\n          \"maximum\": 100\n        },\n        \"temperature_c\": {\n          \"type\": \"number\",\n          \"minimum\": 0,\n          \"maximum\": 40\n        },\n        \"airflow_lpm\": {\n          \"type\": \"number\",\n          \"minimum\": 0\n        }\n      },\n      \"required\": [\n        \"humidity_pct\",\n        \"temperature_c\"\n      ]\n    },\n    \"rind_treatment\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"brine\",\n        \"mold\",\n        \"washed\",\n        \"natural\"\n      ]\n    },\n    \"cultivar_strain\": {\n      \"type\": \"string\",\n      \"minLength\": 3\n    },\n    \"aging_days\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 3650\n    },\n    \"lipolysis_index\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 100\n    },\n    \"wash_solution\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"brine_salinity_pct\": {\n          \"type\": \"number\",\n          \"minimum\": 0,\n          \"maximum\": 30\n        },\n        \"additives\": {\n          \"type\": \"string\",\n          \"minLength\": 2\n        }\n      },\n      \"required\": [\n        \"brine_salinity_pct\"\n      ]\n    },\n    \"sensory_panel\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"panel_code\": {\n            \"type\": \"string\",\n            \"pattern\": \"^[A-Z]{2}[0-9]{2}$\"\n          },\n          \"score\": {\n            \"type\": \"number\",\n            \"minimum\": 0,\n            \"maximum\": 10\n          }\n        },\n        \"required\": [\n          \"panel_code\",\n          \"score\"\n        ]\n      },\n      \"minItems\": 0,\n      \"maxItems\": 12\n    }\n  },\n  \"required\": [\n    \"cheese_matrix_id\",\n    \"aging_environment\",\n    \"aging_days\",\n    \"rind_treatment\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"rind_treatment\": {\n        \"const\": \"washed\"\n      }\n    }\n  },\n  \"then\": {\n    \"required\": [\n      \"wash_solution\"\n    ],\n    \"properties\": {\n      \"aging_environment\": {\n        \"properties\": {\n          \"humidity_pct\": {\n            \"minimum\": 75\n          }\n        }\n      }\n    }\n  },\n  \"else\": {}\n}\n\nExtract from the paragraph and output the JSON object now."
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "cheese_matrix_id": {
+        "type": "string",
+        "pattern": "^CH-[A-Z0-9]{6}$"
+      },
+      "aging_environment": {
+        "type": "object",
+        "properties": {
+          "humidity_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "temperature_c": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 40
+          },
+          "airflow_lpm": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "humidity_pct",
+          "temperature_c"
+        ]
+      },
+      "rind_treatment": {
+        "type": "string",
+        "enum": [
+          "brine",
+          "mold",
+          "washed",
+          "natural"
+        ]
+      },
+      "cultivar_strain": {
+        "type": "string",
+        "minLength": 3
+      },
+      "aging_days": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 3650
+      },
+      "lipolysis_index": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "wash_solution": {
+        "type": "object",
+        "properties": {
+          "brine_salinity_pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "additives": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "required": [
+          "brine_salinity_pct"
+        ]
+      },
+      "sensory_panel": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "panel_code": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}[0-9]{2}$"
+            },
+            "score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10
+            }
+          },
+          "required": [
+            "panel_code",
+            "score"
+          ]
+        },
+        "minItems": 0,
+        "maxItems": 12
+      }
+    },
+    "required": [
+      "cheese_matrix_id",
+      "aging_environment",
+      "aging_days",
+      "rind_treatment"
+    ],
+    "if": {
+      "properties": {
+        "rind_treatment": {
+          "const": "washed"
+        }
+      }
+    },
+    "then": {
+      "required": [
+        "wash_solution"
+      ],
+      "properties": {
+        "aging_environment": {
+          "properties": {
+            "humidity_pct": {
+              "minimum": 75
+            }
+          }
+        }
+      }
+    },
+    "else": {}
+  },
+  "reference": {
+    "cheese_matrix_id": "CH-A1B2C3",
+    "aging_environment": {
+      "humidity_pct": 82.5,
+      "temperature_c": 12.8,
+      "airflow_lpm": 1.5
+    },
+    "rind_treatment": "washed",
+    "cultivar_strain": "StrainB",
+    "aging_days": 120,
+    "lipolysis_index": 23.7,
+    "wash_solution": {
+      "brine_salinity_pct": 8.5,
+      "additives": "thyme"
+    },
+    "sensory_panel": [
+      {
+        "panel_code": "AB12",
+        "score": 8.5
+      },
+      {
+        "panel_code": "CD03",
+        "score": 7.0
+      }
+    ]
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "3ed60cd55e5c7f1f9811b9abf804fbde0b44e8ab339329b7e0ee4c1902c4ef90",
+  "input_sha256": "f60293720470e905d33bc70eff3722331bfec486ca8ec3b805d393be6cec4d12",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cheese_matrix_id/type",
+      "instance_pointer": "/cheese_matrix_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/cheese_matrix_id/pattern",
+      "instance_pointer": "/cheese_matrix_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/aging_environment/type",
+      "instance_pointer": "/aging_environment"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/aging_environment/required",
+      "instance_pointer": "/aging_environment"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/aging_environment/properties/humidity_pct/type",
+      "instance_pointer": "/aging_environment/humidity_pct"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/aging_environment/properties/humidity_pct/minimum",
+      "instance_pointer": "/aging_environment/humidity_pct"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/aging_environment/properties/humidity_pct/maximum",
+      "instance_pointer": "/aging_environment/humidity_pct"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/aging_environment/properties/temperature_c/type",
+      "instance_pointer": "/aging_environment/temperature_c"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/aging_environment/properties/temperature_c/minimum",
+      "instance_pointer": "/aging_environment/temperature_c"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/aging_environment/properties/temperature_c/maximum",
+      "instance_pointer": "/aging_environment/temperature_c"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/aging_environment/properties/airflow_lpm/type",
+      "instance_pointer": "/aging_environment/airflow_lpm"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/aging_environment/properties/airflow_lpm/minimum",
+      "instance_pointer": "/aging_environment/airflow_lpm"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/rind_treatment/type",
+      "instance_pointer": "/rind_treatment"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/rind_treatment/enum",
+      "instance_pointer": "/rind_treatment"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cultivar_strain/type",
+      "instance_pointer": "/cultivar_strain"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/cultivar_strain/minLength",
+      "instance_pointer": "/cultivar_strain"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/aging_days/type",
+      "instance_pointer": "/aging_days"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/aging_days/minimum",
+      "instance_pointer": "/aging_days"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/aging_days/maximum",
+      "instance_pointer": "/aging_days"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/lipolysis_index/type",
+      "instance_pointer": "/lipolysis_index"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/lipolysis_index/minimum",
+      "instance_pointer": "/lipolysis_index"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/lipolysis_index/maximum",
+      "instance_pointer": "/lipolysis_index"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/wash_solution/type",
+      "instance_pointer": "/wash_solution"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/wash_solution/required",
+      "instance_pointer": "/wash_solution"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/wash_solution/properties/brine_salinity_pct/type",
+      "instance_pointer": "/wash_solution/brine_salinity_pct"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/wash_solution/properties/brine_salinity_pct/minimum",
+      "instance_pointer": "/wash_solution/brine_salinity_pct"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/wash_solution/properties/brine_salinity_pct/maximum",
+      "instance_pointer": "/wash_solution/brine_salinity_pct"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/wash_solution/properties/additives/type",
+      "instance_pointer": "/wash_solution/additives"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/wash_solution/properties/additives/minLength",
+      "instance_pointer": "/wash_solution/additives"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sensory_panel/type",
+      "instance_pointer": "/sensory_panel"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/sensory_panel/minItems",
+      "instance_pointer": "/sensory_panel"
+    },
+    {
+      "feature": "maxItems",
+      "schema_pointer": "/properties/sensory_panel/maxItems",
+      "instance_pointer": "/sensory_panel"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sensory_panel/items/type",
+      "instance_pointer": "/sensory_panel/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/sensory_panel/items/required",
+      "instance_pointer": "/sensory_panel/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sensory_panel/items/properties/panel_code/type",
+      "instance_pointer": "/sensory_panel/0/panel_code"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/sensory_panel/items/properties/panel_code/pattern",
+      "instance_pointer": "/sensory_panel/0/panel_code"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sensory_panel/items/properties/score/type",
+      "instance_pointer": "/sensory_panel/0/score"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/sensory_panel/items/properties/score/minimum",
+      "instance_pointer": "/sensory_panel/0/score"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/sensory_panel/items/properties/score/maximum",
+      "instance_pointer": "/sensory_panel/0/score"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sensory_panel/items/type",
+      "instance_pointer": "/sensory_panel/1"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/sensory_panel/items/required",
+      "instance_pointer": "/sensory_panel/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sensory_panel/items/properties/panel_code/type",
+      "instance_pointer": "/sensory_panel/1/panel_code"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/sensory_panel/items/properties/panel_code/pattern",
+      "instance_pointer": "/sensory_panel/1/panel_code"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sensory_panel/items/properties/score/type",
+      "instance_pointer": "/sensory_panel/1/score"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/sensory_panel/items/properties/score/minimum",
+      "instance_pointer": "/sensory_panel/1/score"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/sensory_panel/items/properties/score/maximum",
+      "instance_pointer": "/sensory_panel/1/score"
+    },
+    {
+      "feature": "conditional_then",
+      "schema_pointer": "/if",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/then/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/then/properties/aging_environment/properties/humidity_pct/minimum",
+      "instance_pointer": "/aging_environment/humidity_pct"
+    }
+  ],
+  "active_feature_tags": [
+    "conditional_then",
+    "enum",
+    "maxItems",
+    "maximum",
+    "minItems",
+    "minLength",
+    "minimum",
+    "pattern",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-291",
+    "schema_sha256": "3ed60cd55e5c7f1f9811b9abf804fbde0b44e8ab339329b7e0ee4c1902c4ef90",
+    "conversion_seconds": 0.0012444999883882701,
+    "status": "accepted",
+    "seconds": 0.0166179590014508,
+    "diagnostics": ""
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-291",
+    "schema_sha256": "3ed60cd55e5c7f1f9811b9abf804fbde0b44e8ab339329b7e0ee4c1902c4ef90",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"cheese_matrix_id\":\"CH-A1B2C3\",\"aging_environment\":{\"humidity_pct\":82.5,\"temperature_c\":12.8,\"airflow_lpm\":1.5},\"rind_treatment\":\"washed\",\"cultivar_strain\":\"StrainB\",\"aging_days\":120,\"lipolysis_index\":23.7,\"wash_solution\":{\"brine_salinity_pct\":8.5,\"additives\":\"thyme\"},\"sensory_panel\":[{\"panel_code\":\"AB12\",\"score\":8.5},{\"panel_code\":\"CD03\",\"score\":7.0}]}",
+      "sha256": "a912a41024ddd3767df0f8554384d0c8102683f777d1cd055cafd930292a5800"
+    },
+    "tested_mutations": 1,
+    "admitted_invalid": [
+      {
+        "feature": "conditional_then",
+        "mutation": "remove_conditionally_required_wash_solution",
+        "schema_pointer": "/if",
+        "instance_pointer": "",
+        "instance": {
+          "cheese_matrix_id": "CH-A1B2C3",
+          "aging_environment": {
+            "humidity_pct": 82.5,
+            "temperature_c": 12.8,
+            "airflow_lpm": 1.5
+          },
+          "rind_treatment": "washed",
+          "cultivar_strain": "StrainB",
+          "aging_days": 120,
+          "lipolysis_index": 23.7,
+          "sensory_panel": [
+            {
+              "panel_code": "AB12",
+              "score": 8.5
+            },
+            {
+              "panel_code": "CD03",
+              "score": 7.0
+            }
+          ]
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "required",
+            "path": [],
+            "schema_path": [
+              "then",
+              "required"
+            ],
+            "message": "'wash_solution' is a required property"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"cheese_matrix_id\":\"CH-A1B2C3\",\"aging_environment\":{\"humidity_pct\":82.5,\"temperature_c\":12.8,\"airflow_lpm\":1.5},\"rind_treatment\":\"washed\",\"cultivar_strain\":\"StrainB\",\"aging_days\":120,\"lipolysis_index\":23.7,\"sensory_panel\":[{\"panel_code\":\"AB12\",\"score\":8.5},{\"panel_code\":\"CD03\",\"score\":7.0}]}",
+          "sha256": "cb1e8c404d9efb601541899a2b912748e9c0d4307f7f40aba6e45c054233e28d"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "source_reviewed_specification_executable_adapter_pending"
+}

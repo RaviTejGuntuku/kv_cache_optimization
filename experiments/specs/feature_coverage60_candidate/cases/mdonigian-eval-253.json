@@ -1,0 +1,154 @@
+{
+  "id": "mdonigian-eval-253",
+  "upstream_id": "eval-253",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Paragraph:\nAt the annual Urban UAV Trials, team Storm Runners registered under callsign prefix STMR planned a run focusing on pinpoint delivery and measurement. The event director explicitly specified the scoring_mode as \"precision\" to emphasize measurement accuracy rather than visual appeal. For calibration and scoring, the team tuned the smoke generator to produce rings approximately 42.5 millimeters across; this value was recorded in the flight log as the primary measurement. The flight plan, calibration notes, and measurement result were submitted with the entry. No aesthetic bark metrics were collected or reported for this precision-focused entry.\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"callsign_prefix\": {\n      \"type\": \"string\"\n    },\n    \"scoring_mode\": {\n      \"type\": \"string\"\n    },\n    \"smoke_ring_mm\": {\n      \"type\": \"number\"\n    },\n    \"bark_crispness_score\": {\n      \"type\": \"number\"\n    }\n  },\n  \"required\": [\n    \"callsign_prefix\",\n    \"scoring_mode\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"scoring_mode\": {\n        \"const\": \"precision\"\n      }\n    }\n  },\n  \"then\": {\n    \"required\": [\n      \"smoke_ring_mm\"\n    ]\n  },\n  \"else\": {\n    \"required\": [\n      \"bark_crispness_score\"\n    ]\n  }\n}\n\nTask:\nExtract the required information from the paragraph and produce a single JSON object that exactly conforms to the provided schema. The JSON must include callsign_prefix and scoring_mode. Because scoring_mode is \"precision\", the output must include the numeric smoke_ring_mm field (as a number, not a string) and must not include bark_crispness_score. Output only the JSON object and nothing else."
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "callsign_prefix": {
+        "type": "string"
+      },
+      "scoring_mode": {
+        "type": "string"
+      },
+      "smoke_ring_mm": {
+        "type": "number"
+      },
+      "bark_crispness_score": {
+        "type": "number"
+      }
+    },
+    "required": [
+      "callsign_prefix",
+      "scoring_mode"
+    ],
+    "if": {
+      "properties": {
+        "scoring_mode": {
+          "const": "precision"
+        }
+      }
+    },
+    "then": {
+      "required": [
+        "smoke_ring_mm"
+      ]
+    },
+    "else": {
+      "required": [
+        "bark_crispness_score"
+      ]
+    }
+  },
+  "reference": {
+    "callsign_prefix": "STMR",
+    "scoring_mode": "precision",
+    "smoke_ring_mm": 42.5
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "6417db45e8c6dc0e9232c76f1a82b84bc9af5463b4a37f0de6b72c9928c49f63",
+  "input_sha256": "d7284445a8014c75dab87406ae9a072bad73238ddb023e9e34d2311e6f041256",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/callsign_prefix/type",
+      "instance_pointer": "/callsign_prefix"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/scoring_mode/type",
+      "instance_pointer": "/scoring_mode"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/smoke_ring_mm/type",
+      "instance_pointer": "/smoke_ring_mm"
+    },
+    {
+      "feature": "conditional_then",
+      "schema_pointer": "/if",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/then/required",
+      "instance_pointer": ""
+    }
+  ],
+  "active_feature_tags": [
+    "conditional_then",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-253",
+    "schema_sha256": "6417db45e8c6dc0e9232c76f1a82b84bc9af5463b4a37f0de6b72c9928c49f63",
+    "conversion_seconds": 0.00029858399648219347,
+    "status": "accepted",
+    "seconds": 0.004566542003885843,
+    "diagnostics": ""
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-253",
+    "schema_sha256": "6417db45e8c6dc0e9232c76f1a82b84bc9af5463b4a37f0de6b72c9928c49f63",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"callsign_prefix\":\"STMR\",\"scoring_mode\":\"precision\",\"smoke_ring_mm\":42.5}",
+      "sha256": "fbccb3ef1b93515f70a232739e9384c936693e64eed24e8c92956e358dd44bb1"
+    },
+    "tested_mutations": 1,
+    "admitted_invalid": [
+      {
+        "feature": "conditional_then",
+        "mutation": "remove_conditionally_required_smoke_ring_mm",
+        "schema_pointer": "/if",
+        "instance_pointer": "",
+        "instance": {
+          "callsign_prefix": "STMR",
+          "scoring_mode": "precision"
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "required",
+            "path": [],
+            "schema_path": [
+              "then",
+              "required"
+            ],
+            "message": "'smoke_ring_mm' is a required property"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"callsign_prefix\":\"STMR\",\"scoring_mode\":\"precision\"}",
+          "sha256": "2f1b7329489bfe261a49fba8e0e6a009ade95a82d0c53d3da499f33825d04bb3"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "existing_original60_rubric_reusable_after_identity_check"
+}

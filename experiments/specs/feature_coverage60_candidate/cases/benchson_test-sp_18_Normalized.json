@@ -1,0 +1,1105 @@
+{
+  "id": "benchson_test-sp_18_Normalized",
+  "upstream_id": "sp_18_Normalized",
+  "suite": "benchson_test",
+  "input": {
+    "kind": "create_by_description",
+    "prompt_or_description": "Jane Doe (ID 3f8a2c1e-5b9d-4f2a-9c13-7e6d9f8b2a45) is a female software engineer based in San Francisco, CA, USA. She can be reached at **jane.doe@example.com**, and her personal website is https://janedoe.com. Her primary avatar is https://example.com/images/jane-avatar.png and her professional bio reads “Software engineer with a passion for open source and community building.” In the AboutMe profile she uses the handle **janedoe**, with the bio “Full‑stack developer and tech speaker.” and an avatar at https://example.com/images/jane-aboutme.png. On AngelList she appears as **janedoe** (https://angel.co/janedoe), with avatar https://angel.co/images/jane.jpg, a blog at https://janedoe.com/blog, a bio “Investor and mentor at AngelList.”, 1250 followers and the site https://angel.co/janedoe. Her Facebook handle is **jane.doe.fb**, her Google Plus handle is **101234567890123456789**, and her LinkedIn handle is **jane‑doe‑123456**.  \n\nOn GitHub she is **janedoe** (avatar https://github.com/images/jane.png, blog https://janedoe.dev, company OpenAI) with 3420 followers and follows 150 accounts. Her Twitter profile is @jane_doe (https://twitter.com/jane_doe) with avatar https://twitter.com/jane_doe/profile_image, a bio “Coder. Writer. Coffee enthusiast.”, 5600 followers, 320 following, internal ID 1234567890123456789, location “San Francisco, CA”, and site https://twitter.com/jane_doe. She is employed at OpenAI (domain openai.com) as **Senior Engineer**, in the **Software Development** role with seniority **Senior**. Geographically she is located in San Francisco, California (CA), United States (US) at latitude 37.7749 and longitude ‑122.4194.  \n\nHer Gravatar avatar is https://gravatar.com/avatar/abcdef1234567890, handle janedoe@example.com, with additional sizes: thumbnail https://gravatar.com/avatar/abcdef1234567890?size=48 and full https://gravatar.com/avatar/abcdef1234567890?size=200. Associated URLs are “Personal Site” https://janedoe.com and “GitHub” https://github.com/janedoe. The record uses the time zone America/Los_Angeles, UTC offset ‑480, and the match is exact (fuzzy false)."
+  },
+  "schema": {
+    "additionalProperties": true,
+    "properties": {
+      "aboutme": {
+        "additionalProperties": true,
+        "properties": {
+          "avatar": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bio": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "handle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "angellist": {
+        "additionalProperties": true,
+        "properties": {
+          "avatar": {
+            "_format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bio": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "blog": {
+            "_format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "followers": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "handle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "site": {
+            "_format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "avatar": {
+        "_format": "uri",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "bio": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "email": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "employment": {
+        "additionalProperties": true,
+        "properties": {
+          "domain": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "seniority": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "facebook": {
+        "additionalProperties": true,
+        "properties": {
+          "handle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "fuzzy": {
+        "type": "boolean"
+      },
+      "gender": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "geo": {
+        "additionalProperties": true,
+        "properties": {
+          "city": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "country": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "countryCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lat": {
+            "maximum": 90,
+            "minimum": -90,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "lng": {
+            "maximum": 180,
+            "minimum": -180,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "state": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "stateCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "github": {
+        "additionalProperties": true,
+        "properties": {
+          "avatar": {
+            "_format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "blog": {
+            "_format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "company": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "followers": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "following": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "handle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "googleplus": {
+        "additionalProperties": true,
+        "properties": {
+          "handle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "gravatar": {
+        "additionalProperties": true,
+        "properties": {
+          "avatar": {
+            "_format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "avatars": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "url": {
+                  "_format": "uri",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "handle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "urls": {
+            "items": {
+              "additionalProperties": true,
+              "properties": {
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "value": {
+                  "_format": "uri",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "id": {
+        "_format": "uuid",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "linkedin": {
+        "additionalProperties": true,
+        "properties": {
+          "handle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "location": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "name": {
+        "additionalProperties": true,
+        "properties": {
+          "familyName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fullName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "givenName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "site": {
+        "_format": "uri",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "timeZone": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "twitter": {
+        "additionalProperties": true,
+        "properties": {
+          "avatar": {
+            "_format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bio": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "followers": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "following": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "handle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "maximum": 9223372036854776000,
+            "minimum": 0,
+            "type": [
+              "string",
+              "integer",
+              "null"
+            ]
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "site": {
+            "_format": "uri",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "utcOffset": {
+        "maximum": 32767,
+        "minimum": -32768,
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "self": {
+      "format": "jsonschema",
+      "name": "person",
+      "vendor": "com.clearbit.enrichment",
+      "version": "1-0-0"
+    },
+    "type": "object"
+  },
+  "reference": {
+    "id": "3f8a2c1e-5b9d-4f2a-9c13-7e6d9f8b2a45",
+    "name": {
+      "fullName": "Jane Doe",
+      "givenName": "Jane",
+      "familyName": "Doe"
+    },
+    "email": "jane.doe@example.com",
+    "avatar": "https://example.com/images/jane-avatar.png",
+    "bio": "Software engineer with a passion for open source and community building.",
+    "gender": "female",
+    "location": "San Francisco, CA, USA",
+    "site": "https://janedoe.com",
+    "timeZone": "America/Los_Angeles",
+    "utcOffset": -480,
+    "fuzzy": false,
+    "aboutme": {
+      "handle": "janedoe",
+      "bio": "Full-stack developer and tech speaker.",
+      "avatar": "https://example.com/images/jane-aboutme.png"
+    },
+    "angellist": {
+      "handle": "janedoe",
+      "bio": "Investor and mentor at AngelList.",
+      "avatar": "https://angel.co/images/jane.jpg",
+      "blog": "https://janedoe.com/blog",
+      "followers": 1250,
+      "site": "https://angel.co/janedoe"
+    },
+    "facebook": {
+      "handle": "jane.doe.fb"
+    },
+    "googleplus": {
+      "handle": "101234567890123456789"
+    },
+    "linkedin": {
+      "handle": "jane-doe-123456"
+    },
+    "github": {
+      "handle": "janedoe",
+      "avatar": "https://github.com/images/jane.png",
+      "blog": "https://janedoe.dev",
+      "company": "OpenAI",
+      "followers": 3420,
+      "following": 150
+    },
+    "twitter": {
+      "handle": "jane_doe",
+      "avatar": "https://twitter.com/jane_doe/profile_image",
+      "bio": "Coder. Writer. Coffee enthusiast.",
+      "followers": 5600,
+      "following": 320,
+      "id": 1234567890123456789,
+      "location": "San Francisco, CA",
+      "site": "https://twitter.com/jane_doe"
+    },
+    "employment": {
+      "domain": "openai.com",
+      "name": "OpenAI",
+      "title": "Senior Engineer",
+      "role": "Software Development",
+      "seniority": "Senior"
+    },
+    "geo": {
+      "city": "San Francisco",
+      "state": "California",
+      "stateCode": "CA",
+      "country": "United States",
+      "countryCode": "US",
+      "lat": 37.7749,
+      "lng": -122.4194
+    },
+    "gravatar": {
+      "avatar": "https://gravatar.com/avatar/abcdef1234567890",
+      "handle": "janedoe@example.com",
+      "avatars": [
+        {
+          "type": "thumbnail",
+          "url": "https://gravatar.com/avatar/abcdef1234567890?size=48"
+        },
+        {
+          "type": "full",
+          "url": "https://gravatar.com/avatar/abcdef1234567890?size=200"
+        }
+      ],
+      "urls": [
+        {
+          "title": "Personal Site",
+          "value": "https://janedoe.com"
+        },
+        {
+          "title": "GitHub",
+          "value": "https://github.com/janedoe"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "dataset": "aviv1ron1/Benchson",
+    "revision": "7962b0947f7d96eb3a0e6b9b928d939c7f3061a6",
+    "file": "create/test.jsonl",
+    "url": "https://huggingface.co/datasets/aviv1ron1/Benchson/resolve/7962b0947f7d96eb3a0e6b9b928d939c7f3061a6/create/test.jsonl",
+    "file_sha256": "fd00290eec86a10495f93532770857511b87a9666253e210b612f6f87cd524dd",
+    "license": "MIT"
+  },
+  "schema_sha256": "3c183dce4e6edde82ec1b53a378a49de9b21c8906bd859a1036cb4145bb85942",
+  "input_sha256": "0148b4370239f06a631a98f1418458fea19e8035971889b5465a9512809792b9",
+  "contrast": "xgrammar_rejection",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/id/type",
+      "instance_pointer": "/id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/name/type",
+      "instance_pointer": "/name"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/name/properties/fullName/type",
+      "instance_pointer": "/name/fullName"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/name/properties/givenName/type",
+      "instance_pointer": "/name/givenName"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/name/properties/familyName/type",
+      "instance_pointer": "/name/familyName"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/email/type",
+      "instance_pointer": "/email"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/avatar/type",
+      "instance_pointer": "/avatar"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/bio/type",
+      "instance_pointer": "/bio"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gender/type",
+      "instance_pointer": "/gender"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/location/type",
+      "instance_pointer": "/location"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/site/type",
+      "instance_pointer": "/site"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/timeZone/type",
+      "instance_pointer": "/timeZone"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/utcOffset/type",
+      "instance_pointer": "/utcOffset"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/utcOffset/minimum",
+      "instance_pointer": "/utcOffset"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/utcOffset/maximum",
+      "instance_pointer": "/utcOffset"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/fuzzy/type",
+      "instance_pointer": "/fuzzy"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/aboutme/type",
+      "instance_pointer": "/aboutme"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/aboutme/properties/handle/type",
+      "instance_pointer": "/aboutme/handle"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/aboutme/properties/bio/type",
+      "instance_pointer": "/aboutme/bio"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/aboutme/properties/avatar/type",
+      "instance_pointer": "/aboutme/avatar"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/angellist/type",
+      "instance_pointer": "/angellist"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/angellist/properties/handle/type",
+      "instance_pointer": "/angellist/handle"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/angellist/properties/bio/type",
+      "instance_pointer": "/angellist/bio"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/angellist/properties/avatar/type",
+      "instance_pointer": "/angellist/avatar"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/angellist/properties/blog/type",
+      "instance_pointer": "/angellist/blog"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/angellist/properties/followers/type",
+      "instance_pointer": "/angellist/followers"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/angellist/properties/followers/minimum",
+      "instance_pointer": "/angellist/followers"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/angellist/properties/followers/maximum",
+      "instance_pointer": "/angellist/followers"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/angellist/properties/site/type",
+      "instance_pointer": "/angellist/site"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/facebook/type",
+      "instance_pointer": "/facebook"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/facebook/properties/handle/type",
+      "instance_pointer": "/facebook/handle"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/googleplus/type",
+      "instance_pointer": "/googleplus"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/googleplus/properties/handle/type",
+      "instance_pointer": "/googleplus/handle"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/linkedin/type",
+      "instance_pointer": "/linkedin"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/linkedin/properties/handle/type",
+      "instance_pointer": "/linkedin/handle"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/github/type",
+      "instance_pointer": "/github"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/github/properties/handle/type",
+      "instance_pointer": "/github/handle"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/github/properties/avatar/type",
+      "instance_pointer": "/github/avatar"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/github/properties/blog/type",
+      "instance_pointer": "/github/blog"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/github/properties/company/type",
+      "instance_pointer": "/github/company"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/github/properties/followers/type",
+      "instance_pointer": "/github/followers"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/github/properties/followers/minimum",
+      "instance_pointer": "/github/followers"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/github/properties/followers/maximum",
+      "instance_pointer": "/github/followers"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/github/properties/following/type",
+      "instance_pointer": "/github/following"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/github/properties/following/minimum",
+      "instance_pointer": "/github/following"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/github/properties/following/maximum",
+      "instance_pointer": "/github/following"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/twitter/type",
+      "instance_pointer": "/twitter"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/twitter/properties/handle/type",
+      "instance_pointer": "/twitter/handle"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/twitter/properties/avatar/type",
+      "instance_pointer": "/twitter/avatar"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/twitter/properties/bio/type",
+      "instance_pointer": "/twitter/bio"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/twitter/properties/followers/type",
+      "instance_pointer": "/twitter/followers"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/twitter/properties/followers/minimum",
+      "instance_pointer": "/twitter/followers"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/twitter/properties/followers/maximum",
+      "instance_pointer": "/twitter/followers"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/twitter/properties/following/type",
+      "instance_pointer": "/twitter/following"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/twitter/properties/following/minimum",
+      "instance_pointer": "/twitter/following"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/twitter/properties/following/maximum",
+      "instance_pointer": "/twitter/following"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/twitter/properties/id/type",
+      "instance_pointer": "/twitter/id"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/twitter/properties/id/minimum",
+      "instance_pointer": "/twitter/id"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/twitter/properties/id/maximum",
+      "instance_pointer": "/twitter/id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/twitter/properties/location/type",
+      "instance_pointer": "/twitter/location"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/twitter/properties/site/type",
+      "instance_pointer": "/twitter/site"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/employment/type",
+      "instance_pointer": "/employment"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/employment/properties/domain/type",
+      "instance_pointer": "/employment/domain"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/employment/properties/name/type",
+      "instance_pointer": "/employment/name"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/employment/properties/title/type",
+      "instance_pointer": "/employment/title"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/employment/properties/role/type",
+      "instance_pointer": "/employment/role"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/employment/properties/seniority/type",
+      "instance_pointer": "/employment/seniority"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/geo/type",
+      "instance_pointer": "/geo"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/geo/properties/city/type",
+      "instance_pointer": "/geo/city"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/geo/properties/state/type",
+      "instance_pointer": "/geo/state"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/geo/properties/stateCode/type",
+      "instance_pointer": "/geo/stateCode"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/geo/properties/country/type",
+      "instance_pointer": "/geo/country"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/geo/properties/countryCode/type",
+      "instance_pointer": "/geo/countryCode"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/geo/properties/lat/type",
+      "instance_pointer": "/geo/lat"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/geo/properties/lat/minimum",
+      "instance_pointer": "/geo/lat"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/geo/properties/lat/maximum",
+      "instance_pointer": "/geo/lat"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/geo/properties/lng/type",
+      "instance_pointer": "/geo/lng"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/geo/properties/lng/minimum",
+      "instance_pointer": "/geo/lng"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/geo/properties/lng/maximum",
+      "instance_pointer": "/geo/lng"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gravatar/type",
+      "instance_pointer": "/gravatar"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gravatar/properties/avatar/type",
+      "instance_pointer": "/gravatar/avatar"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gravatar/properties/handle/type",
+      "instance_pointer": "/gravatar/handle"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gravatar/properties/avatars/type",
+      "instance_pointer": "/gravatar/avatars"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gravatar/properties/avatars/items/type",
+      "instance_pointer": "/gravatar/avatars/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gravatar/properties/avatars/items/properties/type/type",
+      "instance_pointer": "/gravatar/avatars/0/type"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gravatar/properties/avatars/items/properties/url/type",
+      "instance_pointer": "/gravatar/avatars/0/url"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gravatar/properties/avatars/items/type",
+      "instance_pointer": "/gravatar/avatars/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gravatar/properties/avatars/items/properties/type/type",
+      "instance_pointer": "/gravatar/avatars/1/type"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gravatar/properties/avatars/items/properties/url/type",
+      "instance_pointer": "/gravatar/avatars/1/url"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gravatar/properties/urls/type",
+      "instance_pointer": "/gravatar/urls"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gravatar/properties/urls/items/type",
+      "instance_pointer": "/gravatar/urls/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gravatar/properties/urls/items/properties/title/type",
+      "instance_pointer": "/gravatar/urls/0/title"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gravatar/properties/urls/items/properties/value/type",
+      "instance_pointer": "/gravatar/urls/0/value"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gravatar/properties/urls/items/type",
+      "instance_pointer": "/gravatar/urls/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gravatar/properties/urls/items/properties/title/type",
+      "instance_pointer": "/gravatar/urls/1/title"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gravatar/properties/urls/items/properties/value/type",
+      "instance_pointer": "/gravatar/urls/1/value"
+    }
+  ],
+  "active_feature_tags": [
+    "maximum",
+    "minimum",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "benchson_test-sp_18_Normalized",
+    "schema_sha256": "3c183dce4e6edde82ec1b53a378a49de9b21c8906bd859a1036cb4145bb85942",
+    "status": "rejected",
+    "error_type": "RuntimeError",
+    "error": "[21:50:24] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:930: Check failed: (false) is false: Integer exceeds maximum limit due to precision loss at 64-bit boundary\n",
+    "seconds": 0.0026070839958265424,
+    "diagnostics": ""
+  },
+  "enforcement_probe": null,
+  "selection_reason": "Verified XGrammar integer-bound conversion rejection; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "new_source_reviewed_specification_executable_adapter_pending",
+  "execution_caveat": {
+    "id": "benchson_test-sp_18_Normalized",
+    "diagnostic": "Source-equivalent string ID permitted by original string/integer/null union; original reference kept unchanged",
+    "independently_valid": true,
+    "result": {
+      "accepted_value": true,
+      "status": "success",
+      "code": null,
+      "holes": 213
+    },
+    "reference_difference": {
+      "/twitter/id": {
+        "original": 1234567890123456789,
+        "alternate": "1234567890123456789"
+      }
+    }
+  }
+}

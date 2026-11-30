@@ -1,0 +1,723 @@
+{
+  "id": "mdonigian-eval-386",
+  "upstream_id": "eval-386",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Paragraph:\nOur latest small-batch wheels were made from morning milk delivered from FARM-A1B2. After coagulation we cut the curd to 12.3 mm to achieve the targeted texture. The wheels were soaked in a 3.25% salt brine and left to drain before transfer to the aging room. We placed this batch into microclimate-1. For the first stage we maintain humidity at 92%, then gradually reduce to 82% over 21 days to encourage rind set. Rind treatment is a weekly wash for the first month. Early pH spot checks taken from three representative cheeses read 6.45, 5.98 and 5.82 during the first two weeks.\n\nTask:\nExtract the data from the paragraph above and produce a single JSON object that exactly conforms to the following JSON Schema. Only output the JSON object and nothing else.\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"additionalProperties\": false,\n  \"properties\": {\n    \"milk_origin_farm_code\": {\n      \"type\": \"string\",\n      \"pattern\": \"^FARM-[A-Z0-9]{4}$\"\n    },\n    \"curd_cut_size_mm\": {\n      \"type\": \"number\",\n      \"minimum\": 1,\n      \"maximum\": 50,\n      \"multipleOf\": 0.1\n    },\n    \"salt_brine_concentration_pct\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 20,\n      \"multipleOf\": 0.01\n    },\n    \"aging_ripening_cell\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"cave-A\",\n        \"cave-B\",\n        \"microclimate-1\",\n        \"controlled-V2\"\n      ]\n    },\n    \"humidity_profile\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"properties\": {\n        \"start_pct\": {\n          \"type\": \"number\",\n          \"minimum\": 40,\n          \"maximum\": 100\n        },\n        \"end_pct\": {\n          \"type\": \"number\",\n          \"minimum\": 30,\n          \"maximum\": 100\n        },\n        \"ramp_days\": {\n          \"type\": \"integer\",\n          \"minimum\": 0,\n          \"maximum\": 180\n        }\n      },\n      \"required\": [\n        \"start_pct\",\n        \"end_pct\"\n      ]\n    },\n    \"rind_treatment\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"washed\",\n        \"natural\",\n        \"bloomy\",\n        \"smoked\",\n        \"waxed\"\n      ]\n    },\n    \"pH_measurements\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"number\",\n        \"minimum\": 4.0,\n        \"maximum\": 8.0,\n        \"multipleOf\": 0.01\n      },\n      \"minItems\": 1,\n      \"maxItems\": 10\n    }\n  },\n  \"required\": [\n    \"milk_origin_farm_code\",\n    \"curd_cut_size_mm\",\n    \"salt_brine_concentration_pct\",\n    \"aging_ripening_cell\"\n  ]\n}\n"
+  },
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "milk_origin_farm_code": {
+        "type": "string",
+        "pattern": "^FARM-[A-Z0-9]{4}$"
+      },
+      "curd_cut_size_mm": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 50,
+        "multipleOf": 0.1
+      },
+      "salt_brine_concentration_pct": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 20,
+        "multipleOf": 0.01
+      },
+      "aging_ripening_cell": {
+        "type": "string",
+        "enum": [
+          "cave-A",
+          "cave-B",
+          "microclimate-1",
+          "controlled-V2"
+        ]
+      },
+      "humidity_profile": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "start_pct": {
+            "type": "number",
+            "minimum": 40,
+            "maximum": 100
+          },
+          "end_pct": {
+            "type": "number",
+            "minimum": 30,
+            "maximum": 100
+          },
+          "ramp_days": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 180
+          }
+        },
+        "required": [
+          "start_pct",
+          "end_pct"
+        ]
+      },
+      "rind_treatment": {
+        "type": "string",
+        "enum": [
+          "washed",
+          "natural",
+          "bloomy",
+          "smoked",
+          "waxed"
+        ]
+      },
+      "pH_measurements": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": 4.0,
+          "maximum": 8.0,
+          "multipleOf": 0.01
+        },
+        "minItems": 1,
+        "maxItems": 10
+      }
+    },
+    "required": [
+      "milk_origin_farm_code",
+      "curd_cut_size_mm",
+      "salt_brine_concentration_pct",
+      "aging_ripening_cell"
+    ]
+  },
+  "reference": {
+    "milk_origin_farm_code": "FARM-A1B2",
+    "curd_cut_size_mm": 12.3,
+    "salt_brine_concentration_pct": 3.25,
+    "aging_ripening_cell": "microclimate-1",
+    "humidity_profile": {
+      "start_pct": 92,
+      "end_pct": 82,
+      "ramp_days": 21
+    },
+    "rind_treatment": "washed",
+    "pH_measurements": [
+      6.45,
+      5.98,
+      5.82
+    ]
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "7cf1d9272d2fa8eaafc3b6b501a98a59e43ad1e188fef1927335df01b9011828",
+  "input_sha256": "1989048f54db34c82745b1b776c391d7bd71d9013b2b98ee82ea7be9f9569fc1",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/milk_origin_farm_code/type",
+      "instance_pointer": "/milk_origin_farm_code"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/milk_origin_farm_code/pattern",
+      "instance_pointer": "/milk_origin_farm_code"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/curd_cut_size_mm/type",
+      "instance_pointer": "/curd_cut_size_mm"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/curd_cut_size_mm/minimum",
+      "instance_pointer": "/curd_cut_size_mm"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/curd_cut_size_mm/maximum",
+      "instance_pointer": "/curd_cut_size_mm"
+    },
+    {
+      "feature": "multipleOf",
+      "schema_pointer": "/properties/curd_cut_size_mm/multipleOf",
+      "instance_pointer": "/curd_cut_size_mm"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/salt_brine_concentration_pct/type",
+      "instance_pointer": "/salt_brine_concentration_pct"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/salt_brine_concentration_pct/minimum",
+      "instance_pointer": "/salt_brine_concentration_pct"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/salt_brine_concentration_pct/maximum",
+      "instance_pointer": "/salt_brine_concentration_pct"
+    },
+    {
+      "feature": "multipleOf",
+      "schema_pointer": "/properties/salt_brine_concentration_pct/multipleOf",
+      "instance_pointer": "/salt_brine_concentration_pct"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/aging_ripening_cell/type",
+      "instance_pointer": "/aging_ripening_cell"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/aging_ripening_cell/enum",
+      "instance_pointer": "/aging_ripening_cell"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/humidity_profile/type",
+      "instance_pointer": "/humidity_profile"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/humidity_profile/required",
+      "instance_pointer": "/humidity_profile"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/humidity_profile/additionalProperties",
+      "instance_pointer": "/humidity_profile"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/humidity_profile/properties/start_pct/type",
+      "instance_pointer": "/humidity_profile/start_pct"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/humidity_profile/properties/start_pct/minimum",
+      "instance_pointer": "/humidity_profile/start_pct"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/humidity_profile/properties/start_pct/maximum",
+      "instance_pointer": "/humidity_profile/start_pct"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/humidity_profile/properties/end_pct/type",
+      "instance_pointer": "/humidity_profile/end_pct"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/humidity_profile/properties/end_pct/minimum",
+      "instance_pointer": "/humidity_profile/end_pct"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/humidity_profile/properties/end_pct/maximum",
+      "instance_pointer": "/humidity_profile/end_pct"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/humidity_profile/properties/ramp_days/type",
+      "instance_pointer": "/humidity_profile/ramp_days"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/humidity_profile/properties/ramp_days/minimum",
+      "instance_pointer": "/humidity_profile/ramp_days"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/humidity_profile/properties/ramp_days/maximum",
+      "instance_pointer": "/humidity_profile/ramp_days"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/rind_treatment/type",
+      "instance_pointer": "/rind_treatment"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/rind_treatment/enum",
+      "instance_pointer": "/rind_treatment"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/pH_measurements/type",
+      "instance_pointer": "/pH_measurements"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/pH_measurements/minItems",
+      "instance_pointer": "/pH_measurements"
+    },
+    {
+      "feature": "maxItems",
+      "schema_pointer": "/properties/pH_measurements/maxItems",
+      "instance_pointer": "/pH_measurements"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/pH_measurements/items/type",
+      "instance_pointer": "/pH_measurements/0"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/pH_measurements/items/minimum",
+      "instance_pointer": "/pH_measurements/0"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/pH_measurements/items/maximum",
+      "instance_pointer": "/pH_measurements/0"
+    },
+    {
+      "feature": "multipleOf",
+      "schema_pointer": "/properties/pH_measurements/items/multipleOf",
+      "instance_pointer": "/pH_measurements/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/pH_measurements/items/type",
+      "instance_pointer": "/pH_measurements/1"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/pH_measurements/items/minimum",
+      "instance_pointer": "/pH_measurements/1"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/pH_measurements/items/maximum",
+      "instance_pointer": "/pH_measurements/1"
+    },
+    {
+      "feature": "multipleOf",
+      "schema_pointer": "/properties/pH_measurements/items/multipleOf",
+      "instance_pointer": "/pH_measurements/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/pH_measurements/items/type",
+      "instance_pointer": "/pH_measurements/2"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/pH_measurements/items/minimum",
+      "instance_pointer": "/pH_measurements/2"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/pH_measurements/items/maximum",
+      "instance_pointer": "/pH_measurements/2"
+    },
+    {
+      "feature": "multipleOf",
+      "schema_pointer": "/properties/pH_measurements/items/multipleOf",
+      "instance_pointer": "/pH_measurements/2"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "enum",
+    "maxItems",
+    "maximum",
+    "minItems",
+    "minimum",
+    "multipleOf",
+    "pattern",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-386",
+    "schema_sha256": "7cf1d9272d2fa8eaafc3b6b501a98a59e43ad1e188fef1927335df01b9011828",
+    "conversion_seconds": 0.0008299159962916747,
+    "status": "accepted",
+    "seconds": 0.0029719159938395023,
+    "diagnostics": "[21:50:24] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:1056: Warning: multipleOf is not supported for type:number; ignoring multipleOf\n[21:50:24] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:1056: Warning: multipleOf is not supported for type:number; ignoring multipleOf\n[21:50:24] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:1056: Warning: multipleOf is not supported for type:number; ignoring multipleOf\n"
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-386",
+    "schema_sha256": "7cf1d9272d2fa8eaafc3b6b501a98a59e43ad1e188fef1927335df01b9011828",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"milk_origin_farm_code\":\"FARM-A1B2\",\"curd_cut_size_mm\":12.3,\"salt_brine_concentration_pct\":3.25,\"aging_ripening_cell\":\"microclimate-1\",\"humidity_profile\":{\"start_pct\":92,\"end_pct\":82,\"ramp_days\":21},\"rind_treatment\":\"washed\",\"pH_measurements\":[6.45,5.98,5.82]}",
+      "sha256": "647056f8cd3b3d6abe180973d9f61848f71baa584110bfce941f753c411d5d90"
+    },
+    "tested_mutations": 15,
+    "admitted_invalid": [
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/curd_cut_size_mm/multipleOf",
+        "instance_pointer": "/curd_cut_size_mm",
+        "instance": {
+          "milk_origin_farm_code": "FARM-A1B2",
+          "curd_cut_size_mm": 12.25,
+          "salt_brine_concentration_pct": 3.25,
+          "aging_ripening_cell": "microclimate-1",
+          "humidity_profile": {
+            "start_pct": 92,
+            "end_pct": 82,
+            "ramp_days": 21
+          },
+          "rind_treatment": "washed",
+          "pH_measurements": [
+            6.45,
+            5.98,
+            5.82
+          ]
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "curd_cut_size_mm"
+            ],
+            "schema_path": [
+              "properties",
+              "curd_cut_size_mm",
+              "multipleOf"
+            ],
+            "message": "12.25 is not an exact multiple of 0.1"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"milk_origin_farm_code\":\"FARM-A1B2\",\"curd_cut_size_mm\":12.25,\"salt_brine_concentration_pct\":3.25,\"aging_ripening_cell\":\"microclimate-1\",\"humidity_profile\":{\"start_pct\":92,\"end_pct\":82,\"ramp_days\":21},\"rind_treatment\":\"washed\",\"pH_measurements\":[6.45,5.98,5.82]}",
+          "sha256": "cef518361a317859312eecf700df508496b8103b0ee3e63d496e94db48a73ea4"
+        }
+      },
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/salt_brine_concentration_pct/multipleOf",
+        "instance_pointer": "/salt_brine_concentration_pct",
+        "instance": {
+          "milk_origin_farm_code": "FARM-A1B2",
+          "curd_cut_size_mm": 12.3,
+          "salt_brine_concentration_pct": 3.255,
+          "aging_ripening_cell": "microclimate-1",
+          "humidity_profile": {
+            "start_pct": 92,
+            "end_pct": 82,
+            "ramp_days": 21
+          },
+          "rind_treatment": "washed",
+          "pH_measurements": [
+            6.45,
+            5.98,
+            5.82
+          ]
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "salt_brine_concentration_pct"
+            ],
+            "schema_path": [
+              "properties",
+              "salt_brine_concentration_pct",
+              "multipleOf"
+            ],
+            "message": "3.255 is not an exact multiple of 0.01"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"milk_origin_farm_code\":\"FARM-A1B2\",\"curd_cut_size_mm\":12.3,\"salt_brine_concentration_pct\":3.255,\"aging_ripening_cell\":\"microclimate-1\",\"humidity_profile\":{\"start_pct\":92,\"end_pct\":82,\"ramp_days\":21},\"rind_treatment\":\"washed\",\"pH_measurements\":[6.45,5.98,5.82]}",
+          "sha256": "b8f17d0d56d608ccb5c1e8b50e0cbeff7568b3e2c03b4fae6da5eb99155cc4f4"
+        }
+      },
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/salt_brine_concentration_pct/multipleOf",
+        "instance_pointer": "/salt_brine_concentration_pct",
+        "instance": {
+          "milk_origin_farm_code": "FARM-A1B2",
+          "curd_cut_size_mm": 12.3,
+          "salt_brine_concentration_pct": 3.245,
+          "aging_ripening_cell": "microclimate-1",
+          "humidity_profile": {
+            "start_pct": 92,
+            "end_pct": 82,
+            "ramp_days": 21
+          },
+          "rind_treatment": "washed",
+          "pH_measurements": [
+            6.45,
+            5.98,
+            5.82
+          ]
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "salt_brine_concentration_pct"
+            ],
+            "schema_path": [
+              "properties",
+              "salt_brine_concentration_pct",
+              "multipleOf"
+            ],
+            "message": "3.245 is not an exact multiple of 0.01"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"milk_origin_farm_code\":\"FARM-A1B2\",\"curd_cut_size_mm\":12.3,\"salt_brine_concentration_pct\":3.245,\"aging_ripening_cell\":\"microclimate-1\",\"humidity_profile\":{\"start_pct\":92,\"end_pct\":82,\"ramp_days\":21},\"rind_treatment\":\"washed\",\"pH_measurements\":[6.45,5.98,5.82]}",
+          "sha256": "75773a4f73b397f1eff639a835ce54f211aa7a859bcbc8b9ab6f1126eed0d95a"
+        }
+      },
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/pH_measurements/items/multipleOf",
+        "instance_pointer": "/pH_measurements/0",
+        "instance": {
+          "milk_origin_farm_code": "FARM-A1B2",
+          "curd_cut_size_mm": 12.3,
+          "salt_brine_concentration_pct": 3.25,
+          "aging_ripening_cell": "microclimate-1",
+          "humidity_profile": {
+            "start_pct": 92,
+            "end_pct": 82,
+            "ramp_days": 21
+          },
+          "rind_treatment": "washed",
+          "pH_measurements": [
+            6.455,
+            5.98,
+            5.82
+          ]
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "pH_measurements",
+              0
+            ],
+            "schema_path": [
+              "properties",
+              "pH_measurements",
+              "items",
+              "multipleOf"
+            ],
+            "message": "6.455 is not an exact multiple of 0.01"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"milk_origin_farm_code\":\"FARM-A1B2\",\"curd_cut_size_mm\":12.3,\"salt_brine_concentration_pct\":3.25,\"aging_ripening_cell\":\"microclimate-1\",\"humidity_profile\":{\"start_pct\":92,\"end_pct\":82,\"ramp_days\":21},\"rind_treatment\":\"washed\",\"pH_measurements\":[6.455,5.98,5.82]}",
+          "sha256": "3ec65562fb29a543ebe2cc4aefe8642a5451483f2e620b075cbb53fe87041b52"
+        }
+      },
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/pH_measurements/items/multipleOf",
+        "instance_pointer": "/pH_measurements/0",
+        "instance": {
+          "milk_origin_farm_code": "FARM-A1B2",
+          "curd_cut_size_mm": 12.3,
+          "salt_brine_concentration_pct": 3.25,
+          "aging_ripening_cell": "microclimate-1",
+          "humidity_profile": {
+            "start_pct": 92,
+            "end_pct": 82,
+            "ramp_days": 21
+          },
+          "rind_treatment": "washed",
+          "pH_measurements": [
+            6.445,
+            5.98,
+            5.82
+          ]
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "pH_measurements",
+              0
+            ],
+            "schema_path": [
+              "properties",
+              "pH_measurements",
+              "items",
+              "multipleOf"
+            ],
+            "message": "6.445 is not an exact multiple of 0.01"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"milk_origin_farm_code\":\"FARM-A1B2\",\"curd_cut_size_mm\":12.3,\"salt_brine_concentration_pct\":3.25,\"aging_ripening_cell\":\"microclimate-1\",\"humidity_profile\":{\"start_pct\":92,\"end_pct\":82,\"ramp_days\":21},\"rind_treatment\":\"washed\",\"pH_measurements\":[6.445,5.98,5.82]}",
+          "sha256": "0d4fad152e9f8bee0236e04b1b0a98974600c9ca4b83cac5e55f8c5657a4a0dd"
+        }
+      },
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/pH_measurements/items/multipleOf",
+        "instance_pointer": "/pH_measurements/1",
+        "instance": {
+          "milk_origin_farm_code": "FARM-A1B2",
+          "curd_cut_size_mm": 12.3,
+          "salt_brine_concentration_pct": 3.25,
+          "aging_ripening_cell": "microclimate-1",
+          "humidity_profile": {
+            "start_pct": 92,
+            "end_pct": 82,
+            "ramp_days": 21
+          },
+          "rind_treatment": "washed",
+          "pH_measurements": [
+            6.45,
+            5.985,
+            5.82
+          ]
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "pH_measurements",
+              1
+            ],
+            "schema_path": [
+              "properties",
+              "pH_measurements",
+              "items",
+              "multipleOf"
+            ],
+            "message": "5.985 is not an exact multiple of 0.01"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"milk_origin_farm_code\":\"FARM-A1B2\",\"curd_cut_size_mm\":12.3,\"salt_brine_concentration_pct\":3.25,\"aging_ripening_cell\":\"microclimate-1\",\"humidity_profile\":{\"start_pct\":92,\"end_pct\":82,\"ramp_days\":21},\"rind_treatment\":\"washed\",\"pH_measurements\":[6.45,5.985,5.82]}",
+          "sha256": "077f1db19b267e2fa6b4ddabcdbf217ad05cf5d441b8a347d24122799865beb6"
+        }
+      },
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/pH_measurements/items/multipleOf",
+        "instance_pointer": "/pH_measurements/2",
+        "instance": {
+          "milk_origin_farm_code": "FARM-A1B2",
+          "curd_cut_size_mm": 12.3,
+          "salt_brine_concentration_pct": 3.25,
+          "aging_ripening_cell": "microclimate-1",
+          "humidity_profile": {
+            "start_pct": 92,
+            "end_pct": 82,
+            "ramp_days": 21
+          },
+          "rind_treatment": "washed",
+          "pH_measurements": [
+            6.45,
+            5.98,
+            5.825
+          ]
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "pH_measurements",
+              2
+            ],
+            "schema_path": [
+              "properties",
+              "pH_measurements",
+              "items",
+              "multipleOf"
+            ],
+            "message": "5.825 is not an exact multiple of 0.01"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"milk_origin_farm_code\":\"FARM-A1B2\",\"curd_cut_size_mm\":12.3,\"salt_brine_concentration_pct\":3.25,\"aging_ripening_cell\":\"microclimate-1\",\"humidity_profile\":{\"start_pct\":92,\"end_pct\":82,\"ramp_days\":21},\"rind_treatment\":\"washed\",\"pH_measurements\":[6.45,5.98,5.825]}",
+          "sha256": "69f7b4dd96dae915a868dd1773ab35b9e9a61ab88b6ba15cb4fe5d2c5f4746e1"
+        }
+      },
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/pH_measurements/items/multipleOf",
+        "instance_pointer": "/pH_measurements/2",
+        "instance": {
+          "milk_origin_farm_code": "FARM-A1B2",
+          "curd_cut_size_mm": 12.3,
+          "salt_brine_concentration_pct": 3.25,
+          "aging_ripening_cell": "microclimate-1",
+          "humidity_profile": {
+            "start_pct": 92,
+            "end_pct": 82,
+            "ramp_days": 21
+          },
+          "rind_treatment": "washed",
+          "pH_measurements": [
+            6.45,
+            5.98,
+            5.815
+          ]
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "pH_measurements",
+              2
+            ],
+            "schema_path": [
+              "properties",
+              "pH_measurements",
+              "items",
+              "multipleOf"
+            ],
+            "message": "5.815 is not an exact multiple of 0.01"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"milk_origin_farm_code\":\"FARM-A1B2\",\"curd_cut_size_mm\":12.3,\"salt_brine_concentration_pct\":3.25,\"aging_ripening_cell\":\"microclimate-1\",\"humidity_profile\":{\"start_pct\":92,\"end_pct\":82,\"ramp_days\":21},\"rind_treatment\":\"washed\",\"pH_measurements\":[6.45,5.98,5.815]}",
+          "sha256": "2d7bbde38e249aff5910a83818ff283f30c58a9bd1f486bd1bdb751b4e87771a"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "new_source_reviewed_specification_executable_adapter_pending"
+}

@@ -1,0 +1,284 @@
+{
+  "id": "benchson_train-o39256",
+  "upstream_id": "o39256",
+  "suite": "benchson_train",
+  "input": {
+    "kind": "create_by_description",
+    "prompt_or_description": "Our new chatbot will operate under the nickname **chatbot01** and will be launched using the `/bin/bash` shell. It is equipped with three plugins—**logger**, **autoresponder**, and **analytics**—to record activity, reply automatically, and gather usage statistics. The session time‑to‑live is set to **3600** seconds (one hour) before the bot refreshes its connection.\n\nWe have defined two connection strategies. The primary **default** strategy logs in with the JID **user@example.com**, pulling its password from the environment variable **CHATBOT_PASSWORD**. It will monitor the users **alice@example.com** and **bob@example.com**, and join the rooms **general@conference.example.com** and **dev@conference.example.com**. The secondary **backup** strategy uses the JID **backup@example.org**, with its password taken from **BACKUP_PASSWORD**; it watches **carol@example.org** and participates in the **support@conference.example.org** room."
+  },
+  "schema": {
+    "properties": {
+      "options": {
+        "properties": {
+          "nick": {
+            "type": "string"
+          },
+          "plugins": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "shell": {
+            "type": "string"
+          },
+          "ttl": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "strategies": {
+        "patternProperties": {
+          ".*": {
+            "properties": {
+              "jid": {
+                "type": "string"
+              },
+              "password_env": {
+                "type": "string"
+              },
+              "people": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "rooms": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "jid",
+              "password_env"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    "required": [
+      "options",
+      "strategies"
+    ],
+    "type": "object"
+  },
+  "reference": {
+    "options": {
+      "nick": "chatbot01",
+      "plugins": [
+        "logger",
+        "autoresponder",
+        "analytics"
+      ],
+      "shell": "/bin/bash",
+      "ttl": 3600
+    },
+    "strategies": {
+      "default": {
+        "jid": "user@example.com",
+        "password_env": "CHATBOT_PASSWORD",
+        "people": [
+          "alice@example.com",
+          "bob@example.com"
+        ],
+        "rooms": [
+          "general@conference.example.com",
+          "dev@conference.example.com"
+        ]
+      },
+      "backup": {
+        "jid": "backup@example.org",
+        "password_env": "BACKUP_PASSWORD",
+        "people": [
+          "carol@example.org"
+        ],
+        "rooms": [
+          "support@conference.example.org"
+        ]
+      }
+    }
+  },
+  "provenance": {
+    "dataset": "aviv1ron1/Benchson",
+    "revision": "7962b0947f7d96eb3a0e6b9b928d939c7f3061a6",
+    "file": "create/train.jsonl",
+    "url": "https://huggingface.co/datasets/aviv1ron1/Benchson/resolve/7962b0947f7d96eb3a0e6b9b928d939c7f3061a6/create/train.jsonl",
+    "file_sha256": "cc917a98100d5b999ab78af53120707d080726778dd316ac2d24a2cad60e8759",
+    "license": "MIT"
+  },
+  "schema_sha256": "0c0715f968230780beb567903d04df7e855128264a8c4c572d574b2e033b438c",
+  "input_sha256": "9aa85d7bfaf2fb2155dd4fb478c349deda147c3a516f87d9fb2c902982add177",
+  "contrast": "shared_coverage_control",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/options/type",
+      "instance_pointer": "/options"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/options/properties/nick/type",
+      "instance_pointer": "/options/nick"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/options/properties/plugins/type",
+      "instance_pointer": "/options/plugins"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/options/properties/plugins/items/type",
+      "instance_pointer": "/options/plugins/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/options/properties/plugins/items/type",
+      "instance_pointer": "/options/plugins/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/options/properties/plugins/items/type",
+      "instance_pointer": "/options/plugins/2"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/options/properties/shell/type",
+      "instance_pointer": "/options/shell"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/options/properties/ttl/type",
+      "instance_pointer": "/options/ttl"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/properties/strategies/patternProperties",
+      "instance_pointer": "/strategies"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strategies/patternProperties/.*/type",
+      "instance_pointer": "/strategies/default"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/strategies/patternProperties/.*/required",
+      "instance_pointer": "/strategies/default"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strategies/patternProperties/.*/properties/jid/type",
+      "instance_pointer": "/strategies/default/jid"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strategies/patternProperties/.*/properties/password_env/type",
+      "instance_pointer": "/strategies/default/password_env"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strategies/patternProperties/.*/properties/people/type",
+      "instance_pointer": "/strategies/default/people"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strategies/patternProperties/.*/properties/people/items/type",
+      "instance_pointer": "/strategies/default/people/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strategies/patternProperties/.*/properties/people/items/type",
+      "instance_pointer": "/strategies/default/people/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strategies/patternProperties/.*/properties/rooms/type",
+      "instance_pointer": "/strategies/default/rooms"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strategies/patternProperties/.*/properties/rooms/items/type",
+      "instance_pointer": "/strategies/default/rooms/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strategies/patternProperties/.*/properties/rooms/items/type",
+      "instance_pointer": "/strategies/default/rooms/1"
+    },
+    {
+      "feature": "patternProperties",
+      "schema_pointer": "/properties/strategies/patternProperties",
+      "instance_pointer": "/strategies"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strategies/patternProperties/.*/type",
+      "instance_pointer": "/strategies/backup"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/strategies/patternProperties/.*/required",
+      "instance_pointer": "/strategies/backup"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strategies/patternProperties/.*/properties/jid/type",
+      "instance_pointer": "/strategies/backup/jid"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strategies/patternProperties/.*/properties/password_env/type",
+      "instance_pointer": "/strategies/backup/password_env"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strategies/patternProperties/.*/properties/people/type",
+      "instance_pointer": "/strategies/backup/people"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strategies/patternProperties/.*/properties/people/items/type",
+      "instance_pointer": "/strategies/backup/people/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strategies/patternProperties/.*/properties/rooms/type",
+      "instance_pointer": "/strategies/backup/rooms"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/strategies/patternProperties/.*/properties/rooms/items/type",
+      "instance_pointer": "/strategies/backup/rooms/0"
+    }
+  ],
+  "active_feature_tags": [
+    "patternProperties",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "benchson_train-o39256",
+    "schema_sha256": "0c0715f968230780beb567903d04df7e855128264a8c4c572d574b2e033b438c",
+    "conversion_seconds": 0.0002910839975811541,
+    "status": "accepted",
+    "seconds": 0.003336624999064952,
+    "diagnostics": ""
+  },
+  "enforcement_probe": null,
+  "selection_reason": "Source-reviewed feature-diversity control; maximize new activated feature tags, then source-family diversity, breadth and stable ID.",
+  "semantic_rubric_status": "source_reviewed_specification_executable_adapter_pending"
+}

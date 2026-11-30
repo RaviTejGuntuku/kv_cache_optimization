@@ -1,0 +1,364 @@
+{
+  "id": "mdonigian-eval-293",
+  "upstream_id": "eval-293",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Read the following inspection narrative and extract the specified fields as a JSON object that exactly conforms to the provided JSON Schema. Return only the JSON object and no explanatory text.\n\nInspection narrative:\nDuring the recent drydock service the vessel AB-123 was brought alongside for scheduled maintenance and a full structural survey. Inspectors explicitly recorded the inspection category as drydock. Hull fouling was assessed at a score of 4 on the standard scale, and ballast tank integrity testing returned 92.5 percent. Keel depth was measured at 12.5 m during pre-docking checks. The ship was berthed at BDK-A7X4 for hull works; surveyors identified 2 weld defects requiring attention. All details above should be extracted to the matching schema fields.\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"additionalProperties\": false,\n  \"properties\": {\n    \"callsign_prefix\": {\n      \"type\": \"string\",\n      \"pattern\": \"^[A-Z]{2,3}-[0-9]{1,3}$\"\n    },\n    \"inspection_category\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"routine\",\n        \"incident\",\n        \"drydock\"\n      ]\n    },\n    \"hull_fouling_score\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 10\n    },\n    \"ballast_tank_integrity_percent\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 100\n    },\n    \"keel_depth_m\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    },\n    \"drydock_reports\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"properties\": {\n        \"berth_code\": {\n          \"type\": \"string\",\n          \"pattern\": \"^BDK-[A-Z0-9]{2,6}$\"\n        },\n        \"weld_defects\": {\n          \"type\": \"integer\",\n          \"minimum\": 0\n        }\n      },\n      \"required\": [\n        \"berth_code\"\n      ]\n    },\n    \"incident_reference\": {\n      \"type\": \"string\",\n      \"pattern\": \"^INC-[0-9]{4}-[A-Z]{2}$\",\n      \"minLength\": 6\n    },\n    \"reporting_authority\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"coastguard\",\n        \"harbor_master\",\n        \"port_state_control\"\n      ]\n    }\n  },\n  \"required\": [\n    \"callsign_prefix\",\n    \"inspection_category\",\n    \"hull_fouling_score\",\n    \"ballast_tank_integrity_percent\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"inspection_category\": {\n        \"const\": \"drydock\"\n      }\n    }\n  },\n  \"then\": {\n    \"required\": [\n      \"drydock_reports\"\n    ],\n    \"properties\": {\n      \"drydock_reports\": {\n        \"$ref\": \"#/properties/drydock_reports\"\n      }\n    }\n  },\n  \"else\": {\n    \"if\": {\n      \"properties\": {\n        \"inspection_category\": {\n          \"const\": \"incident\"\n        }\n      }\n    },\n    \"then\": {\n      \"required\": [\n        \"incident_reference\",\n        \"reporting_authority\"\n      ],\n      \"properties\": {\n        \"incident_reference\": {\n          \"$ref\": \"#/properties/incident_reference\"\n        },\n        \"reporting_authority\": {\n          \"$ref\": \"#/properties/reporting_authority\"\n        }\n      }\n    }\n  }\n}\n\nExtraction instructions:\n- Produce a single JSON object that validates against the given schema.\n- Include only the properties defined by the schema (no additional properties).\n- Use the numeric types and integer constraints exactly as specified (e.g., hull_fouling_score must be an integer).\n- For the drydock category, include the drydock_reports object with berth_code and weld_defects as appropriate.\n- Return only the JSON object as the model output."
+  },
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "callsign_prefix": {
+        "type": "string",
+        "pattern": "^[A-Z]{2,3}-[0-9]{1,3}$"
+      },
+      "inspection_category": {
+        "type": "string",
+        "enum": [
+          "routine",
+          "incident",
+          "drydock"
+        ]
+      },
+      "hull_fouling_score": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 10
+      },
+      "ballast_tank_integrity_percent": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "keel_depth_m": {
+        "type": "number",
+        "minimum": 0
+      },
+      "drydock_reports": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "berth_code": {
+            "type": "string",
+            "pattern": "^BDK-[A-Z0-9]{2,6}$"
+          },
+          "weld_defects": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "berth_code"
+        ]
+      },
+      "incident_reference": {
+        "type": "string",
+        "pattern": "^INC-[0-9]{4}-[A-Z]{2}$",
+        "minLength": 6
+      },
+      "reporting_authority": {
+        "type": "string",
+        "enum": [
+          "coastguard",
+          "harbor_master",
+          "port_state_control"
+        ]
+      }
+    },
+    "required": [
+      "callsign_prefix",
+      "inspection_category",
+      "hull_fouling_score",
+      "ballast_tank_integrity_percent"
+    ],
+    "if": {
+      "properties": {
+        "inspection_category": {
+          "const": "drydock"
+        }
+      }
+    },
+    "then": {
+      "required": [
+        "drydock_reports"
+      ],
+      "properties": {
+        "drydock_reports": {
+          "$ref": "#/properties/drydock_reports"
+        }
+      }
+    },
+    "else": {
+      "if": {
+        "properties": {
+          "inspection_category": {
+            "const": "incident"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "incident_reference",
+          "reporting_authority"
+        ],
+        "properties": {
+          "incident_reference": {
+            "$ref": "#/properties/incident_reference"
+          },
+          "reporting_authority": {
+            "$ref": "#/properties/reporting_authority"
+          }
+        }
+      }
+    }
+  },
+  "reference": {
+    "callsign_prefix": "AB-123",
+    "inspection_category": "drydock",
+    "hull_fouling_score": 4,
+    "ballast_tank_integrity_percent": 92.5,
+    "keel_depth_m": 12.5,
+    "drydock_reports": {
+      "berth_code": "BDK-A7X4",
+      "weld_defects": 2
+    }
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "c8d1e7ca27b74462ad2b990d93cea912a0b1dd9799dfe73f6570cd9dfc622954",
+  "input_sha256": "0b98c55d15c0ac5c0b3f69e9364da955a808c53153d17bc100a6888b50248892",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/callsign_prefix/type",
+      "instance_pointer": "/callsign_prefix"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/callsign_prefix/pattern",
+      "instance_pointer": "/callsign_prefix"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/inspection_category/type",
+      "instance_pointer": "/inspection_category"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/inspection_category/enum",
+      "instance_pointer": "/inspection_category"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/hull_fouling_score/type",
+      "instance_pointer": "/hull_fouling_score"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/hull_fouling_score/minimum",
+      "instance_pointer": "/hull_fouling_score"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/hull_fouling_score/maximum",
+      "instance_pointer": "/hull_fouling_score"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/ballast_tank_integrity_percent/type",
+      "instance_pointer": "/ballast_tank_integrity_percent"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/ballast_tank_integrity_percent/minimum",
+      "instance_pointer": "/ballast_tank_integrity_percent"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/ballast_tank_integrity_percent/maximum",
+      "instance_pointer": "/ballast_tank_integrity_percent"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/keel_depth_m/type",
+      "instance_pointer": "/keel_depth_m"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/keel_depth_m/minimum",
+      "instance_pointer": "/keel_depth_m"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/drydock_reports/type",
+      "instance_pointer": "/drydock_reports"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/drydock_reports/required",
+      "instance_pointer": "/drydock_reports"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/drydock_reports/additionalProperties",
+      "instance_pointer": "/drydock_reports"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/drydock_reports/properties/berth_code/type",
+      "instance_pointer": "/drydock_reports/berth_code"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/drydock_reports/properties/berth_code/pattern",
+      "instance_pointer": "/drydock_reports/berth_code"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/drydock_reports/properties/weld_defects/type",
+      "instance_pointer": "/drydock_reports/weld_defects"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/drydock_reports/properties/weld_defects/minimum",
+      "instance_pointer": "/drydock_reports/weld_defects"
+    },
+    {
+      "feature": "conditional_then",
+      "schema_pointer": "/if",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/then/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/then/properties/drydock_reports/$ref",
+      "instance_pointer": "/drydock_reports"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/drydock_reports/type",
+      "instance_pointer": "/drydock_reports"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/drydock_reports/required",
+      "instance_pointer": "/drydock_reports"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/drydock_reports/additionalProperties",
+      "instance_pointer": "/drydock_reports"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/drydock_reports/properties/berth_code/type",
+      "instance_pointer": "/drydock_reports/berth_code"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/drydock_reports/properties/berth_code/pattern",
+      "instance_pointer": "/drydock_reports/berth_code"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/drydock_reports/properties/weld_defects/type",
+      "instance_pointer": "/drydock_reports/weld_defects"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/drydock_reports/properties/weld_defects/minimum",
+      "instance_pointer": "/drydock_reports/weld_defects"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "conditional_then",
+    "enum",
+    "maximum",
+    "minimum",
+    "pattern",
+    "required",
+    "static_local_ref",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-293",
+    "schema_sha256": "c8d1e7ca27b74462ad2b990d93cea912a0b1dd9799dfe73f6570cd9dfc622954",
+    "conversion_seconds": 0.0005975420062895864,
+    "status": "accepted",
+    "seconds": 0.002300917010870762,
+    "diagnostics": "[21:50:24] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:1161: Warning: pattern combined with minLength/maxLength is not supported; ignoring minLength/maxLength\n"
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-293",
+    "schema_sha256": "c8d1e7ca27b74462ad2b990d93cea912a0b1dd9799dfe73f6570cd9dfc622954",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"callsign_prefix\":\"AB-123\",\"inspection_category\":\"drydock\",\"hull_fouling_score\":4,\"ballast_tank_integrity_percent\":92.5,\"keel_depth_m\":12.5,\"drydock_reports\":{\"berth_code\":\"BDK-A7X4\",\"weld_defects\":2}}",
+      "sha256": "1cf59e22d13583ed1121dbb255e8804eb10afc398561edc017245eed2eecb4f9"
+    },
+    "tested_mutations": 1,
+    "admitted_invalid": [
+      {
+        "feature": "conditional_then",
+        "mutation": "remove_conditionally_required_drydock_reports",
+        "schema_pointer": "/if",
+        "instance_pointer": "",
+        "instance": {
+          "callsign_prefix": "AB-123",
+          "inspection_category": "drydock",
+          "hull_fouling_score": 4,
+          "ballast_tank_integrity_percent": 92.5,
+          "keel_depth_m": 12.5
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "required",
+            "path": [],
+            "schema_path": [
+              "then",
+              "required"
+            ],
+            "message": "'drydock_reports' is a required property"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"callsign_prefix\":\"AB-123\",\"inspection_category\":\"drydock\",\"hull_fouling_score\":4,\"ballast_tank_integrity_percent\":92.5,\"keel_depth_m\":12.5}",
+          "sha256": "99429ed491f85101d64da8357e8b2e6d59fa4e3b15928f34892a8cdbf2d969c1"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "existing_original60_rubric_reusable_after_identity_check"
+}

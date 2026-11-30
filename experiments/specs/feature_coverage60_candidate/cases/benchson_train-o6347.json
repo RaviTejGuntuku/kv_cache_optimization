@@ -1,0 +1,2218 @@
+{
+  "id": "benchson_train-o6347",
+  "upstream_id": "o6347",
+  "suite": "benchson_train",
+  "input": {
+    "kind": "create_by_description",
+    "prompt_or_description": "The Skaffold configuration (apiVersion skaffold/v4beta10, kind Config) defines a build pipeline for two images: **gcr.io/my-project/my-app**, built from the src/ directory using a Dockerfile with build argument VERSION=1.0.0, cache gcr.io/my-project/my-app:cache, target prod, and a file‑sync rule mapping all *.java files to src/main/java; and **gcr.io/my-project/jib-app**, built from the jib/ directory with the Jib Maven module jib-module using the prod profile. Images are tagged with a DateTime suffix (format 20060102-150405, UTC), an environment‑template ${PROJECT}-${VERSION}, as well as Git commit and SHA‑256 digests (no extra settings). The test suite runs structure tests test1.yaml and test2.yaml against gcr.io/my-project/my-app.\n\nDeployment is handled via Helm. A release named my‑app uses the chart at charts/my-app, applies the values files values.yaml and values-prod.yaml, sets image.repository to gcr.io/my-project and image.tag to {{.DIGEST}}, targets the default namespace, waits for resources to become ready, does not recreate pods, and employs the default Helm image‑strategy convention.\n\nA production profile named prod overrides the defaults: it builds only gcr.io/my-project/my-app from src/ with a Dockerfile Dockerfile.prod, pushes the image directly from the local Docker daemon (no BuildKit or Docker CLI), and uses SHA‑256 tagging. The profile’s Helm release also targets charts/my-app, sets image.tag to prod, and waits for completion. The profile includes a test that runs test.yaml against gcr.io/my-project/my-app."
+  },
+  "schema": {
+    "anyOf": [
+      {
+        "$ref": "#/definitions/SkaffoldConfig"
+      }
+    ],
+    "definitions": {
+      "Artifact": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "preferredOrder": [
+              "image",
+              "context",
+              "sync"
+            ],
+            "properties": {
+              "context": {
+                "type": "string"
+              },
+              "image": {
+                "type": "string"
+              },
+              "sync": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "default": "{}",
+                "type": "object"
+              }
+            }
+          },
+          {
+            "additionalProperties": false,
+            "preferredOrder": [
+              "image",
+              "context",
+              "sync",
+              "docker"
+            ],
+            "properties": {
+              "context": {
+                "type": "string"
+              },
+              "docker": {
+                "$ref": "#/definitions/DockerArtifact"
+              },
+              "image": {
+                "type": "string"
+              },
+              "sync": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "default": "{}",
+                "type": "object"
+              }
+            }
+          },
+          {
+            "additionalProperties": false,
+            "preferredOrder": [
+              "image",
+              "context",
+              "sync",
+              "bazel"
+            ],
+            "properties": {
+              "bazel": {
+                "$ref": "#/definitions/BazelArtifact"
+              },
+              "context": {
+                "type": "string"
+              },
+              "image": {
+                "type": "string"
+              },
+              "sync": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "default": "{}",
+                "type": "object"
+              }
+            }
+          },
+          {
+            "additionalProperties": false,
+            "preferredOrder": [
+              "image",
+              "context",
+              "sync",
+              "jibMaven"
+            ],
+            "properties": {
+              "context": {
+                "type": "string"
+              },
+              "image": {
+                "type": "string"
+              },
+              "jibMaven": {
+                "$ref": "#/definitions/JibMavenArtifact"
+              },
+              "sync": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "default": "{}",
+                "type": "object"
+              }
+            }
+          },
+          {
+            "additionalProperties": false,
+            "preferredOrder": [
+              "image",
+              "context",
+              "sync",
+              "jibGradle"
+            ],
+            "properties": {
+              "context": {
+                "type": "string"
+              },
+              "image": {
+                "type": "string"
+              },
+              "jibGradle": {
+                "$ref": "#/definitions/JibGradleArtifact"
+              },
+              "sync": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "default": "{}",
+                "type": "object"
+              }
+            }
+          }
+        ],
+        "description": "represents items that need to be built, along with the context in which they should be built.",
+        "x-intellij-html-description": "represents items that need to be built, along with the context in which they should be built."
+      },
+      "BazelArtifact": {
+        "additionalProperties": false,
+        "description": "describes an artifact built with Bazel.",
+        "preferredOrder": [
+          "target"
+        ],
+        "properties": {
+          "target": {
+            "type": "string"
+          }
+        },
+        "x-intellij-html-description": "describes an artifact built with Bazel."
+      },
+      "BuildConfig": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "preferredOrder": [
+              "artifacts",
+              "tagPolicy"
+            ],
+            "properties": {
+              "artifacts": {
+                "items": {
+                  "$ref": "#/definitions/Artifact"
+                },
+                "type": "array"
+              },
+              "tagPolicy": {
+                "$ref": "#/definitions/TagPolicy"
+              }
+            }
+          },
+          {
+            "additionalProperties": false,
+            "preferredOrder": [
+              "artifacts",
+              "tagPolicy",
+              "local"
+            ],
+            "properties": {
+              "artifacts": {
+                "items": {
+                  "$ref": "#/definitions/Artifact"
+                },
+                "type": "array"
+              },
+              "local": {
+                "$ref": "#/definitions/LocalBuild"
+              },
+              "tagPolicy": {
+                "$ref": "#/definitions/TagPolicy"
+              }
+            }
+          },
+          {
+            "additionalProperties": false,
+            "preferredOrder": [
+              "artifacts",
+              "tagPolicy",
+              "googleCloudBuild"
+            ],
+            "properties": {
+              "artifacts": {
+                "items": {
+                  "$ref": "#/definitions/Artifact"
+                },
+                "type": "array"
+              },
+              "googleCloudBuild": {
+                "$ref": "#/definitions/GoogleCloudBuild"
+              },
+              "tagPolicy": {
+                "$ref": "#/definitions/TagPolicy"
+              }
+            }
+          },
+          {
+            "additionalProperties": false,
+            "preferredOrder": [
+              "artifacts",
+              "tagPolicy",
+              "kaniko"
+            ],
+            "properties": {
+              "artifacts": {
+                "items": {
+                  "$ref": "#/definitions/Artifact"
+                },
+                "type": "array"
+              },
+              "kaniko": {
+                "$ref": "#/definitions/KanikoBuild"
+              },
+              "tagPolicy": {
+                "$ref": "#/definitions/TagPolicy"
+              }
+            }
+          }
+        ],
+        "description": "contains all the configuration for the build steps",
+        "x-intellij-html-description": "contains all the configuration for the build steps"
+      },
+      "DateTimeTagger": {
+        "additionalProperties": false,
+        "description": "contains the configuration for the DateTime tagger.",
+        "preferredOrder": [
+          "format",
+          "timezone"
+        ],
+        "properties": {
+          "format": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          }
+        },
+        "x-intellij-html-description": "contains the configuration for the DateTime tagger."
+      },
+      "DeployConfig": {
+        "anyOf": [
+          {
+            "additionalProperties": false
+          },
+          {
+            "additionalProperties": false,
+            "preferredOrder": [
+              "helm"
+            ],
+            "properties": {
+              "helm": {
+                "$ref": "#/definitions/HelmDeploy"
+              }
+            }
+          },
+          {
+            "additionalProperties": false,
+            "preferredOrder": [
+              "kubectl"
+            ],
+            "properties": {
+              "kubectl": {
+                "$ref": "#/definitions/KubectlDeploy"
+              }
+            }
+          },
+          {
+            "additionalProperties": false,
+            "preferredOrder": [
+              "kustomize"
+            ],
+            "properties": {
+              "kustomize": {
+                "$ref": "#/definitions/KustomizeDeploy"
+              }
+            }
+          }
+        ],
+        "description": "contains all the configuration needed by the deploy steps",
+        "x-intellij-html-description": "contains all the configuration needed by the deploy steps"
+      },
+      "DockerArtifact": {
+        "additionalProperties": false,
+        "description": "describes an artifact built from a Dockerfile, usually using `docker build`.",
+        "preferredOrder": [
+          "dockerfile",
+          "buildArgs",
+          "cacheFrom",
+          "target"
+        ],
+        "properties": {
+          "buildArgs": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": "{}",
+            "type": "object"
+          },
+          "cacheFrom": {
+            "default": "[]",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "dockerfile": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          }
+        },
+        "x-intellij-html-description": "describes an artifact built from a Dockerfile, usually using <code>docker build</code>."
+      },
+      "EnvTemplateTagger": {
+        "additionalProperties": false,
+        "description": "contains the configuration for the envTemplate tagger.",
+        "preferredOrder": [
+          "template"
+        ],
+        "properties": {
+          "template": {
+            "type": "string"
+          }
+        },
+        "x-intellij-html-description": "contains the configuration for the envTemplate tagger."
+      },
+      "GitTagger": {
+        "description": "contains the configuration for the git tagger.",
+        "x-intellij-html-description": "contains the configuration for the git tagger."
+      },
+      "GoogleCloudBuild": {
+        "additionalProperties": false,
+        "description": "contains the fields needed to do a remote build on Google Cloud Build.",
+        "preferredOrder": [
+          "projectId",
+          "diskSizeGb",
+          "machineType",
+          "timeout",
+          "dockerImage"
+        ],
+        "properties": {
+          "diskSizeGb": {
+            "type": "integer"
+          },
+          "dockerImage": {
+            "type": "string"
+          },
+          "machineType": {
+            "type": "string"
+          },
+          "projectId": {
+            "type": "string"
+          },
+          "timeout": {
+            "type": "string"
+          }
+        },
+        "x-intellij-html-description": "contains the fields needed to do a remote build on Google Cloud Build."
+      },
+      "HelmConventionConfig": {
+        "description": "represents image config in the syntax of image.repository and image.tag",
+        "x-intellij-html-description": "represents image config in the syntax of image.repository and image.tag"
+      },
+      "HelmDeploy": {
+        "additionalProperties": false,
+        "description": "contains the configuration needed for deploying with helm",
+        "preferredOrder": [
+          "releases"
+        ],
+        "properties": {
+          "releases": {
+            "items": {
+              "$ref": "#/definitions/HelmRelease"
+            },
+            "type": "array"
+          }
+        },
+        "x-intellij-html-description": "contains the configuration needed for deploying with helm"
+      },
+      "HelmFQNConfig": {
+        "additionalProperties": false,
+        "description": "represents image config to use the FullyQualifiedImageName as param to set",
+        "preferredOrder": [
+          "property"
+        ],
+        "properties": {
+          "property": {
+            "type": "string"
+          }
+        },
+        "x-intellij-html-description": "represents image config to use the FullyQualifiedImageName as param to set"
+      },
+      "HelmImageStrategy": {
+        "anyOf": [
+          {
+            "additionalProperties": false
+          },
+          {
+            "additionalProperties": false,
+            "preferredOrder": [
+              "fqn"
+            ],
+            "properties": {
+              "fqn": {
+                "$ref": "#/definitions/HelmFQNConfig"
+              }
+            }
+          },
+          {
+            "additionalProperties": false,
+            "preferredOrder": [
+              "helm"
+            ],
+            "properties": {
+              "helm": {
+                "$ref": "#/definitions/HelmConventionConfig"
+              }
+            }
+          }
+        ]
+      },
+      "HelmPackaged": {
+        "additionalProperties": false,
+        "description": "represents parameters for packaging helm chart.",
+        "preferredOrder": [
+          "version",
+          "appVersion"
+        ],
+        "properties": {
+          "appVersion": {
+            "description": "set the appVersion on the chart to this version",
+            "type": "string",
+            "x-intellij-html-description": "set the appVersion on the chart to this version"
+          },
+          "version": {
+            "description": "sets the version on the chart to this semver version.",
+            "type": "string",
+            "x-intellij-html-description": "sets the version on the chart to this semver version."
+          }
+        },
+        "x-intellij-html-description": "represents parameters for packaging helm chart."
+      },
+      "HelmRelease": {
+        "additionalProperties": false,
+        "preferredOrder": [
+          "name",
+          "chartPath",
+          "valuesFiles",
+          "values",
+          "namespace",
+          "version",
+          "setValues",
+          "setValueTemplates",
+          "wait",
+          "recreatePods",
+          "overrides",
+          "packaged",
+          "imageStrategy"
+        ],
+        "properties": {
+          "chartPath": {
+            "type": "string"
+          },
+          "imageStrategy": {
+            "$ref": "#/definitions/HelmImageStrategy"
+          },
+          "name": {
+            "type": "string"
+          },
+          "namespace": {
+            "type": "string"
+          },
+          "overrides": {},
+          "packaged": {
+            "$ref": "#/definitions/HelmPackaged"
+          },
+          "recreatePods": {
+            "default": "false",
+            "type": "boolean"
+          },
+          "setValueTemplates": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": "{}",
+            "type": "object"
+          },
+          "setValues": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": "{}",
+            "type": "object"
+          },
+          "values": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": "{}",
+            "type": "object"
+          },
+          "valuesFiles": {
+            "default": "[]",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "version": {
+            "type": "string"
+          },
+          "wait": {
+            "default": "false",
+            "type": "boolean"
+          }
+        }
+      },
+      "JibGradleArtifact": {
+        "additionalProperties": false,
+        "preferredOrder": [
+          "project"
+        ],
+        "properties": {
+          "project": {
+            "description": "Only multi-module",
+            "type": "string",
+            "x-intellij-html-description": "Only multi-module"
+          }
+        }
+      },
+      "JibMavenArtifact": {
+        "additionalProperties": false,
+        "preferredOrder": [
+          "module",
+          "profile"
+        ],
+        "properties": {
+          "module": {
+            "description": "Only multi-module",
+            "type": "string",
+            "x-intellij-html-description": "Only multi-module"
+          },
+          "profile": {
+            "type": "string"
+          }
+        }
+      },
+      "KanikoBuild": {
+        "additionalProperties": false,
+        "description": "contains the fields needed to do a on-cluster build using the kaniko image",
+        "preferredOrder": [
+          "buildContext",
+          "pullSecret",
+          "pullSecretName",
+          "namespace",
+          "timeout",
+          "image"
+        ],
+        "properties": {
+          "buildContext": {
+            "$ref": "#/definitions/KanikoBuildContext"
+          },
+          "image": {
+            "type": "string"
+          },
+          "namespace": {
+            "type": "string"
+          },
+          "pullSecret": {
+            "type": "string"
+          },
+          "pullSecretName": {
+            "type": "string"
+          },
+          "timeout": {
+            "type": "string"
+          }
+        },
+        "x-intellij-html-description": "contains the fields needed to do a on-cluster build using the kaniko image"
+      },
+      "KanikoBuildContext": {
+        "additionalProperties": false,
+        "description": "contains the different fields available to specify a kaniko build context",
+        "preferredOrder": [
+          "gcsBucket",
+          "localDir"
+        ],
+        "properties": {
+          "gcsBucket": {
+            "type": "string"
+          },
+          "localDir": {
+            "$ref": "#/definitions/LocalDir"
+          }
+        },
+        "x-intellij-html-description": "contains the different fields available to specify a kaniko build context"
+      },
+      "KubectlDeploy": {
+        "additionalProperties": false,
+        "description": "contains the configuration needed for deploying with `kubectl apply`",
+        "preferredOrder": [
+          "manifests",
+          "remoteManifests",
+          "flags"
+        ],
+        "properties": {
+          "flags": {
+            "$ref": "#/definitions/KubectlFlags"
+          },
+          "manifests": {
+            "default": "[]",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "remoteManifests": {
+            "default": "[]",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "x-intellij-html-description": "contains the configuration needed for deploying with <code>kubectl apply</code>"
+      },
+      "KubectlFlags": {
+        "additionalProperties": false,
+        "description": "describes additional options flags that are passed on the command line to kubectl either on every command (Global), on creations (Apply) or deletions (Delete).",
+        "preferredOrder": [
+          "global",
+          "apply",
+          "delete"
+        ],
+        "properties": {
+          "apply": {
+            "default": "[]",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "delete": {
+            "default": "[]",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "global": {
+            "default": "[]",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "x-intellij-html-description": "describes additional options flags that are passed on the command line to kubectl either on every command (Global), on creations (Apply) or deletions (Delete)."
+      },
+      "KustomizeDeploy": {
+        "additionalProperties": false,
+        "description": "contains the configuration needed for deploying with kustomize.",
+        "preferredOrder": [
+          "path",
+          "flags"
+        ],
+        "properties": {
+          "flags": {
+            "$ref": "#/definitions/KubectlFlags"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "x-intellij-html-description": "contains the configuration needed for deploying with kustomize."
+      },
+      "LocalBuild": {
+        "additionalProperties": false,
+        "description": "contains the fields needed to do a build on the local docker daemon and optionally push to a repository.",
+        "preferredOrder": [
+          "push",
+          "useDockerCLI",
+          "useBuildkit"
+        ],
+        "properties": {
+          "push": {
+            "type": "boolean"
+          },
+          "useBuildkit": {
+            "default": "false",
+            "type": "boolean"
+          },
+          "useDockerCLI": {
+            "default": "false",
+            "type": "boolean"
+          }
+        },
+        "x-intellij-html-description": "contains the fields needed to do a build on the local docker daemon and optionally push to a repository."
+      },
+      "LocalDir": {
+        "description": "represents the local directory kaniko build context",
+        "x-intellij-html-description": "represents the local directory kaniko build context"
+      },
+      "Profile": {
+        "additionalProperties": false,
+        "description": "additional configuration that overrides default configuration when it is activated.",
+        "preferredOrder": [
+          "name",
+          "build",
+          "test",
+          "deploy"
+        ],
+        "properties": {
+          "build": {
+            "$ref": "#/definitions/BuildConfig"
+          },
+          "deploy": {
+            "$ref": "#/definitions/DeployConfig"
+          },
+          "name": {
+            "type": "string"
+          },
+          "test": {
+            "items": {
+              "$ref": "#/definitions/TestCase"
+            },
+            "type": "array"
+          }
+        },
+        "x-intellij-html-description": "additional configuration that overrides default configuration when it is activated."
+      },
+      "ShaTagger": {
+        "description": "contains the configuration for the SHA tagger.",
+        "x-intellij-html-description": "contains the configuration for the SHA tagger."
+      },
+      "SkaffoldConfig": {
+        "additionalProperties": false,
+        "preferredOrder": [
+          "apiVersion",
+          "kind",
+          "build",
+          "test",
+          "deploy",
+          "profiles"
+        ],
+        "properties": {
+          "apiVersion": {
+            "type": "string"
+          },
+          "build": {
+            "$ref": "#/definitions/BuildConfig"
+          },
+          "deploy": {
+            "$ref": "#/definitions/DeployConfig"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "profiles": {
+            "items": {
+              "$ref": "#/definitions/Profile"
+            },
+            "type": "array"
+          },
+          "test": {
+            "$ref": "#/definitions/TestConfig"
+          }
+        }
+      },
+      "TagPolicy": {
+        "additionalProperties": false,
+        "description": "contains all the configuration for the tagging step",
+        "preferredOrder": [
+          "gitCommit",
+          "sha256",
+          "envTemplate",
+          "dateTime"
+        ],
+        "properties": {
+          "dateTime": {
+            "$ref": "#/definitions/DateTimeTagger"
+          },
+          "envTemplate": {
+            "$ref": "#/definitions/EnvTemplateTagger"
+          },
+          "gitCommit": {
+            "$ref": "#/definitions/GitTagger"
+          },
+          "sha256": {
+            "$ref": "#/definitions/ShaTagger"
+          }
+        },
+        "x-intellij-html-description": "contains all the configuration for the tagging step"
+      },
+      "TestCase": {
+        "additionalProperties": false,
+        "description": "a struct containing all the specified test configuration for an image.",
+        "preferredOrder": [
+          "image",
+          "structureTests"
+        ],
+        "properties": {
+          "image": {
+            "type": "string"
+          },
+          "structureTests": {
+            "default": "[]",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "x-intellij-html-description": "a struct containing all the specified test configuration for an image."
+      },
+      "TestConfig": {
+        "items": {
+          "$ref": "#/definitions/TestCase"
+        },
+        "type": "array"
+      }
+    },
+    "type": "object"
+  },
+  "reference": {
+    "apiVersion": "skaffold/v4beta10",
+    "kind": "Config",
+    "build": {
+      "artifacts": [
+        {
+          "image": "gcr.io/my-project/my-app",
+          "context": "src/",
+          "docker": {
+            "dockerfile": "Dockerfile",
+            "buildArgs": {
+              "VERSION": "1.0.0"
+            },
+            "cacheFrom": [
+              "gcr.io/my-project/my-app:cache"
+            ],
+            "target": "prod"
+          },
+          "sync": {
+            "**/*.java": "src/main/java"
+          }
+        },
+        {
+          "image": "gcr.io/my-project/jib-app",
+          "context": "jib/",
+          "jibMaven": {
+            "module": "jib-module",
+            "profile": "prod"
+          }
+        }
+      ],
+      "tagPolicy": {
+        "dateTime": {
+          "format": "20060102-150405",
+          "timezone": "UTC"
+        },
+        "envTemplate": {
+          "template": "${PROJECT}-${VERSION}"
+        },
+        "gitCommit": {},
+        "sha256": {}
+      }
+    },
+    "test": [
+      {
+        "image": "gcr.io/my-project/my-app",
+        "structureTests": [
+          "test1.yaml",
+          "test2.yaml"
+        ]
+      }
+    ],
+    "deploy": {
+      "helm": {
+        "releases": [
+          {
+            "name": "my-app",
+            "chartPath": "charts/my-app",
+            "valuesFiles": [
+              "values.yaml",
+              "values-prod.yaml"
+            ],
+            "setValues": {
+              "image.repository": "gcr.io/my-project",
+              "image.tag": "{{.DIGEST}}"
+            },
+            "namespace": "default",
+            "wait": true,
+            "recreatePods": false,
+            "imageStrategy": {
+              "helm": {}
+            }
+          }
+        ]
+      }
+    },
+    "profiles": [
+      {
+        "name": "prod",
+        "build": {
+          "artifacts": [
+            {
+              "image": "gcr.io/my-project/my-app",
+              "context": "src/",
+              "docker": {
+                "dockerfile": "Dockerfile.prod"
+              }
+            }
+          ],
+          "local": {
+            "push": true,
+            "useDockerCLI": false,
+            "useBuildkit": false
+          },
+          "tagPolicy": {
+            "sha256": {}
+          }
+        },
+        "deploy": {
+          "helm": {
+            "releases": [
+              {
+                "name": "my-app",
+                "chartPath": "charts/my-app",
+                "setValues": {
+                  "image.tag": "prod"
+                },
+                "wait": true
+              }
+            ]
+          }
+        },
+        "test": [
+          {
+            "image": "gcr.io/my-project/my-app",
+            "structureTests": [
+              "test.yaml"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "dataset": "aviv1ron1/Benchson",
+    "revision": "7962b0947f7d96eb3a0e6b9b928d939c7f3061a6",
+    "file": "create/train.jsonl",
+    "url": "https://huggingface.co/datasets/aviv1ron1/Benchson/resolve/7962b0947f7d96eb3a0e6b9b928d939c7f3061a6/create/train.jsonl",
+    "file_sha256": "cc917a98100d5b999ab78af53120707d080726778dd316ac2d24a2cad60e8759",
+    "license": "MIT"
+  },
+  "schema_sha256": "f14f49f05c35041de309a81b222a8f65c007c3a80c293ac817c4bd7307bb8549",
+  "input_sha256": "1dbb37fca66b91137e6ff27626ed5f4bd8d9b47b3ad9b3791324461df7159f2d",
+  "contrast": "shared_coverage_control",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "anyOf",
+      "schema_pointer": "/anyOf",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/anyOf/0/$ref",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/SkaffoldConfig/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/SkaffoldConfig/properties/apiVersion/type",
+      "instance_pointer": "/apiVersion"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/SkaffoldConfig/properties/kind/type",
+      "instance_pointer": "/kind"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/SkaffoldConfig/properties/build/$ref",
+      "instance_pointer": "/build"
+    },
+    {
+      "feature": "anyOf",
+      "schema_pointer": "/definitions/BuildConfig/anyOf",
+      "instance_pointer": "/build"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/0/additionalProperties",
+      "instance_pointer": "/build"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/0/properties/artifacts/type",
+      "instance_pointer": "/build/artifacts"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/0/properties/artifacts/items/$ref",
+      "instance_pointer": "/build/artifacts/0"
+    },
+    {
+      "feature": "anyOf",
+      "schema_pointer": "/definitions/Artifact/anyOf",
+      "instance_pointer": "/build/artifacts/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/additionalProperties",
+      "instance_pointer": "/build/artifacts/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/image/type",
+      "instance_pointer": "/build/artifacts/0/image"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/context/type",
+      "instance_pointer": "/build/artifacts/0/context"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/docker/$ref",
+      "instance_pointer": "/build/artifacts/0/docker"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/DockerArtifact/additionalProperties",
+      "instance_pointer": "/build/artifacts/0/docker"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/dockerfile/type",
+      "instance_pointer": "/build/artifacts/0/docker/dockerfile"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/buildArgs/type",
+      "instance_pointer": "/build/artifacts/0/docker/buildArgs"
+    },
+    {
+      "feature": "typed_additionalProperties",
+      "schema_pointer": "/definitions/DockerArtifact/properties/buildArgs/additionalProperties",
+      "instance_pointer": "/build/artifacts/0/docker/buildArgs"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/buildArgs/additionalProperties/type",
+      "instance_pointer": "/build/artifacts/0/docker/buildArgs/VERSION"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/cacheFrom/type",
+      "instance_pointer": "/build/artifacts/0/docker/cacheFrom"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/cacheFrom/items/type",
+      "instance_pointer": "/build/artifacts/0/docker/cacheFrom/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/target/type",
+      "instance_pointer": "/build/artifacts/0/docker/target"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/sync/type",
+      "instance_pointer": "/build/artifacts/0/sync"
+    },
+    {
+      "feature": "typed_additionalProperties",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/sync/additionalProperties",
+      "instance_pointer": "/build/artifacts/0/sync"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/sync/additionalProperties/type",
+      "instance_pointer": "/build/artifacts/0/sync/**~1*.java"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/0/properties/artifacts/items/$ref",
+      "instance_pointer": "/build/artifacts/1"
+    },
+    {
+      "feature": "anyOf",
+      "schema_pointer": "/definitions/Artifact/anyOf",
+      "instance_pointer": "/build/artifacts/1"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/Artifact/anyOf/3/additionalProperties",
+      "instance_pointer": "/build/artifacts/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/3/properties/image/type",
+      "instance_pointer": "/build/artifacts/1/image"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/3/properties/context/type",
+      "instance_pointer": "/build/artifacts/1/context"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/Artifact/anyOf/3/properties/jibMaven/$ref",
+      "instance_pointer": "/build/artifacts/1/jibMaven"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/JibMavenArtifact/additionalProperties",
+      "instance_pointer": "/build/artifacts/1/jibMaven"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/JibMavenArtifact/properties/module/type",
+      "instance_pointer": "/build/artifacts/1/jibMaven/module"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/JibMavenArtifact/properties/profile/type",
+      "instance_pointer": "/build/artifacts/1/jibMaven/profile"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/0/properties/tagPolicy/$ref",
+      "instance_pointer": "/build/tagPolicy"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/TagPolicy/additionalProperties",
+      "instance_pointer": "/build/tagPolicy"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/TagPolicy/properties/dateTime/$ref",
+      "instance_pointer": "/build/tagPolicy/dateTime"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/DateTimeTagger/additionalProperties",
+      "instance_pointer": "/build/tagPolicy/dateTime"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DateTimeTagger/properties/format/type",
+      "instance_pointer": "/build/tagPolicy/dateTime/format"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DateTimeTagger/properties/timezone/type",
+      "instance_pointer": "/build/tagPolicy/dateTime/timezone"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/TagPolicy/properties/envTemplate/$ref",
+      "instance_pointer": "/build/tagPolicy/envTemplate"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/EnvTemplateTagger/additionalProperties",
+      "instance_pointer": "/build/tagPolicy/envTemplate"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/EnvTemplateTagger/properties/template/type",
+      "instance_pointer": "/build/tagPolicy/envTemplate/template"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/TagPolicy/properties/gitCommit/$ref",
+      "instance_pointer": "/build/tagPolicy/gitCommit"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/TagPolicy/properties/sha256/$ref",
+      "instance_pointer": "/build/tagPolicy/sha256"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/1/additionalProperties",
+      "instance_pointer": "/build"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/1/properties/artifacts/type",
+      "instance_pointer": "/build/artifacts"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/1/properties/artifacts/items/$ref",
+      "instance_pointer": "/build/artifacts/0"
+    },
+    {
+      "feature": "anyOf",
+      "schema_pointer": "/definitions/Artifact/anyOf",
+      "instance_pointer": "/build/artifacts/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/additionalProperties",
+      "instance_pointer": "/build/artifacts/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/image/type",
+      "instance_pointer": "/build/artifacts/0/image"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/context/type",
+      "instance_pointer": "/build/artifacts/0/context"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/docker/$ref",
+      "instance_pointer": "/build/artifacts/0/docker"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/DockerArtifact/additionalProperties",
+      "instance_pointer": "/build/artifacts/0/docker"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/dockerfile/type",
+      "instance_pointer": "/build/artifacts/0/docker/dockerfile"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/buildArgs/type",
+      "instance_pointer": "/build/artifacts/0/docker/buildArgs"
+    },
+    {
+      "feature": "typed_additionalProperties",
+      "schema_pointer": "/definitions/DockerArtifact/properties/buildArgs/additionalProperties",
+      "instance_pointer": "/build/artifacts/0/docker/buildArgs"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/buildArgs/additionalProperties/type",
+      "instance_pointer": "/build/artifacts/0/docker/buildArgs/VERSION"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/cacheFrom/type",
+      "instance_pointer": "/build/artifacts/0/docker/cacheFrom"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/cacheFrom/items/type",
+      "instance_pointer": "/build/artifacts/0/docker/cacheFrom/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/target/type",
+      "instance_pointer": "/build/artifacts/0/docker/target"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/sync/type",
+      "instance_pointer": "/build/artifacts/0/sync"
+    },
+    {
+      "feature": "typed_additionalProperties",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/sync/additionalProperties",
+      "instance_pointer": "/build/artifacts/0/sync"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/sync/additionalProperties/type",
+      "instance_pointer": "/build/artifacts/0/sync/**~1*.java"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/1/properties/artifacts/items/$ref",
+      "instance_pointer": "/build/artifacts/1"
+    },
+    {
+      "feature": "anyOf",
+      "schema_pointer": "/definitions/Artifact/anyOf",
+      "instance_pointer": "/build/artifacts/1"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/Artifact/anyOf/3/additionalProperties",
+      "instance_pointer": "/build/artifacts/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/3/properties/image/type",
+      "instance_pointer": "/build/artifacts/1/image"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/3/properties/context/type",
+      "instance_pointer": "/build/artifacts/1/context"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/Artifact/anyOf/3/properties/jibMaven/$ref",
+      "instance_pointer": "/build/artifacts/1/jibMaven"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/JibMavenArtifact/additionalProperties",
+      "instance_pointer": "/build/artifacts/1/jibMaven"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/JibMavenArtifact/properties/module/type",
+      "instance_pointer": "/build/artifacts/1/jibMaven/module"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/JibMavenArtifact/properties/profile/type",
+      "instance_pointer": "/build/artifacts/1/jibMaven/profile"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/1/properties/tagPolicy/$ref",
+      "instance_pointer": "/build/tagPolicy"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/TagPolicy/additionalProperties",
+      "instance_pointer": "/build/tagPolicy"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/TagPolicy/properties/dateTime/$ref",
+      "instance_pointer": "/build/tagPolicy/dateTime"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/DateTimeTagger/additionalProperties",
+      "instance_pointer": "/build/tagPolicy/dateTime"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DateTimeTagger/properties/format/type",
+      "instance_pointer": "/build/tagPolicy/dateTime/format"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DateTimeTagger/properties/timezone/type",
+      "instance_pointer": "/build/tagPolicy/dateTime/timezone"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/TagPolicy/properties/envTemplate/$ref",
+      "instance_pointer": "/build/tagPolicy/envTemplate"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/EnvTemplateTagger/additionalProperties",
+      "instance_pointer": "/build/tagPolicy/envTemplate"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/EnvTemplateTagger/properties/template/type",
+      "instance_pointer": "/build/tagPolicy/envTemplate/template"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/TagPolicy/properties/gitCommit/$ref",
+      "instance_pointer": "/build/tagPolicy/gitCommit"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/TagPolicy/properties/sha256/$ref",
+      "instance_pointer": "/build/tagPolicy/sha256"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/2/additionalProperties",
+      "instance_pointer": "/build"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/2/properties/artifacts/type",
+      "instance_pointer": "/build/artifacts"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/2/properties/artifacts/items/$ref",
+      "instance_pointer": "/build/artifacts/0"
+    },
+    {
+      "feature": "anyOf",
+      "schema_pointer": "/definitions/Artifact/anyOf",
+      "instance_pointer": "/build/artifacts/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/additionalProperties",
+      "instance_pointer": "/build/artifacts/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/image/type",
+      "instance_pointer": "/build/artifacts/0/image"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/context/type",
+      "instance_pointer": "/build/artifacts/0/context"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/docker/$ref",
+      "instance_pointer": "/build/artifacts/0/docker"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/DockerArtifact/additionalProperties",
+      "instance_pointer": "/build/artifacts/0/docker"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/dockerfile/type",
+      "instance_pointer": "/build/artifacts/0/docker/dockerfile"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/buildArgs/type",
+      "instance_pointer": "/build/artifacts/0/docker/buildArgs"
+    },
+    {
+      "feature": "typed_additionalProperties",
+      "schema_pointer": "/definitions/DockerArtifact/properties/buildArgs/additionalProperties",
+      "instance_pointer": "/build/artifacts/0/docker/buildArgs"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/buildArgs/additionalProperties/type",
+      "instance_pointer": "/build/artifacts/0/docker/buildArgs/VERSION"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/cacheFrom/type",
+      "instance_pointer": "/build/artifacts/0/docker/cacheFrom"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/cacheFrom/items/type",
+      "instance_pointer": "/build/artifacts/0/docker/cacheFrom/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/target/type",
+      "instance_pointer": "/build/artifacts/0/docker/target"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/sync/type",
+      "instance_pointer": "/build/artifacts/0/sync"
+    },
+    {
+      "feature": "typed_additionalProperties",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/sync/additionalProperties",
+      "instance_pointer": "/build/artifacts/0/sync"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/sync/additionalProperties/type",
+      "instance_pointer": "/build/artifacts/0/sync/**~1*.java"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/2/properties/artifacts/items/$ref",
+      "instance_pointer": "/build/artifacts/1"
+    },
+    {
+      "feature": "anyOf",
+      "schema_pointer": "/definitions/Artifact/anyOf",
+      "instance_pointer": "/build/artifacts/1"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/Artifact/anyOf/3/additionalProperties",
+      "instance_pointer": "/build/artifacts/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/3/properties/image/type",
+      "instance_pointer": "/build/artifacts/1/image"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/3/properties/context/type",
+      "instance_pointer": "/build/artifacts/1/context"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/Artifact/anyOf/3/properties/jibMaven/$ref",
+      "instance_pointer": "/build/artifacts/1/jibMaven"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/JibMavenArtifact/additionalProperties",
+      "instance_pointer": "/build/artifacts/1/jibMaven"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/JibMavenArtifact/properties/module/type",
+      "instance_pointer": "/build/artifacts/1/jibMaven/module"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/JibMavenArtifact/properties/profile/type",
+      "instance_pointer": "/build/artifacts/1/jibMaven/profile"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/2/properties/tagPolicy/$ref",
+      "instance_pointer": "/build/tagPolicy"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/TagPolicy/additionalProperties",
+      "instance_pointer": "/build/tagPolicy"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/TagPolicy/properties/dateTime/$ref",
+      "instance_pointer": "/build/tagPolicy/dateTime"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/DateTimeTagger/additionalProperties",
+      "instance_pointer": "/build/tagPolicy/dateTime"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DateTimeTagger/properties/format/type",
+      "instance_pointer": "/build/tagPolicy/dateTime/format"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DateTimeTagger/properties/timezone/type",
+      "instance_pointer": "/build/tagPolicy/dateTime/timezone"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/TagPolicy/properties/envTemplate/$ref",
+      "instance_pointer": "/build/tagPolicy/envTemplate"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/EnvTemplateTagger/additionalProperties",
+      "instance_pointer": "/build/tagPolicy/envTemplate"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/EnvTemplateTagger/properties/template/type",
+      "instance_pointer": "/build/tagPolicy/envTemplate/template"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/TagPolicy/properties/gitCommit/$ref",
+      "instance_pointer": "/build/tagPolicy/gitCommit"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/TagPolicy/properties/sha256/$ref",
+      "instance_pointer": "/build/tagPolicy/sha256"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/3/additionalProperties",
+      "instance_pointer": "/build"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/3/properties/artifacts/type",
+      "instance_pointer": "/build/artifacts"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/3/properties/artifacts/items/$ref",
+      "instance_pointer": "/build/artifacts/0"
+    },
+    {
+      "feature": "anyOf",
+      "schema_pointer": "/definitions/Artifact/anyOf",
+      "instance_pointer": "/build/artifacts/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/additionalProperties",
+      "instance_pointer": "/build/artifacts/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/image/type",
+      "instance_pointer": "/build/artifacts/0/image"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/context/type",
+      "instance_pointer": "/build/artifacts/0/context"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/docker/$ref",
+      "instance_pointer": "/build/artifacts/0/docker"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/DockerArtifact/additionalProperties",
+      "instance_pointer": "/build/artifacts/0/docker"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/dockerfile/type",
+      "instance_pointer": "/build/artifacts/0/docker/dockerfile"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/buildArgs/type",
+      "instance_pointer": "/build/artifacts/0/docker/buildArgs"
+    },
+    {
+      "feature": "typed_additionalProperties",
+      "schema_pointer": "/definitions/DockerArtifact/properties/buildArgs/additionalProperties",
+      "instance_pointer": "/build/artifacts/0/docker/buildArgs"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/buildArgs/additionalProperties/type",
+      "instance_pointer": "/build/artifacts/0/docker/buildArgs/VERSION"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/cacheFrom/type",
+      "instance_pointer": "/build/artifacts/0/docker/cacheFrom"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/cacheFrom/items/type",
+      "instance_pointer": "/build/artifacts/0/docker/cacheFrom/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/target/type",
+      "instance_pointer": "/build/artifacts/0/docker/target"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/sync/type",
+      "instance_pointer": "/build/artifacts/0/sync"
+    },
+    {
+      "feature": "typed_additionalProperties",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/sync/additionalProperties",
+      "instance_pointer": "/build/artifacts/0/sync"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/sync/additionalProperties/type",
+      "instance_pointer": "/build/artifacts/0/sync/**~1*.java"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/3/properties/artifacts/items/$ref",
+      "instance_pointer": "/build/artifacts/1"
+    },
+    {
+      "feature": "anyOf",
+      "schema_pointer": "/definitions/Artifact/anyOf",
+      "instance_pointer": "/build/artifacts/1"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/Artifact/anyOf/3/additionalProperties",
+      "instance_pointer": "/build/artifacts/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/3/properties/image/type",
+      "instance_pointer": "/build/artifacts/1/image"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/3/properties/context/type",
+      "instance_pointer": "/build/artifacts/1/context"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/Artifact/anyOf/3/properties/jibMaven/$ref",
+      "instance_pointer": "/build/artifacts/1/jibMaven"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/JibMavenArtifact/additionalProperties",
+      "instance_pointer": "/build/artifacts/1/jibMaven"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/JibMavenArtifact/properties/module/type",
+      "instance_pointer": "/build/artifacts/1/jibMaven/module"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/JibMavenArtifact/properties/profile/type",
+      "instance_pointer": "/build/artifacts/1/jibMaven/profile"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/3/properties/tagPolicy/$ref",
+      "instance_pointer": "/build/tagPolicy"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/TagPolicy/additionalProperties",
+      "instance_pointer": "/build/tagPolicy"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/TagPolicy/properties/dateTime/$ref",
+      "instance_pointer": "/build/tagPolicy/dateTime"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/DateTimeTagger/additionalProperties",
+      "instance_pointer": "/build/tagPolicy/dateTime"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DateTimeTagger/properties/format/type",
+      "instance_pointer": "/build/tagPolicy/dateTime/format"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DateTimeTagger/properties/timezone/type",
+      "instance_pointer": "/build/tagPolicy/dateTime/timezone"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/TagPolicy/properties/envTemplate/$ref",
+      "instance_pointer": "/build/tagPolicy/envTemplate"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/EnvTemplateTagger/additionalProperties",
+      "instance_pointer": "/build/tagPolicy/envTemplate"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/EnvTemplateTagger/properties/template/type",
+      "instance_pointer": "/build/tagPolicy/envTemplate/template"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/TagPolicy/properties/gitCommit/$ref",
+      "instance_pointer": "/build/tagPolicy/gitCommit"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/TagPolicy/properties/sha256/$ref",
+      "instance_pointer": "/build/tagPolicy/sha256"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/SkaffoldConfig/properties/test/$ref",
+      "instance_pointer": "/test"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/TestConfig/type",
+      "instance_pointer": "/test"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/TestConfig/items/$ref",
+      "instance_pointer": "/test/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/TestCase/additionalProperties",
+      "instance_pointer": "/test/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/TestCase/properties/image/type",
+      "instance_pointer": "/test/0/image"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/TestCase/properties/structureTests/type",
+      "instance_pointer": "/test/0/structureTests"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/TestCase/properties/structureTests/items/type",
+      "instance_pointer": "/test/0/structureTests/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/TestCase/properties/structureTests/items/type",
+      "instance_pointer": "/test/0/structureTests/1"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/SkaffoldConfig/properties/deploy/$ref",
+      "instance_pointer": "/deploy"
+    },
+    {
+      "feature": "anyOf",
+      "schema_pointer": "/definitions/DeployConfig/anyOf",
+      "instance_pointer": "/deploy"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/DeployConfig/anyOf/1/additionalProperties",
+      "instance_pointer": "/deploy"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/DeployConfig/anyOf/1/properties/helm/$ref",
+      "instance_pointer": "/deploy/helm"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/HelmDeploy/additionalProperties",
+      "instance_pointer": "/deploy/helm"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/HelmDeploy/properties/releases/type",
+      "instance_pointer": "/deploy/helm/releases"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/HelmDeploy/properties/releases/items/$ref",
+      "instance_pointer": "/deploy/helm/releases/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/HelmRelease/additionalProperties",
+      "instance_pointer": "/deploy/helm/releases/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/HelmRelease/properties/name/type",
+      "instance_pointer": "/deploy/helm/releases/0/name"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/HelmRelease/properties/chartPath/type",
+      "instance_pointer": "/deploy/helm/releases/0/chartPath"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/HelmRelease/properties/valuesFiles/type",
+      "instance_pointer": "/deploy/helm/releases/0/valuesFiles"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/HelmRelease/properties/valuesFiles/items/type",
+      "instance_pointer": "/deploy/helm/releases/0/valuesFiles/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/HelmRelease/properties/valuesFiles/items/type",
+      "instance_pointer": "/deploy/helm/releases/0/valuesFiles/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/HelmRelease/properties/setValues/type",
+      "instance_pointer": "/deploy/helm/releases/0/setValues"
+    },
+    {
+      "feature": "typed_additionalProperties",
+      "schema_pointer": "/definitions/HelmRelease/properties/setValues/additionalProperties",
+      "instance_pointer": "/deploy/helm/releases/0/setValues"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/HelmRelease/properties/setValues/additionalProperties/type",
+      "instance_pointer": "/deploy/helm/releases/0/setValues/image.repository"
+    },
+    {
+      "feature": "typed_additionalProperties",
+      "schema_pointer": "/definitions/HelmRelease/properties/setValues/additionalProperties",
+      "instance_pointer": "/deploy/helm/releases/0/setValues"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/HelmRelease/properties/setValues/additionalProperties/type",
+      "instance_pointer": "/deploy/helm/releases/0/setValues/image.tag"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/HelmRelease/properties/namespace/type",
+      "instance_pointer": "/deploy/helm/releases/0/namespace"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/HelmRelease/properties/wait/type",
+      "instance_pointer": "/deploy/helm/releases/0/wait"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/HelmRelease/properties/recreatePods/type",
+      "instance_pointer": "/deploy/helm/releases/0/recreatePods"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/HelmRelease/properties/imageStrategy/$ref",
+      "instance_pointer": "/deploy/helm/releases/0/imageStrategy"
+    },
+    {
+      "feature": "anyOf",
+      "schema_pointer": "/definitions/HelmImageStrategy/anyOf",
+      "instance_pointer": "/deploy/helm/releases/0/imageStrategy"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/HelmImageStrategy/anyOf/2/additionalProperties",
+      "instance_pointer": "/deploy/helm/releases/0/imageStrategy"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/HelmImageStrategy/anyOf/2/properties/helm/$ref",
+      "instance_pointer": "/deploy/helm/releases/0/imageStrategy/helm"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/SkaffoldConfig/properties/profiles/type",
+      "instance_pointer": "/profiles"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/SkaffoldConfig/properties/profiles/items/$ref",
+      "instance_pointer": "/profiles/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/Profile/additionalProperties",
+      "instance_pointer": "/profiles/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Profile/properties/name/type",
+      "instance_pointer": "/profiles/0/name"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/Profile/properties/build/$ref",
+      "instance_pointer": "/profiles/0/build"
+    },
+    {
+      "feature": "anyOf",
+      "schema_pointer": "/definitions/BuildConfig/anyOf",
+      "instance_pointer": "/profiles/0/build"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/1/additionalProperties",
+      "instance_pointer": "/profiles/0/build"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/1/properties/artifacts/type",
+      "instance_pointer": "/profiles/0/build/artifacts"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/1/properties/artifacts/items/$ref",
+      "instance_pointer": "/profiles/0/build/artifacts/0"
+    },
+    {
+      "feature": "anyOf",
+      "schema_pointer": "/definitions/Artifact/anyOf",
+      "instance_pointer": "/profiles/0/build/artifacts/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/additionalProperties",
+      "instance_pointer": "/profiles/0/build/artifacts/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/image/type",
+      "instance_pointer": "/profiles/0/build/artifacts/0/image"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/context/type",
+      "instance_pointer": "/profiles/0/build/artifacts/0/context"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/Artifact/anyOf/1/properties/docker/$ref",
+      "instance_pointer": "/profiles/0/build/artifacts/0/docker"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/DockerArtifact/additionalProperties",
+      "instance_pointer": "/profiles/0/build/artifacts/0/docker"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/DockerArtifact/properties/dockerfile/type",
+      "instance_pointer": "/profiles/0/build/artifacts/0/docker/dockerfile"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/1/properties/local/$ref",
+      "instance_pointer": "/profiles/0/build/local"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/LocalBuild/additionalProperties",
+      "instance_pointer": "/profiles/0/build/local"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/LocalBuild/properties/push/type",
+      "instance_pointer": "/profiles/0/build/local/push"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/LocalBuild/properties/useDockerCLI/type",
+      "instance_pointer": "/profiles/0/build/local/useDockerCLI"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/LocalBuild/properties/useBuildkit/type",
+      "instance_pointer": "/profiles/0/build/local/useBuildkit"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/BuildConfig/anyOf/1/properties/tagPolicy/$ref",
+      "instance_pointer": "/profiles/0/build/tagPolicy"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/TagPolicy/additionalProperties",
+      "instance_pointer": "/profiles/0/build/tagPolicy"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/TagPolicy/properties/sha256/$ref",
+      "instance_pointer": "/profiles/0/build/tagPolicy/sha256"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/Profile/properties/deploy/$ref",
+      "instance_pointer": "/profiles/0/deploy"
+    },
+    {
+      "feature": "anyOf",
+      "schema_pointer": "/definitions/DeployConfig/anyOf",
+      "instance_pointer": "/profiles/0/deploy"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/DeployConfig/anyOf/1/additionalProperties",
+      "instance_pointer": "/profiles/0/deploy"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/DeployConfig/anyOf/1/properties/helm/$ref",
+      "instance_pointer": "/profiles/0/deploy/helm"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/HelmDeploy/additionalProperties",
+      "instance_pointer": "/profiles/0/deploy/helm"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/HelmDeploy/properties/releases/type",
+      "instance_pointer": "/profiles/0/deploy/helm/releases"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/HelmDeploy/properties/releases/items/$ref",
+      "instance_pointer": "/profiles/0/deploy/helm/releases/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/HelmRelease/additionalProperties",
+      "instance_pointer": "/profiles/0/deploy/helm/releases/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/HelmRelease/properties/name/type",
+      "instance_pointer": "/profiles/0/deploy/helm/releases/0/name"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/HelmRelease/properties/chartPath/type",
+      "instance_pointer": "/profiles/0/deploy/helm/releases/0/chartPath"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/HelmRelease/properties/setValues/type",
+      "instance_pointer": "/profiles/0/deploy/helm/releases/0/setValues"
+    },
+    {
+      "feature": "typed_additionalProperties",
+      "schema_pointer": "/definitions/HelmRelease/properties/setValues/additionalProperties",
+      "instance_pointer": "/profiles/0/deploy/helm/releases/0/setValues"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/HelmRelease/properties/setValues/additionalProperties/type",
+      "instance_pointer": "/profiles/0/deploy/helm/releases/0/setValues/image.tag"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/HelmRelease/properties/wait/type",
+      "instance_pointer": "/profiles/0/deploy/helm/releases/0/wait"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/Profile/properties/test/type",
+      "instance_pointer": "/profiles/0/test"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/definitions/Profile/properties/test/items/$ref",
+      "instance_pointer": "/profiles/0/test/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/definitions/TestCase/additionalProperties",
+      "instance_pointer": "/profiles/0/test/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/TestCase/properties/image/type",
+      "instance_pointer": "/profiles/0/test/0/image"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/TestCase/properties/structureTests/type",
+      "instance_pointer": "/profiles/0/test/0/structureTests"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/definitions/TestCase/properties/structureTests/items/type",
+      "instance_pointer": "/profiles/0/test/0/structureTests/0"
+    }
+  ],
+  "active_feature_tags": [
+    "anyOf",
+    "closed_object",
+    "static_local_ref",
+    "type",
+    "typed_additionalProperties"
+  ],
+  "xgrammar": {
+    "id": "benchson_train-o6347",
+    "schema_sha256": "f14f49f05c35041de309a81b222a8f65c007c3a80c293ac817c4bd7307bb8549",
+    "conversion_seconds": 0.001992208999581635,
+    "status": "accepted",
+    "seconds": 0.013678083996637724,
+    "diagnostics": ""
+  },
+  "enforcement_probe": null,
+  "selection_reason": "Source-reviewed feature-diversity control; maximize new activated feature tags, then source-family diversity, breadth and stable ID.",
+  "semantic_rubric_status": "source_reviewed_specification_executable_adapter_pending"
+}

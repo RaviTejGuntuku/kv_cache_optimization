@@ -1,0 +1,167 @@
+{
+  "id": "mdonigian-eval-319",
+  "upstream_id": "eval-319",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Paragraph:\nDuring a damp August morning survey I measured the surface moisture of several sporocarps after brushing off dew and recorded an average sporocarp humidity of 78.4%. The caps showed a consistent tone across specimens; I rated the dominant cap pigmentation as \"6 - warm cinnamon brown\" on our 1–10 field scale. I performed a field toxicity assay on a small tissue sample to check for known toxins, and the assay was positive with a measured concentration of 0.32 mg in the analyzed sample. I noted caution for potential consumption pending further lab confirmation but recorded the quantitative assay value in milligrams for reference.\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"sporocarp_humidity_pct\": {\n      \"type\": \"number\"\n    },\n    \"cap_pigmentation_scale\": {\n      \"type\": \"string\"\n    },\n    \"toxicity_assay_performed\": {\n      \"type\": \"boolean\"\n    },\n    \"assay_result_mg\": {\n      \"type\": \"number\"\n    },\n    \"edibility_notes\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"sporocarp_humidity_pct\",\n    \"cap_pigmentation_scale\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"toxicity_assay_performed\": {\n        \"const\": true\n      }\n    },\n    \"required\": [\n      \"toxicity_assay_performed\"\n    ]\n  },\n  \"then\": {\n    \"required\": [\n      \"assay_result_mg\"\n    ]\n  },\n  \"else\": {\n    \"required\": [\n      \"edibility_notes\"\n    ]\n  }\n}\n\nTask: Extract the information from the paragraph above and produce a single JSON object that exactly conforms to the provided JSON Schema. Use the schema property names as JSON keys. Ensure numbers are numeric types, booleans are true/false, and strings are strings. Output only the JSON object and nothing else."
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "sporocarp_humidity_pct": {
+        "type": "number"
+      },
+      "cap_pigmentation_scale": {
+        "type": "string"
+      },
+      "toxicity_assay_performed": {
+        "type": "boolean"
+      },
+      "assay_result_mg": {
+        "type": "number"
+      },
+      "edibility_notes": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "sporocarp_humidity_pct",
+      "cap_pigmentation_scale"
+    ],
+    "if": {
+      "properties": {
+        "toxicity_assay_performed": {
+          "const": true
+        }
+      },
+      "required": [
+        "toxicity_assay_performed"
+      ]
+    },
+    "then": {
+      "required": [
+        "assay_result_mg"
+      ]
+    },
+    "else": {
+      "required": [
+        "edibility_notes"
+      ]
+    }
+  },
+  "reference": {
+    "sporocarp_humidity_pct": 78.4,
+    "cap_pigmentation_scale": "6 - warm cinnamon brown",
+    "toxicity_assay_performed": true,
+    "assay_result_mg": 0.32
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "21899118134c0cf23a9322e16f9d7688bb14a790acdc93bf3202ddf7512d8b28",
+  "input_sha256": "fadfe2de522aeefbe8aab43724b3b6eabe0f3070150321bc52f4d9a6ea1030c0",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sporocarp_humidity_pct/type",
+      "instance_pointer": "/sporocarp_humidity_pct"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cap_pigmentation_scale/type",
+      "instance_pointer": "/cap_pigmentation_scale"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/toxicity_assay_performed/type",
+      "instance_pointer": "/toxicity_assay_performed"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/assay_result_mg/type",
+      "instance_pointer": "/assay_result_mg"
+    },
+    {
+      "feature": "conditional_then",
+      "schema_pointer": "/if",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/then/required",
+      "instance_pointer": ""
+    }
+  ],
+  "active_feature_tags": [
+    "conditional_then",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-319",
+    "schema_sha256": "21899118134c0cf23a9322e16f9d7688bb14a790acdc93bf3202ddf7512d8b28",
+    "conversion_seconds": 0.0003261660021962598,
+    "status": "accepted",
+    "seconds": 0.006580624991329387,
+    "diagnostics": ""
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-319",
+    "schema_sha256": "21899118134c0cf23a9322e16f9d7688bb14a790acdc93bf3202ddf7512d8b28",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"sporocarp_humidity_pct\":78.4,\"cap_pigmentation_scale\":\"6 - warm cinnamon brown\",\"toxicity_assay_performed\":true,\"assay_result_mg\":0.32}",
+      "sha256": "41faa0010edb681e736ccf0a87862a34cdcf668c6fe01c33f2815bffe3dcfc06"
+    },
+    "tested_mutations": 1,
+    "admitted_invalid": [
+      {
+        "feature": "conditional_then",
+        "mutation": "remove_conditionally_required_assay_result_mg",
+        "schema_pointer": "/if",
+        "instance_pointer": "",
+        "instance": {
+          "sporocarp_humidity_pct": 78.4,
+          "cap_pigmentation_scale": "6 - warm cinnamon brown",
+          "toxicity_assay_performed": true
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "required",
+            "path": [],
+            "schema_path": [
+              "then",
+              "required"
+            ],
+            "message": "'assay_result_mg' is a required property"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"sporocarp_humidity_pct\":78.4,\"cap_pigmentation_scale\":\"6 - warm cinnamon brown\",\"toxicity_assay_performed\":true}",
+          "sha256": "4d8ba405935372ddc78e3d0cf6e978acf6227b537f7b4604e61472db5a2c3e74"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "existing_original60_rubric_reusable_after_identity_check"
+}

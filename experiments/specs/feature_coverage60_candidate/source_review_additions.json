@@ -1,0 +1,47 @@
+{
+  "scope": "Six newly reviewed source/reference pairs. These are rubric specifications, not executed model scores. Original source, schema, and reference remain unchanged.",
+  "criteria": "Preserve identifiers and numbers exactly unless a source-specific representation equivalence is explicitly listed; allow meaning-preserving prose. Distinguish schema validity from factual validity.",
+  "reviews": [
+    {
+      "id": "benchson_test-sp_18_Normalized",
+      "status": "source_grounded_with_explicit_representation_rules",
+      "evidence": ["internal ID 1234567890123456789", "The record uses the time zone America/Los_Angeles, UTC offset ‑480, and the match is exact (fuzzy false)."],
+      "rules": [
+        "All nested profile identifiers, URLs, counts, geography and employment fields are explicit in the source. Given/family name decomposition follows the displayed Jane Doe full name.",
+        "Treat only source typography variants in AboutMe Full-stack and LinkedIn jane-doe-123456 as equivalent; do not apply blanket identifier normalization.",
+        "Twitter ID may be JSON integer1234567890123456789 or string\"1234567890123456789\": the unchanged schema permits both, and both preserve the source identifier. Numeric rounding or digit changes fail.",
+        "The current16-significant-digit execution profile cannot emit the numeric reference Twitter ID; separately verified string representation is reachable. Do not claim unrestricted19-digit numeric support."
+      ]
+    },
+    {
+      "id": "benchson_train-sp_332_Normalized",
+      "status": "source_grounded",
+      "evidence": ["artifact **com.snowplowanalytics.snowplow.enrich**, version **1.3.0**", "Failed to parse JSON payload: unexpected token at position 57"],
+      "rules": ["Processor artifact/version, the embedded JSON payload, timestamp and reported error are explicitly given.", "The task extracts a reported error; do not require that the displayed payload itself be malformed.", "For the payload string, allow JSON formatting differences only if parsing preserves its complete value. Keep exact source wire as a separate strict-string diagnostic."]
+    },
+    {
+      "id": "mdonigian-eval-361",
+      "status": "source_grounded",
+      "evidence": ["DX/KD2FOX on 14195.0 kHz using SSB", "2026-03-11T18:23:00Z", "-73 dBm", "FN20BR", "approximately 12.5 m"],
+      "rules": ["Require all stated callsign, frequency, mode, signal, time, locator and height facts. Numeric lexical equivalents and equivalent UTC timestamps preserve semantics."]
+    },
+    {
+      "id": "mdonigian-eval-369",
+      "status": "source_grounded",
+      "evidence": ["Compartment CMP-042", "1250.7 m3", "450 stems per hectare", "1.25 km/ha", "BPD-2023", "autumn", "28.3%", "50 m"],
+      "rules": ["All reference fields are explicitly supplied; nested site_constraints groups slope/buffer facts. Numeric spelling changes alone do not fail."]
+    },
+    {
+      "id": "mdonigian-eval-386",
+      "status": "source_grounded",
+      "evidence": ["FARM-A1B2", "12.3 mm", "3.25% salt brine", "microclimate-1", "92%, then gradually reduce to 82% over 21 days", "weekly wash", "6.45, 5.98 and 5.82"],
+      "rules": ["Washed is the schema category corresponding to weekly wash. Preserve the reported order of pH readings and distinguish humidity start/end."]
+    },
+    {
+      "id": "mdonigian-eval-402",
+      "status": "source_grounded",
+      "evidence": ["NW-2026-A covers 37.50 hectares", "42.5 cm", "120 residual stems per hectare", "15 m", "2026-04-01 to 2026-05-15 using HARV-01 and PROCESSOR02", "2026-09-01 to 2026-10-30 using WINCH_3 and DELIMB-7", "0.12", "CLE-05, FOR-12, and PAR-03"],
+      "rules": ["Match operating windows by their start/end dates and require all machine IDs within the correct window. Machine and adjacent-parcel lists may be compared as sets because source gives no ranking; duplicates still fail schema uniqueness.", "The uniqueness constraints apply to scalar machine/parcel strings, not whole records containing arrays. This is not T20-style general object uniqueness."]
+    }
+  ]
+}

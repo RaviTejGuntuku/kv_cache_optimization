@@ -1,0 +1,413 @@
+{
+  "id": "mdonigian-eval-369",
+  "upstream_id": "eval-369",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Field note:\nCompartment CMP-042 will be scheduled for a selective harvest this season. The planned extraction is approximately 1250.7 m3 of merchantable timber from this unit. We aim to retain roughly 450 stems per hectare to preserve habitat structure. Skid trail planning indicates a trail density target of about 1.25 km/ha to minimize soil disturbance. The operation will follow biosecurity protocols outlined in plan BPD-2023. Harvesting is planned for autumn to reduce rutting risk. Site assessment recorded an average slope of 28.3% across the compartment, and a protected riparian buffer of 50 m will be maintained along watercourses.\n\nInstruction:\nExtract the information from the field note above and produce a single JSON object that exactly conforms to the provided JSON Schema. Output only the JSON object (no extra text, explanation, or markdown). Ensure numbers use appropriate numeric types.\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"compartment_code\": {\n      \"type\": \"string\",\n      \"pattern\": \"^CMP-\\\\d{3}$\"\n    },\n    \"harvest_volume_m3\": {\n      \"type\": \"number\",\n      \"minimum\": 0.1,\n      \"multipleOf\": 0.1\n    },\n    \"retained_stems_per_ha\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 2000\n    },\n    \"skid_trail_density_km_ha\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 5,\n      \"multipleOf\": 0.01\n    },\n    \"biosecurity_plan_id\": {\n      \"type\": \"string\",\n      \"pattern\": \"^[A-Z]{3}-\\\\d{4}$\"\n    },\n    \"cutting_season\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"spring\",\n        \"summer\",\n        \"autumn\",\n        \"winter\"\n      ]\n    },\n    \"site_constraints\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"slope_percent\": {\n          \"type\": \"number\",\n          \"minimum\": 0,\n          \"maximum\": 100\n        },\n        \"protected_buffer_m\": {\n          \"type\": \"number\",\n          \"minimum\": 0,\n          \"maximum\": 200\n        }\n      },\n      \"required\": [\n        \"slope_percent\"\n      ]\n    }\n  },\n  \"required\": [\n    \"compartment_code\",\n    \"harvest_volume_m3\",\n    \"retained_stems_per_ha\",\n    \"cutting_season\"\n  ],\n  \"additionalProperties\": false\n}\n"
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "compartment_code": {
+        "type": "string",
+        "pattern": "^CMP-\\d{3}$"
+      },
+      "harvest_volume_m3": {
+        "type": "number",
+        "minimum": 0.1,
+        "multipleOf": 0.1
+      },
+      "retained_stems_per_ha": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2000
+      },
+      "skid_trail_density_km_ha": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 5,
+        "multipleOf": 0.01
+      },
+      "biosecurity_plan_id": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}-\\d{4}$"
+      },
+      "cutting_season": {
+        "type": "string",
+        "enum": [
+          "spring",
+          "summer",
+          "autumn",
+          "winter"
+        ]
+      },
+      "site_constraints": {
+        "type": "object",
+        "properties": {
+          "slope_percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "protected_buffer_m": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 200
+          }
+        },
+        "required": [
+          "slope_percent"
+        ]
+      }
+    },
+    "required": [
+      "compartment_code",
+      "harvest_volume_m3",
+      "retained_stems_per_ha",
+      "cutting_season"
+    ],
+    "additionalProperties": false
+  },
+  "reference": {
+    "compartment_code": "CMP-042",
+    "harvest_volume_m3": 1250.7,
+    "retained_stems_per_ha": 450,
+    "skid_trail_density_km_ha": 1.25,
+    "biosecurity_plan_id": "BPD-2023",
+    "cutting_season": "autumn",
+    "site_constraints": {
+      "slope_percent": 28.3,
+      "protected_buffer_m": 50
+    }
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "c1a6a2a8593cfd8498be8ee42e116502def60b39b92731f8394386d0d8ea49ee",
+  "input_sha256": "d4cb057acd3e32caac82b01f5241a8113fe1c30861549f8cfee1ecde27c92565",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/compartment_code/type",
+      "instance_pointer": "/compartment_code"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/compartment_code/pattern",
+      "instance_pointer": "/compartment_code"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/harvest_volume_m3/type",
+      "instance_pointer": "/harvest_volume_m3"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/harvest_volume_m3/minimum",
+      "instance_pointer": "/harvest_volume_m3"
+    },
+    {
+      "feature": "multipleOf",
+      "schema_pointer": "/properties/harvest_volume_m3/multipleOf",
+      "instance_pointer": "/harvest_volume_m3"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/retained_stems_per_ha/type",
+      "instance_pointer": "/retained_stems_per_ha"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/retained_stems_per_ha/minimum",
+      "instance_pointer": "/retained_stems_per_ha"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/retained_stems_per_ha/maximum",
+      "instance_pointer": "/retained_stems_per_ha"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/skid_trail_density_km_ha/type",
+      "instance_pointer": "/skid_trail_density_km_ha"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/skid_trail_density_km_ha/minimum",
+      "instance_pointer": "/skid_trail_density_km_ha"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/skid_trail_density_km_ha/maximum",
+      "instance_pointer": "/skid_trail_density_km_ha"
+    },
+    {
+      "feature": "multipleOf",
+      "schema_pointer": "/properties/skid_trail_density_km_ha/multipleOf",
+      "instance_pointer": "/skid_trail_density_km_ha"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/biosecurity_plan_id/type",
+      "instance_pointer": "/biosecurity_plan_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/biosecurity_plan_id/pattern",
+      "instance_pointer": "/biosecurity_plan_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cutting_season/type",
+      "instance_pointer": "/cutting_season"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/cutting_season/enum",
+      "instance_pointer": "/cutting_season"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/site_constraints/type",
+      "instance_pointer": "/site_constraints"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/site_constraints/required",
+      "instance_pointer": "/site_constraints"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/site_constraints/properties/slope_percent/type",
+      "instance_pointer": "/site_constraints/slope_percent"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/site_constraints/properties/slope_percent/minimum",
+      "instance_pointer": "/site_constraints/slope_percent"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/site_constraints/properties/slope_percent/maximum",
+      "instance_pointer": "/site_constraints/slope_percent"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/site_constraints/properties/protected_buffer_m/type",
+      "instance_pointer": "/site_constraints/protected_buffer_m"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/site_constraints/properties/protected_buffer_m/minimum",
+      "instance_pointer": "/site_constraints/protected_buffer_m"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/site_constraints/properties/protected_buffer_m/maximum",
+      "instance_pointer": "/site_constraints/protected_buffer_m"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "enum",
+    "maximum",
+    "minimum",
+    "multipleOf",
+    "pattern",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-369",
+    "schema_sha256": "c1a6a2a8593cfd8498be8ee42e116502def60b39b92731f8394386d0d8ea49ee",
+    "conversion_seconds": 0.0006434579991037026,
+    "status": "accepted",
+    "seconds": 0.004561875000945292,
+    "diagnostics": "[21:50:24] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:1056: Warning: multipleOf is not supported for type:number; ignoring multipleOf\n[21:50:24] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:1056: Warning: multipleOf is not supported for type:number; ignoring multipleOf\n"
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-369",
+    "schema_sha256": "c1a6a2a8593cfd8498be8ee42e116502def60b39b92731f8394386d0d8ea49ee",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"compartment_code\":\"CMP-042\",\"harvest_volume_m3\":1250.7,\"retained_stems_per_ha\":450,\"skid_trail_density_km_ha\":1.25,\"biosecurity_plan_id\":\"BPD-2023\",\"cutting_season\":\"autumn\",\"site_constraints\":{\"slope_percent\":28.3,\"protected_buffer_m\":50}}",
+      "sha256": "c83b0dda14860284f3ebd728fdbea1ca5bf8eb56d76c62a6716a88798d56edd5"
+    },
+    "tested_mutations": 6,
+    "admitted_invalid": [
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/harvest_volume_m3/multipleOf",
+        "instance_pointer": "/harvest_volume_m3",
+        "instance": {
+          "compartment_code": "CMP-042",
+          "harvest_volume_m3": 1250.75,
+          "retained_stems_per_ha": 450,
+          "skid_trail_density_km_ha": 1.25,
+          "biosecurity_plan_id": "BPD-2023",
+          "cutting_season": "autumn",
+          "site_constraints": {
+            "slope_percent": 28.3,
+            "protected_buffer_m": 50
+          }
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "harvest_volume_m3"
+            ],
+            "schema_path": [
+              "properties",
+              "harvest_volume_m3",
+              "multipleOf"
+            ],
+            "message": "1250.75 is not an exact multiple of 0.1"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"compartment_code\":\"CMP-042\",\"harvest_volume_m3\":1250.75,\"retained_stems_per_ha\":450,\"skid_trail_density_km_ha\":1.25,\"biosecurity_plan_id\":\"BPD-2023\",\"cutting_season\":\"autumn\",\"site_constraints\":{\"slope_percent\":28.3,\"protected_buffer_m\":50}}",
+          "sha256": "10e3c40d4c7b15d845e6d08fe1324775878a8eb693dda2c71c51b5e71bbeaf89"
+        }
+      },
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/harvest_volume_m3/multipleOf",
+        "instance_pointer": "/harvest_volume_m3",
+        "instance": {
+          "compartment_code": "CMP-042",
+          "harvest_volume_m3": 1250.65,
+          "retained_stems_per_ha": 450,
+          "skid_trail_density_km_ha": 1.25,
+          "biosecurity_plan_id": "BPD-2023",
+          "cutting_season": "autumn",
+          "site_constraints": {
+            "slope_percent": 28.3,
+            "protected_buffer_m": 50
+          }
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "harvest_volume_m3"
+            ],
+            "schema_path": [
+              "properties",
+              "harvest_volume_m3",
+              "multipleOf"
+            ],
+            "message": "1250.65 is not an exact multiple of 0.1"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"compartment_code\":\"CMP-042\",\"harvest_volume_m3\":1250.65,\"retained_stems_per_ha\":450,\"skid_trail_density_km_ha\":1.25,\"biosecurity_plan_id\":\"BPD-2023\",\"cutting_season\":\"autumn\",\"site_constraints\":{\"slope_percent\":28.3,\"protected_buffer_m\":50}}",
+          "sha256": "3f9edf3d5b0ce1902eb6bcad699b9eb5b3d31b666f80c8e885af20770aa5e54b"
+        }
+      },
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/skid_trail_density_km_ha/multipleOf",
+        "instance_pointer": "/skid_trail_density_km_ha",
+        "instance": {
+          "compartment_code": "CMP-042",
+          "harvest_volume_m3": 1250.7,
+          "retained_stems_per_ha": 450,
+          "skid_trail_density_km_ha": 1.255,
+          "biosecurity_plan_id": "BPD-2023",
+          "cutting_season": "autumn",
+          "site_constraints": {
+            "slope_percent": 28.3,
+            "protected_buffer_m": 50
+          }
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "skid_trail_density_km_ha"
+            ],
+            "schema_path": [
+              "properties",
+              "skid_trail_density_km_ha",
+              "multipleOf"
+            ],
+            "message": "1.255 is not an exact multiple of 0.01"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"compartment_code\":\"CMP-042\",\"harvest_volume_m3\":1250.7,\"retained_stems_per_ha\":450,\"skid_trail_density_km_ha\":1.255,\"biosecurity_plan_id\":\"BPD-2023\",\"cutting_season\":\"autumn\",\"site_constraints\":{\"slope_percent\":28.3,\"protected_buffer_m\":50}}",
+          "sha256": "a0f7189e99cf1213f5e746a94a84776c1b41b0b7f128253f74553563cbfeb9dd"
+        }
+      },
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/skid_trail_density_km_ha/multipleOf",
+        "instance_pointer": "/skid_trail_density_km_ha",
+        "instance": {
+          "compartment_code": "CMP-042",
+          "harvest_volume_m3": 1250.7,
+          "retained_stems_per_ha": 450,
+          "skid_trail_density_km_ha": 1.245,
+          "biosecurity_plan_id": "BPD-2023",
+          "cutting_season": "autumn",
+          "site_constraints": {
+            "slope_percent": 28.3,
+            "protected_buffer_m": 50
+          }
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "skid_trail_density_km_ha"
+            ],
+            "schema_path": [
+              "properties",
+              "skid_trail_density_km_ha",
+              "multipleOf"
+            ],
+            "message": "1.245 is not an exact multiple of 0.01"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"compartment_code\":\"CMP-042\",\"harvest_volume_m3\":1250.7,\"retained_stems_per_ha\":450,\"skid_trail_density_km_ha\":1.245,\"biosecurity_plan_id\":\"BPD-2023\",\"cutting_season\":\"autumn\",\"site_constraints\":{\"slope_percent\":28.3,\"protected_buffer_m\":50}}",
+          "sha256": "5b5531a0c6c47a4f970b2993e3ca0a67ad6d68adb52f35491d94a326c6889133"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "new_source_reviewed_specification_executable_adapter_pending"
+}

@@ -1,0 +1,526 @@
+{
+  "id": "mdonigian-eval-304",
+  "upstream_id": "eval-304",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Paragraph:\nOn 2026-02-12 the team completed a routine water-quality report for tank AB12, a marine display. The report ID is AQR-045721 and the measured turbidity was 2.5 NTU. Salinity for the marine system measured 35 ppt and nitrate was 0.25 mg/L after the recent feeding event. Two sensors are listed: SEN-A1B2 was calibrated on 2026-02-10 with a measured offset of -0.02, and SEN-9C3D was calibrated on 2025-11-01 with no offset recorded. A maintenance event on 2026-01-15 was performed by Lena Ortiz; she cleaned the protein skimmer and replaced filter media. Extract these details below as JSON that exactly matches the provided Aquarium Water Quality Monitoring Record schema.\n\nSchema:\n{\n  \"type\": \"object\",\n  \"additionalProperties\": false,\n  \"properties\": {\n    \"report_id\": {\n      \"type\": \"string\",\n      \"pattern\": \"^AQR-\\\\d{6}$\"\n    },\n    \"tank_id\": {\n      \"type\": \"string\",\n      \"pattern\": \"^[A-Z]{2}\\\\d{2}$\"\n    },\n    \"water_type\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"marine\",\n        \"freshwater\",\n        \"brackish\"\n      ]\n    },\n    \"turbidity_ntu\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    },\n    \"salinity_ppt\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    },\n    \"nitrate_mg_l\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    },\n    \"hardness_dgh\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    },\n    \"ammonia_mg_l\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    },\n    \"sensors\": {\n      \"type\": \"array\",\n      \"minItems\": 1,\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"sensor_id\": {\n            \"type\": \"string\",\n            \"pattern\": \"^SEN-[A-Z0-9]{4}$\"\n          },\n          \"calibration_date\": {\n            \"type\": \"string\",\n            \"format\": \"date\"\n          },\n          \"offset_value\": {\n            \"type\": \"number\"\n          }\n        },\n        \"required\": [\n          \"sensor_id\",\n          \"calibration_date\"\n        ],\n        \"additionalProperties\": false\n      }\n    },\n    \"maintenance_events\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"event_date\": {\n            \"type\": \"string\",\n            \"format\": \"date\"\n          },\n          \"performed_by\": {\n            \"type\": \"string\"\n          },\n          \"notes\": {\n            \"type\": \"string\"\n          }\n        },\n        \"required\": [\n          \"event_date\",\n          \"performed_by\"\n        ],\n        \"additionalProperties\": false\n      }\n    }\n  },\n  \"required\": [\n    \"report_id\",\n    \"tank_id\",\n    \"water_type\",\n    \"turbidity_ntu\",\n    \"sensors\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"water_type\": {\n        \"const\": \"marine\"\n      }\n    }\n  },\n  \"then\": {\n    \"required\": [\n      \"salinity_ppt\",\n      \"nitrate_mg_l\"\n    ],\n    \"properties\": {\n      \"salinity_ppt\": {\n        \"type\": \"number\",\n        \"minimum\": 1\n      },\n      \"nitrate_mg_l\": {\n        \"type\": \"number\",\n        \"minimum\": 0\n      }\n    }\n  },\n  \"else\": {\n    \"required\": [\n      \"hardness_dgh\",\n      \"ammonia_mg_l\"\n    ],\n    \"properties\": {\n      \"hardness_dgh\": {\n        \"type\": \"number\",\n        \"minimum\": 0\n      },\n      \"ammonia_mg_l\": {\n        \"type\": \"number\",\n        \"minimum\": 0\n      }\n    }\n  }\n}\n\nInstructions:\n- Extract the information from the paragraph above and produce a single JSON object that exactly follows the schema shown.\n- Do not add any properties that are not defined in the schema. Use the exact property names from the schema.\n- Dates must use the YYYY-MM-DD format.\n- Output only the JSON object (no explanation, no additional text)."
+  },
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "report_id": {
+        "type": "string",
+        "pattern": "^AQR-\\d{6}$"
+      },
+      "tank_id": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}\\d{2}$"
+      },
+      "water_type": {
+        "type": "string",
+        "enum": [
+          "marine",
+          "freshwater",
+          "brackish"
+        ]
+      },
+      "turbidity_ntu": {
+        "type": "number",
+        "minimum": 0
+      },
+      "salinity_ppt": {
+        "type": "number",
+        "minimum": 0
+      },
+      "nitrate_mg_l": {
+        "type": "number",
+        "minimum": 0
+      },
+      "hardness_dgh": {
+        "type": "number",
+        "minimum": 0
+      },
+      "ammonia_mg_l": {
+        "type": "number",
+        "minimum": 0
+      },
+      "sensors": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "sensor_id": {
+              "type": "string",
+              "pattern": "^SEN-[A-Z0-9]{4}$"
+            },
+            "calibration_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "offset_value": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "sensor_id",
+            "calibration_date"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "maintenance_events": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "event_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "performed_by": {
+              "type": "string"
+            },
+            "notes": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "event_date",
+            "performed_by"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "report_id",
+      "tank_id",
+      "water_type",
+      "turbidity_ntu",
+      "sensors"
+    ],
+    "if": {
+      "properties": {
+        "water_type": {
+          "const": "marine"
+        }
+      }
+    },
+    "then": {
+      "required": [
+        "salinity_ppt",
+        "nitrate_mg_l"
+      ],
+      "properties": {
+        "salinity_ppt": {
+          "type": "number",
+          "minimum": 1
+        },
+        "nitrate_mg_l": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "else": {
+      "required": [
+        "hardness_dgh",
+        "ammonia_mg_l"
+      ],
+      "properties": {
+        "hardness_dgh": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ammonia_mg_l": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "reference": {
+    "report_id": "AQR-045721",
+    "tank_id": "AB12",
+    "water_type": "marine",
+    "turbidity_ntu": 2.5,
+    "salinity_ppt": 35.0,
+    "nitrate_mg_l": 0.25,
+    "sensors": [
+      {
+        "sensor_id": "SEN-A1B2",
+        "calibration_date": "2026-02-10",
+        "offset_value": -0.02
+      },
+      {
+        "sensor_id": "SEN-9C3D",
+        "calibration_date": "2025-11-01"
+      }
+    ],
+    "maintenance_events": [
+      {
+        "event_date": "2026-01-15",
+        "performed_by": "Lena Ortiz",
+        "notes": "Cleaned protein skimmer and replaced filter media."
+      }
+    ]
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "4d8848b32ad736ccd1f5b5116a11440c8556f859f17f419094d15f3fedf7b105",
+  "input_sha256": "ad42ce47abf1010632444e6a727ee4b9bfe085c48299bcda962d60f6505385af",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/report_id/type",
+      "instance_pointer": "/report_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/report_id/pattern",
+      "instance_pointer": "/report_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/tank_id/type",
+      "instance_pointer": "/tank_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/tank_id/pattern",
+      "instance_pointer": "/tank_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/water_type/type",
+      "instance_pointer": "/water_type"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/water_type/enum",
+      "instance_pointer": "/water_type"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/turbidity_ntu/type",
+      "instance_pointer": "/turbidity_ntu"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/turbidity_ntu/minimum",
+      "instance_pointer": "/turbidity_ntu"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/salinity_ppt/type",
+      "instance_pointer": "/salinity_ppt"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/salinity_ppt/minimum",
+      "instance_pointer": "/salinity_ppt"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/nitrate_mg_l/type",
+      "instance_pointer": "/nitrate_mg_l"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/nitrate_mg_l/minimum",
+      "instance_pointer": "/nitrate_mg_l"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sensors/type",
+      "instance_pointer": "/sensors"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/sensors/minItems",
+      "instance_pointer": "/sensors"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sensors/items/type",
+      "instance_pointer": "/sensors/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/sensors/items/required",
+      "instance_pointer": "/sensors/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/sensors/items/additionalProperties",
+      "instance_pointer": "/sensors/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sensors/items/properties/sensor_id/type",
+      "instance_pointer": "/sensors/0/sensor_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/sensors/items/properties/sensor_id/pattern",
+      "instance_pointer": "/sensors/0/sensor_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sensors/items/properties/calibration_date/type",
+      "instance_pointer": "/sensors/0/calibration_date"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sensors/items/properties/offset_value/type",
+      "instance_pointer": "/sensors/0/offset_value"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sensors/items/type",
+      "instance_pointer": "/sensors/1"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/sensors/items/required",
+      "instance_pointer": "/sensors/1"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/sensors/items/additionalProperties",
+      "instance_pointer": "/sensors/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sensors/items/properties/sensor_id/type",
+      "instance_pointer": "/sensors/1/sensor_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/sensors/items/properties/sensor_id/pattern",
+      "instance_pointer": "/sensors/1/sensor_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sensors/items/properties/calibration_date/type",
+      "instance_pointer": "/sensors/1/calibration_date"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/maintenance_events/type",
+      "instance_pointer": "/maintenance_events"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/maintenance_events/items/type",
+      "instance_pointer": "/maintenance_events/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/maintenance_events/items/required",
+      "instance_pointer": "/maintenance_events/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/maintenance_events/items/additionalProperties",
+      "instance_pointer": "/maintenance_events/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/maintenance_events/items/properties/event_date/type",
+      "instance_pointer": "/maintenance_events/0/event_date"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/maintenance_events/items/properties/performed_by/type",
+      "instance_pointer": "/maintenance_events/0/performed_by"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/maintenance_events/items/properties/notes/type",
+      "instance_pointer": "/maintenance_events/0/notes"
+    },
+    {
+      "feature": "conditional_then",
+      "schema_pointer": "/if",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/then/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/then/properties/salinity_ppt/type",
+      "instance_pointer": "/salinity_ppt"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/then/properties/salinity_ppt/minimum",
+      "instance_pointer": "/salinity_ppt"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/then/properties/nitrate_mg_l/type",
+      "instance_pointer": "/nitrate_mg_l"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/then/properties/nitrate_mg_l/minimum",
+      "instance_pointer": "/nitrate_mg_l"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "conditional_then",
+    "enum",
+    "minItems",
+    "minimum",
+    "pattern",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-304",
+    "schema_sha256": "4d8848b32ad736ccd1f5b5116a11440c8556f859f17f419094d15f3fedf7b105",
+    "conversion_seconds": 0.0006885839975439012,
+    "status": "accepted",
+    "seconds": 0.0029285839991644025,
+    "diagnostics": ""
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-304",
+    "schema_sha256": "4d8848b32ad736ccd1f5b5116a11440c8556f859f17f419094d15f3fedf7b105",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"report_id\":\"AQR-045721\",\"tank_id\":\"AB12\",\"water_type\":\"marine\",\"turbidity_ntu\":2.5,\"salinity_ppt\":35.0,\"nitrate_mg_l\":0.25,\"sensors\":[{\"sensor_id\":\"SEN-A1B2\",\"calibration_date\":\"2026-02-10\",\"offset_value\":-0.02},{\"sensor_id\":\"SEN-9C3D\",\"calibration_date\":\"2025-11-01\"}],\"maintenance_events\":[{\"event_date\":\"2026-01-15\",\"performed_by\":\"Lena Ortiz\",\"notes\":\"Cleaned protein skimmer and replaced filter media.\"}]}",
+      "sha256": "69b830467fec3f73c6a9c49395ae7af2f7b22b320dd17450d7eef78b986fe6f2"
+    },
+    "tested_mutations": 2,
+    "admitted_invalid": [
+      {
+        "feature": "conditional_then",
+        "mutation": "remove_conditionally_required_salinity_ppt",
+        "schema_pointer": "/if",
+        "instance_pointer": "",
+        "instance": {
+          "report_id": "AQR-045721",
+          "tank_id": "AB12",
+          "water_type": "marine",
+          "turbidity_ntu": 2.5,
+          "nitrate_mg_l": 0.25,
+          "sensors": [
+            {
+              "sensor_id": "SEN-A1B2",
+              "calibration_date": "2026-02-10",
+              "offset_value": -0.02
+            },
+            {
+              "sensor_id": "SEN-9C3D",
+              "calibration_date": "2025-11-01"
+            }
+          ],
+          "maintenance_events": [
+            {
+              "event_date": "2026-01-15",
+              "performed_by": "Lena Ortiz",
+              "notes": "Cleaned protein skimmer and replaced filter media."
+            }
+          ]
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "required",
+            "path": [],
+            "schema_path": [
+              "then",
+              "required"
+            ],
+            "message": "'salinity_ppt' is a required property"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"report_id\":\"AQR-045721\",\"tank_id\":\"AB12\",\"water_type\":\"marine\",\"turbidity_ntu\":2.5,\"nitrate_mg_l\":0.25,\"sensors\":[{\"sensor_id\":\"SEN-A1B2\",\"calibration_date\":\"2026-02-10\",\"offset_value\":-0.02},{\"sensor_id\":\"SEN-9C3D\",\"calibration_date\":\"2025-11-01\"}],\"maintenance_events\":[{\"event_date\":\"2026-01-15\",\"performed_by\":\"Lena Ortiz\",\"notes\":\"Cleaned protein skimmer and replaced filter media.\"}]}",
+          "sha256": "8c421d65c406089c466747a3252fc1359eef8a912903a31b2bf2266b810b3c69"
+        }
+      },
+      {
+        "feature": "conditional_then",
+        "mutation": "remove_conditionally_required_nitrate_mg_l",
+        "schema_pointer": "/if",
+        "instance_pointer": "",
+        "instance": {
+          "report_id": "AQR-045721",
+          "tank_id": "AB12",
+          "water_type": "marine",
+          "turbidity_ntu": 2.5,
+          "salinity_ppt": 35.0,
+          "sensors": [
+            {
+              "sensor_id": "SEN-A1B2",
+              "calibration_date": "2026-02-10",
+              "offset_value": -0.02
+            },
+            {
+              "sensor_id": "SEN-9C3D",
+              "calibration_date": "2025-11-01"
+            }
+          ],
+          "maintenance_events": [
+            {
+              "event_date": "2026-01-15",
+              "performed_by": "Lena Ortiz",
+              "notes": "Cleaned protein skimmer and replaced filter media."
+            }
+          ]
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "required",
+            "path": [],
+            "schema_path": [
+              "then",
+              "required"
+            ],
+            "message": "'nitrate_mg_l' is a required property"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"report_id\":\"AQR-045721\",\"tank_id\":\"AB12\",\"water_type\":\"marine\",\"turbidity_ntu\":2.5,\"salinity_ppt\":35.0,\"sensors\":[{\"sensor_id\":\"SEN-A1B2\",\"calibration_date\":\"2026-02-10\",\"offset_value\":-0.02},{\"sensor_id\":\"SEN-9C3D\",\"calibration_date\":\"2025-11-01\"}],\"maintenance_events\":[{\"event_date\":\"2026-01-15\",\"performed_by\":\"Lena Ortiz\",\"notes\":\"Cleaned protein skimmer and replaced filter media.\"}]}",
+          "sha256": "2db121081dfb866aa1dc70aaf20f8024ab4a83b3c1a11ea9f43782c84c347755"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "existing_original60_rubric_reusable_after_identity_check"
+}

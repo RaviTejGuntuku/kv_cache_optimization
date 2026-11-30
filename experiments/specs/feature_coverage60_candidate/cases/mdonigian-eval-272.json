@@ -1,0 +1,269 @@
+{
+  "id": "mdonigian-eval-272",
+  "upstream_id": "eval-272",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Paragraph:\nThe lot is a well-preserved vintage chronograph powered by a Valjoux 72 movement calibre, recently serviced and keeping excellent time. The case is solid gold and bears an inner stamp indicating 18K; a clear assay photograph is available as hallmark_18k_203.jpg. The dial shows gentle, even aging and we rate the patina at 38 out of 100. The watch features a flyback chronograph function and a subsidiary small-seconds register at 9 o'clock; there is no date or moonphase. Case metal and karat marking have been confirmed by the accompanying hallmark image.\n\nTask:\nExtract the information from the paragraph above and output a single JSON object that conforms exactly to the following JSON Schema. Only include properties defined by the schema. Do not add any extra fields or explanatory text. Ensure types match the schema (strings, numbers, integers, arrays). If the case_metal is \"gold\", include either karat_mark (one of 9, 14, 18) or hallmark_image_id (or both) as present in the paragraph.\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"movement_calibre\": {\n      \"type\": \"string\"\n    },\n    \"case_metal\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"steel\",\n        \"gold\",\n        \"platinum\",\n        \"bronze\"\n      ]\n    },\n    \"dial_patina_score\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 100\n    },\n    \"complications\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\"\n      },\n      \"uniqueItems\": true\n    },\n    \"karat_mark\": {\n      \"type\": \"integer\",\n      \"enum\": [\n        9,\n        14,\n        18\n      ]\n    },\n    \"hallmark_image_id\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"movement_calibre\",\n    \"case_metal\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"case_metal\": {\n        \"const\": \"gold\"\n      }\n    }\n  },\n  \"then\": {\n    \"anyOf\": [\n      {\n        \"required\": [\n          \"karat_mark\"\n        ]\n      },\n      {\n        \"required\": [\n          \"hallmark_image_id\"\n        ]\n      }\n    ]\n  },\n  \"additionalProperties\": false\n}\n\nOutput only the JSON object that validates against this schema.\n"
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "movement_calibre": {
+        "type": "string"
+      },
+      "case_metal": {
+        "type": "string",
+        "enum": [
+          "steel",
+          "gold",
+          "platinum",
+          "bronze"
+        ]
+      },
+      "dial_patina_score": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "complications": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "uniqueItems": true
+      },
+      "karat_mark": {
+        "type": "integer",
+        "enum": [
+          9,
+          14,
+          18
+        ]
+      },
+      "hallmark_image_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "movement_calibre",
+      "case_metal"
+    ],
+    "if": {
+      "properties": {
+        "case_metal": {
+          "const": "gold"
+        }
+      }
+    },
+    "then": {
+      "anyOf": [
+        {
+          "required": [
+            "karat_mark"
+          ]
+        },
+        {
+          "required": [
+            "hallmark_image_id"
+          ]
+        }
+      ]
+    },
+    "additionalProperties": false
+  },
+  "reference": {
+    "movement_calibre": "Valjoux 72",
+    "case_metal": "gold",
+    "dial_patina_score": 38,
+    "complications": [
+      "chronograph",
+      "small seconds"
+    ],
+    "karat_mark": 18,
+    "hallmark_image_id": "hallmark_18k_203.jpg"
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "06d47c714684300c609a5a23bc8b700428d0c9857e300c677f90d3f3db331eb5",
+  "input_sha256": "95858d2e8c0281099fcfd028b8833704b5460c5f890b02fdcfd580b56c07a977",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/movement_calibre/type",
+      "instance_pointer": "/movement_calibre"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/case_metal/type",
+      "instance_pointer": "/case_metal"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/case_metal/enum",
+      "instance_pointer": "/case_metal"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/dial_patina_score/type",
+      "instance_pointer": "/dial_patina_score"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/dial_patina_score/minimum",
+      "instance_pointer": "/dial_patina_score"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/dial_patina_score/maximum",
+      "instance_pointer": "/dial_patina_score"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/complications/type",
+      "instance_pointer": "/complications"
+    },
+    {
+      "feature": "uniqueItems_scalars",
+      "schema_pointer": "/properties/complications/uniqueItems",
+      "instance_pointer": "/complications"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/complications/items/type",
+      "instance_pointer": "/complications/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/complications/items/type",
+      "instance_pointer": "/complications/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/karat_mark/type",
+      "instance_pointer": "/karat_mark"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/karat_mark/enum",
+      "instance_pointer": "/karat_mark"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/hallmark_image_id/type",
+      "instance_pointer": "/hallmark_image_id"
+    },
+    {
+      "feature": "conditional_then",
+      "schema_pointer": "/if",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "anyOf",
+      "schema_pointer": "/then/anyOf",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/then/anyOf/0/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/then/anyOf/1/required",
+      "instance_pointer": ""
+    }
+  ],
+  "active_feature_tags": [
+    "anyOf",
+    "closed_object",
+    "conditional_then",
+    "enum",
+    "maximum",
+    "minimum",
+    "required",
+    "type",
+    "uniqueItems_scalars"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-272",
+    "schema_sha256": "06d47c714684300c609a5a23bc8b700428d0c9857e300c677f90d3f3db331eb5",
+    "conversion_seconds": 0.0002959580015158281,
+    "status": "accepted",
+    "seconds": 0.0015439999988302588,
+    "diagnostics": ""
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-272",
+    "schema_sha256": "06d47c714684300c609a5a23bc8b700428d0c9857e300c677f90d3f3db331eb5",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"movement_calibre\":\"Valjoux 72\",\"case_metal\":\"gold\",\"dial_patina_score\":38,\"complications\":[\"chronograph\",\"small seconds\"],\"karat_mark\":18,\"hallmark_image_id\":\"hallmark_18k_203.jpg\"}",
+      "sha256": "c3464a2e0e39c3b9b127798f259d1970a89fedb938b06894670c5f4e98e50b3d"
+    },
+    "tested_mutations": 1,
+    "admitted_invalid": [
+      {
+        "feature": "uniqueItems_scalars",
+        "mutation": "duplicate_item",
+        "schema_pointer": "/properties/complications/uniqueItems",
+        "instance_pointer": "/complications",
+        "instance": {
+          "movement_calibre": "Valjoux 72",
+          "case_metal": "gold",
+          "dial_patina_score": 38,
+          "complications": [
+            "chronograph",
+            "chronograph"
+          ],
+          "karat_mark": 18,
+          "hallmark_image_id": "hallmark_18k_203.jpg"
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "uniqueItems",
+            "path": [
+              "complications"
+            ],
+            "schema_path": [
+              "properties",
+              "complications",
+              "uniqueItems"
+            ],
+            "message": "['chronograph', 'chronograph'] has non-unique elements"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"movement_calibre\":\"Valjoux 72\",\"case_metal\":\"gold\",\"dial_patina_score\":38,\"complications\":[\"chronograph\",\"chronograph\"],\"karat_mark\":18,\"hallmark_image_id\":\"hallmark_18k_203.jpg\"}",
+          "sha256": "492cbe1b2c133ffb6c160a26f8ca6c960906ba80a0b36012b209ff87591b132b"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "existing_original60_rubric_reusable_after_identity_check"
+}

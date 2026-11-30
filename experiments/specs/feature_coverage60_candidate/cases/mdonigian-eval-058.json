@@ -1,0 +1,414 @@
+{
+  "id": "mdonigian-eval-058",
+  "upstream_id": "eval-058",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Log entry LOG-042857: operator VE3/AB1 made a FT8 contact during the late-evening contest on 14062.5 kHz. The QSO occurred at 2026-03-10T19:23:00Z UTC and was later confirmed after review of the recording. The station reported receiving 59 and I sent 57; signal conditions were steady and copy was clear. Their Maidenhead grid locator was FN20AB. I attached two files to this log for verification and archival: recording.wav (1,048,576 bytes) with SHA-256 checksum 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef tagged audio and log; and screenshot.png (24,576 bytes) with SHA-256 checksum fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210 tagged image and log. No other attachments were added.\n\nExtract the information from the paragraph above and produce a single JSON object that exactly conforms to the following JSON Schema. Do not add any properties that are not in the schema. Use proper types (numbers, booleans, arrays, strings) as specified by the schema. Return only the JSON object as the model output.\n\n{\n  \"type\": \"object\",\n  \"additionalProperties\": false,\n  \"properties\": {\n    \"log_id\": {\n      \"type\": \"string\",\n      \"pattern\": \"^LOG-[0-9]{6}$\"\n    },\n    \"operator_callsign\": {\n      \"type\": \"string\",\n      \"pattern\": \"^[A-Z0-9/-]{3,10}$\"\n    },\n    \"frequency_khz\": {\n      \"type\": \"number\",\n      \"minimum\": 100,\n      \"maximum\": 6000000\n    },\n    \"mode\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"SSB\",\n        \"CW\",\n        \"FT8\",\n        \"RTTY\",\n        \"AM\",\n        \"FM\",\n        \"PSK31\"\n      ]\n    },\n    \"signal_report_rx\": {\n      \"type\": \"string\",\n      \"pattern\": \"^[0-9R]{2}$\"\n    },\n    \"signal_report_tx\": {\n      \"type\": \"string\",\n      \"pattern\": \"^[0-9R]{2}$\"\n    },\n    \"qso_datetime\": {\n      \"type\": \"string\",\n      \"format\": \"date-time\"\n    },\n    \"grid_locator\": {\n      \"type\": \"string\",\n      \"pattern\": \"^[A-R]{2}[0-9]{2}([A-X]{2})?$\"\n    },\n    \"attachments\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"additionalProperties\": false,\n        \"properties\": {\n          \"filename\": {\n            \"type\": \"string\",\n            \"minLength\": 1\n          },\n          \"file_size_bytes\": {\n            \"type\": \"integer\",\n            \"minimum\": 0\n          },\n          \"checksum_sha256\": {\n            \"type\": \"string\",\n            \"pattern\": \"^[A-Fa-f0-9]{64}$\"\n          },\n          \"tags\": {\n            \"type\": \"array\",\n            \"items\": {\n              \"type\": \"string\"\n            },\n            \"minItems\": 0\n          }\n        },\n        \"required\": [\n          \"filename\",\n          \"file_size_bytes\",\n          \"checksum_sha256\"\n        ]\n      },\n      \"minItems\": 0,\n      \"maxItems\": 20\n    },\n    \"confirmed\": {\n      \"type\": \"boolean\"\n    }\n  },\n  \"required\": [\n    \"log_id\",\n    \"operator_callsign\",\n    \"frequency_khz\",\n    \"mode\",\n    \"qso_datetime\",\n    \"grid_locator\"\n  ]\n}"
+  },
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "log_id": {
+        "type": "string",
+        "pattern": "^LOG-[0-9]{6}$"
+      },
+      "operator_callsign": {
+        "type": "string",
+        "pattern": "^[A-Z0-9/-]{3,10}$"
+      },
+      "frequency_khz": {
+        "type": "number",
+        "minimum": 100,
+        "maximum": 6000000
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "SSB",
+          "CW",
+          "FT8",
+          "RTTY",
+          "AM",
+          "FM",
+          "PSK31"
+        ]
+      },
+      "signal_report_rx": {
+        "type": "string",
+        "pattern": "^[0-9R]{2}$"
+      },
+      "signal_report_tx": {
+        "type": "string",
+        "pattern": "^[0-9R]{2}$"
+      },
+      "qso_datetime": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "grid_locator": {
+        "type": "string",
+        "pattern": "^[A-R]{2}[0-9]{2}([A-X]{2})?$"
+      },
+      "attachments": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "filename": {
+              "type": "string",
+              "minLength": 1
+            },
+            "file_size_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "checksum_sha256": {
+              "type": "string",
+              "pattern": "^[A-Fa-f0-9]{64}$"
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "filename",
+            "file_size_bytes",
+            "checksum_sha256"
+          ]
+        },
+        "minItems": 0,
+        "maxItems": 20
+      },
+      "confirmed": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "log_id",
+      "operator_callsign",
+      "frequency_khz",
+      "mode",
+      "qso_datetime",
+      "grid_locator"
+    ]
+  },
+  "reference": {
+    "log_id": "LOG-042857",
+    "operator_callsign": "VE3/AB1",
+    "frequency_khz": 14062.5,
+    "mode": "FT8",
+    "signal_report_rx": "59",
+    "signal_report_tx": "57",
+    "qso_datetime": "2026-03-10T19:23:00Z",
+    "grid_locator": "FN20AB",
+    "attachments": [
+      {
+        "filename": "recording.wav",
+        "file_size_bytes": 1048576,
+        "checksum_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "tags": [
+          "audio",
+          "log"
+        ]
+      },
+      {
+        "filename": "screenshot.png",
+        "file_size_bytes": 24576,
+        "checksum_sha256": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210",
+        "tags": [
+          "image",
+          "log"
+        ]
+      }
+    ],
+    "confirmed": true
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "4ca95ef5fb3c3d7ea4dbbbc7e5930a35dd361b235e222ce6293e4f724a85ec87",
+  "input_sha256": "4c7e51fb5303e82b32696fbb16cff0ea8e5ceec71605d86464791384fccb0b89",
+  "contrast": "shared_coverage_control",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/log_id/type",
+      "instance_pointer": "/log_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/log_id/pattern",
+      "instance_pointer": "/log_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/operator_callsign/type",
+      "instance_pointer": "/operator_callsign"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/operator_callsign/pattern",
+      "instance_pointer": "/operator_callsign"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/frequency_khz/type",
+      "instance_pointer": "/frequency_khz"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/frequency_khz/minimum",
+      "instance_pointer": "/frequency_khz"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/frequency_khz/maximum",
+      "instance_pointer": "/frequency_khz"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/mode/type",
+      "instance_pointer": "/mode"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/mode/enum",
+      "instance_pointer": "/mode"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/signal_report_rx/type",
+      "instance_pointer": "/signal_report_rx"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/signal_report_rx/pattern",
+      "instance_pointer": "/signal_report_rx"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/signal_report_tx/type",
+      "instance_pointer": "/signal_report_tx"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/signal_report_tx/pattern",
+      "instance_pointer": "/signal_report_tx"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/qso_datetime/type",
+      "instance_pointer": "/qso_datetime"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/grid_locator/type",
+      "instance_pointer": "/grid_locator"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/grid_locator/pattern",
+      "instance_pointer": "/grid_locator"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/attachments/type",
+      "instance_pointer": "/attachments"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/attachments/minItems",
+      "instance_pointer": "/attachments"
+    },
+    {
+      "feature": "maxItems",
+      "schema_pointer": "/properties/attachments/maxItems",
+      "instance_pointer": "/attachments"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/attachments/items/type",
+      "instance_pointer": "/attachments/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/attachments/items/required",
+      "instance_pointer": "/attachments/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/attachments/items/additionalProperties",
+      "instance_pointer": "/attachments/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/attachments/items/properties/filename/type",
+      "instance_pointer": "/attachments/0/filename"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/attachments/items/properties/filename/minLength",
+      "instance_pointer": "/attachments/0/filename"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/attachments/items/properties/file_size_bytes/type",
+      "instance_pointer": "/attachments/0/file_size_bytes"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/attachments/items/properties/file_size_bytes/minimum",
+      "instance_pointer": "/attachments/0/file_size_bytes"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/attachments/items/properties/checksum_sha256/type",
+      "instance_pointer": "/attachments/0/checksum_sha256"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/attachments/items/properties/checksum_sha256/pattern",
+      "instance_pointer": "/attachments/0/checksum_sha256"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/attachments/items/properties/tags/type",
+      "instance_pointer": "/attachments/0/tags"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/attachments/items/properties/tags/minItems",
+      "instance_pointer": "/attachments/0/tags"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/attachments/items/properties/tags/items/type",
+      "instance_pointer": "/attachments/0/tags/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/attachments/items/properties/tags/items/type",
+      "instance_pointer": "/attachments/0/tags/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/attachments/items/type",
+      "instance_pointer": "/attachments/1"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/attachments/items/required",
+      "instance_pointer": "/attachments/1"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/attachments/items/additionalProperties",
+      "instance_pointer": "/attachments/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/attachments/items/properties/filename/type",
+      "instance_pointer": "/attachments/1/filename"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/attachments/items/properties/filename/minLength",
+      "instance_pointer": "/attachments/1/filename"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/attachments/items/properties/file_size_bytes/type",
+      "instance_pointer": "/attachments/1/file_size_bytes"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/attachments/items/properties/file_size_bytes/minimum",
+      "instance_pointer": "/attachments/1/file_size_bytes"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/attachments/items/properties/checksum_sha256/type",
+      "instance_pointer": "/attachments/1/checksum_sha256"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/attachments/items/properties/checksum_sha256/pattern",
+      "instance_pointer": "/attachments/1/checksum_sha256"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/attachments/items/properties/tags/type",
+      "instance_pointer": "/attachments/1/tags"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/attachments/items/properties/tags/minItems",
+      "instance_pointer": "/attachments/1/tags"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/attachments/items/properties/tags/items/type",
+      "instance_pointer": "/attachments/1/tags/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/attachments/items/properties/tags/items/type",
+      "instance_pointer": "/attachments/1/tags/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/confirmed/type",
+      "instance_pointer": "/confirmed"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "enum",
+    "maxItems",
+    "maximum",
+    "minItems",
+    "minLength",
+    "minimum",
+    "pattern",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-058",
+    "schema_sha256": "4ca95ef5fb3c3d7ea4dbbbc7e5930a35dd361b235e222ce6293e4f724a85ec87",
+    "conversion_seconds": 0.0010780000011436641,
+    "status": "accepted",
+    "seconds": 0.004396042000735179,
+    "diagnostics": ""
+  },
+  "enforcement_probe": null,
+  "selection_reason": "Source-reviewed feature-diversity control; maximize new activated feature tags, then source-family diversity, breadth and stable ID.",
+  "semantic_rubric_status": "source_reviewed_specification_executable_adapter_pending"
+}

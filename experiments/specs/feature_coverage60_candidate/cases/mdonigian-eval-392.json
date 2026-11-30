@@ -1,0 +1,834 @@
+{
+  "id": "mdonigian-eval-392",
+  "upstream_id": "eval-392",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Paragraph:\nOn my morning survey of patch FP-G7H2M I walked a short GPS trace: 45.1234,-122.9876 at 2026-03-10T09:15:00Z, then 45.1240,-122.9870 at 2026-03-10T09:17:30Z, finishing at 45.1245,-122.9865 at 2026-03-10T09:20:00Z. The substrate was dominated by FIR logs (code FIR) in moderate decay class 3; recent rainfall was about 12.5 mm over the previous 48 hours. I noted two fruiting clusters: CL-001 had caps about 45 mm across with a brown spore print, a musty, slightly sweet odour and I rated edibility as caution; CL-002 had smaller caps ~12.5 mm, white spore print, faint anise odour and edibility unknown. Soil pH measured 6.5.\n\nTask:\nExtract the information from the paragraph above and produce a JSON object that exactly conforms to the following JSON Schema. Output only the JSON object and nothing else. Do not add extra keys or commentary. Use the values from the paragraph.\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"additionalProperties\": false,\n  \"properties\": {\n    \"forage_patch_id\": {\n      \"type\": \"string\",\n      \"pattern\": \"^FP-[A-Z0-9]{5}$\"\n    },\n    \"gps_trace\": {\n      \"type\": \"array\",\n      \"minItems\": 1,\n      \"items\": {\n        \"type\": \"object\",\n        \"additionalProperties\": false,\n        \"properties\": {\n          \"lat\": {\n            \"type\": \"number\",\n            \"minimum\": -90,\n            \"maximum\": 90\n          },\n          \"lon\": {\n            \"type\": \"number\",\n            \"minimum\": -180,\n            \"maximum\": 180\n          },\n          \"timestamp\": {\n            \"type\": \"string\",\n            \"format\": \"date-time\"\n          }\n        },\n        \"required\": [\n          \"lat\",\n          \"lon\",\n          \"timestamp\"\n        ]\n      },\n      \"uniqueItems\": true\n    },\n    \"substrate_notes\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"properties\": {\n        \"dominant_wood_species_code\": {\n          \"type\": \"string\",\n          \"pattern\": \"^[A-Z]{3,6}$\"\n        },\n        \"decay_class\": {\n          \"type\": \"integer\",\n          \"minimum\": 1,\n          \"maximum\": 5\n        },\n        \"recent_rain_mm\": {\n          \"type\": \"number\",\n          \"minimum\": 0\n        }\n      },\n      \"required\": [\n        \"dominant_wood_species_code\",\n        \"decay_class\"\n      ]\n    },\n    \"fruiting_body_clusters\": {\n      \"type\": \"array\",\n      \"minItems\": 1,\n      \"items\": {\n        \"type\": \"object\",\n        \"additionalProperties\": false,\n        \"properties\": {\n          \"cluster_id\": {\n            \"type\": \"string\",\n            \"pattern\": \"^CL-[0-9]{3}$\"\n          },\n          \"cap_diameter_mm\": {\n            \"type\": \"number\",\n            \"minimum\": 1,\n            \"maximum\": 1000\n          },\n          \"spore_print_color\": {\n            \"type\": \"string\",\n            \"enum\": [\n              \"white\",\n              \"cream\",\n              \"pink\",\n              \"brown\",\n              \"black\",\n              \"olive\"\n            ]\n          },\n          \"odour_descriptor\": {\n            \"type\": \"string\",\n            \"maxLength\": 40\n          },\n          \"edibility_assessment\": {\n            \"type\": \"string\",\n            \"enum\": [\n              \"unknown\",\n              \"edible\",\n              \"inedible\",\n              \"caution\"\n            ]\n          }\n        },\n        \"required\": [\n          \"cluster_id\",\n          \"cap_diameter_mm\",\n          \"spore_print_color\"\n        ]\n      }\n    },\n    \"soil_pH\": {\n      \"type\": \"number\",\n      \"minimum\": 3.0,\n      \"maximum\": 9.0,\n      \"multipleOf\": 0.1\n    }\n  },\n  \"required\": [\n    \"forage_patch_id\",\n    \"gps_trace\",\n    \"substrate_notes\",\n    \"fruiting_body_clusters\"\n  ]\n}\n"
+  },
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "forage_patch_id": {
+        "type": "string",
+        "pattern": "^FP-[A-Z0-9]{5}$"
+      },
+      "gps_trace": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "timestamp": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "lat",
+            "lon",
+            "timestamp"
+          ]
+        },
+        "uniqueItems": true
+      },
+      "substrate_notes": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "dominant_wood_species_code": {
+            "type": "string",
+            "pattern": "^[A-Z]{3,6}$"
+          },
+          "decay_class": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "recent_rain_mm": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "dominant_wood_species_code",
+          "decay_class"
+        ]
+      },
+      "fruiting_body_clusters": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cluster_id": {
+              "type": "string",
+              "pattern": "^CL-[0-9]{3}$"
+            },
+            "cap_diameter_mm": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "spore_print_color": {
+              "type": "string",
+              "enum": [
+                "white",
+                "cream",
+                "pink",
+                "brown",
+                "black",
+                "olive"
+              ]
+            },
+            "odour_descriptor": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "edibility_assessment": {
+              "type": "string",
+              "enum": [
+                "unknown",
+                "edible",
+                "inedible",
+                "caution"
+              ]
+            }
+          },
+          "required": [
+            "cluster_id",
+            "cap_diameter_mm",
+            "spore_print_color"
+          ]
+        }
+      },
+      "soil_pH": {
+        "type": "number",
+        "minimum": 3.0,
+        "maximum": 9.0,
+        "multipleOf": 0.1
+      }
+    },
+    "required": [
+      "forage_patch_id",
+      "gps_trace",
+      "substrate_notes",
+      "fruiting_body_clusters"
+    ]
+  },
+  "reference": {
+    "forage_patch_id": "FP-G7H2M",
+    "gps_trace": [
+      {
+        "lat": 45.1234,
+        "lon": -122.9876,
+        "timestamp": "2026-03-10T09:15:00Z"
+      },
+      {
+        "lat": 45.124,
+        "lon": -122.987,
+        "timestamp": "2026-03-10T09:17:30Z"
+      },
+      {
+        "lat": 45.1245,
+        "lon": -122.9865,
+        "timestamp": "2026-03-10T09:20:00Z"
+      }
+    ],
+    "substrate_notes": {
+      "dominant_wood_species_code": "FIR",
+      "decay_class": 3,
+      "recent_rain_mm": 12.5
+    },
+    "fruiting_body_clusters": [
+      {
+        "cluster_id": "CL-001",
+        "cap_diameter_mm": 45.0,
+        "spore_print_color": "brown",
+        "odour_descriptor": "musty, slightly sweet",
+        "edibility_assessment": "caution"
+      },
+      {
+        "cluster_id": "CL-002",
+        "cap_diameter_mm": 12.5,
+        "spore_print_color": "white",
+        "odour_descriptor": "faint anise odour",
+        "edibility_assessment": "unknown"
+      }
+    ],
+    "soil_pH": 6.5
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "00d627f0511efd8b13b26a6b7e56c75d69e35bcbba4f14dd9c4253d66d0b1841",
+  "input_sha256": "d279f97f3ab956447e0f82b1ce876816edc4f698ec5450aba3f741eb504018c9",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/forage_patch_id/type",
+      "instance_pointer": "/forage_patch_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/forage_patch_id/pattern",
+      "instance_pointer": "/forage_patch_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gps_trace/type",
+      "instance_pointer": "/gps_trace"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/gps_trace/minItems",
+      "instance_pointer": "/gps_trace"
+    },
+    {
+      "feature": "uniqueItems_records",
+      "schema_pointer": "/properties/gps_trace/uniqueItems",
+      "instance_pointer": "/gps_trace"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gps_trace/items/type",
+      "instance_pointer": "/gps_trace/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/gps_trace/items/required",
+      "instance_pointer": "/gps_trace/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/gps_trace/items/additionalProperties",
+      "instance_pointer": "/gps_trace/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gps_trace/items/properties/lat/type",
+      "instance_pointer": "/gps_trace/0/lat"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/gps_trace/items/properties/lat/minimum",
+      "instance_pointer": "/gps_trace/0/lat"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/gps_trace/items/properties/lat/maximum",
+      "instance_pointer": "/gps_trace/0/lat"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gps_trace/items/properties/lon/type",
+      "instance_pointer": "/gps_trace/0/lon"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/gps_trace/items/properties/lon/minimum",
+      "instance_pointer": "/gps_trace/0/lon"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/gps_trace/items/properties/lon/maximum",
+      "instance_pointer": "/gps_trace/0/lon"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gps_trace/items/properties/timestamp/type",
+      "instance_pointer": "/gps_trace/0/timestamp"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gps_trace/items/type",
+      "instance_pointer": "/gps_trace/1"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/gps_trace/items/required",
+      "instance_pointer": "/gps_trace/1"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/gps_trace/items/additionalProperties",
+      "instance_pointer": "/gps_trace/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gps_trace/items/properties/lat/type",
+      "instance_pointer": "/gps_trace/1/lat"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/gps_trace/items/properties/lat/minimum",
+      "instance_pointer": "/gps_trace/1/lat"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/gps_trace/items/properties/lat/maximum",
+      "instance_pointer": "/gps_trace/1/lat"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gps_trace/items/properties/lon/type",
+      "instance_pointer": "/gps_trace/1/lon"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/gps_trace/items/properties/lon/minimum",
+      "instance_pointer": "/gps_trace/1/lon"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/gps_trace/items/properties/lon/maximum",
+      "instance_pointer": "/gps_trace/1/lon"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gps_trace/items/properties/timestamp/type",
+      "instance_pointer": "/gps_trace/1/timestamp"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gps_trace/items/type",
+      "instance_pointer": "/gps_trace/2"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/gps_trace/items/required",
+      "instance_pointer": "/gps_trace/2"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/gps_trace/items/additionalProperties",
+      "instance_pointer": "/gps_trace/2"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gps_trace/items/properties/lat/type",
+      "instance_pointer": "/gps_trace/2/lat"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/gps_trace/items/properties/lat/minimum",
+      "instance_pointer": "/gps_trace/2/lat"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/gps_trace/items/properties/lat/maximum",
+      "instance_pointer": "/gps_trace/2/lat"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gps_trace/items/properties/lon/type",
+      "instance_pointer": "/gps_trace/2/lon"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/gps_trace/items/properties/lon/minimum",
+      "instance_pointer": "/gps_trace/2/lon"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/gps_trace/items/properties/lon/maximum",
+      "instance_pointer": "/gps_trace/2/lon"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/gps_trace/items/properties/timestamp/type",
+      "instance_pointer": "/gps_trace/2/timestamp"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/substrate_notes/type",
+      "instance_pointer": "/substrate_notes"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/substrate_notes/required",
+      "instance_pointer": "/substrate_notes"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/substrate_notes/additionalProperties",
+      "instance_pointer": "/substrate_notes"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/substrate_notes/properties/dominant_wood_species_code/type",
+      "instance_pointer": "/substrate_notes/dominant_wood_species_code"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/substrate_notes/properties/dominant_wood_species_code/pattern",
+      "instance_pointer": "/substrate_notes/dominant_wood_species_code"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/substrate_notes/properties/decay_class/type",
+      "instance_pointer": "/substrate_notes/decay_class"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/substrate_notes/properties/decay_class/minimum",
+      "instance_pointer": "/substrate_notes/decay_class"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/substrate_notes/properties/decay_class/maximum",
+      "instance_pointer": "/substrate_notes/decay_class"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/substrate_notes/properties/recent_rain_mm/type",
+      "instance_pointer": "/substrate_notes/recent_rain_mm"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/substrate_notes/properties/recent_rain_mm/minimum",
+      "instance_pointer": "/substrate_notes/recent_rain_mm"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/fruiting_body_clusters/type",
+      "instance_pointer": "/fruiting_body_clusters"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/fruiting_body_clusters/minItems",
+      "instance_pointer": "/fruiting_body_clusters"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/type",
+      "instance_pointer": "/fruiting_body_clusters/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/required",
+      "instance_pointer": "/fruiting_body_clusters/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/additionalProperties",
+      "instance_pointer": "/fruiting_body_clusters/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/properties/cluster_id/type",
+      "instance_pointer": "/fruiting_body_clusters/0/cluster_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/properties/cluster_id/pattern",
+      "instance_pointer": "/fruiting_body_clusters/0/cluster_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/properties/cap_diameter_mm/type",
+      "instance_pointer": "/fruiting_body_clusters/0/cap_diameter_mm"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/properties/cap_diameter_mm/minimum",
+      "instance_pointer": "/fruiting_body_clusters/0/cap_diameter_mm"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/properties/cap_diameter_mm/maximum",
+      "instance_pointer": "/fruiting_body_clusters/0/cap_diameter_mm"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/properties/spore_print_color/type",
+      "instance_pointer": "/fruiting_body_clusters/0/spore_print_color"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/properties/spore_print_color/enum",
+      "instance_pointer": "/fruiting_body_clusters/0/spore_print_color"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/properties/odour_descriptor/type",
+      "instance_pointer": "/fruiting_body_clusters/0/odour_descriptor"
+    },
+    {
+      "feature": "maxLength",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/properties/odour_descriptor/maxLength",
+      "instance_pointer": "/fruiting_body_clusters/0/odour_descriptor"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/properties/edibility_assessment/type",
+      "instance_pointer": "/fruiting_body_clusters/0/edibility_assessment"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/properties/edibility_assessment/enum",
+      "instance_pointer": "/fruiting_body_clusters/0/edibility_assessment"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/type",
+      "instance_pointer": "/fruiting_body_clusters/1"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/required",
+      "instance_pointer": "/fruiting_body_clusters/1"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/additionalProperties",
+      "instance_pointer": "/fruiting_body_clusters/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/properties/cluster_id/type",
+      "instance_pointer": "/fruiting_body_clusters/1/cluster_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/properties/cluster_id/pattern",
+      "instance_pointer": "/fruiting_body_clusters/1/cluster_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/properties/cap_diameter_mm/type",
+      "instance_pointer": "/fruiting_body_clusters/1/cap_diameter_mm"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/properties/cap_diameter_mm/minimum",
+      "instance_pointer": "/fruiting_body_clusters/1/cap_diameter_mm"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/properties/cap_diameter_mm/maximum",
+      "instance_pointer": "/fruiting_body_clusters/1/cap_diameter_mm"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/properties/spore_print_color/type",
+      "instance_pointer": "/fruiting_body_clusters/1/spore_print_color"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/properties/spore_print_color/enum",
+      "instance_pointer": "/fruiting_body_clusters/1/spore_print_color"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/properties/odour_descriptor/type",
+      "instance_pointer": "/fruiting_body_clusters/1/odour_descriptor"
+    },
+    {
+      "feature": "maxLength",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/properties/odour_descriptor/maxLength",
+      "instance_pointer": "/fruiting_body_clusters/1/odour_descriptor"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/properties/edibility_assessment/type",
+      "instance_pointer": "/fruiting_body_clusters/1/edibility_assessment"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/fruiting_body_clusters/items/properties/edibility_assessment/enum",
+      "instance_pointer": "/fruiting_body_clusters/1/edibility_assessment"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/soil_pH/type",
+      "instance_pointer": "/soil_pH"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/soil_pH/minimum",
+      "instance_pointer": "/soil_pH"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/soil_pH/maximum",
+      "instance_pointer": "/soil_pH"
+    },
+    {
+      "feature": "multipleOf",
+      "schema_pointer": "/properties/soil_pH/multipleOf",
+      "instance_pointer": "/soil_pH"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "enum",
+    "maxLength",
+    "maximum",
+    "minItems",
+    "minimum",
+    "multipleOf",
+    "pattern",
+    "required",
+    "type",
+    "uniqueItems_records"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-392",
+    "schema_sha256": "00d627f0511efd8b13b26a6b7e56c75d69e35bcbba4f14dd9c4253d66d0b1841",
+    "conversion_seconds": 0.0009467500058235601,
+    "status": "accepted",
+    "seconds": 0.006006208001053892,
+    "diagnostics": "[21:50:24] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:1056: Warning: multipleOf is not supported for type:number; ignoring multipleOf\n"
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-392",
+    "schema_sha256": "00d627f0511efd8b13b26a6b7e56c75d69e35bcbba4f14dd9c4253d66d0b1841",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"forage_patch_id\":\"FP-G7H2M\",\"gps_trace\":[{\"lat\":45.1234,\"lon\":-122.9876,\"timestamp\":\"2026-03-10T09:15:00Z\"},{\"lat\":45.124,\"lon\":-122.987,\"timestamp\":\"2026-03-10T09:17:30Z\"},{\"lat\":45.1245,\"lon\":-122.9865,\"timestamp\":\"2026-03-10T09:20:00Z\"}],\"substrate_notes\":{\"dominant_wood_species_code\":\"FIR\",\"decay_class\":3,\"recent_rain_mm\":12.5},\"fruiting_body_clusters\":[{\"cluster_id\":\"CL-001\",\"cap_diameter_mm\":45.0,\"spore_print_color\":\"brown\",\"odour_descriptor\":\"musty, slightly sweet\",\"edibility_assessment\":\"caution\"},{\"cluster_id\":\"CL-002\",\"cap_diameter_mm\":12.5,\"spore_print_color\":\"white\",\"odour_descriptor\":\"faint anise odour\",\"edibility_assessment\":\"unknown\"}],\"soil_pH\":6.5}",
+      "sha256": "d58ac592b589f0ceb2af72fad68f405485e4f89b6c7c226ac21e774a8657f788"
+    },
+    "tested_mutations": 4,
+    "admitted_invalid": [
+      {
+        "feature": "uniqueItems_records",
+        "mutation": "duplicate_item",
+        "schema_pointer": "/properties/gps_trace/uniqueItems",
+        "instance_pointer": "/gps_trace",
+        "instance": {
+          "forage_patch_id": "FP-G7H2M",
+          "gps_trace": [
+            {
+              "lat": 45.1234,
+              "lon": -122.9876,
+              "timestamp": "2026-03-10T09:15:00Z"
+            },
+            {
+              "lat": 45.1234,
+              "lon": -122.9876,
+              "timestamp": "2026-03-10T09:15:00Z"
+            },
+            {
+              "lat": 45.1245,
+              "lon": -122.9865,
+              "timestamp": "2026-03-10T09:20:00Z"
+            }
+          ],
+          "substrate_notes": {
+            "dominant_wood_species_code": "FIR",
+            "decay_class": 3,
+            "recent_rain_mm": 12.5
+          },
+          "fruiting_body_clusters": [
+            {
+              "cluster_id": "CL-001",
+              "cap_diameter_mm": 45.0,
+              "spore_print_color": "brown",
+              "odour_descriptor": "musty, slightly sweet",
+              "edibility_assessment": "caution"
+            },
+            {
+              "cluster_id": "CL-002",
+              "cap_diameter_mm": 12.5,
+              "spore_print_color": "white",
+              "odour_descriptor": "faint anise odour",
+              "edibility_assessment": "unknown"
+            }
+          ],
+          "soil_pH": 6.5
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "uniqueItems",
+            "path": [
+              "gps_trace"
+            ],
+            "schema_path": [
+              "properties",
+              "gps_trace",
+              "uniqueItems"
+            ],
+            "message": "[{'lat': 45.1234, 'lon': -122.9876, 'timestamp': '2026-03-10T09:15:00Z'}, {'lat': 45.1234, 'lon': -122.9876, 'timestamp': '2026-03-10T09:15:00Z'}, {'lat': 45.1245, 'lon': -122.9865, 'timestamp': '2026-03-10T09:20:00Z'}] has non-unique elements"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"forage_patch_id\":\"FP-G7H2M\",\"gps_trace\":[{\"lat\":45.1234,\"lon\":-122.9876,\"timestamp\":\"2026-03-10T09:15:00Z\"},{\"lat\":45.1234,\"lon\":-122.9876,\"timestamp\":\"2026-03-10T09:15:00Z\"},{\"lat\":45.1245,\"lon\":-122.9865,\"timestamp\":\"2026-03-10T09:20:00Z\"}],\"substrate_notes\":{\"dominant_wood_species_code\":\"FIR\",\"decay_class\":3,\"recent_rain_mm\":12.5},\"fruiting_body_clusters\":[{\"cluster_id\":\"CL-001\",\"cap_diameter_mm\":45.0,\"spore_print_color\":\"brown\",\"odour_descriptor\":\"musty, slightly sweet\",\"edibility_assessment\":\"caution\"},{\"cluster_id\":\"CL-002\",\"cap_diameter_mm\":12.5,\"spore_print_color\":\"white\",\"odour_descriptor\":\"faint anise odour\",\"edibility_assessment\":\"unknown\"}],\"soil_pH\":6.5}",
+          "sha256": "99a16fff274cbf8ff9b5c0b5108ec93c8043a97e3e101a7de7561d341caa2d68"
+        }
+      },
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/soil_pH/multipleOf",
+        "instance_pointer": "/soil_pH",
+        "instance": {
+          "forage_patch_id": "FP-G7H2M",
+          "gps_trace": [
+            {
+              "lat": 45.1234,
+              "lon": -122.9876,
+              "timestamp": "2026-03-10T09:15:00Z"
+            },
+            {
+              "lat": 45.124,
+              "lon": -122.987,
+              "timestamp": "2026-03-10T09:17:30Z"
+            },
+            {
+              "lat": 45.1245,
+              "lon": -122.9865,
+              "timestamp": "2026-03-10T09:20:00Z"
+            }
+          ],
+          "substrate_notes": {
+            "dominant_wood_species_code": "FIR",
+            "decay_class": 3,
+            "recent_rain_mm": 12.5
+          },
+          "fruiting_body_clusters": [
+            {
+              "cluster_id": "CL-001",
+              "cap_diameter_mm": 45.0,
+              "spore_print_color": "brown",
+              "odour_descriptor": "musty, slightly sweet",
+              "edibility_assessment": "caution"
+            },
+            {
+              "cluster_id": "CL-002",
+              "cap_diameter_mm": 12.5,
+              "spore_print_color": "white",
+              "odour_descriptor": "faint anise odour",
+              "edibility_assessment": "unknown"
+            }
+          ],
+          "soil_pH": 6.55
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "soil_pH"
+            ],
+            "schema_path": [
+              "properties",
+              "soil_pH",
+              "multipleOf"
+            ],
+            "message": "6.55 is not an exact multiple of 0.1"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"forage_patch_id\":\"FP-G7H2M\",\"gps_trace\":[{\"lat\":45.1234,\"lon\":-122.9876,\"timestamp\":\"2026-03-10T09:15:00Z\"},{\"lat\":45.124,\"lon\":-122.987,\"timestamp\":\"2026-03-10T09:17:30Z\"},{\"lat\":45.1245,\"lon\":-122.9865,\"timestamp\":\"2026-03-10T09:20:00Z\"}],\"substrate_notes\":{\"dominant_wood_species_code\":\"FIR\",\"decay_class\":3,\"recent_rain_mm\":12.5},\"fruiting_body_clusters\":[{\"cluster_id\":\"CL-001\",\"cap_diameter_mm\":45.0,\"spore_print_color\":\"brown\",\"odour_descriptor\":\"musty, slightly sweet\",\"edibility_assessment\":\"caution\"},{\"cluster_id\":\"CL-002\",\"cap_diameter_mm\":12.5,\"spore_print_color\":\"white\",\"odour_descriptor\":\"faint anise odour\",\"edibility_assessment\":\"unknown\"}],\"soil_pH\":6.55}",
+          "sha256": "7a3aafb209f67f5a086a09f787edb0cbd550800fe94c79fdbfce6314024fbe26"
+        }
+      },
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/soil_pH/multipleOf",
+        "instance_pointer": "/soil_pH",
+        "instance": {
+          "forage_patch_id": "FP-G7H2M",
+          "gps_trace": [
+            {
+              "lat": 45.1234,
+              "lon": -122.9876,
+              "timestamp": "2026-03-10T09:15:00Z"
+            },
+            {
+              "lat": 45.124,
+              "lon": -122.987,
+              "timestamp": "2026-03-10T09:17:30Z"
+            },
+            {
+              "lat": 45.1245,
+              "lon": -122.9865,
+              "timestamp": "2026-03-10T09:20:00Z"
+            }
+          ],
+          "substrate_notes": {
+            "dominant_wood_species_code": "FIR",
+            "decay_class": 3,
+            "recent_rain_mm": 12.5
+          },
+          "fruiting_body_clusters": [
+            {
+              "cluster_id": "CL-001",
+              "cap_diameter_mm": 45.0,
+              "spore_print_color": "brown",
+              "odour_descriptor": "musty, slightly sweet",
+              "edibility_assessment": "caution"
+            },
+            {
+              "cluster_id": "CL-002",
+              "cap_diameter_mm": 12.5,
+              "spore_print_color": "white",
+              "odour_descriptor": "faint anise odour",
+              "edibility_assessment": "unknown"
+            }
+          ],
+          "soil_pH": 6.45
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "soil_pH"
+            ],
+            "schema_path": [
+              "properties",
+              "soil_pH",
+              "multipleOf"
+            ],
+            "message": "6.45 is not an exact multiple of 0.1"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"forage_patch_id\":\"FP-G7H2M\",\"gps_trace\":[{\"lat\":45.1234,\"lon\":-122.9876,\"timestamp\":\"2026-03-10T09:15:00Z\"},{\"lat\":45.124,\"lon\":-122.987,\"timestamp\":\"2026-03-10T09:17:30Z\"},{\"lat\":45.1245,\"lon\":-122.9865,\"timestamp\":\"2026-03-10T09:20:00Z\"}],\"substrate_notes\":{\"dominant_wood_species_code\":\"FIR\",\"decay_class\":3,\"recent_rain_mm\":12.5},\"fruiting_body_clusters\":[{\"cluster_id\":\"CL-001\",\"cap_diameter_mm\":45.0,\"spore_print_color\":\"brown\",\"odour_descriptor\":\"musty, slightly sweet\",\"edibility_assessment\":\"caution\"},{\"cluster_id\":\"CL-002\",\"cap_diameter_mm\":12.5,\"spore_print_color\":\"white\",\"odour_descriptor\":\"faint anise odour\",\"edibility_assessment\":\"unknown\"}],\"soil_pH\":6.45}",
+          "sha256": "ed3931267a595a28bd8368e09136f28156d1e94910959fbc0697dc730b6a2819"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "source_reviewed_specification_executable_adapter_pending"
+}

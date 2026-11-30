@@ -1,0 +1,359 @@
+{
+  "id": "mdonigian-eval-283",
+  "upstream_id": "eval-283",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Extract the following structured data from the text below and return a single JSON object that exactly conforms to the provided JSON Schema. Output only the JSON object (no explanations, no extra fields, and numeric values must be numbers, not strings).\n\nText to extract from:\n\nFly ID FLY-AB12C3 is a compact competition nymph tied on a size 12 hook. The finished body measures 14.5 mm from head to tail and the pattern is tied using a 1.2 denier thread for subtle tapering. For weight and flash I selected a tungsten bead 3.2 mm in diameter placed at the head; no additional internal weighting wire was used. This nymph family pattern is balanced for precise drift in currents and is built for durability in repeated casts. Use the provided identification and measurements when recording the pattern in the contest log.\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"additionalProperties\": false,\n  \"properties\": {\n    \"fly_id\": {\n      \"type\": \"string\",\n      \"pattern\": \"^FLY-[A-Z0-9]{5,8}$\"\n    },\n    \"hook_size\": {\n      \"type\": \"integer\",\n      \"minimum\": 6,\n      \"maximum\": 32\n    },\n    \"thread_denier\": {\n      \"type\": \"number\",\n      \"minimum\": 0.5\n    },\n    \"pattern_family\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"dry_fly\",\n        \"nymph\",\n        \"streamer\",\n        \"wet_fly\",\n        \"tube\"\n      ]\n    },\n    \"body_length_mm\": {\n      \"type\": \"number\",\n      \"minimum\": 1\n    },\n    \"bead_material\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"glass\",\n        \"metal\",\n        \"plastic\",\n        \"tungsten\"\n      ]\n    },\n    \"bead_diameter_mm\": {\n      \"type\": \"number\",\n      \"minimum\": 0.5\n    },\n    \"weighting_wire_g\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    }\n  },\n  \"required\": [\n    \"fly_id\",\n    \"hook_size\",\n    \"pattern_family\",\n    \"body_length_mm\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"pattern_family\": {\n        \"const\": \"streamer\"\n      }\n    }\n  },\n  \"then\": {\n    \"required\": [\n      \"weighting_wire_g\"\n    ],\n    \"properties\": {\n      \"weighting_wire_g\": {\n        \"$ref\": \"#/properties/weighting_wire_g\"\n      }\n    }\n  },\n  \"else\": {\n    \"if\": {\n      \"properties\": {\n        \"pattern_family\": {\n          \"const\": \"nymph\"\n        }\n      }\n    },\n    \"then\": {\n      \"required\": [\n        \"bead_material\",\n        \"bead_diameter_mm\"\n      ],\n      \"properties\": {\n        \"bead_material\": {\n          \"$ref\": \"#/properties/bead_material\"\n        },\n        \"bead_diameter_mm\": {\n          \"$ref\": \"#/properties/bead_diameter_mm\"\n        }\n      }\n    }\n  }\n}\n\nRequirements:\n- Produce a single JSON object that validates against the schema above.\n- Include only the keys defined in the schema. Do not add any other fields.\n- Respect types and constraints (string patterns, enums, numeric ranges, required conditional fields).\n- Return the JSON object and nothing else.\n"
+  },
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "fly_id": {
+        "type": "string",
+        "pattern": "^FLY-[A-Z0-9]{5,8}$"
+      },
+      "hook_size": {
+        "type": "integer",
+        "minimum": 6,
+        "maximum": 32
+      },
+      "thread_denier": {
+        "type": "number",
+        "minimum": 0.5
+      },
+      "pattern_family": {
+        "type": "string",
+        "enum": [
+          "dry_fly",
+          "nymph",
+          "streamer",
+          "wet_fly",
+          "tube"
+        ]
+      },
+      "body_length_mm": {
+        "type": "number",
+        "minimum": 1
+      },
+      "bead_material": {
+        "type": "string",
+        "enum": [
+          "glass",
+          "metal",
+          "plastic",
+          "tungsten"
+        ]
+      },
+      "bead_diameter_mm": {
+        "type": "number",
+        "minimum": 0.5
+      },
+      "weighting_wire_g": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "fly_id",
+      "hook_size",
+      "pattern_family",
+      "body_length_mm"
+    ],
+    "if": {
+      "properties": {
+        "pattern_family": {
+          "const": "streamer"
+        }
+      }
+    },
+    "then": {
+      "required": [
+        "weighting_wire_g"
+      ],
+      "properties": {
+        "weighting_wire_g": {
+          "$ref": "#/properties/weighting_wire_g"
+        }
+      }
+    },
+    "else": {
+      "if": {
+        "properties": {
+          "pattern_family": {
+            "const": "nymph"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "bead_material",
+          "bead_diameter_mm"
+        ],
+        "properties": {
+          "bead_material": {
+            "$ref": "#/properties/bead_material"
+          },
+          "bead_diameter_mm": {
+            "$ref": "#/properties/bead_diameter_mm"
+          }
+        }
+      }
+    }
+  },
+  "reference": {
+    "fly_id": "FLY-AB12C3",
+    "hook_size": 12,
+    "thread_denier": 1.2,
+    "pattern_family": "nymph",
+    "body_length_mm": 14.5,
+    "bead_material": "tungsten",
+    "bead_diameter_mm": 3.2
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "be712a0d5346b696567e851c091e2c79c5925d4751722f7637e1aff84e3358f3",
+  "input_sha256": "23e32861d28d728b48ed7ef1b48d13cf5509d6248995455c07aaace4dd0f47d3",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/fly_id/type",
+      "instance_pointer": "/fly_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/fly_id/pattern",
+      "instance_pointer": "/fly_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/hook_size/type",
+      "instance_pointer": "/hook_size"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/hook_size/minimum",
+      "instance_pointer": "/hook_size"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/hook_size/maximum",
+      "instance_pointer": "/hook_size"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/thread_denier/type",
+      "instance_pointer": "/thread_denier"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/thread_denier/minimum",
+      "instance_pointer": "/thread_denier"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/pattern_family/type",
+      "instance_pointer": "/pattern_family"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/pattern_family/enum",
+      "instance_pointer": "/pattern_family"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/body_length_mm/type",
+      "instance_pointer": "/body_length_mm"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/body_length_mm/minimum",
+      "instance_pointer": "/body_length_mm"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/bead_material/type",
+      "instance_pointer": "/bead_material"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/bead_material/enum",
+      "instance_pointer": "/bead_material"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/bead_diameter_mm/type",
+      "instance_pointer": "/bead_diameter_mm"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/bead_diameter_mm/minimum",
+      "instance_pointer": "/bead_diameter_mm"
+    },
+    {
+      "feature": "conditional_else",
+      "schema_pointer": "/if",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "conditional_then",
+      "schema_pointer": "/else/if",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/else/then/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/else/then/properties/bead_material/$ref",
+      "instance_pointer": "/bead_material"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/bead_material/type",
+      "instance_pointer": "/bead_material"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/bead_material/enum",
+      "instance_pointer": "/bead_material"
+    },
+    {
+      "feature": "static_local_ref",
+      "schema_pointer": "/else/then/properties/bead_diameter_mm/$ref",
+      "instance_pointer": "/bead_diameter_mm"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/bead_diameter_mm/type",
+      "instance_pointer": "/bead_diameter_mm"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/bead_diameter_mm/minimum",
+      "instance_pointer": "/bead_diameter_mm"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "conditional_else",
+    "conditional_then",
+    "enum",
+    "maximum",
+    "minimum",
+    "pattern",
+    "required",
+    "static_local_ref",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-283",
+    "schema_sha256": "be712a0d5346b696567e851c091e2c79c5925d4751722f7637e1aff84e3358f3",
+    "conversion_seconds": 0.0005444579874165356,
+    "status": "accepted",
+    "seconds": 0.0021238749905023724,
+    "diagnostics": ""
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-283",
+    "schema_sha256": "be712a0d5346b696567e851c091e2c79c5925d4751722f7637e1aff84e3358f3",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"fly_id\":\"FLY-AB12C3\",\"hook_size\":12,\"thread_denier\":1.2,\"pattern_family\":\"nymph\",\"body_length_mm\":14.5,\"bead_material\":\"tungsten\",\"bead_diameter_mm\":3.2}",
+      "sha256": "1e94c7d6300c3e4ccb758ac57a289e3089614a5e5d26e1b898250433e9822ffb"
+    },
+    "tested_mutations": 2,
+    "admitted_invalid": [
+      {
+        "feature": "conditional_then",
+        "mutation": "remove_conditionally_required_bead_material",
+        "schema_pointer": "/else/if",
+        "instance_pointer": "",
+        "instance": {
+          "fly_id": "FLY-AB12C3",
+          "hook_size": 12,
+          "thread_denier": 1.2,
+          "pattern_family": "nymph",
+          "body_length_mm": 14.5,
+          "bead_diameter_mm": 3.2
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "required",
+            "path": [],
+            "schema_path": [
+              "else",
+              "then",
+              "required"
+            ],
+            "message": "'bead_material' is a required property"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"fly_id\":\"FLY-AB12C3\",\"hook_size\":12,\"thread_denier\":1.2,\"pattern_family\":\"nymph\",\"body_length_mm\":14.5,\"bead_diameter_mm\":3.2}",
+          "sha256": "907bb503bb73e812da716b9f69cd9352ed248c7c2bb35ca4fa6edbd15899e9d3"
+        }
+      },
+      {
+        "feature": "conditional_then",
+        "mutation": "remove_conditionally_required_bead_diameter_mm",
+        "schema_pointer": "/else/if",
+        "instance_pointer": "",
+        "instance": {
+          "fly_id": "FLY-AB12C3",
+          "hook_size": 12,
+          "thread_denier": 1.2,
+          "pattern_family": "nymph",
+          "body_length_mm": 14.5,
+          "bead_material": "tungsten"
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "required",
+            "path": [],
+            "schema_path": [
+              "else",
+              "then",
+              "required"
+            ],
+            "message": "'bead_diameter_mm' is a required property"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"fly_id\":\"FLY-AB12C3\",\"hook_size\":12,\"thread_denier\":1.2,\"pattern_family\":\"nymph\",\"body_length_mm\":14.5,\"bead_material\":\"tungsten\"}",
+          "sha256": "a3289141d5eda53f9cf2d0d5bb38831ab971414faf01acaf58c46e115d1bec32"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "existing_original60_rubric_reusable_after_identity_check"
+}

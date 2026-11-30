@@ -1,0 +1,772 @@
+{
+  "id": "benchson_train-sp_353_Normalized",
+  "upstream_id": "sp_353_Normalized",
+  "suite": "benchson_train",
+  "input": {
+    "kind": "create_by_description",
+    "prompt_or_description": "The *user_profile_enrichment* module (vendor : com.example.enrichments) is active and enabled. It is configured to use a PostgreSQL data source located at **db.example.com** on port **5432** with SSL mode turned on. The connection credentials are the username **enrich_user**, password **s3cr3t**, and it targets the database **enrich_db**.\n\nCaching is set up with a maximum of **1000** entries and a time‑to‑live of **3600** seconds. The enrichment expects two inputs: the first placeholder (**1**) extracts JSON from the field **unstruct_event**, matching the schema criterion **iglu:com.acme/event/jsonschema/1-0-0** and reading the JSON path **$.eventData**; the second placeholder (**2**) pulls the **userId** from a POJO field. The SQL query to be run is:\n\n```sql\nSELECT id, name FROM users WHERE id = {{placeholder_2}}\n```\n\nThe output must return at least one row (expectedRows = AT_LEAST_ONE). Each resulting row is mapped to JSON according to the schema **iglu:com.acme/user_enriched/jsonschema/1-0-0**, describing **ALL_ROWS**, with property names converted to **CAMEL_CASE**."
+  },
+  "schema": {
+    "additionalProperties": false,
+    "description": "Schema for SQL Query enrichment configuration",
+    "properties": {
+      "enabled": {
+        "type": "boolean"
+      },
+      "name": {
+        "type": "string"
+      },
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "cache": {
+            "additionalProperties": false,
+            "properties": {
+              "size": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "ttl": {
+                "maximum": 86400,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "size",
+              "ttl"
+            ],
+            "type": "object"
+          },
+          "database": {
+            "additionalProperties": true,
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "postgresql": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "database": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "host": {
+                        "type": "string"
+                      },
+                      "password": {
+                        "type": "string"
+                      },
+                      "port": {
+                        "maximum": 65535,
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "sslMode": {
+                        "type": "boolean"
+                      },
+                      "username": {
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "host",
+                      "port",
+                      "sslMode",
+                      "username",
+                      "password",
+                      "database"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "postgresql"
+                ],
+                "type": "object"
+              },
+              {
+                "properties": {
+                  "mysql": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "database": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "host": {
+                        "type": "string"
+                      },
+                      "password": {
+                        "type": "string"
+                      },
+                      "port": {
+                        "maximum": 65535,
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "sslMode": {
+                        "type": "boolean"
+                      },
+                      "username": {
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "host",
+                      "port",
+                      "sslMode",
+                      "username",
+                      "password",
+                      "database"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "mysql"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "inputs": {
+            "items": {
+              "additionalProperties": false,
+              "maxProperties": 2,
+              "minProperties": 2,
+              "properties": {
+                "json": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "field": {
+                      "enum": [
+                        "unstruct_event",
+                        "contexts",
+                        "derived_contexts"
+                      ],
+                      "type": "string"
+                    },
+                    "jsonPath": {
+                      "type": "string"
+                    },
+                    "schemaCriterion": {
+                      "pattern": "^iglu:([a-zA-Z0-9-_.]+)/([a-zA-Z0-9-_]+)/([a-zA-Z0-9-_]+)/([1-9][0-9]*|\\*)-((?:0|[1-9][0-9]*)|\\*)-((?:0|[1-9][0-9]*)|\\*)$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "field",
+                    "schemaCriterion",
+                    "jsonPath"
+                  ],
+                  "type": "object"
+                },
+                "placeholder": {
+                  "maximum": 64,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "pojo": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "field": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "field"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "placeholder"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "output": {
+            "additionalProperties": false,
+            "properties": {
+              "expectedRows": {
+                "enum": [
+                  "AT_LEAST_ONE",
+                  "AT_LEAST_ZERO",
+                  "AT_MOST_ONE",
+                  "EXACTLY_ONE"
+                ],
+                "type": "string"
+              },
+              "json": {
+                "additionalProperties": false,
+                "properties": {
+                  "describes": {
+                    "enum": [
+                      "ALL_ROWS",
+                      "EVERY_ROW"
+                    ],
+                    "type": "string"
+                  },
+                  "propertyNames": {
+                    "enum": [
+                      "AS_IS",
+                      "CAMEL_CASE",
+                      "PASCAL_CASE",
+                      "SNAKE_CASE",
+                      "LOWER_CASE",
+                      "UPPER_CASE"
+                    ],
+                    "type": "string"
+                  },
+                  "schema": {
+                    "pattern": "^iglu:([a-zA-Z0-9-_.]+)/([a-zA-Z0-9-_]+)/([a-zA-Z0-9-_]+)/([1-9][0-9]*(?:-(?:0|[1-9][0-9]*)){2})$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "schema",
+                  "propertyNames",
+                  "describes"
+                ],
+                "type": "object"
+              }
+            },
+            "type": "object"
+          },
+          "query": {
+            "additionalProperties": false,
+            "properties": {
+              "sql": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sql"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "inputs",
+          "database",
+          "query",
+          "output",
+          "cache"
+        ],
+        "type": "object"
+      },
+      "vendor": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "name",
+      "vendor",
+      "enabled",
+      "parameters"
+    ],
+    "self": {
+      "format": "jsonschema",
+      "name": "sql_query_enrichment_config",
+      "vendor": "com.snowplowanalytics.snowplow.enrichments",
+      "version": "1-0-0"
+    },
+    "type": "object"
+  },
+  "reference": {
+    "enabled": true,
+    "name": "user_profile_enrichment",
+    "vendor": "com.example.enrichments",
+    "parameters": {
+      "cache": {
+        "size": 1000,
+        "ttl": 3600
+      },
+      "database": {
+        "postgresql": {
+          "host": "db.example.com",
+          "port": 5432,
+          "sslMode": true,
+          "username": "enrich_user",
+          "password": "s3cr3t",
+          "database": "enrich_db"
+        }
+      },
+      "inputs": [
+        {
+          "placeholder": 1,
+          "json": {
+            "field": "unstruct_event",
+            "schemaCriterion": "iglu:com.acme/event/jsonschema/1-0-0",
+            "jsonPath": "$.eventData"
+          }
+        },
+        {
+          "placeholder": 2,
+          "pojo": {
+            "field": "userId"
+          }
+        }
+      ],
+      "output": {
+        "expectedRows": "AT_LEAST_ONE",
+        "json": {
+          "describes": "ALL_ROWS",
+          "propertyNames": "CAMEL_CASE",
+          "schema": "iglu:com.acme/user_enriched/jsonschema/1-0-0"
+        }
+      },
+      "query": {
+        "sql": "SELECT id, name FROM users WHERE id = {{placeholder_2}}"
+      }
+    }
+  },
+  "provenance": {
+    "dataset": "aviv1ron1/Benchson",
+    "revision": "7962b0947f7d96eb3a0e6b9b928d939c7f3061a6",
+    "file": "create/train.jsonl",
+    "url": "https://huggingface.co/datasets/aviv1ron1/Benchson/resolve/7962b0947f7d96eb3a0e6b9b928d939c7f3061a6/create/train.jsonl",
+    "file_sha256": "cc917a98100d5b999ab78af53120707d080726778dd316ac2d24a2cad60e8759",
+    "license": "MIT"
+  },
+  "schema_sha256": "a6a11b9b3c6edf60a9682217d2ecb5f0e8a3edadb2bbf17faf5e7b97b6f738b5",
+  "input_sha256": "86b468852caaad51d73c2b1cfc63776c2f00d097b1608f9d5e06f0b99c52f5eb",
+  "contrast": "shared_coverage_control",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/enabled/type",
+      "instance_pointer": "/enabled"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/name/type",
+      "instance_pointer": "/name"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/vendor/type",
+      "instance_pointer": "/vendor"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/type",
+      "instance_pointer": "/parameters"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/parameters/required",
+      "instance_pointer": "/parameters"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/parameters/additionalProperties",
+      "instance_pointer": "/parameters"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/cache/type",
+      "instance_pointer": "/parameters/cache"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/parameters/properties/cache/required",
+      "instance_pointer": "/parameters/cache"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/parameters/properties/cache/additionalProperties",
+      "instance_pointer": "/parameters/cache"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/cache/properties/size/type",
+      "instance_pointer": "/parameters/cache/size"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/parameters/properties/cache/properties/size/minimum",
+      "instance_pointer": "/parameters/cache/size"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/cache/properties/ttl/type",
+      "instance_pointer": "/parameters/cache/ttl"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/parameters/properties/cache/properties/ttl/minimum",
+      "instance_pointer": "/parameters/cache/ttl"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/parameters/properties/cache/properties/ttl/maximum",
+      "instance_pointer": "/parameters/cache/ttl"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/properties/parameters/properties/database/oneOf",
+      "instance_pointer": "/parameters/database"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/database/oneOf/0/type",
+      "instance_pointer": "/parameters/database"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/parameters/properties/database/oneOf/0/required",
+      "instance_pointer": "/parameters/database"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/parameters/properties/database/oneOf/0/additionalProperties",
+      "instance_pointer": "/parameters/database"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/database/oneOf/0/properties/postgresql/type",
+      "instance_pointer": "/parameters/database/postgresql"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/parameters/properties/database/oneOf/0/properties/postgresql/required",
+      "instance_pointer": "/parameters/database/postgresql"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/parameters/properties/database/oneOf/0/properties/postgresql/additionalProperties",
+      "instance_pointer": "/parameters/database/postgresql"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/database/oneOf/0/properties/postgresql/properties/host/type",
+      "instance_pointer": "/parameters/database/postgresql/host"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/database/oneOf/0/properties/postgresql/properties/port/type",
+      "instance_pointer": "/parameters/database/postgresql/port"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/parameters/properties/database/oneOf/0/properties/postgresql/properties/port/minimum",
+      "instance_pointer": "/parameters/database/postgresql/port"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/parameters/properties/database/oneOf/0/properties/postgresql/properties/port/maximum",
+      "instance_pointer": "/parameters/database/postgresql/port"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/database/oneOf/0/properties/postgresql/properties/sslMode/type",
+      "instance_pointer": "/parameters/database/postgresql/sslMode"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/database/oneOf/0/properties/postgresql/properties/username/type",
+      "instance_pointer": "/parameters/database/postgresql/username"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/parameters/properties/database/oneOf/0/properties/postgresql/properties/username/minLength",
+      "instance_pointer": "/parameters/database/postgresql/username"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/database/oneOf/0/properties/postgresql/properties/password/type",
+      "instance_pointer": "/parameters/database/postgresql/password"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/database/oneOf/0/properties/postgresql/properties/database/type",
+      "instance_pointer": "/parameters/database/postgresql/database"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/parameters/properties/database/oneOf/0/properties/postgresql/properties/database/minLength",
+      "instance_pointer": "/parameters/database/postgresql/database"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/inputs/type",
+      "instance_pointer": "/parameters/inputs"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/type",
+      "instance_pointer": "/parameters/inputs/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/required",
+      "instance_pointer": "/parameters/inputs/0"
+    },
+    {
+      "feature": "minProperties",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/minProperties",
+      "instance_pointer": "/parameters/inputs/0"
+    },
+    {
+      "feature": "maxProperties",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/maxProperties",
+      "instance_pointer": "/parameters/inputs/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/additionalProperties",
+      "instance_pointer": "/parameters/inputs/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/properties/placeholder/type",
+      "instance_pointer": "/parameters/inputs/0/placeholder"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/properties/placeholder/minimum",
+      "instance_pointer": "/parameters/inputs/0/placeholder"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/properties/placeholder/maximum",
+      "instance_pointer": "/parameters/inputs/0/placeholder"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/properties/json/type",
+      "instance_pointer": "/parameters/inputs/0/json"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/properties/json/required",
+      "instance_pointer": "/parameters/inputs/0/json"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/properties/json/additionalProperties",
+      "instance_pointer": "/parameters/inputs/0/json"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/properties/json/properties/field/type",
+      "instance_pointer": "/parameters/inputs/0/json/field"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/properties/json/properties/field/enum",
+      "instance_pointer": "/parameters/inputs/0/json/field"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/properties/json/properties/schemaCriterion/type",
+      "instance_pointer": "/parameters/inputs/0/json/schemaCriterion"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/properties/json/properties/schemaCriterion/pattern",
+      "instance_pointer": "/parameters/inputs/0/json/schemaCriterion"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/properties/json/properties/jsonPath/type",
+      "instance_pointer": "/parameters/inputs/0/json/jsonPath"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/type",
+      "instance_pointer": "/parameters/inputs/1"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/required",
+      "instance_pointer": "/parameters/inputs/1"
+    },
+    {
+      "feature": "minProperties",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/minProperties",
+      "instance_pointer": "/parameters/inputs/1"
+    },
+    {
+      "feature": "maxProperties",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/maxProperties",
+      "instance_pointer": "/parameters/inputs/1"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/additionalProperties",
+      "instance_pointer": "/parameters/inputs/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/properties/placeholder/type",
+      "instance_pointer": "/parameters/inputs/1/placeholder"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/properties/placeholder/minimum",
+      "instance_pointer": "/parameters/inputs/1/placeholder"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/properties/placeholder/maximum",
+      "instance_pointer": "/parameters/inputs/1/placeholder"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/properties/pojo/type",
+      "instance_pointer": "/parameters/inputs/1/pojo"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/properties/pojo/required",
+      "instance_pointer": "/parameters/inputs/1/pojo"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/properties/pojo/additionalProperties",
+      "instance_pointer": "/parameters/inputs/1/pojo"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/inputs/items/properties/pojo/properties/field/type",
+      "instance_pointer": "/parameters/inputs/1/pojo/field"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/output/type",
+      "instance_pointer": "/parameters/output"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/parameters/properties/output/additionalProperties",
+      "instance_pointer": "/parameters/output"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/output/properties/expectedRows/type",
+      "instance_pointer": "/parameters/output/expectedRows"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/parameters/properties/output/properties/expectedRows/enum",
+      "instance_pointer": "/parameters/output/expectedRows"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/output/properties/json/type",
+      "instance_pointer": "/parameters/output/json"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/parameters/properties/output/properties/json/required",
+      "instance_pointer": "/parameters/output/json"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/parameters/properties/output/properties/json/additionalProperties",
+      "instance_pointer": "/parameters/output/json"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/output/properties/json/properties/describes/type",
+      "instance_pointer": "/parameters/output/json/describes"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/parameters/properties/output/properties/json/properties/describes/enum",
+      "instance_pointer": "/parameters/output/json/describes"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/output/properties/json/properties/propertyNames/type",
+      "instance_pointer": "/parameters/output/json/propertyNames"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/parameters/properties/output/properties/json/properties/propertyNames/enum",
+      "instance_pointer": "/parameters/output/json/propertyNames"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/output/properties/json/properties/schema/type",
+      "instance_pointer": "/parameters/output/json/schema"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/parameters/properties/output/properties/json/properties/schema/pattern",
+      "instance_pointer": "/parameters/output/json/schema"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/query/type",
+      "instance_pointer": "/parameters/query"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/parameters/properties/query/required",
+      "instance_pointer": "/parameters/query"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/parameters/properties/query/additionalProperties",
+      "instance_pointer": "/parameters/query"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/parameters/properties/query/properties/sql/type",
+      "instance_pointer": "/parameters/query/sql"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "enum",
+    "maxProperties",
+    "maximum",
+    "minLength",
+    "minProperties",
+    "minimum",
+    "oneOf",
+    "pattern",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "benchson_train-sp_353_Normalized",
+    "schema_sha256": "a6a11b9b3c6edf60a9682217d2ecb5f0e8a3edadb2bbf17faf5e7b97b6f738b5",
+    "conversion_seconds": 0.0013783750036964193,
+    "status": "accepted",
+    "seconds": 0.005285500010359101,
+    "diagnostics": "[21:50:22] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n"
+  },
+  "enforcement_probe": {
+    "id": "benchson_train-sp_353_Normalized",
+    "schema_sha256": "a6a11b9b3c6edf60a9682217d2ecb5f0e8a3edadb2bbf17faf5e7b97b6f738b5",
+    "reference_independently_valid": true,
+    "reference_admission": null,
+    "tested_mutations": 4,
+    "admitted_invalid": []
+  },
+  "selection_reason": "Source-reviewed feature-diversity control; maximize new activated feature tags, then source-family diversity, breadth and stable ID.",
+  "semantic_rubric_status": "source_reviewed_specification_executable_adapter_pending"
+}

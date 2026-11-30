@@ -1,0 +1,937 @@
+{
+  "id": "mdonigian-eval-478",
+  "upstream_id": "eval-478",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Harvest Block HB-OL-123 encompasses mixed-conifer stands across varied topography and is expected to yield 254.3 m3 of merchantable timber; surveyors applied a modest decay factor of 5% and assigned a confidence score of 0.92 to that estimate. The block is divided into three cut units: CU-01 (12.5 ha) designed to maintain a riparian_buffer along streams, CU-02 (8.0 ha) planned with patch_retention for biodiversity, and CU-03 (4.75 ha) managed with single_tree retention to preserve legacy trees. Measured slopes average 12.5% (max 22%) in CU-01, 8% (max 15%) in CU-02, and 5% (max 10%) in CU-03. Regeneration activities are scheduled within a 5-year window under a shelterwood prescription. The predominant slope azimuth across the block is 135 degrees. Record type is FOREST_UNIT and this block is required for treatment.\n\nExtract the information from the paragraph above and produce a single JSON object that validates against the following JSON Schema. Only output the JSON object; do not include any explanatory text.\n\n{\n  \"type\": \"object\",\n  \"additionalProperties\": false,\n  \"properties\": {\n    \"harvest_block_code\": {\n      \"type\": \"string\",\n      \"pattern\": \"^HB-[A-Z]{2,4}-\\\\d{3}$\",\n      \"minLength\": 8,\n      \"maxLength\": 16\n    },\n    \"yield_estimate\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"properties\": {\n        \"merchantable_m3\": {\n          \"type\": \"number\",\n          \"minimum\": 1,\n          \"multipleOf\": 0.1\n        },\n        \"decay_factor_percent\": {\n          \"type\": \"number\",\n          \"minimum\": 0,\n          \"maximum\": 100\n        },\n        \"confidence_score\": {\n          \"type\": \"number\",\n          \"minimum\": 0,\n          \"maximum\": 1,\n          \"multipleOf\": 0.01\n        }\n      },\n      \"required\": [\n        \"merchantable_m3\",\n        \"confidence_score\"\n      ]\n    },\n    \"cut_units\": {\n      \"type\": \"array\",\n      \"minItems\": 1,\n      \"uniqueItems\": true,\n      \"items\": {\n        \"type\": \"object\",\n        \"additionalProperties\": false,\n        \"properties\": {\n          \"unit_id\": {\n            \"type\": \"string\",\n            \"pattern\": \"^CU-\\\\d{2}$\"\n          },\n          \"unit_area_ha\": {\n            \"type\": \"number\",\n            \"minimum\": 0.1\n          },\n          \"retention_type\": {\n            \"type\": \"string\",\n            \"enum\": [\n              \"riparian_buffer\",\n              \"patch_retention\",\n              \"single_tree\"\n            ]\n          },\n          \"slopes\": {\n            \"type\": \"object\",\n            \"additionalProperties\": false,\n            \"properties\": {\n              \"average_percent\": {\n                \"type\": \"number\",\n                \"minimum\": 0.1,\n                \"maximum\": 100\n              },\n              \"max_percent\": {\n                \"type\": \"number\",\n                \"minimum\": 0.1,\n                \"maximum\": 100\n              }\n            },\n            \"required\": [\n              \"average_percent\"\n            ]\n          }\n        },\n        \"required\": [\n          \"unit_id\",\n          \"unit_area_ha\"\n        ]\n      }\n    },\n    \"regeneration_window_years\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 30\n    },\n    \"silvicultural_prescription\": {\n      \"type\": \"string\",\n      \"pattern\": \"^(clearcut|shelterwood|selection)$\"\n    },\n    \"slope_azimuth_deg\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 360\n    },\n    \"type\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ],\n      \"pattern\": \"^[A-Z_]{3,20}$\"\n    },\n    \"required\": {\n      \"type\": \"boolean\"\n    }\n  },\n  \"required\": [\n    \"harvest_block_code\",\n    \"yield_estimate\",\n    \"cut_units\",\n    \"regeneration_window_years\",\n    \"silvicultural_prescription\"\n  ]\n}\n"
+  },
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "harvest_block_code": {
+        "type": "string",
+        "pattern": "^HB-[A-Z]{2,4}-\\d{3}$",
+        "minLength": 8,
+        "maxLength": 16
+      },
+      "yield_estimate": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "merchantable_m3": {
+            "type": "number",
+            "minimum": 1,
+            "multipleOf": 0.1
+          },
+          "decay_factor_percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "confidence_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "multipleOf": 0.01
+          }
+        },
+        "required": [
+          "merchantable_m3",
+          "confidence_score"
+        ]
+      },
+      "cut_units": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "unit_id": {
+              "type": "string",
+              "pattern": "^CU-\\d{2}$"
+            },
+            "unit_area_ha": {
+              "type": "number",
+              "minimum": 0.1
+            },
+            "retention_type": {
+              "type": "string",
+              "enum": [
+                "riparian_buffer",
+                "patch_retention",
+                "single_tree"
+              ]
+            },
+            "slopes": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "average_percent": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 100
+                },
+                "max_percent": {
+                  "type": "number",
+                  "minimum": 0.1,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "average_percent"
+              ]
+            }
+          },
+          "required": [
+            "unit_id",
+            "unit_area_ha"
+          ]
+        }
+      },
+      "regeneration_window_years": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 30
+      },
+      "silvicultural_prescription": {
+        "type": "string",
+        "pattern": "^(clearcut|shelterwood|selection)$"
+      },
+      "slope_azimuth_deg": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 360
+      },
+      "type": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "pattern": "^[A-Z_]{3,20}$"
+      },
+      "required": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "harvest_block_code",
+      "yield_estimate",
+      "cut_units",
+      "regeneration_window_years",
+      "silvicultural_prescription"
+    ]
+  },
+  "reference": {
+    "harvest_block_code": "HB-OL-123",
+    "yield_estimate": {
+      "merchantable_m3": 254.3,
+      "decay_factor_percent": 5,
+      "confidence_score": 0.92
+    },
+    "cut_units": [
+      {
+        "unit_id": "CU-01",
+        "unit_area_ha": 12.5,
+        "retention_type": "riparian_buffer",
+        "slopes": {
+          "average_percent": 12.5,
+          "max_percent": 22
+        }
+      },
+      {
+        "unit_id": "CU-02",
+        "unit_area_ha": 8.0,
+        "retention_type": "patch_retention",
+        "slopes": {
+          "average_percent": 8,
+          "max_percent": 15
+        }
+      },
+      {
+        "unit_id": "CU-03",
+        "unit_area_ha": 4.75,
+        "retention_type": "single_tree",
+        "slopes": {
+          "average_percent": 5,
+          "max_percent": 10
+        }
+      }
+    ],
+    "regeneration_window_years": 5,
+    "silvicultural_prescription": "shelterwood",
+    "slope_azimuth_deg": 135,
+    "type": "FOREST_UNIT",
+    "required": true
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "e4c854e625f3aec45ced81ceaacc0e88f254b39e4504a850d652123aecf084d2",
+  "input_sha256": "ed5cfe5b0a06eeefbf00e5e703176934bef7779cdda4147367ce8199327d2c42",
+  "contrast": "xgrammar_admits_invalid",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/harvest_block_code/type",
+      "instance_pointer": "/harvest_block_code"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/harvest_block_code/pattern",
+      "instance_pointer": "/harvest_block_code"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/harvest_block_code/minLength",
+      "instance_pointer": "/harvest_block_code"
+    },
+    {
+      "feature": "maxLength",
+      "schema_pointer": "/properties/harvest_block_code/maxLength",
+      "instance_pointer": "/harvest_block_code"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/yield_estimate/type",
+      "instance_pointer": "/yield_estimate"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/yield_estimate/required",
+      "instance_pointer": "/yield_estimate"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/yield_estimate/additionalProperties",
+      "instance_pointer": "/yield_estimate"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/yield_estimate/properties/merchantable_m3/type",
+      "instance_pointer": "/yield_estimate/merchantable_m3"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/yield_estimate/properties/merchantable_m3/minimum",
+      "instance_pointer": "/yield_estimate/merchantable_m3"
+    },
+    {
+      "feature": "multipleOf",
+      "schema_pointer": "/properties/yield_estimate/properties/merchantable_m3/multipleOf",
+      "instance_pointer": "/yield_estimate/merchantable_m3"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/yield_estimate/properties/decay_factor_percent/type",
+      "instance_pointer": "/yield_estimate/decay_factor_percent"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/yield_estimate/properties/decay_factor_percent/minimum",
+      "instance_pointer": "/yield_estimate/decay_factor_percent"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/yield_estimate/properties/decay_factor_percent/maximum",
+      "instance_pointer": "/yield_estimate/decay_factor_percent"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/yield_estimate/properties/confidence_score/type",
+      "instance_pointer": "/yield_estimate/confidence_score"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/yield_estimate/properties/confidence_score/minimum",
+      "instance_pointer": "/yield_estimate/confidence_score"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/yield_estimate/properties/confidence_score/maximum",
+      "instance_pointer": "/yield_estimate/confidence_score"
+    },
+    {
+      "feature": "multipleOf",
+      "schema_pointer": "/properties/yield_estimate/properties/confidence_score/multipleOf",
+      "instance_pointer": "/yield_estimate/confidence_score"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cut_units/type",
+      "instance_pointer": "/cut_units"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/cut_units/minItems",
+      "instance_pointer": "/cut_units"
+    },
+    {
+      "feature": "uniqueItems_records",
+      "schema_pointer": "/properties/cut_units/uniqueItems",
+      "instance_pointer": "/cut_units"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cut_units/items/type",
+      "instance_pointer": "/cut_units/0"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/cut_units/items/required",
+      "instance_pointer": "/cut_units/0"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/cut_units/items/additionalProperties",
+      "instance_pointer": "/cut_units/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cut_units/items/properties/unit_id/type",
+      "instance_pointer": "/cut_units/0/unit_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/cut_units/items/properties/unit_id/pattern",
+      "instance_pointer": "/cut_units/0/unit_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cut_units/items/properties/unit_area_ha/type",
+      "instance_pointer": "/cut_units/0/unit_area_ha"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/cut_units/items/properties/unit_area_ha/minimum",
+      "instance_pointer": "/cut_units/0/unit_area_ha"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cut_units/items/properties/retention_type/type",
+      "instance_pointer": "/cut_units/0/retention_type"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/cut_units/items/properties/retention_type/enum",
+      "instance_pointer": "/cut_units/0/retention_type"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/type",
+      "instance_pointer": "/cut_units/0/slopes"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/required",
+      "instance_pointer": "/cut_units/0/slopes"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/additionalProperties",
+      "instance_pointer": "/cut_units/0/slopes"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/properties/average_percent/type",
+      "instance_pointer": "/cut_units/0/slopes/average_percent"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/properties/average_percent/minimum",
+      "instance_pointer": "/cut_units/0/slopes/average_percent"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/properties/average_percent/maximum",
+      "instance_pointer": "/cut_units/0/slopes/average_percent"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/properties/max_percent/type",
+      "instance_pointer": "/cut_units/0/slopes/max_percent"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/properties/max_percent/minimum",
+      "instance_pointer": "/cut_units/0/slopes/max_percent"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/properties/max_percent/maximum",
+      "instance_pointer": "/cut_units/0/slopes/max_percent"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cut_units/items/type",
+      "instance_pointer": "/cut_units/1"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/cut_units/items/required",
+      "instance_pointer": "/cut_units/1"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/cut_units/items/additionalProperties",
+      "instance_pointer": "/cut_units/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cut_units/items/properties/unit_id/type",
+      "instance_pointer": "/cut_units/1/unit_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/cut_units/items/properties/unit_id/pattern",
+      "instance_pointer": "/cut_units/1/unit_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cut_units/items/properties/unit_area_ha/type",
+      "instance_pointer": "/cut_units/1/unit_area_ha"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/cut_units/items/properties/unit_area_ha/minimum",
+      "instance_pointer": "/cut_units/1/unit_area_ha"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cut_units/items/properties/retention_type/type",
+      "instance_pointer": "/cut_units/1/retention_type"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/cut_units/items/properties/retention_type/enum",
+      "instance_pointer": "/cut_units/1/retention_type"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/type",
+      "instance_pointer": "/cut_units/1/slopes"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/required",
+      "instance_pointer": "/cut_units/1/slopes"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/additionalProperties",
+      "instance_pointer": "/cut_units/1/slopes"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/properties/average_percent/type",
+      "instance_pointer": "/cut_units/1/slopes/average_percent"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/properties/average_percent/minimum",
+      "instance_pointer": "/cut_units/1/slopes/average_percent"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/properties/average_percent/maximum",
+      "instance_pointer": "/cut_units/1/slopes/average_percent"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/properties/max_percent/type",
+      "instance_pointer": "/cut_units/1/slopes/max_percent"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/properties/max_percent/minimum",
+      "instance_pointer": "/cut_units/1/slopes/max_percent"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/properties/max_percent/maximum",
+      "instance_pointer": "/cut_units/1/slopes/max_percent"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cut_units/items/type",
+      "instance_pointer": "/cut_units/2"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/cut_units/items/required",
+      "instance_pointer": "/cut_units/2"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/cut_units/items/additionalProperties",
+      "instance_pointer": "/cut_units/2"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cut_units/items/properties/unit_id/type",
+      "instance_pointer": "/cut_units/2/unit_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/cut_units/items/properties/unit_id/pattern",
+      "instance_pointer": "/cut_units/2/unit_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cut_units/items/properties/unit_area_ha/type",
+      "instance_pointer": "/cut_units/2/unit_area_ha"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/cut_units/items/properties/unit_area_ha/minimum",
+      "instance_pointer": "/cut_units/2/unit_area_ha"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cut_units/items/properties/retention_type/type",
+      "instance_pointer": "/cut_units/2/retention_type"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/cut_units/items/properties/retention_type/enum",
+      "instance_pointer": "/cut_units/2/retention_type"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/type",
+      "instance_pointer": "/cut_units/2/slopes"
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/required",
+      "instance_pointer": "/cut_units/2/slopes"
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/additionalProperties",
+      "instance_pointer": "/cut_units/2/slopes"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/properties/average_percent/type",
+      "instance_pointer": "/cut_units/2/slopes/average_percent"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/properties/average_percent/minimum",
+      "instance_pointer": "/cut_units/2/slopes/average_percent"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/properties/average_percent/maximum",
+      "instance_pointer": "/cut_units/2/slopes/average_percent"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/properties/max_percent/type",
+      "instance_pointer": "/cut_units/2/slopes/max_percent"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/properties/max_percent/minimum",
+      "instance_pointer": "/cut_units/2/slopes/max_percent"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/cut_units/items/properties/slopes/properties/max_percent/maximum",
+      "instance_pointer": "/cut_units/2/slopes/max_percent"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/regeneration_window_years/type",
+      "instance_pointer": "/regeneration_window_years"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/regeneration_window_years/minimum",
+      "instance_pointer": "/regeneration_window_years"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/regeneration_window_years/maximum",
+      "instance_pointer": "/regeneration_window_years"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/silvicultural_prescription/type",
+      "instance_pointer": "/silvicultural_prescription"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/silvicultural_prescription/pattern",
+      "instance_pointer": "/silvicultural_prescription"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/slope_azimuth_deg/type",
+      "instance_pointer": "/slope_azimuth_deg"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/slope_azimuth_deg/minimum",
+      "instance_pointer": "/slope_azimuth_deg"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/slope_azimuth_deg/maximum",
+      "instance_pointer": "/slope_azimuth_deg"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/type/type",
+      "instance_pointer": "/type"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/type/pattern",
+      "instance_pointer": "/type"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/required/type",
+      "instance_pointer": "/required"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "enum",
+    "maxLength",
+    "maximum",
+    "minItems",
+    "minLength",
+    "minimum",
+    "multipleOf",
+    "pattern",
+    "required",
+    "type",
+    "uniqueItems_records"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-478",
+    "schema_sha256": "e4c854e625f3aec45ced81ceaacc0e88f254b39e4504a850d652123aecf084d2",
+    "conversion_seconds": 0.0009929579973686486,
+    "status": "accepted",
+    "seconds": 0.0037733750068582594,
+    "diagnostics": "[21:50:25] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:1161: Warning: pattern combined with minLength/maxLength is not supported; ignoring minLength/maxLength\n[21:50:25] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:1056: Warning: multipleOf is not supported for type:number; ignoring multipleOf\n[21:50:25] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:1056: Warning: multipleOf is not supported for type:number; ignoring multipleOf\n"
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-478",
+    "schema_sha256": "e4c854e625f3aec45ced81ceaacc0e88f254b39e4504a850d652123aecf084d2",
+    "reference_independently_valid": true,
+    "reference_admission": {
+      "order": "original_reference_order",
+      "wire": "{\"harvest_block_code\":\"HB-OL-123\",\"yield_estimate\":{\"merchantable_m3\":254.3,\"decay_factor_percent\":5,\"confidence_score\":0.92},\"cut_units\":[{\"unit_id\":\"CU-01\",\"unit_area_ha\":12.5,\"retention_type\":\"riparian_buffer\",\"slopes\":{\"average_percent\":12.5,\"max_percent\":22}},{\"unit_id\":\"CU-02\",\"unit_area_ha\":8.0,\"retention_type\":\"patch_retention\",\"slopes\":{\"average_percent\":8,\"max_percent\":15}},{\"unit_id\":\"CU-03\",\"unit_area_ha\":4.75,\"retention_type\":\"single_tree\",\"slopes\":{\"average_percent\":5,\"max_percent\":10}}],\"regeneration_window_years\":5,\"silvicultural_prescription\":\"shelterwood\",\"slope_azimuth_deg\":135,\"type\":\"FOREST_UNIT\",\"required\":true}",
+      "sha256": "6c9ee3d5af7bed77303c8c3228fd5afed2ff149ecf672f146bc21a174941ec23"
+    },
+    "tested_mutations": 10,
+    "admitted_invalid": [
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/yield_estimate/properties/merchantable_m3/multipleOf",
+        "instance_pointer": "/yield_estimate/merchantable_m3",
+        "instance": {
+          "harvest_block_code": "HB-OL-123",
+          "yield_estimate": {
+            "merchantable_m3": 254.25,
+            "decay_factor_percent": 5,
+            "confidence_score": 0.92
+          },
+          "cut_units": [
+            {
+              "unit_id": "CU-01",
+              "unit_area_ha": 12.5,
+              "retention_type": "riparian_buffer",
+              "slopes": {
+                "average_percent": 12.5,
+                "max_percent": 22
+              }
+            },
+            {
+              "unit_id": "CU-02",
+              "unit_area_ha": 8.0,
+              "retention_type": "patch_retention",
+              "slopes": {
+                "average_percent": 8,
+                "max_percent": 15
+              }
+            },
+            {
+              "unit_id": "CU-03",
+              "unit_area_ha": 4.75,
+              "retention_type": "single_tree",
+              "slopes": {
+                "average_percent": 5,
+                "max_percent": 10
+              }
+            }
+          ],
+          "regeneration_window_years": 5,
+          "silvicultural_prescription": "shelterwood",
+          "slope_azimuth_deg": 135,
+          "type": "FOREST_UNIT",
+          "required": true
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "yield_estimate",
+              "merchantable_m3"
+            ],
+            "schema_path": [
+              "properties",
+              "yield_estimate",
+              "properties",
+              "merchantable_m3",
+              "multipleOf"
+            ],
+            "message": "254.25 is not an exact multiple of 0.1"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"harvest_block_code\":\"HB-OL-123\",\"yield_estimate\":{\"merchantable_m3\":254.25,\"decay_factor_percent\":5,\"confidence_score\":0.92},\"cut_units\":[{\"unit_id\":\"CU-01\",\"unit_area_ha\":12.5,\"retention_type\":\"riparian_buffer\",\"slopes\":{\"average_percent\":12.5,\"max_percent\":22}},{\"unit_id\":\"CU-02\",\"unit_area_ha\":8.0,\"retention_type\":\"patch_retention\",\"slopes\":{\"average_percent\":8,\"max_percent\":15}},{\"unit_id\":\"CU-03\",\"unit_area_ha\":4.75,\"retention_type\":\"single_tree\",\"slopes\":{\"average_percent\":5,\"max_percent\":10}}],\"regeneration_window_years\":5,\"silvicultural_prescription\":\"shelterwood\",\"slope_azimuth_deg\":135,\"type\":\"FOREST_UNIT\",\"required\":true}",
+          "sha256": "bcb1abc2b9ac8452048db7e86aac9cc75ee4decfdc51927c0947797edaf65034"
+        }
+      },
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/yield_estimate/properties/confidence_score/multipleOf",
+        "instance_pointer": "/yield_estimate/confidence_score",
+        "instance": {
+          "harvest_block_code": "HB-OL-123",
+          "yield_estimate": {
+            "merchantable_m3": 254.3,
+            "decay_factor_percent": 5,
+            "confidence_score": 0.925
+          },
+          "cut_units": [
+            {
+              "unit_id": "CU-01",
+              "unit_area_ha": 12.5,
+              "retention_type": "riparian_buffer",
+              "slopes": {
+                "average_percent": 12.5,
+                "max_percent": 22
+              }
+            },
+            {
+              "unit_id": "CU-02",
+              "unit_area_ha": 8.0,
+              "retention_type": "patch_retention",
+              "slopes": {
+                "average_percent": 8,
+                "max_percent": 15
+              }
+            },
+            {
+              "unit_id": "CU-03",
+              "unit_area_ha": 4.75,
+              "retention_type": "single_tree",
+              "slopes": {
+                "average_percent": 5,
+                "max_percent": 10
+              }
+            }
+          ],
+          "regeneration_window_years": 5,
+          "silvicultural_prescription": "shelterwood",
+          "slope_azimuth_deg": 135,
+          "type": "FOREST_UNIT",
+          "required": true
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "yield_estimate",
+              "confidence_score"
+            ],
+            "schema_path": [
+              "properties",
+              "yield_estimate",
+              "properties",
+              "confidence_score",
+              "multipleOf"
+            ],
+            "message": "0.925 is not an exact multiple of 0.01"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"harvest_block_code\":\"HB-OL-123\",\"yield_estimate\":{\"merchantable_m3\":254.3,\"decay_factor_percent\":5,\"confidence_score\":0.925},\"cut_units\":[{\"unit_id\":\"CU-01\",\"unit_area_ha\":12.5,\"retention_type\":\"riparian_buffer\",\"slopes\":{\"average_percent\":12.5,\"max_percent\":22}},{\"unit_id\":\"CU-02\",\"unit_area_ha\":8.0,\"retention_type\":\"patch_retention\",\"slopes\":{\"average_percent\":8,\"max_percent\":15}},{\"unit_id\":\"CU-03\",\"unit_area_ha\":4.75,\"retention_type\":\"single_tree\",\"slopes\":{\"average_percent\":5,\"max_percent\":10}}],\"regeneration_window_years\":5,\"silvicultural_prescription\":\"shelterwood\",\"slope_azimuth_deg\":135,\"type\":\"FOREST_UNIT\",\"required\":true}",
+          "sha256": "c3c82c9cc9b4bf4ca0ff8cdd0ab18b092ff5738deff8befb1bb8cdaef9fa7a77"
+        }
+      },
+      {
+        "feature": "multipleOf",
+        "mutation": "nonmultiple",
+        "schema_pointer": "/properties/yield_estimate/properties/confidence_score/multipleOf",
+        "instance_pointer": "/yield_estimate/confidence_score",
+        "instance": {
+          "harvest_block_code": "HB-OL-123",
+          "yield_estimate": {
+            "merchantable_m3": 254.3,
+            "decay_factor_percent": 5,
+            "confidence_score": 0.915
+          },
+          "cut_units": [
+            {
+              "unit_id": "CU-01",
+              "unit_area_ha": 12.5,
+              "retention_type": "riparian_buffer",
+              "slopes": {
+                "average_percent": 12.5,
+                "max_percent": 22
+              }
+            },
+            {
+              "unit_id": "CU-02",
+              "unit_area_ha": 8.0,
+              "retention_type": "patch_retention",
+              "slopes": {
+                "average_percent": 8,
+                "max_percent": 15
+              }
+            },
+            {
+              "unit_id": "CU-03",
+              "unit_area_ha": 4.75,
+              "retention_type": "single_tree",
+              "slopes": {
+                "average_percent": 5,
+                "max_percent": 10
+              }
+            }
+          ],
+          "regeneration_window_years": 5,
+          "silvicultural_prescription": "shelterwood",
+          "slope_azimuth_deg": 135,
+          "type": "FOREST_UNIT",
+          "required": true
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "multipleOf",
+            "path": [
+              "yield_estimate",
+              "confidence_score"
+            ],
+            "schema_path": [
+              "properties",
+              "yield_estimate",
+              "properties",
+              "confidence_score",
+              "multipleOf"
+            ],
+            "message": "0.915 is not an exact multiple of 0.01"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"harvest_block_code\":\"HB-OL-123\",\"yield_estimate\":{\"merchantable_m3\":254.3,\"decay_factor_percent\":5,\"confidence_score\":0.915},\"cut_units\":[{\"unit_id\":\"CU-01\",\"unit_area_ha\":12.5,\"retention_type\":\"riparian_buffer\",\"slopes\":{\"average_percent\":12.5,\"max_percent\":22}},{\"unit_id\":\"CU-02\",\"unit_area_ha\":8.0,\"retention_type\":\"patch_retention\",\"slopes\":{\"average_percent\":8,\"max_percent\":15}},{\"unit_id\":\"CU-03\",\"unit_area_ha\":4.75,\"retention_type\":\"single_tree\",\"slopes\":{\"average_percent\":5,\"max_percent\":10}}],\"regeneration_window_years\":5,\"silvicultural_prescription\":\"shelterwood\",\"slope_azimuth_deg\":135,\"type\":\"FOREST_UNIT\",\"required\":true}",
+          "sha256": "54ff1b53348daac741160eac1481ab6b57d0ce488c3085966143269c09b593a1"
+        }
+      },
+      {
+        "feature": "uniqueItems_records",
+        "mutation": "duplicate_item",
+        "schema_pointer": "/properties/cut_units/uniqueItems",
+        "instance_pointer": "/cut_units",
+        "instance": {
+          "harvest_block_code": "HB-OL-123",
+          "yield_estimate": {
+            "merchantable_m3": 254.3,
+            "decay_factor_percent": 5,
+            "confidence_score": 0.92
+          },
+          "cut_units": [
+            {
+              "unit_id": "CU-01",
+              "unit_area_ha": 12.5,
+              "retention_type": "riparian_buffer",
+              "slopes": {
+                "average_percent": 12.5,
+                "max_percent": 22
+              }
+            },
+            {
+              "unit_id": "CU-01",
+              "unit_area_ha": 12.5,
+              "retention_type": "riparian_buffer",
+              "slopes": {
+                "average_percent": 12.5,
+                "max_percent": 22
+              }
+            },
+            {
+              "unit_id": "CU-03",
+              "unit_area_ha": 4.75,
+              "retention_type": "single_tree",
+              "slopes": {
+                "average_percent": 5,
+                "max_percent": 10
+              }
+            }
+          ],
+          "regeneration_window_years": 5,
+          "silvicultural_prescription": "shelterwood",
+          "slope_azimuth_deg": 135,
+          "type": "FOREST_UNIT",
+          "required": true
+        },
+        "independent_validation_errors": [
+          {
+            "keyword": "uniqueItems",
+            "path": [
+              "cut_units"
+            ],
+            "schema_path": [
+              "properties",
+              "cut_units",
+              "uniqueItems"
+            ],
+            "message": "[{'unit_id': 'CU-01', 'unit_area_ha': 12.5, 'retention_type': 'riparian_buffer', 'slopes': {'average_percent': 12.5, 'max_percent': 22}}, {'unit_id': 'CU-01', 'unit_area_ha': 12.5, 'retention_type': 'riparian_buffer', 'slopes': {'average_percent': 12.5, 'max_percent': 22}}, {'unit_id': 'CU-03', 'unit_area_ha': 4.75, 'retention_type': 'single_tree', 'slopes': {'average_percent': 5, 'max_percent': 10}}] has non-unique elements"
+          }
+        ],
+        "xgrammar_admission": {
+          "order": "original_reference_order",
+          "wire": "{\"harvest_block_code\":\"HB-OL-123\",\"yield_estimate\":{\"merchantable_m3\":254.3,\"decay_factor_percent\":5,\"confidence_score\":0.92},\"cut_units\":[{\"unit_id\":\"CU-01\",\"unit_area_ha\":12.5,\"retention_type\":\"riparian_buffer\",\"slopes\":{\"average_percent\":12.5,\"max_percent\":22}},{\"unit_id\":\"CU-01\",\"unit_area_ha\":12.5,\"retention_type\":\"riparian_buffer\",\"slopes\":{\"average_percent\":12.5,\"max_percent\":22}},{\"unit_id\":\"CU-03\",\"unit_area_ha\":4.75,\"retention_type\":\"single_tree\",\"slopes\":{\"average_percent\":5,\"max_percent\":10}}],\"regeneration_window_years\":5,\"silvicultural_prescription\":\"shelterwood\",\"slope_azimuth_deg\":135,\"type\":\"FOREST_UNIT\",\"required\":true}",
+          "sha256": "1a14d200e9bf6ecb73b322545ea21faed1895bc1513d220fae560f3b9bceaff9"
+        }
+      }
+    ]
+  },
+  "selection_reason": "Verified independently invalid reference mutation admitted through EOS by XGrammar; our compiler accepts unchanged schema.",
+  "semantic_rubric_status": "existing_original60_rubric_reusable_after_identity_check"
+}

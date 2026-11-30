@@ -1,0 +1,370 @@
+{
+  "id": "mdonigian-eval-286",
+  "upstream_id": "eval-286",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Paragraph to extract from:\nOn October 12 we started a new kombucha run using SCOBY batch KB-7F4B2C. The brew fermented for 14 days; it began at a specific gravity of 1.050 and finished with a pH of 3.1. We used an herbal tea base composed of hibiscus, lemon balm, and rosehip to impart tartness and floral notes. For sweetening we added pressed apple-pear juice, measuring an initial Brix of 11.8% prior to fermentation. No cane sugar, honey, or maple syrup was used. The vessel was monitored at room temperature and this entry documents the batch identity, fermentation duration, starting gravity, ending acidity, tea type and botanicals, and the juice sweetening level for traceability.\n\nJSON Schema to follow:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"scoby_batch_id\": {\n      \"type\": \"string\",\n      \"pattern\": \"^KB-[A-Z0-9]{6}$\",\n      \"minLength\": 8\n    },\n    \"fermentation_days\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 90\n    },\n    \"starting_sg\": {\n      \"type\": \"number\",\n      \"minimum\": 1.0,\n      \"maximum\": 1.2\n    },\n    \"end_ph\": {\n      \"type\": \"number\",\n      \"minimum\": 2.0,\n      \"maximum\": 7.0\n    },\n    \"tea_varietal\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"black\",\n        \"green\",\n        \"oolong\",\n        \"herbal\",\n        \"pu-erh\",\n        \"mixed\"\n      ]\n    },\n    \"botanical_list\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\",\n        \"minLength\": 3\n      },\n      \"minItems\": 1\n    },\n    \"sweetening_method\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"sucrose\",\n        \"honey\",\n        \"juice\",\n        \"maple\"\n      ]\n    },\n    \"sweetener_mass_g\": {\n      \"type\": \"number\",\n      \"minimum\": 1\n    },\n    \"initial_brix_pct\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 50\n    }\n  },\n  \"required\": [\n    \"scoby_batch_id\",\n    \"fermentation_days\",\n    \"starting_sg\",\n    \"sweetening_method\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"tea_varietal\": {\n        \"const\": \"herbal\"\n      }\n    }\n  },\n  \"then\": {\n    \"required\": [\n      \"botanical_list\"\n    ]\n  },\n  \"oneOf\": [\n    {\n      \"properties\": {\n        \"sweetening_method\": {\n          \"const\": \"sucrose\"\n        }\n      },\n      \"required\": [\n        \"sweetening_method\",\n        \"sweetener_mass_g\"\n      ]\n    },\n    {\n      \"properties\": {\n        \"sweetening_method\": {\n          \"const\": \"honey\"\n        }\n      },\n      \"required\": [\n        \"sweetening_method\",\n        \"sweetener_mass_g\"\n      ]\n    },\n    {\n      \"properties\": {\n        \"sweetening_method\": {\n          \"const\": \"maple\"\n        }\n      },\n      \"required\": [\n        \"sweetening_method\",\n        \"sweetener_mass_g\"\n      ]\n    },\n    {\n      \"properties\": {\n        \"sweetening_method\": {\n          \"const\": \"juice\"\n        }\n      },\n      \"required\": [\n        \"sweetening_method\",\n        \"initial_brix_pct\"\n      ]\n    }\n  ],\n  \"additionalProperties\": false\n}\n\nInstructions: Extract the data from the paragraph above and produce a single JSON object that exactly conforms to the provided JSON Schema. Include only the fields required by the schema and any optional fields that are present in the text. Do not output any explanatory text, only the JSON object. Ensure keys and value types match the schema constraints (e.g., integers where required)."
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "scoby_batch_id": {
+        "type": "string",
+        "pattern": "^KB-[A-Z0-9]{6}$",
+        "minLength": 8
+      },
+      "fermentation_days": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 90
+      },
+      "starting_sg": {
+        "type": "number",
+        "minimum": 1.0,
+        "maximum": 1.2
+      },
+      "end_ph": {
+        "type": "number",
+        "minimum": 2.0,
+        "maximum": 7.0
+      },
+      "tea_varietal": {
+        "type": "string",
+        "enum": [
+          "black",
+          "green",
+          "oolong",
+          "herbal",
+          "pu-erh",
+          "mixed"
+        ]
+      },
+      "botanical_list": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 3
+        },
+        "minItems": 1
+      },
+      "sweetening_method": {
+        "type": "string",
+        "enum": [
+          "sucrose",
+          "honey",
+          "juice",
+          "maple"
+        ]
+      },
+      "sweetener_mass_g": {
+        "type": "number",
+        "minimum": 1
+      },
+      "initial_brix_pct": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 50
+      }
+    },
+    "required": [
+      "scoby_batch_id",
+      "fermentation_days",
+      "starting_sg",
+      "sweetening_method"
+    ],
+    "if": {
+      "properties": {
+        "tea_varietal": {
+          "const": "herbal"
+        }
+      }
+    },
+    "then": {
+      "required": [
+        "botanical_list"
+      ]
+    },
+    "oneOf": [
+      {
+        "properties": {
+          "sweetening_method": {
+            "const": "sucrose"
+          }
+        },
+        "required": [
+          "sweetening_method",
+          "sweetener_mass_g"
+        ]
+      },
+      {
+        "properties": {
+          "sweetening_method": {
+            "const": "honey"
+          }
+        },
+        "required": [
+          "sweetening_method",
+          "sweetener_mass_g"
+        ]
+      },
+      {
+        "properties": {
+          "sweetening_method": {
+            "const": "maple"
+          }
+        },
+        "required": [
+          "sweetening_method",
+          "sweetener_mass_g"
+        ]
+      },
+      {
+        "properties": {
+          "sweetening_method": {
+            "const": "juice"
+          }
+        },
+        "required": [
+          "sweetening_method",
+          "initial_brix_pct"
+        ]
+      }
+    ],
+    "additionalProperties": false
+  },
+  "reference": {
+    "scoby_batch_id": "KB-7F4B2C",
+    "fermentation_days": 14,
+    "starting_sg": 1.05,
+    "end_ph": 3.1,
+    "tea_varietal": "herbal",
+    "botanical_list": [
+      "hibiscus",
+      "lemon balm",
+      "rosehip"
+    ],
+    "sweetening_method": "juice",
+    "initial_brix_pct": 11.8
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "454e4638864c1080f16704356398ba6071476c0311b038ae6e1c6981b50540ae",
+  "input_sha256": "cf70d601bd48392a1e50f6e0f4c0e2f488ed5b78064264acfb166b599112591a",
+  "contrast": "shared_coverage_control",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/scoby_batch_id/type",
+      "instance_pointer": "/scoby_batch_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/scoby_batch_id/pattern",
+      "instance_pointer": "/scoby_batch_id"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/scoby_batch_id/minLength",
+      "instance_pointer": "/scoby_batch_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/fermentation_days/type",
+      "instance_pointer": "/fermentation_days"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/fermentation_days/minimum",
+      "instance_pointer": "/fermentation_days"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/fermentation_days/maximum",
+      "instance_pointer": "/fermentation_days"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/starting_sg/type",
+      "instance_pointer": "/starting_sg"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/starting_sg/minimum",
+      "instance_pointer": "/starting_sg"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/starting_sg/maximum",
+      "instance_pointer": "/starting_sg"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/end_ph/type",
+      "instance_pointer": "/end_ph"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/end_ph/minimum",
+      "instance_pointer": "/end_ph"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/end_ph/maximum",
+      "instance_pointer": "/end_ph"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/tea_varietal/type",
+      "instance_pointer": "/tea_varietal"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/tea_varietal/enum",
+      "instance_pointer": "/tea_varietal"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/botanical_list/type",
+      "instance_pointer": "/botanical_list"
+    },
+    {
+      "feature": "minItems",
+      "schema_pointer": "/properties/botanical_list/minItems",
+      "instance_pointer": "/botanical_list"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/botanical_list/items/type",
+      "instance_pointer": "/botanical_list/0"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/botanical_list/items/minLength",
+      "instance_pointer": "/botanical_list/0"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/botanical_list/items/type",
+      "instance_pointer": "/botanical_list/1"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/botanical_list/items/minLength",
+      "instance_pointer": "/botanical_list/1"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/botanical_list/items/type",
+      "instance_pointer": "/botanical_list/2"
+    },
+    {
+      "feature": "minLength",
+      "schema_pointer": "/properties/botanical_list/items/minLength",
+      "instance_pointer": "/botanical_list/2"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/sweetening_method/type",
+      "instance_pointer": "/sweetening_method"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/sweetening_method/enum",
+      "instance_pointer": "/sweetening_method"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/initial_brix_pct/type",
+      "instance_pointer": "/initial_brix_pct"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/initial_brix_pct/minimum",
+      "instance_pointer": "/initial_brix_pct"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/initial_brix_pct/maximum",
+      "instance_pointer": "/initial_brix_pct"
+    },
+    {
+      "feature": "conditional_then",
+      "schema_pointer": "/if",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/then/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/oneOf",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/oneOf/3/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "const",
+      "schema_pointer": "/oneOf/3/properties/sweetening_method/const",
+      "instance_pointer": "/sweetening_method"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "conditional_then",
+    "const",
+    "enum",
+    "maximum",
+    "minItems",
+    "minLength",
+    "minimum",
+    "oneOf",
+    "pattern",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-286",
+    "schema_sha256": "454e4638864c1080f16704356398ba6071476c0311b038ae6e1c6981b50540ae",
+    "conversion_seconds": 0.0004575420025503263,
+    "status": "accepted",
+    "seconds": 0.005817208992084488,
+    "diagnostics": "[21:50:24] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n"
+  },
+  "enforcement_probe": {
+    "id": "mdonigian-eval-286",
+    "schema_sha256": "454e4638864c1080f16704356398ba6071476c0311b038ae6e1c6981b50540ae",
+    "reference_independently_valid": true,
+    "reference_admission": null,
+    "tested_mutations": 2,
+    "admitted_invalid": []
+  },
+  "selection_reason": "Source-reviewed feature-diversity control; maximize new activated feature tags, then source-family diversity, breadth and stable ID.",
+  "semantic_rubric_status": "existing_original60_rubric_reusable_after_identity_check"
+}

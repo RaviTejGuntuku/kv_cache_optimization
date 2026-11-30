@@ -1,0 +1,245 @@
+{
+  "id": "mdonigian-eval-290",
+  "upstream_id": "eval-290",
+  "suite": "mdonigian",
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "Paragraph:\nLEA-103-B was filled into ripening jar RJ0456 and marked on the afternoon shift; the wheels have now been aging for six weeks under a washed-rind regimen. During the last brining cycle we measured the brine with a hydrometer at 1.18 specific gravity, and the tank analysis returned a salt concentration of 3.5% by weight. The team noted consistent surface development and no need to switch fermentations; we are continuing the standard washed process with weekly turnings and brine re-application. Store conditions (12°C, 92% RH) and milk source remain the same as prior batches. Please extract the record data for our database.\n\nTask:\nRead the paragraph above and extract the recorded fields as a single JSON object that conforms exactly to the following JSON Schema. Output only the JSON object and no additional text.\n\nSchema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"batch_tag\": {\n      \"type\": \"string\",\n      \"pattern\": \"^[A-Z]{3}-[0-9]{3}-B$\"\n    },\n    \"ripening_jar_id\": {\n      \"type\": \"string\",\n      \"pattern\": \"^RJ[0-9]{4}$\"\n    },\n    \"age_weeks\": {\n      \"type\": \"integer\",\n      \"minimum\": 0\n    },\n    \"fermentation_method\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"washed\",\n        \"bloomy\",\n        \"natural\",\n        \"blue\"\n      ]\n    },\n    \"rind_mois_pct\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 100\n    },\n    \"brine_density_sg\": {\n      \"type\": \"number\",\n      \"minimum\": 1.0,\n      \"maximum\": 1.3\n    },\n    \"penicillium_species\": {\n      \"type\": \"string\",\n      \"pattern\": \"^P\\\\.\\\\s[A-Za-z]+$\"\n    },\n    \"salt_concentration_pct\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 10\n    }\n  },\n  \"required\": [\n    \"batch_tag\",\n    \"ripening_jar_id\",\n    \"fermentation_method\",\n    \"age_weeks\"\n  ],\n  \"additionalProperties\": false,\n  \"oneOf\": [\n    {\n      \"properties\": {\n        \"fermentation_method\": {\n          \"const\": \"washed\"\n        }\n      },\n      \"required\": [\n        \"brine_density_sg\",\n        \"salt_concentration_pct\"\n      ]\n    },\n    {\n      \"properties\": {\n        \"fermentation_method\": {\n          \"const\": \"blue\"\n        }\n      },\n      \"required\": [\n        \"penicillium_species\"\n      ]\n    },\n    {\n      \"properties\": {\n        \"fermentation_method\": {\n          \"const\": \"bloomy\"\n        }\n      },\n      \"required\": [\n        \"rind_mois_pct\"\n      ]\n    },\n    {\n      \"properties\": {\n        \"fermentation_method\": {\n          \"const\": \"natural\"\n        }\n      },\n      \"required\": []\n    }\n  ]\n}\n\nRemember: produce only a single JSON object that validates against the schema above."
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "batch_tag": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}-[0-9]{3}-B$"
+      },
+      "ripening_jar_id": {
+        "type": "string",
+        "pattern": "^RJ[0-9]{4}$"
+      },
+      "age_weeks": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "fermentation_method": {
+        "type": "string",
+        "enum": [
+          "washed",
+          "bloomy",
+          "natural",
+          "blue"
+        ]
+      },
+      "rind_mois_pct": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "brine_density_sg": {
+        "type": "number",
+        "minimum": 1.0,
+        "maximum": 1.3
+      },
+      "penicillium_species": {
+        "type": "string",
+        "pattern": "^P\\.\\s[A-Za-z]+$"
+      },
+      "salt_concentration_pct": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10
+      }
+    },
+    "required": [
+      "batch_tag",
+      "ripening_jar_id",
+      "fermentation_method",
+      "age_weeks"
+    ],
+    "additionalProperties": false,
+    "oneOf": [
+      {
+        "properties": {
+          "fermentation_method": {
+            "const": "washed"
+          }
+        },
+        "required": [
+          "brine_density_sg",
+          "salt_concentration_pct"
+        ]
+      },
+      {
+        "properties": {
+          "fermentation_method": {
+            "const": "blue"
+          }
+        },
+        "required": [
+          "penicillium_species"
+        ]
+      },
+      {
+        "properties": {
+          "fermentation_method": {
+            "const": "bloomy"
+          }
+        },
+        "required": [
+          "rind_mois_pct"
+        ]
+      },
+      {
+        "properties": {
+          "fermentation_method": {
+            "const": "natural"
+          }
+        },
+        "required": []
+      }
+    ]
+  },
+  "reference": {
+    "batch_tag": "LEA-103-B",
+    "ripening_jar_id": "RJ0456",
+    "age_weeks": 6,
+    "fermentation_method": "washed",
+    "brine_density_sg": 1.18,
+    "salt_concentration_pct": 3.5
+  },
+  "provenance": {
+    "dataset": "mdonigian/json-schema-compliance-benchmark",
+    "revision": "0435570007cd6f06b2775021d23d8547e2eb6e3a",
+    "file": "json_schema_compliance.jsonl",
+    "url": "https://huggingface.co/datasets/mdonigian/json-schema-compliance-benchmark/resolve/0435570007cd6f06b2775021d23d8547e2eb6e3a/json_schema_compliance.jsonl",
+    "file_sha256": "dc23477373f5fd4b1e0f29bda4103f72a9f1351279bad45420ba8d67de734e8e",
+    "license": "Apache-2.0"
+  },
+  "schema_sha256": "9f2b0e33a12a4d83e6b3a7690bb49306c28404c274a3606ec405e54257f8a177",
+  "input_sha256": "1f7b42216b9bc2f860981b5d5966a5c1ec979a44dd71dee2c9bf3686615d4282",
+  "contrast": "shared_coverage_control",
+  "active_constraints": [
+    {
+      "feature": "type",
+      "schema_pointer": "/type",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "closed_object",
+      "schema_pointer": "/additionalProperties",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/batch_tag/type",
+      "instance_pointer": "/batch_tag"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/batch_tag/pattern",
+      "instance_pointer": "/batch_tag"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/ripening_jar_id/type",
+      "instance_pointer": "/ripening_jar_id"
+    },
+    {
+      "feature": "pattern",
+      "schema_pointer": "/properties/ripening_jar_id/pattern",
+      "instance_pointer": "/ripening_jar_id"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/age_weeks/type",
+      "instance_pointer": "/age_weeks"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/age_weeks/minimum",
+      "instance_pointer": "/age_weeks"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/fermentation_method/type",
+      "instance_pointer": "/fermentation_method"
+    },
+    {
+      "feature": "enum",
+      "schema_pointer": "/properties/fermentation_method/enum",
+      "instance_pointer": "/fermentation_method"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/brine_density_sg/type",
+      "instance_pointer": "/brine_density_sg"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/brine_density_sg/minimum",
+      "instance_pointer": "/brine_density_sg"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/brine_density_sg/maximum",
+      "instance_pointer": "/brine_density_sg"
+    },
+    {
+      "feature": "type",
+      "schema_pointer": "/properties/salt_concentration_pct/type",
+      "instance_pointer": "/salt_concentration_pct"
+    },
+    {
+      "feature": "minimum",
+      "schema_pointer": "/properties/salt_concentration_pct/minimum",
+      "instance_pointer": "/salt_concentration_pct"
+    },
+    {
+      "feature": "maximum",
+      "schema_pointer": "/properties/salt_concentration_pct/maximum",
+      "instance_pointer": "/salt_concentration_pct"
+    },
+    {
+      "feature": "oneOf",
+      "schema_pointer": "/oneOf",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "required",
+      "schema_pointer": "/oneOf/0/required",
+      "instance_pointer": ""
+    },
+    {
+      "feature": "const",
+      "schema_pointer": "/oneOf/0/properties/fermentation_method/const",
+      "instance_pointer": "/fermentation_method"
+    }
+  ],
+  "active_feature_tags": [
+    "closed_object",
+    "const",
+    "enum",
+    "maximum",
+    "minimum",
+    "oneOf",
+    "pattern",
+    "required",
+    "type"
+  ],
+  "xgrammar": {
+    "id": "mdonigian-eval-290",
+    "schema_sha256": "9f2b0e33a12a4d83e6b3a7690bb49306c28404c274a3606ec405e54257f8a177",
+    "conversion_seconds": 0.0005771249998360872,
+    "status": "accepted",
+    "seconds": 0.009005917003378272,
+    "diagnostics": "[21:50:24] /Users/runner/work/xgrammar/xgrammar/cpp/json_schema_converter.cc:832: Warning: oneOf with overlapping or non-provably-disjoint branches cannot be represented exactly; falling back to anyOf semantics\n"
+  },
+  "enforcement_probe": null,
+  "selection_reason": "Source-reviewed feature-diversity control; maximize new activated feature tags, then source-family diversity, breadth and stable ID.",
+  "semantic_rubric_status": "existing_original60_rubric_reusable_after_identity_check"
+}
