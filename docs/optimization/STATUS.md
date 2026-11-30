@@ -3,6 +3,37 @@
 Updated2026-11-29. New goal contract: [GOAL.md](GOAL.md).
 User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptance entries below are historical and superseded.
 
+## Static context admission and short questions — 2026-11-30
+
+On new branch `codex/static-context-short-prompts`; not merged or model-validated.
+Root implements task/tokenizer-specific AOT context admission; disjoint agents
+implemented compact prompts and cost-plan lowering. Existing raw GPU results and
+scorers remain unchanged. No new GPU session started.
+
+- Cost IR adds sequential work, maximizes alternatives, and multiplies bounded
+  repetitions; shared static-ref DAGs are not expanded into execution paths.
+- Independent mode keeps initial context plus the current question, with bounded
+  handled/reserved names for stateful object-building questions. Sequential mode
+  preserves exact sampled history. No local mask or schema constraint weakened.
+- Refusal at `required >= context_limit` precedes native/model generation and is
+  classified as execution-configuration rejection, not schema rejection/timeout.
+- Native adversary follows four nested long branches and resists completion;
+  output validates and every call fits the reserved context. Byte-reference and
+  four cached Qwen/Mistral tokenizer profiles checked. Legacy paths retained.
+- M255 CPU admission with its original completion profile: independent bounds
+  Qwen8/14 10,901; Mistral7 10,932; Nemo 6,100 tokens. Sequential worst-case refusal
+  reflects its allowed nested additional fields, not expected model output size.
+- Separate compact renderer replay of186 actual M255 questions: question-body
+  tokens fall24.8% onMistral7 and25.7% onQwen8, with acknowledgments preserved.
+  This is not new evidence of semantic improvement.
+- Final focused regression run:74/74 tests pass. Runtime integration committed
+  as454fe341c; branch remains unmerged pending model-based semantic validation.
+
+G3 has new CPU evidence; full optimization goal remains open. Next gate is
+GPU semantic comparison of frozen candidate interfaces before merging. New billed
+session requires permission; previous study GPUs remain stopped. Details and
+reproduction: [STATIC_CONTEXT_ADMISSION.md](STATIC_CONTEXT_ADMISSION.md).
+
 ## Feature60 generation complete — 2026-11-30 08:20 Central
 
 All960/960main evaluations completed and synced. Cold/resident correctness agrees.
