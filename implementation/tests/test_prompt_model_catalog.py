@@ -1,15 +1,14 @@
 import unittest
 from types import SimpleNamespace
-from implementation.prompt_model_catalog import adapt_context, model_layout, PINS
+from implementation.prompt_model_catalog import adapt_context, require_text_causal_config, PINS
 
 
 class ModelCatalogTests(unittest.TestCase):
-    def test_multimodal_loader_is_explicit_and_unknown_models_fail(self):
-        text=SimpleNamespace(model_type='ministral3',vocab_size=131072,max_position_embeddings=262144)
-        self.assertEqual(model_layout(SimpleNamespace(model_type='mistral3',text_config=text)),
-                         (text,'AutoModelForImageTextToText'))
+    def test_original_four_models_and_no_implicit_vlm_adapter(self):
+        self.assertEqual(len(PINS),4)
+        self.assertIn('mistralai/Mistral-Small-24B-Instruct-2501',PINS)
         with self.assertRaisesRegex(ValueError,'MULTIMODAL_MODEL_ADAPTER'):
-            model_layout(SimpleNamespace(model_type='unknown',text_config=text))
+            require_text_causal_config(SimpleNamespace(text_config=object()))
 
     def test_native_context_unchanged(self):
         messages=[{'role':'system','content':'protocol'},{'role':'user','content':'source'}]

@@ -15,7 +15,7 @@ from implementation import resident_experiment as resident
 from implementation.headroom_replay import write_immutable, export_vocabulary
 from implementation.targeted60_experiment import finish_row, save_once, preflight
 from implementation.completion_certificate import policy_values
-from implementation.prompt_model_catalog import pinned_revision, model_layout, adapt_context, chat_policy
+from implementation.prompt_model_catalog import pinned_revision, require_text_causal_config, adapt_context, chat_policy
 
 TASKS = Path('experiments/specs/targeted_semantic60/tasks.json')
 # Selected from the completed source audit, before new model results.
@@ -117,7 +117,7 @@ def main():
         print(json.dumps(dict(tasks=[t['id'] for t in tasks],checks=checks,systems=['ours'])));return
     import torch
     import xgrammar as xgr
-    from transformers import AutoTokenizer, AutoConfig, GenerationConfig, AutoModelForCausalLM, AutoModelForImageTextToText
+    from transformers import AutoTokenizer, AutoConfig, GenerationConfig, AutoModelForCausalLM
     from benchmarking.grammar_headroom import structured_generation_session as backend
     if not torch.cuda.is_available() or torch.cuda.device_count()!=1:
         raise RuntimeError('Exactly one visible GPU required')
@@ -125,7 +125,7 @@ def main():
     sources = list(Path('implementation').glob('*.py')) + [resident.COMPILER,resident.RUNTIME,
         resident.RUNTIME.with_name('mask-server'),Path(backend.__file__)]
     config = AutoConfig.from_pretrained(args.model,revision=args.revision)
-    text_config, loader_name = model_layout(config)
+    require_text_causal_config(config)
     tokenizer = AutoTokenizer.from_pretrained(args.model,revision=args.revision)
     generation = GenerationConfig.from_pretrained(args.model,revision=args.revision)
     eos = set(generation.eos_token_id if isinstance(generation.eos_token_id,list) else [generation.eos_token_id])
@@ -151,8 +151,8 @@ def main():
         source_revision=args.source_revision or subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
         source_hashes={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources},
         model_metadata=dict(model_type=config.model_type,architectures=config.architectures,
-            loader=loader_name,context_tokens=text_config.max_position_embeddings,chat_policy=chat_policy(args.model),
-            vocab_size=text_config.vocab_size,tokenizer_size=len(tokenizer),eos_token_ids=sorted(eos),
+            loader='AutoModelForCausalLM',context_tokens=config.max_position_embeddings,chat_policy=chat_policy(args.model),
+            vocab_size=config.vocab_size,tokenizer_size=len(tokenizer),eos_token_ids=sorted(eos),
             tokenizer_class=type(tokenizer).__name__,chat_template_sha256=hashlib.sha256(template.encode()).hexdigest(),
             generation_config=generation.to_dict(),chat_template_kwargs=dict(enable_thinking=False,date_string='09 Nov 2026')),
         versions={p:importlib.metadata.version(p) for p in ('torch','transformers','xgrammar')},
@@ -160,17 +160,12 @@ def main():
     args.output.mkdir(parents=True,exist_ok=True)
     save_once(args.output/'manifest.json',manifest)
     # Token-byte export only: no baseline grammar compilation or model generation.
-    info = xgr.TokenizerInfo.from_huggingface(tokenizer,vocab_size=text_config.vocab_size,stop_token_ids=sorted(eos))
+    info = xgr.TokenizerInfo.from_huggingface(tokenizer,vocab_size=config.vocab_size,stop_token_ids=sorted(eos))
     vocabulary = args.output/'vocabulary.json'
     export_vocabulary(info,tokenizer,eos,vocabulary)
     start = time.monotonic()
-    loader = AutoModelForCausalLM if loader_name == 'AutoModelForCausalLM' else AutoModelForImageTextToText
-    model = loader.from_pretrained(args.model,revision=args.revision,
+    model = AutoModelForCausalLM.from_pretrained(args.model,revision=args.revision,
         dtype=torch.bfloat16,attn_implementation='sdpa',device_map={'':'cuda:0'}).eval()
-    if loader_name == 'AutoModelForImageTextToText':
-        # Session uses a flat context attribute; forward still consumes the
-        # official multimodal config and its unmodified text/vision subconfigs.
-        model.config.max_position_embeddings = text_config.max_position_embeddings
     write_immutable(args.output/'startups'/f'{time.time_ns()}.json',dict(
         model_load_seconds=time.monotonic()-start,gpu=torch.cuda.get_device_name(0),
         model=args.model,model_revision=args.revision))
@@ -179,7 +174,7 @@ def main():
     warmup.generate(tokenizer.encode('Hello',add_special_tokens=False),1,phase='final')
     warmup.cache=warmup.logits=None
     del warmup
-    run_tasks(args,tasks,tokenizer,vocabulary,text_config.vocab_size,model,backend,session_type)
+    run_tasks(args,tasks,tokenizer,vocabulary,config.vocab_size,model,backend,session_type)
 
 
 if __name__=='__main__':main()
