@@ -249,7 +249,8 @@ def build(root):
             body+='<tr>'+''.join('<td>'+text(v)+'</td>' for v in values)+'<td><a href="/feature60-report/'+slug+'">Output, prompts, memory + masks</a></td></tr>'
         body+='</table></div></section>'
     (out/'summary.json').write_text(json.dumps(reports,indent=2)+'\n')
-    body=plot_all_models(reports,out)+body
+    from experiments.analysis.feature60_overview import render_overview
+    body=render_overview(reports,out)+body
     (out/'index.html').write_text(page('Feature60 · comparison results',body).replace('/gepa-results','/feature60-results').replace('GEPA overview','Feature60 overview'))
     return reports
 
