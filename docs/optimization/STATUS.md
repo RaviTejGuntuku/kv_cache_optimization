@@ -5,24 +5,32 @@ User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptan
 
 ## Live RunPod GEPA session
 
-User approved the proposed two-GPU/four-hour session. Podgdp9hj3ilgedsu has2L40S
-at$2.18/hour total plus storage; guarddeadline1796029917 (03:11:57CentralNov30).
-NoTACCjobrunning:1180916cancelledwhilepending. Models downloaded and native/CUDA
-checks passed. ActualNemo12NF4 model loading/generation verified, not onlyCPU.
+User approved two L40S GPUs, $2.18/hour total plus storage, guard deadline
+2026-11-30 03:11:57 Central. Pod gdp9hj3ilgedsu; guard enabled. TACC job1180916
+was cancelled while pending. No TACC model evaluations ran.
 
-- RealGEPApilot completed:8metric evaluations,2reflectioncalls,3/4automatic
-  validation score; bestcandidate remainsseed, no semanticimprovement. All8
-  document outputs schema-valid. OneQwenM219notesvalue containsrepeated closing
-  thinktags; automaticunscored mustnotbe promotedto semanticpass.
-- Original12NemoNF4 hidden unoptimizedcontrol:12schema-valid,automatic3pass9fail.
-  Source reviewpending; not a same-modelbaselinecomparison.
-- Bothfullsearches running:search-omit-qwen8(GPU0),search-include-qwen8(GPU1),
-  eachbudget120,reflectionminibatch3,typedstems+globalinstruction. Frozen generation
-  source6f814d70a; pilot/Nemocontrolsourcef19859edf unchanged. No retries.
-- Raw sync rootexperiments/results/20261130_prompt_gepa. Website/gepa-results
-  exposes optimizerdevelopment separately fromscreen metrics. Regenerate aftersync.
-- Next: verifyselectedcandidatebundles, frozen12crossmodel screens and original60
-  confirmation. Final4systemcachecomparison remainsTACCafterpromptfreeze.
+- Real GEPA pilot complete:8 metric evaluations,2 reflections; seed retained.
+- First full searches complete: hidden116 / visible114 document evaluations;
+  all230 schema-valid. Selected validation scores3/4 and2/4 respectively; neither
+  improved over its seed. Do not present repeated optimizer tasks as230 unique tasks.
+- Nemo NF4 hidden empty-bundle control:12/12 schema-valid, automatic3/12 semantic
+  passes, exact-output source review4/12. Not a matched baseline comparison.
+- One bounded trace-feedback follow-up search running (hidden, budget120,
+  minibatch3), with actual failed questions/answers and source excerpts in reflection
+  only. It does not alter source/masks/scorers during generation.
+- Original60 hidden typed-seed confirmation running in parallel. Followed by
+  fixed12 visible/hidden screens on Qwen14, Mistral7, NemoNF4 and Qwen8 visible.
+  Qwen8 hidden12 is a subset of original60; no duplicate screen needed.
+- Frozen follow-up source9c7219c0a. Generation greedy, reasoning off, mask2,
+  no document retries. Raw data under experiments/results/20261130_prompt_gepa;
+  website http://127.0.0.1:8771/gepa-results. Update from synced artifacts only.
+- Concrete audit: M219 prematurely tries closing a minLength10 string, then
+  enters repeated think-tag text under masking; M283 wrong category has zero
+  blocked argmax. Different mechanisms; neither supports a blanket model-blame claim.
+
+Gates remain3/7 for the broader goal. Final frozen four-system/cache comparison
+remains on TACC. See GEPA_SEARCH_REVIEW.md and the frozen follow-up plan in
+experiments/specs/prompt_optimization_tacc/runpod_followup_plan.md.
 
 ## Platform steering: RunPod development, TACC final comparison
 
