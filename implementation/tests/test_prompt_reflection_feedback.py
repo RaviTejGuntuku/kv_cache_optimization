@@ -1,6 +1,7 @@
 import copy
 import json
 import unittest
+from decimal import Decimal
 from implementation.prompt_reflection_feedback import build_reflection_feedback, serialize_feedback
 
 
@@ -57,5 +58,16 @@ class ReflectionFeedbackTests(unittest.TestCase):
     def test_budget_validation(self):
         for budget in (100,True,1.5):
             with self.assertRaises(ValueError):build_reflection_feedback({}, {}, max_chars=budget)
+
+    def test_nested_exact_decimal_scoring_evidence(self):
+        task,row=self.fixture()
+        actual={'value':Decimal('1.0500000000000000000001')}
+        row['optimizer_semantic']['issues'][0]['actual']=actual
+        before=copy.deepcopy(row)
+        pack=build_reflection_feedback(task,row)
+        self.assertEqual(json.loads(pack['issues'][0]['actual']['text']),
+                         {'value':{'decimal':'1.0500000000000000000001'}})
+        self.assertEqual(row,before)
+        self.assertLessEqual(len(serialize_feedback(pack)),16000)
 
 if __name__=='__main__':unittest.main()

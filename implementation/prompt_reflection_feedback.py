@@ -6,10 +6,18 @@ check the complete reflection prompt with its tokenizer before invoking a model.
 import hashlib
 import json
 import re
+from decimal import Decimal
 
 
 def serialize_feedback(pack):
-    return json.dumps(pack, ensure_ascii=True, sort_keys=True, separators=(',', ':'))
+    def diagnostic_value(value):
+        if isinstance(value, Decimal):
+            # Reflection evidence only: retain exact digits and numeric type,
+            # rather than round through a binary float or change the scorer.
+            return {'decimal': str(value)}
+        raise TypeError('Unsupported reflection diagnostic type: ' + type(value).__name__)
+    return json.dumps(pack, ensure_ascii=True, sort_keys=True, separators=(',', ':'),
+                      default=diagnostic_value)
 
 
 def _digest(value):
