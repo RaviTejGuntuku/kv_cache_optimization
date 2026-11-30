@@ -118,6 +118,38 @@ def plot_report(report,out,slug):
     return '<p><a href="/feature60-report/'+slug+'-comparison.svg">Download vector figure</a></p><img style="max-width:100%" src="/feature60-report/'+name+'" alt="Schema-valid completion, latency and generated-token comparison">'
 
 
+def plot_all_models(reports,out):
+    """One shared token axis for all four main-study models; never pool pilots."""
+    names=[('Qwen/Qwen3-8B','Qwen3-8B'),('Qwen/Qwen3-14B','Qwen3-14B'),
+           ('mistralai/Mistral-7B-Instruct-v0.3','Mistral-7B'),
+           ('mistralai/Mistral-Nemo-Instruct-2407','Mistral-Nemo-12B')]
+    selected=[]
+    for model,label in names:
+        matches=[r for r in reports if r.get('phase')=='MAIN' and r['manifest']['model']==model]
+        if len(matches)!=1:return ''
+        pairs=next(p for p in matches[0]['paired_tokens'] if p['condition']=='resident')
+        selected.append((label,pairs))
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    fig,ax=plt.subplots(figsize=(11,5.5),layout='constrained')
+    for j,(system,label,color) in enumerate((('ours','Ours','#187f71'),('xgrammar','XGrammar','#506eab'))):
+        for i,(_,pair) in enumerate(selected):
+            value=pair['metrics'][system]['sampled_tokens']['mean']
+            if value is None:continue
+            bar=ax.bar(i+(j-.5)*.34,value,width=.32,color=color,label=label if i==0 else None)
+            ax.bar_label(bar,fmt='%.1f',padding=4,fontsize=12)
+    ax.set_xticks(range(4),[f"{name}\n{p['paired_cells']} matched tasks" for name,p in selected])
+    ax.set_ylabel('Mean model-generated tokens per document')
+    ax.set_title('Generated token consumption · all four models\nLatest completed 60-task study · reasoning off',fontsize=16,pad=15)
+    ax.legend(frameon=False,ncol=2,loc='upper left');ax.margins(y=.25)
+    ax.spines[['top','right']].set_visible(False)
+    fig.text(.5,-.055,'Both systems must complete schema-valid on the same task. Model-selected tokens include all hole answers.\nDeterministic insertions and input tokens excluded. Cached results shown; cold token counts are identical in this run.',ha='center',fontsize=10)
+    for ext in ('png','svg'):fig.savefig(out/('all-models-tokens.'+ext),dpi=160,bbox_inches='tight')
+    plt.close(fig)
+    return '<section id="all-models-tokens"><h2>All four models · generated token consumption</h2><img style="max-width:100%" src="/feature60-report/all-models-tokens.png" alt="All four models on one axis: ours versus XGrammar token consumption"><p><a href="/feature60-report/all-models-tokens.svg">Download vector figure</a></p></section>'
+
+
 def summarize(directory):
     manifest=read(directory/'manifest.json')
     reviews=read(directory/'source_review.json').get('decisions',[]) if (directory/'source_review.json').exists() else []
@@ -217,6 +249,7 @@ def build(root):
             body+='<tr>'+''.join('<td>'+text(v)+'</td>' for v in values)+'<td><a href="/feature60-report/'+slug+'">Output, prompts, memory + masks</a></td></tr>'
         body+='</table></div></section>'
     (out/'summary.json').write_text(json.dumps(reports,indent=2)+'\n')
+    body=plot_all_models(reports,out)+body
     (out/'index.html').write_text(page('Feature60 · comparison results',body).replace('/gepa-results','/feature60-results').replace('GEPA overview','Feature60 overview'))
     return reports
 
