@@ -187,6 +187,30 @@ def _field(field):
     return result
 
 
+def _annotation_text(text):
+    """Translate schema objects embedded in compiler annotation prose too."""
+    decoder = json.JSONDecoder()
+    cursor, kept, pieces = 0, 0, []
+    keywords = {'properties','patternProperties','allOf','anyOf','oneOf','$ref',
+                'minimum','maximum','minLength','maxLength','pattern','items'}
+    while cursor < len(text):
+        start = text.find('{', cursor)
+        if start < 0:
+            break
+        try:
+            value, end = decoder.raw_decode(text, start)
+        except ValueError:
+            cursor = start + 1
+            continue
+        cursor = end
+        if isinstance(value, dict) and (keywords.intersection(value) or
+                value.get('type') in ('object','array','string','number','integer','boolean','null')):
+            pieces.extend((text[kept:start], '(' + _condition(value) + ')'))
+            kept = end
+    pieces.append(text[kept:])
+    return ''.join(pieces)
+
+
 def _condition(schema):
     """Readable local predicates, never a serialized schema or model summary."""
     if schema is True:
@@ -243,7 +267,7 @@ def _condition(schema):
         elif key == '$ref':
             parts.append('follow the compiler-resolved definition ' + str(value))
         elif key in {'title','description'}:
-            parts.append(str(value))
+            parts.append(_annotation_text(str(value)))
         elif key not in {'$schema','$id','$defs','definitions','$comment','default','examples','readOnly','writeOnly','deprecated'}:
             parts.append('additional conditions enforced by the runtime')
     return '; '.join(parts) or 'any value'
@@ -265,7 +289,7 @@ def _option_text(value):
 def _text_question_data(packet):
     lines = ['Field: ' + packet.field.path]
     if packet.field.description:
-        lines.append('Meaning: ' + packet.field.description)
+        lines.append('Meaning: ' + _annotation_text(packet.field.description))
     restrictions = packet.field.restrictions or {}
     for key in ('schema', 'source_schema'):
         if key in restrictions:
@@ -273,7 +297,7 @@ def _text_question_data(packet):
     for rule in restrictions.get('domain_restrictions', []):
         if isinstance(rule, dict):
             if rule.get('instruction'):
-                lines.append(rule['instruction'])
+                lines.append(_annotation_text(rule['instruction']))
             if 'blocked_keys' in rule:
                 lines.append('Unavailable field names: ' + ', '.join(_json(v) for v in rule['blocked_keys']))
             if 'excluded_keys' in rule:

@@ -30,6 +30,12 @@ class HiddenSchemaQuestions(unittest.TestCase):
         self.assertNotIn('"uniqueItems"',text)
         self.assertEqual(lowered.mask_decision,decision)
 
+    def test_schema_in_compiler_description_is_also_translated(self):
+        restrictions={'schema':{'type':'object','description':'Canonical constraints: '+json.dumps({'type':'object','properties':{'x':{'type':'string'}}})}}
+        text=render_question(Question(Kind.VALUE,Field('/item',restrictions=restrictions)),schema_context='omit')['content']
+        self.assertNotIn('"properties":',text)
+        self.assertIn('field "x"',text)
+
     def test_no_schema_json_in_initial_or_local_prompts(self):
         schema={'type':'string','pattern':'^[AB]+$','minLength':1}
         context=build_context('Produce JSON. '+json.dumps(schema),'Source A.',schema,schema_context='omit')
