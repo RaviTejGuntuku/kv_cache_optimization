@@ -477,12 +477,13 @@ struct Executor {
             if(next.empty()) error("MODEL_OUTPUT_INVALID","Answer leaves the feasible local frontier");
             frontiers=std::move(next);prefix.insert(prefix.end(),token.begin(),token.end());
         };
-        J request={{"status","need_input"},{"kind",allow_missing?"OPTIONAL_VALUE":"LIST_VALUE"},
+        J request={{"status","need_input"},{"kind",allow_missing?"OPTIONAL_VALUE":local_answers.map(plan)?"MAP_VALUE":"LIST_VALUE"},
             {"path",path},{"answer_index",used},{"committed",committed},{"response_codec","json_value_text"},
             {"semantic_protocol","local-answer-v1"},{"local_frontier",true},
             {"allow_missing",allow_missing},{"allow_value",allow_value},
             {"value_max_bytes",budget},{"max_value_bytes",allowance()},
-            {"schema_constraints",LocalAnswers::constraints(plan)}};
+            {"schema_constraints",local_answers.describe(plan)}};
+        if(local_answers.map(plan)) request["role"]="scalar_mapping";
         if(expose_prefix) request["json_prefix"]=json_prefix;
         if(interactive) std::cout<<request.dump()<<'\n'<<std::flush;
         while(true) {
@@ -615,9 +616,9 @@ struct Executor {
         auto array_position=[&](const std::string& body,size_t index) {
             if(expose_prefix) json_prefix=base+"["+body+(index?",":"");
         };
-        if(semantic && LocalAnswers::list(p)) {
+        if(semantic && (LocalAnswers::list(p) || local_answers.map(p))) {
             auto value=local_answer(p,budget,path);
-            if(!value) error("INVARIANT_VIOLATION","Required list omitted");
+            if(!value) error("INVARIANT_VIOLATION","Required local value omitted");
             return *value;
         }
         if(p.at("op")=="dictionary") {
@@ -1279,6 +1280,7 @@ int main(int argc,char** argv) {
             error("INVALID_ARTIFACT","Invalid unrestricted numeric constructor");
         Executor ex{answers};ex.procedures=procedures;ex.unconstrained_number=number;ex.interactive=interactive;ex.expose_prefix=expose_prefix;ex.semantic=semantic;
         if(semantic) {
+            ex.local_answers.set_procedures(ex.procedures);
             ex.local_answers.prepare(a.at("plan"),budget);
             ex.local_answers.prepare(ex.procedures,budget);
             ex.local_answers.prepare_missing();
