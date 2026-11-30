@@ -197,6 +197,11 @@ def main():
                 content=Path('tools/grammar_headroom_viewer/reasoning-timeouts.html').read_bytes();kind='text/html'
             elif u.path=='/optimization-original60':
                 content=Path('tools/grammar_headroom_viewer/optimization-original60.html').read_bytes();kind='text/html'
+            elif u.path=='/prompt-mode-results':
+                path=Path('experiments/results/20261129_prompt_modes/report/index.html')
+                if not path.is_file():
+                    self.send_error(404, 'Prompt-mode report not generated yet');return
+                content=path.read_bytes();kind='text/html; charset=utf-8'
             elif u.path.startswith('/optimization-original60-report/'):
                 cohort=parse_qs(u.query).get('cohort',['initial'])[0]
                 path=optimization_report_path(cohort, u.path.split('/',2)[2])
