@@ -202,6 +202,12 @@ def main():
                 if not path.is_file():
                     self.send_error(404, 'Prompt-mode report not generated yet');return
                 content=path.read_bytes();kind='text/html; charset=utf-8'
+            elif u.path.startswith('/prompt-mode-report/'):
+                directory=Path('experiments/results/20261129_prompt_modes/report').resolve()
+                path=(directory/u.path.split('/',2)[2]).resolve()
+                if not path.is_relative_to(directory) or path.suffix not in ('.html','.json') or not path.is_file():
+                    self.send_error(404);return
+                content=path.read_bytes();kind='text/html; charset=utf-8' if path.suffix=='.html' else 'application/json'
             elif u.path.startswith('/optimization-original60-report/'):
                 cohort=parse_qs(u.query).get('cohort',['initial'])[0]
                 path=optimization_report_path(cohort, u.path.split('/',2)[2])
