@@ -328,3 +328,14 @@ compiler-fix revision. No boundary_v2 GPU evaluation has started. OriginalPID234
 last confirmed live at25m41s, processing B-o60293 after one B-kb1028 deadline.
 B-kb1028:295.66s maskhost vs5.63s GPUdecode,196sampledtokens; partialJSON retained.
 Do not call this infinite looping without evidence.
+
+## User architecture clarification — new GPU cohorts held
+
+The user emphasizes explicit semantic choices and deterministic structure, with
+local masks only where necessary. Whole-document streaming is an exploratory
+ablation, not the chosen replacement architecture. MODEL_GENERATOR_REVIEW.md
+records the contract and unresolved hole grouping/presentation decisions. Do not
+launch boundary_v2/prompt_v3 merely because the automatic goal continues. No new
+cohort has started. Finish/preserve current original60, sync, then stop unused GPU.
+Do not mark the overall goal paused without explicit user instruction; independent
+source audits, results preservation and design documentation remain useful.
