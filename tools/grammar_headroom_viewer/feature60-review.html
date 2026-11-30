@@ -50,7 +50,7 @@ function schemaAssociations(schema,path){
   for(const kw of ['allOf','anyOf','oneOf'])if(Array.isArray(s[kw]))s[kw].forEach((child,i)=>visit({schema:child,path:e.path+'/'+kw+'/'+i,via:kw+' branch '+i,candidate:e.candidate||kw!=='allOf'},new Set(seen)));
   for(const kw of ['if','then','else'])if(Object.hasOwn(s,kw))visit({schema:s[kw],path:e.path+'/'+kw,via:kw+' condition/branch',candidate:true},new Set(seen));
   for(const [k,child] of Object.entries(s.dependentSchemas||{}))visit({schema:child,path:e.path+'/dependentSchemas/'+pointerEscape(k),via:'depends on '+k,candidate:true},new Set(seen));
- }for(const e of entries)visit(e,new Set([e.path]));return out} 
+ }for(const e of entries)visit(e,new Set([e.path]));return out}
  let entries=expand([{schema,path:'',via:'Document schema',candidate:false}]);const ancestors=[];
  for(const key of pointerParts(path)){const next=[];for(const e of entries){const s=e.schema;if(!s||typeof s!=='object')continue;const append=(child,suffix,via,candidate=e.candidate)=>next.push({schema:child,path:e.path+suffix,via,candidate});
   if(s.properties&&Object.hasOwn(s.properties,key))append(s.properties[key],'/properties/'+pointerEscape(key),'Declared property');
