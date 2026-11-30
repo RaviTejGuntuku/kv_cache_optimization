@@ -189,7 +189,7 @@ def disk_check(system, artifact, path, baselines, vocabulary, tokenizer, vocab_s
 
 
 def evaluate(task, system, artifact, baselines, model, tokenizer, backend, session_type, seconds, seed,
-             checkpoint=None, interface="questions", prompt_style="upstream", decoding="sampled", schema_context="include", model_id=MODEL, model_revision=REVISION, weight_precision="bf16"):
+             checkpoint=None, interface="questions", prompt_style="upstream", decoding="sampled", schema_context="include", model_id=MODEL, model_revision=REVISION, weight_precision="bf16", template_bundle=None):
     from implementation.json_stream import validate_prompt_style
     validate_prompt_style(prompt_style, interface)
     if interface not in {"questions", "json_stream", "semantic_questions"}:
@@ -214,6 +214,10 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
                schema=task['schema'], original_input=task['input'], retries=0, prompt_style=prompt_style,
                decoding=decoding, sampling=sampling, schema_context=schema_context,
                artifact_cache='resident', generation_cap_seconds=seconds, generation_ran=True)
+    if template_bundle is not None:
+        if interface != 'semantic_questions' or system != 'ours':
+            raise ValueError('TEMPLATE_REQUIRES_SEMANTIC_QUESTIONS')
+        row['template_sha256'] = template_bundle.sha256
     engine = None
     session.sync()
     memory = MemoryProbe()
@@ -230,7 +234,7 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
                         artifact.generate_semantic if interface == 'semantic_questions' else artifact.generate)
             row['generation_interface'] = interface
             options = ({'prompt_style': prompt_style, 'schema_context': schema_context} if interface == 'json_stream' else
-                       {'schema_context': schema_context} if interface == 'semantic_questions' else {})
+                       {'schema_context': schema_context, **({'template_bundle': template_bundle} if template_bundle is not None else {})} if interface == 'semantic_questions' else {})
             result = generate(session, instruction(task), task_id=task['id'], observer=observe, **options)
             row.update(generation=result, output=result.get('output', ''),
                        schema_valid=result['schema_valid'], status=classify_ours(result))

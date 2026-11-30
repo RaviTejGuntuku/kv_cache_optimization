@@ -41,9 +41,12 @@ Pinned Qwen3-8B BF16, Qwen3-14B BF16, Mistral-7B-Instruct-v0.3 BF16,
 Mistral-Nemo-Instruct-2407 NF4 (the user-approved smaller substitute). Use catalog
 pins; verify NF4 on Vista ARM/GH before claiming readiness. No silent substitution
 if unsupported. All generation reasoning off, greedy, mask2 for ours, no retries.
-Measure every actual rendered prompt with its actual tokenizer, reserving answer
-space before generation; never silently truncate source or conversation. Report
-context exhaustion separately. Templates have a modest text budget; do not invent
+Measure every actual rendered prompt with its actual tokenizer and record remaining
+context against the certified maximum hole allowance; never silently truncate source
+or conversation. Per-token context checks remain enforced. This does NOT yet
+guarantee a full-hole context reservation: shrinking the allowance requires matching
+completion-mask changes, and rejecting by its maximum would exclude short valid
+answers. Report exhaustion/risk separately and select templates using observed headroom. Templates have a modest text budget; do not invent
 a universal safe context bound based on template length alone. Keep full source
 once, append prior answers, and record real KV reuse within each document.
 
@@ -93,3 +96,11 @@ Print useful progress; save immutable raw measurements remotely, sync and verify
 on Mac before producing authoritative analysis. Do not overwrite existing cohorts.
 
 Current blocker: fresh TACC MFA requested. Implementation can proceed locally.
+
+Pilot details:35 optimizer-training tasks,4 validation tasks,12 screen tasks.
+Exact-schema families and all Benchson Kubernetes tasks are grouped; this is a
+limited family heuristic, not a proof of broad domain independence. Seven additional
+related tasks and two negative controls remain confirmation-only. The pilot optimizes
+only initial_instruction so its small budget tests an active component; later bundles
+may expose typed stems. GEPA reward is automatic confirmed semantic pass, with
+unknown/review verdicts zero rather than falsely correct. Review winners separately.
