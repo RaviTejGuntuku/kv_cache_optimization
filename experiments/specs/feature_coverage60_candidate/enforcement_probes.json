@@ -1,0 +1,3447 @@
+{
+  "xgrammar_version": "0.2.8",
+  "strict_mode": false,
+  "any_order": false,
+  "max_threads": 1,
+  "eos_id": 256,
+  "scope": "CPU grammar-admission diagnostics, NOT observed model outputs. Extraction inputs/schemas unchanged.",
+  "results": [
+    {
+      "id": "benchson_train-o20272",
+      "schema_sha256": "fec51eb4040ba57f0223dd7cd9f3bcdddac4991e4bfdeb89ee33a596301023c2",
+      "reference_independently_valid": true,
+      "reference_admission": null,
+      "tested_mutations": 2,
+      "admitted_invalid": []
+    },
+    {
+      "id": "benchson_train-o33426",
+      "schema_sha256": "cc925f1cf09bc0f7b020ac76455a2163879eecdc446d2af7f459beb3e542e5df",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "schema_property_order",
+        "wire": "{\"bad_hrSystemUptime\":false,\"bad_if\":[\"Loopback0\",\"Null0\"],\"bad_ifXEntry\":[\"ifXTable\"],\"bad_if_regexp\":\"^GigabitEthernet0/0/([2-9]|[1-9][0-9])$\",\"bad_ifname_regexp\":\"^(Virtual|Tunnel).*\",\"bad_ifoperstatus\":[\"down\",\"testing\"],\"bad_iftype\":[\"softwareLoopback\",\"tunnel\"],\"bad_snmpEngineTime\":true,\"bad_uptime\":false,\"config_highlighting\":\"color\",\"discovery\":[{\"snmpget\":{\"oid\":\".1.3.6.1.2.1.1.1.0\",\"value\":\"Cisco IOS Software\"},\"sysDescr\":\"Cisco IOS Software, C880 Software (C880DATA-UNIVERSALK9-M), Version 15.2(4)M6\",\"sysDescr_regex\":\"Cisco IOS Software.*Version\\\\s([\\\\d\\\\.]+)\",\"sysObjectID\":\".1.3.6.1.4.1.9.1.1208\"},{\"snmpget_except\":{\"oid\":\".1.3.6.1.2.1.1.5.0\",\"op\":\"!=\",\"value\":false},\"sysDescr_except\":\"Old IOS\",\"sysObjectID\":[\".1.3.6.1.4.1.9.1.1208\",\".1.3.6.1.4.1.9.1.1210\"]}],\"discovery_modules\":{\"applications\":true,\"arp-table\":false,\"bgp-peers\":true,\"diskio\":true,\"entity-physical\":true,\"ipmi\":false,\"vlans\":true,\"wireless\":false},\"empty_ifdescr\":true,\"good_if\":[\"GigabitEthernet0/0/0\",\"GigabitEthernet0/0/1\"],\"group\":\"routers\",\"icon\":\"router.png\",\"icons\":[\"router.png\",\"router_small.png\"],\"ifXmcbc\":false,\"ifname\":true,\"ignore_mount_string\":[\"/dev/shm\",\"/run\"],\"mib_dir\":\"/usr/share/snmp/mibs\",\"nobulk\":false,\"os\":\"cisco-ios\",\"over\":[{\"graph\":\"cpu_util\",\"text\":\"CPU Utilization\"},{\"graph\":\"mem_usage\",\"text\":\"Memory Usage\"}],\"poller_modules\":{\"applications\":true,\"arp-table\":true,\"bgp-peers\":false,\"cisco-asa-firewall\":true,\"entity-physical\":true,\"mempools\":true,\"ntp\":true,\"ports\":true,\"processors\":true,\"services\":false,\"stp\":true,\"vlans\":true},\"processor_stacked\":true,\"register_mibs\":{},\"rfc1628_compat\":false,\"snmp_max_oid\":\".1.3.6.1.2.1.2.2.1.2\",\"text\":\"Cisco IOS Router\",\"type\":\"network\"}",
+        "sha256": "cbdfc40c261e12fbfd3775caf03f9b4dcd7ea7dc475e2f8aa25655ce656909aa"
+      },
+      "tested_mutations": 2,
+      "admitted_invalid": []
+    },
+    {
+      "id": "benchson_train-o36016",
+      "schema_sha256": "8da4f9656b635cbc54a91453a6d1a2f8c3103478b5252b3be5742f50c484164f",
+      "reference_independently_valid": true,
+      "reference_admission": null,
+      "tested_mutations": 12,
+      "admitted_invalid": []
+    },
+    {
+      "id": "benchson_train-o89629",
+      "schema_sha256": "ac8256c4130821ee0c0955c8fb1850ce5286cffd299fdce2cffc0c920d056bb8",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "schema_property_order",
+        "wire": "{\"bad_hrSystemUptime\":false,\"bad_if\":[\"eth0\",\"eth1\"],\"bad_ifXEntry\":[\"ifXTable1\"],\"bad_if_regexp\":\"eth.*\",\"bad_snmpEngineTime\":true,\"bad_uptime\":false,\"discovery\":[{\"snmpget\":{\"oid\":\".1.3.6.1.2.1.1.5.0\",\"op\":\"=\",\"value\":\"router1\"},\"sysDescr\":\"Cisco IOS XE Software\",\"sysObjectID\":\".1.3.6.1.4.1.9.1.1208\"}],\"discovery_modules\":{\"applications\":true,\"arp-table\":false,\"bgp-peers\":true,\"diskio\":false,\"entity-physical\":true,\"fdb-table\":false,\"hr-device\":true,\"ip6-addresses\":false,\"ipmi\":true,\"ipv4-addresses\":true,\"ipv6-address\":false,\"ipv6-addresses\":true,\"junose-atm-vp\":false,\"libvirt-vminfo\":true,\"loadbalancers\":false,\"mef\":true,\"mempools\":false,\"ntp\":true,\"ospf\":false,\"ports\":true,\"ports-stack\":false,\"processors\":true,\"sensors\":false,\"services\":true,\"storage\":false,\"stp\":true,\"toner\":false,\"ucd-diskio\":true,\"ucd-mib\":false,\"vlans\":true,\"vmware-vminfo\":false,\"vrf\":true,\"wireless\":false},\"empty_ifdescr\":true,\"good_if\":[\"GigabitEthernet0/0\"],\"group\":\"router\",\"icon\":\"router.png\",\"icons\":[\"router.png\",\"router_small.png\"],\"ifXmcbc\":false,\"ifname\":true,\"ignore_mount_string\":[\"/dev/loop0\"],\"mib_dir\":\"/usr/share/snmp/mibs\",\"nobulk\":false,\"os\":\"linux\",\"over\":[{\"graph\":\"cpu\",\"text\":\"CPU Usage\"}],\"poller_modules\":{\"applications\":true,\"arp-table\":true,\"bgp-peers\":false,\"cisco-ace-loadbalancer\":true,\"cisco-ace-serverfarms\":false,\"cisco-asa-firewall\":true,\"cisco-cbqos\":false,\"cisco-cef\":true,\"cisco-ipsec-flow-monitor\":false,\"cisco-mac-accounting\":true,\"cisco-otv\":false,\"cisco-remote-access-monitor\":true,\"cisco-sla\":false,\"cisco-voice\":true,\"cisco-vpdn\":false,\"cisco-vrf-lite\":true,\"entity-physical\":false,\"fdb-table\":true,\"hr-mib\":false,\"ipSystemStats\":true,\"ipmi\":false,\"junose-atm-vp\":true,\"libvirt-vminfo\":false,\"loadbalancers\":true,\"mef\":false,\"mempools\":true,\"mib\":false,\"netscaler-vsvr\":true,\"netstats\":false,\"ntp\":true,\"ospf\":false,\"ports\":true,\"processors\":false,\"services\":true,\"storage\":false,\"stp\":true,\"tnms-nbi\":false,\"toner\":true,\"ucd-diskio\":false,\"ucd-mib\":true,\"vlans\":false,\"vmware-vminfo\":true,\"wifi\":false,\"wireless\":true},\"processor_stacked\":true,\"register_mibs\":{\"MY-MIB\":\"1.3.6.1.4.1.9999\"},\"rfc1628_compat\":false,\"text\":\"Cisco IOS XE\",\"type\":\"network\"}",
+        "sha256": "f125edb93ae75dd7d80e86c62b5edafd7b849ed668a9cc24e0fff80982d9b3d7"
+      },
+      "tested_mutations": 1,
+      "admitted_invalid": []
+    },
+    {
+      "id": "benchson_train-sp_310_Normalized",
+      "schema_sha256": "b2a10bec3ea30ac96c5aa11f9fd094e17519f0953d72668b7d19ce90f54aa3ad",
+      "reference_independently_valid": true,
+      "reference_admission": null,
+      "tested_mutations": 2,
+      "admitted_invalid": []
+    },
+    {
+      "id": "benchson_train-sp_332_Normalized",
+      "schema_sha256": "f9996883181d85e6aea9f3d3498b9d0a61563946d347ec9a486f15f3c4244426",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "schema_property_order",
+        "wire": "{\"failure\":{\"errors\":[\"Failed to parse JSON payload: unexpected token at position 57\"],\"timestamp\":\"2023-11-15T13:45:30Z\"},\"payload\":\"{\\\"schema\\\":\\\"iglu:com.snowplowanalytics.snowplow/event/jsonschema/1-0-0\\\",\\\"data\\\":{\\\"event_id\\\":\\\"123e4567-e89b-12d3-a456-426614174000\\\",\\\"collector_timestamp\\\":\\\"2023-11-15T13:45:30Z\\\",\\\"event_type\\\":\\\"page_view\\\"}}\",\"processor\":{\"artifact\":\"com.snowplowanalytics.snowplow.enrich\",\"version\":\"1.3.0\"}}",
+        "sha256": "ffe97cbac06a8ba8042c3b27ccce5a8661469e75c8f99a49125bea1760605bf7"
+      },
+      "tested_mutations": 2,
+      "admitted_invalid": [
+        {
+          "feature": "maxLength",
+          "mutation": "extend_pattern_string",
+          "schema_pointer": "/properties/processor/properties/version/maxLength",
+          "instance_pointer": "/processor/version",
+          "instance": {
+            "processor": {
+              "artifact": "com.snowplowanalytics.snowplow.enrich",
+              "version": "1.3.0000000000000000000000000000000000"
+            },
+            "payload": "{\"schema\":\"iglu:com.snowplowanalytics.snowplow/event/jsonschema/1-0-0\",\"data\":{\"event_id\":\"123e4567-e89b-12d3-a456-426614174000\",\"collector_timestamp\":\"2023-11-15T13:45:30Z\",\"event_type\":\"page_view\"}}",
+            "failure": {
+              "timestamp": "2023-11-15T13:45:30Z",
+              "errors": [
+                "Failed to parse JSON payload: unexpected token at position 57"
+              ]
+            }
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "maxLength",
+              "path": [
+                "processor",
+                "version"
+              ],
+              "schema_path": [
+                "properties",
+                "processor",
+                "properties",
+                "version",
+                "maxLength"
+              ],
+              "message": "'1.3.0000000000000000000000000000000000' is too long"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "schema_property_order",
+            "wire": "{\"failure\":{\"errors\":[\"Failed to parse JSON payload: unexpected token at position 57\"],\"timestamp\":\"2023-11-15T13:45:30Z\"},\"payload\":\"{\\\"schema\\\":\\\"iglu:com.snowplowanalytics.snowplow/event/jsonschema/1-0-0\\\",\\\"data\\\":{\\\"event_id\\\":\\\"123e4567-e89b-12d3-a456-426614174000\\\",\\\"collector_timestamp\\\":\\\"2023-11-15T13:45:30Z\\\",\\\"event_type\\\":\\\"page_view\\\"}}\",\"processor\":{\"artifact\":\"com.snowplowanalytics.snowplow.enrich\",\"version\":\"1.3.0000000000000000000000000000000000\"}}",
+            "sha256": "870073b37ac96bc9a4e576b8d51f2f73752896aa0471e6d9bc6e11be4c018fe4"
+          }
+        },
+        {
+          "feature": "maxLength",
+          "mutation": "repeat_pattern_string",
+          "schema_pointer": "/properties/processor/properties/version/maxLength",
+          "instance_pointer": "/processor/version",
+          "instance": {
+            "processor": {
+              "artifact": "com.snowplowanalytics.snowplow.enrich",
+              "version": "1.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.0"
+            },
+            "payload": "{\"schema\":\"iglu:com.snowplowanalytics.snowplow/event/jsonschema/1-0-0\",\"data\":{\"event_id\":\"123e4567-e89b-12d3-a456-426614174000\",\"collector_timestamp\":\"2023-11-15T13:45:30Z\",\"event_type\":\"page_view\"}}",
+            "failure": {
+              "timestamp": "2023-11-15T13:45:30Z",
+              "errors": [
+                "Failed to parse JSON payload: unexpected token at position 57"
+              ]
+            }
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "maxLength",
+              "path": [
+                "processor",
+                "version"
+              ],
+              "schema_path": [
+                "properties",
+                "processor",
+                "properties",
+                "version",
+                "maxLength"
+              ],
+              "message": "'1.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.0' is too long"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "schema_property_order",
+            "wire": "{\"failure\":{\"errors\":[\"Failed to parse JSON payload: unexpected token at position 57\"],\"timestamp\":\"2023-11-15T13:45:30Z\"},\"payload\":\"{\\\"schema\\\":\\\"iglu:com.snowplowanalytics.snowplow/event/jsonschema/1-0-0\\\",\\\"data\\\":{\\\"event_id\\\":\\\"123e4567-e89b-12d3-a456-426614174000\\\",\\\"collector_timestamp\\\":\\\"2023-11-15T13:45:30Z\\\",\\\"event_type\\\":\\\"page_view\\\"}}\",\"processor\":{\"artifact\":\"com.snowplowanalytics.snowplow.enrich\",\"version\":\"1.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.01.3.0\"}}",
+            "sha256": "882b69d2dc4e485f5027fc3e9381eeb965834c0634800b6895d554891a47b042"
+          }
+        }
+      ]
+    },
+    {
+      "id": "benchson_train-sp_337_Normalized",
+      "schema_sha256": "14e4fbae945a6de0b23ad86d6cbd9103d7ad8e7caab9207960afe91def666caf",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "schema_property_order",
+        "wire": "{\"failure\":{\"error\":{\"location\":\"bigquery_loader.py:87\",\"message\":\"Failed to insert payload into BigQuery due to service outage\",\"reason\":\"BigQuery service unavailable\"}},\"payload\":\"{\\\"event\\\":\\\"page_view\\\",\\\"user_id\\\":\\\"12345\\\",\\\"timestamp\\\":\\\"2026-06-27T15:42:10Z\\\"}\",\"processor\":{\"artifact\":\"snowplow-bigquery-repeater\",\"version\":\"2.5.0\"}}",
+        "sha256": "51e4256786e8c17a317a2e3b22a6cfed4fc19051298cbc6aebb9e2f75f7c3605"
+      },
+      "tested_mutations": 2,
+      "admitted_invalid": [
+        {
+          "feature": "maxLength",
+          "mutation": "extend_pattern_string",
+          "schema_pointer": "/properties/processor/properties/version/maxLength",
+          "instance_pointer": "/processor/version",
+          "instance": {
+            "payload": "{\"event\":\"page_view\",\"user_id\":\"12345\",\"timestamp\":\"2026-06-27T15:42:10Z\"}",
+            "failure": {
+              "error": {
+                "location": "bigquery_loader.py:87",
+                "message": "Failed to insert payload into BigQuery due to service outage",
+                "reason": "BigQuery service unavailable"
+              }
+            },
+            "processor": {
+              "artifact": "snowplow-bigquery-repeater",
+              "version": "2.5.0000000000000000000000000000000000"
+            }
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "maxLength",
+              "path": [
+                "processor",
+                "version"
+              ],
+              "schema_path": [
+                "properties",
+                "processor",
+                "properties",
+                "version",
+                "maxLength"
+              ],
+              "message": "'2.5.0000000000000000000000000000000000' is too long"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "schema_property_order",
+            "wire": "{\"failure\":{\"error\":{\"location\":\"bigquery_loader.py:87\",\"message\":\"Failed to insert payload into BigQuery due to service outage\",\"reason\":\"BigQuery service unavailable\"}},\"payload\":\"{\\\"event\\\":\\\"page_view\\\",\\\"user_id\\\":\\\"12345\\\",\\\"timestamp\\\":\\\"2026-06-27T15:42:10Z\\\"}\",\"processor\":{\"artifact\":\"snowplow-bigquery-repeater\",\"version\":\"2.5.0000000000000000000000000000000000\"}}",
+            "sha256": "5d7961c93f6a651d64b9beff035f23a57324ffee30127ae877a01213a49a03d3"
+          }
+        },
+        {
+          "feature": "maxLength",
+          "mutation": "repeat_pattern_string",
+          "schema_pointer": "/properties/processor/properties/version/maxLength",
+          "instance_pointer": "/processor/version",
+          "instance": {
+            "payload": "{\"event\":\"page_view\",\"user_id\":\"12345\",\"timestamp\":\"2026-06-27T15:42:10Z\"}",
+            "failure": {
+              "error": {
+                "location": "bigquery_loader.py:87",
+                "message": "Failed to insert payload into BigQuery due to service outage",
+                "reason": "BigQuery service unavailable"
+              }
+            },
+            "processor": {
+              "artifact": "snowplow-bigquery-repeater",
+              "version": "2.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.0"
+            }
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "maxLength",
+              "path": [
+                "processor",
+                "version"
+              ],
+              "schema_path": [
+                "properties",
+                "processor",
+                "properties",
+                "version",
+                "maxLength"
+              ],
+              "message": "'2.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.0' is too long"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "schema_property_order",
+            "wire": "{\"failure\":{\"error\":{\"location\":\"bigquery_loader.py:87\",\"message\":\"Failed to insert payload into BigQuery due to service outage\",\"reason\":\"BigQuery service unavailable\"}},\"payload\":\"{\\\"event\\\":\\\"page_view\\\",\\\"user_id\\\":\\\"12345\\\",\\\"timestamp\\\":\\\"2026-06-27T15:42:10Z\\\"}\",\"processor\":{\"artifact\":\"snowplow-bigquery-repeater\",\"version\":\"2.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.02.5.0\"}}",
+            "sha256": "76ec9e5b50a8c89a9be6900473ccfb75313a589a19ece4c22baaf96b5b73ed36"
+          }
+        }
+      ]
+    },
+    {
+      "id": "benchson_train-sp_353_Normalized",
+      "schema_sha256": "a6a11b9b3c6edf60a9682217d2ecb5f0e8a3edadb2bbf17faf5e7b97b6f738b5",
+      "reference_independently_valid": true,
+      "reference_admission": null,
+      "tested_mutations": 4,
+      "admitted_invalid": []
+    },
+    {
+      "id": "mdonigian-eval-042",
+      "schema_sha256": "30bf2842eb888c5d60bfc5592782cfbca2f67100956313e099263c2376bf0a1c",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"hive_varroa_load_perc\":3.5,\"comb_spacing_mm\":12,\"queen_mark_code\":\"R-042\",\"brood_humidity_relative\":62,\"sugar_feeding_kg\":2.5,\"sample_frame_ids\":[0,2,5]}",
+        "sha256": "b957db99288ea6784a81d3ca3e6f6f7dde6cacfc623d07d1f413de2aa893a2fa"
+      },
+      "tested_mutations": 1,
+      "admitted_invalid": [
+        {
+          "feature": "uniqueItems_scalars",
+          "mutation": "duplicate_item",
+          "schema_pointer": "/properties/sample_frame_ids/uniqueItems",
+          "instance_pointer": "/sample_frame_ids",
+          "instance": {
+            "hive_varroa_load_perc": 3.5,
+            "comb_spacing_mm": 12,
+            "queen_mark_code": "R-042",
+            "brood_humidity_relative": 62,
+            "sugar_feeding_kg": 2.5,
+            "sample_frame_ids": [
+              0,
+              0,
+              5
+            ]
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "uniqueItems",
+              "path": [
+                "sample_frame_ids"
+              ],
+              "schema_path": [
+                "properties",
+                "sample_frame_ids",
+                "uniqueItems"
+              ],
+              "message": "[0, 0, 5] has non-unique elements"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"hive_varroa_load_perc\":3.5,\"comb_spacing_mm\":12,\"queen_mark_code\":\"R-042\",\"brood_humidity_relative\":62,\"sugar_feeding_kg\":2.5,\"sample_frame_ids\":[0,0,5]}",
+            "sha256": "26cfd7ead12bfed7d93ad087cdc806a0769c1bbbed67d70a3b71779fd836030b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-052",
+      "schema_sha256": "a6802bcc4639a7261635657eb69c9ad16b7a50e66ed0114568e21eff6da956f8",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"cave_passage_code\":\"CAVE-TR08\",\"surveyed_length_m\":1280.5,\"ceiling_height_m\":4.25,\"speleothem_density_per_km\":320.0,\"dissolved_ion_total_mg_l\":142.3,\"laser_scan_points_count\":4523000,\"waypoint_markers\":[3,7,15,22],\"survey_night_time\":true}",
+        "sha256": "e704defd6d2467eed72079dab91d08865d6035396ed0a197d77487f3b23b5490"
+      },
+      "tested_mutations": 1,
+      "admitted_invalid": [
+        {
+          "feature": "uniqueItems_scalars",
+          "mutation": "duplicate_item",
+          "schema_pointer": "/properties/waypoint_markers/uniqueItems",
+          "instance_pointer": "/waypoint_markers",
+          "instance": {
+            "cave_passage_code": "CAVE-TR08",
+            "surveyed_length_m": 1280.5,
+            "ceiling_height_m": 4.25,
+            "speleothem_density_per_km": 320.0,
+            "dissolved_ion_total_mg_l": 142.3,
+            "laser_scan_points_count": 4523000,
+            "waypoint_markers": [
+              3,
+              3,
+              15,
+              22
+            ],
+            "survey_night_time": true
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "uniqueItems",
+              "path": [
+                "waypoint_markers"
+              ],
+              "schema_path": [
+                "properties",
+                "waypoint_markers",
+                "uniqueItems"
+              ],
+              "message": "[3, 3, 15, 22] has non-unique elements"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"cave_passage_code\":\"CAVE-TR08\",\"surveyed_length_m\":1280.5,\"ceiling_height_m\":4.25,\"speleothem_density_per_km\":320.0,\"dissolved_ion_total_mg_l\":142.3,\"laser_scan_points_count\":4523000,\"waypoint_markers\":[3,3,15,22],\"survey_night_time\":true}",
+            "sha256": "6744113fb84471ec41d6155d5c187b032a928df7caec2e12247a0c3f0f77cc93"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-063",
+      "schema_sha256": "9ec5a9c73d440cb7de44a4a7d4ee7a2a159baf60eac8d3306b35ff9427fbfae1",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"callsign_prefix\":\"VR-AX\",\"antenna_gain_dbi\":6.5,\"mast_height_m\":45.2,\"frequency_primary_mhz\":145.0,\"SWR_nominal\":1.5,\"installation_year\":1978,\"feedline_type_code\":\"LMR400\",\"inspected_last_months\":12,\"attachments_serials\":[\"AS-01234\",\"AS-54321\"]}",
+        "sha256": "c1af1a9f748a611adb35f80fb68f51e2d2cb3f0c12790d6edf4510c3ea3ebfef"
+      },
+      "tested_mutations": 1,
+      "admitted_invalid": [
+        {
+          "feature": "uniqueItems_scalars",
+          "mutation": "duplicate_item",
+          "schema_pointer": "/properties/attachments_serials/uniqueItems",
+          "instance_pointer": "/attachments_serials",
+          "instance": {
+            "callsign_prefix": "VR-AX",
+            "antenna_gain_dbi": 6.5,
+            "mast_height_m": 45.2,
+            "frequency_primary_mhz": 145.0,
+            "SWR_nominal": 1.5,
+            "installation_year": 1978,
+            "feedline_type_code": "LMR400",
+            "inspected_last_months": 12,
+            "attachments_serials": [
+              "AS-01234",
+              "AS-01234"
+            ]
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "uniqueItems",
+              "path": [
+                "attachments_serials"
+              ],
+              "schema_path": [
+                "properties",
+                "attachments_serials",
+                "uniqueItems"
+              ],
+              "message": "['AS-01234', 'AS-01234'] has non-unique elements"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"callsign_prefix\":\"VR-AX\",\"antenna_gain_dbi\":6.5,\"mast_height_m\":45.2,\"frequency_primary_mhz\":145.0,\"SWR_nominal\":1.5,\"installation_year\":1978,\"feedline_type_code\":\"LMR400\",\"inspected_last_months\":12,\"attachments_serials\":[\"AS-01234\",\"AS-01234\"]}",
+            "sha256": "b10abfd6760a6528e68a06efcbd77c35d1bb35fad63f4f2b8f3e000028504835"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-160",
+      "schema_sha256": "0561539a332b5743ca5640bf08f8d5690f26f61f7e42f4cddee754d7a2d876c7",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"contest_code\":\"BBQ-101\",\"pit_id_tag\":\"PIT7\",\"smoke_ring_score\":8.5,\"bark_depth_mm\":6,\"sauce_balance_index\":72.5,\"judging_panel\":{\"lead_judge\":{\"credential_badge\":\"JB-12345\",\"accreditation\":{\"cert_series\":\"RC/042\",\"expiry_year\":2026,\"accreditation_tier\":\"national\"}},\"assistant_count\":2,\"scoring_rubric_version\":\"v2.1\"},\"venue_microclimate\":{\"humidity_pct\":58.3,\"wind_shear_index\":1.2}}",
+        "sha256": "c6fdbc36fbaf2fb64eaeb4f55486afc9f854212f8cb43a61d5c3ee6b7e2840ad"
+      },
+      "tested_mutations": 1,
+      "admitted_invalid": []
+    },
+    {
+      "id": "mdonigian-eval-208",
+      "schema_sha256": "d4b2b4e1243f2937bb6fa4cd8c9d24e4abe1cb67ff3dbcc650ac6ac63c373520",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"sample_batch_code\":\"VA-ABC-2026\",\"ash_particle_size_um\":[12.5,3.2,0.4,0.02,7.0],\"tephra_color\":\"basaltic-black\",\"volatile_fraction_percent\":2.7,\"microscope_imagery\":[{\"image_hash\":\"da39a3ee5e6b4b0d3255bfef95601890afd80709\",\"magnification\":\"100x\",\"note\":\"angular shards visible\"},{\"image_hash\":\"a1b2c3d4e5f60123456789abcdef0123456789ab\",\"magnification\":\"200x\",\"note\":\"glassy vesicles noted\"},{\"image_hash\":\"1234567890abcdef1234567890abcdef12345678\",\"magnification\":\"500x\",\"note\":\"fine ash coatings\"}],\"collector_callsign\":\"C-HT-07\",\"storage_box_id\":\"BOX-042\"}",
+        "sha256": "b4d4fb9d2de64532dbb95ecbf7a6f24f2eb9bdeec87350a046ffd7bd6ff51bac"
+      },
+      "tested_mutations": 1,
+      "admitted_invalid": []
+    },
+    {
+      "id": "mdonigian-eval-219",
+      "schema_sha256": "06a1b030403a3f70f74d4cf18bcf8ebd3860063b0601082dad7eaef0d0193cdc",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"site_code\":\"PD-2026A\",\"strata_records\":[{\"fossil_tag\":\"FOS-A1B2C\",\"taxon_group\":\"theropoda\",\"specimen_count\":3,\"depth_cm\":145.5,\"preservation\":\"permineralized\"},{\"fossil_tag\":\"FOS-9Z8Y7\",\"taxon_group\":\"bivalvia\",\"specimen_count\":24,\"depth_cm\":12,\"preservation\":\"mold_cast\"},{\"fossil_tag\":\"FOS-ABCDE\",\"taxon_group\":\"mammalia\",\"specimen_count\":1,\"depth_cm\":650,\"preservation\":\"compression\"}],\"dating_methods\":[\"biostratigraphy\",\"radiocarbon\",\"paleomagnetism\"],\"lead_field_worker\":{\"callsign_prefix\":\"RKV\",\"badge_number\":\"0273\"},\"sediment_matrix\":{\"grain_size\":\"silt\",\"organic_content_pct\":3.7},\"site_orientation_deg\":142,\"notes_ref\":\"Field notes reference C12.\"}",
+        "sha256": "de35661049ade77c442b007c81da96e4e3bf5027d3c5f53e32765f5a81605c17"
+      },
+      "tested_mutations": 1,
+      "admitted_invalid": [
+        {
+          "feature": "uniqueItems_scalars",
+          "mutation": "duplicate_item",
+          "schema_pointer": "/properties/dating_methods/uniqueItems",
+          "instance_pointer": "/dating_methods",
+          "instance": {
+            "site_code": "PD-2026A",
+            "strata_records": [
+              {
+                "fossil_tag": "FOS-A1B2C",
+                "taxon_group": "theropoda",
+                "specimen_count": 3,
+                "depth_cm": 145.5,
+                "preservation": "permineralized"
+              },
+              {
+                "fossil_tag": "FOS-9Z8Y7",
+                "taxon_group": "bivalvia",
+                "specimen_count": 24,
+                "depth_cm": 12,
+                "preservation": "mold_cast"
+              },
+              {
+                "fossil_tag": "FOS-ABCDE",
+                "taxon_group": "mammalia",
+                "specimen_count": 1,
+                "depth_cm": 650,
+                "preservation": "compression"
+              }
+            ],
+            "dating_methods": [
+              "biostratigraphy",
+              "biostratigraphy",
+              "paleomagnetism"
+            ],
+            "lead_field_worker": {
+              "callsign_prefix": "RKV",
+              "badge_number": "0273"
+            },
+            "sediment_matrix": {
+              "grain_size": "silt",
+              "organic_content_pct": 3.7
+            },
+            "site_orientation_deg": 142,
+            "notes_ref": "Field notes reference C12."
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "uniqueItems",
+              "path": [
+                "dating_methods"
+              ],
+              "schema_path": [
+                "properties",
+                "dating_methods",
+                "uniqueItems"
+              ],
+              "message": "['biostratigraphy', 'biostratigraphy', 'paleomagnetism'] has non-unique elements"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"site_code\":\"PD-2026A\",\"strata_records\":[{\"fossil_tag\":\"FOS-A1B2C\",\"taxon_group\":\"theropoda\",\"specimen_count\":3,\"depth_cm\":145.5,\"preservation\":\"permineralized\"},{\"fossil_tag\":\"FOS-9Z8Y7\",\"taxon_group\":\"bivalvia\",\"specimen_count\":24,\"depth_cm\":12,\"preservation\":\"mold_cast\"},{\"fossil_tag\":\"FOS-ABCDE\",\"taxon_group\":\"mammalia\",\"specimen_count\":1,\"depth_cm\":650,\"preservation\":\"compression\"}],\"dating_methods\":[\"biostratigraphy\",\"biostratigraphy\",\"paleomagnetism\"],\"lead_field_worker\":{\"callsign_prefix\":\"RKV\",\"badge_number\":\"0273\"},\"sediment_matrix\":{\"grain_size\":\"silt\",\"organic_content_pct\":3.7},\"site_orientation_deg\":142,\"notes_ref\":\"Field notes reference C12.\"}",
+            "sha256": "667d8bd4eb3c645239fe8bc292230c61ddb86747bdf05d86763ec8ce0b9479d8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-253",
+      "schema_sha256": "6417db45e8c6dc0e9232c76f1a82b84bc9af5463b4a37f0de6b72c9928c49f63",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"callsign_prefix\":\"STMR\",\"scoring_mode\":\"precision\",\"smoke_ring_mm\":42.5}",
+        "sha256": "fbccb3ef1b93515f70a232739e9384c936693e64eed24e8c92956e358dd44bb1"
+      },
+      "tested_mutations": 1,
+      "admitted_invalid": [
+        {
+          "feature": "conditional_then",
+          "mutation": "remove_conditionally_required_smoke_ring_mm",
+          "schema_pointer": "/if",
+          "instance_pointer": "",
+          "instance": {
+            "callsign_prefix": "STMR",
+            "scoring_mode": "precision"
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "required",
+              "path": [],
+              "schema_path": [
+                "then",
+                "required"
+              ],
+              "message": "'smoke_ring_mm' is a required property"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"callsign_prefix\":\"STMR\",\"scoring_mode\":\"precision\"}",
+            "sha256": "2f1b7329489bfe261a49fba8e0e6a009ade95a82d0c53d3da499f33825d04bb3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-255",
+      "schema_sha256": "b48ec304f53c4ab09226fae2f49f86274c85607d14a4cac0a53dbbec68bd7162",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"cave_aisle\":\"North Passage 3\",\"affinage_weeks\":16,\"rind_microlattice\":true,\"culture_lineage\":\"Lactococcus lactis subsp. cremoris - Alpine strain CL-17\"}",
+        "sha256": "b209f44f32288dd92f9b700006db470362699c55cbafea1df80b8e4704445d2d"
+      },
+      "tested_mutations": 1,
+      "admitted_invalid": [
+        {
+          "feature": "conditional_then",
+          "mutation": "remove_conditionally_required_culture_lineage",
+          "schema_pointer": "/if",
+          "instance_pointer": "",
+          "instance": {
+            "cave_aisle": "North Passage 3",
+            "affinage_weeks": 16,
+            "rind_microlattice": true
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "required",
+              "path": [],
+              "schema_path": [
+                "then",
+                "required"
+              ],
+              "message": "'culture_lineage' is a required property"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"cave_aisle\":\"North Passage 3\",\"affinage_weeks\":16,\"rind_microlattice\":true}",
+            "sha256": "d01d788143228f463dafa3aa7a5a36f03ba274f273d3493a9301c3dfaa95b986"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-262",
+      "schema_sha256": "471c58a99f3056d1bf1a06c6a409e70d4042f5536feafef02c999d0151f70aaa",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"coupe_id\":\"TR0456\",\"harvest_type\":\"clearcut\",\"timber_volume_m3\":2350.5,\"skid_trail_count\":7,\"mitigation_actions\":[\"schedule heavy-machine work during the driest windows to limit rutting\",\"install waterbars and recontour each skid trail to prevent erosion\",\"perform targeted subsoiling on compacted sections to restore soil porosity\"]}",
+        "sha256": "c418f9ca0a2142ec2172a2091f33438217da6a7d81709ddfa85678919824bf77"
+      },
+      "tested_mutations": 2,
+      "admitted_invalid": [
+        {
+          "feature": "conditional_then",
+          "mutation": "remove_conditionally_required_skid_trail_count",
+          "schema_pointer": "/if",
+          "instance_pointer": "",
+          "instance": {
+            "coupe_id": "TR0456",
+            "harvest_type": "clearcut",
+            "timber_volume_m3": 2350.5,
+            "mitigation_actions": [
+              "schedule heavy-machine work during the driest windows to limit rutting",
+              "install waterbars and recontour each skid trail to prevent erosion",
+              "perform targeted subsoiling on compacted sections to restore soil porosity"
+            ]
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "required",
+              "path": [],
+              "schema_path": [
+                "then",
+                "required"
+              ],
+              "message": "'skid_trail_count' is a required property"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"coupe_id\":\"TR0456\",\"harvest_type\":\"clearcut\",\"timber_volume_m3\":2350.5,\"mitigation_actions\":[\"schedule heavy-machine work during the driest windows to limit rutting\",\"install waterbars and recontour each skid trail to prevent erosion\",\"perform targeted subsoiling on compacted sections to restore soil porosity\"]}",
+            "sha256": "1bbaaf0eb3b98bda728ee4e4a17fb8ad0f460169778178ba9642c740b416abb8"
+          }
+        },
+        {
+          "feature": "conditional_then",
+          "mutation": "remove_conditionally_required_mitigation_actions",
+          "schema_pointer": "/if",
+          "instance_pointer": "",
+          "instance": {
+            "coupe_id": "TR0456",
+            "harvest_type": "clearcut",
+            "timber_volume_m3": 2350.5,
+            "skid_trail_count": 7
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "required",
+              "path": [],
+              "schema_path": [
+                "then",
+                "required"
+              ],
+              "message": "'mitigation_actions' is a required property"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"coupe_id\":\"TR0456\",\"harvest_type\":\"clearcut\",\"timber_volume_m3\":2350.5,\"skid_trail_count\":7}",
+            "sha256": "f3336b484e43b039bcb36be5817bc7722bcea2eddf1e83830072c61128fb9415"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-269",
+      "schema_sha256": "b0527adf9dcfa6f8751e21177f08b1709697ae6fc3469e6724d369f14ea87ec9",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"movement_caliber\":\"ETA-2468\",\"case_alloy\":\"14k\",\"patina_grade\":7,\"provenance_records\":[\"1972 original sales invoice from Hamilton & Co.\",\"1989 service receipt from an authorized center\",\"original owner\u2019s estate transfer paperwork\"],\"service_history_coded\":\"1\",\"has_original_box\":true}",
+        "sha256": "e8f961648b6f17baacb61fe96f8b9863651d9d371acaa1408e52dc5cce7b3ada"
+      },
+      "tested_mutations": 1,
+      "admitted_invalid": [
+        {
+          "feature": "conditional_then",
+          "mutation": "remove_conditionally_required_provenance_records",
+          "schema_pointer": "/if",
+          "instance_pointer": "",
+          "instance": {
+            "movement_caliber": "ETA-2468",
+            "case_alloy": "14k",
+            "patina_grade": 7,
+            "service_history_coded": "1",
+            "has_original_box": true
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "required",
+              "path": [],
+              "schema_path": [
+                "then",
+                "required"
+              ],
+              "message": "'provenance_records' is a required property"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"movement_caliber\":\"ETA-2468\",\"case_alloy\":\"14k\",\"patina_grade\":7,\"service_history_coded\":\"1\",\"has_original_box\":true}",
+            "sha256": "4f8e66c6a80f8a3862af677cb924336c21e698c21c67c5486ad34c14fcf34189"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-272",
+      "schema_sha256": "06d47c714684300c609a5a23bc8b700428d0c9857e300c677f90d3f3db331eb5",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"movement_calibre\":\"Valjoux 72\",\"case_metal\":\"gold\",\"dial_patina_score\":38,\"complications\":[\"chronograph\",\"small seconds\"],\"karat_mark\":18,\"hallmark_image_id\":\"hallmark_18k_203.jpg\"}",
+        "sha256": "c3464a2e0e39c3b9b127798f259d1970a89fedb938b06894670c5f4e98e50b3d"
+      },
+      "tested_mutations": 1,
+      "admitted_invalid": [
+        {
+          "feature": "uniqueItems_scalars",
+          "mutation": "duplicate_item",
+          "schema_pointer": "/properties/complications/uniqueItems",
+          "instance_pointer": "/complications",
+          "instance": {
+            "movement_calibre": "Valjoux 72",
+            "case_metal": "gold",
+            "dial_patina_score": 38,
+            "complications": [
+              "chronograph",
+              "chronograph"
+            ],
+            "karat_mark": 18,
+            "hallmark_image_id": "hallmark_18k_203.jpg"
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "uniqueItems",
+              "path": [
+                "complications"
+              ],
+              "schema_path": [
+                "properties",
+                "complications",
+                "uniqueItems"
+              ],
+              "message": "['chronograph', 'chronograph'] has non-unique elements"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"movement_calibre\":\"Valjoux 72\",\"case_metal\":\"gold\",\"dial_patina_score\":38,\"complications\":[\"chronograph\",\"chronograph\"],\"karat_mark\":18,\"hallmark_image_id\":\"hallmark_18k_203.jpg\"}",
+            "sha256": "492cbe1b2c133ffb6c160a26f8ca6c960906ba80a0b36012b209ff87591b132b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-274",
+      "schema_sha256": "fcb9bf7e3bf8bdd854b1e8008e2fd1c66551a986d7390a52daefcd9588b4c261",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"tyer_tag\":\"tz_angler7\",\"hook_size\":12,\"pattern_family\":\"nymph\",\"materials\":[\"pheasant tail fibers\",\"peacock herl\",\"fine copper wire\",\"micro dubbing\",\"UTC 70 thread\"],\"bead_head_mm\":2.8}",
+        "sha256": "ab8030750e611c216042f8bb42a2d77f59cf8ea29db3f6a4ad0e4a007bd33646"
+      },
+      "tested_mutations": 1,
+      "admitted_invalid": [
+        {
+          "feature": "conditional_then",
+          "mutation": "remove_conditionally_required_bead_head_mm",
+          "schema_pointer": "/if",
+          "instance_pointer": "",
+          "instance": {
+            "tyer_tag": "tz_angler7",
+            "hook_size": 12,
+            "pattern_family": "nymph",
+            "materials": [
+              "pheasant tail fibers",
+              "peacock herl",
+              "fine copper wire",
+              "micro dubbing",
+              "UTC 70 thread"
+            ]
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "required",
+              "path": [],
+              "schema_path": [
+                "then",
+                "required"
+              ],
+              "message": "'bead_head_mm' is a required property"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"tyer_tag\":\"tz_angler7\",\"hook_size\":12,\"pattern_family\":\"nymph\",\"materials\":[\"pheasant tail fibers\",\"peacock herl\",\"fine copper wire\",\"micro dubbing\",\"UTC 70 thread\"]}",
+            "sha256": "0c772cd5c6fda1bc9d0f6e10e26e1f6c367467a5b9be2daadbc2dc853fffd80c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-276",
+      "schema_sha256": "7ce04be372a4b2ed2c0dd789c12d419d52e5bcb9d567a69f01951de0c28ae454",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"affineur_id\":\"AF123\",\"cheese_varietal_code\":\"TOMME-07\",\"rind_treatment\":\"washed\",\"wash_frequency_days\":3,\"pasteurization_status\":\"raw\",\"batch_trace_code\":\"BT-20250304-77\"}",
+        "sha256": "e32442d7f31b4a6fa9234f7b01b602ab57dd539f2509fe5fc655c42448b828e3"
+      },
+      "tested_mutations": 2,
+      "admitted_invalid": [
+        {
+          "feature": "conditional_then",
+          "mutation": "remove_conditionally_required_wash_frequency_days",
+          "schema_pointer": "/if",
+          "instance_pointer": "",
+          "instance": {
+            "affineur_id": "AF123",
+            "cheese_varietal_code": "TOMME-07",
+            "rind_treatment": "washed",
+            "pasteurization_status": "raw",
+            "batch_trace_code": "BT-20250304-77"
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "required",
+              "path": [],
+              "schema_path": [
+                "then",
+                "required"
+              ],
+              "message": "'wash_frequency_days' is a required property"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"affineur_id\":\"AF123\",\"cheese_varietal_code\":\"TOMME-07\",\"rind_treatment\":\"washed\",\"pasteurization_status\":\"raw\",\"batch_trace_code\":\"BT-20250304-77\"}",
+            "sha256": "fd8b86937c12a50799448f4981c34752df20d1854cde79b86aeef872229cf725"
+          }
+        },
+        {
+          "feature": "conditional_then",
+          "mutation": "remove_conditionally_required_batch_trace_code",
+          "schema_pointer": "/allOf/0/if",
+          "instance_pointer": "",
+          "instance": {
+            "affineur_id": "AF123",
+            "cheese_varietal_code": "TOMME-07",
+            "rind_treatment": "washed",
+            "wash_frequency_days": 3,
+            "pasteurization_status": "raw"
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "required",
+              "path": [],
+              "schema_path": [
+                "allOf",
+                0,
+                "then",
+                "required"
+              ],
+              "message": "'batch_trace_code' is a required property"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"affineur_id\":\"AF123\",\"cheese_varietal_code\":\"TOMME-07\",\"rind_treatment\":\"washed\",\"wash_frequency_days\":3,\"pasteurization_status\":\"raw\"}",
+            "sha256": "7a5973c20fbd18448f75c1bdd66f19cc759e10252738272aae59e405e23ad0c8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-283",
+      "schema_sha256": "be712a0d5346b696567e851c091e2c79c5925d4751722f7637e1aff84e3358f3",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"fly_id\":\"FLY-AB12C3\",\"hook_size\":12,\"thread_denier\":1.2,\"pattern_family\":\"nymph\",\"body_length_mm\":14.5,\"bead_material\":\"tungsten\",\"bead_diameter_mm\":3.2}",
+        "sha256": "1e94c7d6300c3e4ccb758ac57a289e3089614a5e5d26e1b898250433e9822ffb"
+      },
+      "tested_mutations": 2,
+      "admitted_invalid": [
+        {
+          "feature": "conditional_then",
+          "mutation": "remove_conditionally_required_bead_material",
+          "schema_pointer": "/else/if",
+          "instance_pointer": "",
+          "instance": {
+            "fly_id": "FLY-AB12C3",
+            "hook_size": 12,
+            "thread_denier": 1.2,
+            "pattern_family": "nymph",
+            "body_length_mm": 14.5,
+            "bead_diameter_mm": 3.2
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "required",
+              "path": [],
+              "schema_path": [
+                "else",
+                "then",
+                "required"
+              ],
+              "message": "'bead_material' is a required property"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"fly_id\":\"FLY-AB12C3\",\"hook_size\":12,\"thread_denier\":1.2,\"pattern_family\":\"nymph\",\"body_length_mm\":14.5,\"bead_diameter_mm\":3.2}",
+            "sha256": "907bb503bb73e812da716b9f69cd9352ed248c7c2bb35ca4fa6edbd15899e9d3"
+          }
+        },
+        {
+          "feature": "conditional_then",
+          "mutation": "remove_conditionally_required_bead_diameter_mm",
+          "schema_pointer": "/else/if",
+          "instance_pointer": "",
+          "instance": {
+            "fly_id": "FLY-AB12C3",
+            "hook_size": 12,
+            "thread_denier": 1.2,
+            "pattern_family": "nymph",
+            "body_length_mm": 14.5,
+            "bead_material": "tungsten"
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "required",
+              "path": [],
+              "schema_path": [
+                "else",
+                "then",
+                "required"
+              ],
+              "message": "'bead_diameter_mm' is a required property"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"fly_id\":\"FLY-AB12C3\",\"hook_size\":12,\"thread_denier\":1.2,\"pattern_family\":\"nymph\",\"body_length_mm\":14.5,\"bead_material\":\"tungsten\"}",
+            "sha256": "a3289141d5eda53f9cf2d0d5bb38831ab971414faf01acaf58c46e115d1bec32"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-284",
+      "schema_sha256": "df4bd292f397c8375e8d6c11eb51b0aea585bc74f1c81a78c22a17632b358cfe",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"inspection_id\":\"MSI-TRX-0247\",\"vessel_imo\":\"9345678\",\"vessel_type\":\"tanker\",\"hull_keel_condition\":\"corroded\",\"hull_thickness_mm\":18.5,\"ballast_tank_slam\":true,\"corrosion_report\":{\"anode_loss_pct\":42.5,\"penetration_sites\":2},\"hazmat_certificate_id\":\"HZ-9KM4P\"}",
+        "sha256": "6b4965a654372f673d79fc99fd03e9442bf642b8f391a9b40cb5d1d104b8f0c0"
+      },
+      "tested_mutations": 2,
+      "admitted_invalid": [
+        {
+          "feature": "conditional_then",
+          "mutation": "remove_conditionally_required_hazmat_certificate_id",
+          "schema_pointer": "/if",
+          "instance_pointer": "",
+          "instance": {
+            "inspection_id": "MSI-TRX-0247",
+            "vessel_imo": "9345678",
+            "vessel_type": "tanker",
+            "hull_keel_condition": "corroded",
+            "hull_thickness_mm": 18.5,
+            "ballast_tank_slam": true,
+            "corrosion_report": {
+              "anode_loss_pct": 42.5,
+              "penetration_sites": 2
+            }
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "required",
+              "path": [],
+              "schema_path": [
+                "then",
+                "required"
+              ],
+              "message": "'hazmat_certificate_id' is a required property"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"inspection_id\":\"MSI-TRX-0247\",\"vessel_imo\":\"9345678\",\"vessel_type\":\"tanker\",\"hull_keel_condition\":\"corroded\",\"hull_thickness_mm\":18.5,\"ballast_tank_slam\":true,\"corrosion_report\":{\"anode_loss_pct\":42.5,\"penetration_sites\":2}}",
+            "sha256": "fe4a39ddbd976102686e84a503882049648063143f3f1150d57b20cc3c2ae24d"
+          }
+        },
+        {
+          "feature": "conditional_then",
+          "mutation": "remove_conditionally_required_corrosion_report",
+          "schema_pointer": "/anyOf/0/if",
+          "instance_pointer": "",
+          "instance": {
+            "inspection_id": "MSI-TRX-0247",
+            "vessel_imo": "9345678",
+            "vessel_type": "tanker",
+            "hull_keel_condition": "corroded",
+            "hull_thickness_mm": 18.5,
+            "ballast_tank_slam": true,
+            "hazmat_certificate_id": "HZ-9KM4P"
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "anyOf",
+              "path": [],
+              "schema_path": [
+                "anyOf"
+              ],
+              "message": "{'inspection_id': 'MSI-TRX-0247', 'vessel_imo': '9345678', 'vessel_type': 'tanker', 'hull_keel_condition': 'corroded', 'hull_thickness_mm': 18.5, 'ballast_tank_slam': True, 'hazmat_certificate_id': 'HZ-9KM4P'} is not valid under any of the given schemas"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"inspection_id\":\"MSI-TRX-0247\",\"vessel_imo\":\"9345678\",\"vessel_type\":\"tanker\",\"hull_keel_condition\":\"corroded\",\"hull_thickness_mm\":18.5,\"ballast_tank_slam\":true,\"hazmat_certificate_id\":\"HZ-9KM4P\"}",
+            "sha256": "2c920dc072bb5f20ffb464196e533aade88908fac1a86e4e30559724765d80e2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-285",
+      "schema_sha256": "4df2c536bc1f190905c4c77850336576256e34ce72479cf5f832f76332e1c2a6",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"record_id\":\"AQ-54321\",\"water_matrix\":\"marine\",\"turbidity_ntu\":2.5,\"sedimentation_rate_mmh\":0.5,\"temperature_celsius\":24.3,\"pH\":8.1,\"sampling_site\":{\"tank_id\":\"TANK-A1B2\",\"compartment\":\"A1\"},\"operator_code\":\"OP-0123\",\"salinity_psu\":35.0,\"ionic_ratio\":{\"na_to_cl\":1.16}}",
+        "sha256": "2b50b1455fefa6886323d117a10b3d0d0ed05541111629b9382d01d806062db0"
+      },
+      "tested_mutations": 3,
+      "admitted_invalid": [
+        {
+          "feature": "conditional_then",
+          "mutation": "remove_conditionally_required_salinity_psu",
+          "schema_pointer": "/if",
+          "instance_pointer": "",
+          "instance": {
+            "record_id": "AQ-54321",
+            "water_matrix": "marine",
+            "turbidity_ntu": 2.5,
+            "sedimentation_rate_mmh": 0.5,
+            "temperature_celsius": 24.3,
+            "pH": 8.1,
+            "sampling_site": {
+              "tank_id": "TANK-A1B2",
+              "compartment": "A1"
+            },
+            "operator_code": "OP-0123",
+            "ionic_ratio": {
+              "na_to_cl": 1.16
+            }
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "required",
+              "path": [],
+              "schema_path": [
+                "then",
+                "required"
+              ],
+              "message": "'salinity_psu' is a required property"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"record_id\":\"AQ-54321\",\"water_matrix\":\"marine\",\"turbidity_ntu\":2.5,\"sedimentation_rate_mmh\":0.5,\"temperature_celsius\":24.3,\"pH\":8.1,\"sampling_site\":{\"tank_id\":\"TANK-A1B2\",\"compartment\":\"A1\"},\"operator_code\":\"OP-0123\",\"ionic_ratio\":{\"na_to_cl\":1.16}}",
+            "sha256": "a341f2df8070d27fd990a4653b5ce32f27684d15898bf729b7e59642d05ee5fc"
+          }
+        },
+        {
+          "feature": "conditional_then",
+          "mutation": "remove_conditionally_required_ionic_ratio",
+          "schema_pointer": "/if",
+          "instance_pointer": "",
+          "instance": {
+            "record_id": "AQ-54321",
+            "water_matrix": "marine",
+            "turbidity_ntu": 2.5,
+            "sedimentation_rate_mmh": 0.5,
+            "temperature_celsius": 24.3,
+            "pH": 8.1,
+            "sampling_site": {
+              "tank_id": "TANK-A1B2",
+              "compartment": "A1"
+            },
+            "operator_code": "OP-0123",
+            "salinity_psu": 35.0
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "required",
+              "path": [],
+              "schema_path": [
+                "then",
+                "required"
+              ],
+              "message": "'ionic_ratio' is a required property"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"record_id\":\"AQ-54321\",\"water_matrix\":\"marine\",\"turbidity_ntu\":2.5,\"sedimentation_rate_mmh\":0.5,\"temperature_celsius\":24.3,\"pH\":8.1,\"sampling_site\":{\"tank_id\":\"TANK-A1B2\",\"compartment\":\"A1\"},\"operator_code\":\"OP-0123\",\"salinity_psu\":35.0}",
+            "sha256": "6684ef4412683608380131501e19ed29e609ac875eeab65c732fe3ec4f78bf1d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-286",
+      "schema_sha256": "454e4638864c1080f16704356398ba6071476c0311b038ae6e1c6981b50540ae",
+      "reference_independently_valid": true,
+      "reference_admission": null,
+      "tested_mutations": 2,
+      "admitted_invalid": []
+    },
+    {
+      "id": "mdonigian-eval-287",
+      "schema_sha256": "021c134fd754b6c6506ef546e2dafa82ca310f224b28f08395337d553a67ae9f",
+      "reference_independently_valid": true,
+      "reference_admission": null,
+      "tested_mutations": 2,
+      "admitted_invalid": []
+    },
+    {
+      "id": "mdonigian-eval-291",
+      "schema_sha256": "3ed60cd55e5c7f1f9811b9abf804fbde0b44e8ab339329b7e0ee4c1902c4ef90",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"cheese_matrix_id\":\"CH-A1B2C3\",\"aging_environment\":{\"humidity_pct\":82.5,\"temperature_c\":12.8,\"airflow_lpm\":1.5},\"rind_treatment\":\"washed\",\"cultivar_strain\":\"StrainB\",\"aging_days\":120,\"lipolysis_index\":23.7,\"wash_solution\":{\"brine_salinity_pct\":8.5,\"additives\":\"thyme\"},\"sensory_panel\":[{\"panel_code\":\"AB12\",\"score\":8.5},{\"panel_code\":\"CD03\",\"score\":7.0}]}",
+        "sha256": "a912a41024ddd3767df0f8554384d0c8102683f777d1cd055cafd930292a5800"
+      },
+      "tested_mutations": 1,
+      "admitted_invalid": [
+        {
+          "feature": "conditional_then",
+          "mutation": "remove_conditionally_required_wash_solution",
+          "schema_pointer": "/if",
+          "instance_pointer": "",
+          "instance": {
+            "cheese_matrix_id": "CH-A1B2C3",
+            "aging_environment": {
+              "humidity_pct": 82.5,
+              "temperature_c": 12.8,
+              "airflow_lpm": 1.5
+            },
+            "rind_treatment": "washed",
+            "cultivar_strain": "StrainB",
+            "aging_days": 120,
+            "lipolysis_index": 23.7,
+            "sensory_panel": [
+              {
+                "panel_code": "AB12",
+                "score": 8.5
+              },
+              {
+                "panel_code": "CD03",
+                "score": 7.0
+              }
+            ]
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "required",
+              "path": [],
+              "schema_path": [
+                "then",
+                "required"
+              ],
+              "message": "'wash_solution' is a required property"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"cheese_matrix_id\":\"CH-A1B2C3\",\"aging_environment\":{\"humidity_pct\":82.5,\"temperature_c\":12.8,\"airflow_lpm\":1.5},\"rind_treatment\":\"washed\",\"cultivar_strain\":\"StrainB\",\"aging_days\":120,\"lipolysis_index\":23.7,\"sensory_panel\":[{\"panel_code\":\"AB12\",\"score\":8.5},{\"panel_code\":\"CD03\",\"score\":7.0}]}",
+            "sha256": "cb1e8c404d9efb601541899a2b912748e9c0d4307f7f40aba6e45c054233e28d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-293",
+      "schema_sha256": "c8d1e7ca27b74462ad2b990d93cea912a0b1dd9799dfe73f6570cd9dfc622954",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"callsign_prefix\":\"AB-123\",\"inspection_category\":\"drydock\",\"hull_fouling_score\":4,\"ballast_tank_integrity_percent\":92.5,\"keel_depth_m\":12.5,\"drydock_reports\":{\"berth_code\":\"BDK-A7X4\",\"weld_defects\":2}}",
+        "sha256": "1cf59e22d13583ed1121dbb255e8804eb10afc398561edc017245eed2eecb4f9"
+      },
+      "tested_mutations": 1,
+      "admitted_invalid": [
+        {
+          "feature": "conditional_then",
+          "mutation": "remove_conditionally_required_drydock_reports",
+          "schema_pointer": "/if",
+          "instance_pointer": "",
+          "instance": {
+            "callsign_prefix": "AB-123",
+            "inspection_category": "drydock",
+            "hull_fouling_score": 4,
+            "ballast_tank_integrity_percent": 92.5,
+            "keel_depth_m": 12.5
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "required",
+              "path": [],
+              "schema_path": [
+                "then",
+                "required"
+              ],
+              "message": "'drydock_reports' is a required property"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"callsign_prefix\":\"AB-123\",\"inspection_category\":\"drydock\",\"hull_fouling_score\":4,\"ballast_tank_integrity_percent\":92.5,\"keel_depth_m\":12.5}",
+            "sha256": "99429ed491f85101d64da8357e8b2e6d59fa4e3b15928f34892a8cdbf2d969c1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-296",
+      "schema_sha256": "8830dd4e91be9bffc29aa70b9f35b8bb0c92e0875a9098384a912ab03500e3f4",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"pit_batch\":\"PB-7A3X9\",\"wood_species\":\"hickory\",\"injection_solution\":{\"salt_pct\":2.5,\"sugar_g_per_l\":10},\"bark_integrity_score\":8,\"presentation_score\":18,\"turn_in_category\":\"brisket\",\"flat_point_ratio\":0.35,\"moisture_content_pct\":42}",
+        "sha256": "09d33f8e783f104cd30ea707f677a1d1e91dfe8d7010668a15ffd8dbd83f5f4c"
+      },
+      "tested_mutations": 2,
+      "admitted_invalid": [
+        {
+          "feature": "conditional_then",
+          "mutation": "remove_conditionally_required_flat_point_ratio",
+          "schema_pointer": "/if",
+          "instance_pointer": "",
+          "instance": {
+            "pit_batch": "PB-7A3X9",
+            "wood_species": "hickory",
+            "injection_solution": {
+              "salt_pct": 2.5,
+              "sugar_g_per_l": 10
+            },
+            "bark_integrity_score": 8,
+            "presentation_score": 18,
+            "turn_in_category": "brisket",
+            "moisture_content_pct": 42
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "required",
+              "path": [],
+              "schema_path": [
+                "then",
+                "required"
+              ],
+              "message": "'flat_point_ratio' is a required property"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"pit_batch\":\"PB-7A3X9\",\"wood_species\":\"hickory\",\"injection_solution\":{\"salt_pct\":2.5,\"sugar_g_per_l\":10},\"bark_integrity_score\":8,\"presentation_score\":18,\"turn_in_category\":\"brisket\",\"moisture_content_pct\":42}",
+            "sha256": "ddaf021ddac91389b00a4eebfe37aa2390eaecfe2350fc9b09e278b5cea27eac"
+          }
+        },
+        {
+          "feature": "conditional_then",
+          "mutation": "remove_conditionally_required_moisture_content_pct",
+          "schema_pointer": "/if",
+          "instance_pointer": "",
+          "instance": {
+            "pit_batch": "PB-7A3X9",
+            "wood_species": "hickory",
+            "injection_solution": {
+              "salt_pct": 2.5,
+              "sugar_g_per_l": 10
+            },
+            "bark_integrity_score": 8,
+            "presentation_score": 18,
+            "turn_in_category": "brisket",
+            "flat_point_ratio": 0.35
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "required",
+              "path": [],
+              "schema_path": [
+                "then",
+                "required"
+              ],
+              "message": "'moisture_content_pct' is a required property"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"pit_batch\":\"PB-7A3X9\",\"wood_species\":\"hickory\",\"injection_solution\":{\"salt_pct\":2.5,\"sugar_g_per_l\":10},\"bark_integrity_score\":8,\"presentation_score\":18,\"turn_in_category\":\"brisket\",\"flat_point_ratio\":0.35}",
+            "sha256": "882d695d59b88913bd057f0e98a663423313a8b477cf0b5a73b54c77d2292673"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-304",
+      "schema_sha256": "4d8848b32ad736ccd1f5b5116a11440c8556f859f17f419094d15f3fedf7b105",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"report_id\":\"AQR-045721\",\"tank_id\":\"AB12\",\"water_type\":\"marine\",\"turbidity_ntu\":2.5,\"salinity_ppt\":35.0,\"nitrate_mg_l\":0.25,\"sensors\":[{\"sensor_id\":\"SEN-A1B2\",\"calibration_date\":\"2026-02-10\",\"offset_value\":-0.02},{\"sensor_id\":\"SEN-9C3D\",\"calibration_date\":\"2025-11-01\"}],\"maintenance_events\":[{\"event_date\":\"2026-01-15\",\"performed_by\":\"Lena Ortiz\",\"notes\":\"Cleaned protein skimmer and replaced filter media.\"}]}",
+        "sha256": "69b830467fec3f73c6a9c49395ae7af2f7b22b320dd17450d7eef78b986fe6f2"
+      },
+      "tested_mutations": 2,
+      "admitted_invalid": [
+        {
+          "feature": "conditional_then",
+          "mutation": "remove_conditionally_required_salinity_ppt",
+          "schema_pointer": "/if",
+          "instance_pointer": "",
+          "instance": {
+            "report_id": "AQR-045721",
+            "tank_id": "AB12",
+            "water_type": "marine",
+            "turbidity_ntu": 2.5,
+            "nitrate_mg_l": 0.25,
+            "sensors": [
+              {
+                "sensor_id": "SEN-A1B2",
+                "calibration_date": "2026-02-10",
+                "offset_value": -0.02
+              },
+              {
+                "sensor_id": "SEN-9C3D",
+                "calibration_date": "2025-11-01"
+              }
+            ],
+            "maintenance_events": [
+              {
+                "event_date": "2026-01-15",
+                "performed_by": "Lena Ortiz",
+                "notes": "Cleaned protein skimmer and replaced filter media."
+              }
+            ]
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "required",
+              "path": [],
+              "schema_path": [
+                "then",
+                "required"
+              ],
+              "message": "'salinity_ppt' is a required property"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"report_id\":\"AQR-045721\",\"tank_id\":\"AB12\",\"water_type\":\"marine\",\"turbidity_ntu\":2.5,\"nitrate_mg_l\":0.25,\"sensors\":[{\"sensor_id\":\"SEN-A1B2\",\"calibration_date\":\"2026-02-10\",\"offset_value\":-0.02},{\"sensor_id\":\"SEN-9C3D\",\"calibration_date\":\"2025-11-01\"}],\"maintenance_events\":[{\"event_date\":\"2026-01-15\",\"performed_by\":\"Lena Ortiz\",\"notes\":\"Cleaned protein skimmer and replaced filter media.\"}]}",
+            "sha256": "8c421d65c406089c466747a3252fc1359eef8a912903a31b2bf2266b810b3c69"
+          }
+        },
+        {
+          "feature": "conditional_then",
+          "mutation": "remove_conditionally_required_nitrate_mg_l",
+          "schema_pointer": "/if",
+          "instance_pointer": "",
+          "instance": {
+            "report_id": "AQR-045721",
+            "tank_id": "AB12",
+            "water_type": "marine",
+            "turbidity_ntu": 2.5,
+            "salinity_ppt": 35.0,
+            "sensors": [
+              {
+                "sensor_id": "SEN-A1B2",
+                "calibration_date": "2026-02-10",
+                "offset_value": -0.02
+              },
+              {
+                "sensor_id": "SEN-9C3D",
+                "calibration_date": "2025-11-01"
+              }
+            ],
+            "maintenance_events": [
+              {
+                "event_date": "2026-01-15",
+                "performed_by": "Lena Ortiz",
+                "notes": "Cleaned protein skimmer and replaced filter media."
+              }
+            ]
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "required",
+              "path": [],
+              "schema_path": [
+                "then",
+                "required"
+              ],
+              "message": "'nitrate_mg_l' is a required property"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"report_id\":\"AQR-045721\",\"tank_id\":\"AB12\",\"water_type\":\"marine\",\"turbidity_ntu\":2.5,\"salinity_ppt\":35.0,\"sensors\":[{\"sensor_id\":\"SEN-A1B2\",\"calibration_date\":\"2026-02-10\",\"offset_value\":-0.02},{\"sensor_id\":\"SEN-9C3D\",\"calibration_date\":\"2025-11-01\"}],\"maintenance_events\":[{\"event_date\":\"2026-01-15\",\"performed_by\":\"Lena Ortiz\",\"notes\":\"Cleaned protein skimmer and replaced filter media.\"}]}",
+            "sha256": "2db121081dfb866aa1dc70aaf20f8024ab4a83b3c1a11ea9f43782c84c347755"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-319",
+      "schema_sha256": "21899118134c0cf23a9322e16f9d7688bb14a790acdc93bf3202ddf7512d8b28",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"sporocarp_humidity_pct\":78.4,\"cap_pigmentation_scale\":\"6 - warm cinnamon brown\",\"toxicity_assay_performed\":true,\"assay_result_mg\":0.32}",
+        "sha256": "41faa0010edb681e736ccf0a87862a34cdcf668c6fe01c33f2815bffe3dcfc06"
+      },
+      "tested_mutations": 1,
+      "admitted_invalid": [
+        {
+          "feature": "conditional_then",
+          "mutation": "remove_conditionally_required_assay_result_mg",
+          "schema_pointer": "/if",
+          "instance_pointer": "",
+          "instance": {
+            "sporocarp_humidity_pct": 78.4,
+            "cap_pigmentation_scale": "6 - warm cinnamon brown",
+            "toxicity_assay_performed": true
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "required",
+              "path": [],
+              "schema_path": [
+                "then",
+                "required"
+              ],
+              "message": "'assay_result_mg' is a required property"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"sporocarp_humidity_pct\":78.4,\"cap_pigmentation_scale\":\"6 - warm cinnamon brown\",\"toxicity_assay_performed\":true}",
+            "sha256": "4d8ba405935372ddc78e3d0cf6e978acf6227b537f7b4604e61472db5a2c3e74"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-324",
+      "schema_sha256": "a783ca5cf9f76a83b372836e1a85ce5763b68cdb50df7ab99cae43715be3541f",
+      "reference_independently_valid": true,
+      "reference_admission": null,
+      "tested_mutations": 1,
+      "admitted_invalid": []
+    },
+    {
+      "id": "mdonigian-eval-342",
+      "schema_sha256": "9e0c6745f4d64f94c5e92a84dcafd5554ba80ff1b8565f4bdfd02e3324a214ff",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"accession_tag\":\"HS-0427\",\"germination_rate_pct\":87.5,\"storage_moisture_pct\":6.2,\"heritage_region\":\"BalkanFoothills\",\"viability_test_dates\":[\"2021-09-15\",\"2023-04-12\",\"2024-03-01\"],\"seed_coat_texture\":\"reticulate\"}",
+        "sha256": "5110ae9cff3c54908152f8b013ccb59fa29ad1da9cea85347f4a9d06db3beb7e"
+      },
+      "tested_mutations": 7,
+      "admitted_invalid": [
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/germination_rate_pct/multipleOf",
+          "instance_pointer": "/germination_rate_pct",
+          "instance": {
+            "accession_tag": "HS-0427",
+            "germination_rate_pct": 87.55,
+            "storage_moisture_pct": 6.2,
+            "heritage_region": "BalkanFoothills",
+            "viability_test_dates": [
+              "2021-09-15",
+              "2023-04-12",
+              "2024-03-01"
+            ],
+            "seed_coat_texture": "reticulate"
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "germination_rate_pct"
+              ],
+              "schema_path": [
+                "properties",
+                "germination_rate_pct",
+                "multipleOf"
+              ],
+              "message": "87.55 is not an exact multiple of 0.1"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"accession_tag\":\"HS-0427\",\"germination_rate_pct\":87.55,\"storage_moisture_pct\":6.2,\"heritage_region\":\"BalkanFoothills\",\"viability_test_dates\":[\"2021-09-15\",\"2023-04-12\",\"2024-03-01\"],\"seed_coat_texture\":\"reticulate\"}",
+            "sha256": "62a89251611976dfec2ccfa1c046b1fff981d74f8468157917a279bd1e457498"
+          }
+        },
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/germination_rate_pct/multipleOf",
+          "instance_pointer": "/germination_rate_pct",
+          "instance": {
+            "accession_tag": "HS-0427",
+            "germination_rate_pct": 87.45,
+            "storage_moisture_pct": 6.2,
+            "heritage_region": "BalkanFoothills",
+            "viability_test_dates": [
+              "2021-09-15",
+              "2023-04-12",
+              "2024-03-01"
+            ],
+            "seed_coat_texture": "reticulate"
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "germination_rate_pct"
+              ],
+              "schema_path": [
+                "properties",
+                "germination_rate_pct",
+                "multipleOf"
+              ],
+              "message": "87.45 is not an exact multiple of 0.1"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"accession_tag\":\"HS-0427\",\"germination_rate_pct\":87.45,\"storage_moisture_pct\":6.2,\"heritage_region\":\"BalkanFoothills\",\"viability_test_dates\":[\"2021-09-15\",\"2023-04-12\",\"2024-03-01\"],\"seed_coat_texture\":\"reticulate\"}",
+            "sha256": "8f80a53fd4d5d8fe93caa392210c578b198c15703ccd34c4dba1d94072b7b5fe"
+          }
+        },
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/storage_moisture_pct/multipleOf",
+          "instance_pointer": "/storage_moisture_pct",
+          "instance": {
+            "accession_tag": "HS-0427",
+            "germination_rate_pct": 87.5,
+            "storage_moisture_pct": 6.25,
+            "heritage_region": "BalkanFoothills",
+            "viability_test_dates": [
+              "2021-09-15",
+              "2023-04-12",
+              "2024-03-01"
+            ],
+            "seed_coat_texture": "reticulate"
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "storage_moisture_pct"
+              ],
+              "schema_path": [
+                "properties",
+                "storage_moisture_pct",
+                "multipleOf"
+              ],
+              "message": "6.25 is not an exact multiple of 0.1"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"accession_tag\":\"HS-0427\",\"germination_rate_pct\":87.5,\"storage_moisture_pct\":6.25,\"heritage_region\":\"BalkanFoothills\",\"viability_test_dates\":[\"2021-09-15\",\"2023-04-12\",\"2024-03-01\"],\"seed_coat_texture\":\"reticulate\"}",
+            "sha256": "732ee031aca09d241dd96f93917586494b97a9d72d82149ae1123691d9eb8bb4"
+          }
+        },
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/storage_moisture_pct/multipleOf",
+          "instance_pointer": "/storage_moisture_pct",
+          "instance": {
+            "accession_tag": "HS-0427",
+            "germination_rate_pct": 87.5,
+            "storage_moisture_pct": 6.15,
+            "heritage_region": "BalkanFoothills",
+            "viability_test_dates": [
+              "2021-09-15",
+              "2023-04-12",
+              "2024-03-01"
+            ],
+            "seed_coat_texture": "reticulate"
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "storage_moisture_pct"
+              ],
+              "schema_path": [
+                "properties",
+                "storage_moisture_pct",
+                "multipleOf"
+              ],
+              "message": "6.15 is not an exact multiple of 0.1"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"accession_tag\":\"HS-0427\",\"germination_rate_pct\":87.5,\"storage_moisture_pct\":6.15,\"heritage_region\":\"BalkanFoothills\",\"viability_test_dates\":[\"2021-09-15\",\"2023-04-12\",\"2024-03-01\"],\"seed_coat_texture\":\"reticulate\"}",
+            "sha256": "4c3f470551757d9a39ac5ecef95b018e02ac27280abaf10fb93162210dffd6e8"
+          }
+        },
+        {
+          "feature": "uniqueItems_scalars",
+          "mutation": "duplicate_item",
+          "schema_pointer": "/properties/viability_test_dates/uniqueItems",
+          "instance_pointer": "/viability_test_dates",
+          "instance": {
+            "accession_tag": "HS-0427",
+            "germination_rate_pct": 87.5,
+            "storage_moisture_pct": 6.2,
+            "heritage_region": "BalkanFoothills",
+            "viability_test_dates": [
+              "2021-09-15",
+              "2021-09-15",
+              "2024-03-01"
+            ],
+            "seed_coat_texture": "reticulate"
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "uniqueItems",
+              "path": [
+                "viability_test_dates"
+              ],
+              "schema_path": [
+                "properties",
+                "viability_test_dates",
+                "uniqueItems"
+              ],
+              "message": "['2021-09-15', '2021-09-15', '2024-03-01'] has non-unique elements"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"accession_tag\":\"HS-0427\",\"germination_rate_pct\":87.5,\"storage_moisture_pct\":6.2,\"heritage_region\":\"BalkanFoothills\",\"viability_test_dates\":[\"2021-09-15\",\"2021-09-15\",\"2024-03-01\"],\"seed_coat_texture\":\"reticulate\"}",
+            "sha256": "fc3b1aea8db206d8ca9e6ae43df5b07276ca612ff61bee89f4fbe5417a9284ef"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-361",
+      "schema_sha256": "0cff8512c1beb292f44b4427e3cfa3f45c2c04bfc98b1c876d084d6e3bb4d398",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"callsign_prefix\":\"DX/KD2FOX\",\"frequency_khz\":14195.0,\"modulation\":\"SSB\",\"signal_report_rssi_dbm\":-73,\"contact_time\":\"2026-03-11T18:23:00Z\",\"grid_locator\":\"FN20BR\",\"antenna_height_m\":12.5}",
+        "sha256": "f84b60820f3546f2299ec7e35d40c97ae357b64a95ec33e26d7c988ae3ca34d1"
+      },
+      "tested_mutations": 6,
+      "admitted_invalid": [
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/frequency_khz/multipleOf",
+          "instance_pointer": "/frequency_khz",
+          "instance": {
+            "callsign_prefix": "DX/KD2FOX",
+            "frequency_khz": 14195.05,
+            "modulation": "SSB",
+            "signal_report_rssi_dbm": -73,
+            "contact_time": "2026-03-11T18:23:00Z",
+            "grid_locator": "FN20BR",
+            "antenna_height_m": 12.5
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "frequency_khz"
+              ],
+              "schema_path": [
+                "properties",
+                "frequency_khz",
+                "multipleOf"
+              ],
+              "message": "14195.05 is not an exact multiple of 0.1"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"callsign_prefix\":\"DX/KD2FOX\",\"frequency_khz\":14195.05,\"modulation\":\"SSB\",\"signal_report_rssi_dbm\":-73,\"contact_time\":\"2026-03-11T18:23:00Z\",\"grid_locator\":\"FN20BR\",\"antenna_height_m\":12.5}",
+            "sha256": "78ac30e18bc707ea2e2f709ea82f851ffbd96ff3f0f1f1514ba6340aeb899b34"
+          }
+        },
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/frequency_khz/multipleOf",
+          "instance_pointer": "/frequency_khz",
+          "instance": {
+            "callsign_prefix": "DX/KD2FOX",
+            "frequency_khz": 14194.95,
+            "modulation": "SSB",
+            "signal_report_rssi_dbm": -73,
+            "contact_time": "2026-03-11T18:23:00Z",
+            "grid_locator": "FN20BR",
+            "antenna_height_m": 12.5
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "frequency_khz"
+              ],
+              "schema_path": [
+                "properties",
+                "frequency_khz",
+                "multipleOf"
+              ],
+              "message": "14194.95 is not an exact multiple of 0.1"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"callsign_prefix\":\"DX/KD2FOX\",\"frequency_khz\":14194.95,\"modulation\":\"SSB\",\"signal_report_rssi_dbm\":-73,\"contact_time\":\"2026-03-11T18:23:00Z\",\"grid_locator\":\"FN20BR\",\"antenna_height_m\":12.5}",
+            "sha256": "4d121dc6715e57bd4154cc0a61a669995a2d0cda3aac343df62acee8f68ae8ad"
+          }
+        },
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/antenna_height_m/multipleOf",
+          "instance_pointer": "/antenna_height_m",
+          "instance": {
+            "callsign_prefix": "DX/KD2FOX",
+            "frequency_khz": 14195.0,
+            "modulation": "SSB",
+            "signal_report_rssi_dbm": -73,
+            "contact_time": "2026-03-11T18:23:00Z",
+            "grid_locator": "FN20BR",
+            "antenna_height_m": 12.55
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "antenna_height_m"
+              ],
+              "schema_path": [
+                "properties",
+                "antenna_height_m",
+                "multipleOf"
+              ],
+              "message": "12.55 is not an exact multiple of 0.1"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"callsign_prefix\":\"DX/KD2FOX\",\"frequency_khz\":14195.0,\"modulation\":\"SSB\",\"signal_report_rssi_dbm\":-73,\"contact_time\":\"2026-03-11T18:23:00Z\",\"grid_locator\":\"FN20BR\",\"antenna_height_m\":12.55}",
+            "sha256": "a54642f22dbee560780f165a70d407486d2f2168538c16b53fb4293a4a486894"
+          }
+        },
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/antenna_height_m/multipleOf",
+          "instance_pointer": "/antenna_height_m",
+          "instance": {
+            "callsign_prefix": "DX/KD2FOX",
+            "frequency_khz": 14195.0,
+            "modulation": "SSB",
+            "signal_report_rssi_dbm": -73,
+            "contact_time": "2026-03-11T18:23:00Z",
+            "grid_locator": "FN20BR",
+            "antenna_height_m": 12.45
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "antenna_height_m"
+              ],
+              "schema_path": [
+                "properties",
+                "antenna_height_m",
+                "multipleOf"
+              ],
+              "message": "12.45 is not an exact multiple of 0.1"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"callsign_prefix\":\"DX/KD2FOX\",\"frequency_khz\":14195.0,\"modulation\":\"SSB\",\"signal_report_rssi_dbm\":-73,\"contact_time\":\"2026-03-11T18:23:00Z\",\"grid_locator\":\"FN20BR\",\"antenna_height_m\":12.45}",
+            "sha256": "19268831ef7cc107a2b22a00b4860f132b980d050a20292cbe203bd9d99ce4e7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-368",
+      "schema_sha256": "de1b5f1a718cd76e3f0dd889e07a733b5c9af22638d30552dce95bd84738ef74",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"cave_passage_id\":\"CAV-BX-207\",\"maximum_silt_resuspension_mg_l\":2.3,\"penetration_depth_m\":210.5,\"bottom_time_minutes\":57,\"primary_diver\":{\"callsign_prefix\":\"NX12\",\"diver_certification\":\"technical\"},\"buoyancy_gas_mix\":\"He+10%\"}",
+        "sha256": "aea73b9b87fbe7f3839145feb6e3ad12cc68c1ff7abe9046aa98d17553240a05"
+      },
+      "tested_mutations": 1,
+      "admitted_invalid": []
+    },
+    {
+      "id": "mdonigian-eval-369",
+      "schema_sha256": "c1a6a2a8593cfd8498be8ee42e116502def60b39b92731f8394386d0d8ea49ee",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"compartment_code\":\"CMP-042\",\"harvest_volume_m3\":1250.7,\"retained_stems_per_ha\":450,\"skid_trail_density_km_ha\":1.25,\"biosecurity_plan_id\":\"BPD-2023\",\"cutting_season\":\"autumn\",\"site_constraints\":{\"slope_percent\":28.3,\"protected_buffer_m\":50}}",
+        "sha256": "c83b0dda14860284f3ebd728fdbea1ca5bf8eb56d76c62a6716a88798d56edd5"
+      },
+      "tested_mutations": 6,
+      "admitted_invalid": [
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/harvest_volume_m3/multipleOf",
+          "instance_pointer": "/harvest_volume_m3",
+          "instance": {
+            "compartment_code": "CMP-042",
+            "harvest_volume_m3": 1250.75,
+            "retained_stems_per_ha": 450,
+            "skid_trail_density_km_ha": 1.25,
+            "biosecurity_plan_id": "BPD-2023",
+            "cutting_season": "autumn",
+            "site_constraints": {
+              "slope_percent": 28.3,
+              "protected_buffer_m": 50
+            }
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "harvest_volume_m3"
+              ],
+              "schema_path": [
+                "properties",
+                "harvest_volume_m3",
+                "multipleOf"
+              ],
+              "message": "1250.75 is not an exact multiple of 0.1"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"compartment_code\":\"CMP-042\",\"harvest_volume_m3\":1250.75,\"retained_stems_per_ha\":450,\"skid_trail_density_km_ha\":1.25,\"biosecurity_plan_id\":\"BPD-2023\",\"cutting_season\":\"autumn\",\"site_constraints\":{\"slope_percent\":28.3,\"protected_buffer_m\":50}}",
+            "sha256": "10e3c40d4c7b15d845e6d08fe1324775878a8eb693dda2c71c51b5e71bbeaf89"
+          }
+        },
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/harvest_volume_m3/multipleOf",
+          "instance_pointer": "/harvest_volume_m3",
+          "instance": {
+            "compartment_code": "CMP-042",
+            "harvest_volume_m3": 1250.65,
+            "retained_stems_per_ha": 450,
+            "skid_trail_density_km_ha": 1.25,
+            "biosecurity_plan_id": "BPD-2023",
+            "cutting_season": "autumn",
+            "site_constraints": {
+              "slope_percent": 28.3,
+              "protected_buffer_m": 50
+            }
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "harvest_volume_m3"
+              ],
+              "schema_path": [
+                "properties",
+                "harvest_volume_m3",
+                "multipleOf"
+              ],
+              "message": "1250.65 is not an exact multiple of 0.1"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"compartment_code\":\"CMP-042\",\"harvest_volume_m3\":1250.65,\"retained_stems_per_ha\":450,\"skid_trail_density_km_ha\":1.25,\"biosecurity_plan_id\":\"BPD-2023\",\"cutting_season\":\"autumn\",\"site_constraints\":{\"slope_percent\":28.3,\"protected_buffer_m\":50}}",
+            "sha256": "3f9edf3d5b0ce1902eb6bcad699b9eb5b3d31b666f80c8e885af20770aa5e54b"
+          }
+        },
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/skid_trail_density_km_ha/multipleOf",
+          "instance_pointer": "/skid_trail_density_km_ha",
+          "instance": {
+            "compartment_code": "CMP-042",
+            "harvest_volume_m3": 1250.7,
+            "retained_stems_per_ha": 450,
+            "skid_trail_density_km_ha": 1.255,
+            "biosecurity_plan_id": "BPD-2023",
+            "cutting_season": "autumn",
+            "site_constraints": {
+              "slope_percent": 28.3,
+              "protected_buffer_m": 50
+            }
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "skid_trail_density_km_ha"
+              ],
+              "schema_path": [
+                "properties",
+                "skid_trail_density_km_ha",
+                "multipleOf"
+              ],
+              "message": "1.255 is not an exact multiple of 0.01"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"compartment_code\":\"CMP-042\",\"harvest_volume_m3\":1250.7,\"retained_stems_per_ha\":450,\"skid_trail_density_km_ha\":1.255,\"biosecurity_plan_id\":\"BPD-2023\",\"cutting_season\":\"autumn\",\"site_constraints\":{\"slope_percent\":28.3,\"protected_buffer_m\":50}}",
+            "sha256": "a0f7189e99cf1213f5e746a94a84776c1b41b0b7f128253f74553563cbfeb9dd"
+          }
+        },
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/skid_trail_density_km_ha/multipleOf",
+          "instance_pointer": "/skid_trail_density_km_ha",
+          "instance": {
+            "compartment_code": "CMP-042",
+            "harvest_volume_m3": 1250.7,
+            "retained_stems_per_ha": 450,
+            "skid_trail_density_km_ha": 1.245,
+            "biosecurity_plan_id": "BPD-2023",
+            "cutting_season": "autumn",
+            "site_constraints": {
+              "slope_percent": 28.3,
+              "protected_buffer_m": 50
+            }
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "skid_trail_density_km_ha"
+              ],
+              "schema_path": [
+                "properties",
+                "skid_trail_density_km_ha",
+                "multipleOf"
+              ],
+              "message": "1.245 is not an exact multiple of 0.01"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"compartment_code\":\"CMP-042\",\"harvest_volume_m3\":1250.7,\"retained_stems_per_ha\":450,\"skid_trail_density_km_ha\":1.245,\"biosecurity_plan_id\":\"BPD-2023\",\"cutting_season\":\"autumn\",\"site_constraints\":{\"slope_percent\":28.3,\"protected_buffer_m\":50}}",
+            "sha256": "5b5531a0c6c47a4f970b2993e3ca0a67ad6d68adb52f35491d94a326c6889133"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-376",
+      "schema_sha256": "e8dc289c75add35260f7919714eebcd3c4a53f4c4e598eb3e98ed3dababe29b6",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"turbidity_ntu\":2.6,\"sedimentation_rate\":0.8,\"nitrates_mg_per_l\":12.0,\"salinity_psu\":34.5,\"sample_timestamp\":\"2026-03-10T08:45:00Z\",\"sensor_id_code\":\"AQ-7F4D9Z\",\"probe_calibration\":{\"cal_date\":\"2026-03-01T09:00:00Z\",\"cal_offset\":-0.03,\"cal_signature\":\"CAL20260301\"}}",
+        "sha256": "c739686ee5742e8d1b801c40d56394c726c1ba1c09dc286084a829f69fd0ef70"
+      },
+      "tested_mutations": 1,
+      "admitted_invalid": []
+    },
+    {
+      "id": "mdonigian-eval-386",
+      "schema_sha256": "7cf1d9272d2fa8eaafc3b6b501a98a59e43ad1e188fef1927335df01b9011828",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"milk_origin_farm_code\":\"FARM-A1B2\",\"curd_cut_size_mm\":12.3,\"salt_brine_concentration_pct\":3.25,\"aging_ripening_cell\":\"microclimate-1\",\"humidity_profile\":{\"start_pct\":92,\"end_pct\":82,\"ramp_days\":21},\"rind_treatment\":\"washed\",\"pH_measurements\":[6.45,5.98,5.82]}",
+        "sha256": "647056f8cd3b3d6abe180973d9f61848f71baa584110bfce941f753c411d5d90"
+      },
+      "tested_mutations": 15,
+      "admitted_invalid": [
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/curd_cut_size_mm/multipleOf",
+          "instance_pointer": "/curd_cut_size_mm",
+          "instance": {
+            "milk_origin_farm_code": "FARM-A1B2",
+            "curd_cut_size_mm": 12.25,
+            "salt_brine_concentration_pct": 3.25,
+            "aging_ripening_cell": "microclimate-1",
+            "humidity_profile": {
+              "start_pct": 92,
+              "end_pct": 82,
+              "ramp_days": 21
+            },
+            "rind_treatment": "washed",
+            "pH_measurements": [
+              6.45,
+              5.98,
+              5.82
+            ]
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "curd_cut_size_mm"
+              ],
+              "schema_path": [
+                "properties",
+                "curd_cut_size_mm",
+                "multipleOf"
+              ],
+              "message": "12.25 is not an exact multiple of 0.1"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"milk_origin_farm_code\":\"FARM-A1B2\",\"curd_cut_size_mm\":12.25,\"salt_brine_concentration_pct\":3.25,\"aging_ripening_cell\":\"microclimate-1\",\"humidity_profile\":{\"start_pct\":92,\"end_pct\":82,\"ramp_days\":21},\"rind_treatment\":\"washed\",\"pH_measurements\":[6.45,5.98,5.82]}",
+            "sha256": "cef518361a317859312eecf700df508496b8103b0ee3e63d496e94db48a73ea4"
+          }
+        },
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/salt_brine_concentration_pct/multipleOf",
+          "instance_pointer": "/salt_brine_concentration_pct",
+          "instance": {
+            "milk_origin_farm_code": "FARM-A1B2",
+            "curd_cut_size_mm": 12.3,
+            "salt_brine_concentration_pct": 3.255,
+            "aging_ripening_cell": "microclimate-1",
+            "humidity_profile": {
+              "start_pct": 92,
+              "end_pct": 82,
+              "ramp_days": 21
+            },
+            "rind_treatment": "washed",
+            "pH_measurements": [
+              6.45,
+              5.98,
+              5.82
+            ]
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "salt_brine_concentration_pct"
+              ],
+              "schema_path": [
+                "properties",
+                "salt_brine_concentration_pct",
+                "multipleOf"
+              ],
+              "message": "3.255 is not an exact multiple of 0.01"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"milk_origin_farm_code\":\"FARM-A1B2\",\"curd_cut_size_mm\":12.3,\"salt_brine_concentration_pct\":3.255,\"aging_ripening_cell\":\"microclimate-1\",\"humidity_profile\":{\"start_pct\":92,\"end_pct\":82,\"ramp_days\":21},\"rind_treatment\":\"washed\",\"pH_measurements\":[6.45,5.98,5.82]}",
+            "sha256": "b8f17d0d56d608ccb5c1e8b50e0cbeff7568b3e2c03b4fae6da5eb99155cc4f4"
+          }
+        },
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/salt_brine_concentration_pct/multipleOf",
+          "instance_pointer": "/salt_brine_concentration_pct",
+          "instance": {
+            "milk_origin_farm_code": "FARM-A1B2",
+            "curd_cut_size_mm": 12.3,
+            "salt_brine_concentration_pct": 3.245,
+            "aging_ripening_cell": "microclimate-1",
+            "humidity_profile": {
+              "start_pct": 92,
+              "end_pct": 82,
+              "ramp_days": 21
+            },
+            "rind_treatment": "washed",
+            "pH_measurements": [
+              6.45,
+              5.98,
+              5.82
+            ]
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "salt_brine_concentration_pct"
+              ],
+              "schema_path": [
+                "properties",
+                "salt_brine_concentration_pct",
+                "multipleOf"
+              ],
+              "message": "3.245 is not an exact multiple of 0.01"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"milk_origin_farm_code\":\"FARM-A1B2\",\"curd_cut_size_mm\":12.3,\"salt_brine_concentration_pct\":3.245,\"aging_ripening_cell\":\"microclimate-1\",\"humidity_profile\":{\"start_pct\":92,\"end_pct\":82,\"ramp_days\":21},\"rind_treatment\":\"washed\",\"pH_measurements\":[6.45,5.98,5.82]}",
+            "sha256": "75773a4f73b397f1eff639a835ce54f211aa7a859bcbc8b9ab6f1126eed0d95a"
+          }
+        },
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/pH_measurements/items/multipleOf",
+          "instance_pointer": "/pH_measurements/0",
+          "instance": {
+            "milk_origin_farm_code": "FARM-A1B2",
+            "curd_cut_size_mm": 12.3,
+            "salt_brine_concentration_pct": 3.25,
+            "aging_ripening_cell": "microclimate-1",
+            "humidity_profile": {
+              "start_pct": 92,
+              "end_pct": 82,
+              "ramp_days": 21
+            },
+            "rind_treatment": "washed",
+            "pH_measurements": [
+              6.455,
+              5.98,
+              5.82
+            ]
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "pH_measurements",
+                0
+              ],
+              "schema_path": [
+                "properties",
+                "pH_measurements",
+                "items",
+                "multipleOf"
+              ],
+              "message": "6.455 is not an exact multiple of 0.01"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"milk_origin_farm_code\":\"FARM-A1B2\",\"curd_cut_size_mm\":12.3,\"salt_brine_concentration_pct\":3.25,\"aging_ripening_cell\":\"microclimate-1\",\"humidity_profile\":{\"start_pct\":92,\"end_pct\":82,\"ramp_days\":21},\"rind_treatment\":\"washed\",\"pH_measurements\":[6.455,5.98,5.82]}",
+            "sha256": "3ec65562fb29a543ebe2cc4aefe8642a5451483f2e620b075cbb53fe87041b52"
+          }
+        },
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/pH_measurements/items/multipleOf",
+          "instance_pointer": "/pH_measurements/0",
+          "instance": {
+            "milk_origin_farm_code": "FARM-A1B2",
+            "curd_cut_size_mm": 12.3,
+            "salt_brine_concentration_pct": 3.25,
+            "aging_ripening_cell": "microclimate-1",
+            "humidity_profile": {
+              "start_pct": 92,
+              "end_pct": 82,
+              "ramp_days": 21
+            },
+            "rind_treatment": "washed",
+            "pH_measurements": [
+              6.445,
+              5.98,
+              5.82
+            ]
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "pH_measurements",
+                0
+              ],
+              "schema_path": [
+                "properties",
+                "pH_measurements",
+                "items",
+                "multipleOf"
+              ],
+              "message": "6.445 is not an exact multiple of 0.01"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"milk_origin_farm_code\":\"FARM-A1B2\",\"curd_cut_size_mm\":12.3,\"salt_brine_concentration_pct\":3.25,\"aging_ripening_cell\":\"microclimate-1\",\"humidity_profile\":{\"start_pct\":92,\"end_pct\":82,\"ramp_days\":21},\"rind_treatment\":\"washed\",\"pH_measurements\":[6.445,5.98,5.82]}",
+            "sha256": "0d4fad152e9f8bee0236e04b1b0a98974600c9ca4b83cac5e55f8c5657a4a0dd"
+          }
+        },
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/pH_measurements/items/multipleOf",
+          "instance_pointer": "/pH_measurements/1",
+          "instance": {
+            "milk_origin_farm_code": "FARM-A1B2",
+            "curd_cut_size_mm": 12.3,
+            "salt_brine_concentration_pct": 3.25,
+            "aging_ripening_cell": "microclimate-1",
+            "humidity_profile": {
+              "start_pct": 92,
+              "end_pct": 82,
+              "ramp_days": 21
+            },
+            "rind_treatment": "washed",
+            "pH_measurements": [
+              6.45,
+              5.985,
+              5.82
+            ]
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "pH_measurements",
+                1
+              ],
+              "schema_path": [
+                "properties",
+                "pH_measurements",
+                "items",
+                "multipleOf"
+              ],
+              "message": "5.985 is not an exact multiple of 0.01"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"milk_origin_farm_code\":\"FARM-A1B2\",\"curd_cut_size_mm\":12.3,\"salt_brine_concentration_pct\":3.25,\"aging_ripening_cell\":\"microclimate-1\",\"humidity_profile\":{\"start_pct\":92,\"end_pct\":82,\"ramp_days\":21},\"rind_treatment\":\"washed\",\"pH_measurements\":[6.45,5.985,5.82]}",
+            "sha256": "077f1db19b267e2fa6b4ddabcdbf217ad05cf5d441b8a347d24122799865beb6"
+          }
+        },
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/pH_measurements/items/multipleOf",
+          "instance_pointer": "/pH_measurements/2",
+          "instance": {
+            "milk_origin_farm_code": "FARM-A1B2",
+            "curd_cut_size_mm": 12.3,
+            "salt_brine_concentration_pct": 3.25,
+            "aging_ripening_cell": "microclimate-1",
+            "humidity_profile": {
+              "start_pct": 92,
+              "end_pct": 82,
+              "ramp_days": 21
+            },
+            "rind_treatment": "washed",
+            "pH_measurements": [
+              6.45,
+              5.98,
+              5.825
+            ]
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "pH_measurements",
+                2
+              ],
+              "schema_path": [
+                "properties",
+                "pH_measurements",
+                "items",
+                "multipleOf"
+              ],
+              "message": "5.825 is not an exact multiple of 0.01"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"milk_origin_farm_code\":\"FARM-A1B2\",\"curd_cut_size_mm\":12.3,\"salt_brine_concentration_pct\":3.25,\"aging_ripening_cell\":\"microclimate-1\",\"humidity_profile\":{\"start_pct\":92,\"end_pct\":82,\"ramp_days\":21},\"rind_treatment\":\"washed\",\"pH_measurements\":[6.45,5.98,5.825]}",
+            "sha256": "69f7b4dd96dae915a868dd1773ab35b9e9a61ab88b6ba15cb4fe5d2c5f4746e1"
+          }
+        },
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/pH_measurements/items/multipleOf",
+          "instance_pointer": "/pH_measurements/2",
+          "instance": {
+            "milk_origin_farm_code": "FARM-A1B2",
+            "curd_cut_size_mm": 12.3,
+            "salt_brine_concentration_pct": 3.25,
+            "aging_ripening_cell": "microclimate-1",
+            "humidity_profile": {
+              "start_pct": 92,
+              "end_pct": 82,
+              "ramp_days": 21
+            },
+            "rind_treatment": "washed",
+            "pH_measurements": [
+              6.45,
+              5.98,
+              5.815
+            ]
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "pH_measurements",
+                2
+              ],
+              "schema_path": [
+                "properties",
+                "pH_measurements",
+                "items",
+                "multipleOf"
+              ],
+              "message": "5.815 is not an exact multiple of 0.01"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"milk_origin_farm_code\":\"FARM-A1B2\",\"curd_cut_size_mm\":12.3,\"salt_brine_concentration_pct\":3.25,\"aging_ripening_cell\":\"microclimate-1\",\"humidity_profile\":{\"start_pct\":92,\"end_pct\":82,\"ramp_days\":21},\"rind_treatment\":\"washed\",\"pH_measurements\":[6.45,5.98,5.815]}",
+            "sha256": "2d7bbde38e249aff5910a83818ff283f30c58a9bd1f486bd1bdb751b4e87771a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-389",
+      "schema_sha256": "461a63077dfea86d0940ab793843d7c5cd3ecff4efb77ec25103e767ca250771",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"site_code\":\"PD-GLR07\",\"strat_unit\":{\"unit_name\":\"Green River Silt\",\"depth_m\":12.5,\"lithology\":\"siliciclastic\"},\"fossil_catalog_number\":\"MN-304721\",\"assemblage_type\":\"megafauna\",\"completeness_percent\":85,\"sampling_method\":\"block-excavation\",\"taphonomy_notes\":\"Taphonomic observations note moderate abrasion, some root etching, and positioning consistent with limited transport prior to burial; bone surfaces show manganese staining and slight compression.\"}",
+        "sha256": "d2f035a335b08a4d9467a1b6aaf81f9ecbddb131c1006f05492c0d802575c555"
+      },
+      "tested_mutations": 1,
+      "admitted_invalid": []
+    },
+    {
+      "id": "mdonigian-eval-392",
+      "schema_sha256": "00d627f0511efd8b13b26a6b7e56c75d69e35bcbba4f14dd9c4253d66d0b1841",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"forage_patch_id\":\"FP-G7H2M\",\"gps_trace\":[{\"lat\":45.1234,\"lon\":-122.9876,\"timestamp\":\"2026-03-10T09:15:00Z\"},{\"lat\":45.124,\"lon\":-122.987,\"timestamp\":\"2026-03-10T09:17:30Z\"},{\"lat\":45.1245,\"lon\":-122.9865,\"timestamp\":\"2026-03-10T09:20:00Z\"}],\"substrate_notes\":{\"dominant_wood_species_code\":\"FIR\",\"decay_class\":3,\"recent_rain_mm\":12.5},\"fruiting_body_clusters\":[{\"cluster_id\":\"CL-001\",\"cap_diameter_mm\":45.0,\"spore_print_color\":\"brown\",\"odour_descriptor\":\"musty, slightly sweet\",\"edibility_assessment\":\"caution\"},{\"cluster_id\":\"CL-002\",\"cap_diameter_mm\":12.5,\"spore_print_color\":\"white\",\"odour_descriptor\":\"faint anise odour\",\"edibility_assessment\":\"unknown\"}],\"soil_pH\":6.5}",
+        "sha256": "d58ac592b589f0ceb2af72fad68f405485e4f89b6c7c226ac21e774a8657f788"
+      },
+      "tested_mutations": 4,
+      "admitted_invalid": [
+        {
+          "feature": "uniqueItems_records",
+          "mutation": "duplicate_item",
+          "schema_pointer": "/properties/gps_trace/uniqueItems",
+          "instance_pointer": "/gps_trace",
+          "instance": {
+            "forage_patch_id": "FP-G7H2M",
+            "gps_trace": [
+              {
+                "lat": 45.1234,
+                "lon": -122.9876,
+                "timestamp": "2026-03-10T09:15:00Z"
+              },
+              {
+                "lat": 45.1234,
+                "lon": -122.9876,
+                "timestamp": "2026-03-10T09:15:00Z"
+              },
+              {
+                "lat": 45.1245,
+                "lon": -122.9865,
+                "timestamp": "2026-03-10T09:20:00Z"
+              }
+            ],
+            "substrate_notes": {
+              "dominant_wood_species_code": "FIR",
+              "decay_class": 3,
+              "recent_rain_mm": 12.5
+            },
+            "fruiting_body_clusters": [
+              {
+                "cluster_id": "CL-001",
+                "cap_diameter_mm": 45.0,
+                "spore_print_color": "brown",
+                "odour_descriptor": "musty, slightly sweet",
+                "edibility_assessment": "caution"
+              },
+              {
+                "cluster_id": "CL-002",
+                "cap_diameter_mm": 12.5,
+                "spore_print_color": "white",
+                "odour_descriptor": "faint anise odour",
+                "edibility_assessment": "unknown"
+              }
+            ],
+            "soil_pH": 6.5
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "uniqueItems",
+              "path": [
+                "gps_trace"
+              ],
+              "schema_path": [
+                "properties",
+                "gps_trace",
+                "uniqueItems"
+              ],
+              "message": "[{'lat': 45.1234, 'lon': -122.9876, 'timestamp': '2026-03-10T09:15:00Z'}, {'lat': 45.1234, 'lon': -122.9876, 'timestamp': '2026-03-10T09:15:00Z'}, {'lat': 45.1245, 'lon': -122.9865, 'timestamp': '2026-03-10T09:20:00Z'}] has non-unique elements"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"forage_patch_id\":\"FP-G7H2M\",\"gps_trace\":[{\"lat\":45.1234,\"lon\":-122.9876,\"timestamp\":\"2026-03-10T09:15:00Z\"},{\"lat\":45.1234,\"lon\":-122.9876,\"timestamp\":\"2026-03-10T09:15:00Z\"},{\"lat\":45.1245,\"lon\":-122.9865,\"timestamp\":\"2026-03-10T09:20:00Z\"}],\"substrate_notes\":{\"dominant_wood_species_code\":\"FIR\",\"decay_class\":3,\"recent_rain_mm\":12.5},\"fruiting_body_clusters\":[{\"cluster_id\":\"CL-001\",\"cap_diameter_mm\":45.0,\"spore_print_color\":\"brown\",\"odour_descriptor\":\"musty, slightly sweet\",\"edibility_assessment\":\"caution\"},{\"cluster_id\":\"CL-002\",\"cap_diameter_mm\":12.5,\"spore_print_color\":\"white\",\"odour_descriptor\":\"faint anise odour\",\"edibility_assessment\":\"unknown\"}],\"soil_pH\":6.5}",
+            "sha256": "99a16fff274cbf8ff9b5c0b5108ec93c8043a97e3e101a7de7561d341caa2d68"
+          }
+        },
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/soil_pH/multipleOf",
+          "instance_pointer": "/soil_pH",
+          "instance": {
+            "forage_patch_id": "FP-G7H2M",
+            "gps_trace": [
+              {
+                "lat": 45.1234,
+                "lon": -122.9876,
+                "timestamp": "2026-03-10T09:15:00Z"
+              },
+              {
+                "lat": 45.124,
+                "lon": -122.987,
+                "timestamp": "2026-03-10T09:17:30Z"
+              },
+              {
+                "lat": 45.1245,
+                "lon": -122.9865,
+                "timestamp": "2026-03-10T09:20:00Z"
+              }
+            ],
+            "substrate_notes": {
+              "dominant_wood_species_code": "FIR",
+              "decay_class": 3,
+              "recent_rain_mm": 12.5
+            },
+            "fruiting_body_clusters": [
+              {
+                "cluster_id": "CL-001",
+                "cap_diameter_mm": 45.0,
+                "spore_print_color": "brown",
+                "odour_descriptor": "musty, slightly sweet",
+                "edibility_assessment": "caution"
+              },
+              {
+                "cluster_id": "CL-002",
+                "cap_diameter_mm": 12.5,
+                "spore_print_color": "white",
+                "odour_descriptor": "faint anise odour",
+                "edibility_assessment": "unknown"
+              }
+            ],
+            "soil_pH": 6.55
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "soil_pH"
+              ],
+              "schema_path": [
+                "properties",
+                "soil_pH",
+                "multipleOf"
+              ],
+              "message": "6.55 is not an exact multiple of 0.1"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"forage_patch_id\":\"FP-G7H2M\",\"gps_trace\":[{\"lat\":45.1234,\"lon\":-122.9876,\"timestamp\":\"2026-03-10T09:15:00Z\"},{\"lat\":45.124,\"lon\":-122.987,\"timestamp\":\"2026-03-10T09:17:30Z\"},{\"lat\":45.1245,\"lon\":-122.9865,\"timestamp\":\"2026-03-10T09:20:00Z\"}],\"substrate_notes\":{\"dominant_wood_species_code\":\"FIR\",\"decay_class\":3,\"recent_rain_mm\":12.5},\"fruiting_body_clusters\":[{\"cluster_id\":\"CL-001\",\"cap_diameter_mm\":45.0,\"spore_print_color\":\"brown\",\"odour_descriptor\":\"musty, slightly sweet\",\"edibility_assessment\":\"caution\"},{\"cluster_id\":\"CL-002\",\"cap_diameter_mm\":12.5,\"spore_print_color\":\"white\",\"odour_descriptor\":\"faint anise odour\",\"edibility_assessment\":\"unknown\"}],\"soil_pH\":6.55}",
+            "sha256": "7a3aafb209f67f5a086a09f787edb0cbd550800fe94c79fdbfce6314024fbe26"
+          }
+        },
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/soil_pH/multipleOf",
+          "instance_pointer": "/soil_pH",
+          "instance": {
+            "forage_patch_id": "FP-G7H2M",
+            "gps_trace": [
+              {
+                "lat": 45.1234,
+                "lon": -122.9876,
+                "timestamp": "2026-03-10T09:15:00Z"
+              },
+              {
+                "lat": 45.124,
+                "lon": -122.987,
+                "timestamp": "2026-03-10T09:17:30Z"
+              },
+              {
+                "lat": 45.1245,
+                "lon": -122.9865,
+                "timestamp": "2026-03-10T09:20:00Z"
+              }
+            ],
+            "substrate_notes": {
+              "dominant_wood_species_code": "FIR",
+              "decay_class": 3,
+              "recent_rain_mm": 12.5
+            },
+            "fruiting_body_clusters": [
+              {
+                "cluster_id": "CL-001",
+                "cap_diameter_mm": 45.0,
+                "spore_print_color": "brown",
+                "odour_descriptor": "musty, slightly sweet",
+                "edibility_assessment": "caution"
+              },
+              {
+                "cluster_id": "CL-002",
+                "cap_diameter_mm": 12.5,
+                "spore_print_color": "white",
+                "odour_descriptor": "faint anise odour",
+                "edibility_assessment": "unknown"
+              }
+            ],
+            "soil_pH": 6.45
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "soil_pH"
+              ],
+              "schema_path": [
+                "properties",
+                "soil_pH",
+                "multipleOf"
+              ],
+              "message": "6.45 is not an exact multiple of 0.1"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"forage_patch_id\":\"FP-G7H2M\",\"gps_trace\":[{\"lat\":45.1234,\"lon\":-122.9876,\"timestamp\":\"2026-03-10T09:15:00Z\"},{\"lat\":45.124,\"lon\":-122.987,\"timestamp\":\"2026-03-10T09:17:30Z\"},{\"lat\":45.1245,\"lon\":-122.9865,\"timestamp\":\"2026-03-10T09:20:00Z\"}],\"substrate_notes\":{\"dominant_wood_species_code\":\"FIR\",\"decay_class\":3,\"recent_rain_mm\":12.5},\"fruiting_body_clusters\":[{\"cluster_id\":\"CL-001\",\"cap_diameter_mm\":45.0,\"spore_print_color\":\"brown\",\"odour_descriptor\":\"musty, slightly sweet\",\"edibility_assessment\":\"caution\"},{\"cluster_id\":\"CL-002\",\"cap_diameter_mm\":12.5,\"spore_print_color\":\"white\",\"odour_descriptor\":\"faint anise odour\",\"edibility_assessment\":\"unknown\"}],\"soil_pH\":6.45}",
+            "sha256": "ed3931267a595a28bd8368e09136f28156d1e94910959fbc0697dc730b6a2819"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-402",
+      "schema_sha256": "fa3845d7f2566724f632af7abe9e2238b8d1f5bb193995d94f1d577424d0a311",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"coupe_id\":\"NW-2026-A\",\"harvest_unit_area_ha\":37.5,\"est_dbh_cm\":42.5,\"residual_stem_density_stems_ha\":120,\"riparian_buffer_width_m\":15,\"machine_operational_windows\":[{\"start_date\":\"2026-04-01\",\"end_date\":\"2026-05-15\",\"allowed_machines\":[\"HARV-01\",\"PROCESSOR02\"]},{\"start_date\":\"2026-09-01\",\"end_date\":\"2026-10-30\",\"allowed_machines\":[\"WINCH_3\",\"DELIMB-7\"]}],\"soil_compaction_index\":0.12,\"adjacent_parcel_codes\":[\"CLE-05\",\"FOR-12\",\"PAR-03\"]}",
+        "sha256": "905ce9f5256f8488dcf2f3885c699b34e7993fd273cba5c59a4c07677af5800c"
+      },
+      "tested_mutations": 9,
+      "admitted_invalid": [
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/harvest_unit_area_ha/multipleOf",
+          "instance_pointer": "/harvest_unit_area_ha",
+          "instance": {
+            "coupe_id": "NW-2026-A",
+            "harvest_unit_area_ha": 37.505,
+            "est_dbh_cm": 42.5,
+            "residual_stem_density_stems_ha": 120,
+            "riparian_buffer_width_m": 15,
+            "machine_operational_windows": [
+              {
+                "start_date": "2026-04-01",
+                "end_date": "2026-05-15",
+                "allowed_machines": [
+                  "HARV-01",
+                  "PROCESSOR02"
+                ]
+              },
+              {
+                "start_date": "2026-09-01",
+                "end_date": "2026-10-30",
+                "allowed_machines": [
+                  "WINCH_3",
+                  "DELIMB-7"
+                ]
+              }
+            ],
+            "soil_compaction_index": 0.12,
+            "adjacent_parcel_codes": [
+              "CLE-05",
+              "FOR-12",
+              "PAR-03"
+            ]
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "harvest_unit_area_ha"
+              ],
+              "schema_path": [
+                "properties",
+                "harvest_unit_area_ha",
+                "multipleOf"
+              ],
+              "message": "37.505 is not an exact multiple of 0.01"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"coupe_id\":\"NW-2026-A\",\"harvest_unit_area_ha\":37.505,\"est_dbh_cm\":42.5,\"residual_stem_density_stems_ha\":120,\"riparian_buffer_width_m\":15,\"machine_operational_windows\":[{\"start_date\":\"2026-04-01\",\"end_date\":\"2026-05-15\",\"allowed_machines\":[\"HARV-01\",\"PROCESSOR02\"]},{\"start_date\":\"2026-09-01\",\"end_date\":\"2026-10-30\",\"allowed_machines\":[\"WINCH_3\",\"DELIMB-7\"]}],\"soil_compaction_index\":0.12,\"adjacent_parcel_codes\":[\"CLE-05\",\"FOR-12\",\"PAR-03\"]}",
+            "sha256": "e5e260c39bbcf374734bd8f87d1c5dbb94fa850d98608a7b95e27c4fb651cc5d"
+          }
+        },
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/harvest_unit_area_ha/multipleOf",
+          "instance_pointer": "/harvest_unit_area_ha",
+          "instance": {
+            "coupe_id": "NW-2026-A",
+            "harvest_unit_area_ha": 37.495,
+            "est_dbh_cm": 42.5,
+            "residual_stem_density_stems_ha": 120,
+            "riparian_buffer_width_m": 15,
+            "machine_operational_windows": [
+              {
+                "start_date": "2026-04-01",
+                "end_date": "2026-05-15",
+                "allowed_machines": [
+                  "HARV-01",
+                  "PROCESSOR02"
+                ]
+              },
+              {
+                "start_date": "2026-09-01",
+                "end_date": "2026-10-30",
+                "allowed_machines": [
+                  "WINCH_3",
+                  "DELIMB-7"
+                ]
+              }
+            ],
+            "soil_compaction_index": 0.12,
+            "adjacent_parcel_codes": [
+              "CLE-05",
+              "FOR-12",
+              "PAR-03"
+            ]
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "harvest_unit_area_ha"
+              ],
+              "schema_path": [
+                "properties",
+                "harvest_unit_area_ha",
+                "multipleOf"
+              ],
+              "message": "37.495 is not an exact multiple of 0.01"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"coupe_id\":\"NW-2026-A\",\"harvest_unit_area_ha\":37.495,\"est_dbh_cm\":42.5,\"residual_stem_density_stems_ha\":120,\"riparian_buffer_width_m\":15,\"machine_operational_windows\":[{\"start_date\":\"2026-04-01\",\"end_date\":\"2026-05-15\",\"allowed_machines\":[\"HARV-01\",\"PROCESSOR02\"]},{\"start_date\":\"2026-09-01\",\"end_date\":\"2026-10-30\",\"allowed_machines\":[\"WINCH_3\",\"DELIMB-7\"]}],\"soil_compaction_index\":0.12,\"adjacent_parcel_codes\":[\"CLE-05\",\"FOR-12\",\"PAR-03\"]}",
+            "sha256": "d9b8875e8dec6b0d2afcb0970e450b57e153151a89002f4c375cbeb053d1c2c4"
+          }
+        },
+        {
+          "feature": "uniqueItems_scalars",
+          "mutation": "duplicate_item",
+          "schema_pointer": "/properties/machine_operational_windows/items/properties/allowed_machines/uniqueItems",
+          "instance_pointer": "/machine_operational_windows/0/allowed_machines",
+          "instance": {
+            "coupe_id": "NW-2026-A",
+            "harvest_unit_area_ha": 37.5,
+            "est_dbh_cm": 42.5,
+            "residual_stem_density_stems_ha": 120,
+            "riparian_buffer_width_m": 15,
+            "machine_operational_windows": [
+              {
+                "start_date": "2026-04-01",
+                "end_date": "2026-05-15",
+                "allowed_machines": [
+                  "HARV-01",
+                  "HARV-01"
+                ]
+              },
+              {
+                "start_date": "2026-09-01",
+                "end_date": "2026-10-30",
+                "allowed_machines": [
+                  "WINCH_3",
+                  "DELIMB-7"
+                ]
+              }
+            ],
+            "soil_compaction_index": 0.12,
+            "adjacent_parcel_codes": [
+              "CLE-05",
+              "FOR-12",
+              "PAR-03"
+            ]
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "uniqueItems",
+              "path": [
+                "machine_operational_windows",
+                0,
+                "allowed_machines"
+              ],
+              "schema_path": [
+                "properties",
+                "machine_operational_windows",
+                "items",
+                "properties",
+                "allowed_machines",
+                "uniqueItems"
+              ],
+              "message": "['HARV-01', 'HARV-01'] has non-unique elements"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"coupe_id\":\"NW-2026-A\",\"harvest_unit_area_ha\":37.5,\"est_dbh_cm\":42.5,\"residual_stem_density_stems_ha\":120,\"riparian_buffer_width_m\":15,\"machine_operational_windows\":[{\"start_date\":\"2026-04-01\",\"end_date\":\"2026-05-15\",\"allowed_machines\":[\"HARV-01\",\"HARV-01\"]},{\"start_date\":\"2026-09-01\",\"end_date\":\"2026-10-30\",\"allowed_machines\":[\"WINCH_3\",\"DELIMB-7\"]}],\"soil_compaction_index\":0.12,\"adjacent_parcel_codes\":[\"CLE-05\",\"FOR-12\",\"PAR-03\"]}",
+            "sha256": "cbb9e5ea3e41c6632294e8cd6aa225014d4e3ae4ee1c6eef6725e0bfeff46789"
+          }
+        },
+        {
+          "feature": "uniqueItems_scalars",
+          "mutation": "duplicate_item",
+          "schema_pointer": "/properties/machine_operational_windows/items/properties/allowed_machines/uniqueItems",
+          "instance_pointer": "/machine_operational_windows/1/allowed_machines",
+          "instance": {
+            "coupe_id": "NW-2026-A",
+            "harvest_unit_area_ha": 37.5,
+            "est_dbh_cm": 42.5,
+            "residual_stem_density_stems_ha": 120,
+            "riparian_buffer_width_m": 15,
+            "machine_operational_windows": [
+              {
+                "start_date": "2026-04-01",
+                "end_date": "2026-05-15",
+                "allowed_machines": [
+                  "HARV-01",
+                  "PROCESSOR02"
+                ]
+              },
+              {
+                "start_date": "2026-09-01",
+                "end_date": "2026-10-30",
+                "allowed_machines": [
+                  "WINCH_3",
+                  "WINCH_3"
+                ]
+              }
+            ],
+            "soil_compaction_index": 0.12,
+            "adjacent_parcel_codes": [
+              "CLE-05",
+              "FOR-12",
+              "PAR-03"
+            ]
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "uniqueItems",
+              "path": [
+                "machine_operational_windows",
+                1,
+                "allowed_machines"
+              ],
+              "schema_path": [
+                "properties",
+                "machine_operational_windows",
+                "items",
+                "properties",
+                "allowed_machines",
+                "uniqueItems"
+              ],
+              "message": "['WINCH_3', 'WINCH_3'] has non-unique elements"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"coupe_id\":\"NW-2026-A\",\"harvest_unit_area_ha\":37.5,\"est_dbh_cm\":42.5,\"residual_stem_density_stems_ha\":120,\"riparian_buffer_width_m\":15,\"machine_operational_windows\":[{\"start_date\":\"2026-04-01\",\"end_date\":\"2026-05-15\",\"allowed_machines\":[\"HARV-01\",\"PROCESSOR02\"]},{\"start_date\":\"2026-09-01\",\"end_date\":\"2026-10-30\",\"allowed_machines\":[\"WINCH_3\",\"WINCH_3\"]}],\"soil_compaction_index\":0.12,\"adjacent_parcel_codes\":[\"CLE-05\",\"FOR-12\",\"PAR-03\"]}",
+            "sha256": "586e8baf8c3ffb793d0b75fb449485a049d040c888ad226ead021550b7750075"
+          }
+        },
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/soil_compaction_index/multipleOf",
+          "instance_pointer": "/soil_compaction_index",
+          "instance": {
+            "coupe_id": "NW-2026-A",
+            "harvest_unit_area_ha": 37.5,
+            "est_dbh_cm": 42.5,
+            "residual_stem_density_stems_ha": 120,
+            "riparian_buffer_width_m": 15,
+            "machine_operational_windows": [
+              {
+                "start_date": "2026-04-01",
+                "end_date": "2026-05-15",
+                "allowed_machines": [
+                  "HARV-01",
+                  "PROCESSOR02"
+                ]
+              },
+              {
+                "start_date": "2026-09-01",
+                "end_date": "2026-10-30",
+                "allowed_machines": [
+                  "WINCH_3",
+                  "DELIMB-7"
+                ]
+              }
+            ],
+            "soil_compaction_index": 0.125,
+            "adjacent_parcel_codes": [
+              "CLE-05",
+              "FOR-12",
+              "PAR-03"
+            ]
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "soil_compaction_index"
+              ],
+              "schema_path": [
+                "properties",
+                "soil_compaction_index",
+                "multipleOf"
+              ],
+              "message": "0.125 is not an exact multiple of 0.01"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"coupe_id\":\"NW-2026-A\",\"harvest_unit_area_ha\":37.5,\"est_dbh_cm\":42.5,\"residual_stem_density_stems_ha\":120,\"riparian_buffer_width_m\":15,\"machine_operational_windows\":[{\"start_date\":\"2026-04-01\",\"end_date\":\"2026-05-15\",\"allowed_machines\":[\"HARV-01\",\"PROCESSOR02\"]},{\"start_date\":\"2026-09-01\",\"end_date\":\"2026-10-30\",\"allowed_machines\":[\"WINCH_3\",\"DELIMB-7\"]}],\"soil_compaction_index\":0.125,\"adjacent_parcel_codes\":[\"CLE-05\",\"FOR-12\",\"PAR-03\"]}",
+            "sha256": "ce902791f122e89df012a3d95f75835d4b3e93084f8a2506c825546d39642a5d"
+          }
+        },
+        {
+          "feature": "uniqueItems_scalars",
+          "mutation": "duplicate_item",
+          "schema_pointer": "/properties/adjacent_parcel_codes/uniqueItems",
+          "instance_pointer": "/adjacent_parcel_codes",
+          "instance": {
+            "coupe_id": "NW-2026-A",
+            "harvest_unit_area_ha": 37.5,
+            "est_dbh_cm": 42.5,
+            "residual_stem_density_stems_ha": 120,
+            "riparian_buffer_width_m": 15,
+            "machine_operational_windows": [
+              {
+                "start_date": "2026-04-01",
+                "end_date": "2026-05-15",
+                "allowed_machines": [
+                  "HARV-01",
+                  "PROCESSOR02"
+                ]
+              },
+              {
+                "start_date": "2026-09-01",
+                "end_date": "2026-10-30",
+                "allowed_machines": [
+                  "WINCH_3",
+                  "DELIMB-7"
+                ]
+              }
+            ],
+            "soil_compaction_index": 0.12,
+            "adjacent_parcel_codes": [
+              "CLE-05",
+              "CLE-05",
+              "PAR-03"
+            ]
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "uniqueItems",
+              "path": [
+                "adjacent_parcel_codes"
+              ],
+              "schema_path": [
+                "properties",
+                "adjacent_parcel_codes",
+                "uniqueItems"
+              ],
+              "message": "['CLE-05', 'CLE-05', 'PAR-03'] has non-unique elements"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"coupe_id\":\"NW-2026-A\",\"harvest_unit_area_ha\":37.5,\"est_dbh_cm\":42.5,\"residual_stem_density_stems_ha\":120,\"riparian_buffer_width_m\":15,\"machine_operational_windows\":[{\"start_date\":\"2026-04-01\",\"end_date\":\"2026-05-15\",\"allowed_machines\":[\"HARV-01\",\"PROCESSOR02\"]},{\"start_date\":\"2026-09-01\",\"end_date\":\"2026-10-30\",\"allowed_machines\":[\"WINCH_3\",\"DELIMB-7\"]}],\"soil_compaction_index\":0.12,\"adjacent_parcel_codes\":[\"CLE-05\",\"CLE-05\",\"PAR-03\"]}",
+            "sha256": "6fe69483134b8196b07f30e2fd94f2563339f0a45241aac6811255bf5c822d01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-405",
+      "schema_sha256": "11d3995c8d87a5a2f55d1088ba6af223788dba5d21de04bab229511611bc1e1c",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"callsign_prefix\":\"N0/ABC\",\"qso_datetime\":\"2026-03-10T14:30:00Z\",\"frequency_khz\":14000,\"mode\":\"FT8\",\"signal_report_rx\":\"26\",\"signal_report_tx\":\"27\",\"antenna_system\":{\"antenna_type\":\"yagi\",\"mast_height_m\":12.5,\"azimuth_deg\":245},\"propagation\":{\"sunspot_group\":45,\"a_index\":7,\"k_index\":3},\"aux_contacts\":[{\"callsign\":\"KB1ABC\",\"qso_datetime\":\"2026-03-10T14:32:00Z\",\"note\":\"noted as a quick exchange\"},{\"callsign\":\"W9XYZ\",\"qso_datetime\":\"2026-03-10T14:35:00Z\",\"note\":\"checked propagation\"}],\"dxpedition\":true}",
+        "sha256": "ab1e2a60d5e33f34da5070d4eefefbe52550eab1af847d0416aef4031a196618"
+      },
+      "tested_mutations": 1,
+      "admitted_invalid": [
+        {
+          "feature": "uniqueItems_records",
+          "mutation": "duplicate_item",
+          "schema_pointer": "/properties/aux_contacts/uniqueItems",
+          "instance_pointer": "/aux_contacts",
+          "instance": {
+            "callsign_prefix": "N0/ABC",
+            "qso_datetime": "2026-03-10T14:30:00Z",
+            "frequency_khz": 14000,
+            "mode": "FT8",
+            "signal_report_rx": "26",
+            "signal_report_tx": "27",
+            "antenna_system": {
+              "antenna_type": "yagi",
+              "mast_height_m": 12.5,
+              "azimuth_deg": 245
+            },
+            "propagation": {
+              "sunspot_group": 45,
+              "a_index": 7,
+              "k_index": 3
+            },
+            "aux_contacts": [
+              {
+                "callsign": "KB1ABC",
+                "qso_datetime": "2026-03-10T14:32:00Z",
+                "note": "noted as a quick exchange"
+              },
+              {
+                "callsign": "KB1ABC",
+                "qso_datetime": "2026-03-10T14:32:00Z",
+                "note": "noted as a quick exchange"
+              }
+            ],
+            "dxpedition": true
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "uniqueItems",
+              "path": [
+                "aux_contacts"
+              ],
+              "schema_path": [
+                "properties",
+                "aux_contacts",
+                "uniqueItems"
+              ],
+              "message": "[{'callsign': 'KB1ABC', 'qso_datetime': '2026-03-10T14:32:00Z', 'note': 'noted as a quick exchange'}, {'callsign': 'KB1ABC', 'qso_datetime': '2026-03-10T14:32:00Z', 'note': 'noted as a quick exchange'}] has non-unique elements"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"callsign_prefix\":\"N0/ABC\",\"qso_datetime\":\"2026-03-10T14:30:00Z\",\"frequency_khz\":14000,\"mode\":\"FT8\",\"signal_report_rx\":\"26\",\"signal_report_tx\":\"27\",\"antenna_system\":{\"antenna_type\":\"yagi\",\"mast_height_m\":12.5,\"azimuth_deg\":245},\"propagation\":{\"sunspot_group\":45,\"a_index\":7,\"k_index\":3},\"aux_contacts\":[{\"callsign\":\"KB1ABC\",\"qso_datetime\":\"2026-03-10T14:32:00Z\",\"note\":\"noted as a quick exchange\"},{\"callsign\":\"KB1ABC\",\"qso_datetime\":\"2026-03-10T14:32:00Z\",\"note\":\"noted as a quick exchange\"}],\"dxpedition\":true}",
+            "sha256": "22fe6abcad24f901ad9cf9039cfc1a02e382081e97860bb048bf1a73b1d3be1e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-452",
+      "schema_sha256": "f2ee2f4505dac27cf7105d1a671f0c7cfcfc3274f7af48bd07d0e157c0f73169",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"callsign_prefix\":\"FALC-RT\",\"properties\":{\"wing_span_mm\":1250.0,\"weight_g\":720.5,\"eye_irid_color\":\"amber\"},\"lineage\":{\"sire_tag\":\"TAG-12345\",\"dam_tag\":\"TAG-67890\",\"breeding_season\":\"spring 2024\"},\"molt_cycle\":\"partial\",\"veterinary_record_id\":\"VR-1A2B3C4D\",\"release_training_score\":92.5}",
+        "sha256": "1b56366e815dde4657cc8d93678c051591c998a19aec97b7ced2e5f60342870b"
+      },
+      "tested_mutations": 3,
+      "admitted_invalid": [
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/release_training_score/multipleOf",
+          "instance_pointer": "/release_training_score",
+          "instance": {
+            "callsign_prefix": "FALC-RT",
+            "properties": {
+              "wing_span_mm": 1250.0,
+              "weight_g": 720.5,
+              "eye_irid_color": "amber"
+            },
+            "lineage": {
+              "sire_tag": "TAG-12345",
+              "dam_tag": "TAG-67890",
+              "breeding_season": "spring 2024"
+            },
+            "molt_cycle": "partial",
+            "veterinary_record_id": "VR-1A2B3C4D",
+            "release_training_score": 92.75
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "release_training_score"
+              ],
+              "schema_path": [
+                "properties",
+                "release_training_score",
+                "multipleOf"
+              ],
+              "message": "92.75 is not an exact multiple of 0.5"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"callsign_prefix\":\"FALC-RT\",\"properties\":{\"wing_span_mm\":1250.0,\"weight_g\":720.5,\"eye_irid_color\":\"amber\"},\"lineage\":{\"sire_tag\":\"TAG-12345\",\"dam_tag\":\"TAG-67890\",\"breeding_season\":\"spring 2024\"},\"molt_cycle\":\"partial\",\"veterinary_record_id\":\"VR-1A2B3C4D\",\"release_training_score\":92.75}",
+            "sha256": "fb5b793b1ed2fab2afbd52dbb73d270f413a2f355a61f95abb8966db9bf46298"
+          }
+        },
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/release_training_score/multipleOf",
+          "instance_pointer": "/release_training_score",
+          "instance": {
+            "callsign_prefix": "FALC-RT",
+            "properties": {
+              "wing_span_mm": 1250.0,
+              "weight_g": 720.5,
+              "eye_irid_color": "amber"
+            },
+            "lineage": {
+              "sire_tag": "TAG-12345",
+              "dam_tag": "TAG-67890",
+              "breeding_season": "spring 2024"
+            },
+            "molt_cycle": "partial",
+            "veterinary_record_id": "VR-1A2B3C4D",
+            "release_training_score": 92.25
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "release_training_score"
+              ],
+              "schema_path": [
+                "properties",
+                "release_training_score",
+                "multipleOf"
+              ],
+              "message": "92.25 is not an exact multiple of 0.5"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"callsign_prefix\":\"FALC-RT\",\"properties\":{\"wing_span_mm\":1250.0,\"weight_g\":720.5,\"eye_irid_color\":\"amber\"},\"lineage\":{\"sire_tag\":\"TAG-12345\",\"dam_tag\":\"TAG-67890\",\"breeding_season\":\"spring 2024\"},\"molt_cycle\":\"partial\",\"veterinary_record_id\":\"VR-1A2B3C4D\",\"release_training_score\":92.25}",
+            "sha256": "ffaabdae64ed4480033830d8e96fcceb9abcf1948f6528d944773683bba14f1f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-454",
+      "schema_sha256": "32968beca9df6345bcd48eab30e2185d0f5fc8fc47b637769dffc81904e0815a",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"callsign_prefix\":\"FCN-RED\",\"training_session_count\":12,\"leash_length_cm\":30,\"vestigial_molt_index\":2.5,\"pairing\":{\"mate_id\":\"MATE-0456\",\"nest_box\":\"NB-012\",\"clutch_size\":3},\"type\":\"migratory\"}",
+        "sha256": "c6c50a5de27bf7d78155e8c90e298a986132190503c4e4ab995c2f836a0ca8fe"
+      },
+      "tested_mutations": 1,
+      "admitted_invalid": []
+    },
+    {
+      "id": "mdonigian-eval-464",
+      "schema_sha256": "f69b75bc6c25fdd1721444eda5f9094dd23848b1f905033c2b7b4b93b452b776",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"pit_design_code\":\"GRL55\",\"smoke_ring_mm\":6.2,\"type\":\"brisket\",\"judge_scores\":{\"judges_count\":5,\"median_score\":8.5,\"annotator_id\":\"JUDGE-07\"},\"flavor_aroma\":\"Smoky, rich\",\"required\":2}",
+        "sha256": "7283c5df2d9b6cd2d5f3f8f9f12dea423915387cb4417100e397a1ef6299a861"
+      },
+      "tested_mutations": 2,
+      "admitted_invalid": []
+    },
+    {
+      "id": "mdonigian-eval-471",
+      "schema_sha256": "3dfba4961c3778fd82a5af0cb525411152f23ecbf80b997ad92e6a854a58c473",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"inspection_id\":\"VSL-BC4821\",\"callsign_prefix\":\"MN-874\",\"type\":\"class-B\",\"turbidity_ntu\":3.7,\"engine_block\":{\"crack_length_mm\":14.2,\"wear_index_percent\":0.45},\"required\":\"ENG-REQ\"}",
+        "sha256": "8092dc96a492850eb5c17011f3d8b335b54c5694b61e9fc7b1efd2b7bfa8306a"
+      },
+      "tested_mutations": 1,
+      "admitted_invalid": []
+    },
+    {
+      "id": "mdonigian-eval-478",
+      "schema_sha256": "e4c854e625f3aec45ced81ceaacc0e88f254b39e4504a850d652123aecf084d2",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"harvest_block_code\":\"HB-OL-123\",\"yield_estimate\":{\"merchantable_m3\":254.3,\"decay_factor_percent\":5,\"confidence_score\":0.92},\"cut_units\":[{\"unit_id\":\"CU-01\",\"unit_area_ha\":12.5,\"retention_type\":\"riparian_buffer\",\"slopes\":{\"average_percent\":12.5,\"max_percent\":22}},{\"unit_id\":\"CU-02\",\"unit_area_ha\":8.0,\"retention_type\":\"patch_retention\",\"slopes\":{\"average_percent\":8,\"max_percent\":15}},{\"unit_id\":\"CU-03\",\"unit_area_ha\":4.75,\"retention_type\":\"single_tree\",\"slopes\":{\"average_percent\":5,\"max_percent\":10}}],\"regeneration_window_years\":5,\"silvicultural_prescription\":\"shelterwood\",\"slope_azimuth_deg\":135,\"type\":\"FOREST_UNIT\",\"required\":true}",
+        "sha256": "6c9ee3d5af7bed77303c8c3228fd5afed2ff149ecf672f146bc21a174941ec23"
+      },
+      "tested_mutations": 10,
+      "admitted_invalid": [
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/yield_estimate/properties/merchantable_m3/multipleOf",
+          "instance_pointer": "/yield_estimate/merchantable_m3",
+          "instance": {
+            "harvest_block_code": "HB-OL-123",
+            "yield_estimate": {
+              "merchantable_m3": 254.25,
+              "decay_factor_percent": 5,
+              "confidence_score": 0.92
+            },
+            "cut_units": [
+              {
+                "unit_id": "CU-01",
+                "unit_area_ha": 12.5,
+                "retention_type": "riparian_buffer",
+                "slopes": {
+                  "average_percent": 12.5,
+                  "max_percent": 22
+                }
+              },
+              {
+                "unit_id": "CU-02",
+                "unit_area_ha": 8.0,
+                "retention_type": "patch_retention",
+                "slopes": {
+                  "average_percent": 8,
+                  "max_percent": 15
+                }
+              },
+              {
+                "unit_id": "CU-03",
+                "unit_area_ha": 4.75,
+                "retention_type": "single_tree",
+                "slopes": {
+                  "average_percent": 5,
+                  "max_percent": 10
+                }
+              }
+            ],
+            "regeneration_window_years": 5,
+            "silvicultural_prescription": "shelterwood",
+            "slope_azimuth_deg": 135,
+            "type": "FOREST_UNIT",
+            "required": true
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "yield_estimate",
+                "merchantable_m3"
+              ],
+              "schema_path": [
+                "properties",
+                "yield_estimate",
+                "properties",
+                "merchantable_m3",
+                "multipleOf"
+              ],
+              "message": "254.25 is not an exact multiple of 0.1"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"harvest_block_code\":\"HB-OL-123\",\"yield_estimate\":{\"merchantable_m3\":254.25,\"decay_factor_percent\":5,\"confidence_score\":0.92},\"cut_units\":[{\"unit_id\":\"CU-01\",\"unit_area_ha\":12.5,\"retention_type\":\"riparian_buffer\",\"slopes\":{\"average_percent\":12.5,\"max_percent\":22}},{\"unit_id\":\"CU-02\",\"unit_area_ha\":8.0,\"retention_type\":\"patch_retention\",\"slopes\":{\"average_percent\":8,\"max_percent\":15}},{\"unit_id\":\"CU-03\",\"unit_area_ha\":4.75,\"retention_type\":\"single_tree\",\"slopes\":{\"average_percent\":5,\"max_percent\":10}}],\"regeneration_window_years\":5,\"silvicultural_prescription\":\"shelterwood\",\"slope_azimuth_deg\":135,\"type\":\"FOREST_UNIT\",\"required\":true}",
+            "sha256": "bcb1abc2b9ac8452048db7e86aac9cc75ee4decfdc51927c0947797edaf65034"
+          }
+        },
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/yield_estimate/properties/confidence_score/multipleOf",
+          "instance_pointer": "/yield_estimate/confidence_score",
+          "instance": {
+            "harvest_block_code": "HB-OL-123",
+            "yield_estimate": {
+              "merchantable_m3": 254.3,
+              "decay_factor_percent": 5,
+              "confidence_score": 0.925
+            },
+            "cut_units": [
+              {
+                "unit_id": "CU-01",
+                "unit_area_ha": 12.5,
+                "retention_type": "riparian_buffer",
+                "slopes": {
+                  "average_percent": 12.5,
+                  "max_percent": 22
+                }
+              },
+              {
+                "unit_id": "CU-02",
+                "unit_area_ha": 8.0,
+                "retention_type": "patch_retention",
+                "slopes": {
+                  "average_percent": 8,
+                  "max_percent": 15
+                }
+              },
+              {
+                "unit_id": "CU-03",
+                "unit_area_ha": 4.75,
+                "retention_type": "single_tree",
+                "slopes": {
+                  "average_percent": 5,
+                  "max_percent": 10
+                }
+              }
+            ],
+            "regeneration_window_years": 5,
+            "silvicultural_prescription": "shelterwood",
+            "slope_azimuth_deg": 135,
+            "type": "FOREST_UNIT",
+            "required": true
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "yield_estimate",
+                "confidence_score"
+              ],
+              "schema_path": [
+                "properties",
+                "yield_estimate",
+                "properties",
+                "confidence_score",
+                "multipleOf"
+              ],
+              "message": "0.925 is not an exact multiple of 0.01"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"harvest_block_code\":\"HB-OL-123\",\"yield_estimate\":{\"merchantable_m3\":254.3,\"decay_factor_percent\":5,\"confidence_score\":0.925},\"cut_units\":[{\"unit_id\":\"CU-01\",\"unit_area_ha\":12.5,\"retention_type\":\"riparian_buffer\",\"slopes\":{\"average_percent\":12.5,\"max_percent\":22}},{\"unit_id\":\"CU-02\",\"unit_area_ha\":8.0,\"retention_type\":\"patch_retention\",\"slopes\":{\"average_percent\":8,\"max_percent\":15}},{\"unit_id\":\"CU-03\",\"unit_area_ha\":4.75,\"retention_type\":\"single_tree\",\"slopes\":{\"average_percent\":5,\"max_percent\":10}}],\"regeneration_window_years\":5,\"silvicultural_prescription\":\"shelterwood\",\"slope_azimuth_deg\":135,\"type\":\"FOREST_UNIT\",\"required\":true}",
+            "sha256": "c3c82c9cc9b4bf4ca0ff8cdd0ab18b092ff5738deff8befb1bb8cdaef9fa7a77"
+          }
+        },
+        {
+          "feature": "multipleOf",
+          "mutation": "nonmultiple",
+          "schema_pointer": "/properties/yield_estimate/properties/confidence_score/multipleOf",
+          "instance_pointer": "/yield_estimate/confidence_score",
+          "instance": {
+            "harvest_block_code": "HB-OL-123",
+            "yield_estimate": {
+              "merchantable_m3": 254.3,
+              "decay_factor_percent": 5,
+              "confidence_score": 0.915
+            },
+            "cut_units": [
+              {
+                "unit_id": "CU-01",
+                "unit_area_ha": 12.5,
+                "retention_type": "riparian_buffer",
+                "slopes": {
+                  "average_percent": 12.5,
+                  "max_percent": 22
+                }
+              },
+              {
+                "unit_id": "CU-02",
+                "unit_area_ha": 8.0,
+                "retention_type": "patch_retention",
+                "slopes": {
+                  "average_percent": 8,
+                  "max_percent": 15
+                }
+              },
+              {
+                "unit_id": "CU-03",
+                "unit_area_ha": 4.75,
+                "retention_type": "single_tree",
+                "slopes": {
+                  "average_percent": 5,
+                  "max_percent": 10
+                }
+              }
+            ],
+            "regeneration_window_years": 5,
+            "silvicultural_prescription": "shelterwood",
+            "slope_azimuth_deg": 135,
+            "type": "FOREST_UNIT",
+            "required": true
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "multipleOf",
+              "path": [
+                "yield_estimate",
+                "confidence_score"
+              ],
+              "schema_path": [
+                "properties",
+                "yield_estimate",
+                "properties",
+                "confidence_score",
+                "multipleOf"
+              ],
+              "message": "0.915 is not an exact multiple of 0.01"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"harvest_block_code\":\"HB-OL-123\",\"yield_estimate\":{\"merchantable_m3\":254.3,\"decay_factor_percent\":5,\"confidence_score\":0.915},\"cut_units\":[{\"unit_id\":\"CU-01\",\"unit_area_ha\":12.5,\"retention_type\":\"riparian_buffer\",\"slopes\":{\"average_percent\":12.5,\"max_percent\":22}},{\"unit_id\":\"CU-02\",\"unit_area_ha\":8.0,\"retention_type\":\"patch_retention\",\"slopes\":{\"average_percent\":8,\"max_percent\":15}},{\"unit_id\":\"CU-03\",\"unit_area_ha\":4.75,\"retention_type\":\"single_tree\",\"slopes\":{\"average_percent\":5,\"max_percent\":10}}],\"regeneration_window_years\":5,\"silvicultural_prescription\":\"shelterwood\",\"slope_azimuth_deg\":135,\"type\":\"FOREST_UNIT\",\"required\":true}",
+            "sha256": "54ff1b53348daac741160eac1481ab6b57d0ce488c3085966143269c09b593a1"
+          }
+        },
+        {
+          "feature": "uniqueItems_records",
+          "mutation": "duplicate_item",
+          "schema_pointer": "/properties/cut_units/uniqueItems",
+          "instance_pointer": "/cut_units",
+          "instance": {
+            "harvest_block_code": "HB-OL-123",
+            "yield_estimate": {
+              "merchantable_m3": 254.3,
+              "decay_factor_percent": 5,
+              "confidence_score": 0.92
+            },
+            "cut_units": [
+              {
+                "unit_id": "CU-01",
+                "unit_area_ha": 12.5,
+                "retention_type": "riparian_buffer",
+                "slopes": {
+                  "average_percent": 12.5,
+                  "max_percent": 22
+                }
+              },
+              {
+                "unit_id": "CU-01",
+                "unit_area_ha": 12.5,
+                "retention_type": "riparian_buffer",
+                "slopes": {
+                  "average_percent": 12.5,
+                  "max_percent": 22
+                }
+              },
+              {
+                "unit_id": "CU-03",
+                "unit_area_ha": 4.75,
+                "retention_type": "single_tree",
+                "slopes": {
+                  "average_percent": 5,
+                  "max_percent": 10
+                }
+              }
+            ],
+            "regeneration_window_years": 5,
+            "silvicultural_prescription": "shelterwood",
+            "slope_azimuth_deg": 135,
+            "type": "FOREST_UNIT",
+            "required": true
+          },
+          "independent_validation_errors": [
+            {
+              "keyword": "uniqueItems",
+              "path": [
+                "cut_units"
+              ],
+              "schema_path": [
+                "properties",
+                "cut_units",
+                "uniqueItems"
+              ],
+              "message": "[{'unit_id': 'CU-01', 'unit_area_ha': 12.5, 'retention_type': 'riparian_buffer', 'slopes': {'average_percent': 12.5, 'max_percent': 22}}, {'unit_id': 'CU-01', 'unit_area_ha': 12.5, 'retention_type': 'riparian_buffer', 'slopes': {'average_percent': 12.5, 'max_percent': 22}}, {'unit_id': 'CU-03', 'unit_area_ha': 4.75, 'retention_type': 'single_tree', 'slopes': {'average_percent': 5, 'max_percent': 10}}] has non-unique elements"
+            }
+          ],
+          "xgrammar_admission": {
+            "order": "original_reference_order",
+            "wire": "{\"harvest_block_code\":\"HB-OL-123\",\"yield_estimate\":{\"merchantable_m3\":254.3,\"decay_factor_percent\":5,\"confidence_score\":0.92},\"cut_units\":[{\"unit_id\":\"CU-01\",\"unit_area_ha\":12.5,\"retention_type\":\"riparian_buffer\",\"slopes\":{\"average_percent\":12.5,\"max_percent\":22}},{\"unit_id\":\"CU-01\",\"unit_area_ha\":12.5,\"retention_type\":\"riparian_buffer\",\"slopes\":{\"average_percent\":12.5,\"max_percent\":22}},{\"unit_id\":\"CU-03\",\"unit_area_ha\":4.75,\"retention_type\":\"single_tree\",\"slopes\":{\"average_percent\":5,\"max_percent\":10}}],\"regeneration_window_years\":5,\"silvicultural_prescription\":\"shelterwood\",\"slope_azimuth_deg\":135,\"type\":\"FOREST_UNIT\",\"required\":true}",
+            "sha256": "1a14d200e9bf6ecb73b322545ea21faed1895bc1513d220fae560f3b9bceaff9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mdonigian-eval-499",
+      "schema_sha256": "a926322a946f043b510c116c02a7a0344d2ea4f08d8bd955d086bacbcc1fa506",
+      "reference_independently_valid": true,
+      "reference_admission": {
+        "order": "original_reference_order",
+        "wire": "{\"accession_tag\":\"HS-7X3B2Z\",\"viability_pct\":92.5,\"type\":\"orthodox\",\"storage\":{\"container_id\":\"CNT-BAG-04\",\"cold_chain_hours\":72,\"monitoring_token\":\"MON123\"},\"donor_origin_code\":\"US-042-B\"}",
+        "sha256": "57aa14ce5ce56801ce1666e2c0a05898dc3538e3575bc43ef0acb23a36931a4e"
+      },
+      "tested_mutations": 1,
+      "admitted_invalid": []
+    }
+  ]
+}
