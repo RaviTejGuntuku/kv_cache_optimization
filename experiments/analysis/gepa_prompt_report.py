@@ -4,6 +4,7 @@ python -m experiments.analysis.gepa_prompt_report [ROOT]
 Only ROOT/report is written. No scoring or raw measurement is changed.
 """
 import argparse
+import hashlib
 from collections import Counter
 from datetime import datetime, timezone
 from html import escape
@@ -38,11 +39,19 @@ def summarize(directory):
     manifest = read(directory / 'manifest.json', {})
     frozen = read(directory / 'optimizer/frozen_candidate.json', {})
     history = events(directory / 'optimizer/events.jsonl')
+    review = read(directory / 'source_review.json', {})
+    decisions = review.get('decisions', [])
     documents = []
     for path in sorted(directory.glob('documents/*/result.json')):
         row = read(path)
         score = row.get('optimizer_semantic') or {}
+        matches = [d for d in decisions if d.get('task_id') == row.get('id')
+                   and d.get('raw_result_sha256') == hashlib.sha256(path.read_bytes()).hexdigest()
+                   and review.get('manifest_sha256') == manifest.get('task_manifest_sha256')
+                   and review.get('manifest_sha256') is not None]
+        decision = matches[0] if len(matches) == 1 else None
         documents.append(dict(task=row.get('id'), document=path.parent.name,
+                              source_review=decision, reviewed_semantic=decision.get('decision') if decision else None,
                               status=row.get('status'), schema_valid=row.get('schema_valid'),
                               automatic_semantic=score.get('passed') if isinstance(score, dict) else None))
     stage = manifest.get('stage')
@@ -59,7 +68,10 @@ def summarize(directory):
                       automatic_pass=sum(d['automatic_semantic'] is True for d in eligible),
                       automatic_fail=sum(d['automatic_semantic'] is False for d in eligible),
                       automatic_unresolved=sum(d['automatic_semantic'] is None for d in eligible),
-                      source_review='not performed by this report')
+                      reviewed_pass=sum(d['reviewed_semantic'] == 'pass' for d in eligible),
+                      reviewed_fail=sum(d['reviewed_semantic'] == 'fail' for d in eligible),
+                      reviewed_unknown=sum(d['reviewed_semantic'] not in ('pass','fail') for d in eligible),
+                      source_review='Exact raw-result and manifest hash matches only; automatic counts unchanged')
     return dict(name=directory.name, manifest=manifest, stage=stage,
                 metric_calls=frozen.get('metric_calls',sum(e.get('kind')=='evaluation' for e in history)),
                 reflection_calls=frozen.get('reflection_calls',len(list(directory.glob('reflection/*.json')))),
@@ -68,6 +80,7 @@ def summarize(directory):
                 validation_score=frozen.get('validation_score'), candidates=frozen.get('candidates',[]),
                 validation_scores=frozen.get('validation_scores',[]),
                 frozen_candidate=frozen.get('candidate'), events=history, documents=documents,
+                source_review=review if review else None,
                 screen=screen, completed=(directory/'completed.json').exists())
 
 
@@ -96,14 +109,18 @@ def build(root):
         return '/gepa-report/raw/'+quote(relative.as_posix())
     def link(path,label):
         return '<a href="'+raw_link(path)+'">'+escape(label)+'</a>' if path.exists() else escape(label+' · not synced')
-    body='<section class="notice"><h2>Three different quantities</h2><p><b>GEPA metric calls</b> are development evaluations and can repeat tasks and candidates. They are not independent benchmark successes. <b>Validation score</b> is the optimizer’s automatic development score over the stated validation set (currently four tasks). <b>Model screening</b> is a separate 12-task evaluation; it is not the validation score or a source-reviewed semantic result.</p><p>Source review is unknown unless separately documented. No new semantic adjudication is performed here. The earlier best 12-task result is a separate experiment and is not pooled into this page.</p></section>'
+    body='<section class="notice"><h2>Three different quantities</h2><p><b>GEPA metric calls</b> are development evaluations and can repeat tasks and candidates. They are not independent benchmark successes. <b>Validation score</b> is the optimizer’s automatic development score over the stated validation set (currently four tasks). <b>Model screening</b> is a separate 12-task evaluation; it is not the validation score or a source-reviewed semantic result.</p><p>Source review is shown separately only when a saved decision matches the exact result and task manifest hashes. No new semantic adjudication is performed here. The earlier best 12-task result is a separate experiment and is not pooled into this page.</p></section>'
     body+='<p class="muted">Generated from locally synced evidence at '+datetime.now(timezone.utc).isoformat()+'. Refresh after the report is regenerated.</p>'
     for report in reports:
         directory=root/report['name'];m=report['manifest'];body+='<section><h2>'+escape(report['name'])+'</h2><p>'+escape(str(m.get('model')))+' · '+escape(str(m.get('weight_precision')))+' · schema context '+escape(str(m.get('schema_context')))+' · '+('completed marker present' if report['completed'] else 'partial / no completion marker')+'</p>'
         body+='<p>'+link(directory/'manifest.json','Manifest')+' · '+link(directory/'startup.json','Startup')+' · '+link(directory/'optimizer/frozen_candidate.json','Frozen candidate')+' · '+link(directory/'optimizer/events.jsonl','Optimizer events')+'</p>'
         if report['stage']=='optimize':
             body+=f'<p><b>{report["metric_calls"]}</b> metric calls · <b>{report["reflection_calls"]}</b> reflection calls · {report["saved_documents"]} saved document records over {report["distinct_tasks"]} distinct tasks.</p>'
-            body+='<p>Optimizer automatic validation score: <b>'+escape(str(report['validation_score'] if report['validation_score'] is not None else 'not yet recorded'))+'</b> · validation denominator '+str(report['validation_denominator'])+'. Source-reviewed score: unknown.</p>'
+            body+='<p>Optimizer automatic validation score: <b>'+escape(str(report['validation_score'] if report['validation_score'] is not None else 'not yet recorded'))+'</b> · validation denominator '+str(report['validation_denominator'])+'. Source-reviewed optimizer score: unknown.</p>'
+            scores=report['validation_scores']
+            if scores and report['validation_score'] is not None:
+                delta=report['validation_score']-scores[0]
+                body+='<p>Change from seed candidate: <b>'+format(delta,'+.3f')+'</b> automatic development score'+(' (no improvement).' if delta==0 else '.')+'</p>'
             for i,candidate in enumerate(report['candidates']):
                 scores=report['validation_scores'];body+=details('Retained candidate '+str(i)+' · automatic validation score '+str(scores[i] if i<len(scores) else 'not recorded'),candidate)
             body+='<h3>Optimizer event history</h3>'
@@ -117,18 +134,22 @@ def build(root):
             screen=report['screen']
             body+='<h3>Separate model screen</h3>'+details('Screen counts (automatic, no source review)',screen)
             if screen:body+=f'<p>{screen["observed"]} unique completed records / {screen["scheduled"]} scheduled tasks; {screen["pending"]} not yet observed. Schema passes: {screen["schema_pass"]}; automatic semantic passes: {screen["automatic_pass"]}, failures: {screen["automatic_fail"]}, unresolved: {screen["automatic_unresolved"]}.</p>'
-        body+='<h3>Saved documents</h3><div class="scroll"><table><tr><th>Record</th><th>Task</th><th>Outcome</th><th>Schema valid</th><th>Automatic semantic</th><th>Inspect</th></tr>'
+            if screen:body+=f'<p><b>Separate source review:</b> {screen["reviewed_pass"]} passes, {screen["reviewed_fail"]} failures, {screen["reviewed_unknown"]} unknown among {screen["observed"]} observed documents. This does not overwrite automatic results.</p>'
+        if report['source_review']:
+            body+='<p>'+link(directory/'source_review.json','Saved source review with reasons and evidence')+'</p>'
+        body+='<h3>Saved documents</h3><div class="scroll"><table><tr><th>Record</th><th>Task</th><th>Outcome</th><th>Schema valid</th><th>Automatic semantic</th><th>Source reviewed</th><th>Inspect</th></tr>'
         for doc in report['documents']:
             p=directory/'documents'/doc['document']/'result.json';r=read(p);slug=report['name']+'-'+doc['document']+'.html'
             detail='<p>'+link(p,'Exact raw result JSON')+' · '+link(p.parent/'reservation.json','Reserved task/template')+'</p>'
             for key in ['original_input','schema','output','partial_output','optimizer_semantic','semantic_score','error']:
                 if key in r:detail+=details(key,r[key])
+            if doc['source_review']:detail+=details('Separate source review (exact saved-result match)',doc['source_review'])
             for i,call in enumerate(r.get('calls',[])):
                 detail+=details('Model call '+str(i+1)+' · exact recorded prompt',call.get('input_text',call.get('prompt','Not recorded')))
                 detail+=details('Model call '+str(i+1)+' · response',call.get('text',call.get('output','Not recorded')))
                 if call.get('mask_metrics'):detail+=details('Model call '+str(i+1)+' · mask measurements',call['mask_metrics'])
             (out/slug).write_text(page(report['name']+' / '+str(doc['task'])+' / '+doc['document'],detail))
-            body+='<tr>'+''.join('<td>'+text(doc[k])+'</td>' for k in ['document','task','status','schema_valid','automatic_semantic'])+'<td><a href="/gepa-report/'+quote(slug)+'">Prompt + output</a></td></tr>'
+            body+='<tr>'+''.join('<td>'+text(doc[k])+'</td>' for k in ['document','task','status','schema_valid','automatic_semantic','reviewed_semantic'])+'<td><a href="/gepa-report/'+quote(slug)+'">Prompt + output</a></td></tr>'
         body+='</table></div></section>'
     (out/'index.html').write_text(page('GEPA prompt optimization · live evidence',body))
     (out/'summary.json').write_text(json.dumps(reports,indent=2)+'\n')

@@ -1,4 +1,5 @@
 import json
+import hashlib
 from pathlib import Path
 import tempfile
 import unittest
@@ -39,3 +40,26 @@ class GepaReportTests(unittest.TestCase):
             self.assertEqual(len(events(p)),1)
             p.write_text('bad\n{"kind":"evaluation"}')
             with self.assertRaises(json.JSONDecodeError):events(p)
+
+    def test_source_review_separate_and_exact_identity(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d=self.fixture(Path(tmp),'evaluate');self.document(d,'00001','a',False)
+            manifest=json.loads((d/'manifest.json').read_text());manifest['task_manifest_sha256']='manifest'
+            (d/'manifest.json').write_text(json.dumps(manifest))
+            result=d/'documents/00001/result.json'
+            review=dict(manifest_sha256='manifest',decisions=[dict(task_id='a',decision='pass',
+                raw_result_sha256=hashlib.sha256(result.read_bytes()).hexdigest())])
+            (d/'source_review.json').write_text(json.dumps(review))
+            counts=summarize(d)['screen']
+            self.assertEqual((counts['automatic_pass'],counts['automatic_fail'],counts['reviewed_pass']),(0,1,1))
+            result.write_text(result.read_text()+' ')
+            counts=summarize(d)['screen'];self.assertEqual(counts['reviewed_pass'],0);self.assertEqual(counts['reviewed_unknown'],1)
+
+    def test_generic_cohort_discovery_and_no_improvement(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);d=self.fixture(root);d.rename(root/'future-trace-search');d=root/'future-trace-search'
+            (d/'optimizer').mkdir()
+            (d/'optimizer/frozen_candidate.json').write_text(json.dumps(dict(validation_score=.5,validation_scores=[.5,.5],candidates=[{},{}])))
+            report=build(root)
+            self.assertEqual(report[0]['name'],'future-trace-search')
+            self.assertIn('(no improvement)',(root/'report/index.html').read_text())
