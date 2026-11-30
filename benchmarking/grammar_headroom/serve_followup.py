@@ -183,10 +183,49 @@ def main():
             steps=[json.loads(line) for line in f]
         return record,steps
     class Handler(BaseHTTPRequestHandler):
+        def review_json(self, value, status=200):
+            content=json.dumps(value,ensure_ascii=False).encode()
+            self.send_response(status)
+            self.send_header('Content-Type','application/json; charset=utf-8')
+            self.send_header('Cache-Control','no-store')
+            self.send_header('Content-Length',str(len(content)))
+            self.end_headers();self.wfile.write(content)
+
+        def do_POST(self):
+            if urlparse(self.path).path!='/api/feature60-review/review':
+                self.send_error(404);return
+            # Local review writes must originate from this viewer, not another site.
+            origin=self.headers.get('Origin')
+            if origin and origin not in (f'http://127.0.0.1:{a.port}',f'http://localhost:{a.port}'):
+                self.send_error(403);return
+            try:
+                from benchmarking.grammar_headroom import feature60_review as review
+                length=int(self.headers.get('Content-Length','0'))
+                if not 0<length<=65536:raise ValueError('Invalid request size')
+                value=json.loads(self.rfile.read(length))
+                self.review_json(review.save_review(value))
+            except (ValueError,KeyError,OSError,TypeError) as error:
+                self.review_json({'error':str(error)},400)
+
         def do_GET(self):
             u=urlparse(self.path)
+            if u.path.startswith('/api/feature60-review/'):
+                try:
+                    from benchmarking.grammar_headroom import feature60_review as review
+                    endpoint=u.path.rsplit('/',1)[-1];q=parse_qs(u.query)
+                    if endpoint=='index':value=review.index()
+                    elif endpoint=='detail':value=review.detail(q.get('id',[''])[0])
+                    elif endpoint=='export':value=review.export_reviews()
+                    elif endpoint=='trace':value=review.trace(q.get('id',[''])[0],int(q.get('step',['0'])[0]),offset=int(q.get('offset',['0'])[0]),limit=int(q.get('limit',['100'])[0]))
+                    else:self.send_error(404);return
+                    self.review_json(value)
+                except (ValueError,KeyError,OSError,TypeError,IndexError) as error:
+                    self.review_json({'error':str(error)},400)
+                return
             if u.path=='/':
                 content=Path('tools/grammar_headroom_viewer/followup.html').read_bytes();kind='text/html'
+            elif u.path=='/feature60-review':
+                content=Path('tools/grammar_headroom_viewer/feature60-review.html').read_bytes();kind='text/html'
             elif u.path=='/schema.js':
                 content=Path('tools/grammar_headroom_viewer/schema.js').read_bytes();kind='application/javascript'
             elif u.path=='/schema-coverage':
