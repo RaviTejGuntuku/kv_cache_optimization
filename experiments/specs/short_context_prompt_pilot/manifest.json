@@ -1,0 +1,124 @@
+{
+  "version": "short-context-prompt-pilot-v1",
+  "status": "frozen_before_new_outputs",
+  "source_manifest": "experiments/specs/feature_coverage60_candidate/tasks.json",
+  "source_manifest_sha256": "0b1a81ad582e311bfb432f8bc1215f811427fed7e026161891f0c5f6ac44b295",
+  "TASK_SHA": "0b1a81ad582e311bfb432f8bc1215f811427fed7e026161891f0c5f6ac44b295",
+  "tasks": [
+    {
+      "id": "mdonigian-eval-255",
+      "rationale": "Small extraction schema with historical Mistral additional-field expansion and context exhaustion."
+    },
+    {
+      "id": "mdonigian-eval-291",
+      "rationale": "Nested cheese extraction with historical Mistral repeated extra fields and context exhaustion."
+    },
+    {
+      "id": "mdonigian-eval-253",
+      "rationale": "Compact conditional precision-mode extraction control."
+    },
+    {
+      "id": "benchson_test-kb_899_Normalized",
+      "rationale": "Rich RuntimeClassList extraction; historical Mistral context exhaustion and metadata scope errors."
+    },
+    {
+      "id": "benchson_train-o83838",
+      "rationale": "Compose deployment extraction with open structured maps; historical Mistral context exhaustion."
+    },
+    {
+      "id": "mdonigian-eval-052",
+      "rationale": "Numeric and list extraction control with multiple source measurements."
+    },
+    {
+      "id": "mdonigian-eval-219",
+      "rationale": "Nested specimen extraction with minimum-length notes constraint and known repetitive-value failure."
+    },
+    {
+      "id": "mdonigian-eval-262",
+      "rationale": "Complete mitigation-action list extraction and source-supported paraphrase control."
+    },
+    {
+      "id": "mdonigian-eval-283",
+      "rationale": "Conditional nymph-pattern extraction and semantic option-choice control."
+    },
+    {
+      "id": "mdonigian-eval-342",
+      "rationale": "Seed accession extraction with value/collection constraints as an additional control."
+    },
+    {
+      "id": "benchson_train-o61781",
+      "rationale": "Multi-account structured extraction control with source-specific named entities."
+    },
+    {
+      "id": "benchson_train-sp_353_Normalized",
+      "rationale": "Module configuration extraction control with nested values and enabled state."
+    }
+  ],
+  "variants": [
+    {
+      "id": "short-sequential-omit",
+      "context_mode": "sequential",
+      "schema_context": "omit"
+    },
+    {
+      "id": "short-independent-omit",
+      "context_mode": "independent",
+      "schema_context": "omit"
+    },
+    {
+      "id": "short-independent-include",
+      "context_mode": "independent",
+      "schema_context": "include"
+    }
+  ],
+  "backend": "static-short-questions-v1",
+  "completion_policy": {
+    "max_value_bytes": 4096,
+    "max_items": 16,
+    "max_properties": 16,
+    "max_key_bytes": 128,
+    "max_recursive_calls": 128,
+    "max_json_depth": 3
+  },
+  "models": [
+    {
+      "model": "Qwen/Qwen3-8B",
+      "precision": "bf16"
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "precision": "bf16"
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "precision": "bf16"
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "precision": "nf4"
+    }
+  ],
+  "reasoning": false,
+  "decoding": "greedy",
+  "mask_mode": 2,
+  "measure_mass": true,
+  "retries": 0,
+  "repetitions": 1,
+  "new_baselines": false,
+  "planned_cells": 144,
+  "admission": {
+    "stage": "CPU_before_model_call",
+    "refusal_classification": "execution_configuration_rejection",
+    "gpu_call_on_refusal": false
+  },
+  "comparison": {
+    "historical_correctness": "Pair only exact task/schema/input identities; retain model, precision, decoding and implementation differences.",
+    "historical_timing": "No matched timing claim.",
+    "semantic": "Report automatic score and exact-output source review separately; no relaxed schema or scoring to promote results."
+  },
+  "execution": {
+    "session_authorized": false,
+    "staging": "A prospective two-hour single-GPU session may complete only a subset. Report completed, admission-refused and pending separately; do not infer pending outcomes.",
+    "task_selection": "Fixed upfront; no substitutions after observing new outputs."
+  }
+}
