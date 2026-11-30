@@ -53,3 +53,13 @@ the interrupted plus recovery searches together use at most120 evaluations.
 The same task partitions, typed seed, masks and scorer remain unchanged. This is
 not continuation from a GEPA checkpoint and is not an answer retry: no result is
 replaced or selected as a replacement for a failed document. Report both cohorts.
+
+## Matched original-wording control
+
+After the bounded recovery search, GPU0 runs original60 once with the empty
+bundle (baseline_template.json), hidden schema, same Qwen3-8B BF16, greedy,
+source9c7219c0a and fixed masks/policy as typed-seed original60. The optimized
+searches retained the seed, which itself differs from default wording. This
+control isolates that difference on the current implementation; prior9/12 is
+not sufficient to establish whole-suite behavior. Preserve both full cohorts.
+No additional template search is implied by this control.
