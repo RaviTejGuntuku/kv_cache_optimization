@@ -189,6 +189,7 @@ def main():
     p.add_argument('--model', default='Qwen/Qwen3-8B')
     p.add_argument('--weight-precision', choices=['bf16','nf4'], default='bf16')
     p.add_argument('--budget', type=int, default=12)
+    p.add_argument('--reflection-minibatch-size', type=int, default=1)
     p.add_argument('--split', type=Path, default=Path('experiments/specs/prompt_optimization_tacc/split.json'))
     p.add_argument('--tasks', type=Path, default=Path('experiments/specs/targeted_semantic60/tasks.json'))
     p.add_argument('--template', type=Path)
@@ -216,7 +217,8 @@ def main():
         revision=pinned_revision(a.model), weight_precision=a.weight_precision, stage=a.stage,
         source_revision=a.source_revision, split=split, seed=a.seed, schema_context=a.schema_context,
         reasoning=False, retries=0, mask_mode=2, generation_seconds=a.generation_seconds,
-        session_deadline=a.session_deadline, metric_budget=a.budget, template=bundle.to_dict(),
+        session_deadline=a.session_deadline, metric_budget=a.budget,
+        reflection_minibatch_size=a.reflection_minibatch_size, template=bundle.to_dict(),
         task_manifest_sha256=split['task_manifest_sha256']))
     evaluator = LocalEvaluator(a)
     try:
@@ -225,7 +227,8 @@ def main():
             optimize_templates(seed_candidate=dict(bundle.instructions, initial_instruction=bundle.initial_instruction),
                 trainset=[by_id[i] for i in split['train']], valset=[by_id[i] for i in split['validation']],
                 evaluator=evaluator, reflection=evaluator.reflect, run_dir=a.output/'optimizer',
-                max_metric_calls=a.budget, seed=a.seed, forbidden_terms=forbidden_terms(tasks))
+                max_metric_calls=a.budget, seed=a.seed, forbidden_terms=forbidden_terms(tasks),
+                reflection_minibatch_size=a.reflection_minibatch_size)
         else:
             for task in selected_tasks(a.tasks, a.ids):
                 evaluator(dict(bundle.instructions, initial_instruction=bundle.initial_instruction), task)
