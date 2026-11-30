@@ -1,0 +1,40 @@
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from experiments.analysis.feature60_report import build,summarize
+
+
+class FeatureReportTests(unittest.TestCase):
+    def fixture(self,root):
+        d=root/'model';d.mkdir();(d/'manifest.json').write_text(json.dumps(dict(protocol='feature60-v1',model='m',tasks=['a','b'],systems=['ours','xgrammar_ordered'],repetitions=1)))
+        p=d/'rep-0/evaluations';p.mkdir(parents=True)
+        return d,p
+
+    def test_separate_cache_denominators_and_excluded_validation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);d,p=self.fixture(root)
+            r=dict(id='a',model='m',system='ours',condition='cold',repetition=0,status='valid_completion',schema_valid=True,semantic_score=dict(passed=False),timing=dict(output_latency_seconds=3,resident_request_seconds=2,schema_preparation_seconds=1,total_with_validation_seconds=99),output='<script>x</script>')
+            path=p/'a.json';path.write_text(json.dumps(r))
+            report=summarize(d);g=report['groups'][0]
+            self.assertEqual((g['observed'],g['pending'],g['joint_pass'],g['semantic_fail']),(1,1,0,1))
+            self.assertEqual(g['timing']['output_latency_seconds'],dict(mean=3,n=1))
+            self.assertEqual(report['groups'][1]['observed'],0)
+            (d/'source_review.json').write_text(json.dumps(dict(decisions=[dict(task_id='a',decision='pass',raw_result_sha256=hashlib.sha256(path.read_bytes()).hexdigest())])))
+            g=summarize(d)['groups'][0];self.assertEqual(g['reviewed_pass'],1);self.assertEqual(g['semantic_pass'],0)
+            build(root);html=''.join(f.read_text() for f in (root/'report').glob('*.html'))
+            self.assertNotIn('<script>x</script>',html);self.assertIn('&lt;script&gt;',html)
+
+    def test_rejections_not_zero_latency_success(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d,p=self.fixture(Path(tmp))
+            (p/'a.json').write_text(json.dumps(dict(id='a',model='m',system='ours',condition='cold',repetition=0,status='compiler_rejection',timing=dict(output_latency_seconds=0))))
+            g=summarize(d)['groups'][0]
+            self.assertEqual(g['outcomes'],{'compiler_rejection':1});self.assertEqual(g['timing']['output_latency_seconds']['n'],0)
+            self.assertEqual(g['semantic_unknown'],1)
+
+    def test_no_synced_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);self.assertEqual(build(root),[])
+            self.assertIn('No experiment manifests synced',(root/'report/index.html').read_text())
