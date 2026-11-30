@@ -11,9 +11,10 @@ XGrammar cold/resident, unconstrained once) =1,200 evaluations. Dry-run confirms
 300/model. No retries, reasoning off, same semantic and schema scoring.
 
 RunPod rejected4-,2-,and1-L40S requests in both secure and community pools for
-capacity. No instance was created and no billing started. Requested permission
-for matching48GB+ substitutes at the same budget; do not provision a different GPU
-until answered. Existing lifecycle scheduler remains enabled. Latest completed
+capacity. No instance was created and no billing started. User approved matching48GB+ substitutes at the same budget. RTX6000Ada
+(secure/community), A40(secure), and A100SXM80GB(community,4/2GPU) creation
+also failed for capacity. No pod created. Authorization remains available for
+this session when matching capacity can be obtained. Existing lifecycle scheduler remains enabled. Latest completed
 results remain unchanged; token-consumption graphs are being added separately.
 
 ## Four-model retest prepared — 2026-11-30
