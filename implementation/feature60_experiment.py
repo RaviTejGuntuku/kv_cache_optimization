@@ -62,7 +62,9 @@ def finish_row(task,row,prep,condition):
     if 'validated_request_seconds' in timing:timing['total_with_validation_seconds']=timing['validated_request_seconds']+cost
     row['preparation']=prep if condition=='cold' else dict(status='not_applicable' if condition=='uncached' else 'cache_hit',preparation_seconds=0.)
     row['legacy_semantic_score']=row.pop('semantic_score',None)
-    started=time.monotonic();wire=row.get('output');framing='whole_response'
+    started=time.monotonic()
+    wire=row.get('output') if row.get('status') in {'valid_completion','schema_invalid','invalid_json'} else None
+    framing='whole_response'
     # Semantic extraction is independent of schema conformance, but only completed
     # responses are scored. This never repairs the schema-validity outcome.
     if wire is not None:

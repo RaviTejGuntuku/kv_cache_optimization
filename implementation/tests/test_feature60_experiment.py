@@ -39,8 +39,22 @@ class Feature60Tests(unittest.TestCase):
         self.assertEqual(result['semantic_extraction'],'single_json_fence')
         self.assertEqual(result['timing']['output_latency_seconds'],6)
         self.assertEqual(result['timing']['total_with_validation_seconds'],7)
-        duplicate=study.finish_row(task,dict(output='{"a":1,"a":2}'),{'preparation_seconds':0},'resident')
+        duplicate=study.finish_row(task,dict(status='invalid_json',output='{"a":1,"a":2}'),{'preparation_seconds':0},'resident')
         self.assertIsNone(duplicate['semantic_score']['passed'])
+        self.assertEqual(duplicate['semantic_score']['reason'],'uninterpretable_document')
+
+    def test_parseable_incomplete_response_is_not_scored(self):
+        task=study.selected_tasks(ids='mdonigian-eval-140')[0]
+        wire=json.dumps(task['reference'])
+        row=dict(status='answer_exhaustion',output=wire,schema_valid=None)
+        with patch.object(study.scoring,'score') as scorer:
+            result=study.finish_row(task,row,{'preparation_seconds':0},'resident')
+            scorer.assert_not_called()
+        self.assertEqual(result['output'],wire)
+        self.assertEqual(result['semantic_score']['reason'],'no_complete_document')
+        self.assertIsNone(result['semantic_score']['passed'])
+        self.assertIsNone(result['semantic_extraction'])
+        self.assertFalse(result['joint_valid'])
 
     def test_rotated_fresh_cold_preparation_resume_and_forced_routing(self):
         tasks=study.selected_tasks()[:2];prepared=[];evaluated=[];closed=[]
