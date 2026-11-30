@@ -3,6 +3,14 @@
 Updated2026-11-29. New goal contract: [GOAL.md](GOAL.md).
 User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptance entries below are historical and superseded.
 
+## Provisioning retried — 2026-11-30 11:10 Central
+
+On renewed user request, retried4xL40S secure,4xRTX PRO6000 Blackwell96GB
+community ($6.76/hour listed total), and4xA100SXM80GB community ($5.56/hour
+listed total). All creation requests returned HTTP400 capacity-unavailable despite
+stock listings. Final maintained guard check confirms no pod. No billing or GPU
+experiment started. Four-hour authorization and three-way1200-cell spec unchanged.
+
 ## Approved three-way retest; capacity blocked — 2026-11-30
 
 User approved four matching L40S GPUs, up to$2/GPU-hour for four hours, and added
