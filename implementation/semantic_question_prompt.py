@@ -15,6 +15,7 @@ class Kind(str, Enum):
     VALUE = 'value'
     OPTIONAL_VALUE = 'optional_value'
     SIMPLE_LIST = 'simple_list'  # Scalar items only; complex lists are decomposed by the compiler.
+    SCALAR_MAP = 'scalar_map'
     GROUP = 'group'
 
 
@@ -148,6 +149,11 @@ def render_question(packet):
         answer = ('One complete JSON array of scalar values. Include every requested source-supported item; '
                   'do not answer with a count or add filler to reach a count. Follow the requested order '
                   'when specified; otherwise retain source order.')
+    elif packet.kind == Kind.SCALAR_MAP:
+        stem = 'What is the complete mapping of source-supported keys to values for this field?'
+        answer = ('One JSON object containing the extracted entries of this mapping, with scalar values. '
+                  'Include all requested source-supported entries. Return an empty object only when '
+                  'the source supplies no relevant entries. Every key, including "missing", is data.')
     else:
         stem = 'What values does the request and source support for these compiler-grouped fields?'
         data['ordered_fields'] = [{**_field(f), 'optional': f.optional} for f in packet.group_fields]

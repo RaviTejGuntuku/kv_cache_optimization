@@ -88,9 +88,9 @@ class LoweredQuestion:
 
 def lower_decision(case, decision, registry, *, choice_encoding='index'):
     native_kind = decision['kind']
-    if native_kind not in {'CHOICE', 'PRESENCE', 'COUNT', 'VALUE', 'OPTIONAL_VALUE', 'LIST_VALUE'}:
+    if native_kind not in {'CHOICE', 'PRESENCE', 'COUNT', 'VALUE', 'OPTIONAL_VALUE', 'LIST_VALUE', 'MAP_VALUE'}:
         raise ValueError('UNSUPPORTED_SEMANTIC_DECISION: ' + str(native_kind))
-    surrogate = {**decision, 'kind': 'VALUE' if native_kind in {'OPTIONAL_VALUE', 'LIST_VALUE'} else native_kind,
+    surrogate = {**decision, 'kind': 'VALUE' if native_kind in {'OPTIONAL_VALUE', 'LIST_VALUE', 'MAP_VALUE'} else native_kind,
                  'committed': decision.get('committed', {})}
     # Project only a deliberately reference-free case. Legacy prompt_packet
     # constructs document context internally, but none is returned to the hole.
@@ -132,7 +132,8 @@ def lower_decision(case, decision, registry, *, choice_encoding='index'):
                        'do not count unrelated entities mentioned in the source. ' + description).strip()
         restrictions['schema'] = {'type': 'integer', 'minimum': decision['min_count'], 'maximum': decision['max_count']}
     else:
-        kind = {'VALUE':Kind.VALUE, 'OPTIONAL_VALUE':Kind.OPTIONAL_VALUE, 'LIST_VALUE':Kind.SIMPLE_LIST}[native_kind]
+        kind = {'VALUE':Kind.VALUE, 'OPTIONAL_VALUE':Kind.OPTIONAL_VALUE,
+                'LIST_VALUE':Kind.SIMPLE_LIST, 'MAP_VALUE':Kind.SCALAR_MAP}[native_kind]
     field = Field(decision['path'], description=description, restrictions=restrictions,
                   optional=native_kind == 'OPTIONAL_VALUE')
     question = Question(kind, field, options=options, choice_encoding=choice_encoding)

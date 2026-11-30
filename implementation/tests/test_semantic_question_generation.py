@@ -125,6 +125,23 @@ class SemanticGenerationTests(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, 'token blocked'):
             self.run_case(schema, ['["red","red"]'], ['red','red'])
 
+    def test_complete_scalar_mapping_and_missing_key_is_data(self):
+        schema = dict(type='object', additionalProperties={'type':'boolean'})
+        result, _ = self.run_case(schema, ['{"missing":true,"enabled":false}'],
+                                  {'missing':True,'enabled':False}, measure_mass=True)
+        self.assertEqual([t['decision']['kind'] for t in result['trace']], ['MAP_VALUE'])
+        self.assertIn('complete mapping', result['trace'][0]['question'])
+        self.assertGreater(result['trace'][0]['mask_metrics']['steps'], 0)
+        with self.assertRaisesRegex(AssertionError, 'token blocked'):
+            self.run_case(schema, ['{"enabled":true,"enabled":false}'], {})
+
+    def test_optional_mapping_keeps_presence_then_extracts_all_entries(self):
+        schema = dict(type='object', properties={'labels':dict(type='object',additionalProperties={'type':'string'})},
+                      additionalProperties=False)
+        result, _ = self.run_case(schema, ['1','{"env":"prod","team":"ops"}'],
+                                  {'labels':{'env':'prod','team':'ops'}})
+        self.assertEqual([t['decision']['kind'] for t in result['trace']], ['PRESENCE','MAP_VALUE'])
+
     def test_disjoint_branch_menus_keep_stable_indices_with_prepared_masks(self):
         item = {'type':'object', 'properties':{'route':{'enum':['A','B']}, 'value':{'type':'string'}},
                 'required':['route','value'], 'additionalProperties':False,
