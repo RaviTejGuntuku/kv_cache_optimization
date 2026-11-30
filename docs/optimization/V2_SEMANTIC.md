@@ -39,3 +39,25 @@ These examples establish both scorer conservatism and real interface/model failu
 ## Next-run gate
 
 Before a new GPU run, finish the revised deterministic budget policy and pass all target-task AOT admission checks plus production-mask adversarial valid-completion tests at admitted contexts. Include below-bound refusal tests. Sampling adversaries is regression evidence, not a formal proof of the universal contract. Preserve v2 and record all changed limits/prompt/runtime revisions under a new cohort.
+
+## Three Qwen3-14B failures checked against exact saved model inputs
+
+These are real extraction errors, not scorer/reference ambiguity. Exact prompts,
+answers and mask diagnostics are saved in `prompt_failure_examples.json` in v2.
+The source facts were present in each model call; no source truncation occurred.
+The `source` wrapper happens to be empty because the entire upstream narrative is
+in `request_data.task`, which is still supplied. The renderer removes the embedded
+JSON schema body; upstream whole-document instructions remain inside task data,
+while the system message explicitly tells the model to answer only the local question.
+
+| Task | Source and local question | Actual answer | Finding |
+|---|---|---|---|
+| M319 | Source: assay was performed and positive. `/toxicity_assay_performed` menu: 0 absent, 1 present/false, 2 present/true. | `1`, yielding false. | Wrong controller choice. 465 input tokens, 4-token allowance, actual answer plus EOS fits. Mask blocked the first raw argmax and removed ~0.852 total token mass. This supports an answer-interface mismatch hypothesis; it does not prove masking caused the wrong factual answer. |
+| M052 | Source explicitly says 320.0 speleothems/km. `/speleothem_density_per_km`: extract value or `{"missing":true}`. | `{"missing":true}`. | False missingness. 538 input tokens and 32-token allowance; not context or answer truncation. One raw argmax was blocked. The required factual value was in the actual prompt. |
+| M120 | Source gives first material MAT-HD34/12.5mg and second MAT-FE02/3mg. Questions use `/materials_list/0/...` then `/materials_list/1/...`. | Both records use MAT-HD34/12.5mg. | Independent prompts omit the previously extracted record and an explicit second-record identity/ordinal explanation; the only disambiguation is the JSON pointer index. No raw argmax was blocked in either material-code answer or the second quantity answer, and removed mass was tiny. This is not evidence of a restrictive-mask error. |
+
+The M120 prompts concretely show a tradeoff of making requests independent: source
+availability is retained, but record grounding and previous-selection context are
+lost. A generic deterministic record identity/ordinal cue is a plausible remedy;
+that is a hypothesis requiring separate versioned testing, not an implemented fix.
+No AOT budget change alone addresses these three failures.
