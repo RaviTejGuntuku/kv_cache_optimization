@@ -1,0 +1,83 @@
+{
+  "task_manifest": "experiments/specs/targeted_semantic60/tasks.json",
+  "task_manifest_sha256": "a7b13ee6001b6cffeb7520c04e9996dcba77a065729a9fb1bf072c755bf0566a",
+  "tasks": [
+    "M-eval-140",
+    "S03",
+    "M-eval-176",
+    "M-eval-052",
+    "M-eval-262",
+    "M-eval-253",
+    "M-eval-286",
+    "T17",
+    "T03",
+    "B-kb_159_Normalized",
+    "B-kb_899_Normalized",
+    "B-kb_1095_Normalized"
+  ],
+  "reasoning": false,
+  "mask_mode": 2,
+  "measure_mass": true,
+  "seed": 0,
+  "repetitions": 1,
+  "retries": 0,
+  "generation_seconds": 300,
+  "prompt_style": "upstream",
+  "cross_document_kv": false,
+  "within_document_kv": true,
+  "reviews": "experiments/specs/targeted_semantic60/semantic_maps_source_review.json",
+  "protocol": "original-four-prompt-validation-v1",
+  "status": "prepared_not_launched",
+  "source_revision": "5940366226eacafb0c3d7fe9f0ee6eb5af5e8812",
+  "models": [
+    {
+      "model": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71"
+    },
+    {
+      "model": "mistralai/Mistral-Small-24B-Instruct-2501",
+      "revision": "9527884be6e5616bdd54de542f9ae13384489724"
+    }
+  ],
+  "configs": [
+    {
+      "interface": "semantic_questions",
+      "schema_context": "include",
+      "decoding": "greedy"
+    },
+    {
+      "interface": "semantic_questions",
+      "schema_context": "omit",
+      "decoding": "greedy"
+    }
+  ],
+  "documents": 96,
+  "dtype": "bfloat16",
+  "quantization": null,
+  "attention": "sdpa",
+  "hardware": "Two matching NVIDIA GPUs with80GB ormore; additional session permission required",
+  "purpose": "Validate schema-visible versus schema-hidden deterministic questions across originalfourmodels; new hardware/cohort kept separate from Qwen8screen",
+  "chat_policy": "Native except Mistral7 protocol is deterministically anchored in firstuser message to preserve append-only KV",
+  "schema_invariant": "Any successful document independently validates against originalschema; errors/rejections recorded, no outputrepair or document retries",
+  "semantic_review": "Frozenautomatic scores plus explicit exact-output/source-hash review, keptseparate",
+  "task_exposure": "Original12 development screen; not held-out or full60result",
+  "measurements": [
+    "schema_conformance",
+    "semantic_correctness",
+    "completion_failure_taxonomy",
+    "compilation_linking",
+    "setup_generation_validation_separated",
+    "tokens",
+    "per_token_removed_mass_raw_logit_softmax_greedy",
+    "artifact_and_generator_memory",
+    "actual_prompt_chains"
+  ]
+}
