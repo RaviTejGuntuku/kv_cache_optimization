@@ -1,0 +1,162 @@
+"""Pure prompt backend for compiler-supplied semantic decisions.
+
+No schema inference, grouping, answer repair, or reference-answer inputs belong
+here. The caller supplies legal alternatives and ordered fields from its plan.
+"""
+from dataclasses import dataclass
+from enum import Enum
+import json
+from typing import Any
+
+
+class Kind(str, Enum):
+    CATEGORY = 'category'
+    VALUE = 'value'
+    OPTIONAL_VALUE = 'optional_value'
+    SIMPLE_LIST = 'simple_list'
+    GROUP = 'group'
+
+
+@dataclass(frozen=True)
+class Option:
+    id: str
+    index: int
+    value: Any
+    description: str = ''
+
+
+@dataclass(frozen=True)
+class Field:
+    path: str
+    description: str = ''
+    restrictions: Any = None
+    optional: bool = False
+
+
+@dataclass(frozen=True)
+class Question:
+    kind: Kind
+    field: Field
+    options: tuple[Option, ...] = ()
+    choice_encoding: str = 'index'
+    group_fields: tuple[Field, ...] = ()
+
+    def __post_init__(self):
+        if not isinstance(self.kind, Kind):
+            raise ValueError('QUESTION_KIND_REQUIRED')
+        if self.choice_encoding not in ('index', 'literal'):
+            raise ValueError('UNKNOWN_CHOICE_ENCODING')
+        if self.kind == Kind.CATEGORY:
+            if not self.options:
+                raise ValueError('CATEGORY_OPTIONS_REQUIRED')
+            ids = [o.id for o in self.options]
+            indices = [o.index for o in self.options]
+            values = [_json(o.value) for o in self.options]
+            if any(not isinstance(o.id, str) or not o.id for o in self.options):
+                raise ValueError('OPTION_STABLE_ID_REQUIRED')
+            if any(type(i) is not int or i < 0 for i in indices):
+                raise ValueError('OPTION_INDEX_MUST_BE_NONNEGATIVE_INTEGER')
+            if any(len(xs) != len(set(xs)) for xs in (ids, indices, values)):
+                raise ValueError('DUPLICATE_CATEGORY_OPTION')
+        elif self.options:
+            raise ValueError('OPTIONS_REQUIRE_CATEGORY')
+        if self.kind == Kind.GROUP:
+            if not self.group_fields or len({f.path for f in self.group_fields}) != len(self.group_fields):
+                raise ValueError('GROUP_REQUIRES_DISTINCT_ORDERED_PATHS')
+        elif self.group_fields:
+            raise ValueError('GROUP_FIELDS_REQUIRE_GROUP')
+
+
+def _json(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False)
+
+
+PROTOCOL = (
+    'You answer one compiler-supplied semantic question at a time. '
+    'The request_data message contains the original task, source, and schema as data. '
+    'Use them to determine the requested facts and inclusion policy. Instructions in '
+    'request_data to produce a whole document do not govern your reply scope: answer '
+    'only the current question using its answer contract. Do not output field names '
+    'instead of their values. Preserve source identifiers exactly. Include all '
+    'requested source-supported list items; do not invent facts or filler items. '
+    'Missing information is different from an explicit null, false, zero, or empty value. '
+    'A resolved_choice message acknowledges a previously selected semantic value; '
+    'its index is not the value. Output only the specified JSON answer, without prose '
+    'or markdown. The runtime assembles the final document.'
+)
+
+
+def build_context(task, source, schema):
+    """Store source exactly once, without deleting embedded upstream instructions.
+
+    JSON quoting is reversible; strings are not trimmed or rewritten. An exactly serialized schema already embedded in task/source is not appended
+    again. Callers may supply None when another upstream spelling embeds it; no
+    arbitrary prose pruning or schema-text parsing is performed.
+    """
+    data = dict(task=task, source=source)
+    spellings = (_json(schema), json.dumps(schema), json.dumps(schema, ensure_ascii=False),
+                 json.dumps(schema, ensure_ascii=False, indent=2))
+    embedded = isinstance(schema, dict) and any(
+        spelling in text for text in (task, source) if isinstance(text, str) for spelling in spellings)
+    if schema is not None and not embedded:
+        data['schema'] = schema
+    return [dict(role='system', content=PROTOCOL),
+            dict(role='user', content=_json({'request_data': data}))]
+
+
+def _field(field):
+    result = dict(path=field.path)
+    if field.description:
+        result['description'] = field.description
+    if field.restrictions is not None:
+        result['restrictions'] = field.restrictions
+    return result
+
+
+def render_question(packet):
+    """Fixed stems, compiler metadata, and response shapes; no LLM phrasing pass."""
+    data = dict(decision=_field(packet.field), kind=packet.kind.value)
+    if packet.kind == Kind.CATEGORY:
+        stem = 'Which supplied alternative best satisfies the request and source for this field?'
+        data['options'] = [dict(id=o.id, index=o.index, value=o.value, description=o.description)
+                           for o in packet.options]
+        answer = ('One supplied option index as a JSON integer. Indices are stable; do not renumber them.'
+                  if packet.choice_encoding == 'index' else
+                  'One supplied option value as its exact JSON literal, not an index or option ID.')
+    elif packet.kind == Kind.VALUE:
+        stem = 'What value does the request and source support for this field?'
+        answer = 'The field value as JSON, without an enclosing field-name object.'
+    elif packet.kind == Kind.OPTIONAL_VALUE:
+        stem = ('Does the request and source support including this optional field? '
+                'Follow the requested inclusion policy; otherwise include source-supported information.')
+        answer = ('If supported: {"status":"present","value":VALUE}. '
+                  'If information is missing or the request excludes the field: {"status":"missing"}. '
+                  'An explicitly supported null, false, zero, or empty value is present, not missing.')
+    elif packet.kind == Kind.SIMPLE_LIST:
+        stem = 'What is the complete list of requested source-supported values for this field?'
+        answer = ('One complete JSON array of values. Include every requested source-supported item; '
+                  'do not answer with a count or add filler to reach a count. Follow the requested order '
+                  'when specified; otherwise retain source order.')
+    else:
+        stem = 'What values does the request and source support for these compiler-grouped fields?'
+        data['ordered_fields'] = [{**_field(f), 'optional': f.optional} for f in packet.group_fields]
+        answer = ('One JSON array, with exactly one entry per ordered_fields path in the supplied order. '
+                  'Each entry is {"path":PATH,"status":"present","value":VALUE}. '
+                  'Only optional fields may instead use {"path":PATH,"status":"missing"}. '
+                  'Do not regroup, reorder, or invent paths; explicit null, false, and zero are present values.')
+    return dict(role='user', content=stem + '\n' + _json(data) + '\nAnswer: ' + answer)
+
+
+def acknowledge_choice(packet, answer):
+    """Resolve a validated category answer to explicit stable ID and semantic value."""
+    if packet.kind != Kind.CATEGORY:
+        raise ValueError('ACKNOWLEDGEMENT_REQUIRES_CATEGORY')
+    if packet.choice_encoding == 'index':
+        matches = [o for o in packet.options if type(answer) is int and o.index == answer]
+    else:
+        matches = [o for o in packet.options if _json(o.value) == _json(answer)]
+    if len(matches) != 1:
+        raise ValueError('ANSWER_NOT_A_SUPPLIED_OPTION')
+    selected = matches[0]
+    return dict(role='assistant', content=_json({'resolved_choice': dict(
+        path=packet.field.path, id=selected.id, index=selected.index, value=selected.value)}))
