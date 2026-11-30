@@ -748,3 +748,10 @@ actual excesses and exclusive-bound equality. Numeric core/oracle regression
 suite34passed during investigation. Full corrected replay and equality regressions
 pending; no universal proof or completed GPU gate claimed. Remaining CPU observation
 timeouts and large static-menu context refusals remain separate unresolved gates.
+
+M286 corrected production replay completed:470tokens,9holes,81.67seconds,
+native-context admission and both boundary-refusal tests passed. Output is
+byte-for-byte identical to the previously invalid-labelled diagnostic. Commit
+6c7987c4f fixes exact numeric bound and equality semantics in the independent
+validator, with10newtests. No generation algorithm, schema, or mask weakened.
+Original failing record retained; corrected cohort20261130_budget256_oracle_corrected.
