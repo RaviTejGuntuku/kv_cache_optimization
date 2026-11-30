@@ -1,0 +1,371 @@
+{
+  "version": "source-review-v1",
+  "scope": "Incremental review of first 10 completed original60 control outputs only; no final60 comparison.",
+  "identity_digest": "json.dumps(sort_keys=True,separators=(comma,colon),ensure_ascii=True) UTF8 SHA256; output uses exact wire UTF8 SHA256",
+  "manifest": "experiments/specs/targeted_semantic60/tasks.json",
+  "manifest_sha256": "a7b13ee6001b6cffeb7520c04e9996dcba77a065729a9fb1bf072c755bf0566a",
+  "counts": {
+    "reviewed_completed": 10,
+    "schema_valid": 10,
+    "reviewed_pass": 6,
+    "reviewed_fail": 3,
+    "reviewed_unresolved": 1
+  },
+  "decisions": [
+    {
+      "task_id": "M-eval-140",
+      "input_sha256": "34a70030ad98edae14604443856afdf2f7e016aec2fec8d4ae071a0bb46ecd4a",
+      "schema_sha256": "429451a54d6fe239e7eca83d5503cd76aa29cbe589b2992823ed3463e160af8c",
+      "output_sha256": "806eef6da27b72e4322bf11a7faa5ad89e48d26fe6c8873af0a8efcc144b77e3",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00001/result.json",
+      "raw_result_sha256": "5c9f73f66222c9b7bb79f4d0dce3a79df61f8de08f85b768ec79d1299d5a2cb7",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_pass",
+        "passed": true,
+        "field_counts": {
+          "pass": 9
+        },
+        "issues": [],
+        "exact_reference_match": false
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "Inspection identifiers, measurements, credentials and structural notes match source.",
+      "source_quotes": [
+        {
+          "quote": "keel bonding resistance measured 2.7 ohm",
+          "start": 227,
+          "end": 267
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-088",
+      "input_sha256": "f69dbab92a6d955765076db03c3708061894e3e4e989878aa794b543311e96a6",
+      "schema_sha256": "729b05da0f3d04e6c68afaa9799bcef8772232ff326f613f9b96e928b799c17f",
+      "output_sha256": "c6c9e3e697a46871f9e225343041e235ab9708561e555a9240fed93eb4c307f6",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00002/result.json",
+      "raw_result_sha256": "23fb019d6db890fdc85e13c46b7f3c1a2d25b593511da720b4c5b68233fa1f70",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_pass",
+        "passed": true,
+        "field_counts": {
+          "pass": 5
+        },
+        "issues": [],
+        "exact_reference_match": true
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "All schema-represented accession, storage and provenance facts preserved.",
+      "source_quotes": [
+        {
+          "quote": "seed desiccation of 7.5%",
+          "start": 193,
+          "end": 217
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-434",
+      "input_sha256": "6f8a21b65da933efc32d3812a5d31121e5565a43de05a53e120f84e357caa8b8",
+      "schema_sha256": "07c9854571a5ef857375b7d443506ce1d4bfae9c0a23332ffbebcfe9edbe4768",
+      "output_sha256": "7fd28e15366efeb041b68d3107d7cb3b80aba15859866980711df28775b77b40",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00003/result.json",
+      "raw_result_sha256": "46a515a04cef7b316ae23d3c7c6384e8abe326bf6cfb7b125991638077420110",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_pass",
+        "passed": true,
+        "field_counts": {
+          "pass": 4
+        },
+        "issues": [],
+        "exact_reference_match": true
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "Preserves escapement string 42 and restoration spring measurement, not null.",
+      "source_quotes": [
+        {
+          "quote": "an escapement count of \"42\"",
+          "start": 165,
+          "end": 192
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-368",
+      "input_sha256": "14625072734b117ecce2fe62d0471b59cf749955dee5502613481ec4b3c143d2",
+      "schema_sha256": "de1b5f1a718cd76e3f0dd889e07a733b5c9af22638d30552dce95bd84738ef74",
+      "output_sha256": "4f010c10c6b67f150a3c23493459d0187f9df2f2447387afed79572b14ac19e3",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00004/result.json",
+      "raw_result_sha256": "427128292dae45b6b94f9f27872e90fc34cf3996d722d3933e5f1c179e409785",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_pass",
+        "passed": true,
+        "field_counts": {
+          "pass": 7
+        },
+        "issues": [],
+        "exact_reference_match": false
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "Dive measurements, diver credentials and gas mixture preserved.",
+      "source_quotes": [
+        {
+          "quote": "helium-enriched trimix blend listed as He+10%",
+          "start": 513,
+          "end": 558
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-086",
+      "input_sha256": "fc19c7d861ab3911ac8da7c2ec051556b88dec682138e0b620e2e3d3a2c1f3df",
+      "schema_sha256": "30f1acabfd2ff304b6e173db9419c0c589287f3c3d2d1655c41cc4fe26eb671a",
+      "output_sha256": "a65c25a140e255fff05d4b808b1c1b50aeb22e464d15ef3d133a4fb5c55888e8",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00005/result.json",
+      "raw_result_sha256": "52a99295b8df858569f7a8d4e43bbac1a0daa0e484405f5cbc12469fc384c228",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "unscored",
+        "passed": null,
+        "field_counts": {
+          "pass": 4,
+          "review": 1
+        },
+        "issues": [
+          {
+            "path": "/spore_observations/microscopy/reaction_kOH",
+            "reason": "Paraphrase or changed fact requires source review",
+            "disposition": "review",
+            "expected": "strong yellow",
+            "actual": "strong yellow reaction"
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "pass",
+      "classification": "valid_paraphrase",
+      "reason": "Strong yellow reaction is directly stated in source and faithfully extends the shorter reference string.",
+      "source_quotes": [
+        {
+          "quote": "strong yellow reaction under 3% KOH",
+          "start": 491,
+          "end": 526
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-076",
+      "input_sha256": "76423a0a2cab9bca509c536b2b70d8cd1c32469825e80083dc7118970d00a64c",
+      "schema_sha256": "9be7c8ff392c1a2f92005e09bcf13e210eb91fb1302ce2bdd2a16ade42ee111c",
+      "output_sha256": "e475b8a3e5d3196db18225de4cccb89ace1c817dd7a7cb1113d9de247b1124fa",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00006/result.json",
+      "raw_result_sha256": "6365fccb00afe74282dca9f9b2eeaadeb16b6ef490e6e90dfcd2a673c0f8f16e",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "unscored",
+        "passed": null,
+        "field_counts": {
+          "pass": 4,
+          "review": 1
+        },
+        "issues": [
+          {
+            "path": "/hull_plating/coating_integrity",
+            "reason": "Paraphrase or changed fact requires source review",
+            "disposition": "review",
+            "expected": "Compromised: localized blistering and multiple scratch marks with paint lift at seams",
+            "actual": "compromised coating integrity"
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "review",
+      "classification": "summary_completeness_ambiguous",
+      "reason": "Status compromised is source-supported, but blistering, scratches and paint lift are omitted from the single coating-integrity field. Whether status-only meets indicated-values extraction is ambiguous; do not count as confirmed pass.",
+      "source_quotes": [
+        {
+          "quote": "localized blistering and multiple scratch marks along the starboard bow and amidships, with paint lift at seams",
+          "start": 496,
+          "end": 607
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-364",
+      "input_sha256": "675e8b61d2942fdb68fcc9cc3d71e33e0ee5721ed954c223fea93efd974f2141",
+      "schema_sha256": "83fa7cd6439f729d44e71fc053caa442a308e5719e030c9fea2996a24d30aa46",
+      "output_sha256": "9f86991e6cd2493c8e5c7e51d4aa14f1aa31c22053174d0bc3c4e1a4f8d5cfef",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00007/result.json",
+      "raw_result_sha256": "f8d373e4f706b5922a20c96944f9bfb947c748f107ec3b185ad4e80806190e55",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_fail",
+        "passed": false,
+        "field_counts": {
+          "pass": 8,
+          "fail": 1
+        },
+        "issues": [
+          {
+            "path": "/odor_profile",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "mild anise scent",
+            "actual": null
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "classification": "actual_failure",
+      "reason": "Omits source-supported odor_profile.",
+      "source_quotes": [
+        {
+          "quote": "mild anise scent",
+          "start": 596,
+          "end": 612
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-319",
+      "input_sha256": "8cd83f0ce00e821b46e62600e6c68ce68724214f9a4275734b86dea813f7745a",
+      "schema_sha256": "21899118134c0cf23a9322e16f9d7688bb14a790acdc93bf3202ddf7512d8b28",
+      "output_sha256": "5b2a03fd61e37ee240294f892612f33afdc8c336df49d98daf222b56f721e7f5",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00008/result.json",
+      "raw_result_sha256": "57fd332791e512eba8814e5cbed631d4e9ec79054d82ef26cbdea2c8a4a6b539",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "unscored",
+        "passed": null,
+        "field_counts": {
+          "pass": 4,
+          "review": 1
+        },
+        "issues": [
+          {
+            "path": "/edibility_notes” (as per the request's conditional logic, since the toxicity assay was positive, the field ",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": "noted caution for potential consumption pending further lab confirmation"
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "classification": "actual_failure",
+      "reason": "Adds an explanatory corrupted property name instead of edibility_notes; explicitly requested schema property names are not preserved. Schema validity permits additional keys but does not establish task correctness.",
+      "source_quotes": [
+        {
+          "quote": "Use the schema property names as JSON keys.",
+          "start": 1519,
+          "end": 1562
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-179",
+      "input_sha256": "fe7912519b6f38ff7a4ae2d734edeaadb549710047c0d70b2c78b35ce0586b73",
+      "schema_sha256": "647b61ba8a2dabc81bbc85df33a9b2496c96048be6045b9a52348250e84f22ba",
+      "output_sha256": "3666c8ea7cbe20ead112c4c61ff7bd7163696c282c2c084c62560f6c549697b9",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00009/result.json",
+      "raw_result_sha256": "2f74a69ef48750388717c568a003fecafc5640bb50cedff3f0c68d171cbc048a",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_fail",
+        "passed": false,
+        "field_counts": {
+          "fail": 1,
+          "pass": 8
+        },
+        "issues": [
+          {
+            "path": "/coupe_designation",
+            "reason": "reference_fact_mismatch",
+            "disposition": "fail",
+            "expected": "A-47",
+            "actual": "coupe_designation"
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "classification": "actual_failure",
+      "reason": "Returns literal coupe_designation as value instead of source identifier A-47.",
+      "source_quotes": [
+        {
+          "quote": "Coupe A-47",
+          "start": 12,
+          "end": 22
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-418",
+      "input_sha256": "6205f03645d92813300209b9eaff8a1d6e66c46da5467262145ad898cf4e082f",
+      "schema_sha256": "1ae385dccf7027f269823d560de0c71e14d7db02a80e96c7c6689be1e60a6eaa",
+      "output_sha256": "0993f9aa09c298d6317264c63387957bd9a2113165165639bae60641b5097a22",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00010/result.json",
+      "raw_result_sha256": "0181dd8e07ef4809f3ba31b476479d8de82f80d6f36f7074ae0ca2b55d2494f1",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_pass",
+        "passed": true,
+        "field_counts": {
+          "pass": 11
+        },
+        "issues": [],
+        "exact_reference_match": false
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "Contact identifier, time, frequency, mode, report and geographic facts preserved.",
+      "source_quotes": [
+        {
+          "quote": "assigned the exchange QSO-AB12CD34",
+          "start": 112,
+          "end": 146
+        }
+      ]
+    }
+  ]
+}
