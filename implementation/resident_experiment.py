@@ -34,8 +34,8 @@ def sampling_config(decoding="sampled"):
 def validate_schema_context(schema_context, interface):
     if schema_context not in {"include", "omit"}:
         raise ValueError("UNKNOWN_SCHEMA_CONTEXT: " + str(schema_context))
-    if schema_context == "omit" and interface != "semantic_questions":
-        raise ValueError("SCHEMA_CONTEXT_OMIT_REQUIRES_SEMANTIC_QUESTIONS")
+    if schema_context == "omit" and interface not in {"semantic_questions", "json_stream"}:
+        raise ValueError("SCHEMA_CONTEXT_OMIT_REQUIRES_STREAM_OR_SEMANTIC_QUESTIONS")
 
 
 class BaselineArtifacts:
@@ -227,7 +227,7 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
             generate = (artifact.generate_stream if interface == 'json_stream' else
                         artifact.generate_semantic if interface == 'semantic_questions' else artifact.generate)
             row['generation_interface'] = interface
-            options = ({'prompt_style': prompt_style} if interface == 'json_stream' else
+            options = ({'prompt_style': prompt_style, 'schema_context': schema_context} if interface == 'json_stream' else
                        {'schema_context': schema_context} if interface == 'semantic_questions' else {})
             result = generate(session, instruction(task), task_id=task['id'], observer=observe, **options)
             row.update(generation=result, output=result.get('output', ''),

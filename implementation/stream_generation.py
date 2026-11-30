@@ -25,7 +25,7 @@ def forced_tokens(data, tokenizer, vocabulary, fallback):
 
 
 def generate_stream(session, artifact_path, case, vocabulary, *, measure_mass=True,
-                    max_sampled_tokens=None, runtime_executable=None, observer=None, prompt_style="upstream"):
+                    max_sampled_tokens=None, runtime_executable=None, observer=None, prompt_style="upstream", schema_context="include"):
     """Fresh document KV, one initial prompt, exact sampled/injected token IDs.
 
     Vocabulary entries are bytes, never decoded individual token strings. Empty
@@ -33,6 +33,8 @@ def generate_stream(session, artifact_path, case, vocabulary, *, measure_mass=Tr
     Unsupported native operators fail explicitly before generation.
     """
     validate_prompt_style(prompt_style)
+    if schema_context not in {'include', 'omit'}:
+        raise ValueError('INVALID_SCHEMA_CONTEXT: ' + str(schema_context))
     if session.ids or session.calls or getattr(session,'cache',None) is not None:
         raise ValueError('STREAM_REQUIRES_FRESH_DOCUMENT_SESSION')
     vocabulary=[v if isinstance(v,bytes) else bytes(v) for v in vocabulary]
@@ -45,7 +47,7 @@ def generate_stream(session, artifact_path, case, vocabulary, *, measure_mass=Tr
     prompt=None; ids=[]; output=bytearray(); sampled=[]; inserted=[]; steps=[]
     events=[]; started=time.monotonic(); mask_seconds=0.;accept_seconds=0.
     session.active_phase='final'
-    call=dict(phase='final',prompt_style=prompt_style,protocol='json-byte-stream-v1',input_ids=list(ids),
+    call=dict(phase='final',prompt_style=prompt_style,schema_context=schema_context,protocol='json-byte-stream-v1',input_ids=list(ids),
               input_text='',
               output_ids=[],sampled_ids=sampled,forced_spans=events,finish_reason=None,
               model_call_started=False)
@@ -87,9 +89,10 @@ def generate_stream(session, artifact_path, case, vocabulary, *, measure_mass=Tr
                     token_upper_bound=registered.get('completion_token_upper_bound'),
                     scope='Declared byte limits only; context and deadline failures remain possible')
                 observe('generator_ready')
-                prompt=JsonStream(session.tokenizer,case,prompt_style=prompt_style)
+                prompt=JsonStream(session.tokenizer,case,prompt_style=prompt_style,schema_context=schema_context)
                 ids=list(prompt.ids)
                 call['schema_appended_to_prompt']=prompt.schema_appended
+                call['context_metadata']=prompt.context_metadata
                 call['input_ids']=list(ids)
                 call['input_text']=session.tokenizer.decode(ids,skip_special_tokens=False)
             while result is None:
@@ -179,7 +182,8 @@ def generate_stream(session, artifact_path, case, vocabulary, *, measure_mass=Tr
         raise AssertionError('STREAM_FINAL_WIRE_MISMATCH')
     observe('validation_done')
     return dict(result=result,schema_valid=valid,output=result.get('json_text',''),
-        protocol='json-byte-stream-v1',calls=[call],messages=prompt.messages if prompt is not None else [],
+        protocol='json-byte-stream-v1',schema_context=schema_context,
+        context_metadata=prompt.context_metadata if prompt is not None else None, calls=[call],messages=prompt.messages if prompt is not None else [],
         sampled_tokens=len(sampled),inserted_tokens=len(inserted),
         mask_metrics=call['mask_metrics'],retries=0,
         completion_guarantee=None,tokenizer_linked_frontier=False)

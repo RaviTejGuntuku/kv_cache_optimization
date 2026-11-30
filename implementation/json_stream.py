@@ -25,13 +25,23 @@ def validate_prompt_style(prompt_style, interface='json_stream'):
 
 
 class JsonStream:
-    def __init__(self, tokenizer, case, *, prompt_style="upstream"):
+    def __init__(self, tokenizer, case, *, prompt_style="upstream", schema_context="include"):
         validate_prompt_style(prompt_style)
+        if schema_context not in {'include', 'omit'}:
+            raise ValueError('INVALID_SCHEMA_CONTEXT: ' + str(schema_context))
+        self.schema_context = schema_context
+        self.context_metadata = dict(schema_context=schema_context, removed_schema_spans=[],
+                                     offsets='Unicode character offsets in original field')
         self.prompt_style = prompt_style
         self.tokenizer = tokenizer
         content = case['task'] if isinstance(case['task'], str) else exact_json(case['task'])
-        if case.get('source'):
-            source = case['source']
+        source = case.get('source', '')
+        if schema_context == 'omit':
+            from implementation.semantic_question_prompt import _remove_schema_objects
+            content, task_spans = _remove_schema_objects(content, case['schema'], 'task')
+            source, source_spans = _remove_schema_objects(source, case['schema'], 'source')
+            self.context_metadata['removed_schema_spans'] = task_spans + source_spans
+        if source:
             content += '\nSource:\n' + (source if isinstance(source, str) else exact_json(source))
         schema_text=exact_json(case['schema'])
         # Keep upstream source text intact. Avoid adding a second identical
@@ -39,7 +49,7 @@ class JsonStream:
         schema_value=json.loads(schema_text)
         spellings=(schema_text,json.dumps(schema_value,ensure_ascii=False,indent=2),
                    json.dumps(schema_value),json.dumps(schema_value,ensure_ascii=False))
-        self.schema_appended=not (isinstance(case['schema'],dict) and
+        self.schema_appended=schema_context == 'include' and not (isinstance(case['schema'],dict) and
                                   any(text in content for text in spellings))
         if self.schema_appended:
             content += '\nJSON Schema:\n' + schema_text

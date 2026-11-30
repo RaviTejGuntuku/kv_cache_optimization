@@ -74,7 +74,7 @@ class ResidentTests(unittest.TestCase):
 
     def test_stream_interface_routes_and_separates_validation(self):
         calls=[]
-        def generate(session, task, *, task_id, observer, prompt_style):
+        def generate(session, task, *, task_id, observer, prompt_style, schema_context):
             self.assertEqual(prompt_style, 'upstream')
             calls.append((task,task_id))
             for event in ('generator_ready','generation_done','validation_start','validation_done'):
@@ -106,11 +106,11 @@ class ResidentTests(unittest.TestCase):
             self.assertEqual(row['status'], 'valid_completion')
             self.assertFalse(seen[0][0]['do_sample'])
             self.assertEqual(seen[0][1], 'Return null')
-            self.assertEqual(seen[0][2], {'prompt_style':'upstream'} if interface == 'json_stream' else
+            self.assertEqual(seen[0][2], {'prompt_style':'upstream', 'schema_context':'include'} if interface == 'json_stream' else
                              {'schema_context':'include'} if interface == 'semantic_questions' else {})
 
     def test_omitted_schema_routes_only_to_semantic_interface(self):
-        for interface in ('questions', 'json_stream'):
+        for interface in ('questions',):
             with self.assertRaisesRegex(ValueError, 'OMIT_REQUIRES'):
                 evaluate(self.task, 'ours', None, None, None, Tokenizer(), None,
                          Session, 300, 0, interface=interface, schema_context='omit')
@@ -126,7 +126,7 @@ class ResidentTests(unittest.TestCase):
         self.assertEqual(row['status'], 'valid_completion')
 
     def test_stream_setup_failure_is_not_model_generation(self):
-        def generate(session, task, *, task_id, observer, prompt_style):
+        def generate(session, task, *, task_id, observer, prompt_style, schema_context):
             session.calls.append(dict(output_ids=[],model_call_started=False))
             return dict(result={'status':'error','phase':'stream_setup',
                                 'code':'STREAM_OPERATOR_UNSUPPORTED'},schema_valid=None)

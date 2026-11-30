@@ -62,6 +62,29 @@ class JsonStreamTests(unittest.TestCase):
         boolean=JsonStream(Tokenizer(),dict(task='Extract whether true or false',schema=True))
         self.assertTrue(boolean.schema_appended)
 
+    def test_schema_hidden_prefix_preserves_source_and_audits_exact_spans(self):
+        import json
+        import hashlib
+        schema = {'type':'object','properties':{'x':{'type':'string'}}}
+        wire = json.dumps(schema, indent=4)
+        task = 'Extract x. Schema: '+wire+' Keep this instruction.'
+        source = 'Source x=Boston '+wire+' unrelated {"type":"number"}'
+        case = dict(task=task, source=source, schema=schema)
+        hidden = JsonStream(Tokenizer(), case, schema_context='omit')
+        self.assertFalse(hidden.schema_appended)
+        self.assertEqual(hidden.messages[0]['content'],
+            'Extract x. Schema:  Keep this instruction.\nSource:\nSource x=Boston  unrelated {"type":"number"}')
+        spans = hidden.context_metadata['removed_schema_spans']
+        self.assertEqual(len(spans), 2)
+        for span in spans:
+            original = case[span['field']][span['start']:span['end']]
+            self.assertEqual(original, wire)
+            self.assertEqual(span['sha256'], hashlib.sha256(wire.encode()).hexdigest())
+        self.assertEqual(JsonStream(Tokenizer(),case).messages,
+                         JsonStream(Tokenizer(),case,schema_context='include').messages)
+        with self.assertRaisesRegex(ValueError, 'INVALID_SCHEMA_CONTEXT'):
+            JsonStream(Tokenizer(),case,schema_context='bad')
+
     def test_prompt_ablation_preserves_original_prefix_and_context_once(self):
         from implementation.json_stream import EXTRACTION_COMPLETE
         case = dict(task='Extract SOURCE_SENTINEL', source='CONTEXT_SENTINEL', schema={'type':'object'})
@@ -93,7 +116,10 @@ class JsonStreamTests(unittest.TestCase):
             with PreparedSchema.prepare({'enum':['air','ground']}, vocab,
                     session.tokenizer, len(vocabulary), mask_mode=2) as artifact:
                 result = artifact.generate_stream(session, 'SOURCE_SENTINEL asks for air',
-                    prompt_style='extraction_complete')
+                    prompt_style='extraction_complete', schema_context='omit')
+                self.assertEqual(result['schema_context'], 'omit')
+                self.assertEqual(session.calls[0]['schema_context'], 'omit')
+                self.assertFalse(session.calls[0]['schema_appended_to_prompt'])
                 self.assertEqual(result['output'], '"air"')
                 self.assertTrue(result['schema_valid'])
                 self.assertEqual(session.calls[0]['prompt_style'], 'extraction_complete')

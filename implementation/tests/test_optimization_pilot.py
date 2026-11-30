@@ -31,7 +31,7 @@ class OptimizationPilotTests(unittest.TestCase):
             prepare.assert_not_called()
 
     def test_schema_omission_requires_semantic_interface(self):
-        for interface in ('questions', 'json_stream'):
+        for interface in ('questions',):
             with self.assertRaisesRegex(ValueError, 'OMIT_REQUIRES'):
                 run_tasks(SimpleNamespace(interface=interface, schema_context='omit'),
                           [], None, None, None, None, None, None)
