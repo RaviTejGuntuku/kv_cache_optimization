@@ -93,6 +93,7 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
     context_metadata = {}
     messages = build_context(case['task'], case.get('source', ''), case['schema'],
                              schema_context=schema_context, context_metadata=context_metadata)
+    context_metadata['local_constraint_rendering'] = 'english' if schema_context == 'omit' else 'schema_json'
     trace, registry = [], OptionRegistry()
     previous_ids = None
     acknowledgement = None
@@ -116,7 +117,7 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
                 result = decision
                 break
             lowered = lower_decision(case, decision, registry)
-            question = render_question(lowered.question)['content']
+            question = render_question(lowered.question, schema_context=schema_context)['content']
             if acknowledgement is not None:
                 question = 'Previous accepted choice:\n' + acknowledgement + '\n\n' + question
             if previous_ids is None:
@@ -208,7 +209,7 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
                     if type(answer) is not int or answer not in lowered.stable_to_runtime:
                         result = dict(status='error', code='MODEL_OUTPUT_INVALID', message='Not a supplied option index')
                         break
-                    acknowledgement = acknowledge_choice(lowered.question, answer)['content']
+                    acknowledgement = acknowledge_choice(lowered.question, answer, schema_context=schema_context)['content']
                     answer = lowered.stable_to_runtime[answer]
                 elif decision.get('response_codec') in ('json_number_text', 'json_object_text', 'json_value_text'):
                     answer = wire

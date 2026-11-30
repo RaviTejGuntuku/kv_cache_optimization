@@ -187,8 +187,110 @@ def _field(field):
     return result
 
 
-def render_question(packet):
+def _condition(schema):
+    """Readable local predicates, never a serialized schema or model summary."""
+    if schema is True:
+        return 'any value'
+    if schema is False:
+        return 'no permitted value'
+    if not isinstance(schema, dict):
+        return 'the compiler-enforced value conditions'
+    parts = []
+    for key, value in schema.items():
+        if key == 'type':
+            parts.append('value type: ' + (' or '.join(value) if isinstance(value, list) else str(value)))
+        elif key == 'const':
+            parts.append('equals ' + _json(value))
+        elif key == 'enum':
+            parts.append('one of ' + ', '.join(_json(v) for v in value))
+        elif key in {'minimum','maximum','exclusiveMinimum','exclusiveMaximum','multipleOf',
+                     'minLength','maxLength','minItems','maxItems','minProperties','maxProperties',
+                     'minContains','maxContains'}:
+            labels={'minimum':'at least','maximum':'at most','exclusiveMinimum':'greater than',
+                    'exclusiveMaximum':'less than','multipleOf':'a multiple of','minLength':'minimum character count',
+                    'maxLength':'maximum character count','minItems':'minimum item count','maxItems':'maximum item count',
+                    'minProperties':'minimum field count','maxProperties':'maximum field count',
+                    'minContains':'minimum matching item count','maxContains':'maximum matching item count'}
+            parts.append(labels[key] + ': ' + str(value))
+        elif key == 'pattern':
+            parts.append('text matches regular expression ' + _json(value))
+        elif key == 'format':
+            parts.append('text format: ' + str(value))
+        elif key == 'required':
+            parts.append('include fields ' + ', '.join(value))
+        elif key in {'properties','patternProperties'}:
+            for name, child in value.items():
+                parts.append(('field ' if key == 'properties' else 'keys matching ') + _json(name) + ': (' + _condition(child) + ')')
+        elif key in {'allOf','anyOf','oneOf'}:
+            label={'allOf':'all conditions','anyOf':'at least one condition','oneOf':'exactly one condition'}[key]
+            parts.append(label + ': ' + '; '.join('('+_condition(v)+')' for v in value))
+        elif key == 'not':
+            parts.append('must not satisfy (' + _condition(value) + ')')
+        elif key in {'if','then','else'}:
+            parts.append({'if':'when','then':'in that case','else':'otherwise'}[key] + ' (' + _condition(value) + ')')
+        elif key in {'items','contains','additionalProperties','unevaluatedProperties','propertyNames'}:
+            label={'items':'each item','contains':'matching items','additionalProperties':'other fields',
+                   'unevaluatedProperties':'remaining fields','propertyNames':'field names'}[key]
+            parts.append(label + ': (' + _condition(value) + ')')
+        elif key == 'prefixItems':
+            parts.extend('item '+str(i)+': ('+_condition(v)+')' for i,v in enumerate(value))
+        elif key == 'uniqueItems' and value:
+            parts.append('all items must be distinct')
+        elif key == 'dependentRequired':
+            parts.extend('if field '+name+' is present, include '+', '.join(fields) for name,fields in value.items())
+        elif key == 'dependentSchemas':
+            parts.extend('if field '+name+' is present: ('+_condition(v)+')' for name,v in value.items())
+        elif key == '$ref':
+            parts.append('follow the compiler-resolved definition ' + str(value))
+        elif key in {'title','description'}:
+            parts.append(str(value))
+        elif key not in {'$schema','$id','$defs','definitions','$comment','default','examples','readOnly','writeOnly','deprecated'}:
+            parts.append('additional conditions enforced by the runtime')
+    return '; '.join(parts) or 'any value'
+
+
+def _option_text(value):
+    if isinstance(value, dict) and 'schema_json' in value:
+        try:
+            return _condition(json.loads(value['schema_json']))
+        except (ValueError, TypeError):
+            return 'this compiler-defined alternative'
+    if isinstance(value, dict):
+        return '; '.join(str(k)+': '+_option_text(v) for k,v in value.items())
+    if isinstance(value, list):
+        return '[' + ', '.join(_option_text(v) for v in value) + ']'
+    return _json(value)
+
+
+def _text_question_data(packet):
+    lines = ['Field: ' + packet.field.path]
+    if packet.field.description:
+        lines.append('Meaning: ' + packet.field.description)
+    restrictions = packet.field.restrictions or {}
+    for key in ('schema', 'source_schema'):
+        if key in restrictions:
+            lines.append('Restrictions: ' + _condition(restrictions[key]))
+    for rule in restrictions.get('domain_restrictions', []):
+        if isinstance(rule, dict):
+            if rule.get('instruction'):
+                lines.append(rule['instruction'])
+            if 'blocked_keys' in rule:
+                lines.append('Unavailable field names: ' + ', '.join(_json(v) for v in rule['blocked_keys']))
+            if 'excluded_keys' in rule:
+                lines.append('Already supplied field names: ' + ', '.join(_json(v) for v in rule['excluded_keys']))
+            if 'excluded_json_wires' in rule:
+                lines.append('Already used values: ' + ', '.join(rule['excluded_json_wires']))
+    for option in packet.options:
+        lines.append(str(option.index)+': '+_option_text(option.value)+(' — '+option.description if option.description else ''))
+    for field in packet.group_fields:
+        lines.append('Grouped field: '+field.path+(' — '+field.description if field.description else ''))
+    return '\n'.join(lines)
+
+
+def render_question(packet, *, schema_context='include'):
     """Fixed stems, compiler metadata, and response shapes; no LLM phrasing pass."""
+    if schema_context not in {'include', 'omit'}:
+        raise ValueError('INVALID_SCHEMA_CONTEXT: ' + str(schema_context))
     data = dict(decision=_field(packet.field), kind=packet.kind.value)
     if packet.kind == Kind.CATEGORY:
         stem = 'Which supplied alternative best satisfies the request and source for this field?'
@@ -224,10 +326,10 @@ def render_question(packet):
                   'Each entry is {"path":PATH,"status":"present","value":VALUE}. '
                   'Only optional fields may instead use {"path":PATH,"status":"missing"}. '
                   'Do not regroup, reorder, or invent paths; explicit null, false, and zero are present values.')
-    return dict(role='user', content=stem + '\n' + _json(data) + '\nAnswer: ' + answer)
+    return dict(role='user', content=stem + '\n' + (_text_question_data(packet) if schema_context == 'omit' else _json(data)) + '\nAnswer: ' + answer)
 
 
-def acknowledge_choice(packet, answer):
+def acknowledge_choice(packet, answer, *, schema_context='include'):
     """Resolve a prompt answer to stable identity and semantic value.
 
     The returned index is the stable prompt index, not necessarily the current
@@ -244,5 +346,7 @@ def acknowledge_choice(packet, answer):
     if len(matches) != 1:
         raise ValueError('ANSWER_NOT_A_SUPPLIED_OPTION')
     selected = matches[0]
+    if schema_context == 'omit':
+        return dict(role='user', content='Field '+packet.field.path+': accepted option '+str(selected.index)+' — '+_option_text(selected.value))
     return dict(role='user', content=_json({'resolved_choice': dict(
         path=packet.field.path, id=selected.id, index=selected.index, value=selected.value)}))
