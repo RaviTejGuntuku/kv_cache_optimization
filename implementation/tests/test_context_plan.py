@@ -27,7 +27,7 @@ class ContextPlanTests(unittest.TestCase):
 
     def test_optional_scalar_has_one_missing_or_value_answer(self):
         p=lower(obj([slot('a',scalar(3),False)]))
-        h=p.children[0]
+        h=p.children[0].children[0]
         self.assertEqual((h.kind,h.answer_tokens),('OPTIONAL_VALUE',17))
         self.assertEqual(fold_cost(p,lambda h:1).max_holes,1)
 
@@ -66,6 +66,12 @@ class ContextPlanTests(unittest.TestCase):
         item=obj([slot('a',scalar())])
         p=dict(op='tuple',min_items=1,max_items=4,prefix=[item],tail=item,completion_max_bytes=99)
         self.assertEqual(fold_cost(lower(p),lambda h:1).max_holes,5)
+
+    def test_optional_scalar_union_promotion_retains_required_path(self):
+        child=dict(op='union',completion_max_bytes=12,branches=[
+            dict(option='a',plan=scalar()),dict(option='b',plan=scalar())])
+        ir=lower(obj([slot('x',child,False)]))
+        self.assertEqual(fold_cost(ir,lambda h:1).max_holes,2)
 
     def test_remaining_collection_ops_and_symbolic_count_menu(self):
         record=dict(op='canonical_dfa',shape='object',completion_max_bytes=20)

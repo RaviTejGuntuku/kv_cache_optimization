@@ -163,7 +163,10 @@ def lower_context_plan(artifact, semantic_index_capacity):
             for slot in p['slots']:
                 child=slot['plan'];cp,cs=child_path(path,size,slot['name'])
                 if not slot['required'] and (scalar(child) or simple_list(child)):
-                    parts.append(hole(child,cp,cs,'OPTIONAL_VALUE',tokens=max(16,bound(child,'completion_max_bytes'))+1))
+                    # Dependencies/count feasibility may promote an optional slot to required.
+                    # Then native execution bypasses OPTIONAL_VALUE and visits its plan.
+                    parts.append(Alternative((hole(child,cp,cs,'OPTIONAL_VALUE',tokens=max(16,bound(child,'completion_max_bytes'))+1),
+                                              visit(child,cp,cs))))
                 elif not slot['required']:
                     parts.append(Sequence((choice(p,cp,cs,2,'presence'),Alternative((empty,visit(child,cp,cs))))))
                 else:parts.append(visit(child,cp,cs))
