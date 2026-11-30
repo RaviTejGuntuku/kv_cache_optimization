@@ -43,7 +43,8 @@ class ResidentTests(unittest.TestCase):
 
     def test_stream_interface_routes_and_separates_validation(self):
         calls=[]
-        def generate(session, task, *, task_id, observer):
+        def generate(session, task, *, task_id, observer, prompt_style):
+            self.assertEqual(prompt_style, 'upstream')
             calls.append((task,task_id))
             for event in ('generator_ready','generation_done','validation_start','validation_done'):
                 observer(event)
@@ -59,7 +60,7 @@ class ResidentTests(unittest.TestCase):
         self.assertIsNotNone(row['timing']['generation_seconds'])
 
     def test_stream_setup_failure_is_not_model_generation(self):
-        def generate(session, task, *, task_id, observer):
+        def generate(session, task, *, task_id, observer, prompt_style):
             session.calls.append(dict(output_ids=[],model_call_started=False))
             return dict(result={'status':'error','phase':'stream_setup',
                                 'code':'STREAM_OPERATOR_UNSUPPORTED'},schema_valid=None)
