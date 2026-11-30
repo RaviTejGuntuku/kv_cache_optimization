@@ -1,5 +1,5 @@
 import unittest
-from implementation.audit_hole_budgets import audit_task, summarize_certificate
+from implementation.audit_hole_budgets import audit_task, summarize_certificate, reference_reachability
 from unittest.mock import patch
 from implementation.context_admission import ContextAdmissionError
 
@@ -16,6 +16,12 @@ class AuditHoleBudgetsTests(unittest.TestCase):
         result = summarize_certificate(self.certificate())
         self.assertEqual(result['largest_hole']['path'], '/b')
         self.assertNotIn('per_hole_bounds', result)
+
+    def test_reference_replay_distinguishes_value_outside_policy(self):
+        task = dict(id='reference', schema={'type':'array','items':{'type':'string'}}, reference=['ok'])
+        self.assertEqual(reference_reachability(task,8)['status'], 'reference_reachable')
+        task['reference'] = ['a'*20]
+        self.assertEqual(reference_reachability(task,8)['status'], 'reference_not_reached')
 
     def test_refusal_is_not_a_preparation_failure(self):
         with patch('implementation.audit_hole_budgets.PreparedSchema.prepare') as prepare:

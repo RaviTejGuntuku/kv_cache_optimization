@@ -63,17 +63,76 @@ def audit_task(task, tokenizer, model, window, vocab_path, vocab_size, limit):
     return row
 
 
+def reference_reachability(task, limit):
+    """Native constructor replay; references never enter a model prompt."""
+    import tempfile
+    from implementation.completion_certificate import certify_artifact
+    from implementation.sequential_run import prepare_strict_source
+    from implementation.runtime_session import RuntimeSession
+    from implementation.run_semantic_tasks import exact_json, parse_final
+    from implementation.probe_generation import lookup, MISSING, steer, canonical_wire, numeric_probe_wire, equal
+    from implementation.schema_validation import validator_for
+    task = {**task, 'reference': parse_final(exact_json(task['reference']))}
+    policy = dict(POLICY, max_value_bytes=limit)
+    prepared = prepare_strict_source(task['schema'], '', completion_policy=policy)
+    if prepared['compiled']['status'] != 'compiled':
+        return dict(id=task['id'], status='preparation_failure', error=prepared['compiled'])
+    artifact = certify_artifact(prepared['compiled']['artifact'], policy)['artifact']
+    count = 0
+    last_path = None
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory)/'plan.json'
+        path.write_text(exact_json(artifact))
+        with RuntimeSession(path, semantic=True) as runtime:
+            while True:
+                request = runtime.receive()
+                if request['status'] != 'need_input':
+                    result = request
+                    break
+                last_path = request['path']
+                if request.get('local_frontier'):
+                    target = lookup(task['reference'], last_path)
+                    answer = exact_json({'missing': True}) if target is MISSING else canonical_wire(target)
+                else:
+                    target = steer(task['reference'], request)
+                    wire = numeric_probe_wire(target,request) if request.get('response_codec') == 'json_number_text' else canonical_wire(target) if 'excluded_wires' in request else exact_json(target)
+                    answer = wire if request.get('response_codec') in ('json_number_text','json_object_text','json_value_text') else target
+                runtime.send(answer)
+                count += 1
+    reached = result['status'] == 'success' and equal(result.get('value'), task['reference'])
+    valid = result['status'] == 'success' and validator_for(task['schema']).is_valid(result.get('value'))
+    return dict(id=task['id'], status='reference_reachable' if reached and valid else 'reference_not_reached',
+        reference_equal=reached, schema_valid=valid, holes=count, last_path=last_path,
+        runtime_status=result['status'], error=result.get('code'), message=result.get('message'),
+        scope='Native constructor replay only; tokenizer mask reachability is not tested.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--models', default=','.join(MODELS))
     parser.add_argument('--limits', default='256,128,512,1024')
     parser.add_argument('--ids')
+    parser.add_argument('--reference-only', action='store_true')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     from transformers import AutoTokenizer, AutoConfig
     tasks = feature.selected_tasks(ids=args.ids)
     models = args.models.split(',')
     limits = [int(s) for s in args.limits.split(',')]
+    if args.reference_only:
+        for limit in limits:
+            for task in tasks:
+                target = args.output/'references'/str(limit)/(task['id']+'.json')
+                if target.exists():
+                    row = json.loads(target.read_text())
+                else:
+                    try:
+                        row = reference_reachability(task, limit)
+                    except Exception as error:
+                        row = dict(id=task['id'], status='reference_probe_error', error=repr(error))
+                    immutable(target, row)
+                print('REFERENCE',limit,task['id'],row['status'],flush=True)
+        return
     manifest = dict(protocol='hole-budget-admission-v1', task_ids=[t['id'] for t in tasks],
         task_manifest_sha256=feature.TASK_SHA, models=models, value_wire_limits=limits,
         base_policy=POLICY, context_mode='independent', schema_context='omit',
