@@ -56,6 +56,68 @@ def paired_latency(rows):
     return result
 
 
+def token_counts(raw):
+    # Missing measurements remain missing; structural JSON emitted outside model
+    # calls is not included in inserted_tokens for our semantic-question backend.
+    return {k:raw.get(k) if isinstance(raw.get(k),int) and not isinstance(raw.get(k),bool) and raw[k]>=0 else None
+            for k in ('sampled_tokens','inserted_tokens','generated_tokens')}
+
+
+def paired_tokens(rows):
+    cells={(r['id'],r['condition'],r['repetition'],r['system']):r for r in rows}
+    groups=[]
+    for condition in ('cold','resident'):
+        pairs=[]
+        for r in rows:
+            if r['system']!='ours' or r['condition']!=condition:continue
+            x=cells.get((r['id'],condition,r['repetition'],'xgrammar_ordered'))
+            if x is None or any(v['status']!='valid_completion' or v['schema'] is not True for v in (r,x)):continue
+            if any(v.get('tokens',{}).get('sampled_tokens') is None for v in (r,x)):continue
+            pairs.append(dict(id=r['id'],repetition=r['repetition'],ours=r['tokens'],xgrammar=x['tokens']))
+        metrics={}
+        for system in ('ours','xgrammar'):
+            metrics[system]={}
+            for key in ('sampled_tokens','inserted_tokens','generated_tokens'):
+                values=[p[system][key] for p in pairs if p[system].get(key) is not None]
+                metrics[system][key]=dict(total=sum(values) if values else None,mean=mean(values) if values else None,n=len(values))
+        ours=metrics['ours']['sampled_tokens']['total'];x=metrics['xgrammar']['sampled_tokens']['total']
+        groups.append(dict(condition=condition,paired_cells=len(pairs),metrics=metrics,
+            sampled_reduction_percent=100*(1-ours/x) if x else None,
+            ours_fewer=sum(p['ours']['sampled_tokens']<p['xgrammar']['sampled_tokens'] for p in pairs),pairs=pairs))
+    return groups
+
+
+def plot_report(report,out,slug):
+    if not report['rows']:return ''
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    fig,axes=plt.subplots(2,3,figsize=(15,8),layout='constrained')
+    colors=['#187f71','#506eab']
+    for ri,condition in enumerate(('cold','resident')):
+        groups=[next((g for g in report['groups'] if g['system']==sy and g['condition']==condition),None) for sy in ('ours','xgrammar_ordered')]
+        valid=[g['schema_pass'] if g else 0 for g in groups]
+        axes[ri,0].bar(['Ours','XGrammar'],valid,color=colors)
+        axes[ri,0].set_title(condition+' · schema-valid completions')
+        axes[ri,0].set_ylabel('Documents / scheduled tasks')
+        axes[ri,0].set_ylim(0,max([g['scheduled'] for g in groups if g]+[1])*1.12)
+        for j,g in enumerate(groups):
+            if g:axes[ri,0].text(j,valid[j],f"{valid[j]}/{g['scheduled']}",ha='center',va='bottom')
+        timing=next(x for x in report['paired_latency'] if x['condition']==condition)
+        tokens=next(x for x in report['paired_tokens'] if x['condition']==condition)
+        for ci,vals,title,ylabel in [(1,[timing['ours_mean'],timing['xgrammar_mean']],f"Matched output latency (n={timing['paired_cells']})",'Mean seconds; validation excluded'),
+            (2,[tokens['metrics'][sy]['sampled_tokens']['mean'] for sy in ('ours','xgrammar')],f"Matched model-generated tokens (n={tokens['paired_cells']})",'Mean sampled tokens per document')]:
+            ax=axes[ri,ci];ax.set_title(title);ax.set_ylabel(ylabel)
+            for j,val in enumerate(vals):
+                if val is not None:
+                    ax.bar(j,val,color=colors[j]);ax.text(j,val,f'{val:.1f}',ha='center',va='bottom')
+            ax.set_xticks([0,1],['Ours','XGrammar']);ax.margins(y=.2)
+    fig.suptitle(report['manifest']['model']+' · '+report['phase']+' · reasoning off',fontsize=16)
+    fig.text(.5,-.035,'Matched comparisons include only pairs where both systems completed schema-valid. All scheduled outcomes remain in tables.\nTokens count model choices across hole answers; deterministic document structure is not counted as model-generated.',ha='center',fontsize=10)
+    name=slug+'-comparison.png';fig.savefig(out/name,dpi=140,bbox_inches='tight');fig.savefig(out/(slug+'-comparison.svg'),bbox_inches='tight');plt.close(fig)
+    return '<p><a href="/feature60-report/'+slug+'-comparison.svg">Download vector figure</a></p><img style="max-width:100%" src="/feature60-report/'+name+'" alt="Schema-valid completion, latency and generated-token comparison">'
+
+
 def summarize(directory):
     manifest=read(directory/'manifest.json')
     reviews=read(directory/'source_review.json').get('decisions',[]) if (directory/'source_review.json').exists() else []
@@ -72,7 +134,7 @@ def summarize(directory):
         rows.append(dict(id=r['id'],system=r['system'],condition=r['condition'],repetition=r['repetition'],
                          status=r['status'],schema=r.get('schema_valid'),semantic=r.get('semantic_score',{}).get('passed'),
                          reviewed=reviewed,timing=r.get('timing',{}),cpu_memory=r.get('cpu_memory'),
-                         gpu_memory=r.get('gpu_memory'),mask_metrics=mask_aggregates(r.get('mask_metrics')),source=str(path)))
+                         gpu_memory=r.get('gpu_memory'),tokens=token_counts(r),mask_metrics=mask_aggregates(r.get('mask_metrics')),source=str(path)))
     groups=[]
     for system in manifest['systems']:
         conditions=['uncached'] if system=='unconstrained' else ['cold','resident']
@@ -89,12 +151,12 @@ def summarize(directory):
                 reviewed_unknown=sum(r['reviewed'] not in ('pass','fail') for r in selected),
                 outcomes=dict(Counter(r['status'] for r in selected)),
                 timing={k:numeric_mean(completed,k) for k in ('schema_preparation_seconds','resident_request_seconds','output_latency_seconds','semantic_scoring_seconds')}))
-    return dict(manifest=manifest,groups=groups,rows=rows,paired_latency=paired_latency(rows))
+    return dict(manifest=manifest,groups=groups,rows=rows,paired_latency=paired_latency(rows),paired_tokens=paired_tokens(rows))
 
 
 def build(root):
     out=root/'report';out.mkdir(parents=True,exist_ok=True)
-    manifests=[p for p in sorted(root.rglob('manifest.json')) if not p.is_relative_to(out) and read(p).get('protocol')=='feature60-v1']
+    manifests=[p for p in sorted(root.rglob('manifest.json')) if not p.is_relative_to(out) and read(p).get('protocol') in {'feature60-v1','feature60-short-context-v1'}]
     reports=[]
     def link(path,label):
         relative=path.relative_to(root);target=out/'raw'/relative
@@ -106,6 +168,7 @@ def build(root):
     for mp in manifests:
         report=summarize(mp.parent);report['phase']='PILOT' if 'pilot' in mp.parent.relative_to(root).parts else 'MAIN' if 'main' in mp.parent.relative_to(root).parts else 'UNSPECIFIED PHASE';reports.append(report);m=report['manifest']
         body+='<section><h2>'+report['phase']+' · '+escape(m['model'])+' · '+escape(mp.parent.relative_to(root).as_posix())+'</h2><p>'+link(mp,'Exact manifest')+' · '+str(m['repetitions'])+' repetition(s) · reasoning '+str(m.get('reasoning'))+'</p>'
+        body+=plot_report(report,out,hashlib.sha256(str(mp.relative_to(root)).encode()).hexdigest()[:16])
         body+='<div class="scroll"><table><tr><th>System / cache</th><th>Observed / scheduled</th><th>Schema pass / fail</th><th>Automatic semantic pass / fail / unknown</th><th>Joint pass</th><th>Reviewed pass / fail / unknown</th><th>Mean preparation</th><th>Mean request</th><th>Mean output latency</th></tr>'
         for g in report['groups']:
             values=[g['system']+' / '+g['condition'],f"{g['observed']} / {g['scheduled']}",f"{g['schema_pass']} / {g['schema_fail']}",f"{g['semantic_pass']} / {g['semantic_fail']} / {g['semantic_unknown']}",g['joint_pass'],f"{g['reviewed_pass']} / {g['reviewed_fail']} / {g['reviewed_unknown']}"]
@@ -121,8 +184,17 @@ def build(root):
                     f"{pair['ours_faster']} / {pair['ties']}"]
             body+='<tr>'+''.join('<td>'+text(v)+'</td>' for v in values)+'</tr>'
         body+='</table>'+details('Exact paired task timings',report['paired_latency'])
+        body+='<h3>Token consumption · matched schema-valid documents</h3><p>Sampled tokens are model-selected output tokens, summed across all hole answers for ours. XGrammar inserted tokens are forced spans fed into its model context without sampling. Our semantic-question runtime constructs JSON structure outside model calls, so its inserted-token counter does not measure that structural output. Generated-call tokens = sampled plus inserted when both are recorded; this is not a tokenizer count of the final JSON document. EOS/answer-protocol tokens are included. Input/prefill tokens are a separate cost. Missing counts are never treated as zero.</p><table><tr><th>Cache</th><th>Matched pairs</th><th>Ours sampled / forced</th><th>XGrammar sampled / forced</th><th>Sampled reduction</th><th>Tasks with fewer sampled tokens</th></tr>'
+        for tok in report['paired_tokens']:
+            def sums(system):
+                m=tok['metrics'][system]
+                return str(m['sampled_tokens']['total'])+' / '+str(m['inserted_tokens']['total'])
+            reduction=tok['sampled_reduction_percent']
+            vals=[tok['condition'],tok['paired_cells'],sums('ours'),sums('xgrammar'),'Not recorded' if reduction is None else f'{reduction:.1f}%',tok['ours_fewer']]
+            body+='<tr>'+''.join('<td>'+text(v)+'</td>' for v in vals)+'</tr>'
+        body+='</table>'+details('Exact paired token counts',report['paired_tokens'])
         body+=details('Configuration and measurement identity',{k:v for k,v in m.items() if k!='source_hashes'})
-        body+='<h3>Per-task results and measurements</h3><div class="scroll"><table><tr><th>Task</th><th>System / cache</th><th>Outcome</th><th>Schema</th><th>Semantic</th><th>Latency excluding validation</th><th>Evidence</th></tr>'
+        body+='<h3>Per-task results and measurements</h3><div class="scroll"><table><tr><th>Task</th><th>System / cache</th><th>Outcome</th><th>Schema</th><th>Semantic</th><th>Latency excluding validation</th><th>Sampled / inserted / generated-call tokens</th><th>Evidence</th></tr>'
         for r in report['rows']:
             path=Path(r['source']);raw=read(path);slug=hashlib.sha256(str(path.relative_to(root)).encode()).hexdigest()[:20]+'.html'
             content='<p>'+link(path,'Exact raw result')+'</p>'
@@ -133,7 +205,7 @@ def build(root):
                     content+=details('Artifact preparation record',read(prep_path))
             disk=mp.parent/'disk-checks'/f"{r['id']}__{r['system']}.json"
             content+=details('Disk load / artifact size measurements',read(disk) if disk.exists() else 'Not recorded')
-            for key in ('schema','original_input','output','partial_output','semantic_score','validation_errors','error','preparation_failure','preparation','timing','cpu_memory','cpu_memory_scope','validation_cpu_memory','gpu_memory','mask_metrics'):
+            for key in ('schema','original_input','output','partial_output','semantic_score','validation_errors','error','preparation_failure','preparation','timing','cpu_memory','cpu_memory_scope','validation_cpu_memory','gpu_memory','mask_metrics','sampled_tokens','inserted_tokens','generated_tokens'):
                 content+=details(key,raw.get(key,'Not recorded'))
             if r['reviewed']:content+=details('Source-reviewed decision',r['reviewed'])
             for index,call in enumerate(raw.get('calls',[])):
@@ -141,7 +213,7 @@ def build(root):
                 content+=details('Call '+str(index+1)+' · output',call.get('text',call.get('output','Not recorded')))
                 content+=details('Call '+str(index+1)+' · mask mass',call.get('mask_metrics','Not recorded'))
             (out/slug).write_text(page(r['id']+' · '+r['system']+' / '+r['condition'],content).replace('/gepa-results','/feature60-results').replace('GEPA overview','Feature60 overview'))
-            values=[r['id'],r['system']+' / '+r['condition'],r['status'],r['schema'],r['semantic'],r['timing'].get('output_latency_seconds','Not recorded')]
+            values=[r['id'],r['system']+' / '+r['condition'],r['status'],r['schema'],r['semantic'],r['timing'].get('output_latency_seconds','Not recorded'),' / '.join(str(r['tokens'][k]) if r['tokens'][k] is not None else 'Not recorded' for k in ('sampled_tokens','inserted_tokens','generated_tokens'))]
             body+='<tr>'+''.join('<td>'+text(v)+'</td>' for v in values)+'<td><a href="/feature60-report/'+slug+'">Output, prompts, memory + masks</a></td></tr>'
         body+='</table></div></section>'
     (out/'summary.json').write_text(json.dumps(reports,indent=2)+'\n')

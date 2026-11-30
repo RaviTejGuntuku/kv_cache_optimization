@@ -62,3 +62,19 @@ class FeatureReportTests(unittest.TestCase):
             reports=build(root)
             self.assertEqual({r['phase'] for r in reports},{'PILOT','MAIN'})
             self.assertEqual(len(reports),2)
+
+    def test_token_pairing_missing_is_not_zero(self):
+        from experiments.analysis.feature60_report import token_counts,paired_tokens
+        self.assertEqual(token_counts({'sampled_tokens':0})['sampled_tokens'],0)
+        self.assertIsNone(token_counts({})['sampled_tokens'])
+        self.assertIsNone(token_counts({'sampled_tokens':True})['sampled_tokens'])
+        base=dict(id='a',system='ours',condition='cold',repetition=0,status='valid_completion',schema=True,
+                  tokens=token_counts(dict(sampled_tokens=10,inserted_tokens=0,generated_tokens=10)))
+        x={**base,'system':'xgrammar_ordered','tokens':token_counts(dict(sampled_tokens=20,inserted_tokens=30,generated_tokens=50))}
+        result=paired_tokens([base,x,{**base,'id':'only_ours'},
+            {**base,'id':'missing','tokens':token_counts({})},{**x,'id':'missing'}])[0]
+        self.assertEqual(result['paired_cells'],1)
+        self.assertEqual(result['sampled_reduction_percent'],50)
+        self.assertEqual(result['metrics']['xgrammar']['inserted_tokens']['total'],30)
+        self.assertEqual(result['metrics']['ours']['sampled_tokens']['total'],10)
+        self.assertEqual(paired_tokens([base,{**x,'schema':False}])[0]['paired_cells'],0)
