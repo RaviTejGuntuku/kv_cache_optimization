@@ -255,6 +255,8 @@ def build(root, live=False):
     from experiments.analysis.feature60_outcome_plots import render_outcomes
     body=render_outcomes(reports,out)+(render_overview(reports,out) if not live else '')+body
     if live:body='<section><h1>Live short-context rerun · ours / XGrammar / unconstrained</h1><p>New implementation cohort; incomplete results are provisional. <a href="/feature60-results">Previous completed study</a></p></section>'+body
+    if not live:
+        body='<p><a href="/feature60-review">Review semantic verdicts · prompts, outputs and token masks</a></p>'+body
     (out/'index.html').write_text(urls(page('Feature60 · comparison results',body).replace('/gepa-results','/feature60-results').replace('GEPA overview','Feature60 overview')).replace('<a href="/feature60-live-results">Previous completed study','<a href="/feature60-results">Previous completed study'))
     return reports
 
