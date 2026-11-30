@@ -44,7 +44,11 @@ class Cost:
 
 
 def fold_cost(plan, cost: Callable[[Hole], int]) -> Cost:
-    """Max cumulative cost and independent-hole peak; never sums alternatives."""
+    """Max cumulative cost and independent-hole peak; never sums alternatives.
+
+    Callback cost must be monotone in path_max_bytes; path is a diagnostic
+    exemplar, not a tokenizable representation of every incoming path.
+    """
     memo = {}
     def visit(p):
         if id(p) in memo:return memo[id(p)]
@@ -81,6 +85,7 @@ def lower_context_plan(artifact, semantic_index_capacity):
     procedures = artifact.get('procedures', [])
     empty = Sequence(())
     memo, active = {}, set()
+    coordinates = {}
     def bound(node, key):
         value = node.get(key)
         if type(value) is not int or value < 0:raise ValueError('MISSING_CONTEXT_BOUND: '+key)
@@ -141,7 +146,10 @@ def lower_context_plan(artifact, semantic_index_capacity):
         hi=bound(p,'max_items')
         return hole(p,path,size,'COUNT','',len(str(hi))+1) if p.get('min_items',0)!=hi else empty
     def visit(p,path,size):
-        key=(id(p),path,size)
+        # A shared node uses its longest incoming path. Literal path is only a
+        # diagnostic exemplar; callbacks must use path_max_bytes for cost.
+        path,size=coordinates.get(id(p),(path,size))
+        key=id(p)
         if key in memo:return memo[key]
         op=p.get('op')
         if op=='call':
@@ -219,4 +227,52 @@ def lower_context_plan(artifact, semantic_index_capacity):
         else:raise ValueError('UNSUPPORTED_CONTEXT_PLAN_OPERATOR: '+str(op))
         memo[key]=result
         return result
-    return visit(artifact['plan'],'',0)
+    # Build a compact operator DAG, then propagate longest incoming path lengths.
+    # Enumerating (node, concrete path) would expand a binary reference DAG into
+    # exponentially many paths. Per-node longest paths remain sound for prompt
+    # costs monotone in path_max_bytes, though maxima can lose path correlation.
+    def edges(p):
+        op=p.get('op')
+        if simple_list(p) or simple_map(p):return []
+        if op=='call':
+            i=p['procedure']
+            if type(i) is not int or i<0 or i>=len(procedures):raise ValueError('INVALID_CONTEXT_PROCEDURE')
+            return [(procedures[i],'',0)]
+        if op in {'union','dispatch'}:return [(b['plan'],'',0) for b in p['branches']]
+        if op=='object_merge':return [(b['plan'],'',0) for b in p['parts']]
+        if op in {'object','counted_object'}:
+            out=[(s['plan'],'/'+pointer(s['name']),1+len(pointer(s['name']).encode())) for s in p['slots']]
+            if p.get('open'):out.append((p['additional_value'],'/*',1+2*bound(p,'completion_max_key_bytes')))
+            return out
+        if op=='dictionary':
+            out=[(d['value'],'/*',1+2*bound(p,'completion_max_key_bytes')) for d in p['domains']]
+            out.extend((p['domains'][e['domain']]['value'],'/'+pointer(e['key']),1+len(pointer(e['key']).encode()))
+                       for e in p.get('required_keys',[]))
+            return out
+        if op in {'array','tuple','distinct_array','partitioned_array','distinct_matching_array'}:
+            n=bound(p,'max_items');delta=1+len(str(max(0,n-1)))
+            if op=='array':children=[p['item']] if n else []
+            elif op=='tuple':
+                out=[(child,'/'+str(i),1+len(str(i))) for i,child in enumerate(p['prefix'][:n])]
+                if n>len(p['prefix']) and p['tail'] is not None:out.append((p['tail'],'/*',delta))
+                return out
+            elif op=='distinct_array':children=[p['item']]
+            elif op=='partitioned_array':children=[p['matching_item'],p['other_item']]
+            else:children=[p[k]['item'] for k in ('matching_domain','other_domain') if p[k] is not None]
+            return [(c,'/*',delta) for c in children if c is not None]
+        return []
+    ordered=[];seen=set();visiting=set();adjacency={}
+    def order(p):
+        ident=id(p)
+        if ident in visiting:raise ValueError('RECURSIVE_CONTEXT_PROCEDURE')
+        if ident in seen:return
+        visiting.add(ident);adjacency[ident]=edges(p)
+        for child,_,_ in adjacency[ident]:order(child)
+        visiting.remove(ident);seen.add(ident);ordered.append(p)
+    root=artifact['plan'];order(root);coordinates[id(root)]=('',0)
+    for p in reversed(ordered):
+        path,size=coordinates[id(p)]
+        for child,suffix,delta in adjacency[id(p)]:
+            proposed=(path+suffix,size+delta)
+            if id(child) not in coordinates or proposed[1]>coordinates[id(child)][1]:coordinates[id(child)]=proposed
+    return visit(root,'',0)

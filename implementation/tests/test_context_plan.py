@@ -97,6 +97,27 @@ class ContextPlanTests(unittest.TestCase):
             dict(option='absent',plan=scalar())])
         self.assertEqual(lower(p).children[0].options,('air','absent'))
 
+    def test_static_reference_dag_analysis_stays_compact(self):
+        procedures=[scalar()]
+        depth=30
+        for level in range(depth):
+            # Unequal names exercise distinct path sums, not just equal lengths.
+            call=dict(op='call',procedure=level,completion_max_bytes=100)
+            procedures.append(obj([slot('a',call),slot('longer_name',call)]))
+        ir=lower(dict(op='call',procedure=depth,completion_max_bytes=100),procedures)
+        result=fold_cost(ir,lambda h:h.answer_tokens+h.path_max_bytes)
+        self.assertEqual(result.max_holes,2**depth)
+        self.assertEqual(result.max_tokens,(11+12*depth)*2**depth)
+        seen=set()
+        def walk(p):
+            if id(p) in seen:return
+            seen.add(id(p))
+            if isinstance(p,(Sequence,Alternative)):
+                for c in p.children:walk(c)
+            elif isinstance(p,Repeat):walk(p.child)
+        walk(ir)
+        self.assertLessEqual(len(seen),depth+1)
+
     def test_singleton_finite_no_model_and_empty_repeat(self):
         self.assertEqual(fold_cost(lower(dict(op='finite',values=[None])),lambda h:1).max_holes,0)
         self.assertEqual(fold_cost(Repeat(0,Hole('VALUE','x',{},'',0,1)),lambda h:1).max_tokens,0)
