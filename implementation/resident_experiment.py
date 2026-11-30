@@ -189,7 +189,11 @@ def disk_check(system, artifact, path, baselines, vocabulary, tokenizer, vocab_s
 
 
 def evaluate(task, system, artifact, baselines, model, tokenizer, backend, session_type, seconds, seed,
-             checkpoint=None, interface="questions", prompt_style="upstream", decoding="sampled", schema_context="include", model_id=MODEL, model_revision=REVISION, weight_precision="bf16", template_bundle=None):
+             checkpoint=None, interface="questions", prompt_style="upstream", decoding="sampled", schema_context="include", model_id=MODEL, model_revision=REVISION, weight_precision="bf16", template_bundle=None, baseline_forced_tokens=False):
+    if type(baseline_forced_tokens) is not bool:
+        raise ValueError('baseline_forced_tokens must be a boolean')
+    if baseline_forced_tokens and system not in {'xgrammar_ordered', 'llguidance'}:
+        raise ValueError('FORCED_BASELINE_REQUIRES_ORDERED_XGRAMMAR_OR_LLGUIDANCE')
     from implementation.json_stream import validate_prompt_style
     validate_prompt_style(prompt_style, interface)
     if interface not in {"questions", "json_stream", "semantic_questions"}:
@@ -213,6 +217,7 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
     row = dict(id=task['id'], system=system, model=model_id, model_revision=model_revision, weight_precision=weight_precision, precision=precision, reasoning=False, mask_mode=2 if system=='ours' else None,
                schema=task['schema'], original_input=task['input'], retries=0, prompt_style=prompt_style,
                decoding=decoding, sampling=sampling, schema_context=schema_context,
+               baseline_forced_tokens=baseline_forced_tokens,
                artifact_cache='resident', generation_cap_seconds=seconds, generation_ran=True)
     if template_bundle is not None:
         if interface != 'semantic_questions' or system != 'ours':
@@ -252,7 +257,12 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
             row['prompt'] = prompt
             ids = tokenizer.apply_chat_template([dict(role='user', content=prompt)], tokenize=True,
                 add_generation_prompt=True, enable_thinking=False, date_string='09 Nov 2026')
-            call = session.generate(ids, None, phase='final', engine=engine)
+            if baseline_forced_tokens:
+                from implementation.forced_baseline_generation import generate_forced_baseline
+                call = generate_forced_baseline(session, ids, engine=engine, system=system,
+                    token_bytes=baselines.info.decoded_vocab)
+            else:
+                call = session.generate(ids, None, phase='final', engine=engine)
             complete = call['finish_reason'] == 'eos'
             row['output'] = tokenizer.decode(call['output_ids'][:-1] if complete else call['output_ids'],
                                              skip_special_tokens=False)
@@ -308,6 +318,16 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
                     row['mask_metrics'] = aggregate_mask_metrics(session.calls)
         if engine is not None:
             row['mask_metrics'] = engine.metrics
+        if baseline_forced_tokens:
+            row['sampled_tokens'] = sum(len(c.get('sampled_ids', [])) for c in session.calls)
+            row['inserted_tokens'] = sum(len(span['token_ids']) for c in session.calls
+                                         for span in c.get('forced_spans', []))
+            row['mask_mass_scope'] = 'sampled_positions_only'
+            if engine is not None:
+                row['mask_metrics']['scope'] = row['mask_mass_scope']
+                row['mask_metrics']['steps'] = len(engine.steps)
+            for name in ('forced_proposal_host_seconds', 'forced_prefill_wall_seconds'):
+                row['timing'][name] = sum(c.get(name, 0.) for c in session.calls)
         if 'output' not in row and session.calls:
             row['partial_output'] = tokenizer.decode(session.calls[-1]['output_ids'], skip_special_tokens=False)
         session.cache = session.logits = None

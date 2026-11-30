@@ -64,6 +64,7 @@ class ResidentTests(unittest.TestCase):
                 Tokenizer(), SimpleNamespace(seed_phase=lambda _:None), ConfigSession,
                 300, 0, decoding=decoding)
             self.assertEqual(row['status'], 'valid_completion')
+            self.assertFalse(row['baseline_forced_tokens'])
             self.assertEqual(row['sampling'], seen[0])
             self.assertEqual(row['decoding'], decoding)
             self.assertEqual(seen[0]['do_sample'], decoding == 'sampled')
@@ -188,8 +189,117 @@ class ResidentTests(unittest.TestCase):
         self.assertEqual(row['partial_output'], 'null')
         self.assertIsNone(row['timing']['validation_seconds'])
 
+    def test_forced_baseline_option_rejects_wrong_system_before_setup(self):
+        for system in ('ours', 'unconstrained', 'xgrammar_any_order'):
+            with self.assertRaisesRegex(ValueError, 'FORCED_BASELINE_REQUIRES'):
+                evaluate(self.task, system, None, None, None, Tokenizer(), None,
+                         Session, 300, 0, baseline_forced_tokens=True)
+        with self.assertRaisesRegex(ValueError, 'must be a boolean'):
+            evaluate(self.task, 'xgrammar_ordered', None, None, None, Tokenizer(), None,
+                     Session, 300, 0, baseline_forced_tokens=1)
+
+    def test_forced_baselines_execute_native_matchers_and_report_actual_work(self):
+        import json
+        import xgrammar as xgr
+        import llguidance
+        from implementation.resident_experiment import BaselineArtifacts
+        from implementation.tests.test_forced_baseline_generation import CPUSession, Tokenizer as ByteTokenizer
+        from implementation.forced_baseline_generation import generate_forced_baseline
+        class ChatTokenizer(ByteTokenizer):
+            def apply_chat_template(self,*args,**kwargs):return [42]
+        tokenizer=ChatTokenizer()
+        class NativeSession(CPUSession):
+            def __init__(self,model,tokenizer,name,**kwargs):super().__init__(tokenizer)
+            def measured_components(self):return dict(self.component_times)
+            def generate(self,*args,**kwargs):raise AssertionError('Legacy generation was called')
+        info=xgr.TokenizerInfo(tokenizer.tokens,stop_token_ids=[256])
+        baselines=BaselineArtifacts.__new__(BaselineArtifacts)
+        baselines.info=info;baselines.vocab_size=len(tokenizer.tokens);baselines.eos={256}
+        compiled=xgr.GrammarCompiler(info,max_threads=1).compile_json_schema(
+            self.task['schema'],any_order=False,strict_mode=False)
+        llinfo=llguidance.LLTokenizer(llguidance.TokenizerWrapper(tokenizer))
+        lltemplate=SimpleNamespace(info=llinfo,primary_eos=256,eos={256},
+            matcher=llguidance.LLMatcher(llinfo,llguidance.LLMatcher.grammar_from_json_schema(
+                json.dumps(self.task['schema']))))
+        # Use the actual llguidance engine methods on a reusable template.
+        from benchmarking.grammar_headroom.structured_generation_session import LLGuidanceEngine
+        llengine=LLGuidanceEngine.__new__(LLGuidanceEngine)
+        llengine.__dict__.update(lltemplate.__dict__)
+        for system,artifact in [('xgrammar_ordered',compiled),('llguidance',llengine)]:
+            with self.subTest(system=system), patch(
+                    'implementation.forced_baseline_generation.generate_forced_baseline',
+                    wraps=generate_forced_baseline) as route:
+                rows=[evaluate(self.task,system,artifact,baselines,None,tokenizer,
+                    SimpleNamespace(seed_phase=lambda _:None),NativeSession,300,0,
+                    decoding='greedy',baseline_forced_tokens=True) for _ in range(2)]
+                self.assertEqual(route.call_count,2)
+                for row in rows:
+                    self.assertEqual(row['status'],'valid_completion',row.get('error'))
+                    self.assertEqual(row['output'],'null')
+                    self.assertTrue(row['baseline_forced_tokens'])
+                    self.assertEqual(row['sampled_tokens'],1) # EOS only
+                    self.assertEqual(row['inserted_tokens'],4)
+                    self.assertEqual(row['generated_tokens'],5)
+                    self.assertEqual(row['mask_metrics']['steps'],1)
+                    self.assertEqual(len(row['mask_metrics']['per_step']),1)
+                    self.assertEqual(row['mask_metrics']['scope'],'sampled_positions_only')
+                    self.assertEqual(row['work']['prefill_input_tokens'],5)
+                    self.assertEqual(row['work']['decode_input_tokens'],0)
+                    timing=row['timing']
+                    self.assertGreaterEqual(timing['generation_seconds'],timing['forced_prefill_wall_seconds'])
+                    self.assertGreaterEqual(timing['generation_seconds'],timing['forced_proposal_host_seconds'])
+                    self.assertAlmostEqual(timing['resident_request_seconds'],
+                        timing['initialization_seconds']+timing['generation_seconds'])
+                    self.assertGreaterEqual(timing['validated_request_seconds'],timing['resident_request_seconds'])
+                    self.assertIsNotNone(timing['validation_seconds'])
+                class ContextLimitedSession(NativeSession):
+                    def __init__(self,*args,**kwargs):
+                        super().__init__(*args,**kwargs)
+                        self.context=5 # prompt + forced null, no room for EOS
+                failed=evaluate(self.task,system,artifact,baselines,None,tokenizer,
+                    SimpleNamespace(seed_phase=lambda _:None),ContextLimitedSession,300,0,
+                    decoding='greedy',baseline_forced_tokens=True)
+                self.assertEqual(failed['partial_output'],'null')
+                self.assertEqual(failed['sampled_tokens'],0)
+                self.assertEqual(failed['inserted_tokens'],4)
+                self.assertEqual(failed['mask_metrics']['steps'],0)
+                self.assertIsNone(failed['timing']['validation_seconds'])
+                self.assertNotEqual(failed['status'],'valid_completion')
+        self.assertFalse(llengine.matcher.is_accepting()) # template not consumed
+
 
 class RealVocabularySmoke(unittest.TestCase):
+    def test_forced_baselines_with_real_qwen_tokenizer(self):
+        from transformers import AutoTokenizer
+        from implementation.resident_experiment import BaselineArtifacts, MODEL, REVISION
+        from implementation.tests.test_forced_baseline_generation import CPUSession
+        tokenizer=AutoTokenizer.from_pretrained(MODEL,revision=REVISION,local_files_only=True)
+        vocab_size=151936
+        baselines=BaselineArtifacts(tokenizer,vocab_size,{151643,151645})
+        class NativeSession(CPUSession):
+            def __init__(self,model,tokenizer,name,**kwargs):
+                super().__init__(tokenizer)
+                self.eos={151643,151645}
+            def forward(self,ids,kind='decode'):
+                self.check(len(self.ids)+len(ids));self.ids.extend(ids)
+                self.counters[kind+'_input_tokens']+=len(ids)
+                self.counters['model_forward_calls']+=1
+                self.logits=torch.zeros(vocab_size)
+                self.logits[tokenizer.eos_token_id]=20
+            def measured_components(self):return dict(self.component_times)
+        task=ResidentTests.task
+        for system in ('xgrammar_ordered','llguidance'):
+            with self.subTest(system=system):
+                artifact=baselines.prepare(system,task['schema'])
+                row=evaluate(task,system,artifact,baselines,None,tokenizer,
+                    SimpleNamespace(seed_phase=lambda _:None),NativeSession,300,0,
+                    decoding='greedy',baseline_forced_tokens=True)
+                self.assertEqual(row['status'],'valid_completion',row.get('error'))
+                self.assertEqual(row['output'],'null')
+                self.assertGreater(row['inserted_tokens'],0)
+                self.assertEqual(row['sampled_tokens'],1)
+                self.assertEqual(row['mask_metrics']['steps'],1)
+
     def test_five_configurations_with_real_masks_and_scripted_cpu_answers(self):
         import tempfile
         from pathlib import Path
