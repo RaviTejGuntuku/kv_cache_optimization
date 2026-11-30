@@ -1,8 +1,8 @@
 # Original-60 hidden-schema seed: incremental source review
 
-Scope: first **31 completed** records synced under `experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8`. The run is ongoing. This is not a complete 60-task score or a comparison against historical 36/60.
+Scope: first **52 completed** records synced under `experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8`. The run is ongoing. This is not a complete 60-task score or a comparison against historical 36/60.
 
-Thirty records contain schema-valid documents; T20 is an expected compiler policy rejection with no document. Source review: **20 pass, 9 fail, 1 unresolved, 1 unavailable (policy rejection)**. The overlay preserves automatic scores, exact input/schema/output hashes, raw-file hashes and literal source quotes. No scorer or raw-file changes.
+Fifty records contain schema-valid documents; T20 and M287 are expected compiler policy rejections with no documents. Source review: **36 pass, 13 fail, 1 unresolved, 2 unavailable (policy rejections)**. The overlay preserves automatic scores, exact input/schema/output hashes, raw-file hashes and literal source quotes. No scorer or raw-file changes.
 
 | Task | Source review | Finding |
 |---|---|---|
@@ -35,3 +35,16 @@ Additional failures:
 - B831 omits the explicit 75-percent utilization target.
 
 T20 is kept separate from semantic failures: the compiler rejects uniqueness over array-containing records under the declared policy, and no model document exists. Later records remain pending review.
+
+## Extension through result 00052
+
+Four source-valid outputs require interpreting the automatic mismatch rather than accepting its literal comparison:
+
+- **M262:** the three complete mitigation actions use gerunds directly from the source. Pass.
+- **M272:** “flyback chronograph function” and “subsidiary small-seconds register at 9 o'clock” are source quotes; the schema permits free strings, not a vocabulary restricted to shorter reference labels. Pass.
+- **M274:** source explicitly says no floating coating was used; `floating_coating: false` is a supported fact even though reference omits it. Pass.
+- **T11:** source supplies identifier `042581` and asks that it appear in boundary_ref “as appropriate”. The string has only minLength4; `CPE-` is not required. The returned `042581` is valid source extraction. Pass.
+
+M219 repeats the malformed notes content previously diagnosed and is a failure, not an unscored positive. M296 omits sugar concentration and presentation score; M304 omits maintenance work notes. T03 appends thirteen invented user records after the three true records. All four are genuine semantic failures. M287 is the second policy rejection, separate from factual failures. Remaining new source-confirmed passes are M267, M276, M284, M286, M269, M283, M324, T10, T14, T15, T17 and T19.
+
+The current 36 confirmed passes are an **incomplete-suite count**, not a paired improvement claim over the historical 36/60. Historical sampling versus this greedy run is a confound; matched source reviews and all 60 records are needed before comparison. M076 remains unresolved without changing the prior interpretation.
