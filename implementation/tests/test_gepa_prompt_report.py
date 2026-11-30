@@ -81,3 +81,34 @@ class GepaReportTests(unittest.TestCase):
             self.assertEqual(result['evaluation']['observed'],1)
             self.assertEqual(result['evaluation']['unexpected_task_ids'],[])
             self.assertEqual(result['evaluation']['pending'],2)
+
+    def test_compact_screen_subset_never_uses_full_denominator(self):
+        from experiments.analysis.gepa_prompt_report import compact_comparisons, comparison_tables
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);d=root/'original60-hidden-seed-qwen8';d.mkdir()
+            manifest=dict(stage='evaluate',model='qwen',schema_context='omit',split=dict(screen=['a','b'],confirmation=['a','b','c']),template=dict(initial_instruction='seed',instructions={'value':'question'}))
+            (d/'manifest.json').write_text(json.dumps(manifest))
+            self.document(d,'00001','a');self.document(d,'00002','c')
+            report=summarize(d);groups=compact_comparisons([report])
+            self.assertEqual(groups['typed_seed_screen'][0]['counts']['scheduled'],2)
+            self.assertEqual(groups['typed_seed_screen'][0]['counts']['observed'],1)
+            self.assertEqual(groups['full_suite'][0]['counts']['scheduled'],3)
+            self.assertEqual(groups['full_suite'][0]['counts']['observed'],2)
+            self.assertIn('1 / 2',comparison_tables([report]))
+            manifest['template']=dict(initial_instruction='',instructions={})
+            (d/'manifest.json').write_text(json.dumps(manifest))
+            groups=compact_comparisons([summarize(d)])
+            self.assertEqual(groups['typed_seed_screen'],[])
+            self.assertEqual(len(groups['empty_bundle_screen']),1)
+
+    def test_compact_comparison_surfaces_configuration_difference(self):
+        from experiments.analysis.gepa_prompt_report import comparison_tables
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);reports=[]
+            for index,visibility in enumerate(['omit','include']):
+                d=root/f'screen-qwen-{visibility}-typed-seed';d.mkdir()
+                (d/'manifest.json').write_text(json.dumps(dict(stage='evaluate',model='qwen',schema_context=visibility,source_revision=str(index),split=dict(screen=['a']),template=dict(initial_instruction='seed',instructions={'value':'question'}))))
+                self.document(d,'00001','a');reports.append(summarize(d))
+            html=comparison_tables(reports)
+            self.assertIn('Task sets: matched',html)
+            self.assertIn('Configuration differences: source_revision',html)

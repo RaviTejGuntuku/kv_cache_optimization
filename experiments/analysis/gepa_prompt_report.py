@@ -62,6 +62,7 @@ def summarize(directory):
                    and review.get('manifest_sha256') is not None]
         decision = matches[0] if len(matches) == 1 else None
         documents.append(dict(task=row.get('id'), document=path.parent.name,
+                              configuration={k:row.get(k) for k in ('sampling','decoding','reasoning','mask_mode','generation_interface')},
                               source_review=decision, reviewed_semantic=decision.get('decision') if decision else None,
                               status=row.get('status'), schema_valid=row.get('schema_valid'),
                               automatic_semantic=score.get('passed') if isinstance(score, dict) else None))
@@ -98,6 +99,62 @@ def summarize(directory):
                 selection_label=selection_label, completed=(directory/'completed.json').exists())
 
 
+def compact_comparisons(reports):
+    """Use the same explicit screen IDs, including their subset of full-suite runs."""
+    groups = {'typed_seed_screen': [], 'empty_bundle_screen': [], 'full_suite': []}
+    for report in reports:
+        if report['stage'] != 'evaluate':
+            continue
+        m=report['manifest'];template=m.get('template', {})
+        typed = bool(template.get('instructions')) and ('typed-seed' in report['name'] or report['name']=='original60-hidden-seed-qwen8')
+        empty = template.get('initial_instruction') == '' and template.get('instructions') == {}
+        if not typed and not empty:
+            continue
+        selected,_=evaluation_selection(report['name'],m)
+        screen_ids=m.get('split',{}).get('screen',[])
+        selection=set(selected or [])
+        targets=[]
+        if screen_ids and set(screen_ids)<=selection:
+            targets.append(('typed_seed_screen' if typed else 'empty_bundle_screen',screen_ids))
+        if report['name'].startswith('original60-') and selected:
+            targets.append(('full_suite',selected))
+        for group,ids in targets:
+            grouped=Counter(d['task'] for d in report['documents'])
+            docs=[d for d in report['documents'] if d['task'] in ids and grouped[d['task']]==1]
+            counts=dict(observed=len(docs),scheduled=len(ids),schema_pass=sum(d['schema_valid'] is True for d in docs))
+            for label,key,values in [('automatic','automatic_semantic',(True,False,None)),('reviewed','reviewed_semantic',('pass','fail',None))]:
+                for suffix,value in zip(('pass','fail','unknown'),values):
+                    counts[label+'_'+suffix]=sum(d[key]==value for d in docs)
+            configs={json.dumps(d.get('configuration',{}),sort_keys=True) for d in docs}
+            identity={key:m.get(key,'not recorded') for key in ('model','revision','source_revision','weight_precision','seed','mask_mode','reasoning','generation_seconds','task_manifest_sha256')}
+            identity['recorded_decode_configurations']=[json.loads(c) for c in sorted(configs)]
+            identity['template_sha256']=hashlib.sha256(json.dumps(template,sort_keys=True).encode()).hexdigest()
+            groups[group].append(dict(cohort=report['name'],model=m.get('model'),visibility=m.get('schema_context'),
+                bundle='typed seed' if typed else 'empty bundle',task_ids=ids,counts=counts,identity=identity))
+    return groups
+
+
+def comparison_tables(reports):
+    groups=compact_comparisons(reports);html=''
+    titles={'typed_seed_screen':'Typed seed · paired fixed-screen tasks by model and visibility',
+            'empty_bundle_screen':'Empty-bundle controls · kept separate',
+            'full_suite':'Original full suite · typed seed versus empty bundle'}
+    for group,rows in groups.items():
+        if not rows:continue
+        html+='<section><h2>'+titles[group]+'</h2><p>Each row uses its stated scheduled task set. Pending documents are not failures; automatic and source-reviewed results remain separate. No timing advantage is claimed.</p><div class="scroll"><table><tr><th>Model / cohort</th><th>Schema visibility</th><th>Bundle</th><th>Observed / scheduled</th><th>Schema passes</th><th>Automatic pass / fail / unknown</th><th>Reviewed pass / fail / unknown</th></tr>'
+        for row in rows:
+            c=row['counts'];values=[str(row['model'])+' / '+row['cohort'],row['visibility'],row['bundle'],f"{c['observed']} / {c['scheduled']}",c['schema_pass'],f"{c['automatic_pass']} / {c['automatic_fail']} / {c['automatic_unknown']}",f"{c['reviewed_pass']} / {c['reviewed_fail']} / {c['reviewed_unknown']}"]
+            html+='<tr>'+''.join('<td>'+text(v)+'</td>' for v in values)+'</tr>'
+        html+='</table></div>'
+        differing=[]
+        for key in rows[0]['identity']:
+            if len({json.dumps(r['identity'][key],sort_keys=True) for r in rows})>1:differing.append(key)
+        same_tasks=len({json.dumps(sorted(r['task_ids'])) for r in rows})==1
+        html+='<p>Task sets: '+('matched' if same_tasks else 'DIFFERENT — not a paired-task comparison')+'. Configuration differences: '+escape(', '.join(differing) or 'none among recorded fields')+'. Model/revision differences are expected across model rows; source, precision, seed and decoding differences limit attribution.</p>'
+        html+=details('Recorded comparison identities (missing decoding fields are not assumed equal)',[{k:r[k] for k in ('cohort','identity','task_ids')} for r in rows])+'</section>'
+    return html
+
+
 def text(value):
     return escape(value if isinstance(value,str) else json.dumps(value,indent=2,ensure_ascii=False))
 
@@ -125,6 +182,7 @@ def build(root):
         return '<a href="'+raw_link(path)+'">'+escape(label)+'</a>' if path.exists() else escape(label+' · not synced')
     body='<section class="notice"><h2>Three different quantities</h2><p><b>GEPA metric calls</b> are development evaluations and can repeat tasks and candidates. They are not independent benchmark successes. <b>Validation score</b> is the optimizer’s automatic development score over the stated validation set (currently four tasks). <b>Evaluation cohorts</b> use explicitly selected tasks: the fixed 12-task screen or the original 60-task suite; it is not the validation score or a source-reviewed semantic result.</p><p>Source review is shown separately only when a saved decision matches the exact result and task manifest hashes. No new semantic adjudication is performed here. The earlier best 12-task result is a separate experiment and is not pooled into this page.</p></section>'
     body+='<p class="muted">Generated from locally synced evidence at '+datetime.now(timezone.utc).isoformat()+'. Refresh after the report is regenerated.</p>'
+    body+=comparison_tables(reports)
     for report in reports:
         directory=root/report['name'];m=report['manifest'];body+='<section><h2>'+escape(report['name'])+'</h2><p>'+escape(str(m.get('model')))+' · '+escape(str(m.get('weight_precision')))+' · schema context '+escape(str(m.get('schema_context')))+' · '+('completed marker present' if report['completed'] else 'partial / no completion marker')+'</p>'
         body+='<p>'+link(directory/'manifest.json','Manifest')+' · '+link(directory/'startup.json','Startup')+' · '+link(directory/'optimizer/frozen_candidate.json','Frozen candidate')+' · '+link(directory/'optimizer/events.jsonl','Optimizer events')+'</p>'
