@@ -86,7 +86,7 @@ def main():
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--tasks',type=Path,default=TASKS)
     parser.add_argument('--ids',nargs='+',default=None,help='Optional explicitly labeled diagnostic subset; default is all original60')
-    parser.add_argument('--interface',choices=['json_stream','questions'],default='json_stream')
+    parser.add_argument('--interface',choices=['json_stream','questions','semantic_questions'],default='json_stream')
     parser.add_argument('--prompt-style',choices=['upstream','extraction_complete'],default='upstream')
     parser.add_argument('--generation-seconds',type=float,default=300)
     parser.add_argument('--seed',type=int,default=0)

@@ -175,7 +175,7 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
              checkpoint=None, interface="questions", prompt_style="upstream"):
     from implementation.json_stream import validate_prompt_style
     validate_prompt_style(prompt_style, interface)
-    if interface not in {"questions", "json_stream"}:
+    if interface not in {"questions", "json_stream", "semantic_questions"}:
         raise ValueError("UNKNOWN_GENERATION_INTERFACE: "+interface)
     backend.seed_phase(seed)
     session = session_type(model, tokenizer, MODEL, generation_seconds=seconds, instrument=True)
@@ -204,13 +204,14 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
     started = time.monotonic()
     try:
         if system == 'ours':
-            generate = artifact.generate_stream if interface == 'json_stream' else artifact.generate
+            generate = (artifact.generate_stream if interface == 'json_stream' else
+                        artifact.generate_semantic if interface == 'semantic_questions' else artifact.generate)
             row['generation_interface'] = interface
             options = {'prompt_style': prompt_style} if interface == 'json_stream' else {}
             result = generate(session, instruction(task), task_id=task['id'], observer=observe, **options)
             row.update(generation=result, output=result.get('output', ''),
                        schema_valid=result['schema_valid'], status=classify_ours(result))
-            if interface == 'json_stream':
+            if interface in {'json_stream', 'semantic_questions'}:
                 row['sampled_tokens'] = result.get('sampled_tokens', 0)
                 row['inserted_tokens'] = result.get('inserted_tokens', 0)
                 row['mask_metrics'] = result.get('mask_metrics')
@@ -274,6 +275,9 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
                     row['status'] = 'preparation_failure'
             else:
                 row['native_cache_stats'] = artifact._holes.client.command(op='cache_stats', id='stats')
+                if interface == 'semantic_questions':
+                    from implementation.sequential_holes import aggregate_mask_metrics
+                    row['mask_metrics'] = aggregate_mask_metrics(session.calls)
         if engine is not None:
             row['mask_metrics'] = engine.metrics
         if 'output' not in row and session.calls:

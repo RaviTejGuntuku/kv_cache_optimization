@@ -36,6 +36,31 @@ def syntax_shape(decision):
     return shape
 
 
+def semantic_index_spec(capacity):
+    """Decimal indices [0,capacity), O(log capacity) DFA, no leading zeroes."""
+    bound = str(capacity - 1)
+    states, indices = [(0, 0)], {(0, 0): 0}
+    transitions, accepting = [], []
+    for length, comparison in states:
+        row = [-1] * 256
+        zero = length == -1
+        accepting.append(zero or (length > 0 and (length < len(bound) or comparison <= 0)))
+        if not zero and length < len(bound):
+            for digit in range(10):
+                if length == 0 and digit == 0:
+                    target = (-1, 0)
+                else:
+                    relation = comparison or ((digit > int(bound[length])) - (digit < int(bound[length])))
+                    target = (length + 1, relation)
+                if target not in indices:
+                    indices[target] = len(states)
+                    states.append(target)
+                row[48 + digit] = indices[target]
+        transitions.append(row)
+    return dict(kind='dfa', byte_dfa=dict(transitions=transitions, accepting=accepting),
+                max_value_bytes=len(bound), prepare_exclusions=True)
+
+
 class PreparedMasks:
     def __init__(self, compiled, holes, policy, mode, measure):
         started = time.perf_counter()
@@ -53,6 +78,20 @@ class PreparedMasks:
             raise CompletionUncertified('Strict linking requires all 256 single-byte fallback tokens')
         inventory = linked['domains']
         specs = list(inventory['native_specs'])
+        # Semantic questions preserve option IDs across repeated item menus.
+        # A field can visit distinct plan sites with disjoint menus. The number
+        # of sites times the largest menu bounds their union without enumerating
+        # execution paths. This is a derived capacity, never a rejection cutoff.
+        def plan_sites(node):
+            if isinstance(node, dict):
+                return int('op' in node) + sum(plan_sites(v) for k, v in node.items()
+                    if k not in ('transitions', 'token_transitions', 'values', 'wires'))
+            if isinstance(node, list):
+                return sum(plan_sites(v) for v in node)
+            return 0
+        semantic_capacity = inventory['choice_max'] * max(1, plan_sites(self.artifact))
+        if semantic_capacity:
+            specs.append(semantic_index_spec(semantic_capacity))
         # Every dynamically filtered menu still uses a contiguous index codec.
         for n in range(1, inventory['choice_max'] + 1):
             specs.append(dict(kind='finite', values=[str(i) for i in range(n)]))
@@ -137,6 +176,7 @@ class PreparedMasks:
             raise CompletionUncertified(str(seal))
         self.sealed = True
         self.manifest = dict(linked['certificate'], tokenizer_profile=profile, native_domains=len(self.registry),
+                             semantic_index_capacity=semantic_capacity,
                              syntax_domains=len(self.syntax), mask_mode=mode, measure_mass=measure,
                              preparation='sealed-before-first-model-token',
                              domains_sha256=hashlib.sha256(json.dumps(self.specs, sort_keys=True).encode()).hexdigest())

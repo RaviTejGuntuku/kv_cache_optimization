@@ -176,6 +176,26 @@ class PreparedSchema:
         finally:
             self._lock.release()
 
+    def generate_semantic(self, session, task, source='', *, task_id='prepared', observer=None):
+        """Experimental semantic questions; one answer per local decision, no retry."""
+        from implementation.semantic_question_generation import generate_semantic_questions
+        self._acquire()
+        try:
+            if session.tokenizer is not self._holes.tokenizer:
+                raise ValueError('PREPARED_TOKENIZER_MISMATCH')
+            if self.mask_mode != 2:
+                raise ValueError('SEMANTIC_QUESTIONS_CURRENTLY_REQUIRE_LOCAL_FULL_MASK')
+            prepared = deepcopy(self._prepared)
+            prepared['case'].update(task=task, source=source, id=task_id)
+            result = generate_semantic_questions(session, prepared, self._holes, self._masks,
+                self._runtime_artifact, measure_mass=self.measure_mass, observer=observer)
+            result['artifact_reuse'] = dict(schema_plan_reused=True, scalar_tables_reused=True,
+                local_constructor_token_tables_reused=False, loaded_from=self.timings['mode'],
+                schema_sha256=digest(prepared['case']['schema']))
+            return result
+        finally:
+            self._lock.release()
+
     @bulk_artifact_io
     def save(self, destination):
         self._acquire()

@@ -1,0 +1,220 @@
+"""One-shot semantic questions over the native deterministic document executor.
+
+Atomic optional values and scalar lists use a LOCAL constructor frontier. Other
+holes keep the existing prepared scalar masks. Neither path regenerates a document
+or retries an answer. This is an explicitly versioned experimental interface.
+"""
+from copy import deepcopy
+import hashlib
+import time
+
+from implementation.mask_modes import MaskEngine
+from implementation.runtime_session import RuntimeSession
+from implementation.run_semantic_tasks import exact_json, parse_json
+from implementation.schema_validation import validator_for
+from implementation.sequential_holes import append_prompt_ids, common_prefix_length, aggregate_mask_metrics
+from implementation.semantic_question_prompt import build_context, render_question, acknowledge_choice, Kind
+from implementation.semantic_question_lowering import OptionRegistry, lower_decision
+from implementation.aot_masks import semantic_index_spec
+
+PROTOCOL = 'semantic-questions-v1'
+
+
+class LocalAnswerEngine:
+    """Native mask protocol for one answer; EOS commits and returns the next event."""
+    kind = 'native_local_constructor'
+
+    def __init__(self, runtime, vocabulary, eos_ids, *, temperature, measure):
+        self.runtime, self.vocabulary, self.eos = runtime, vocabulary, set(eos_ids)
+        self.temperature, self.measure = temperature, measure
+        self.steps, self.wire = [], bytearray()
+        self.next_event = None
+        self.closed = False
+
+    def mask(self, logits):
+        import torch
+        self.runtime.send({'op': 'mask'})
+        response = self.runtime.receive()
+        if response.get('status') != 'stream_mask':
+            raise RuntimeError('LOCAL_MASK_FAILED: ' + exact_json(response))
+        allowed = torch.tensor(response['allowed'], dtype=torch.bool, device=logits.device)
+        for token in self.eos:
+            allowed[token] = response['can_finish']
+        if allowed.numel() != logits.numel() or not bool(allowed.any()):
+            raise RuntimeError('LOCAL_MASK_INVALID_VOCABULARY_OR_EMPTY')
+        row = dict(argmax_token=int(logits.argmax()),
+                   argmax_blocked=not bool(allowed[logits.argmax()]),
+                   allowed_tokens=int(allowed.sum()), prefix_bytes=len(self.wire),
+                   mask_sha256=hashlib.sha256(bytes(allowed.cpu().tolist())).hexdigest())
+        if self.measure:
+            probabilities = torch.softmax(logits.float() / (self.temperature or 1.), dim=-1)
+            if not bool(torch.isfinite(probabilities).all()):
+                raise RuntimeError('NONFINITE_PREMASK_DISTRIBUTION')
+            row['removed_mass'] = float(probabilities[~allowed].sum())
+        self.steps.append(row)
+        logits.masked_fill_(~allowed, -float('inf'))
+
+    def accept(self, token):
+        self.steps[-1]['token'] = token
+        if token in self.eos:
+            self.runtime.send({'op': 'finish'})
+            self.next_event = self.runtime.receive()
+        else:
+            piece = self.vocabulary[token]
+            self.runtime.send({'op': 'accept', 'bytes': list(piece)})
+            response = self.runtime.receive()
+            if response.get('status') != 'need_local_input':
+                raise RuntimeError('LOCAL_ACCEPT_FAILED: ' + exact_json(response))
+            self.wire.extend(piece)
+            if bytes(response['prefix_bytes']) != self.wire:
+                raise RuntimeError('LOCAL_ANSWER_PREFIX_MISMATCH')
+
+    @property
+    def metrics(self):
+        masses = [s['removed_mass'] for s in self.steps if 'removed_mass' in s]
+        return dict(mask_mode=2, mask_kind=self.kind, enabled=self.measure,
+                    distribution='temperature_before_mask_and_top_k_top_p' if self.temperature else 'raw_logit_softmax_for_greedy',
+                    steps=len(self.steps), removed_mass_sum=sum(masses),
+                    removed_mass_mean=sum(masses)/len(masses) if masses else 0.,
+                    removed_mass_max=max(masses, default=0.),
+                    argmax_blocked_steps=sum(s['argmax_blocked'] for s in self.steps),
+                    per_step=deepcopy(self.steps))
+
+    def close(self):
+        self.closed = True
+
+
+def generate_semantic_questions(session, prepared, holes, linked, artifact_path, *,
+                                measure_mass=True, observer=None):
+    """Reasoning off, fresh document context, exact answer tokens retained in KV."""
+    if session.ids or session.calls or getattr(session, 'cache', None) is not None:
+        raise ValueError('FRESH_MODEL_SESSION_REQUIRED')
+    case = prepared['case']
+    messages = build_context(case['task'], case.get('source', ''), case['schema'])
+    trace, registry = [], OptionRegistry()
+    previous_ids = None
+    acknowledgement = None
+    pending = None
+    registered = False
+    generated_tokens = 0
+    mask_prepare_seconds = 0.
+    observe = observer or (lambda _: None)
+    vocabulary = [bytes(v) for v in holes.vocabulary_bytes]
+    for token in set(getattr(session.tokenizer, 'all_special_ids', [])) | set(session.eos):
+        if 0 <= token < len(vocabulary):
+            vocabulary[token] = b''
+    temperature = session.config.get('temperature', 1.) if session.config.get('do_sample', True) else 0.
+    result = None
+    with RuntimeSession(artifact_path, semantic=True,
+                        on_ready=lambda: observe('generator_ready')) as runtime:
+        while True:
+            decision = pending if pending is not None else runtime.receive()
+            pending = None
+            if decision['status'] != 'need_input':
+                result = decision
+                break
+            lowered = lower_decision(case, decision, registry)
+            question = render_question(lowered.question)['content']
+            if acknowledgement is not None:
+                question = 'Previous accepted choice:\n' + acknowledgement + '\n\n' + question
+            if previous_ids is None:
+                messages[-1]['content'] += '\n\n' + question
+            else:
+                messages.append(dict(role='user', content=question))
+            ids = append_prompt_ids(session.tokenizer, messages, previous_ids, reasoning=False)
+            entry = dict(protocol=PROTOCOL, decision=deepcopy(decision), question=question,
+                         lowering=lowered.metadata, model_call_started=False,
+                         input_tokens=len(ids), cached_prefix_tokens=common_prefix_length(ids, session.ids))
+            trace.append(entry)
+            if len(ids) >= session.context:
+                result = dict(status='error', code='CONTEXT_LIMIT_EXCEEDED')
+                break
+            setup_start = time.perf_counter()
+            local = bool(decision.get('local_frontier'))
+            if local:
+                if not registered:
+                    runtime.send(dict(op='register_vocabulary', vocabulary=[list(v) for v in vocabulary],
+                                      eos_ids=sorted(session.eos)))
+                    response = runtime.receive()
+                    if response.get('status') != 'stream_vocabulary':
+                        raise RuntimeError('LOCAL_VOCABULARY_REGISTRATION_FAILED: ' + exact_json(response))
+                    if response.get('single_byte_coverage') != 256:
+                        raise RuntimeError('LOCAL_COMPLETION_REQUIRES_BYTE_COMPLETE_VOCABULARY')
+                    registered = True
+                budget = decision['max_value_bytes'] + 1
+                engine = LocalAnswerEngine(runtime, vocabulary, session.eos,
+                                           temperature=temperature, measure=measure_mass)
+            elif lowered.stable_to_runtime:
+                # Finite answer IDs are representation-only; map once after the
+                # answer. Never renumber a previously exposed semantic option.
+                values = [str(i) for i in lowered.stable_to_runtime]
+                upper = linked.manifest['semantic_index_capacity']
+                budget = len(str(upper - 1)) + 1
+                if max(lowered.stable_to_runtime) >= upper:
+                    raise RuntimeError('SEMANTIC_INDEX_INVENTORY_MISMATCH')
+                full = [str(i) for i in range(upper)]
+                active = linked.make_native(semantic_index_spec(upper), budget,
+                    dict(excluded_wires=[v for v in full if v not in values]))
+                engine = MaskEngine(active, 'stable_semantic_indices', mode=2,
+                                    temperature=temperature, measure=measure_mass)
+            else:
+                budget = linked.token_allowance(decision)
+                engine = linked.make_engine(decision, 2, temperature=temperature, measure=measure_mass)
+            setup_seconds = time.perf_counter() - setup_start
+            mask_prepare_seconds += setup_seconds
+            entry.update(hole_token_allowance=budget, mask_prepare_seconds=setup_seconds)
+            before = len(session.calls)
+            try:
+                entry['model_call_started'] = True
+                call = session.generate(ids, budget, phase='final', engine=engine)
+            finally:
+                entry['mask_metrics'] = deepcopy(engine.metrics)
+                if len(session.calls) > before:
+                    last = session.calls[-1]
+                    last.update(protocol=PROTOCOL, conversation_messages=deepcopy(messages),
+                                hole=dict(target=decision['path'], kind=decision['kind'], index=len(trace)-1),
+                                mask_metrics=entry['mask_metrics'], lowering=lowered.metadata)
+                    entry['call'] = last
+                engine.close()
+            generated_tokens += len(call['output_ids'])
+            if call['finish_reason'] != 'eos':
+                result = dict(status='error', code='CONTEXT_LIMIT_EXCEEDED' if call['finish_reason'] == 'context_limit'
+                              else 'MODEL_OUTPUT_INCOMPLETE', message=call['finish_reason'])
+                break
+            answer_ids = call['output_ids'][:-1]
+            wire = session.tokenizer.decode(answer_ids, skip_special_tokens=False)
+            entry['wire'] = wire
+            try:
+                answer = parse_json(wire)
+            except (ValueError, TypeError) as error:
+                result = dict(status='error', code='MODEL_OUTPUT_INVALID', message=str(error))
+                break
+            messages.append(dict(role='assistant', content=wire))
+            previous_ids = list(ids) + list(answer_ids)
+            acknowledgement = None
+            if local:
+                if engine.next_event is None:
+                    raise RuntimeError('LOCAL_ANSWER_NOT_COMMITTED')
+                pending = engine.next_event
+            else:
+                if lowered.stable_to_runtime:
+                    if type(answer) is not int or answer not in lowered.stable_to_runtime:
+                        result = dict(status='error', code='MODEL_OUTPUT_INVALID', message='Not a supplied option index')
+                        break
+                    acknowledgement = acknowledge_choice(lowered.question, answer)['content']
+                    answer = lowered.stable_to_runtime[answer]
+                elif decision.get('response_codec') in ('json_number_text', 'json_object_text', 'json_value_text'):
+                    answer = wire
+                runtime.send(answer)
+    observe('generation_done')
+    observe('validation_start')
+    valid = validator_for(case['schema']).is_valid(result['value']) if result['status'] == 'success' else None
+    if valid is False:
+        raise AssertionError('SCHEMA_VIOLATING_SEMANTIC_SUCCESS')
+    observe('validation_done')
+    return dict(result=result, trace=trace, messages=messages, protocol=PROTOCOL, schema_valid=valid,
+                output=result.get('json_text', exact_json(result['value']) if result['status']=='success' else ''),
+                mask_metrics=aggregate_mask_metrics(trace), generated_tokens=generated_tokens,
+                sampled_tokens=generated_tokens, inserted_tokens=0,
+                semantic_mask_setup_seconds=mask_prepare_seconds, reasoning_enabled=False, retries=0,
+                completion_guarantee='local-constructor-byte-bounds; operational failure remains possible')
