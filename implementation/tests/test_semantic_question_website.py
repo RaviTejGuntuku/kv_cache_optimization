@@ -17,6 +17,7 @@ class SemanticQuestionWebsiteTests(unittest.TestCase):
             'boundary_v2':'20261129_original60_boundary_v2',
             'prompt_v3':'20261129_original60_prompt_v3',
             'semantic_questions':'20261129_original60_semantic_questions',
+            'semantic_questions_pilot':'20261129_original60_semantic_questions_pilot',
         })
 
     def test_routes_select_only_requested_cohort_and_contain_paths(self):
@@ -39,7 +40,9 @@ class SemanticQuestionWebsiteTests(unittest.TestCase):
         page=PAGE.read_text()
         self.assertIn('value="semantic_questions"',page)
         self.assertIn('semantic-questions-v1',page)
-        self.assertIn('source snapshot 4eb8ee2b8',page)
+        self.assertNotIn('source snapshot 4eb8ee2b8',page)
+        self.assertIn('value="semantic_questions_pilot"',page)
+        self.assertIn('Instrumentation-failed pilot · stopped early · not primary',page)
         self.assertIn('reasoning off · no retries',page)
         self.assertIn('these are not final accuracy results',page)
         self.assertIn("data.current.observed} / ${data.current.scheduled}",page)
