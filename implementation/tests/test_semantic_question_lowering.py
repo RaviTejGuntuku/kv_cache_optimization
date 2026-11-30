@@ -118,7 +118,7 @@ class LoweringTests(unittest.TestCase):
         schema={'properties':{'x':leaf},'$defs':{'value':{'type':'string','minLength':2,'description':'Target description'}}}
         result=lower_decision(self.case(schema),self.decision('OPTIONAL_VALUE','/x',schema_constraints={'type':'string'}),OptionRegistry())
         self.assertEqual(result.question.field.description,'Use this field description')
-        self.assertEqual(result.question.field.restrictions['source_schema'],{k:v for k,v in leaf.items() if k!='description'})
+        self.assertEqual(result.question.field.restrictions['source_schema'],leaf)
         self.assertNotIn('source_reference_targets',result.question.field.restrictions)
 
     def test_selected_branch_ancestor_refs_keep_resolution_root(self):
@@ -187,6 +187,31 @@ class LoweringTests(unittest.TestCase):
                     self.assertEqual(result.mask_decision,decision)
                     seen.add(field)
             self.assertEqual(seen,{'annotations','labels'})
+
+    def test_only_recovered_description_uses_leading_sentence(self):
+        description='Map of field values. Additional details remain available.'
+        schema={'properties':{'group':{'$ref':'#/$defs/group'},'direct':{'type':'string','description':description}},
+                '$defs':{'group':{'properties':{'x':{'type':'string','description':description}}}}}
+        d=self.decision('VALUE','/group/x',schema_constraints={'type':'string'})
+        result=lower_decision(self.case(schema),d,OptionRegistry())
+        self.assertEqual(result.question.field.description,'Map of field values.')
+        self.assertEqual(result.mask_decision,d)
+        self.assertNotIn('source_schema',result.question.field.restrictions)
+        direct=lower_decision(self.case(schema),self.decision('VALUE','/direct',schema_constraints={'type':'string'}),OptionRegistry())
+        self.assertEqual(direct.question.field.description,description)
+        context=build_context('task','source',schema)
+        self.assertIn(description,context[1]['content'])
+
+    def test_leading_sentence_dotted_ids_abbreviations_and_paragraphs(self):
+        from implementation.semantic_question_lowering import _leading_description
+        for text, expected in [
+            ('Version v1.2 is accepted. More details.', 'Version v1.2 is accepted.'),
+            ('Use e.g. JSON values. More details.', 'Use e.g. JSON values.'),
+            ('Ask Dr. Smith. More details.', 'Ask Dr. Smith.'),
+            ('Leading paragraph without punctuation\n\nSecond paragraph.', 'Leading paragraph without punctuation'),
+            ('First line\ncontinues here. More details.', 'First line\ncontinues here.'),
+            ('What value? Return it.', 'What value?')]:
+            self.assertEqual(_leading_description(text),expected)
 
     def test_unknown_native_kind_explicit(self):
         with self.assertRaisesRegex(ValueError,'UNSUPPORTED_SEMANTIC_DECISION'):

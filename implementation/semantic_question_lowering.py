@@ -2,6 +2,7 @@
 from copy import deepcopy
 from dataclasses import dataclass
 from typing import Any
+import re
 from implementation.run_semantic_tasks import exact_json, parse_json, prompt_packet
 from implementation.semantic_question_prompt import Field, Kind, Option, Question
 
@@ -114,6 +115,25 @@ def _source_field(schema, decision):
     return deepcopy(node), description, references
 
 
+def _leading_description(description):
+    """A sourced local gloss, not a summary or a token-budget truncation.
+
+    A blank line ends the leading paragraph. Sentence boundaries require
+    punctuation, whitespace, then an uppercase letter. Dotted identifiers,
+    initials and common abbreviations do not end a sentence at that position.
+    The original description remains unchanged in the initial schema context.
+    """
+    paragraph = re.split(r'\n[ \t]*\n', description.strip(), maxsplit=1)[0]
+    abbreviations = {'dr', 'mr', 'mrs', 'ms', 'prof', 'fig', 'no', 'vs', 'etc', 'approx'}
+    for boundary in re.finditer(r'[.!?]\s+(?=[A-Z])', paragraph):
+        if paragraph[boundary.start()] == '.':
+            word = paragraph[:boundary.start()].rsplit(None, 1)[-1] if boundary.start() else ''
+            if '.' in word or word.lower() in abbreviations or (len(word) == 1 and word.isupper()):
+                continue
+        return paragraph[:boundary.start() + 1]
+    return paragraph
+
+
 def semantic_path(schema, path):
     """Normalize item positions only where schema identifies an array.
 
@@ -185,27 +205,11 @@ def lower_decision(case, decision, registry, *, choice_encoding='index'):
     local = packet['schema_constraints']['local']
     projection = _source_field(case['schema'], decision)
     description = packet.get('description') or ''
-    if projection is not None:
-        source_local, source_description, _ = projection
-        # Restore descriptions without repeating compound schemas already in
-        # request_data. Keep scalar assertions and leaf reference wrappers;
-        # reference targets remain in the original context, not each question.
-        if isinstance(source_local, dict):
-            types = source_local.get('type', [])
-            types = [types] if isinstance(types, str) else types
-            compound = {'properties', 'patternProperties', 'items', 'prefixItems',
-                        '$defs', 'definitions', 'allOf', 'anyOf', 'oneOf',
-                        'additionalProperties', 'dependentSchemas', 'contains'}
-            if not compound.intersection(source_local) and (
-                    '$ref' in source_local or
-                    (types and set(types) <= {'string', 'number', 'integer', 'boolean', 'null'})):
-                local = deepcopy(source_local)
-                # The exact description is rendered once as field metadata.
-                if local.get('description') == source_description:
-                    local.pop('description', None)
-        # Preserve specialized role instructions supplied by prompt_packet.
-        if not description:
-            description = source_description
+    if projection is not None and not description:
+        # Recover annotation text only. Existing source-schema projection and
+        # native constraints remain untouched; full metadata stays in context.
+        _, source_description, _ = projection
+        description = _leading_description(source_description)
     constraints = deepcopy(decision.get('schema_constraints', local))
     restrictions = {'schema': constraints}
     if local is not True and exact_json(_canonical(local)) != exact_json(_canonical(constraints)):
