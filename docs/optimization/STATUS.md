@@ -11,7 +11,7 @@ Gates **3/7 verified** under the broader goal. The automatic optimization goal r
 - **Measured:** Qwen3-8B, reasoning off, original60, ours only, no document retries. 58 schema-valid documents, M-eval-287/T20 expected rejects, zero runtime failures/deadlines.
 - **Source-reviewed semantics:** current36 pass/22 fail/2 unavailable; historical ours26/26/8, XGrammar44/12/4, llguidance22/9/29, plain48/12/0. Historical timings are not paired comparisons. Source review modifies scores only, applies exact-output decisions symmetrically, and preserves raw/automatic scores.
 - **Latest measured candidate:** scalar maps plus expanded union metadata produced58 schema-valid documents,2 intended rejects,0 runtime failures,35 semantic passes/23 failures. Previous semantic-question version has36 passes. Dictionary fact checks improve, but T17 regresses; this is not an overall semantic win. See [scalar-map results](SEMANTIC_MAPS_RESULTS.md).
-- **CPU-only next repair:** restore descriptions lost through ancestor static references; masks unchanged. Prompt-size audit pending; no model result yet.
+- **CPU-only next repair:** restore descriptions lost through ancestor static references; masks unchanged. Exact-Qwen saved-trace context audit passes after concise annotation recovery; no model result yet.
 - **Residual:** optional omissions, category-selection mistakes, field-name/output-frame confusion, and count-first complex arrays. Do not assume each is caused by masking, or promise perfect semantic extraction. Investigate evidenced interface defects, then report residual errors and inter-model variation.
 
 | Gate | State |
@@ -395,3 +395,7 @@ Remote root/work logs `/workspace/semantic-questions60`; new local cohort
 
 - Scalar-map session completed:60results, exit0, full checkout/artifact sync verified with zero differences; GPU stopped03:01:58UTC (21:01:58local). Final reviewed counts35pass/23fail/2unavailable;58schema-valid,2intendedrejects,zero runtime failures. Source-reviewed B831 failure retained for its changed exact output.
 - Confirmed reference metadata loss repaired locally after the frozen run; pending size audit and model evaluation. Research now includes primary literature, upstream task-quality/provenance checks and sampling/RNG audit.
+
+- Post-run metadata-repair gate:61focused/integration/report tests pass. Cumulative exact-Qwen trace replay then found B899 grows29,453→36,047input tokens (32,768window); this full-description variant is NOT approved for deployment. A deterministic concise annotation gloss is being tested, with complete schema/descriptions retained in initialcontext and masks untouched.
+
+- Final CPU repair gate: concise leading-sentence gloss applies only to newly recovered missing descriptions; complete initial schema and all constraints stay unchanged. Pinned-Qwen replay of58cases/1,065calls reproduces oldinputIDs exactly in the control and keeps every repaired savedpath within32,768. Largest repaired context30,964including savedoutput,1,804tokens headroom. This does not guarantee identical future model paths. No additional GPU session started.
