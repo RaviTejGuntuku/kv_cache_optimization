@@ -1,15 +1,16 @@
 {
   "version": "source-review-v1",
-  "scope": "Incremental review of first 10 completed original60 control outputs only; no final60 comparison.",
+  "scope": "Incremental source review of first 31 completed original60 result records: 30 generated documents and one policy rejection; no final60 comparison.",
   "identity_digest": "json.dumps(sort_keys=True,separators=(comma,colon),ensure_ascii=True) UTF8 SHA256; output uses exact wire UTF8 SHA256",
   "manifest": "experiments/specs/targeted_semantic60/tasks.json",
   "manifest_sha256": "a7b13ee6001b6cffeb7520c04e9996dcba77a065729a9fb1bf072c755bf0566a",
   "counts": {
-    "reviewed_completed": 10,
-    "schema_valid": 10,
-    "reviewed_pass": 6,
-    "reviewed_fail": 3,
-    "reviewed_unresolved": 1
+    "reviewed_records": 31,
+    "schema_valid": 30,
+    "reviewed_pass": 20,
+    "reviewed_fail": 9,
+    "reviewed_unresolved": 1,
+    "reviewed_unavailable": 1
   },
   "decisions": [
     {
@@ -364,6 +365,833 @@
           "quote": "assigned the exchange QSO-AB12CD34",
           "start": 112,
           "end": 146
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-293",
+      "input_sha256": "41c6dd90cfa72eb62b274c4d0305d38d5a423fb2b27d12b57b48b55f5437804e",
+      "schema_sha256": "c8d1e7ca27b74462ad2b990d93cea912a0b1dd9799dfe73f6570cd9dfc622954",
+      "output_sha256": "0be20894d4b284f408f0fd2b636dbd6d3a63fc9b2ceb6d9987001d202cdde287",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00011/result.json",
+      "raw_result_sha256": "cfea4fbd3fda7d98544e4f7a980169ed10065c6d33a9cca6d0d4b55bd27a9a48",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_pass",
+        "passed": true,
+        "field_counts": {
+          "pass": 7
+        },
+        "issues": [],
+        "exact_reference_match": true
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "Inspection identifiers and all measurements preserved.",
+      "source_quotes": [
+        {
+          "quote": "BDK-A7X4",
+          "start": 622,
+          "end": 630
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-358",
+      "input_sha256": "e84749d0aa55bc8b84a01d38bf1949c2ece7a2bce9a9c080313e94ba7900a22e",
+      "schema_sha256": "cbaaa956da3c164161c090a42eeda813fd28ebcbd31e5f9a77f8e4cfa1a42eae",
+      "output_sha256": "4af01faf8eb7a6cdc03aeb112d7e378746ee97706ad12b1866abb6d002475b60",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00012/result.json",
+      "raw_result_sha256": "e0c5d359b2d985c784ae7df0ca1323cc4e881b55050346e46bdb6e39a6cdec97",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_pass",
+        "passed": true,
+        "field_counts": {
+          "pass": 6
+        },
+        "issues": [],
+        "exact_reference_match": true
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "Glass type, treatment, pane count, priority and lead-condition measurement preserved.",
+      "source_quotes": [
+        {
+          "quote": "replacement of 12 individual panes",
+          "start": 244,
+          "end": 278
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-176",
+      "input_sha256": "5166a7cae99df9b7bea38b0ec6e2b51d09595cd5d271011935236daadf81ee60",
+      "schema_sha256": "1990aa07ccaee78f080aa909a47efa203644ca140ac37e4a2b96ee98d2c2b77e",
+      "output_sha256": "cc21bc7f0f0e618ae301e9a1a275ef6af7f7bc8920964b4c7d3e088556dff79e",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00013/result.json",
+      "raw_result_sha256": "7a7698255a542822d081550231ccb7ffbbb82f2019c7912e14a9992455adf9be",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_pass",
+        "passed": true,
+        "field_counts": {
+          "pass": 10
+        },
+        "issues": [],
+        "exact_reference_match": true
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "All four pigeon records and middle-distance profile preserved.",
+      "source_quotes": [
+        {
+          "quote": "middle-distance wing profile",
+          "start": 235,
+          "end": 263
+        }
+      ]
+    },
+    {
+      "task_id": "B-sp_266_Normalized",
+      "input_sha256": "49c7ac0abd97b9de74fd19679b84d5d85f7c3870e96d7a4a992c35b9587d9716",
+      "schema_sha256": "3e3ac768bfcd60d960aa0240160dbf347061c6135f35b5247bbd90b266b8dc1c",
+      "output_sha256": "eb92e9f7a3eaf51cb221cb150d090066bac26b2c46470464bb21d700d8706f13",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00014/result.json",
+      "raw_result_sha256": "0aa3763c0de78e9554efbcc171336937d67b7847d54b509fdf0020bbd86ee31d",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_pass",
+        "passed": true,
+        "field_counts": {
+          "pass": 5
+        },
+        "issues": [],
+        "exact_reference_match": true
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "Session facts preserved including explicit absence of prior session.",
+      "source_quotes": [
+        {
+          "quote": "no previous session ID",
+          "start": 256,
+          "end": 278
+        }
+      ]
+    },
+    {
+      "task_id": "B-generate_calendar_event_ede388c2",
+      "input_sha256": "818c1119a9dacf35ad7ebafd431702c8706e7c9445e4542a4e1ee0376ed05955",
+      "schema_sha256": "764ebea53d5b221f4f975a20d634bd0af0ffdcbde75b1928b5026a05d730e68e",
+      "output_sha256": "611fc32858c19bcdd792b5d7ace0b5620dcbb59fe85aadbc06bff9fe12e7cbdf",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00015/result.json",
+      "raw_result_sha256": "a814c49f05630e8e72e63be7fba318b2c1d1c5189600e597120965cb987034eb",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_pass",
+        "passed": true,
+        "field_counts": {
+          "pass": 4
+        },
+        "issues": [],
+        "exact_reference_match": true
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "Title, date, time and location preserved.",
+      "source_quotes": [
+        {
+          "quote": "Annual Tech Innovation Conference",
+          "start": 56,
+          "end": 89
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-277",
+      "input_sha256": "6d474b2fa501999a135142da6ff4542f934e9bb7f7f7a55ccc8cefc6843ac3bb",
+      "schema_sha256": "35a1eed32f9b9c9461ac4d5c02159f5742ecbb70f7428fd950ef4b1ce1ce255f",
+      "output_sha256": "e666ee8f66148bdb78c1344cb40768463cf65f556ee5ada8fd1bf2721691255f",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00016/result.json",
+      "raw_result_sha256": "e38043c3a533f0a0f63c5fd8831a8cd44f11ecb9b16b231f11fa812f815036a4",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_pass",
+        "passed": true,
+        "field_counts": {
+          "pass": 6
+        },
+        "issues": [],
+        "exact_reference_match": false
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "Shelterwood plan and retention patch measurements preserved.",
+      "source_quotes": [
+        {
+          "quote": "1.75 hectares",
+          "start": 350,
+          "end": 363
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-462",
+      "input_sha256": "81454cd9aed5594512c253f7dd0206400bf8a274eabb2127c7db5a9e7aa651a5",
+      "schema_sha256": "9f063736e0679b35a23d30365217d855113625df697f397d7b7e033b980ae86d",
+      "output_sha256": "1bce47042aba309ec0218e92d0c1f944dd69e9a4a2781d9e4b35dfe98cf6f14a",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00017/result.json",
+      "raw_result_sha256": "a2f7b3363a3550af3e58b8eee5c5ee783782793be7bbffc79a3a09cc646729ad",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_fail",
+        "passed": false,
+        "field_counts": {
+          "pass": 6,
+          "fail": 2
+        },
+        "issues": [
+          {
+            "path": "/source_registry",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "GRC:004321",
+            "actual": null
+          },
+          {
+            "path": "/required",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "photograph and GPS coordinates included",
+            "actual": null
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "classification": "actual_failure",
+      "reason": "Omits explicit registry GRC:004321 and photograph/GPS documentation field.",
+      "source_quotes": [
+        {
+          "quote": "source registry entry GRC:004321",
+          "start": 411,
+          "end": 443
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-467",
+      "input_sha256": "3e2e534bd9e6b5ceea5b15416e59a396faaa72081e23b1d80e8aec961319fa95",
+      "schema_sha256": "b1ca975e3c35380d7afbdaafe6469abcb7dda5a71ee5db928bc453c7f6addb91",
+      "output_sha256": "6cd1fade80764027d2da6c103851914a7acd5ac249832206598270c0e764f627",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00018/result.json",
+      "raw_result_sha256": "b45cff0d58ffef901c50579bf83d8d29f2ed2482346ce1dd1b50350455244dcd",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_pass",
+        "passed": true,
+        "field_counts": {
+          "pass": 7
+        },
+        "issues": [],
+        "exact_reference_match": false
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "Harvest, skidpath and manual operational-control facts preserved.",
+      "source_quotes": [
+        {
+          "quote": "reporting will be manual",
+          "start": 669,
+          "end": 693
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-446",
+      "input_sha256": "e6237f1ccef8f3978843ea139adef9602c745c087f37e81a975bce90acee501a",
+      "schema_sha256": "a6f29ee7b24036310b3154e532e3d3f484f3e77bb57683d615fbc9a466585326",
+      "output_sha256": "39ed551e15b282b308f900fdcd9454d99289610286d4b1ab1a0ed97f9df1bb0d",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00019/result.json",
+      "raw_result_sha256": "0e35c0a87ac8b4cb64f2e6012705da16547a6da2666354d144add573cd2e326b",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_pass",
+        "passed": true,
+        "field_counts": {
+          "pass": 9
+        },
+        "issues": [],
+        "exact_reference_match": false
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "Ring identifier, mature status, moult and three sessions preserved.",
+      "source_quotes": [
+        {
+          "quote": "type mature",
+          "start": 564,
+          "end": 575
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-290",
+      "input_sha256": "866c8a3e24de54a2dc3eecab9a725f895e87e8590f911e4ff0317c9e204c63ca",
+      "schema_sha256": "9f2b0e33a12a4d83e6b3a7690bb49306c28404c274a3606ec405e54257f8a177",
+      "output_sha256": "b5740f9c6f7b1b9985991d5de4a0a919936fcdd98579cd11845da531e0422787",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00020/result.json",
+      "raw_result_sha256": "35b2be0ceb24637fbd29a315fc225812175a6d5b89819fdc39e6a491538348bf",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_pass",
+        "passed": true,
+        "field_counts": {
+          "pass": 6
+        },
+        "issues": [],
+        "exact_reference_match": false
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "Cheese batch, jar, age, washed fermentation and brine measurements preserved.",
+      "source_quotes": [
+        {
+          "quote": "1.18 specific gravity",
+          "start": 239,
+          "end": 260
+        }
+      ]
+    },
+    {
+      "task_id": "T06",
+      "input_sha256": "1aef317a55900ba89477c802f93e7fb3534b42c9150895ac998ee71827a8d905",
+      "schema_sha256": "b48ec304f53c4ab09226fae2f49f86274c85607d14a4cac0a53dbbec68bd7162",
+      "output_sha256": "884ef197988702dd2ecc264899b98f728d755d23500f6e3fe43f6537295b6a62",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00021/result.json",
+      "raw_result_sha256": "a95eeaea7760f88bb05b0234eb0c8dd8051e015b304997c3ef383017a1987886",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "unscored",
+        "passed": null,
+        "field_counts": {
+          "pass": 4,
+          "review": 1
+        },
+        "issues": [
+          {
+            "path": "/inventory_batch_id",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": "North Passage 3"
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "classification": "actual_failure",
+      "reason": "Copies aisle location into inventory_batch_id; source names no batch identifier. Being logged under an aisle does not establish that aisle as a batch ID.",
+      "source_quotes": [
+        {
+          "quote": "batch was logged into inventory under the designated aisle",
+          "start": 780,
+          "end": 838
+        }
+      ]
+    },
+    {
+      "task_id": "T09",
+      "input_sha256": "9a497b090acd1e4a3689e62b44938e31a2967dae6e3fd7e9c1f40cc8945e0948",
+      "schema_sha256": "e4c854e625f3aec45ced81ceaacc0e88f254b39e4504a850d652123aecf084d2",
+      "output_sha256": "03d5e61a42538693249eebffc9584dcbc0eabd05e0754a5637ad9861988c3f65",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00022/result.json",
+      "raw_result_sha256": "7461a1dc3ee1d0b4ccd17c8c513771bc75492cdfe8e3bf5700f0710381784ddb",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_fail",
+        "passed": false,
+        "field_counts": {
+          "pass": 15,
+          "fail": 6
+        },
+        "issues": [
+          {
+            "path": "/cut_units/0/retention_type",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "riparian_buffer",
+            "actual": null
+          },
+          {
+            "path": "/cut_units/0/slopes",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": {
+              "average_percent": 12.5,
+              "max_percent": 22
+            },
+            "actual": null
+          },
+          {
+            "path": "/cut_units/1/retention_type",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "patch_retention",
+            "actual": null
+          },
+          {
+            "path": "/cut_units/1/slopes",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": {
+              "average_percent": 8,
+              "max_percent": 15
+            },
+            "actual": null
+          },
+          {
+            "path": "/cut_units/2/retention_type",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "single_tree",
+            "actual": null
+          },
+          {
+            "path": "/cut_units/2/slopes",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": {
+              "average_percent": 5,
+              "max_percent": 10
+            },
+            "actual": null
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "classification": "actual_failure",
+      "reason": "Omits all cut-unit retention types and slope measurements explicitly supplied.",
+      "source_quotes": [
+        {
+          "quote": "CU-01 (12.5 ha) designed to maintain a riparian_buffer",
+          "start": 287,
+          "end": 341
+        }
+      ]
+    },
+    {
+      "task_id": "T12",
+      "input_sha256": "1e39d22a76ea0343dbc888ee6b0f3bd0e98b9730116c1137ae95867b6edbba11",
+      "schema_sha256": "2c51966b376d0ee6e757158d7ad183305c753e73871b0fff2f0a8b913626ff11",
+      "output_sha256": "06246c39405defdf9c35617a80768ec4d5196f52db7e914b4c284aa295d8614b",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00023/result.json",
+      "raw_result_sha256": "f02b0b8f538d3e21fe5d98d4d410a84f110ef3bcfe122a6f81884f9f73fe189b",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_pass",
+        "passed": true,
+        "field_counts": {
+          "pass": 12
+        },
+        "issues": [],
+        "exact_reference_match": false
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "All given radio-contact facts preserved; AR-123456 is permitted generated identifier, not an invented source fact.",
+      "source_quotes": [
+        {
+          "quote": "Generate a log_entry_id following the schema pattern",
+          "start": 3141,
+          "end": 3193
+        }
+      ]
+    },
+    {
+      "task_id": "T20",
+      "input_sha256": "4c75a466be3f184f31e0d09bc6de669f9213d873120b91f29ba777a54b77f1b0",
+      "schema_sha256": "4b3cf492453eeb24f86c86da4c9e7ce1a31d1db61ea61dd38c83a16b2ace7506",
+      "output_sha256": null,
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00024/result.json",
+      "raw_result_sha256": "8925c2e0df5c21f4ad9aa1d3414f4593d467ef413c86c32d9085ba04e275456d",
+      "schema_valid": null,
+      "automatic": {},
+      "decision": "unavailable",
+      "classification": "compiler_rejection",
+      "reason": "Expected policy rejection for uniqueness over array-containing records; no generated document, not a semantic failure.",
+      "source_quotes": [],
+      "status": "compiler_rejection"
+    },
+    {
+      "task_id": "S03",
+      "input_sha256": "eb5d8ab99dfb3af39167d8adba38b73af849487777c610aaf3ca7e865749db8f",
+      "schema_sha256": "6519506aba944f02cacc3dc3f25343bbb3e470717f1f51feeeb56495d432051c",
+      "output_sha256": "2b0e3327577f194e08cb5011d4f7b707ad0d628b8dbf82c46bccc422cbc808e3",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00025/result.json",
+      "raw_result_sha256": "203d00b37fbde5225d261b282e554bfb0d4d93aaed1e5ff4e347fe3331e41449",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_pass",
+        "passed": true,
+        "field_counts": {
+          "pass": 5
+        },
+        "issues": [],
+        "exact_reference_match": false
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "All supplied cave-diving facts preserved.",
+      "source_quotes": [
+        {
+          "quote": "stop_duration_min: 18",
+          "start": 1094,
+          "end": 1115
+        }
+      ]
+    },
+    {
+      "task_id": "B-kb_899_Normalized",
+      "input_sha256": "1bb5ce159d9abe1bc0c65a615f90636c189b3a8d92bd118c7281337ef8da2e55",
+      "schema_sha256": "2595d361b109763586cb8fd636685a0110e39f4f628ee8feb9e8156a5db63faa",
+      "output_sha256": "64d916b563f50733ce0d3f8b92a0897251d89478f30122308fd1be3467e8c2d5",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00026/result.json",
+      "raw_result_sha256": "0a02edbd13b711f1b97a378da3a41e11291084b39d6750cd512119e83f586e60",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_fail",
+        "passed": false,
+        "field_counts": {
+          "pass": 42,
+          "fail": 1,
+          "review": 2
+        },
+        "issues": [
+          {
+            "path": "/metadata/selfLink",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "/apis/node.k8s.io/v1alpha1/runtimeclasses",
+            "actual": null
+          },
+          {
+            "path": "/items/0/spec/scheduling/tolerations/0/tolerationSeconds",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": 300
+          },
+          {
+            "path": "/items/1/spec/overhead",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": {
+              "podFixed": {}
+            }
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "classification": "actual_failure",
+      "reason": "Omits explicit list endpoint and adds 300 seconds to memory-pressure toleration unsupported by source; source attaches 300 only to disk pressure.",
+      "source_quotes": [
+        {
+          "quote": "/apis/node.k8s.io/v1alpha1/runtimeclasses",
+          "start": 106,
+          "end": 147
+        }
+      ]
+    },
+    {
+      "task_id": "B-kb_451_Normalized",
+      "input_sha256": "db862a7d431e904c8d8e07688ca16e4aa286e9cd3520abe6461832dee0492f9c",
+      "schema_sha256": "c1707b4f82093f6f12fb3f7d98d4f431e45ccbf0d68d23581c52c50024d7e024",
+      "output_sha256": "79e32cb20b1fff6f7fa390aebd3c7d6648044e376ce3b2eb1d9677d5b10887c0",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00027/result.json",
+      "raw_result_sha256": "dc4c5ae7f376aa89179e0c83f1f38c50a07612f1d6d40d18e66e180642e811f2",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_fail",
+        "passed": false,
+        "field_counts": {
+          "pass": 1,
+          "fail": 8,
+          "review": 2
+        },
+        "issues": [
+          {
+            "path": "/http/paths/0/path",
+            "reason": "reference_fact_mismatch",
+            "disposition": "fail",
+            "expected": "/api",
+            "actual": "/"
+          },
+          {
+            "path": "/http/paths/0/pathType",
+            "reason": "reference_fact_mismatch",
+            "disposition": "fail",
+            "expected": "Prefix",
+            "actual": "ImplementationSpecific"
+          },
+          {
+            "path": "/http/paths/0/backend/serviceName",
+            "reason": "reference_fact_mismatch",
+            "disposition": "fail",
+            "expected": "api-service",
+            "actual": "frontend"
+          },
+          {
+            "path": "/http/paths/0/backend/servicePort",
+            "reason": "reference_fact_mismatch",
+            "disposition": "fail",
+            "expected": 8080,
+            "actual": "80"
+          },
+          {
+            "path": "/http/paths/0/backend/resource",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": {
+              "kind": "Service",
+              "name": "frontend"
+            }
+          },
+          {
+            "path": "/http/paths/1/path",
+            "reason": "reference_fact_mismatch",
+            "disposition": "fail",
+            "expected": "/",
+            "actual": "/api"
+          },
+          {
+            "path": "/http/paths/1/pathType",
+            "reason": "reference_fact_mismatch",
+            "disposition": "fail",
+            "expected": "ImplementationSpecific",
+            "actual": "Prefix"
+          },
+          {
+            "path": "/http/paths/1/backend/serviceName",
+            "reason": "reference_fact_mismatch",
+            "disposition": "fail",
+            "expected": "frontend",
+            "actual": "api-service"
+          },
+          {
+            "path": "/http/paths/1/backend/servicePort",
+            "reason": "reference_fact_mismatch",
+            "disposition": "fail",
+            "expected": "http",
+            "actual": "8080"
+          },
+          {
+            "path": "/http/paths/1/backend/resource",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": {
+              "kind": "Service",
+              "name": "api-service"
+            }
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "classification": "actual_failure",
+      "reason": "Routing-rule reorder itself is acceptable, but frontend service port http becomes string 80; extra resource references are unsupported. Port mismatch alone is definitive.",
+      "source_quotes": [
+        {
+          "quote": "**frontend** service, which listens on the **http** port",
+          "start": 330,
+          "end": 386
+        }
+      ]
+    },
+    {
+      "task_id": "B-kb_831_Normalized",
+      "input_sha256": "741578c3b4d49e489f657efe47b6de9ffce0cd17899a8fe7d9ff1e8f1d8b8c96",
+      "schema_sha256": "b7d0e9f2bf135e85a4c87041d8aa9462c5f8c648be5076138140e08e19e369c1",
+      "output_sha256": "dba7fa3141a216ae4cb7141a29c34d473a39b5cacffe3bb01a0dcb2838639939",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00028/result.json",
+      "raw_result_sha256": "148cd926444c4392273c9afc0a82653c1c7a73f79bbe9539de3154ccc5adf7fa",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_fail",
+        "passed": false,
+        "field_counts": {
+          "pass": 2,
+          "fail": 1
+        },
+        "issues": [
+          {
+            "path": "/target/averageUtilization",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": 75,
+            "actual": null
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "classification": "actual_failure",
+      "reason": "Omits explicitly stated 75 percent utilization target.",
+      "source_quotes": [
+        {
+          "quote": "**75 percent**",
+          "start": 234,
+          "end": 248
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-042",
+      "input_sha256": "cc7b50ca07b1ecde3497eb92ff87ac6592651a3f41164ab6de556b169a78f5d8",
+      "schema_sha256": "30bf2842eb888c5d60bfc5592782cfbca2f67100956313e099263c2376bf0a1c",
+      "output_sha256": "088d1d330579750b34105fe7bbfe808f3e466526b23181a9b08faebfdeb6466e",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00029/result.json",
+      "raw_result_sha256": "d8c0fecdb3dac84c4fc14369fcc76c507ea9969950f466eb72c73f8194d5736a",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_pass",
+        "passed": true,
+        "field_counts": {
+          "pass": 8
+        },
+        "issues": [],
+        "exact_reference_match": true
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "Hive measurements, queen ID and frame list preserved.",
+      "source_quotes": [
+        {
+          "quote": "numbered 0, 2 and 5",
+          "start": 734,
+          "end": 753
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-052",
+      "input_sha256": "b23bfb29df5081ffac214c9238c7c868973bda004a7a9c0a7175ca9951567c02",
+      "schema_sha256": "a6802bcc4639a7261635657eb69c9ad16b7a50e66ed0114568e21eff6da956f8",
+      "output_sha256": "bb11c202e612d0cd5d4490a30a3a7e94129c9a9bcaab5fc3f5b0959b43ca2394",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00030/result.json",
+      "raw_result_sha256": "42b2309818463cb7f625d0b64c2e09138f0861800ae47f9c0b896d048993add2",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_pass",
+        "passed": true,
+        "field_counts": {
+          "pass": 11
+        },
+        "issues": [],
+        "exact_reference_match": false
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "Cave survey measurements, density, ions and marker list preserved.",
+      "source_quotes": [
+        {
+          "quote": "320.0 features per kilometer",
+          "start": 531,
+          "end": 559
+        }
+      ]
+    },
+    {
+      "task_id": "M-eval-253",
+      "input_sha256": "c94fe98ff67ba5c0a5740211ba35c52295463c0f762b5c6b84e1ceda18046796",
+      "schema_sha256": "6417db45e8c6dc0e9232c76f1a82b84bc9af5463b4a37f0de6b72c9928c49f63",
+      "output_sha256": "ec2aa45492ddd15b0699c73c52eda4322ddc60b867364007ece5edb0d525b343",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00031/result.json",
+      "raw_result_sha256": "6f3e60e3a142f524b5666b7b69959e0530f9217f3649851a210445c180b82a15",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_pass",
+        "passed": true,
+        "field_counts": {
+          "pass": 3
+        },
+        "issues": [],
+        "exact_reference_match": true
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "Precision choice and source measurements preserved.",
+      "source_quotes": [
+        {
+          "quote": "scoring_mode as \"precision\"",
+          "start": 205,
+          "end": 232
         }
       ]
     }

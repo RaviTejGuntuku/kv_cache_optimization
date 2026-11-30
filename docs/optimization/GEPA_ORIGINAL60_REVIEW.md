@@ -1,8 +1,8 @@
 # Original-60 hidden-schema seed: incremental source review
 
-Scope: first **10 completed** records synced under `experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8`. The run is ongoing. This is not a complete 60-task score or a comparison against historical 36/60.
+Scope: first **31 completed** records synced under `experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8`. The run is ongoing. This is not a complete 60-task score or a comparison against historical 36/60.
 
-All ten completed documents are schema-valid. Frozen automatic scoring: **5 pass, 2 fail, 3 unscored**. Source review: **6 pass, 3 fail, 1 unresolved**. The overlay preserves automatic scores, exact input/schema/output hashes, raw-file hashes and literal source quotes. No scorer or raw-file changes.
+Thirty records contain schema-valid documents; T20 is an expected compiler policy rejection with no document. Source review: **20 pass, 9 fail, 1 unresolved, 1 unavailable (policy rejection)**. The overlay preserves automatic scores, exact input/schema/output hashes, raw-file hashes and literal source quotes. No scorer or raw-file changes.
 
 | Task | Source review | Finding |
 |---|---|---|
@@ -20,3 +20,18 @@ All ten completed documents are schema-valid. Frozen automatic scoring: **5 pass
 M319 illustrates why schema validity alone is insufficient: additional properties are permitted, so a key beginning `edibility_notes” (as per the request's conditional logic...` validates structurally but does not obey the task's field naming instruction. M086 illustrates the reverse scoring issue: a faithful source phrase should not fail merely because the reference uses fewer words.
 
 The exact decisions are in the cohort's `source_review.json`. Later records are not inferred or scored here; this document and overlay should be extended after further raw sync. M219's previously observed repeated `</think>` content must be reviewed as a failure if it recurs, rather than credited merely because automatic scoring is unscored. No claim about unseen records is made.
+
+## Extension through result 00031
+
+Additional source-confirmed passes: M293, M358, M176, B-sp266, calendar-event, M277, M467, M446, M290, T12, S03, M042, M052 and M253. T12 explicitly asks us to generate a conforming log ID, so AR-123456 is permissible.
+
+Additional failures:
+
+- M462 omits explicit registry and documentation facts.
+- T06 copies the aisle into inventory_batch_id without source evidence for that identifier (automatic unscored → reviewed failure).
+- T09 omits all three units’ retention types and slope measurements.
+- B899 omits the list endpoint and copies a 300-second tolerance into the wrong toleration.
+- B451 swaps routing-rule order, which alone is harmless, but changes frontend port **http** to **80**, which is not harmless. The failure verdict does not depend on reference array order.
+- B831 omits the explicit 75-percent utilization target.
+
+T20 is kept separate from semantic failures: the compiler rejects uniqueness over array-containing records under the declared policy, and no model document exists. Later records remain pending review.
