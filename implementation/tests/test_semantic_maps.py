@@ -3,6 +3,7 @@ import json
 from decimal import Decimal
 from pathlib import Path
 import tempfile
+import subprocess
 import unittest
 from implementation.tests.test_semantic_local_answers import SemanticLocalAnswers
 from implementation.sequential_run import prepare_strict_source
@@ -19,6 +20,23 @@ class SemanticMaps(unittest.TestCase):
     start=SemanticLocalAnswers.start
     send=SemanticLocalAnswers.send
     mask=SemanticLocalAnswers.mask
+
+    def test_cyclic_procedure_artifact_rejected_before_map_preparation(self):
+        from implementation.tests.test_finite import RUNTIME
+        schema={'type':'object','additionalProperties':{'type':'string'}}
+        compiled=self.compile(schema);self.assertEqual(compiled['status'],'compiled',compiled)
+        for procedures in ([{'op':'call','procedure':0,'min_bytes':2}],
+                           [{'op':'call','procedure':1,'min_bytes':2},
+                            {'op':'call','procedure':0,'min_bytes':2}]):
+            with self.subTest(procedures=procedures):
+                artifact={**compiled['artifact'],'procedures':procedures}
+                path=self.path/'cycle.json';path.write_text(exact_json(artifact))
+                process=subprocess.run([str(RUNTIME),str(path),'--interactive-semantic-ready'],
+                    input='',capture_output=True,text=True,timeout=5)
+                response=json.loads(process.stdout)
+                self.assertEqual(response['code'],'INVALID_ARTIFACT')
+                self.assertIn('earlier verified body',response['message'])
+                self.assertNotIn('ready',process.stdout)
 
     def test_missing_shaped_map_is_data(self):
         schema={'type':'object','additionalProperties':{'type':'boolean'}}
