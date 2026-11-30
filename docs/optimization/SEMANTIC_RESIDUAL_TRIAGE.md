@@ -1,4 +1,4 @@
-# Residual semantic triage: bounded interface work, then acknowledge model errors
+# Residual semantic triage: test interface hypotheses and characterize remaining errors
 
 Scope: source-reviewed `20261129_original60_semantic_questions`, **not the scalar-map run in progress**. Of 22 current semantic failures, 13 have a saved XGrammar and/or plain-decoding semantic pass; nine have neither. Historical results demonstrate that the model can answer some tasks under another interface; they do not prove a native correctness bug or establish a matched causal comparison.
 
@@ -13,20 +13,20 @@ Scope: source-reviewed `20261129_original60_semantic_questions`, **not the scala
 
 The legacy scalar/count logs retain blocked flags and removed mass, not rejected token identities. Do not claim that a particular colon, array opening, or closing quote was blocked without that evidence. High removed mass establishes a conflict, not its semantic cause.
 
-## Errors we should already call model/interface limitations
+## Observed wrong choices do not establish irreducible model limits
 
 - **M-eval-364 odor:** source says mild anise scent; explicit optional-value question returns missing, total removed mass4.41e-6, zero blocked argmax steps.
 - **M-eval-296 presentation score:** source supplies18; returns missing, mass1.09e-8, zero blocked steps.
 - **M-eval-276 rind:** a clear, correctly aligned finite menu still selects brined instead of washed.
 
-These are incorrect learned decisions within a valid answer domain. They are not compiler unsoundness, termination failures, or evidence that masks removed the correct value. Do not promise that more interface engineering eliminates them.
+These are incorrect learned decisions within a valid answer domain. These traces do not establish compiler unsoundness or mask exclusion of the correct answer. They also do not establish intrinsic intelligence limits: prompt wording, decomposition, context framing, or model choice may change them. Neither guaranteed repair nor irreducibility is supported by the current evidence.
 
 T03's count16 and T09's canonical-record omissions are known granularity/order issues (see `SEMANTIC_QUESTIONS_FAILURE_ANALYSIS.md` and `field_order_audit.md`). They require a separately justified grouping/order experiment; they are not grounds for silently switching to whole-document masking. The scalar-map cohort tests dictionary granularity independently and should finish before attributing any gains.
 
-## Defensible stopping rule
+## Bounded first investigation, not a claim of irreducibility
 
-Predeclare at most one controlled comparison for each of the four hypotheses above, using all 13 baseline-pass/current-fail cases plus unchanged successes as regression controls. Preserve task/source/schema, sampling configuration, limits, no retries, and masks. Report paired per-task outcomes; do not select the best answer across variants. A single run gives directional evidence, not statistical certainty.
+For the first investigation, predeclare one controlled comparison for each of the four hypotheses above, using all 13 baseline-pass/current-fail cases plus unchanged successes as regression controls. Preserve task/source/schema, sampling configuration, limits, no retries, and masks. Report paired per-task outcomes; do not select the best answer across variants. A single run gives directional evidence, not statistical certainty.
 
-After reachability is verified and these concrete interface checks are exhausted, classify remaining wrong source answers as **residual learned-generation failures under this interface**, alongside baseline error rates. Claim schema conformance/completion separately from semantic fidelity. If an ablation does not improve results, retain that negative result instead of inventing another explanation or weakening the schema.
+After reachability is verified and these concrete interface checks are tested, describe remaining wrong source answers as **observed semantic failures under the tested interface**, alongside baseline error rates. This describes the experiment, not an irreducible model limitation; further hypotheses grounded in literature or new traces remain legitimate. Claim schema conformance/completion separately from semantic fidelity. If an ablation does not improve results, retain that negative result instead of inventing another explanation or weakening the schema.
 
 Evidence: raw `evaluations/<task>.json` and matched `report/tasks/<task>.json` under the semantic-question cohort; CPU references under `20261129_native_stream60_cpu_lexeme_whitespace`, M253's `pilot_20261129_optimization_preparation/corrected_scope/qwen_full`, and M219's `20261130_semantic_question_cpu_fixtures`. This document makes no production changes or GPU requests.
