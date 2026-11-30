@@ -15,7 +15,7 @@ from implementation import resident_experiment as resident
 from implementation.headroom_replay import write_immutable, export_vocabulary
 from implementation.targeted60_experiment import finish_row, save_once, preflight
 from implementation.completion_certificate import policy_values
-from implementation.prompt_model_catalog import pinned_revision, require_text_causal_config, adapt_context, chat_policy
+from implementation.prompt_model_catalog import pinned_revision, require_text_causal_config, adapt_context, chat_policy, precision_settings, weight_loading_options
 
 TASKS = Path('experiments/specs/targeted_semantic60/tasks.json')
 # Selected from the completed source audit, before new model results.
@@ -40,6 +40,8 @@ def run_tasks(args, tasks, tokenizer, vocabulary, vocab_size, model, backend, se
     resident.validate_schema_context(schema_context, getattr(args, "interface", "json_stream"))
     decoding = getattr(args, "decoding", "sampled")
     sampling = resident.sampling_config(decoding)
+    weight_precision = getattr(args, "weight_precision", "bf16")
+    precision_settings(weight_precision)
     model_id = getattr(args, "model", resident.MODEL)
     model_revision = pinned_revision(model_id, getattr(args, "revision", None))
     for task in tasks:
@@ -49,7 +51,7 @@ def run_tasks(args, tasks, tokenizer, vocabulary, vocab_size, model, backend, se
             continue
         if reserved.exists():
             write_immutable(result_path, dict(id=task['id'], system='ours', status='interrupted',
-                generation_ran=None, retries=0, model=model_id, model_revision=model_revision, decoding=decoding, sampling=sampling, schema_context=schema_context, note='Reserved cell not rerun automatically'))
+                generation_ran=None, retries=0, model=model_id, model_revision=model_revision, weight_precision=weight_precision, decoding=decoding, sampling=sampling, schema_context=schema_context, note='Reserved cell not rerun automatically'))
             continue
         print('PREPARE '+task['id'], flush=True)
         artifact = None
@@ -73,13 +75,13 @@ def run_tasks(args, tasks, tokenizer, vocabulary, vocab_size, model, backend, se
                 row = dict(id=task['id'],system='ours',status=prep['status'],
                            generation_ran=False,preparation=prep,retries=0)
             else:
-                write_immutable(reserved,dict(started_at=time.time(),model=model_id,model_revision=model_revision,interface=args.interface,seed=args.seed,decoding=decoding,sampling=sampling,schema_context=schema_context))
+                write_immutable(reserved,dict(started_at=time.time(),model=model_id,model_revision=model_revision,weight_precision=weight_precision,interface=args.interface,seed=args.seed,decoding=decoding,sampling=sampling,schema_context=schema_context))
                 print('GENERATE '+task['id'],flush=True)
                 row = resident.evaluate(task,'ours',artifact,None,model,tokenizer,backend,
-                    session_type,args.generation_seconds,args.seed,model_id=model_id,model_revision=model_revision,decoding=decoding,schema_context=schema_context,interface=args.interface,prompt_style=getattr(args,'prompt_style','upstream'),
+                    session_type,args.generation_seconds,args.seed,model_id=model_id,model_revision=model_revision,weight_precision=weight_precision,decoding=decoding,schema_context=schema_context,interface=args.interface,prompt_style=getattr(args,'prompt_style','upstream'),
                     checkpoint=lambda snap:write_immutable(args.output/'checkpoints'/task['id']/f'{time.time_ns()}.json',snap))
                 row = finish_row(task,row,prep,'cold')
-            row.update(model=model_id,model_revision=model_revision,reasoning=False,seed=args.seed,retries=0,condition='cold',decoding=decoding,sampling=sampling,schema_context=schema_context,
+            row.update(model=model_id,model_revision=model_revision,weight_precision=weight_precision,reasoning=False,seed=args.seed,retries=0,condition='cold',decoding=decoding,sampling=sampling,schema_context=schema_context,
                        generation_interface=args.interface,prompt_style=getattr(args,'prompt_style','upstream'))
             write_immutable(result_path,row)
             print('RESULT '+task['id']+' '+row['status'],flush=True)
@@ -98,6 +100,7 @@ def main():
     parser.add_argument('--generation-seconds',type=float,default=300)
     parser.add_argument('--seed',type=int,default=0)
     parser.add_argument('--model',default=resident.MODEL)
+    parser.add_argument('--weight-precision',choices=['bf16','nf4'],default='bf16')
     parser.add_argument('--revision',help='Immutable model commit; known models have pinned defaults')
     parser.add_argument('--decoding',choices=['sampled','greedy'],default='sampled')
     parser.add_argument('--schema-context',choices=['include','omit'],default='include')
@@ -142,7 +145,7 @@ def main():
                                   enable_thinking=False,date_string='09 Nov 2026')
     template = tokenizer.get_chat_template()
     manifest = dict(protocol='ours-semantic-pilot-v1',systems=['ours'],model=args.model,
-        model_revision=args.revision,reasoning=False,interface=args.interface,prompt_style=args.prompt_style,
+        model_revision=args.revision,weight_precision=args.weight_precision,precision=precision_settings(args.weight_precision),reasoning=False,interface=args.interface,prompt_style=args.prompt_style,
         seed=args.seed,decoding=args.decoding,schema_context=args.schema_context,sampling=resident.sampling_config(args.decoding),completion_policy=args.policy,
         generation_seconds=args.generation_seconds,repetitions=1,retries=0,
         cross_document_kv=False,within_document_kv=True,
@@ -155,7 +158,7 @@ def main():
             vocab_size=config.vocab_size,tokenizer_size=len(tokenizer),eos_token_ids=sorted(eos),
             tokenizer_class=type(tokenizer).__name__,chat_template_sha256=hashlib.sha256(template.encode()).hexdigest(),
             generation_config=generation.to_dict(),chat_template_kwargs=dict(enable_thinking=False,date_string='09 Nov 2026')),
-        versions={p:importlib.metadata.version(p) for p in ('torch','transformers','xgrammar')},
+        versions={p:importlib.metadata.version(p) for p in (('torch','transformers','xgrammar','bitsandbytes') if args.weight_precision=='nf4' else ('torch','transformers','xgrammar'))},
         semantic_preflight=checks,comparison='saved historical correctness only; no paired timing claim')
     args.output.mkdir(parents=True,exist_ok=True)
     save_once(args.output/'manifest.json',manifest)
@@ -165,10 +168,15 @@ def main():
     export_vocabulary(info,tokenizer,eos,vocabulary)
     start = time.monotonic()
     model = AutoModelForCausalLM.from_pretrained(args.model,revision=args.revision,
-        dtype=torch.bfloat16,attn_implementation='sdpa',device_map={'':'cuda:0'}).eval()
+        **weight_loading_options(args.weight_precision),attn_implementation='sdpa',device_map={'':'cuda:0'}).eval()
+    loaded_4bit = bool(getattr(model, 'is_loaded_in_4bit', False))
+    if loaded_4bit != (args.weight_precision == 'nf4'):
+        raise RuntimeError('LOADED_WEIGHT_PRECISION_MISMATCH')
     write_immutable(args.output/'startups'/f'{time.time_ns()}.json',dict(
         model_load_seconds=time.monotonic()-start,gpu=torch.cuda.get_device_name(0),
-        model=args.model,model_revision=args.revision))
+        model=args.model,model_revision=args.revision,weight_precision=args.weight_precision,
+        is_loaded_in_4bit=loaded_4bit,model_dtype=str(model.dtype),
+        quantization_config=(model.config.quantization_config.to_dict() if hasattr(model.config.quantization_config,'to_dict') else model.config.quantization_config) if hasattr(model.config,'quantization_config') else None))
     session_type = resident.timed_session_class(backend)
     warmup = session_type(model,tokenizer,args.model,generation_seconds=60,instrument=True)
     warmup.generate(tokenizer.encode('Hello',add_special_tokens=False),1,phase='final')

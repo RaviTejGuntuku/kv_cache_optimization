@@ -81,6 +81,7 @@ class OptimizationPilotTests(unittest.TestCase):
                 self.assertEqual(kw['prompt_style'],'extraction_complete')
                 self.assertEqual(kw['decoding'],'greedy')
                 self.assertEqual(kw['model_id'],'Qwen/Qwen3-8B')
+                self.assertEqual(kw['weight_precision'],'bf16')
                 self.assertEqual(len(kw['model_revision']),40)
                 self.assertEqual(kw['schema_context'],'include')
                 self.assertTrue((args.output/'started'/'test.json').exists())

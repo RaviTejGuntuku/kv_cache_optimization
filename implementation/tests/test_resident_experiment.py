@@ -36,10 +36,12 @@ class ResidentTests(unittest.TestCase):
                 super().__init__(model, tokenizer, name, **kwargs)
         row = evaluate(self.task, 'unconstrained', None, None, None, Tokenizer(),
             SimpleNamespace(seed_phase=lambda _:None), NamedSession, 300, 0,
-            model_id='Qwen/Qwen3-14B', model_revision='a'*40)
+            model_id='Qwen/Qwen3-14B', model_revision='a'*40, weight_precision='nf4')
         self.assertEqual(names,['Qwen/Qwen3-14B'])
         self.assertEqual(row['model'],'Qwen/Qwen3-14B')
         self.assertEqual(row['model_revision'],'a'*40)
+        self.assertEqual(row['weight_precision'],'nf4')
+        self.assertTrue(row['precision']['quantization']['load_in_4bit'])
 
     def test_decoding_settings_and_baseline_diagnostics(self):
         from implementation.resident_experiment import SAMPLING, sampling_config

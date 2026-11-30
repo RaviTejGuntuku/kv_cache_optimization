@@ -2,6 +2,7 @@
 import re
 
 PINS = {
+    'mistralai/Mistral-Nemo-Instruct-2407': '04d8a90549d23fc6bd7f642064003592df51e9b3',
     'Qwen/Qwen3-8B': 'b968826d9c46dd6066d109eabc6255188de91218',
     'Qwen/Qwen3-14B': '40c069824f4251a91eefaf281ebe4c544efd3e18',
     'mistralai/Mistral-7B-Instruct-v0.3': 'c170c708c41dac9275d15a8fff4eca08d52bab71',
@@ -26,7 +27,7 @@ def require_text_causal_config(config):
 
 
 def chat_policy(model):
-    return 'system_in_first_user' if model == 'mistralai/Mistral-7B-Instruct-v0.3' else 'native'
+    return 'system_in_first_user' if model in {'mistralai/Mistral-7B-Instruct-v0.3', 'mistralai/Mistral-Nemo-Instruct-2407'} else 'native'
 
 
 def adapt_context(messages, model):
@@ -36,3 +37,25 @@ def adapt_context(messages, model):
     if len(messages) < 2 or messages[0]['role'] != 'system' or messages[1]['role'] != 'user':
         raise ValueError('SYSTEM_FIRST_USER_CONTEXT_REQUIRED')
     return [dict(messages[1],content=messages[0]['content']+'\n\n'+messages[1]['content'])] + messages[2:]
+
+
+def precision_settings(precision='bf16'):
+    if precision == 'bf16':
+        return dict(weight_precision='bf16', compute_dtype='bfloat16', quantization=None)
+    if precision == 'nf4':
+        return dict(weight_precision='nf4', compute_dtype='bfloat16', quantization=dict(
+            load_in_4bit=True, bnb_4bit_quant_type='nf4', bnb_4bit_compute_dtype='bfloat16',
+            bnb_4bit_use_double_quant=True))
+    raise ValueError('UNKNOWN_WEIGHT_PRECISION: ' + str(precision))
+
+
+def weight_loading_options(precision='bf16'):
+    import torch
+    settings = precision_settings(precision)
+    options = dict(dtype=torch.bfloat16)
+    if settings['quantization'] is not None:
+        from transformers import BitsAndBytesConfig
+        options['quantization_config'] = BitsAndBytesConfig(load_in_4bit=True,
+            bnb_4bit_quant_type='nf4', bnb_4bit_compute_dtype=torch.bfloat16,
+            bnb_4bit_use_double_quant=True)
+    return options
