@@ -1,0 +1,144 @@
+"""Local-only report of immutable, synced prompt-mode factorial outputs."""
+import argparse
+from collections import Counter
+import hashlib
+import html
+import json
+from pathlib import Path
+import statistics
+
+from experiments.analysis.optimization_semantic_report import evaluate, read
+from implementation.targeted_semantic_scoring import score
+
+
+def _unique(values, label):
+    if len(values) != len(set(values)):
+        raise ValueError('Duplicate '+label)
+
+
+def _require(actual, expected, label):
+    if actual != expected:
+        raise ValueError(f'{label} mismatch: {actual!r} != {expected!r}')
+
+
+def _summary(rows, scheduled):
+    latency = [r['output_latency_seconds'] for r in rows if isinstance(r.get('output_latency_seconds'),(int,float))]
+    return dict(observed=len(rows),pending=scheduled-len(rows),
+        schema=dict(Counter(r['schema'] for r in rows)), semantic=dict(Counter(r['semantic'] for r in rows)),
+        outcomes=dict(Counter(r['status'] for r in rows)),
+        output_latency_seconds=dict(measured=len(latency),median=statistics.median(latency) if latency else None,
+                                    total=sum(latency) if latency else None))
+
+
+def build_report(root, spec_path, *, scorer=score):
+    root, spec_path = Path(root), Path(spec_path)
+    spec=read(spec_path)
+    _unique(spec['tasks'],'scheduled tasks')
+    _unique([c['id'] for c in spec['configs']],'config IDs')
+    tasks_path=Path(spec['task_manifest'])
+    _require(hashlib.sha256(tasks_path.read_bytes()).hexdigest(),spec['task_manifest_sha256'],'Task manifest hash')
+    task_rows=read(tasks_path)['tasks']
+    _unique([t['id'] for t in task_rows],'task manifest IDs')
+    tasks={t['id']:t for t in task_rows}
+    if not set(spec['tasks']) <= tasks.keys():
+        raise ValueError('Unknown scheduled task')
+    reviews=read(Path(spec['reviews'])).get('decisions',[])
+    configurations={}
+    checks=('model','model_revision','source_revision','reasoning','seed','repetitions','retries',
+            'generation_seconds','prompt_style','cross_document_kv','within_document_kv','task_manifest_sha256')
+    for config in spec['configs']:
+        directory=root/config['id']; manifest_path=directory/'manifest.json'
+        files=sorted((directory/'evaluations').glob('*.json'))
+        records={}
+        if not manifest_path.exists():
+            if files:
+                raise ValueError('Evaluations without manifest: '+config['id'])
+        else:
+            manifest=read(manifest_path)
+            for key in checks:
+                _require(manifest.get(key),spec.get(key),config['id']+'/'+key)
+            for key in ('interface','schema_context','decoding'):
+                _require(manifest.get(key),config[key],config['id']+'/'+key)
+            _require(manifest.get('tasks'),spec['tasks'],config['id']+'/tasks')
+            for path in files:
+                row=read(path); task_id=row['id']
+                if task_id in records:
+                    raise ValueError('Duplicate result: '+config['id']+'/'+task_id)
+                if task_id not in spec['tasks']:
+                    raise ValueError('Unscheduled result: '+task_id)
+                _require(row.get('system'),'ours',task_id+'/system')
+                for key in ('schema_context','decoding'):
+                    _require(row.get(key),config[key],task_id+'/'+key)
+                # Interrupted reservations predate execution and lack these fields.
+                for key,expected in (('generation_interface',config['interface']),('reasoning',False),('seed',spec['seed']),('retries',0)):
+                    if row.get('status')!='interrupted' or key in row:
+                        _require(row.get(key),expected,task_id+'/'+key)
+                if 'mask_mode' in row:
+                    _require(row['mask_mode'],spec.get('mask_mode',2),task_id+'/mask_mode')
+                if row.get('generation_ran') is True:
+                    if 'schema' not in row or 'original_input' not in row:
+                        raise ValueError('Generated result lacks schema/input identity: '+task_id)
+                result=evaluate(row,tasks[task_id],reviews,scorer=scorer)
+                result.update(output=row.get('output'),schema_document=tasks[task_id]['schema'],
+                    error=row.get('generation',{}).get('result',{}),
+                    prompts=[c.get('conversation_messages',c.get('input_text')) for c in row.get('calls',[])],
+                    timing=row.get('timing',{}),mask_metrics=row.get('mask_metrics'),
+                    sampling=row.get('sampling',manifest.get('sampling')),
+                    mass_comparison_group=config['decoding'],
+                    output_latency_seconds=row.get('timing',{}).get('output_latency_seconds'),
+                    raw_file=str(path),raw_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+                records[task_id]=result
+        configurations[config['id']]=dict(config=config,records=records,
+            summary=_summary(list(records.values()),len(spec['tasks'])))
+    common=set(spec['tasks'])
+    for data in configurations.values():
+        common.intersection_update(data['records'])
+    matched=[task for task in spec['tasks'] if task in common]
+    for data in configurations.values():
+        data['matched_summary']=_summary([data['records'][task] for task in matched],len(matched))
+    return dict(protocol=spec['protocol'],spec=str(spec_path),spec_sha256=hashlib.sha256(spec_path.read_bytes()).hexdigest(),
+        task_order=spec['tasks'],matched_completed_tasks=matched,configurations=configurations,
+        interpretation='Development diagnostic; compare only the common completed task intersection. No winner selected. Missing measurements are null, not zero.',
+        mass_interpretation='Removed mass is grouped by decoding configuration: sampled uses temperature 0.6 before top-k/top-p; greedy uses raw-logit softmax (temperature 1). Do not interpret cross-decoding mass differences as a causal restrictiveness comparison.')
+
+
+def render_html(report):
+    esc=lambda value:html.escape(str(value))
+    cells=[]
+    for name,data in report['configurations'].items():
+        s=data['summary'];m=data['matched_summary']
+        cells.append('<tr>'+''.join('<td>'+esc(v)+'</td>' for v in
+            (name,s['observed'],s['pending'],s['schema'],s['semantic'],m['schema'],m['semantic'],m['output_latency_seconds']))+'</tr>')
+    details=[]
+    for task in report['task_order']:
+        details.append('<h2>'+esc(task)+'</h2><table><tr><th>Configuration</th><th>Outcome</th><th>Evidence</th></tr>')
+        for name,data in report['configurations'].items():
+            row=data['records'].get(task)
+            if row is None:
+                details.append('<tr><td>'+esc(name)+'</td><td>Pending</td><td></td></tr>');continue
+            evidence=''.join('<details><summary>'+title+'</summary><pre>'+esc(json.dumps(value,ensure_ascii=False,indent=2))+'</pre></details>'
+                for title,value in [('Output',row['output']),('Schema',row['schema_document']),('Semantic scoring',row['automatic_semantic']),
+                    ('Exact-output review',row['adjudication']),('Runtime result/errors',row['error']),('Prompts',row['prompts']),
+                    ('Timing',row['timing']),('Sampling configuration',row['sampling']),('Actual mask measurements ('+row['mass_comparison_group']+')',row['mask_metrics'])])
+            details.append('<tr><td>'+esc(name)+'</td><td>'+esc(f"{row['status']}; schema {row['schema']}; semantic {row['semantic']}")+'</td><td>'+evidence+'</td></tr>')
+        details.append('</table>')
+    return '<!doctype html><meta charset="utf-8"><title>Prompt-mode comparison</title><style>body{font:15px system-ui;margin:24px}td,th{border:1px solid #ccc;padding:8px;vertical-align:top}table{border-collapse:collapse;width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere}details{max-width:900px}</style><h1>Prompt-mode comparison</h1><p>'+esc(report['interpretation'])+'</p><p>'+esc(report['mass_interpretation'])+'</p><p>Common completed tasks: '+esc(len(report['matched_completed_tasks']))+'</p><table><tr><th>Configuration</th><th>Observed</th><th>Pending</th><th>All observed schema</th><th>All observed semantics</th><th>Matched schema</th><th>Matched semantics</th><th>Matched latency (seconds)</th></tr>'+''.join(cells)+'</table>'+''.join(details)
+
+
+def main():
+    parser=argparse.ArgumentParser(__doc__)
+    parser.add_argument('root',type=Path)
+    parser.add_argument('--spec',type=Path,default=Path('experiments/specs/prompt_modes/20261129_matrix.json'))
+    parser.add_argument('--out',type=Path,required=True)
+    args=parser.parse_args()
+    report=build_report(args.root,args.spec)
+    # Derived files cannot replace raw inputs.
+    if args.out.resolve()==args.root.resolve() or args.out.resolve() in [p.resolve() for p in args.root.glob('*/evaluations')]:
+        raise ValueError('Use a separate derived report directory')
+    args.out.mkdir(parents=True,exist_ok=True)
+    (args.out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    (args.out/'index.html').write_text(render_html(report))
+    print(json.dumps({'matched':len(report['matched_completed_tasks']),'configs':{k:v['summary'] for k,v in report['configurations'].items()}}))
+
+
+if __name__=='__main__':main()
