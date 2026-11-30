@@ -3,6 +3,24 @@
 Updated2026-11-29. New goal contract: [GOAL.md](GOAL.md).
 User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptance entries below are historical and superseded.
 
+## Current RunPod comparison — 2026-11-30 06:20 Central
+
+User approved four GPUs, then prioritized ours versus XGrammar only and no
+repetitions. Frozen60 ×4models ×2systems ×cold/resident =960 evaluations.
+Reasoningoff, greedy, mask2, typedseed hidden schema, no retries; orderedXGrammar
+has actual forced-token decoding enabled. Initial five-task pilot remains separate.
+
+Two live pods, each2×L40S48GB: tj4utje7mook6m and877htdxgwo1ou1, $2.18/h each
+($4.36/h total plus storage). Four-hour guards enabled, deadlines16:06:33UTC and
+16:06:46UTC. Native dependencies/model downloads underway; generation not launched
+yet. Source393323101, raw destinationexperiments/results/20261130_feature60_comparison.
+32 CPU regression checks pass. Validation memory separated from generator memory;
+initial prompt construction charged to generation consistently. GPU pilot remains gate.
+
+The snapshots below are historical and superseded where they conflict with this
+current scope. The user accepts38/60 old-suite reviewed semantic passes as the
+prompt-freeze point; new60 must not be used for further prompt selection.
+
 ## User steering: freeze prompts and review new60 protocol — 2026-11-30
 
 User accepts38/60 as a practical stopping point and redirects priority to new60.
