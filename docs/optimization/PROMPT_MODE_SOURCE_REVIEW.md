@@ -1,4 +1,6 @@
-# Prompt-mode source review — initial snapshot
+# Prompt-mode source review — final stopped-session snapshot
+
+**Final review covers all 93 synced result cells.** The sections below retain the initial and intermediate audit history; the final section supersedes their pending counts.
 
 Reviewed the first **44 synced result cells**, grouped into **32 unique (task, exact-output-hash) pairs**. Configuration/model labels were not used to decide correctness. The review pools every available configuration; it does not compare unequal completed task sets or nominate a winner.
 
@@ -39,3 +41,13 @@ The matrix was still running at review time. This is an initial auditable overla
 Reviewed six additional unique outputs, bringing coverage to **74 cells / 38 unique pairs**. All prior 32 verdicts are preserved. The new decisions are one source-faithful M176 pass and five failures: empty T03 user list, two B1095 policy/field corruption variants, and two B899 missing endpoint/record variants. There are no new paraphrase corrections in this refresh.
 
 Updated deduplicated totals: **12 passes, 21 fails, 5 unavailable**. These remain mode-neutral review totals, not a configuration ranking. The same three proposed automatic-score corrections above remain. Input hashes use the report's canonical `json.dumps(sort_keys=True,separators=(comma,colon),ensure_ascii=True)` UTF-8 SHA-256 convention; content and prior verdicts are unchanged. The final 96-cell review is still pending.
+
+## Final review: all 93 synced result cells
+
+The approved session has stopped. Reviewed all **93 available result cells**, grouped into **41 unique task/output-hash pairs**. The three remaining administrative cells (two started, one not started) receive **no semantic verdict**; they are not silently counted as semantic failures or successes.
+
+The final three newly observed pairs are two no-document outcomes (B1095 runtime failure and B159 deadline) and one genuine B159 failure: escaped JSON fragments appear inside property names instead of the source-specified API fields. Prior 38 exact-hash verdicts and reasons are unchanged.
+
+Final deduplicated review totals: **12 passes, 22 fails, 7 unavailable**. All 93 cells inherit only their exact task/output-hash decision. No additional paraphrase corrections were warranted: the same three corrections documented above remain (two M262 action-list representations and one B159 unspecified annotation key).
+
+This review does not choose a configuration. Configuration comparisons belong in the report, using matched task sets and explicit administrative censoring. No verdict was based on mode identity, relative ranking, or whether a correction would help a particular configuration. The source, frozen scoring profile, raw measurements, and experimental specification remain unchanged. Canonical input hashes were checked for all decision rows.
