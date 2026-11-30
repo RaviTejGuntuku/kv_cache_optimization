@@ -223,7 +223,7 @@ def score(task, value):
                 if len(set(observed))!=len(observed) or Counter(wanted)!=Counter(observed):
                     issue(path,'source_record_identity_mismatch',expected=wanted,actual=observed);return
                 lookup=dict(zip(observed,actual));actual=[lookup[k] for k in wanted]
-            elif mode=='order_review' and expected!=actual and Counter(map(fact_key,expected))==Counter(map(fact_key,actual)):
+            elif mode=='order_review' and fact_key(expected)!=fact_key(actual) and Counter(map(fact_key,expected))==Counter(map(fact_key,actual)):
                 issue(path,'Order changed; source ordering needs review','review',expected,actual);return
             for i,(a,b) in enumerate(zip(expected,actual)):compare(a,b,pointer(path,i))
             return

@@ -25,6 +25,22 @@ class FeatureCoverageScoringTests(unittest.TestCase):
                 result=scoring.score(t,t['reference'])
                 self.assertEqual(result['status'],'semantic_pass',result)
 
+    def test_all_serialized_references_pass_exact_decimal_parser(self):
+        from implementation.run_semantic_tasks import exact_json, parse_json
+        for task in self.tasks.values():
+            with self.subTest(id=task['id']):
+                value=parse_json(exact_json(task['reference']))
+                result=scoring.score(task,value)
+                self.assertEqual(result['status'],'semantic_pass',result)
+
+    def test_real_unreviewed_array_permutation_still_needs_review(self):
+        task=self.task('benchson_train-o61781')
+        value=deepcopy(task['reference'])
+        value['boards'][0]['sources'].reverse()
+        result=scoring.score(task,value)
+        self.assertEqual(result['status'],'unscored')
+        self.assertTrue(any(issue['reason'].startswith('Order changed') for issue in result['issues']))
+
     def test_all_aliases_preserve_existing_verdicts(self):
         aliases=[t for t in self.tasks.values() if t['historical_task_id']]
         self.assertEqual(len(aliases),26)
