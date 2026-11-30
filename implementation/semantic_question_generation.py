@@ -85,12 +85,14 @@ class LocalAnswerEngine:
 
 
 def generate_semantic_questions(session, prepared, holes, linked, artifact_path, *,
-                                measure_mass=True, observer=None):
+                                measure_mass=True, observer=None, schema_context='include'):
     """Reasoning off, fresh document context, exact answer tokens retained in KV."""
     if session.ids or session.calls or getattr(session, 'cache', None) is not None:
         raise ValueError('FRESH_MODEL_SESSION_REQUIRED')
     case = prepared['case']
-    messages = build_context(case['task'], case.get('source', ''), case['schema'])
+    context_metadata = {}
+    messages = build_context(case['task'], case.get('source', ''), case['schema'],
+                             schema_context=schema_context, context_metadata=context_metadata)
     trace, registry = [], OptionRegistry()
     previous_ids = None
     acknowledgement = None
@@ -122,7 +124,7 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
             else:
                 messages.append(dict(role='user', content=question))
             ids = append_prompt_ids(session.tokenizer, messages, previous_ids, reasoning=False)
-            entry = dict(protocol=PROTOCOL, decision=deepcopy(decision), question=question,
+            entry = dict(protocol=PROTOCOL, schema_context=schema_context, context_metadata=deepcopy(context_metadata), decision=deepcopy(decision), question=question,
                          lowering=lowered.metadata, model_call_started=False,
                          input_tokens=len(ids), cached_prefix_tokens=common_prefix_length(ids, session.ids))
             trace.append(entry)
@@ -176,7 +178,7 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
                 entry['mask_metrics'] = deepcopy(engine.metrics)
                 if len(session.calls) > before:
                     last = session.calls[-1]
-                    last.update(protocol=PROTOCOL, conversation_messages=deepcopy(messages),
+                    last.update(protocol=PROTOCOL, schema_context=schema_context, conversation_messages=deepcopy(messages),
                                 hole=dict(target=decision['path'], kind=decision['kind'], index=len(trace)-1),
                                 mask_metrics=entry['mask_metrics'], lowering=lowered.metadata)
                     entry['call'] = last
@@ -218,6 +220,7 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
         raise AssertionError('SCHEMA_VIOLATING_SEMANTIC_SUCCESS')
     observe('validation_done')
     return dict(result=result, trace=trace, messages=messages, protocol=PROTOCOL, schema_valid=valid,
+                schema_context=schema_context, context_metadata=context_metadata,
                 output=result.get('json_text', exact_json(result['value']) if result['status']=='success' else ''),
                 mask_metrics=aggregate_mask_metrics(trace), generated_tokens=generated_tokens,
                 sampled_tokens=generated_tokens, inserted_tokens=0,

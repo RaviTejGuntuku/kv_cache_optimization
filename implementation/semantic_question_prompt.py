@@ -6,6 +6,8 @@ here. The caller supplies legal alternatives and ordered fields from its plan.
 from dataclasses import dataclass
 from enum import Enum
 import json
+import hashlib
+from decimal import Decimal
 from typing import Any
 from implementation.run_semantic_tasks import exact_json
 
@@ -96,13 +98,74 @@ PROTOCOL = (
 )
 
 
-def build_context(task, source, schema):
+def _remove_schema_objects(text, schema, field):
+    """Remove only complete JSON objects structurally equal to the schema."""
+    if not isinstance(text, str) or not isinstance(schema, dict):
+        return text, []
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            if key in result:
+                raise ValueError('Duplicate JSON key')
+            result[key] = value
+        return result
+    def equal(left, right):
+        if isinstance(left, bool) or isinstance(right, bool):
+            return type(left) is type(right) and left == right
+        if isinstance(left, dict) and isinstance(right, dict):
+            return left.keys() == right.keys() and all(equal(left[k], right[k]) for k in left)
+        if isinstance(left, list) and isinstance(right, list):
+            return len(left) == len(right) and all(equal(a,b) for a,b in zip(left,right))
+        return left == right
+    def invalid_constant(value):
+        raise ValueError('Non-JSON number: ' + value)
+    decoder = json.JSONDecoder(parse_float=Decimal, object_pairs_hook=pairs,
+                              parse_constant=invalid_constant)
+    target = decoder.decode(exact_json(schema))
+    spans, pieces, cursor, kept = [], [], 0, 0
+    while cursor < len(text):
+        start = text.find('{', cursor)
+        if start < 0:
+            break
+        try:
+            value, end = decoder.raw_decode(text, start)
+        except ValueError:
+            cursor = start + 1
+            continue
+        cursor = end
+        if equal(value, target):
+            pieces.append(text[kept:start])
+            kept = end
+            spans.append(dict(field=field, start=start, end=end,
+                sha256=hashlib.sha256(text[start:end].encode('utf-8')).hexdigest(),
+                utf8_bytes=len(text[start:end].encode('utf-8'))))
+    pieces.append(text[kept:])
+    return ''.join(pieces), spans
+
+
+def build_context(task, source, schema, *, schema_context='include', context_metadata=None):
     """Store source exactly once, without deleting embedded upstream instructions.
 
     JSON quoting is reversible; strings are not trimmed or rewritten. An exactly serialized schema already embedded in task/source is not appended
     again. Callers may supply None when another upstream spelling embeds it; no
-    arbitrary prose pruning or schema-text parsing is performed.
+    arbitrary prose pruning is performed. Omit mode additionally removes exact
+    matching JSON schema objects from task/source, recording original offsets
+    and hashes only in the optional caller-owned audit dictionary.
     """
+    if schema_context not in {'include', 'omit'}:
+        raise ValueError('INVALID_SCHEMA_CONTEXT: ' + str(schema_context))
+    removed = []
+    if schema_context == 'omit':
+        task, task_spans = _remove_schema_objects(task, schema, 'task')
+        source, source_spans = _remove_schema_objects(source, schema, 'source')
+        removed = task_spans + source_spans
+    if context_metadata is not None:
+        context_metadata.update(schema_context=schema_context, removed_schema_spans=removed,
+                                offsets='Unicode character offsets in original field')
+    if schema_context == 'omit':
+        protocol = PROTOCOL.replace('original task, source, and schema as data', 'task and source as data')
+        return [dict(role='system', content=protocol),
+                dict(role='user', content=_json({'request_data': dict(task=task, source=source)}))]
     data = dict(task=task, source=source)
     normalized = json.loads(exact_json(schema))
     spellings = (_json(schema), json.dumps(normalized), json.dumps(normalized, ensure_ascii=False),

@@ -176,7 +176,7 @@ class PreparedSchema:
         finally:
             self._lock.release()
 
-    def generate_semantic(self, session, task, source='', *, task_id='prepared', observer=None):
+    def generate_semantic(self, session, task, source='', *, task_id='prepared', observer=None, schema_context='include'):
         """Experimental semantic questions; one answer per local decision, no retry."""
         from implementation.semantic_question_generation import generate_semantic_questions
         self._acquire()
@@ -188,7 +188,7 @@ class PreparedSchema:
             prepared = deepcopy(self._prepared)
             prepared['case'].update(task=task, source=source, id=task_id)
             result = generate_semantic_questions(session, prepared, self._holes, self._masks,
-                self._runtime_artifact, measure_mass=self.measure_mass, observer=observer)
+                self._runtime_artifact, measure_mass=self.measure_mass, observer=observer, schema_context=schema_context)
             result['artifact_reuse'] = dict(schema_plan_reused=True, scalar_tables_reused=True,
                 local_constructor_token_tables_reused=False, loaded_from=self.timings['mode'],
                 schema_sha256=digest(prepared['case']['schema']))
