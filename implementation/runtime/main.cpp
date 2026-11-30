@@ -22,6 +22,22 @@ struct Stop { J response; };
 void error(const std::string& code, const std::string& detail) {
     throw Stop{J{{"status","error"},{"code",code},{"message",detail}}};
 }
+// The stream value is already valid JSON. Remove only framing whitespace,
+// retaining exact number lexemes and every byte inside quoted strings.
+std::string compact_stream_response_value(const std::string& wire) {
+    std::string out;out.reserve(wire.size());
+    bool quoted=false,escaped=false;
+    for(char c:wire) {
+        if(quoted) {
+            out+=c;
+            if(escaped) escaped=false;
+            else if(c=='\\') escaped=true;
+            else if(c=='"') quoted=false;
+        } else if(c=='"') {quoted=true;out+=c;}
+        else if(c!=' ' && c!='\t' && c!='\n' && c!='\r') out+=c;
+    }
+    return out;
+}
 size_t cost(const J& v) { return v.dump().size(); }
 std::string pointer(const std::string& name) {
     std::string out;
@@ -1340,7 +1356,7 @@ int main(int argc,char** argv) {
                 } else if(operation=="finish") {
                     if(!frontier.complete()) error("MODEL_OUTPUT_INCOMPLETE","JSON frontier cannot finish");
                     auto wire=frontier.finish();
-                    std::cout<<"{\"status\":\"success\",\"value\":"<<wire<<",\"json_text\":"<<J(wire).dump()<<",\"output_bytes\":"<<wire.size()<<"}\n";
+                    std::cout<<"{\"status\":\"success\",\"value\":"<<compact_stream_response_value(wire)<<",\"json_text\":"<<J(wire).dump()<<",\"output_bytes\":"<<wire.size()<<"}\n";
                     return 0;
                 } else error("INVALID_REQUEST","Unknown stream operation");
             }
