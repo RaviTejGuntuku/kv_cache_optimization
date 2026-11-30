@@ -95,6 +95,8 @@ class SemanticGenerationTests(unittest.TestCase):
         self.assertEqual(metrics['steps'], 4)
         self.assertEqual(metrics['argmax_blocked_steps'], 0)
         self.assertNotIn('syntax_removed_mass_sum', metrics)
+        self.assertTrue(metrics['per_step'][-1]['eos_allowed'])
+        self.assertEqual(metrics['per_step'][-1]['token'], 256)
 
     def test_optional_null_false_zero_are_not_missing(self):
         for typ, wire, value in [('null','null',None), ('boolean','false',False), ('integer','0',0)]:
@@ -132,6 +134,8 @@ class SemanticGenerationTests(unittest.TestCase):
         self.assertEqual([t['decision']['kind'] for t in result['trace']], ['MAP_VALUE'])
         self.assertIn('complete mapping', result['trace'][0]['question'])
         self.assertGreater(result['trace'][0]['mask_metrics']['steps'], 0)
+        self.assertFalse(result['trace'][0]['mask_metrics']['per_step'][0]['eos_allowed'])
+        self.assertTrue(result['trace'][0]['mask_metrics']['per_step'][-1]['eos_allowed'])
         with self.assertRaisesRegex(AssertionError, 'token blocked'):
             self.run_case(schema, ['{"enabled":true,"enabled":false}'], {})
 

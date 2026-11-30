@@ -58,6 +58,19 @@ class MaskModesTests(unittest.TestCase):
         greedy.mask(torch.tensor([0., 2.]))
         self.assertEqual(greedy.metrics['distribution'], 'raw_logit_softmax_for_greedy')
 
+    def test_token_and_eos_diagnostics_do_not_change_mask(self):
+        engine = MaskEngine(fixed_mask([0, 2]), 'full', mode=2, temperature=0, measure=True)
+        engine.eos_ids = {2}
+        logits = torch.tensor([2., 5., 1.])
+        engine.mask(logits)
+        self.assertEqual(logits.tolist(), [2., -float('inf'), 1.])
+        engine.accept(0)
+        step = engine.metrics['per_step'][0]
+        self.assertEqual(step['argmax_token'], 1)
+        self.assertEqual(step['token'], 0)
+        self.assertEqual(step['allowed_tokens'], 2)
+        self.assertTrue(step['eos_allowed'])
+
     def test_subset_and_cleanup(self):
         full, syntax = fixed_mask([0, 1]), fixed_mask([0])
         engine = MaskEngine(full, 'full', mode=2, temperature=1, measure=True, shadow=syntax)

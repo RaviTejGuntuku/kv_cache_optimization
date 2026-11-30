@@ -45,6 +45,7 @@ class LocalAnswerEngine:
         row = dict(argmax_token=int(logits.argmax()),
                    argmax_blocked=not bool(allowed[logits.argmax()]),
                    allowed_tokens=int(allowed.sum()), prefix_bytes=len(self.wire),
+                   eos_allowed=any(bool(allowed[t]) for t in self.eos),
                    mask_sha256=hashlib.sha256(bytes(allowed.cpu().tolist())).hexdigest())
         if self.measure:
             probabilities = torch.softmax(logits.float() / (self.temperature or 1.), dim=-1)
@@ -175,6 +176,8 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
                 # not abort a valid answer or be treated as a sound superset.
                 engine = linked.make_engine(decision, 2, temperature=temperature, measure=False)
                 engine.measure = measure_mass
+            if isinstance(engine, MaskEngine):
+                engine.eos_ids = frozenset(session.eos)
             setup_seconds = time.perf_counter() - setup_start
             mask_prepare_seconds += setup_seconds
             entry.update(hole_token_allowance=budget, mask_prepare_seconds=setup_seconds)

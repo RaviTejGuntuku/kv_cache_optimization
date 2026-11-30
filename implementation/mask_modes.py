@@ -78,6 +78,7 @@ class MaskEngine:
         self.steps = []
         self.closed = False
         self.completion_control = None
+        self.eos_ids = None
 
     def mask(self, logits):
         import torch
@@ -105,7 +106,10 @@ class MaskEngine:
             def removed(bits):
                 return max(0.0, min(1.0, float(probabilities[~bits].sum().item())))
             row = dict(removed_mass=removed(active_allowed),
-                       argmax_blocked=not bool(active_allowed[original.argmax()].item()))
+                       argmax_blocked=not bool(active_allowed[original.argmax()].item()),
+                       argmax_token=int(original.argmax()), allowed_tokens=int(active_allowed.sum()))
+            if self.eos_ids is not None:
+                row['eos_allowed'] = any(bool(active_allowed[t]) for t in self.eos_ids)
             if syntax_allowed is not None:
                 row['syntax_removed_mass'] = removed(syntax_allowed)
                 row['additional_constraint_mass'] = max(0.0, row['removed_mass'] - row['syntax_removed_mass'])
@@ -118,6 +122,8 @@ class MaskEngine:
         if self.completion_control is not None:
             self.completion_control.accept(token)
         self.tokens.append(token)
+        if self.measure and self.steps:
+            self.steps[-1]['token'] = int(token)
 
     @property
     def metrics(self):
