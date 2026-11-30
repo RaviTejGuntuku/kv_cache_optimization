@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from experiments.analysis.prompt_mode_report import build_report,render_html
+from experiments.analysis.prompt_mode_report import build_report,render_html,render_detail,write_report
 
 
 class PromptModeReportTests(unittest.TestCase):
@@ -70,8 +70,25 @@ class PromptModeReportTests(unittest.TestCase):
 
     def test_html_escapes_output(self):
         path=self.raw/'c0'/'evaluations'/'a.json';row=json.loads(path.read_text());row['output']='"<script>bad</script>"';path.write_text(json.dumps(row))
-        page=render_html(self.report())
+        report=self.report()
+        page=render_detail('c0',report['configurations']['c0']['records']['a'])
         self.assertNotIn('<script>bad',page);self.assertIn('&lt;script&gt;',page)
+
+    def test_details_externalized_and_prompts_readable(self):
+        path=self.raw/'c0'/'evaluations'/'a.json';row=json.loads(path.read_text())
+        row['calls']=[{'conversation_messages':[{'role':'user','content':'LINE ONE\nLINE TWO'}],
+                       'mask_metrics':{'per_step':[{'removed_mass':0.2}]},'text':'answer'}]
+        path.write_text(json.dumps(row))
+        before=path.read_bytes();report=self.report();out=self.root/'report'
+        write_report(report,out)
+        index=(out/'index.html').read_text();detail=(out/'details'/'c0--a.html').read_text()
+        self.assertIn('/prompt-mode-report/details/c0--a.html',index)
+        self.assertNotIn('LINE ONE',index)
+        self.assertNotIn('per_step',index)
+        self.assertIn('LINE ONE\nLINE TWO',detail)
+        self.assertIn('Mask measurements for this call',detail)
+        self.assertIn('Raw source SHA-256',detail)
+        self.assertEqual(path.read_bytes(),before)
 
 
 if __name__=='__main__':unittest.main()

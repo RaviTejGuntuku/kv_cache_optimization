@@ -6,6 +6,7 @@ import html
 import json
 from pathlib import Path
 import statistics
+import re
 
 from experiments.analysis.optimization_semantic_report import evaluate, read
 from implementation.targeted_semantic_scoring import score
@@ -80,6 +81,8 @@ def build_report(root, spec_path, *, scorer=score):
                         raise ValueError('Generated result lacks schema/input identity: '+task_id)
                 result=evaluate(row,tasks[task_id],reviews,scorer=scorer)
                 result.update(output=row.get('output'),schema_document=tasks[task_id]['schema'],
+                    original_input=tasks[task_id]['input'],source=tasks[task_id].get('source'),
+                    calls=[{k:c.get(k) for k in ('conversation_messages','input_text','text','mask_metrics','seconds')} for c in row.get('calls',[])],
                     error=row.get('generation',{}).get('result',{}),
                     prompts=[c.get('conversation_messages',c.get('input_text')) for c in row.get('calls',[])],
                     timing=row.get('timing',{}),mask_metrics=row.get('mask_metrics'),
@@ -116,13 +119,75 @@ def render_html(report):
             row=data['records'].get(task)
             if row is None:
                 details.append('<tr><td>'+esc(name)+'</td><td>Pending</td><td></td></tr>');continue
-            evidence=''.join('<details><summary>'+title+'</summary><pre>'+esc(json.dumps(value,ensure_ascii=False,indent=2))+'</pre></details>'
-                for title,value in [('Output',row['output']),('Schema',row['schema_document']),('Semantic scoring',row['automatic_semantic']),
-                    ('Exact-output review',row['adjudication']),('Runtime result/errors',row['error']),('Prompts',row['prompts']),
-                    ('Timing',row['timing']),('Sampling configuration',row['sampling']),('Actual mask measurements ('+row['mass_comparison_group']+')',row['mask_metrics'])])
+            evidence='<a href="/prompt-mode-report/details/'+detail_filename(name,task)+'">Inspect output, source, errors and prompts</a>'
             details.append('<tr><td>'+esc(name)+'</td><td>'+esc(f"{row['status']}; schema {row['schema']}; semantic {row['semantic']}")+'</td><td>'+evidence+'</td></tr>')
         details.append('</table>')
     return '<!doctype html><meta charset="utf-8"><title>Prompt-mode comparison</title><style>body{font:15px system-ui;margin:24px}td,th{border:1px solid #ccc;padding:8px;vertical-align:top}table{border-collapse:collapse;width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere}details{max-width:900px}</style><h1>Prompt-mode comparison</h1><p>'+esc(report['interpretation'])+'</p><p>'+esc(report['mass_interpretation'])+'</p><p>Common completed tasks: '+esc(len(report['matched_completed_tasks']))+'</p><table><tr><th>Configuration</th><th>Observed</th><th>Pending</th><th>All observed schema</th><th>All observed semantics</th><th>Matched schema</th><th>Matched semantics</th><th>Matched latency (seconds)</th></tr>'+''.join(cells)+'</table>'+''.join(details)
+
+
+def detail_filename(config, task):
+    if not all(re.fullmatch(r'[A-Za-z0-9_.-]+', value) for value in (config,task)):
+        raise ValueError('Unsafe detail identifier')
+    return config+'--'+task+'.html'
+
+
+def render_detail(config, row):
+    esc=lambda value:html.escape(str(value))
+    def pretty(value):
+        return json.dumps(value,ensure_ascii=False,indent=2)
+    def section(title, value, *, text=False, opened=False):
+        body=value if text and isinstance(value,str) else pretty(value)
+        return '<details'+(' open' if opened else '')+'><summary>'+esc(title)+'</summary><pre>'+esc(body)+'</pre></details>'
+    output=row['output']
+    try:
+        parsed=json.loads(output) if isinstance(output,str) else output
+    except (ValueError,TypeError):
+        parsed={'parse_error':'Output is not a complete JSON document; inspect exact wire below.'}
+    parts=['<!doctype html><meta charset="utf-8"><title>'+esc(row['task'])+'</title>',
+           '<style>body{font:16px system-ui;max-width:1100px;margin:24px auto;padding:0 18px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f6f8;padding:12px}summary{cursor:pointer;padding:8px;font-weight:600}article{border:1px solid #ddd;margin:12px 0;padding:12px}</style>',
+           '<a href="/prompt-mode-results">Back to comparison</a><h1>'+esc(row['task'])+'</h1><p>'+esc(config)+'</p>',
+           '<p>'+esc(f"{row['status']}; schema {row['schema']}; semantic {row['semantic']}")+'</p>',
+           '<p>Raw source SHA-256: <code>'+esc(row['raw_sha256'])+'</code></p>',
+           '<p>Input identity: <code>'+esc(row['input_sha256'])+'</code></p>',
+           section('Parsed output (display view; exact wire below)',parsed,opened=True),
+           section('Exact output wire',output,text=True),'<h2>Original input</h2>']
+    original=row['original_input']
+    if isinstance(original,dict):
+        for key,value in original.items():
+            parts.append(section(key,value,text=isinstance(value,str),opened=True))
+    else:
+        parts.append(section('Original input',original,text=isinstance(original,str),opened=True))
+    source=row.get('source')
+    if source is not None:
+        parts.append(section('Source',source,text=isinstance(source,str)))
+    for title,key in [('Schema','schema_document'),('Semantic scoring','automatic_semantic'),
+                      ('Exact-output review','adjudication'),('Runtime result/errors','error'),
+                      ('Timing','timing'),('Sampling configuration','sampling'),('Aggregate mask measurements','mask_metrics')]:
+        parts.append(section(title,row.get(key)))
+    parts.append('<h2>Model calls</h2>')
+    for index,call in enumerate(row.get('calls',[]),1):
+        parts.append('<details><summary>Call '+str(index)+'</summary>')
+        messages=call.get('conversation_messages')
+        if isinstance(messages,list):
+            for n,message in enumerate(messages,1):
+                parts.append(section('Message '+str(n)+' — '+message.get('role','unknown'),message.get('content'),text=True))
+        else:
+            parts.append(section('Input text',call.get('input_text'),text=True))
+        parts.append(section('Model answer',call.get('text'),text=True))
+        parts.append(section('Mask measurements for this call',call.get('mask_metrics')))
+        parts.append('</details>')
+    return ''.join(parts)
+
+
+def write_report(report, destination):
+    destination=Path(destination)
+    destination.mkdir(parents=True,exist_ok=True)
+    (destination/'details').mkdir(exist_ok=True)
+    for config,data in report['configurations'].items():
+        for task,row in data['records'].items():
+            (destination/'details'/detail_filename(config,task)).write_text(render_detail(config,row))
+    (destination/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    (destination/'index.html').write_text(render_html(report))
 
 
 def main():
@@ -135,9 +200,7 @@ def main():
     # Derived files cannot replace raw inputs.
     if args.out.resolve()==args.root.resolve() or args.out.resolve() in [p.resolve() for p in args.root.glob('*/evaluations')]:
         raise ValueError('Use a separate derived report directory')
-    args.out.mkdir(parents=True,exist_ok=True)
-    (args.out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
-    (args.out/'index.html').write_text(render_html(report))
+    write_report(report,args.out)
     print(json.dumps({'matched':len(report['matched_completed_tasks']),'configs':{k:v['summary'] for k,v in report['configurations'].items()}}))
 
 
