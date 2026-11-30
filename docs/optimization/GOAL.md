@@ -5,6 +5,27 @@ optimization goal and its three deferred rejection cases. Entry point for the
 implementation agent: this file, then STATUS.md. The active goal must retain this
 entire scope across turns; finishing a convenient slice is not completion.
 
+## Success priorities — user clarification, 2026-11-30
+
+1. Schema-valid successful completion is the primary objective. For admitted
+   supported tasks, establish the conformance and bounded-completion contract under
+   explicit execution limits. Track all scheduled tasks: configuration refusals,
+   runtime failures and deadlines are not successful completions.
+2. Demonstrate latency advantages on some meaningful task classes, while reporting
+   the entire frozen suite and matched successful-output timing. Overall latency
+   superiority is not required. Preserve separate cold and reusable-artifact costs.
+3. Semantic accuracy remains a measured guardrail. Trailing XGrammar is acceptable;
+   semantic parity is no longer a completion requirement or the sole optimization
+   objective. Fix evidenced context/interface defects, but do not keep tuning a
+   frozen dataset merely to maximize its score. No numeric acceptable-regression
+   threshold has been agreed; report residual errors and tradeoffs explicitly.
+
+CPU tests or absence of invalid completed outputs alone do not establish the full
+completion guarantee. A token/context bound does not guarantee a wall-clock deadline.
+Performance claims require matched settings; do not select tasks by observed wins.
+This clarification supersedes earlier semantic-first priorities below and in the
+optimization workflow. Existing frozen manifests and raw results remain unchanged.
+
 ## Priority and sequence
 
 1. Checkpoint relevant project changes on main and push to origin, preserving
@@ -14,7 +35,8 @@ entire scope across turns; finishing a convenient slice is not completion.
    hypotheses and tested causes. Existing fixes are hypotheses until model-tested.
 3. Implement exact general mechanisms covering the six in-scope old rejections and explicit rejection of M-eval-287/T20, per
    SUPPORT.md, and repair semantic-loss mechanisms. Schema correctness remains a
-   non-negotiable invariant; semantic validity is the primary optimization target.
+   non-negotiable invariant; successful bounded completion is the primary target.
+   Repair evidenced semantic defects without requiring semantic superiority.
 4. Build and freeze a NEW 60-task extraction suite exercising the declared feature
    set, especially verified baseline gaps, per EXPERIMENT.md. Keep the old60 as
    a separate regression cohort; never overwrite its manifest or results.
@@ -22,8 +44,8 @@ entire scope across turns; finishing a convenient slice is not completion.
    correctness as reference on matching tasks. Expand ours-only checks before fresh
    comparison. Once improvement is evidenced, compare ours against XGrammar with
    jump-forward ON and any_order=False. Apply this staging to new60; no historical
-   baseline claims for new tasks lacking saved outputs. Semantic correctness first,
-   performance second; retain versioned code cohorts.
+   baseline claims for new tasks lacking saved outputs. Prioritize valid completion,
+   then performance; measure semantic accuracy throughout. Retain versioned cohorts.
 6. Deliver reproducible results, website, source commits, measurements and an honest
    comparison against optimized baselines. No publication/superiority guarantee.
 
@@ -61,16 +83,16 @@ session is authorized by this document. Apply AGENTS.md session/guard rules.
 | G2 Support | Six acceptance targets compile, prepare, disk-load and generate conforming outputs; M-eval-287 and T20 are rejected by general structural rules under declared production execution settings; general rules and negative tests, no task-ID shortcuts |
 | G3 Interface | Continuous-prefix candidate and reasonable prompt controls tested; exact wire/KV handoff, optional fields, enums, branches and lists covered; confirmed engine defects have regressions |
 | G4 Workload | Frozen60 extraction tasks with provenance, source-answer rubrics and feature/constraint activation matrix; any sourcing gap explicitly resolved with user before claiming full coverage |
-| G5 Evaluation | Ours-only improvement evidenced first, then same-model fresh ours versus XGrammar(jump-forward ON, any_order=False); historical other baselines labeled; semantic and schema outcomes separate; all scheduling outcomes and measurements retained; semantic feedback loop completed |
+| G5 Evaluation | Ours-only improvement evidenced first, then same-model fresh ours versus XGrammar(jump-forward ON, any_order=False); historical other baselines labeled; semantic and schema outcomes separate; all scheduling outcomes and measurements retained; completion and timing evidence reported, with residual semantic errors assessed |
 | G6 Delivery | Website and figures verified, source/configs/results reproducible, final accounting and resource cleanup, final commits pushed |
 
 Do not declare success from CPU acceptance alone, schema validity alone, fewer tokens
 from omitted facts, or a smaller selected task cohort. Six acceptance targets and two expected rejections remain the support contract,
 not a claim that general arbitrary uniqueness/interactions are tractable. If a case
 needs broader scope, show the exact obstruction and proposed constructor; do not
-silently keep the old exclusion. If semantic regressions persist after tested
-mechanism changes, present evidence and seek a scope decision instead of calling
-that goal complete. Performance wins are desirable, not permission to alter scoring
+silently keep the old exclusion. Residual semantic errors may be accepted under the
+2026-11-30 priority clarification; document their extent and evidence without
+claiming semantic parity. Performance wins are not permission to alter scoring
 or substitute easier workloads. No fixed invented pass threshold overrides these
 requirements. Report residual model errors honestly; do not attribute every error
 to the harness without evidence.

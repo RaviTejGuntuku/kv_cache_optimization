@@ -3,6 +3,26 @@
 Updated2026-11-29. New goal contract: [GOAL.md](GOAL.md).
 User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptance entries below are historical and superseded.
 
+## Revised priorities — 2026-11-30
+
+User accepts trailing XGrammar on semantic accuracy. Primary objective is
+schema-valid successful completion; secondary objective is measured latency wins
+on meaningful task classes. Semantics remain reported and reviewed, not the sole
+optimization target. See GOAL.md. Further semantic-only template search is deprioritized.
+
+- Existing feature60 evidence: Qwen8 and Qwen14 each complete60/60 valid, versus
+  XGrammar49/60 and53/60. Across all four models ours completes228/240 valid;
+  11Mistral7 context failures and oneNemo deadline still prevent an all-task claim.
+- New CPU work:95 focused tests pass. Frozen12 context preflight admits90/144
+  model/interface settings and refuses54 before generation. All12 schemas prepare.
+  Independent prompts admit9/12 on each Qwen and Mistral7,12/12 onNemo.
+- Three independent-mode refusals on the smaller windows arise from grouped answer
+  allowances exceeding65K tokens, not just prompt verbosity. Admission prevents
+  late context failure but does not solve successful completion for those settings.
+- Next work prioritizes remaining completion failures and validates the new context
+  contract, then measures matched timing. Keep semantic scoring as a regression
+  check. No new GPU run has started; CPU preflight is not model-based validation.
+
 ## Static context admission and short questions — 2026-11-30
 
 On new branch `codex/static-context-short-prompts`; not merged or model-validated.
@@ -26,11 +46,11 @@ scorers remain unchanged. No new GPU session started.
 - Separate compact renderer replay of186 actual M255 questions: question-body
   tokens fall24.8% onMistral7 and25.7% onQwen8, with acknowledgments preserved.
   This is not new evidence of semantic improvement.
-- Final focused regression run:74/74 tests pass. Runtime integration committed
+- Initial focused regression run:74/74 tests pass (expanded to95 above). Runtime integration committed
   as454fe341c; branch remains unmerged pending model-based semantic validation.
 
 G3 has new CPU evidence; full optimization goal remains open. Next gate is
-GPU semantic comparison of frozen candidate interfaces before merging. New billed
+model-based completion and semantic-regression checks before merging. New billed
 session requires permission; previous study GPUs remain stopped. Details and
 reproduction: [STATIC_CONTEXT_ADMISSION.md](STATIC_CONTEXT_ADMISSION.md).
 
