@@ -1,8 +1,17 @@
-# Original-60 hidden-schema seed: incremental source review
+# Original-60 hidden-schema seed: completed source review
 
-Scope: first **52 completed** records synced under `experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8`. The run is ongoing. This is not a complete 60-task score or a comparison against historical 36/60.
+All **60 result records** are locally available under `experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8`. Final outcome: **58 schema-valid generated documents, two expected compiler rejections, no runtime errors or deadlines**.
 
-Fifty records contain schema-valid documents; T20 and M287 are expected compiler policy rejections with no documents. Source review: **36 pass, 13 fail, 1 unresolved, 2 unavailable (policy rejections)**. The overlay preserves automatic scores, exact input/schema/output hashes, raw-file hashes and literal source quotes. No scorer or raw-file changes.
+| Semantic measure | Pass | Fail | Unresolved | No document |
+|---|---:|---:|---:|---:|
+| Frozen automatic scorer | 32 | 18 | 8 | 2 |
+| Source-grounded review | **38** | **19** | **1** | **2** |
+
+Confirmed semantic success is 38/60 overall (63.3%) or 38/58 generated documents (65.5%). M076 remains unresolved; counting it as a pass would give 39, but this review does not do that. T20 and M287 are compiler policy rejections, not semantic failures.
+
+The exact-output overlay preserves every automatic result, input/schema/output identity, raw artifact hash and literal source quotations. No scorer, generation or raw files changed. The following sections retain the staged audit findings; the completed totals above supersede their earlier partial counts.
+
+## First ten records
 
 | Task | Source review | Finding |
 |---|---|---|
@@ -19,7 +28,7 @@ Fifty records contain schema-valid documents; T20 and M287 are expected compiler
 
 M319 illustrates why schema validity alone is insufficient: additional properties are permitted, so a key beginning `edibility_notes” (as per the request's conditional logic...` validates structurally but does not obey the task's field naming instruction. M086 illustrates the reverse scoring issue: a faithful source phrase should not fail merely because the reference uses fewer words.
 
-The exact decisions are in the cohort's `source_review.json`. Later records are not inferred or scored here; this document and overlay should be extended after further raw sync. M219's previously observed repeated `</think>` content must be reviewed as a failure if it recurs, rather than credited merely because automatic scoring is unscored. No claim about unseen records is made.
+The exact decisions are in the cohort's `source_review.json`. All later records are reviewed in the extensions below. M219's previously observed repeated `</think>` content must be reviewed as a failure if it recurs, rather than credited merely because automatic scoring is unscored. All 60 records are now present.
 
 ## Extension through result 00031
 
@@ -34,7 +43,7 @@ Additional failures:
 - B451 swaps routing-rule order, which alone is harmless, but changes frontend port **http** to **80**, which is not harmless. The failure verdict does not depend on reference array order.
 - B831 omits the explicit 75-percent utilization target.
 
-T20 is kept separate from semantic failures: the compiler rejects uniqueness over array-containing records under the declared policy, and no model document exists. Later records remain pending review.
+T20 is kept separate from semantic failures: the compiler rejects uniqueness over array-containing records under the declared policy, and no model document exists. The following sections complete the review.
 
 ## Extension through result 00052
 
@@ -48,3 +57,22 @@ Four source-valid outputs require interpreting the automatic mismatch rather tha
 M219 repeats the malformed notes content previously diagnosed and is a failure, not an unscored positive. M296 omits sugar concentration and presentation score; M304 omits maintenance work notes. T03 appends thirteen invented user records after the three true records. All four are genuine semantic failures. M287 is the second policy rejection, separate from factual failures. Remaining new source-confirmed passes are M267, M276, M284, M286, M269, M283, M324, T10, T14, T15, T17 and T19.
 
 The current 36 confirmed passes are an **incomplete-suite count**, not a paired improvement claim over the historical 36/60. Historical sampling versus this greedy run is a confound; matched source reviews and all 60 records are needed before comparison. M076 remains unresolved without changing the prior interpretation.
+
+## Final eight records
+
+- **B97: fail.** `/healthz` and `/metrics` lose their leading slashes. Failure does not depend on interpreting selector rewrites.
+- **B95: fail.** Aggregation selector is missing and permission rules are not preserved.
+- **B859: fail.** List-level resource version and collection self-link are copied into each individual binding without source support. This is an unsupported scope transfer, not a wording difference.
+- **B159: pass.** All source facts are preserved. The annotation key is unspecified in the source, so its differing key is not a factual failure.
+- **B1028: fail.** Omits the explicitly empty managed-fields set and adds a second unsupported empty topology term.
+- **B1095: fail.** Missing app=myapp selector and wrong deployments API group are definite failures, regardless of other representation questions.
+- **B-o60293: fail.** GSSAPI is replaced by PLAINTEXT in the SASL-mechanism field; disabled networking/Kerberos facts are omitted. Unspecified secret names are not the failure basis.
+- **B47: pass.** All audit endpoint, policy and throttle facts preserved.
+
+## Fixed 12-task subset
+
+Using exactly the task identities from the Nemo control, this Qwen3-8B run has **12/12 schema-valid, 9 semantic passes and 3 failures**. Failures are B899, B1095 and T03. Passes are M140, M176, S03, M052, M253, M262, M286, T17 and B159. These are a subset of the full60 results, not an additional execution. Nemo's source-reviewed 4/12 is a different model/precision control and does not isolate any one causal change.
+
+## Historical 36/60 comparison
+
+The completed new source review has **38 confirmed passes versus the reported historical 36**. That is a descriptive count difference, **not a controlled +2 improvement claim**: historical sampling versus current greedy decoding, implementation/prompt version, and manual-review coverage differ. In particular, this review explicitly accepts source-valid alternative representations such as T11's unprefixed identifier and B159's unspecified annotation key. Equivalent criteria must be applied to historical exact outputs before attributing changes to the interface. The current winner remains the unchanged seed, so this confirmation is not evidence that GEPA improved the prompt. No timing or baseline superiority is inferred from semantic counts.

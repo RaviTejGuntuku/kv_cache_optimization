@@ -1,14 +1,14 @@
 {
   "version": "source-review-v1",
-  "scope": "Incremental source review of first 52 completed original60 result records: 50 generated documents and two policy rejections; no final60 comparison.",
+  "scope": "Complete source review of all60 original tasks: 58 schema-valid generated documents and two expected policy rejections. One semantic summary-completeness case remains unresolved.",
   "identity_digest": "json.dumps(sort_keys=True,separators=(comma,colon),ensure_ascii=True) UTF8 SHA256; output uses exact wire UTF8 SHA256",
   "manifest": "experiments/specs/targeted_semantic60/tasks.json",
   "manifest_sha256": "a7b13ee6001b6cffeb7520c04e9996dcba77a065729a9fb1bf072c755bf0566a",
   "counts": {
-    "reviewed_records": 52,
-    "schema_valid": 50,
-    "reviewed_pass": 36,
-    "reviewed_fail": 13,
+    "reviewed_records": 60,
+    "schema_valid": 58,
+    "reviewed_pass": 38,
+    "reviewed_fail": 19,
     "reviewed_unresolved": 1,
     "reviewed_unavailable": 2
   },
@@ -1933,6 +1933,592 @@
           "end": 603
         }
       ]
+    },
+    {
+      "task_id": "B-kb_97_Normalized",
+      "input_sha256": "c6d7074e37f7f14aa39757f23bf38fad0107d38eec34eb4735732a53262db534",
+      "schema_sha256": "7d2e5a02f1bf00001cbc28b2607c9c4f83f1eb495aab2866cd9286d175410f55",
+      "output_sha256": "26b56eca3d0c627e7d5bc41a64b7f2bb6e07ee86d246f71af5f4e22af6a9cd76",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00053/result.json",
+      "raw_result_sha256": "f826b626922bb088e1e066d50457c45155210179af907fb308fc37a07863fd72",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_fail",
+        "passed": false,
+        "field_counts": {
+          "pass": 18,
+          "review": 4,
+          "fail": 3
+        },
+        "issues": [
+          {
+            "path": "/items/0/metadata/selfLink",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": "/apis/rbac.authorization.k8s.io/v1beta1/clusterroles"
+          },
+          {
+            "path": "/items/0/metadata/resourceVersion",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": "12345"
+          },
+          {
+            "path": "/items/0/aggregationRule/clusterRoleSelectors/0/matchLabels",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": {
+              "rbac.example.com/aggregate-to-read-pods": "true"
+            },
+            "actual": null
+          },
+          {
+            "path": "/items/0/aggregationRule/clusterRoleSelectors/0/matchExpressions",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": [
+              {
+                "key": "rbac.example.com/aggregate-to-read-pods",
+                "operator": "Equals",
+                "values": [
+                  "true"
+                ]
+              }
+            ]
+          },
+          {
+            "path": "/items/0/rules/1/nonResourceURLs/0",
+            "reason": "reference_fact_mismatch",
+            "disposition": "fail",
+            "expected": "/healthz",
+            "actual": "healthz"
+          },
+          {
+            "path": "/items/0/rules/1/nonResourceURLs/1",
+            "reason": "reference_fact_mismatch",
+            "disposition": "fail",
+            "expected": "/metrics",
+            "actual": "metrics"
+          },
+          {
+            "path": "/items/0/rules/1/apiGroups",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": [
+              ""
+            ]
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "classification": "actual_failure",
+      "reason": "Removes leading slashes from explicit /healthz and /metrics URLs. Also copies list-level metadata into role metadata; verdict does not depend on whether selector rewrites are equivalent.",
+      "source_quotes": [
+        {
+          "quote": "**/healthz** and **/metrics**",
+          "start": 982,
+          "end": 1011
+        }
+      ]
+    },
+    {
+      "task_id": "B-kb_95_Normalized",
+      "input_sha256": "ef387199de81e5248657656e05d464e32f07d556ef1b3bc3d20f78f227bdd592",
+      "schema_sha256": "6a4d0baaab50eac3d60d739edda45034b77b173aad26fafa8379dd60096c8851",
+      "output_sha256": "b9e1c460c3b376f65e52c918a2bb79ad569e01a09dd98500bbca14a0441f532d",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00054/result.json",
+      "raw_result_sha256": "48165ae8466eb36713c617b1cc608c9c20391ba84698af2f28d624b7aae3ea58",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_fail",
+        "passed": false,
+        "field_counts": {
+          "pass": 16,
+          "review": 4,
+          "fail": 4
+        },
+        "issues": [
+          {
+            "path": "/items/0/metadata/labels",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": {
+              "rbac.example.com/aggregate-to-example": "true"
+            }
+          },
+          {
+            "path": "/items/0/metadata/selfLink",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": "/apis/rbac.authorization.k8s.io/v1/clusterroles"
+          },
+          {
+            "path": "/items/0/aggregationRule/clusterRoleSelectors",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": [
+              {
+                "matchLabels": {
+                  "rbac.example.com/aggregate-to-example": "true"
+                }
+              }
+            ],
+            "actual": null
+          },
+          {
+            "path": "/items/0/rules/0/apiGroups",
+            "reason": "collection_cardinality",
+            "disposition": "fail",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "path": "/items/0/rules/0/nonResourceURLs",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": [
+              "/healthz",
+              "/metrics"
+            ]
+          },
+          {
+            "path": "/items/0/rules/1/nonResourceURLs",
+            "reason": "collection_cardinality",
+            "disposition": "fail",
+            "expected": 2,
+            "actual": 0
+          },
+          {
+            "path": "/items/0/rules/1/verbs",
+            "reason": "collection_cardinality",
+            "disposition": "fail",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "path": "/items/0/rules/1/apiGroups",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": []
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "classification": "actual_failure",
+      "reason": "Omits aggregation selector and does not preserve the separate source permission rules; moves selector label into role metadata instead.",
+      "source_quotes": [
+        {
+          "quote": "aggregation rule selects any ClusterRole that carries the label",
+          "start": 602,
+          "end": 665
+        }
+      ]
+    },
+    {
+      "task_id": "B-kb_859_Normalized",
+      "input_sha256": "63c109582e3cdea322366dc192a9311a060063c9ae456a41880fda8f28facf4b",
+      "schema_sha256": "ac4420a332168903fa6bcec3c4bc40e3a901426e8d664b678166f42d21ef959a",
+      "output_sha256": "832f0302f547a1aa93308b29a87c42b8dc43c916bea1e62ff60b1e0069dd1b24",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00055/result.json",
+      "raw_result_sha256": "ae6d9e6e24142bc40775b20164ad8206d7c126b235321b8fa96880ac396ada94",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "unscored",
+        "passed": null,
+        "field_counts": {
+          "pass": 36,
+          "review": 6
+        },
+        "issues": [
+          {
+            "path": "/items/0/metadata/selfLink",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": "/apis/rbac.authorization.k8s.io/v1alpha1/rolebindings"
+          },
+          {
+            "path": "/items/0/metadata/resourceVersion",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": "123456"
+          },
+          {
+            "path": "/items/0/subjects/0/namespace",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": "default"
+          },
+          {
+            "path": "/items/0/subjects/1/apiVersion",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": "rbac.authorization.k8s.io/v1alpha1"
+          },
+          {
+            "path": "/items/1/metadata/selfLink",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": "/apis/rbac.authorization.k8s.io/v1alpha1/rolebindings"
+          },
+          {
+            "path": "/items/1/metadata/resourceVersion",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": "123456"
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "classification": "actual_failure",
+      "reason": "Copies list-level resource version and collection self-link into both individual bindings without source support. Source gives these only for RoleBindingList. Other source facts preserved; these are unsupported scope transfers, not paraphrases.",
+      "source_quotes": [
+        {
+          "quote": "Its metadata indicates a resource version of **123456**",
+          "start": 132,
+          "end": 187
+        }
+      ]
+    },
+    {
+      "task_id": "B-kb_159_Normalized",
+      "input_sha256": "9186331bcd670c46bec4aa0c3684323f8184a9b507cc3f630579c32521b69917",
+      "schema_sha256": "1902d7344e233f82ee364986990b1937a3a7ec47f1803807eb1dd10794da47c5",
+      "output_sha256": "1fe000a37d1fd7a3c391450a1ca953b8ea8657fccfa3d313c4bd5faf3aad269c",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00056/result.json",
+      "raw_result_sha256": "546354aade8ceb672c1284aefc5214ddc9465942bf0271568c81b45daa29df6c",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_fail",
+        "passed": false,
+        "field_counts": {
+          "pass": 11,
+          "fail": 1,
+          "review": 1
+        },
+        "issues": [
+          {
+            "path": "/metadata/annotations/description",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": "Example CSI driver for testing",
+            "actual": null
+          },
+          {
+            "path": "/metadata/annotations/example.csi.driver",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": "Example CSI driver for testing."
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "All supplied facts preserved. Source specifies description annotation content but no required annotation key, so example.csi.driver is acceptable; reference description key is not mandatory.",
+      "source_quotes": [
+        {
+          "quote": "an annotation provides a brief description: **“Example CSI driver for testing.”**",
+          "start": 445,
+          "end": 526
+        }
+      ]
+    },
+    {
+      "task_id": "B-kb_1028_Normalized",
+      "input_sha256": "b1c6834b27dbee485c60c795c80aa2853884b833f18a16dab84feec264e4c1f4",
+      "schema_sha256": "1aad2d430477a18998f4f63be4dbc74ed4ede6674c6ba9b1464f9a9a6ea69fc8",
+      "output_sha256": "b3f54157d2f41f967e3e715ef285a0ddeb6271f258acc052a11e9ffa19c5a1d5",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00057/result.json",
+      "raw_result_sha256": "e4f33b8ba53060b52660bf276894bd0716ca8ba51eb516d4b2c8c1a9aee46d34",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_fail",
+        "passed": false,
+        "field_counts": {
+          "pass": 21,
+          "fail": 2
+        },
+        "issues": [
+          {
+            "path": "/metadata/managedFields/0/fieldsV1",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": {},
+            "actual": null
+          },
+          {
+            "path": "/allowedTopologies",
+            "reason": "collection_cardinality",
+            "disposition": "fail",
+            "expected": 1,
+            "actual": 2
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "classification": "actual_failure",
+      "reason": "Omits explicitly empty managed fields set and adds unsupported second empty topology term. Verdict does not rely on external Kubernetes interpretation of empty selectors.",
+      "source_quotes": [
+        {
+          "quote": "an empty fields set",
+          "start": 743,
+          "end": 762
+        }
+      ]
+    },
+    {
+      "task_id": "B-kb_1095_Normalized",
+      "input_sha256": "5ecf8e88b242ef11d74b7c9a18096bfe29dbb0f76cfef748b6453db12a2cc19b",
+      "schema_sha256": "53b2e3d7d5b6001635acadeefdabb587983d6cd7956741762835e4e5d8353751",
+      "output_sha256": "57b41038a11225a5c7cf84fe216bcc7c28c4a6c6c1202a8751c2e2be7c78c9a0",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00058/result.json",
+      "raw_result_sha256": "a8cc1f6d84284ac9d3268b98c464dfa840ddaac06f0aadf4022849a32b7c127d",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_fail",
+        "passed": false,
+        "field_counts": {
+          "pass": 22,
+          "review": 1,
+          "fail": 4
+        },
+        "issues": [
+          {
+            "path": "/clientConfig/url",
+            "reason": "Extra content requires source review",
+            "disposition": "review",
+            "expected": null,
+            "actual": "https://example-webhook-service.webhook-namespace:443/validate"
+          },
+          {
+            "path": "/namespaceSelector/matchExpressions",
+            "reason": "collection_cardinality",
+            "disposition": "fail",
+            "expected": 1,
+            "actual": 2
+          },
+          {
+            "path": "/objectSelector",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": {
+              "matchLabels": {
+                "app": "myapp"
+              }
+            },
+            "actual": null
+          },
+          {
+            "path": "/rules/0/apiGroups/0",
+            "reason": "reference_fact_mismatch",
+            "disposition": "fail",
+            "expected": "apps",
+            "actual": ""
+          },
+          {
+            "path": "/rules/1/scope",
+            "reason": "reference_fact_mismatch",
+            "disposition": "fail",
+            "expected": "*",
+            "actual": ""
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "classification": "actual_failure",
+      "reason": "Omits app=myapp object selector and changes deployments API group apps to empty string. These are definite source mismatches regardless of representation of remaining selectors.",
+      "source_quotes": [
+        {
+          "quote": "in the **apps** API group",
+          "start": 810,
+          "end": 835
+        }
+      ]
+    },
+    {
+      "task_id": "B-o60293",
+      "input_sha256": "6f2576510314d21415ced066dc0a9ee3d77f6632d4d01af87c118262c832af4a",
+      "schema_sha256": "13a87b7d3b43b6ebb724159ec78005d7cd503b929395618133a30bbb83f86c1f",
+      "output_sha256": "2f05d53760a0b3991f1ddaff694e9f485b20f1bfd4eb8608475ad6eb6a0b86e4",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00059/result.json",
+      "raw_result_sha256": "b6ce8e2b7f096325571daeeb6ea342cea1422c1b21e9e8fa1078364e9fd2efe7",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_fail",
+        "passed": false,
+        "field_counts": {
+          "pass": 21,
+          "fail": 3,
+          "review": 3
+        },
+        "issues": [
+          {
+            "path": "/control-center/virtual_network_enabled",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": false,
+            "actual": null
+          },
+          {
+            "path": "/kafka/client_sasl_mechanism",
+            "reason": "reference_fact_mismatch",
+            "disposition": "fail",
+            "expected": "GSSAPI",
+            "actual": "PLAINTEXT"
+          },
+          {
+            "path": "/kafka/kerberos_enabled",
+            "reason": "missing_reference_fact",
+            "disposition": "fail",
+            "expected": false,
+            "actual": null
+          },
+          {
+            "path": "/kafka/kerberos_jaas_secret",
+            "reason": "Source does not specify exact representation/name; omission needs review",
+            "disposition": "review",
+            "expected": "jaas",
+            "actual": null
+          },
+          {
+            "path": "/kafka/kerberos_keytab_secret",
+            "reason": "Source does not specify exact representation/name; omission needs review",
+            "disposition": "review",
+            "expected": "__dcos_base64___keytab",
+            "actual": null
+          },
+          {
+            "path": "/kafka/kerberos_krb5_secret",
+            "reason": "Source does not specify exact representation/name; omission needs review",
+            "disposition": "review",
+            "expected": "krb5",
+            "actual": null
+          }
+        ],
+        "exact_reference_match": false
+      },
+      "decision": "fail",
+      "classification": "actual_failure",
+      "reason": "Confuses SASL mechanism GSSAPI with security protocol PLAINTEXT; omits explicit disabled virtual networking and Kerberos booleans. Unspecified secret names are not used as failure basis.",
+      "source_quotes": [
+        {
+          "quote": "SASL mechanism **GSSAPI**",
+          "start": 1508,
+          "end": 1533
+        }
+      ]
+    },
+    {
+      "task_id": "B-kb_47_Normalized",
+      "input_sha256": "65b37778ea82594543902152c25530870c47a1bb51ee10b05a35a09de5d36443",
+      "schema_sha256": "8e6cac9b407efe3e3cb85287b77a8bcb4915dfdc9e48352e5b61195483452ae6",
+      "output_sha256": "f9e6eb8e5b676e7ebc1ce8d4225deff41ef7f80de63f7bcfce2d1ed3db6e6da2",
+      "raw_result": "experiments/results/20261130_prompt_gepa/original60-hidden-seed-qwen8/documents/00060/result.json",
+      "raw_result_sha256": "db4498efc396c16db0aeb2a09640ae751dd3d8a0fb7eaa4a3c9778c38881c81d",
+      "schema_valid": true,
+      "automatic": {
+        "rubric_version": "reference-facts-v2",
+        "rubric_manifest_sha256": "82d364833aa293a1f449fb30ee30ee79c5761f5367b049369f3db5e1423f2cb2",
+        "scoring_scope": "Frozen reference facts; unresolved prose requires manual review",
+        "status": "semantic_pass",
+        "passed": true,
+        "field_counts": {
+          "pass": 10
+        },
+        "issues": [],
+        "exact_reference_match": true
+      },
+      "decision": "pass",
+      "classification": "source_supported",
+      "reason": "Audit policy, stages, endpoint, CA bundle and throttling facts preserved.",
+      "source_quotes": [
+        {
+          "quote": "maximum of **10** queries per second with a burst capacity of **15** events",
+          "start": 659,
+          "end": 734
+        }
+      ]
     }
-  ]
+  ],
+  "fixed12_subset": {
+    "task_ids": [
+      "B-kb_1095_Normalized",
+      "B-kb_159_Normalized",
+      "B-kb_899_Normalized",
+      "M-eval-052",
+      "M-eval-140",
+      "M-eval-176",
+      "M-eval-253",
+      "M-eval-262",
+      "M-eval-286",
+      "S03",
+      "T03",
+      "T17"
+    ],
+    "counts": {
+      "pass": 9,
+      "fail": 3
+    },
+    "decisions": {
+      "M-eval-140": "pass",
+      "M-eval-176": "pass",
+      "S03": "pass",
+      "B-kb_899_Normalized": "fail",
+      "M-eval-052": "pass",
+      "M-eval-253": "pass",
+      "M-eval-262": "pass",
+      "M-eval-286": "pass",
+      "T03": "fail",
+      "T17": "pass",
+      "B-kb_159_Normalized": "pass",
+      "B-kb_1095_Normalized": "fail"
+    }
+  },
+  "automatic_counts": {
+    "semantic_pass": 32,
+    "unscored": 8,
+    "semantic_fail": 18,
+    "no_document": 2
+  }
 }
