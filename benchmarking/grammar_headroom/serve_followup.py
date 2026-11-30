@@ -17,6 +17,7 @@ OPTIMIZATION_COHORTS = {
     'boundary_v2': '20261129_original60_boundary_v2',
     'prompt_v3': '20261129_original60_prompt_v3',
     'semantic_questions': '20261129_original60_semantic_questions',
+    'semantic_maps': '20261129_original60_semantic_maps',
     'semantic_questions_pilot': '20261129_original60_semantic_questions_pilot',
 }
 
