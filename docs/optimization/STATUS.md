@@ -3,6 +3,27 @@
 Updated2026-11-29. New goal contract: [GOAL.md](GOAL.md).
 User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptance entries below are historical and superseded.
 
+## Live RunPod GEPA session
+
+User approved the proposed two-GPU/four-hour session. Podgdp9hj3ilgedsu has2L40S
+at$2.18/hour total plus storage; guarddeadline1796029917 (03:11:57CentralNov30).
+NoTACCjobrunning:1180916cancelledwhilepending. Models downloaded and native/CUDA
+checks passed. ActualNemo12NF4 model loading/generation verified, not onlyCPU.
+
+- RealGEPApilot completed:8metric evaluations,2reflectioncalls,3/4automatic
+  validation score; bestcandidate remainsseed, no semanticimprovement. All8
+  document outputs schema-valid. OneQwenM219notesvalue containsrepeated closing
+  thinktags; automaticunscored mustnotbe promotedto semanticpass.
+- Original12NemoNF4 hidden unoptimizedcontrol:12schema-valid,automatic3pass9fail.
+  Source reviewpending; not a same-modelbaselinecomparison.
+- Bothfullsearches running:search-omit-qwen8(GPU0),search-include-qwen8(GPU1),
+  eachbudget120,reflectionminibatch3,typedstems+globalinstruction. Frozen generation
+  source6f814d70a; pilot/Nemocontrolsourcef19859edf unchanged. No retries.
+- Raw sync rootexperiments/results/20261130_prompt_gepa. Website/gepa-results
+  exposes optimizerdevelopment separately fromscreen metrics. Regenerate aftersync.
+- Next: verifyselectedcandidatebundles, frozen12crossmodel screens and original60
+  confirmation. Final4systemcachecomparison remainsTACCafterpromptfreeze.
+
 ## Platform steering: RunPod development, TACC final comparison
 
 User selected RunPod for prompt optimization/follow-up tests. TACC job1180916
