@@ -5,12 +5,13 @@ User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptan
 
 ## Current stage
 
-Gates **3/7 verified** under the broader goal. The automatic optimization goal remains paused; current work follows direct user requests. The original60 semantic-question GPU run is complete and synced. Its RunPod session has stopped. A separately approved scalar-map follow-up session is now starting (details below).
+Gates **3/7 verified** under the broader goal. The automatic optimization goal remains paused; current work follows direct user requests. The original60 semantic-question GPU run is complete and synced. Its RunPod session has stopped. The separately approved scalar-map follow-up is also complete and its GPU has stopped after verified sync.
 
 - **Schema priority:** successful documents must satisfy the original supported schema. Semantic optimization must not weaken this contract; failures/rejections stay explicit.
 - **Measured:** Qwen3-8B, reasoning off, original60, ours only, no document retries. 58 schema-valid documents, M-eval-287/T20 expected rejects, zero runtime failures/deadlines.
 - **Source-reviewed semantics:** current36 pass/22 fail/2 unavailable; historical ours26/26/8, XGrammar44/12/4, llguidance22/9/29, plain48/12/0. Historical timings are not paired comparisons. Source review modifies scores only, applies exact-output decisions symmetrically, and preserves raw/automatic scores.
-- **Next candidate:** complete scalar-map questions replace repeated finish/add-key choices for independent dictionaries. Native masks retain all original constraints; optional map presence remains separate. CPU integration passes; no model accuracy claim for this new change yet.
+- **Latest measured candidate:** scalar maps plus expanded union metadata produced58 schema-valid documents,2 intended rejects,0 runtime failures,35 semantic passes/23 failures. Previous semantic-question version has36 passes. Dictionary fact checks improve, but T17 regresses; this is not an overall semantic win. See [scalar-map results](SEMANTIC_MAPS_RESULTS.md).
+- **CPU-only next repair:** restore descriptions lost through ancestor static references; masks unchanged. Prompt-size audit pending; no model result yet.
 - **Residual:** optional omissions, category-selection mistakes, field-name/output-frame confusion, and count-first complex arrays. Do not assume each is caused by masking, or promise perfect semantic extraction. Investigate evidenced interface defects, then report residual errors and inter-model variation.
 
 | Gate | State |
@@ -53,8 +54,8 @@ Evidence links:
 
 ## Next actions
 
-1. Keep the completed semantic-question cohort and instrumentation pilot separate; website shows exact source-reviewed judgments and original diagnostics.
-2. Measure the complete-map candidate in a new, explicitly authorized GPU cohort; use historical correctness controls initially. Do not rerun baselines prematurely.
+1. Keep both completed60-task cohorts and the instrumentation pilot separate; website shows exact source-reviewed judgments and original diagnostics.
+2. Review and CPU-test the reference-metadata repair; isolate any further GPU experiment and request a new billed-session approval. Do not rerun baselines prematurely.
 3. Stop speculative prompt churn: choose further changes only from actual traces and controlled tests. Cross-model results, especially Mistral-7B, test the proposed model-size dependence rather than assume it.
 4. Finish the independently sourced feature-covering workload and optimized-baseline evaluation when the semantic interface stabilizes.
 
@@ -391,3 +392,6 @@ Remote root/work logs `/workspace/semantic-questions60`; new local cohort
 - Website cohort `semantic_maps`; pending until raw outputs sync and derived reports are generated locally.
 
 - Scope correction during analysis: frozen scalar-map candidate also expands union metadata in non-map optional questions (B451 host; B831 averageValue). No code or raw results changed mid-run. The cohort is labeled as combined grouping+metadata, not a clean map-only ablation; masks remain subject to independent audit.
+
+- Scalar-map session completed:60results, exit0, full checkout/artifact sync verified with zero differences; GPU stopped03:01:58UTC (21:01:58local). Final reviewed counts35pass/23fail/2unavailable;58schema-valid,2intendedrejects,zero runtime failures. Source-reviewed B831 failure retained for its changed exact output.
+- Confirmed reference metadata loss repaired locally after the frozen run; pending size audit and model evaluation. Research now includes primary literature, upstream task-quality/provenance checks and sampling/RNG audit.
