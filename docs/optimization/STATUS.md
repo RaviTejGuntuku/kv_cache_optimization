@@ -3,6 +3,23 @@
 Updated2026-11-29. New goal contract: [GOAL.md](GOAL.md).
 User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptance entries below are historical and superseded.
 
+## Feature60 live status — 2026-11-30 08:04 Central
+
+Latest synced main study:876/960evaluations (91.25%); pilots excluded.
+Qwen8 andMistral7 complete240/240each. Qwen14 213/240; Nemo183/240.
+Same counts in cold/resident for both completed models:
+- Qwen8: ours60/60schema-valid versusXGrammar49/60. Automaticsemanticpasses26
+  versus21; unresolvedscoring7versus10. No source-review overlayyet.
+- Mistral7: ours49/60valid,11context_exhaustion; XGrammar51/60valid.
+  Automaticsemanticpasses14versus25. Contextfailure exampleB899 accumulated167
+  calls and32,765prompttokens at the32,768modelwindow. No input truncation/retry.
+- Qwen14 currentlyours53validcached versusXGrammar47/53; incomplete.
+- Nemo currentlyours45/46validcached versusXGrammar40/46; incomplete.
+BothremainingGPUworkersarealive; deadlinecasescontinue to consume300seconds.
+Currentprojection20–40minutes forremaininggeneration, plusCPUdiskchecks.
+Collector/siteupdatesremainactive. Guarddeadline10:06Central; no scopeextension.
+No changes to frozen prompts, masks, scorer, or model settings duringmeasurement.
+
 ## Current RunPod comparison — 2026-11-30 06:29 Central
 
 User approved four GPUs, then prioritized ours versus XGrammar only and no
