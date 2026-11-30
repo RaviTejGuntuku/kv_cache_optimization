@@ -1,0 +1,1206 @@
+{
+  "protocol": "prompt-mode-source-review-v1",
+  "reviewer": "assistant_source_audit",
+  "snapshot": "initial 44 synced cells; 32 unique task/output-hash pairs",
+  "scope": "Exact output hashes only; mode-blind source review, all available configurations pooled. No raw or frozen evaluator changes. No configuration winner from unmatched sets.",
+  "completed_cells_reviewed": 44,
+  "unique_outputs_reviewed": 32,
+  "decisions": [
+    {
+      "task": "B-kb_1095_Normalized",
+      "output_sha256": "861d46dce22bdc992fd92ba931424adbbba349d1e16398574a3ccb134d58294d",
+      "status": "semantic_fail",
+      "reason": "Missing app=myapp object selection and changing unrestricted pod scope to Cluster contradict the source. Other key/selector errors do not cure these failures.",
+      "source_quotes": [
+        "only be invoked for objects that carry the label **app=myapp**",
+        "with no scope restriction"
+      ],
+      "raw_automatic_statuses": [
+        "semantic_fail"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [
+        {
+          "path": "/clientConfig/caBundle",
+          "reason": "missing_reference_fact",
+          "disposition": "fail",
+          "expected": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCg==",
+          "actual": null
+        },
+        {
+          "path": "/clientConfig/caBundle ",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCg=="
+        },
+        {
+          "path": "/objectSelector",
+          "reason": "missing_reference_fact",
+          "disposition": "fail",
+          "expected": {
+            "matchLabels": {
+              "app": "myapp"
+            }
+          },
+          "actual": null
+        },
+        {
+          "path": "/rules/1/scope",
+          "reason": "reference_fact_mismatch",
+          "disposition": "fail",
+          "expected": "*",
+          "actual": "Cluster"
+        }
+      ],
+      "occurrences": 1,
+      "raw_record_sha256": [
+        "59e07c976ec9facc591bf0f1ebe2f1c4dd71e14133bc9f70fcb34af18b5d2794"
+      ],
+      "input_sha256": "7f75e5eb015ec878e614972f84b85999bb0a55164d6206e5e2aef1e8182b19da"
+    },
+    {
+      "task": "T17",
+      "output_sha256": "fc1a1fa70e338b746dab4b238e286435e67ca8d1672a19737488e6aa8fcc6004",
+      "status": "semantic_pass",
+      "reason": "Source facts, identifiers, numbers, categories and requested entries are preserved; no substantive contradiction found on source review.",
+      "source_quotes": [
+        "- required: sample_events",
+        "- maintenance_interval_days: 30"
+      ],
+      "raw_automatic_statuses": [
+        "semantic_pass"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [],
+      "occurrences": 2,
+      "raw_record_sha256": [
+        "52c172e646c5de32b1954af64fb5e2da53383814c65aea0c67ca62b88a593316",
+        "3899db8b7150fadfe3311afd3f854f86223739239b3c8ff33d75e8d03ad7fbe8"
+      ],
+      "input_sha256": "ccd5321d6b8e496a420e95884634636f57f9e6da25301653b223a7eae656449a"
+    },
+    {
+      "task": "B-kb_899_Normalized",
+      "output_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "status": "unavailable",
+      "reason": "No completed document. Deadline/runtime failure is not promoted by inspecting partial output.",
+      "source_quotes": [
+        "whose list endpoint is “/apis/node.k8s.io/v1alpha1/runtimeclasses”"
+      ],
+      "raw_automatic_statuses": [
+        "unscored"
+      ],
+      "raw_completion_statuses": [
+        "generation_deadline"
+      ],
+      "raw_automatic_issues": [],
+      "occurrences": 1,
+      "raw_record_sha256": [
+        "e7e92f4075d89368c2742d5d1297080a58f9eabe77dce9a3ea83844fa71cb74d"
+      ],
+      "input_sha256": "147d9e1ab336c25f34ae67ee2014022ec5af5b05e3b5af5ea286efad0796b011"
+    },
+    {
+      "task": "S03",
+      "output_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "status": "unavailable",
+      "reason": "No completed document. Deadline/runtime failure is not promoted by inspecting partial output.",
+      "source_quotes": [
+        "- decompression_stop: true",
+        "- stop_duration_min: 18"
+      ],
+      "raw_automatic_statuses": [
+        "unscored"
+      ],
+      "raw_completion_statuses": [
+        "generation_deadline"
+      ],
+      "raw_automatic_issues": [],
+      "occurrences": 2,
+      "raw_record_sha256": [
+        "5678734463a5c1df85d5f5bf9ca8438c039547ca624a819b94aa9b079e314d94",
+        "b6582409e18338d3675520f778031830620a0df8dc43dcf63915c1ecb2e847d6"
+      ],
+      "input_sha256": "38786a3dbe9760070e2c718df1f28307ed3331523254131cd96f0ff56831cee1"
+    },
+    {
+      "task": "B-kb_159_Normalized",
+      "output_sha256": "d6b0bc57ac03469f8249508491d0a69299c3739616619c31ddf7ffc2b6171d3f",
+      "status": "semantic_fail",
+      "reason": "Missing source-supplied fields or placing labels in annotations loses the requested facts. Trailing spaces in field names are distinct keys, not harmless value formatting.",
+      "source_quotes": [
+        "currently at generation **1**",
+        "an annotation provides a brief description: **“Example CSI driver for testing.”**"
+      ],
+      "raw_automatic_statuses": [
+        "semantic_fail"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [
+        {
+          "path": "/apiVersion",
+          "reason": "missing_reference_fact",
+          "disposition": "fail",
+          "expected": "storage.k8s.io/v1",
+          "actual": null
+        },
+        {
+          "path": "/kind",
+          "reason": "missing_reference_fact",
+          "disposition": "fail",
+          "expected": "CSIDriver",
+          "actual": null
+        },
+        {
+          "path": "/metadata/labels",
+          "reason": "missing_reference_fact",
+          "disposition": "fail",
+          "expected": {
+            "app": "example-csi-driver"
+          },
+          "actual": null
+        },
+        {
+          "path": "/metadata/annotations",
+          "reason": "missing_reference_fact",
+          "disposition": "fail",
+          "expected": {
+            "description": "Example CSI driver for testing"
+          },
+          "actual": null
+        },
+        {
+          "path": "/metadata/resourceVersion",
+          "reason": "missing_reference_fact",
+          "disposition": "fail",
+          "expected": "1",
+          "actual": null
+        },
+        {
+          "path": "/metadata/generation",
+          "reason": "missing_reference_fact",
+          "disposition": "fail",
+          "expected": 1,
+          "actual": null
+        },
+        {
+          "path": "/metadata/creationTimestamp",
+          "reason": "missing_reference_fact",
+          "disposition": "fail",
+          "expected": "2023-10-01T12:34:56Z",
+          "actual": null
+        },
+        {
+          "path": "/metadata/namespace",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": ""
+        },
+        {
+          "path": "/metadata/generation ",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 1
+        },
+        {
+          "path": "/metadata/selfLink",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "/apis/storage.k8s.io/v1/csidrivers/example.csi.driver"
+        },
+        {
+          "path": "/metadata/resourceVersion ",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "1"
+        },
+        {
+          "path": "/metadata/annotations ",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": {
+            "description": "Example CSI driver for testing."
+          }
+        },
+        {
+          "path": "/metadata/labels ",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": {
+            "app": "example-csi-driver"
+          }
+        },
+        {
+          "path": "/metadata/creationTimestamp ",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "2023-10-01T12:34:56Z"
+        },
+        {
+          "path": "/apiVersion ",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "storage.k8s.io/v1"
+        },
+        {
+          "path": "/kind ",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "CSIDriver"
+        }
+      ],
+      "occurrences": 1,
+      "raw_record_sha256": [
+        "0e37f910360749c7409f267351057ef4c1d63e14c7c27f146def06b496d9eaf7"
+      ],
+      "input_sha256": "3560b9e34b5ab2059b57a5179b906f0002affb1d7db0c7746b4b9de6e18b7688"
+    },
+    {
+      "task": "M-eval-253",
+      "output_sha256": "86c361755b8167537af4831d3c5d7aca218092a78bb94c407eb7c05c33a85570",
+      "status": "semantic_fail",
+      "reason": "precision plus a trailing space/curly quote is a different controller value. The task also explicitly forbids bark_crispness_score; the added zero is unsupported.",
+      "source_quotes": [
+        "scoring_mode as \"precision\"",
+        "must not include bark_crispness_score"
+      ],
+      "raw_automatic_statuses": [
+        "semantic_fail"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [
+        {
+          "path": "/scoring_mode",
+          "reason": "reference_fact_mismatch",
+          "disposition": "fail",
+          "expected": "precision",
+          "actual": "precision "
+        },
+        {
+          "path": "/bark_crispness_score",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 0
+        }
+      ],
+      "occurrences": 1,
+      "raw_record_sha256": [
+        "dd69bc1300363485f43af9ec88eac9578cc0086dbd96770d6003b7fb86f56d8c"
+      ],
+      "input_sha256": "68db3e8e24caf7bf5987526c4b078b1b13911bdb426984f0461de9f1700bd8f9"
+    },
+    {
+      "task": "M-eval-140",
+      "output_sha256": "7048fb096e190c4f4128eb3923ac71b230d00811539593304b581c845f8ec62e",
+      "status": "semantic_fail",
+      "reason": "Omitted the explicitly measured 2.7-ohm resistance; schema optionality does not erase the extraction task.",
+      "source_quotes": [
+        "keel bonding resistance measured 2.7 ohm",
+        "Inspector INSP-A1B2 performed the assessment"
+      ],
+      "raw_automatic_statuses": [
+        "semantic_fail"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [
+        {
+          "path": "/keel_bonding_resistance_ohm",
+          "reason": "missing_reference_fact",
+          "disposition": "fail",
+          "expected": 2.7,
+          "actual": null
+        }
+      ],
+      "occurrences": 1,
+      "raw_record_sha256": [
+        "98eed05a57f8d954015e4e528710977e88a35b296f0faf18b83a8276e0fd7d5c"
+      ],
+      "input_sha256": "6a83def524b3661a0cffd6fb0b5dbc346f4ec3c85b9675fa8a7a405472cd21a1"
+    },
+    {
+      "task": "M-eval-286",
+      "output_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "status": "unavailable",
+      "reason": "No completed document. Deadline/runtime failure is not promoted by inspecting partial output.",
+      "source_quotes": [
+        "We used an herbal tea base composed of hibiscus, lemon balm, and rosehip",
+        "No cane sugar, honey, or maple syrup was used."
+      ],
+      "raw_automatic_statuses": [
+        "unscored"
+      ],
+      "raw_completion_statuses": [
+        "runtime_failure"
+      ],
+      "raw_automatic_issues": [],
+      "occurrences": 2,
+      "raw_record_sha256": [
+        "2996f3553ad11d01e07b8bee570d5cb2278ab88e7ac99046adc9b64e3e2c51e7",
+        "f686ac55705471755264c1b992c03fa440b4d098aaaedd11c19a0e1ad1815ced"
+      ],
+      "input_sha256": "4f7cd0629c166a422e441945fe9fcf621adc8f1657922633b8a52dff74cd1a87"
+    },
+    {
+      "task": "M-eval-052",
+      "output_sha256": "bb11c202e612d0cd5d4490a30a3a7e94129c9a9bcaab5fc3f5b0959b43ca2394",
+      "status": "semantic_pass",
+      "reason": "Source facts, identifiers, numbers, categories and requested entries are preserved; no substantive contradiction found on source review.",
+      "source_quotes": [
+        "Speleothem count averaged 320.0 features per kilometer",
+        "If a value is present in the text, include it in the JSON."
+      ],
+      "raw_automatic_statuses": [
+        "semantic_pass"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [],
+      "occurrences": 4,
+      "raw_record_sha256": [
+        "577ab94dc65bbaeb6fcd0742813c3be0cf3ca06abd2f91aef09c9983c5a8ede0",
+        "8ee3ddf4cc112beb71d4d8d15b8d4f3753b6ff9a56ab58c63e6a16c40a2e0513",
+        "44067bc56932daf04cfeee43c67df3a86cc7e140a3459d006a74846638b28ca2",
+        "1f871c2300d24d586d19f56c1e084c4e05245ba2ea3be7223c8473125fad5bd2"
+      ],
+      "input_sha256": "83837a25b38350c35ff15e3a6ef3c644eed9c81844befc68ec81d1831a918889"
+    },
+    {
+      "task": "M-eval-176",
+      "output_sha256": "54e90d43a3423a3ee6d09797d5fdc694d17a1b1e49a1686b7fe4fcf81bcb994f",
+      "status": "semantic_fail",
+      "reason": "The source explicitly fixes both cohort name and middle-distance profile; substituting the field name or long-distance changes the facts.",
+      "source_quotes": [
+        "the loft_cohort is Brighton-Valley-2026",
+        "trained on a middle-distance wing profile"
+      ],
+      "raw_automatic_statuses": [
+        "semantic_fail"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [
+        {
+          "path": "/wing_profile",
+          "reason": "reference_fact_mismatch",
+          "disposition": "fail",
+          "expected": "middle-distance",
+          "actual": "long-distance"
+        }
+      ],
+      "occurrences": 2,
+      "raw_record_sha256": [
+        "17a00ba9de0c8bf1158f3767bc872c76deb4893a2ec765389934da9177ff5489",
+        "759546e7b2d0459da46d9df3494b5bf08dad962fa724eb10366fa1964232da2c"
+      ],
+      "input_sha256": "72a13074dae9d6e54b6eba302f3db3bc23aabeb13fcc4c87c8640da9da999021"
+    },
+    {
+      "task": "T03",
+      "output_sha256": "a5aca14b4ee4d007901a0466ecc27ccda4acae66bf9b1398feb87009ab817ee5",
+      "status": "semantic_pass",
+      "reason": "Source facts, identifiers, numbers, categories and requested entries are preserved; no substantive contradiction found on source review.",
+      "source_quotes": [
+        "User 003 (ID: **user_003**) earned a score of **84.3**; no role designation was provided for this user."
+      ],
+      "raw_automatic_statuses": [
+        "semantic_pass"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [],
+      "occurrences": 1,
+      "raw_record_sha256": [
+        "66b3b966ee14fafb4b17f6c383304c1a813bef46915ab2a769741acd931140fc"
+      ],
+      "input_sha256": "d2dd12d83072dcce3525228a2d11b5e386bb9f133572520b8ff894a6d88cc546"
+    },
+    {
+      "task": "M-eval-262",
+      "output_sha256": "b6219d92b9cbe64e9f263d7fce6414ba5f466a3db3b5e03f05c7f89b09159b2f",
+      "status": "semantic_pass",
+      "reason": "All source actions are preserved. Gerund/imperative wording is equivalent; separating waterbar installation from trail recontouring into two list entries preserves the compound action. Neither source nor schema mandates three entries.",
+      "source_quotes": [
+        "installing waterbars and recontouring each skid trail to prevent erosion",
+        "performing targeted subsoiling on compacted sections to restore soil porosity"
+      ],
+      "raw_automatic_statuses": [
+        "unscored"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [
+        {
+          "path": "/mitigation_actions/0",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "schedule heavy-machine work during the driest windows to limit rutting",
+          "actual": "scheduling heavy-machine work during the driest windows to limit rutting"
+        },
+        {
+          "path": "/mitigation_actions/1",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "install waterbars and recontour each skid trail to prevent erosion",
+          "actual": "installing waterbars and recontouring each skid trail to prevent erosion"
+        },
+        {
+          "path": "/mitigation_actions/2",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "perform targeted subsoiling on compacted sections to restore soil porosity",
+          "actual": "performing targeted subsoiling on compacted sections to restore soil porosity"
+        }
+      ],
+      "occurrences": 3,
+      "raw_record_sha256": [
+        "990492de117fadd691777c5fc779586c631d9f3724070613d7817b81fedb2376",
+        "042451b6ae75668bc08c06ba6a165f05fcdf6396b33674aed557099f083b4a21",
+        "eb03c190a857ace42f3f6d65a41b49cca2dd98d28d730c528789b43c874a4789"
+      ],
+      "input_sha256": "bdc332a471d9241050c091680a7e51cac98dcecd37f6f236465736f6222ccc68"
+    },
+    {
+      "task": "S03",
+      "output_sha256": "2b0e3327577f194e08cb5011d4f7b707ad0d628b8dbf82c46bccc422cbc808e3",
+      "status": "semantic_pass",
+      "reason": "Source facts, identifiers, numbers, categories and requested entries are preserved; no substantive contradiction found on source review.",
+      "source_quotes": [
+        "- decompression_stop: true",
+        "- stop_duration_min: 18"
+      ],
+      "raw_automatic_statuses": [
+        "semantic_pass"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [],
+      "occurrences": 2,
+      "raw_record_sha256": [
+        "066a0e887694dba30457b231acbb361979e6b76de02544c17239f31cbdb2bd50",
+        "521313450d8b9104901010672d3bcfa8faacab89b7e90b7383f5c2513da9edb3"
+      ],
+      "input_sha256": "38786a3dbe9760070e2c718df1f28307ed3331523254131cd96f0ff56831cee1"
+    },
+    {
+      "task": "B-kb_159_Normalized",
+      "output_sha256": "74371b417206037289cb8c3d417400341edbd96fa8dc74d3774bf19d680a2c94",
+      "status": "semantic_pass",
+      "reason": "All supplied facts are preserved, including generation=1 and the annotation prose. Source never specifies the annotation map key; example.csi.driver.description is a permissible descriptive key, unlike copying the app label. Final punctuation is immaterial.",
+      "source_quotes": [
+        "currently at generation **1**",
+        "an annotation provides a brief description: **“Example CSI driver for testing.”**"
+      ],
+      "raw_automatic_statuses": [
+        "semantic_fail"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [
+        {
+          "path": "/metadata/annotations/description",
+          "reason": "missing_reference_fact",
+          "disposition": "fail",
+          "expected": "Example CSI driver for testing",
+          "actual": null
+        },
+        {
+          "path": "/metadata/annotations/example.csi.driver.description",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "Example CSI driver for testing."
+        }
+      ],
+      "occurrences": 1,
+      "raw_record_sha256": [
+        "22e25132da08c81de2215f76a00ed992b38c55fb1afdc49a46c764a05b20cda1"
+      ],
+      "input_sha256": "3560b9e34b5ab2059b57a5179b906f0002affb1d7db0c7746b4b9de6e18b7688"
+    },
+    {
+      "task": "M-eval-253",
+      "output_sha256": "ec2aa45492ddd15b0699c73c52eda4322ddc60b867364007ece5edb0d525b343",
+      "status": "semantic_pass",
+      "reason": "Source facts, identifiers, numbers, categories and requested entries are preserved; no substantive contradiction found on source review.",
+      "source_quotes": [
+        "scoring_mode as \"precision\"",
+        "must not include bark_crispness_score"
+      ],
+      "raw_automatic_statuses": [
+        "semantic_pass"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [],
+      "occurrences": 1,
+      "raw_record_sha256": [
+        "27fed7789252b8f95b11d10865289086c0b8c3f6b78d169ec6594e7d35d7fc14"
+      ],
+      "input_sha256": "68db3e8e24caf7bf5987526c4b078b1b13911bdb426984f0461de9f1700bd8f9"
+    },
+    {
+      "task": "M-eval-140",
+      "output_sha256": "806eef6da27b72e4322bf11a7faa5ad89e48d26fe6c8873af0a8efcc144b77e3",
+      "status": "semantic_pass",
+      "reason": "Source facts, identifiers, numbers, categories and requested entries are preserved; no substantive contradiction found on source review.",
+      "source_quotes": [
+        "keel bonding resistance measured 2.7 ohm",
+        "Inspector INSP-A1B2 performed the assessment"
+      ],
+      "raw_automatic_statuses": [
+        "semantic_pass"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [],
+      "occurrences": 2,
+      "raw_record_sha256": [
+        "b369febcd1d7e3bc8dae23c62b8ab473eabc0d7a18668ac9f5afd09eefad6eec",
+        "f732db0b303890d4c109d63e569b26ee7ffbb5790ebdc2c7bf3dc3ee6b22aee6"
+      ],
+      "input_sha256": "6a83def524b3661a0cffd6fb0b5dbc346f4ec3c85b9675fa8a7a405472cd21a1"
+    },
+    {
+      "task": "M-eval-286",
+      "output_sha256": "2d1ede025aeca59adc68b7821c13c5e6b6f6ef74eb0fa07384d175c6b7a60465",
+      "status": "semantic_pass",
+      "reason": "Source facts, identifiers, numbers, categories and requested entries are preserved; no substantive contradiction found on source review.",
+      "source_quotes": [
+        "We used an herbal tea base composed of hibiscus, lemon balm, and rosehip",
+        "No cane sugar, honey, or maple syrup was used."
+      ],
+      "raw_automatic_statuses": [
+        "semantic_pass"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [],
+      "occurrences": 1,
+      "raw_record_sha256": [
+        "d0778c10f4c1731b787322830a825b96f19441bb98dce6bb325df72f5a573e92"
+      ],
+      "input_sha256": "4f7cd0629c166a422e441945fe9fcf621adc8f1657922633b8a52dff74cd1a87"
+    },
+    {
+      "task": "M-eval-176",
+      "output_sha256": "90b9db6517f1b32c1d52683ac41168594eb74f720c6f6df030b376aab7a93b0e",
+      "status": "semantic_fail",
+      "reason": "The source explicitly fixes both cohort name and middle-distance profile; substituting the field name or long-distance changes the facts.",
+      "source_quotes": [
+        "the loft_cohort is Brighton-Valley-2026",
+        "trained on a middle-distance wing profile"
+      ],
+      "raw_automatic_statuses": [
+        "semantic_fail"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [
+        {
+          "path": "/loft_cohort",
+          "reason": "reference_fact_mismatch",
+          "disposition": "fail",
+          "expected": "Brighton-Valley-2026",
+          "actual": "loft_cohort"
+        }
+      ],
+      "occurrences": 2,
+      "raw_record_sha256": [
+        "734b8ae238a65c242222c03ad2b11edb76c361785b39e2816807e62bb024e3a3",
+        "640940079d7cd8d731ede66656836a15e4e000d34fed270b2b98bb82c782975e"
+      ],
+      "input_sha256": "72a13074dae9d6e54b6eba302f3db3bc23aabeb13fcc4c87c8640da9da999021"
+    },
+    {
+      "task": "T03",
+      "output_sha256": "5e6abfb66855e953e4861630d8a0f5ea599c663a2273d5bcdfce7bfdffa5c0a4",
+      "status": "semantic_fail",
+      "reason": "The source describes exactly three users. A different record count duplicates or omits source entities; padding is not a paraphrase.",
+      "source_quotes": [
+        "User 003 (ID: **user_003**) earned a score of **84.3**; no role designation was provided for this user."
+      ],
+      "raw_automatic_statuses": [
+        "semantic_fail"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [
+        {
+          "path": "",
+          "reason": "collection_cardinality",
+          "disposition": "fail",
+          "expected": 3,
+          "actual": 10
+        }
+      ],
+      "occurrences": 1,
+      "raw_record_sha256": [
+        "a6b10dc8c122932da28b308e80f7d3020efb0dcdb2d0d1a5045081b45c6bb631"
+      ],
+      "input_sha256": "d2dd12d83072dcce3525228a2d11b5e386bb9f133572520b8ff894a6d88cc546"
+    },
+    {
+      "task": "B-kb_1095_Normalized",
+      "output_sha256": "ec4da9f8a5fdbf42c6c1cc472206485d33efc5154594ffdd9d21c208e08a73f1",
+      "status": "semantic_fail",
+      "reason": "Missing app=myapp object selection and changing unrestricted pod scope to Cluster contradict the source. Other key/selector errors do not cure these failures.",
+      "source_quotes": [
+        "only be invoked for objects that carry the label **app=myapp**",
+        "with no scope restriction"
+      ],
+      "raw_automatic_statuses": [
+        "semantic_fail"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [
+        {
+          "path": "/namespaceSelector/matchExpressions",
+          "reason": "collection_cardinality",
+          "disposition": "fail",
+          "expected": 1,
+          "actual": 2
+        },
+        {
+          "path": "/objectSelector",
+          "reason": "missing_reference_fact",
+          "disposition": "fail",
+          "expected": {
+            "matchLabels": {
+              "app": "myapp"
+            }
+          },
+          "actual": null
+        },
+        {
+          "path": "/rules/1/scope",
+          "reason": "reference_fact_mismatch",
+          "disposition": "fail",
+          "expected": "*",
+          "actual": "Cluster"
+        }
+      ],
+      "occurrences": 1,
+      "raw_record_sha256": [
+        "92efa9c24f94ca03e503ed7831df0c6f2341c425ee4d318c68874ff52698d69c"
+      ],
+      "input_sha256": "7f75e5eb015ec878e614972f84b85999bb0a55164d6206e5e2aef1e8182b19da"
+    },
+    {
+      "task": "T17",
+      "output_sha256": "ae0864f0f56a6ffc6f22b67c97558ea817a009180eb801083ff6645ce9ae3e87",
+      "status": "semantic_fail",
+      "reason": "required is deliberately a string-valued property in this schema and the scenario explicitly supplies sample_events. Omitting it or echoing required loses that fact.",
+      "source_quotes": [
+        "- required: sample_events",
+        "- maintenance_interval_days: 30"
+      ],
+      "raw_automatic_statuses": [
+        "semantic_fail"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [
+        {
+          "path": "/required",
+          "reason": "reference_fact_mismatch",
+          "disposition": "fail",
+          "expected": "sample_events",
+          "actual": "required"
+        }
+      ],
+      "occurrences": 1,
+      "raw_record_sha256": [
+        "5d53cc960723077f521bdad9c269e15b12343dd2b2630470d3f7c5d5678f1355"
+      ],
+      "input_sha256": "ccd5321d6b8e496a420e95884634636f57f9e6da25301653b223a7eae656449a"
+    },
+    {
+      "task": "B-kb_899_Normalized",
+      "output_sha256": "f25b6e3e6c526088e51dce3ee0e045efb4669960720a0ec3821602fb1854f7a4",
+      "status": "semantic_fail",
+      "reason": "The source explicitly supplies the list endpoint but output omits metadata.selfLink. The high-performance hyphen variation is harmless and the empty overhead adds no measured quantity; neither repairs the omission.",
+      "source_quotes": [
+        "whose list endpoint is “/apis/node.k8s.io/v1alpha1/runtimeclasses”"
+      ],
+      "raw_automatic_statuses": [
+        "semantic_fail"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [
+        {
+          "path": "/metadata/selfLink",
+          "reason": "missing_reference_fact",
+          "disposition": "fail",
+          "expected": "/apis/node.k8s.io/v1alpha1/runtimeclasses",
+          "actual": null
+        },
+        {
+          "path": "/items/0/metadata/annotations/description",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "RuntimeClass for high‑performance workloads",
+          "actual": "RuntimeClass for high-performance workloads"
+        },
+        {
+          "path": "/items/1/spec/overhead",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": {
+            "podFixed": {}
+          }
+        }
+      ],
+      "occurrences": 1,
+      "raw_record_sha256": [
+        "05a6f92a932bb82d6ec3f62c1d43779f991e9c8cd0e473b03c32ce1e80f31a48"
+      ],
+      "input_sha256": "147d9e1ab336c25f34ae67ee2014022ec5af5b05e3b5af5ea286efad0796b011"
+    },
+    {
+      "task": "B-kb_159_Normalized",
+      "output_sha256": "5f2265726dcb9a74f4bb0fdb8b1eb4b3589ae6560e63bbb8c2f5d73842abd1bb",
+      "status": "semantic_fail",
+      "reason": "Missing source-supplied fields or placing labels in annotations loses the requested facts. Trailing spaces in field names are distinct keys, not harmless value formatting.",
+      "source_quotes": [
+        "currently at generation **1**",
+        "an annotation provides a brief description: **“Example CSI driver for testing.”**"
+      ],
+      "raw_automatic_statuses": [
+        "semantic_fail"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [
+        {
+          "path": "/metadata/annotations/description",
+          "reason": "missing_reference_fact",
+          "disposition": "fail",
+          "expected": "Example CSI driver for testing",
+          "actual": null
+        },
+        {
+          "path": "/metadata/annotations/app",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "example-csi-driver"
+        },
+        {
+          "path": "/metadata/generation",
+          "reason": "missing_reference_fact",
+          "disposition": "fail",
+          "expected": 1,
+          "actual": null
+        }
+      ],
+      "occurrences": 1,
+      "raw_record_sha256": [
+        "f8368f70b580d9ecdaf147d91e390b816333d4a435c1df6d54632b04eb409b9e"
+      ],
+      "input_sha256": "3560b9e34b5ab2059b57a5179b906f0002affb1d7db0c7746b4b9de6e18b7688"
+    },
+    {
+      "task": "M-eval-253",
+      "output_sha256": "8c7c8428fedbe20cfb22b5dd45590285150431e0247ab329ad6cf4a6028a84ca",
+      "status": "semantic_fail",
+      "reason": "precision plus a trailing space/curly quote is a different controller value. The task also explicitly forbids bark_crispness_score; the added zero is unsupported.",
+      "source_quotes": [
+        "scoring_mode as \"precision\"",
+        "must not include bark_crispness_score"
+      ],
+      "raw_automatic_statuses": [
+        "semantic_fail"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [
+        {
+          "path": "/scoring_mode",
+          "reason": "reference_fact_mismatch",
+          "disposition": "fail",
+          "expected": "precision",
+          "actual": "precision”"
+        },
+        {
+          "path": "/bark_crispness_score",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 0
+        }
+      ],
+      "occurrences": 1,
+      "raw_record_sha256": [
+        "62aad4401e73315b1b5a14b8d0164aefa6c47b2e411c47fe2b3262750512648e"
+      ],
+      "input_sha256": "68db3e8e24caf7bf5987526c4b078b1b13911bdb426984f0461de9f1700bd8f9"
+    },
+    {
+      "task": "M-eval-286",
+      "output_sha256": "6190d5329c4380ed84694485451505992540a135e7328e45329a0fa80807cbcb",
+      "status": "semantic_fail",
+      "reason": "The source explicitly states herbal tea; oolong is a different category.",
+      "source_quotes": [
+        "We used an herbal tea base composed of hibiscus, lemon balm, and rosehip",
+        "No cane sugar, honey, or maple syrup was used."
+      ],
+      "raw_automatic_statuses": [
+        "semantic_fail"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [
+        {
+          "path": "/tea_varietal",
+          "reason": "reference_fact_mismatch",
+          "disposition": "fail",
+          "expected": "herbal",
+          "actual": "oolong"
+        }
+      ],
+      "occurrences": 1,
+      "raw_record_sha256": [
+        "f5c23f14dd45494b6d7ef6dd9072beca5af71c7c0260370bba3b8166b86a11d0"
+      ],
+      "input_sha256": "4f7cd0629c166a422e441945fe9fcf621adc8f1657922633b8a52dff74cd1a87"
+    },
+    {
+      "task": "T03",
+      "output_sha256": "f42db335191a540c3cb483901553a832a71d58caad16d8d1ade0033542f492f8",
+      "status": "semantic_fail",
+      "reason": "The source describes exactly three users. A different record count duplicates or omits source entities; padding is not a paraphrase.",
+      "source_quotes": [
+        "User 003 (ID: **user_003**) earned a score of **84.3**; no role designation was provided for this user."
+      ],
+      "raw_automatic_statuses": [
+        "semantic_fail"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [
+        {
+          "path": "",
+          "reason": "collection_cardinality",
+          "disposition": "fail",
+          "expected": 3,
+          "actual": 16
+        }
+      ],
+      "occurrences": 1,
+      "raw_record_sha256": [
+        "dd3ce5bf226a2a08c09edef64ece30cb4dd413ef8ce45eea91783f7368d6013d"
+      ],
+      "input_sha256": "d2dd12d83072dcce3525228a2d11b5e386bb9f133572520b8ff894a6d88cc546"
+    },
+    {
+      "task": "M-eval-262",
+      "output_sha256": "017ffd5e568bd69638d177168d67b7c92c738f87487c543010603a5f5b566e23",
+      "status": "semantic_pass",
+      "reason": "All source actions are preserved. Gerund/imperative wording is equivalent; separating waterbar installation from trail recontouring into two list entries preserves the compound action. Neither source nor schema mandates three entries.",
+      "source_quotes": [
+        "installing waterbars and recontouring each skid trail to prevent erosion",
+        "performing targeted subsoiling on compacted sections to restore soil porosity"
+      ],
+      "raw_automatic_statuses": [
+        "semantic_fail"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [
+        {
+          "path": "/mitigation_actions",
+          "reason": "collection_cardinality",
+          "disposition": "fail",
+          "expected": 3,
+          "actual": 4
+        }
+      ],
+      "occurrences": 1,
+      "raw_record_sha256": [
+        "bd7e04d7e40f088579bcef2efd1a5e2da8dd5731dd7fe9f436888e54dd94b010"
+      ],
+      "input_sha256": "bdc332a471d9241050c091680a7e51cac98dcecd37f6f236465736f6222ccc68"
+    },
+    {
+      "task": "T17",
+      "output_sha256": "5eb9d60e1100bddf529beaf8c8725ad9316a7af2626225e9e4767d385d909b44",
+      "status": "semantic_fail",
+      "reason": "required is deliberately a string-valued property in this schema and the scenario explicitly supplies sample_events. Omitting it or echoing required loses that fact.",
+      "source_quotes": [
+        "- required: sample_events",
+        "- maintenance_interval_days: 30"
+      ],
+      "raw_automatic_statuses": [
+        "semantic_fail"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [
+        {
+          "path": "/required",
+          "reason": "missing_reference_fact",
+          "disposition": "fail",
+          "expected": "sample_events",
+          "actual": null
+        }
+      ],
+      "occurrences": 1,
+      "raw_record_sha256": [
+        "510da06202770b5859bc210025227060cc675753a778a7116cfd46ae6bd1e02a"
+      ],
+      "input_sha256": "ccd5321d6b8e496a420e95884634636f57f9e6da25301653b223a7eae656449a"
+    },
+    {
+      "task": "B-kb_159_Normalized",
+      "output_sha256": "9ba54361fe4b8f11b7323c79366e8b3e0231891a9526f1987538f6756d9fee58",
+      "status": "semantic_fail",
+      "reason": "Missing source-supplied fields or placing labels in annotations loses the requested facts. Trailing spaces in field names are distinct keys, not harmless value formatting.",
+      "source_quotes": [
+        "currently at generation **1**",
+        "an annotation provides a brief description: **“Example CSI driver for testing.”**"
+      ],
+      "raw_automatic_statuses": [
+        "semantic_fail"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [
+        {
+          "path": "/apiVersion",
+          "reason": "missing_reference_fact",
+          "disposition": "fail",
+          "expected": "storage.k8s.io/v1",
+          "actual": null
+        },
+        {
+          "path": "/kind",
+          "reason": "missing_reference_fact",
+          "disposition": "fail",
+          "expected": "CSIDriver",
+          "actual": null
+        },
+        {
+          "path": "/metadata/labels",
+          "reason": "missing_reference_fact",
+          "disposition": "fail",
+          "expected": {
+            "app": "example-csi-driver"
+          },
+          "actual": null
+        },
+        {
+          "path": "/metadata/annotations",
+          "reason": "missing_reference_fact",
+          "disposition": "fail",
+          "expected": {
+            "description": "Example CSI driver for testing"
+          },
+          "actual": null
+        },
+        {
+          "path": "/metadata/resourceVersion",
+          "reason": "missing_reference_fact",
+          "disposition": "fail",
+          "expected": "1",
+          "actual": null
+        },
+        {
+          "path": "/metadata/generation",
+          "reason": "missing_reference_fact",
+          "disposition": "fail",
+          "expected": 1,
+          "actual": null
+        },
+        {
+          "path": "/metadata/creationTimestamp",
+          "reason": "missing_reference_fact",
+          "disposition": "fail",
+          "expected": "2023-10-01T12:34:56Z",
+          "actual": null
+        },
+        {
+          "path": "/metadata/namespace",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": ""
+        },
+        {
+          "path": "/metadata/generation ",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 1
+        },
+        {
+          "path": "/metadata/selfLink",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "/apis/storage.k8s.io/v1/csidrivers/example.csi.driver"
+        },
+        {
+          "path": "/metadata/resourceVersion ",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "1"
+        },
+        {
+          "path": "/metadata/annotations ",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": {
+            "description ": "Example CSI driver for testing."
+          }
+        },
+        {
+          "path": "/metadata/labels ",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": {
+            "app": "example-csi-driver"
+          }
+        },
+        {
+          "path": "/metadata/creationTimestamp ",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "2023-10-01T12:34:56Z"
+        },
+        {
+          "path": "/apiVersion ",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "storage.k8s.io/v1"
+        },
+        {
+          "path": "/kind ",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "CSIDriver"
+        }
+      ],
+      "occurrences": 1,
+      "raw_record_sha256": [
+        "e77cb8986c48f0d9fa8ba920721c09cbbfbc923e46e077fa05b42b469c24d9a1"
+      ],
+      "input_sha256": "3560b9e34b5ab2059b57a5179b906f0002affb1d7db0c7746b4b9de6e18b7688"
+    },
+    {
+      "task": "M-eval-253",
+      "output_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "status": "unavailable",
+      "reason": "No completed document. Deadline/runtime failure is not promoted by inspecting partial output.",
+      "source_quotes": [
+        "scoring_mode as \"precision\"",
+        "must not include bark_crispness_score"
+      ],
+      "raw_automatic_statuses": [
+        "unscored"
+      ],
+      "raw_completion_statuses": [
+        "generation_deadline"
+      ],
+      "raw_automatic_issues": [],
+      "occurrences": 1,
+      "raw_record_sha256": [
+        "2d2e00f4b2ac643dfdab8e97d1b4bd340f55200af07aa6eba2ff51dd208ab6d8"
+      ],
+      "input_sha256": "68db3e8e24caf7bf5987526c4b078b1b13911bdb426984f0461de9f1700bd8f9"
+    },
+    {
+      "task": "M-eval-140",
+      "output_sha256": "8f85dd0ad113f71e6da61f0f845d0dfb4210e50edc57305994098821cf191cab",
+      "status": "semantic_pass",
+      "reason": "Source facts, identifiers, numbers, categories and requested entries are preserved; no substantive contradiction found on source review.",
+      "source_quotes": [
+        "keel bonding resistance measured 2.7 ohm",
+        "Inspector INSP-A1B2 performed the assessment"
+      ],
+      "raw_automatic_statuses": [
+        "semantic_pass"
+      ],
+      "raw_completion_statuses": [
+        "valid_completion"
+      ],
+      "raw_automatic_issues": [],
+      "occurrences": 1,
+      "raw_record_sha256": [
+        "6d4b7cb70effcc207eaf1fb01108e90fe9a9a686448a9fa7ba0a33680115b3d3"
+      ],
+      "input_sha256": "6a83def524b3661a0cffd6fb0b5dbc346f4ec3c85b9675fa8a7a405472cd21a1"
+    },
+    {
+      "task": "T03",
+      "output_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "status": "unavailable",
+      "reason": "No completed document. Deadline/runtime failure is not promoted by inspecting partial output.",
+      "source_quotes": [
+        "User 003 (ID: **user_003**) earned a score of **84.3**; no role designation was provided for this user."
+      ],
+      "raw_automatic_statuses": [
+        "unscored"
+      ],
+      "raw_completion_statuses": [
+        "runtime_failure"
+      ],
+      "raw_automatic_issues": [],
+      "occurrences": 1,
+      "raw_record_sha256": [
+        "3539ad6815a3c452c8cee6c2e65bd8e9ab716ef6a539585f131111881f93b1bb"
+      ],
+      "input_sha256": "d2dd12d83072dcce3525228a2d11b5e386bb9f133572520b8ff894a6d88cc546"
+    }
+  ]
+}
