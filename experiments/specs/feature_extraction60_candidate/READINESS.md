@@ -1,185 +1,86 @@
-# Candidate60 readiness: fixed local compiler + reviewed source subset
+# Provisional extraction60 readiness
 
-## Concrete status
-
-| Gate | Count | Meaning |
+| Gate | Status | Evidence |
 |---|---:|---|
-| Original inputs/schemas and provenance retained |60/60| All IDs and schema hashes distinct from old60 |
-| Independent original-schema reference validation |60/60| Exact decimal multiples; format annotations are not asserted |
-| Production-profile compiler accepted |53/60| Compilation only; not tokenizer linking or end-to-end generation |
-| Compiler rejected |7/60| All retained and reported below, no task replacement to conceal rejects |
-| Reviewed per-field source rubrics |33/60|398 leaf facts;31 compile,2 have separately recorded compiler rejections |
-| Original-schema separating mutation checks |20|11 schema-invalid +9 schema-valid but factually wrong instances |
-| Full60 ready/frozen |No|27 source rubrics remain; production preparation/linking also remains |
+| Unmodified upstream inputs, schemas, references | 60/60 | Pinned provenance and hashes; original60 unchanged |
+| New IDs and schema hashes versus original60 | 60/60 | `validate.py` |
+| Independent reference schema validation | 60/60 | Draft2020-12, exact decimal multiples; format annotations not asserted |
+| Source-reviewed rubrics | 60/60 | 1,437 field/container records; 15 explicit empty containers |
+| Unscorable reference-only fields | 2 | o60312 Mesos expose/groups-as-subdomains; never counted as source-supported facts |
+| Fixed compiler snapshot acceptance | 60/60 | Compilation only, not linking or generation |
+| Policy-excluded negative controls retained | 7 | Full original records and diagnostics in separate annex |
+| Independent mutation checks | 20/20 | 11 schema-invalid, 9 schema-valid but factually wrong |
+| Final evaluation ready/frozen | **No** | Runtime preparation, linking, scorer implementation and source gaps remain |
 
-## Fixed compiler evidence
+## What changed
 
-Binary SHA256:
-`67354d127b304bbdb0aeca6ee6db7965e7ab3750698c502b872f6c850d308dac`.
-The existing built executable was copied before any invocation; no Dune build or
-implementation edit occurred. All60 original schemas compiled sequentially with
-no timeout. Total compiler wall time:27.479s on the local Mac (not a GPU timing claim).
+The seven rejected candidates were replaced by unmodified upstream tasks, before
+model evaluation, based on declared compiler policy and source quality. The mapping
+is in `policy_replacements.json`; excluded records and compiler diagnostics remain
+in `policy_negative_controls.json`. No exclusions were chosen using model success,
+latency or baseline results. The earlier three source-defect replacements remain
+separately documented in `source_replacements.json`.
 
-Mode=`schema`, numeric significant_digits16/orders[-12,12]. Execution defaults
-lowered into the plan match the current pilot: value4096bytes, items16,
-properties16, key128bytes, recursive_calls128. These are execution policies,
-not compile-time resource rejection thresholds. Pilot max_json_depth3 is not a
-compiler CLI parameter and is not verified here; preparation must still check it.
-No tokenizer linking, model call or runtime generation was performed.
+This is intentionally a supported positive suite plus a negative-control annex.
+It is **not** a claim of unchanged coverage: active `not` drops from4 to0, allOf2→1,
+anyOf9→7, patternProperties8→4, while oneOf11→12, minProperties1→2 and typed extra
+properties9→11. Every change appears in `policy_replacements.json`. Joint exclusion,
+same-instance composition, unproved oneOf exclusivity and embedded legacy semantics
+remain negative controls, not demonstrated positive support.
 
-`compiler_acceptance.json` records every outcome, duration, schema hash and output
-size. `compiler_outputs.tar.gz` preserves all60 raw compiler outputs; its hash is
-recorded in the report. `compile_audit.py` reproduces the procedure using a copied
-current executable, producing a new explicitly fingerprinted report.
+## Compiler evidence
 
-| Rejected upstream ID | Diagnostic | Interpretation pending structural audit |
-|---|---|---|
-| o36016 | UNSUPPORTED_COMBINATION at definitions/fields | oneOf lacks supported exclusive partition |
-| o60770 | CONSTRUCTION_UNAVAILABLE, root | Joint field exclusion |
-| o69430 | CONSTRUCTION_UNAVAILABLE, root | Joint field exclusion |
-| o77367 | CONSTRUCTION_UNAVAILABLE, root | Joint field exclusion |
-| o55657 | UNSUPPORTED_COMBINATION at constraints/anyOf/1/not | Same-instance applicator composition |
-| o69319 | UNSUPPORTED_DIALECT at tArrayRef/items | Embedded legacy dialect despite unversioned root |
-| calculate_area_69d66e10 | CONSTRUCTION_UNAVAILABLE, root | Applicator sibling intersection |
+Binary SHA256: `67354d127b304bbdb0aeca6ee6db7965e7ab3750698c502b872f6c850d308dac`.
+The existing executable was copied before invocation; no implementation edits,
+Dune builds, GPU work or compilation timeouts occurred.
 
-The current support policy permits independently constructible conditional trees
-and isolated positive at-least-one presence groups; it excludes coupled controller/
-exclusion/property-count presence groups. These seven diagnostics are not all
-assumed intentional exclusions: rule-level classification still needs inspection.
-Historical M287 and T20 remain intentional rejections; neither was added to new60.
+Mode=schema, numeric significant_digits16/orders[-12,12]. Plan execution defaults:
+value4096bytes, items16, properties16, key128bytes, recursive_calls128. These are
+execution policies, not compilation-size cutoffs. Pilot max_json_depth3 is not a
+compiler CLI argument and still needs production preparation checking.
 
-## Reviewed and versioned six-task rubric slice
+The current report combines53 retained measurements plus7 replacement measurements
+on the same snapshot/policy, totaling31.110s. This is **not** a new contiguous timing
+sweep. The raw archive preserves current outputs and superseded/negative outputs;
+its SHA256 is in `compiler_acceptance.json`. Tokenizer linking and runtime validity
+were not tested by this audit.
 
-`reviewed_rubrics.json` freezes source evidence and comparisons for:
+## Semantic rubric contract
 
-- Benchson o39085:4 explicit configuration facts.
-- Benchson o44298:6 media options; source75% means0.75, and source autoResume=true
-  overrides the schema's annotation default=false.
-- mdonigian eval-285:11 aquarium facts, including the activated marine conditional.
-- mdonigian eval-291:14 cheese facts, including washed-rind numeric tightening.
-- mdonigian eval-342:8 seed facts, unique dates and exact decimal measurements.
-- mdonigian eval-392:24 fungal survey facts, whole GPS record uniqueness.
+Every field has an original-source quotation, original-reference value, expected
+semantic value and comparison rule. Numeric lexical differences are not factual
+errors. Meaning-preserving text, equivalent timestamps, explicit unknown values,
+name aliases and omission policies are recorded. Empty containers are reviewed
+because an empty strategy object or empty requested list can carry meaning.
 
-Each leaf has an expected value, checked quotation from the original source,
-comparison rule and request-level omission rule. Numeric equality is by value,
-not string serialization. Natural-language odor descriptions permit meaning-
-preserving variants. Collections are matched by their source identifiers where
-appropriate; dates may be reordered but the GPS temporal sequence is meaningful.
+These are source-reviewed **rubric specifications**, not a completed general-purpose
+executable semantic scorer. Twenty independent schema mutations are checked locally;
+they do not certify all1,437 comparisons or any model output.
 
-Semantic correctness remains independent of schema validity. Eval-291 specifically
-asks for required fields: omitted optional source facts reduce reported recall,
-but do not alone fail that request; incorrect optional facts *if emitted* do fail.
-Unknown additional assertions need source review rather than automatic acceptance.
-This distinction is part of the frozen rubric, not a post-result score adjustment.
+Reference defects are explicit rather than silently copied into scoring:
 
-`mutation_checks.json` stores full changed instances and independent validation
-errors. These are CPU diagnostic mutations, **not authored extraction tasks**:
+- o60312: two Mesos booleans lack source support; excluded from required fact scoring.
+- sp310: reference overescapes the regex; expected follows original source. The
+  unspecified outer iglu version key is not an exact-match factual requirement.
+- kb112: reference overescapes embedded features.json; compare the source's decoded
+  booleans. Original task and reference bytes remain intact.
+- o76577: HTTP wire-terminator notation is ambiguous; score method/path/version,
+  without claiming exact CR/LF bytes are grounded.
+- o71528: generated schema keywords are data; they do not establish compiler support
+  for the inner schema's assertions or require its satisfiability.
 
-| Feature | Invalid contrast | Valid-schema factual-error contrast |
-|---|---|---|
-| Constant | Wrong tool literal | Wrong output file path |
-| Numeric bound | volume1.1 | volume0.5 instead of source0.75 |
-| Conditional required field | Marine without ionic_ratio | salinity34 instead of35 |
-| Conditional tightened value | Washed humidity74 | humidity80 instead of82.5 |
-| Exact multiple | germination87.55 | germination87.6 instead of87.5 |
-| Unique strings | Repeated viability date | — |
-| Unique records | Duplicated entire GPS observation | pH6.6 instead of6.5 |
+See `source_dispositions.json` and per-field notes before implementing scoring.
 
-All13 checks pass their expected schema classifications. None claims the engine or
-baseline emitted these documents. No upstream schema/input/reference was changed.
+## Remaining gates and genuine sourcing gaps
 
-## Remaining blockers, precisely
-
-1.27 per-field source rubrics are unreviewed. Source-defective o33426 and SOB000bbd8 were replaced before freezing; originals are retained for audit.
-2.7 original schemas reject; distinguish deliberate shape exclusions from missing
-  constructors before deciding task eligibility. No replacements based on wins.
-3.53 compilation successes still need artifact preparation/tokenizer linking and
-  reference feasibility under the full runtime policy, including depth3.
-4.Missing actual extraction coverage remains: dependentRequired, contains,
-  minContains, maxContains, propertyNames, prefixItems, active recursive refs and
-  evaluated closure. Existing source searches do not justify claiming these covered.
-5.Mutation evidence covers selected reviewed tasks, not all60 or every
-  branch. Preserve these distinctions in any website or experiment launch.
-
-## Source review batch2
-
-Ten additional unchanged upstream tasks now have per-field evidence: o72111,
-o28210, o48546, o39137, o83357, o69319, calculate_area_69d66e10,
-kb_529_Normalized, sp_353_Normalized and o61781. Total16 tasks/190 leaf facts.
-The last two add active dynamic-key value constraints and object-cardinality
-coverage. o69319 and calculate_area_69d66e10 remain compiler rejections; source
-readiness does not change their compiler outcome.
-
-Seven additional independent mutations cover a dynamic-key value's minLength,
-maxProperties on enrichment inputs, mixing two exclusive closed object shapes,
-and the array alternative's minItems, plus three schema-valid factual errors.
-Total20 checks:11 invalid-schema and9 schema-valid/semantic-invalid.
-
-Interpretation notes:
-
-- o61781 has `$extends` and `_uniqueItems` custom keywords; these are not standard
-  `$ref`/`uniqueItems` assertions. The coverage claim is only its actual
-  patternProperties value constraints. Its prose post-content label is scored
-  by meaning, and Unicode date-format hyphens are normalized explicitly.
-- sp_353_Normalized's expectedRows=AT_LEAST_ONE and propertyNames=CAMEL_CASE
-  are **instance strings**, not contains/minContains/propertyNames assertions.
-  Actual object cardinality constraints apply to the input configuration objects.
-- Algorithm name AES-128-CTR is normalized to the original schema enum spelling
-  aes-128-ctr; no cipher computation or invented data is needed.
-- API credentials in these upstream synthetic tasks are benchmark values and
-  retained unchanged. No external service is contacted.
-
-## Source review batch3
-
-All12 mdonigian tasks now have source rubrics. Eight newly reviewed records
-(eval058/192/460/098/063/194/120/452) bring totals to24tasks/291leaf facts;22
-compile and2 remain compiler-rejected.36 source rubrics remain.
-
-The rubric explicitly handles missing measurements: third-hive mite load, second
-flight altitude, second material expiry, and marine hardness/alkalinity cannot be
-invented. Unknown/null versus omission is assessed semantically independently from
-schema allowance. Numeric thousands separators, written twelve, and equivalent
-timestamps are normalized; summary prose is evaluated against the source rather
-than exact reference wording. eval194's germination notes have a source-faithful
-summary rule, including the original regeneration threshold below60%.
-
-## Source review batch4 and two replacements
-
-The provisional suite remains exactly60 unmodified upstream tasks. Source audit
-replaced o33426 with Benchson o39256 (explicit dynamic-key connection strategies),
-and SOB000bbd8 with SOB002ce826 (explicit shopping-area comparison). Neither
-replacement used model outcomes. Removed records and precise source conflicts are
-retained in replaced_source_records.json/source_dispositions.json; original60 is
-unchanged. source_replacements.json records the mapping.
-
-All4 current SOB controls now have reviewed source rubrics. Total29tasks/336leaf
-facts,27 compiler-accepted and2 compiler-rejected;31 rubrics remain. The shopping
-comparison accepts both source destinations if emitted, despite a reference listing
-only the winner. This avoids penalizing additional correct source facts.
-
-Both replacement schemas compiled using the SAME hashed snapshot and policy; the
-current total remains53accepted/7rejected. compiler_acceptance.json retains2
-superseded observations, and the raw archive retains62 outputs. Current summed
-compile time27.985s combines58 original observations plus2 source-replacement
-observations; it is not a newly repeated60-task timing sweep.
-
-## Source review batch5: business emails
-
-All4 current business-email tasks now have reviewed rubrics. The invoice000 task
-was replaced with unchanged shift_swap000-long-clean: invoice source calls a fee
-due20July already due while the reference marks another invoice due5July not
-overdue, without supplying the base_date required by the schema annotation. No
-clock or chronology was invented to reconcile it. The removed record is retained.
-
-Totals33tasks/398leaf facts;31 source-reviewed tasks compile and2 reject.27 source
-rubrics remain (all Benchson candidates). Full corpus still53accepted/7rejected.
-Shift replacement compiled using the same snapshot; raw archive now holds63
-outputs, including3 superseded source cases. Times in compiler_acceptance.json
-combine57 original observations and3 replacement observations, not a new sweep.
-
-Recipient surnames inferred only from email local-parts are not mandatory semantic
-answers: explicit greeting first names are accepted. Unknown named recipients may
-be null; an explicitly addressed team is also source-faithful. Visitor escort name
-is resolved from first-person statement plus signature, and request decisionStatus
-is unknown because no decision is supplied. These are recorded per-field rather
-than blindly accepting the reference as evidence.
+1. Run production artifact preparation/tokenizer linking with the intended policy;
+   compiler acceptance alone does not prove the source answer fits execution limits.
+2. Implement and test executable semantic comparisons, including the ambiguity
+   dispositions above; inspect whether any needs a narrower scoring policy.
+3. No qualified source-grounded positive tasks were found for dependentRequired,
+   contains/minContains/maxContains, propertyNames, prefixItems, active recursive
+   references or unevaluated closures in the inspected upstream pools. Do not claim
+   full coverage or silently author supplements. Existing source inventories explain
+   corpus counts and exclusions.
+4. Freeze sources, rubric/scorer version, policies and hashes before model evaluation.
+   Benchson training split is development data, not held-out generalization evidence.

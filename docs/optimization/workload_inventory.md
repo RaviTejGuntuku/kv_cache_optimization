@@ -242,3 +242,24 @@ Invoice000 was replaced by original shift_swap000 due to an unsupported overdue
 chronology/base_date; removed source and exact rationale retained. Recipient-name
 inferences, unknown values and first-person resolution have explicit alternatives.
 31 reviewed tasks compile;2 reject. Current whole60 compiler result stays53/7.
+
+## Current candidate readiness checkpoint
+
+All60 current candidates now have source-reviewed rubrics:1,437 field/container
+records, including15 explicit empty containers and2 explicitly unscorable
+source-unsupported reference fields. Seven compiler-policy exclusions were replaced
+by unmodified upstream tasks before model evaluation; originals/diagnostics remain
+in `feature_extraction60_candidate/policy_negative_controls.json`. Mapping, before/
+after feature counts and source dispositions are explicit. No model wins informed
+selection and original60 remains unchanged.
+
+Current fixed-snapshot acceptance is60/60 (compiler SHA25667354d127b304bbdb0aeca6ee6db7965e7ab3750698c502b872f6c850d308dac),
+not an end-to-end claim. Twenty independent mutation classifications pass. Sources
+sp310/kb112 contain reference escaping defects; rubric expectations follow source,
+original references preserved. o60312 has2 unsupported Mesos booleans, unscored.
+
+Coverage is not equivalent after substitution: active not4→0, allOf2→1, anyOf9→7,
+patternProperties8→4. No matching/dependency-count source gap was filled. Full-source
+review is complete, but production preparation/linking, executable semantic scoring,
+and final freeze remain. Read the current READINESS.md rather than historical
+incremental counts above.

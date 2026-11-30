@@ -46,6 +46,38 @@
       "source_quote": "One item is now overdue and has an added fee already due, while the second remains open with its original due date.",
       "action": "Use original shift_swap000-long-clean; retain original invoice record, do not invent clock/date or change reference.",
       "replacement_id": "llmstructbench2-shift_swap-000-long-clean"
+    },
+    {
+      "id": "benchson_train-o60312",
+      "status": "retain_with_two_unscorable_reference_fields",
+      "paths": [
+        "/mesos/expose",
+        "/mesos/groups-as-subdomains"
+      ],
+      "reason": "Source never supplies these Mesos settings. Do not require/reference-score their false values. Emitted assertions need independent source review."
+    },
+    {
+      "id": "benchson_train-sp_310_Normalized",
+      "status": "retain_with_explicit_source_corrected_rubric",
+      "reason": "Reference regex has two literal backslashes before dot; source has one. Rubric expected follows source, upstream_reference_value retained. Outer iglu version key unspecified: align recovery by name, never demand reference version key."
+    },
+    {
+      "id": "benchson_train-kb_112_Normalized",
+      "status": "retain_with_explicit_source_corrected_rubric",
+      "paths": [
+        "/items/0/data/features.json"
+      ],
+      "reason": "Reference embeds backslashes before JSON key quotes; source supplies valid JSON text. Compare decoded source featureA=true/featureB=false, retain original record/reference unchanged."
+    },
+    {
+      "id": "benchson_train-o76577",
+      "status": "retain_with_wire_framing_ambiguity",
+      "reason": "Source carriage-return symbols do not fully specify wire CR/LF framing. Require request method/path/version; exact framing is not a supported factual assertion."
+    },
+    {
+      "id": "benchson_train-o71528",
+      "status": "schema_as_instance_control",
+      "reason": "Generated inner schema is instance data. Its keywords neither establish active generator feature coverage nor demand satisfiability of that inner schema."
     }
   ]
 }

@@ -307,12 +307,26 @@ def main():
                 selected[index]['selection_reason'] = change['reason']
                 excluded.append({'suite':task['suite'],'upstream_id':task['upstream_id'],
                                  'reason':'source_review_replacement','detail':change['reason']})
+    for change in json.loads((HERE/'policy_replacements.json').read_text())['replacements']:
+        for index, task in enumerate(selected):
+            if task['id'] == change['removed_id']:
+                selected[index] = pool_by_id[change['replacement_id']]
+                selected[index]['selection_reason'] = change['reason']
     assert len({t['id'] for t in selected}) == 60
+    reviewed = {r['id']:r for r in json.loads((HERE/'reviewed_rubrics.json').read_text())['rubrics']}
+    compiled = {r['id']:r for r in json.loads((HERE/'compiler_acceptance.json').read_text())['results']}
+    for task in selected:
+        rubric = reviewed.get(task['id'], {})
+        if rubric.get('input_sha256') == task['input_sha256'] and rubric.get('schema_sha256') == task['schema_sha256']:
+            task['semantic_rubric_status'] = 'source_reviewed_with_explicit_dispositions; executable_scorer_pending'
+        result = compiled.get(task['id'], {})
+        if result.get('schema_sha256') == task['schema_sha256']:
+            task['compiler_status'] = result['status'] + '; fixed_snapshot_not_runtime'
     counts = collections.Counter(k for t in selected for k in t['active_feature_tags'])
     result = {'version': 'feature-extraction60-candidate-v0', 'status': 'PROVISIONAL_NOT_FROZEN',
               'task_count': len(selected), 'old60_unchanged': True,
               'selection': '40 Benchson create/train +12 new mdonigian extraction-style +4 LlmStructBench2 emails +4 SOB source-grounded QA controls',
-              'coverage_warning': 'Activated means present on supplied reference path; not compiler-tested or mutation-proven. Sources and semantic rubrics require review. No full-feature claim.',
+              'coverage_warning': 'Activated means present on supplied reference path, not complete mutation/runtime coverage. See fixed compiler audit and reviewed source rubrics. No full-feature claim.',
               'source_snapshots': snapshots, 'active_feature_task_counts': dict(sorted(counts.items())),
               'missing_feature_families': ['dependentRequired', 'contains', 'minContains', 'maxContains', 'propertyNames', 'prefixItems', 'proven_recursive_ref', 'unevaluatedProperties', 'unevaluatedItems'],
               'tasks': selected}

@@ -50,8 +50,10 @@ EVIDENCE={
 
 def leaves(v,p=''):
  if isinstance(v,dict):
+  if not v:yield p,v
   for k,x in v.items():yield from leaves(x,p+'/'+k.replace('~','~0').replace('/','~1'))
  elif isinstance(v,list):
+  if not v:yield p,v
   for i,x in enumerate(v):yield from leaves(x,p+'/'+str(i))
  else:yield p,v
 
@@ -59,6 +61,7 @@ def norm(s):return unicodedata.normalize('NFKC',s)
 EVIDENCE.update(json.loads((HERE/'additional_evidence.json').read_text()))
 reviewed=[]
 for key,claims in EVIDENCE.items():
+ if key not in by_id:continue  # Rubrics of archived negative controls remain in the evidence inventory.
  task=by_id[key];fields=[]
  for pointer,value in leaves(task['reference']):
   owner=max((p for p in claims if pointer==p or pointer.startswith(p+'/')),key=len)
@@ -66,6 +69,8 @@ for key,claims in EVIDENCE.items():
   assert norm(quote) in norm(task['input_text']), (key,quote)
   comparison='exact_decimal_value' if isinstance(value,(int,float)) and not isinstance(value,bool) else 'exact_scalar_value'
   notes=[]
+  if isinstance(value,(dict,list)):
+   comparison='explicit_empty_container';notes.append('Empty containers carry requested absence or feature activation and must not disappear from factual review.')
   if key=='o48546' and pointer=='/cipher':notes=['Normalize source algorithm name AES-128-CTR to canonical schema label aes-128-ctr.']
   if key=='o83357' and pointer=='/pause':notes=['Map pause only on failure to enum onFailure.']
   if key=='o61781' and pointer=='/boards/0/schedulingTime/format':notes=['Source uses nonbreaking hyphens; ASCII hyphens preserve the intended date-format tokens.']
@@ -102,8 +107,25 @@ for key,claims in EVIDENCE.items():
   required=True
   if key=='eval-291':
    required=pointer in ['/cheese_matrix_id','/aging_environment/humidity_pct','/aging_environment/temperature_c','/rind_treatment','/aging_days','/wash_solution/brine_salinity_pct']
-  fields.append({'path':pointer,'expected':value,'source_quote':quote,'comparison':comparison,
-                 'source_evidence_kind':'absence_review' if value is None else 'source_statement_or_explained_inference',
+  if key=='o60312' and pointer in ['/mesos/expose','/mesos/groups-as-subdomains']:
+   comparison='unscorable_source_unsupported_reference';required=False;notes.append('Source lists no expose or groups-as-subdomains setting for Mesos; do not require or reward the reference false value.')
+  if key=='o76577' and pointer.endswith('send'):
+   comparison='source_faithful_http_request';notes.append('Source displays carriage-return symbols rather than an unambiguous wire terminator. Score GET, /health and HTTP/1.1; do not require exact CR/LF bytes.')
+  if key=='o28201' and pointer.endswith('messageInformation'):comparison='source_faithful_summary'
+  if key in ['o34342','o58761'] and pointer.endswith('holdingText'):comparison='unicode_ellipsis_equivalent'
+  if key=='o4253' and pointer.endswith('description'):comparison='meaning_preserving_text'
+  if key=='o71528':notes.append('This task extracts a schema as instance data. Keywords inside the generated value do not demonstrate corresponding generator support.')
+  if key=='kb_112_Normalized' and pointer=='/items/0/data/features.json':
+   comparison='embedded_json_semantics';notes.append('Original reference contains literal backslashes around JSON keys; source supplies valid JSON text. Judge decoded featureA=true, featureB=false instead of reproducing this reference escaping defect.')
+  if key=='sp_310_Normalized':
+   notes.append('Source does not specify the outer iglu version key: align by recovery name fix-missing-email under any schema-valid iglu key. Do not demand the reference key.')
+   if pointer.endswith('/regex'):
+    comparison='source_regex_literal';notes.append('Source has one backslash before dot; reference has two. Require the source regex, not the overescaped reference.')
+  expected=value
+  if key=='sp_310_Normalized' and pointer.endswith('/regex'):expected=r'^[^@]+@[^@]+\.[^@]+$'
+  if key=='kb_112_Normalized' and pointer=='/items/0/data/features.json':expected=json.dumps({'featureA':True,'featureB':False},separators=(',',':'))
+  fields.append({'path':pointer,'expected':expected,'upstream_reference_value':value,'source_quote':quote,'comparison':comparison,
+                 'source_evidence_kind':('unsupported_reference_field' if comparison=='unscorable_source_unsupported_reference' else 'absence_review' if value is None else 'source_statement_or_explained_inference'),
                  'allowed_semantic_values':alternatives,
                  'required_for_request_success':required,'notes':notes})
  reviewed.append({'id':task['id'],'input_sha256':task['input_sha256'],'schema_sha256':task['schema_sha256'],
@@ -155,7 +177,7 @@ for key,kind,pointer,replacement,expected_valid in MUTATIONS:
   'schema_valid':actual_valid,'expected_schema_valid':expected_valid,
   'semantic_valid':False,'semantic_reason':'Changed/removed a source-supported fact or duplicated an observed record.',
   'validation_errors':[{'validator':e.validator,'instance_path':list(e.path),'schema_path':list(e.schema_path),'message':e.message} for e in errors]})
-(HERE/'reviewed_rubrics.json').write_text(json.dumps({'version':1,'status':'reviewed_source_subset_not_entire_suite','rubrics':reviewed,
+(HERE/'reviewed_rubrics.json').write_text(json.dumps({'version':1,'status':'all_current_tasks_source_reviewed_with_explicit_ambiguity_dispositions','rubrics':reviewed,
  'semantic_policy':'Judge requested facts independently of schema conformance. Numeric lexical forms compare by exact value. Missing optional facts in291 lower recall but do not alone fail its required-fields request. Incorrect emitted optional facts do fail. Record schema validity separately.'},indent=2,ensure_ascii=False)+'\n')
 (HERE/'mutation_checks.json').write_text(json.dumps({'version':1,'note':f'{len(results)} independent original-schema validation checks, not generated model outputs or extra benchmark tasks. Semantic labels derive from source rubrics.','checks':results},indent=2,ensure_ascii=False)+'\n')
 print('reviewed tasks',len(reviewed),'source-supported leaf rubrics',sum(len(t['fields']) for t in reviewed),'mutation checks',len(results))

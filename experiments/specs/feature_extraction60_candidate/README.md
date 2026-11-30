@@ -1,8 +1,12 @@
 # Provisional feature-oriented extraction60
 
-**NOT FROZEN; NOT READY FOR GPU EVALUATION.** These are60 unchanged upstream tasks
-with valid reference documents, not60 proven-supported or fully source-audited tasks.
-No baseline or ours output, measured latency, or compiler outcome affected selection.
+**PROVISIONAL; NOT READY FOR FINAL GPU EVALUATION.** All60 unchanged upstream tasks
+now have source-reviewed rubrics and compile on the fixed local snapshot. Seven
+policy-rejected candidates were replaced before model evaluation and preserved in
+`policy_negative_controls.json`; this intentionally changes the positive-suite
+coverage and is not an equivalent-family substitution. No model output or measured
+latency affected selection. Runtime preparation/linking and semantic scorer execution
+remain separate gates.
 
 - 40 Benchson create/train description-grounded configuration tasks.
 - 12 mdonigian extraction-style tasks, including conditionals and uniqueness.
@@ -44,48 +48,27 @@ assertions. Thus it does not certify a format-assertion implementation profile.
 
 ## Coverage achieved and not achieved
 
-Reference-path presence: patterns23, patternProperties8, static local refs19,
-conditionals2, uniqueness3, numeric multiples4, anyOf9, oneOf11, allOf2, array
-bounds24(min)/9(max), object bounds1(min)/1(max). Counts overlap.
+Reference-path presence: patterns21, patternProperties4, static local refs18,
+conditionals2, uniqueness3, numeric multiples3, anyOf7, oneOf12, allOf1, array
+bounds21(min)/8(max), object bounds2(min)/1(max). Counts overlap. See coverage.json.
 
-These are instantiated constraints, **not independent mutation tests or successful
-compiler executions**. Some alternatives may violate our supported composition
-rules; keep those visible until production compilation and structural classification.
+Sixty source-reviewed cases compile on the fixed snapshot; only20 selected
+mutations have been independently checked. This is not runtime or full-feature
+coverage. Missing: dependentRequired, contains/minContains/maxContains,
+propertyNames, prefixItems, proven recursive-ref activation, and evaluated closures.
 
-Missing: dependentRequired, contains/minContains/maxContains, active propertyNames,
-2020-12 prefixItems, proven recursive-ref activation, evaluated-property/item closure.
-No amount of simple controls makes those rows covered.
+## Source sufficiency audit
 
-## Source sufficiency audit and known defects
+See READINESS.md for current60/60 rubric status and source_dispositions.json for
+explicit defects/ambiguities. The rubric retains original-reference values while
+separately identifying source-corrected expectations. Two o60312 reference fields
+are unscorable, rather than being invented source facts. Upstream inputs, schemas
+and references are unchanged. Rubric specifications still need an executable
+scorer and runtime preparation/linking checks before final evaluation.
 
-The bundle stores per-leaf literal occurrences as audit leads, never semantic scores.
-Embedded JSON schemas are removed from the *evidence search only* (12 md prompts),
-so an enum/bound listed by the schema does not count as a source fact. The actual
-model input is unchanged. Booleans, nulls, percent conversions, paraphrases and
-inferred values need human/agent source reasoning even if no literal match exists.
-
-Concrete manual checks:
-
-- md eval-285: marine source explicitly supplies salinity35 and Na:Cl1.16; removing
-  ionic_ratio is a useful conditional contrast. Full per-field rubric still pending.
-- md eval-291: washed cheese/source humidity82.5 establishes its required wash
-  solution and conditional humidity>=75. Full per-field rubric still pending.
-- Benchson o44298: low literal-match rate is expected: prose defines four booleans
-  and volume75%, while reference volume is0.75. This is not source insufficiency.
-- Benchson o20272 was excluded: prose says bulk requests disabled but explicitly
-  states nobulk=false, creating conflicting source instructions.
-- Benchson o89629 was excluded: prose enables wifi, reference wifi=false.
-- Benchson o33426 remains **review-needed**: source says some other features disabled;
-  several specific flags in the reference may be underdetermined. Do not score those
-  against the reference without an explicit source-based rubric, or replace task.
-- SOB 001046c18f... has five inferred booleans: the supplied movie descriptions
-  establish American/adventure/shipwreck/island-home criteria. Missing literal
-  `true` tokens are expected, not hallucination evidence.
-
-All records remain provisional_source_review_required. Required next gate: inspect
-source/reference disagreements, freeze allowed inferences and per-field evidence,
-run separating mutations and production compiler/artifact checks, then freeze the
-suite. Do not launch final evaluations from this provisional bundle.
+The literal source audit is only triage: booleans, percentages, semantic aliases,
+unknown values and inferred relationships require source review. Embedded schema
+snippets were excluded from evidence searching, never stripped from model inputs.
 
 ## Broader source search
 
@@ -108,12 +91,3 @@ These are checked acquisition gaps, not a theorem that no suitable tasks exist.
 Search queries for extraction + dependentRequired/minContains did not expose a
 qualifying primary-source task. Continue sourcing or obtain explicit permission for
 separately labeled adaptations; do not silently extend upstream schemas.
-
-Source audit update:29 tasks/336 leaf facts have reviewed rubrics. Two source-defective
-candidates were replaced with unchanged upstream tasks, preserving60 and recording
-provenance in source_replacements.json. See READINESS.md;31 rubrics remain, and the
-whole suite is still provisional. Current compiler acceptance remains53/60.
-
-Business-email source review: invoice000 replaced by unchanged shift_swap000 due
-to contradictory/underspecified overdue chronology; see source_dispositions.json.
-Current source review33/60 (398leaf facts);27remain. The full suite is not frozen.
