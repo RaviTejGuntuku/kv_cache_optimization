@@ -3,6 +3,19 @@
 Updated2026-11-29. New goal contract: [GOAL.md](GOAL.md).
 User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptance entries below are historical and superseded.
 
+## Approved three-way retest; capacity blocked — 2026-11-30
+
+User approved four matching L40S GPUs, up to$2/GPU-hour for four hours, and added
+unconstrained decoding. Updated matrix:60 tasks x4 models x(ours cold/resident,
+XGrammar cold/resident, unconstrained once) =1,200 evaluations. Dry-run confirms
+300/model. No retries, reasoning off, same semantic and schema scoring.
+
+RunPod rejected4-,2-,and1-L40S requests in both secure and community pools for
+capacity. No instance was created and no billing started. Requested permission
+for matching48GB+ substitutes at the same budget; do not provision a different GPU
+until answered. Existing lifecycle scheduler remains enabled. Latest completed
+results remain unchanged; token-consumption graphs are being added separately.
+
 ## Four-model retest prepared — 2026-11-30
 
 User requested XGrammar versus ours after prompt changes. Short independent
