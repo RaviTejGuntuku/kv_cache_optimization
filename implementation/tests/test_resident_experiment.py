@@ -88,6 +88,16 @@ class ResidentTests(unittest.TestCase):
         self.assertEqual(row['timing']['resident_request_seconds'], 4)
         self.assertEqual(row['timing']['validation_seconds'], 2)
 
+    def test_generator_memory_is_separate_from_validator_memory(self):
+        probes = [SimpleNamespace(finish=lambda: {'peak': 100}),
+                  SimpleNamespace(finish=lambda: {'peak': 900})]
+        with patch('implementation.resident_experiment.MemoryProbe', side_effect=probes):
+            row = evaluate(self.task, 'unconstrained', None, None, None, Tokenizer(),
+                           SimpleNamespace(seed_phase=lambda _:None), Session, 300, 0)
+        self.assertEqual(row['cpu_memory']['peak'], 100)
+        self.assertEqual(row['validation_cpu_memory']['peak'], 900)
+        self.assertEqual(row['cpu_memory_scope'], 'request_setup_and_generation_excluding_validation')
+
     def test_stream_interface_routes_and_separates_validation(self):
         calls=[]
         def generate(session, task, *, task_id, observer, prompt_style, schema_context):

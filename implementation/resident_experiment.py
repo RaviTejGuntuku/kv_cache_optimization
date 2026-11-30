@@ -217,12 +217,17 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
         session.checkpoint = checkpoint
     session.config.update(sampling)
     events = {}
+    generation_memory = None
     def observe(event):
+        nonlocal generation_memory, memory
         events[event] = time.monotonic()
         if event == 'generator_ready':
             # Include prompt construction/tokenization in the generation deadline.
             session.generation_started = events[event]
             session.deadline = events[event] + seconds
+        elif event == 'validation_start':
+            generation_memory = memory.finish()
+            memory = MemoryProbe()
     row = dict(id=task['id'], system=system, model=model_id, model_revision=model_revision, weight_precision=weight_precision, precision=precision, reasoning=False, mask_mode=2 if system=='ours' else None,
                schema=task['schema'], original_input=task['input'], retries=0, prompt_style=prompt_style,
                decoding=decoding, sampling=sampling, schema_context=schema_context,
@@ -304,7 +309,11 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
             validated_request_seconds=ended-started)
         row['calls'], row['work'] = session.calls, session.counters
         row['components'] = session.measured_components()
-        row['cpu_memory'] = memory.finish()
+        final_memory = memory.finish()
+        row['cpu_memory'] = generation_memory if generation_memory is not None else final_memory
+        row['cpu_memory_scope'] = 'request_setup_and_generation_excluding_validation'
+        if generation_memory is not None:
+            row['validation_cpu_memory'] = final_memory
         if gpu_memory is not None:
             gpu_memory.update(peak_allocated_bytes=torch.cuda.max_memory_allocated(model.device),
                               peak_reserved_bytes=torch.cuda.max_memory_reserved(model.device))

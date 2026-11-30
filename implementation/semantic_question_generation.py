@@ -92,11 +92,8 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
         raise ValueError('FRESH_MODEL_SESSION_REQUIRED')
     case = prepared['case']
     context_metadata = {}
-    messages = build_context(case['task'], case.get('source', ''), case['schema'],
-                             schema_context=schema_context, context_metadata=context_metadata, template_bundle=template_bundle)
     from implementation.prompt_model_catalog import adapt_context, chat_policy
     model_id = getattr(session, 'model_id', '')
-    messages = adapt_context(messages, model_id)
     context_metadata['chat_policy'] = chat_policy(model_id)
     context_metadata['local_constraint_rendering'] = 'english' if schema_context == 'omit' else 'schema_json'
     trace, registry = [], OptionRegistry()
@@ -115,6 +112,9 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
     result = None
     with RuntimeSession(artifact_path, semantic=True,
                         on_ready=lambda: observe('generator_ready')) as runtime:
+        messages = build_context(case['task'], case.get('source', ''), case['schema'],
+                                 schema_context=schema_context, context_metadata=context_metadata, template_bundle=template_bundle)
+        messages = adapt_context(messages, model_id)
         while True:
             decision = pending if pending is not None else runtime.receive()
             pending = None
