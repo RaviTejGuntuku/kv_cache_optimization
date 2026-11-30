@@ -5,23 +5,25 @@ User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptan
 
 ## Current stage
 
-Gates **3/7 verified** under the revised goal. Stage: root-cause audit complete;
-resume evidence-selected implementation and CPU tests. An approved original60
-RunPod session is now active; see session entry below. Active work: restore the agreed structural boundary and finish continuous-prefix integration.
+Gates **3/7 verified** under the broader goal. The automatic optimization goal remains paused; current work follows direct user requests. The original60 semantic-question GPU run is complete and synced. Its RunPod session has stopped. No new GPU session is running.
 
-- [ROOT_CAUSE.md](ROOT_CAUSE.md): evidence, full27-failure audit and actual context/KV checks.
-- [SUPPORT.md](SUPPORT.md): Six acceptance targets; M-eval-287 and T20 are expected structural rejections.
-- [EXPERIMENT.md](EXPERIMENT.md): NEW feature-covering60 extraction tasks, unchanged old60 regressions, semantic-first evaluation and instrumentation.
+- **Schema priority:** successful documents must satisfy the original supported schema. Semantic optimization must not weaken this contract; failures/rejections stay explicit.
+- **Measured:** Qwen3-8B, reasoning off, original60, ours only, no document retries. 58 schema-valid documents, M-eval-287/T20 expected rejects, zero runtime failures/deadlines.
+- **Source-reviewed semantics:** current36 pass/22 fail/2 unavailable; historical ours26/26/8, XGrammar44/12/4, llguidance22/9/29, plain48/12/0. Historical timings are not paired comparisons. Source review modifies scores only, applies exact-output decisions symmetrically, and preserves raw/automatic scores.
+- **Next candidate:** complete scalar-map questions replace repeated finish/add-key choices for independent dictionaries. Native masks retain all original constraints; optional map presence remains separate. CPU integration passes; no model accuracy claim for this new change yet.
+- **Residual:** optional omissions, category-selection mistakes, field-name/output-frame confusion, and count-first complex arrays. Do not assume each is caused by masking, or promise perfect semantic extraction. Investigate evidenced interface defects, then report residual errors and inter-model variation.
 
 | Gate | State |
 |---|---|
-| G0 main committed/pushed/verified | Complete:4e3035caa pushed to origin/main; remote history preserved; six oversized generated files retained locally with provenance manifest |
-| G1 complete root-cause audit | Complete:27source-reviewed failures,8original rejection diagnostics/oracle fixtures,7,198calls context audit and actual CPU cache-equivalence check; hypotheses distinguished from causes |
-| G2 six accepted / two rejected | Complete: corrected_scope cohort, actual151936 Qwen vocabulary, production numeric/default policy; six resident+disk outputs valid and reference-equal, M-eval-287/T20 structural rejection. CPU steering, not measured model accuracy |
-| G3 semantic interface | Continuous-prefix adapter running on original60; early semantic regressions require boundary-mask/forcing fixes and further verification |
-| G4 new60 extraction feature coverage | Provisional external60 assembled; rubrics/coverage checks pending, sourcing gaps disclosed; old60 unchanged |
-| G5 measured semantic optimization | Original60 ours-only run active; 24 synced results show regressions, no improvement claimed |
-| G6 reproducible delivery/site/resources | Incomplete |
+| G0 main committed/pushed/verified | Complete:4e3035caa pushed to origin/main; new semantic work is on codex/semantic-question-lowering |
+| G1 complete root-cause audit | Complete; follow-up source and prompt-chain audits now available |
+| G2 six accepted / two rejected | Complete; actual original60 run also emits58 valid documents and the two required rejections |
+| G3 semantic interface | Integrated and model-tested; scalar-map follow-up CPU-tested, semantic gap remains |
+| G4 new60 extraction feature coverage | Provisional external60; rubrics/coverage checks pending; old60 preserved |
+| G5 measured semantic optimization | Improvement on original60 with regressions retained; not complete and no fresh optimized-baseline comparison yet |
+| G6 reproducible delivery/site/resources | Cohort source, raw results, review profiles and website preserved; broader delivery incomplete |
+
+Details: [completed run](SEMANTIC_QUESTIONS_RESULTS.md), [source audit](SEMANTIC_QUESTIONS_SOURCE_REVIEW.md), [failure analysis](SEMANTIC_QUESTIONS_FAILURE_ANALYSIS.md), [interface](SEMANTIC_QUESTIONS.md).
 
 ## Frozen baseline evidence
 
@@ -51,10 +53,10 @@ Evidence links:
 
 ## Next actions
 
-1. Repository sync complete; preserve local history branch codex/pre-publication-history-20261129. See LOCAL_LARGE_ARTIFACTS.json for the six files excluded from publication due to GitHub limits.
-2. Audit completed: semantic_failure_evidence.json, semantic_source_review.md, context_audit.md, rejection_audit.md.
-3. Resume exact-wire continuous-prefix integration and the audited general constructors, CPU-first; investigate production numeric preparation failure independently.
-4. Source/freeze new60, prepare an informative pilot, request GPU session approval.
+1. Keep the completed semantic-question cohort and instrumentation pilot separate; website shows exact source-reviewed judgments and original diagnostics.
+2. Measure the complete-map candidate in a new, explicitly authorized GPU cohort; use historical correctness controls initially. Do not rerun baselines prematurely.
+3. Stop speculative prompt churn: choose further changes only from actual traces and controlled tests. Cross-model results, especially Mistral-7B, test the proposed model-size dependence rather than assume it.
+4. Finish the independently sourced feature-covering workload and optimized-baseline evaluation when the semantic interface stabilizes.
 
 ## Historical iteration log (earlier scope; superseded where it conflicts)
 

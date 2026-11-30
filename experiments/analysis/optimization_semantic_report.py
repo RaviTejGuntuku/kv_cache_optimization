@@ -100,7 +100,8 @@ def build_report(new_root, history=HISTORY, tasks_path=TASKS, reviews_path=REVIE
     selected = manifest['tasks']
     if len(selected) != len(set(selected)) or not set(selected) <= tasks.keys():
         raise ValueError('Unknown or duplicate scheduled task IDs')
-    reviews = read(reviews_path)['decisions'] if reviews_path.exists() else []
+    review_profile = read(reviews_path) if reviews_path.exists() else {}
+    reviews = review_profile.get('decisions', [])
     historical = []
     seen = set()
     for shard in sorted(history.glob('shard-*')):
@@ -147,6 +148,8 @@ def build_report(new_root, history=HISTORY, tasks_path=TASKS, reviews_path=REVIE
                              'Missing/no-document results remain separate from factual failures.',
                              'Historical repeats are sensitivity evidence, not retries or independent tasks.'],
                 scorer_sha256=hashlib.sha256(Path('implementation/targeted_semantic_scoring.py').read_bytes()).hexdigest(),
+                review_profile_path=str(reviews_path),
+                review_profile=review_profile.get('cohort_profile'),
                 reviews_sha256=hashlib.sha256(reviews_path.read_bytes()).hexdigest() if reviews_path.exists() else None,
                 current=totals(list(current.values()), len(selected)),
                 historical={s: totals([r for (_, system), r in primary.items() if system == s], len(selected)) for s in SYSTEMS},
@@ -270,9 +273,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('new_root', type=Path)
     parser.add_argument('--history', type=Path, default=HISTORY)
+    parser.add_argument('--reviews', type=Path, default=REVIEWS,
+                        help='Explicit source-adjudication profile; raw scores are retained')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
-    report = build_report(args.new_root, args.history)
+    report = build_report(args.new_root, args.history, reviews_path=args.reviews)
     write_report(report, args.out, args.new_root, args.history)
     print(json.dumps({'current': report['current'], 'historical': report['historical']}, indent=2))
 
