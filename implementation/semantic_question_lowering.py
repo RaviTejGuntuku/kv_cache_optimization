@@ -31,6 +31,89 @@ def _deref(schema, root):
     return schema
 
 
+def _source_field(schema, decision):
+    """Project metadata only; retain reference assertions rather than merging them.
+
+    Selected branch documents own references they define. References absent from
+    that document retain the original source document as their resolution root.
+    Ambiguous intersecting child declarations are left to native enforcement.
+    """
+    root, path = schema, decision['path']
+    for pointer, metadata in sorted(decision.get('committed', {}).items(), key=lambda item: len(item[0])):
+        if pointer.endswith('/@schema') and isinstance(metadata, dict) and 'schema_json' in metadata:
+            scope = pointer[:-len('/@schema')]
+            if decision['path'] == scope or decision['path'].startswith(scope + '/'):
+                root, path = parse_json(metadata['schema_json']), decision['path'][len(scope):]
+
+    def lookup(document, ref):
+        if not ref.startswith('#/') and ref != '#':
+            return None
+        target = document
+        try:
+            for part in ref[2:].split('/') if ref != '#' else []:
+                key = part.replace('~1', '/').replace('~0', '~')
+                target = target[int(key)] if isinstance(target, list) else target[key]
+        except (KeyError, TypeError, ValueError, IndexError):
+            return None
+        return target
+
+    def chain(node, document):
+        nodes, references, seen = [], {}, set()
+        while True:
+            nodes.append(node)
+            if not isinstance(node, dict) or not isinstance(node.get('$ref'), str):
+                return nodes, references, document
+            ref = node['$ref']
+            identity = (id(document), ref)
+            if identity in seen:
+                return None
+            seen.add(identity)
+            target = lookup(document, ref)
+            if target is None and document is not schema:
+                target = lookup(schema, ref)
+                if target is not None:
+                    document = schema
+            if target is None:
+                return None
+            references[ref] = deepcopy(target)
+            node = target
+
+    node, document = root, root
+    crossed_reference = False
+    for encoded in path.split('/')[1:] if path else []:
+        resolved = chain(node, document)
+        if resolved is None:
+            return None
+        nodes, targets, document = resolved
+        crossed_reference = crossed_reference or bool(targets)
+        key = encoded.replace('~1', '/').replace('~0', '~')
+        children = []
+        for view in nodes:
+            if not isinstance(view, dict):
+                continue
+            if key in view.get('properties', {}):
+                children.append(view['properties'][key])
+            elif key.isdigit() and (view.get('type') == 'array' or 'items' in view or 'prefixItems' in view):
+                prefix = view.get('prefixItems', [])
+                index = int(key)
+                children.append(prefix[index] if index < len(prefix) else view.get('items', True))
+        if not children:
+            children = [view['additionalProperties'] for view in nodes
+                        if isinstance(view, dict) and 'additionalProperties' in view]
+        if not children or any(child != children[0] for child in children[1:]):
+            return None
+        node = children[0]
+    resolved = chain(node, document)
+    if resolved is None:
+        return None
+    nodes, references, _ = resolved
+    if not crossed_reference and not references:
+        return None
+    description = next((view['description'] for view in nodes
+                        if isinstance(view, dict) and isinstance(view.get('description'), str)), '')
+    return deepcopy(node), description, references
+
+
 def semantic_path(schema, path):
     """Normalize item positions only where schema identifies an array.
 
@@ -100,21 +183,20 @@ def lower_decision(case, decision, registry, *, choice_encoding='index'):
         projected_case['numeric_profile'] = case['numeric_profile']
     packet = prompt_packet(projected_case, surrogate, 0)
     local = packet['schema_constraints']['local']
-    constraints = deepcopy(decision.get('schema_constraints', local))
+    projection = _source_field(case['schema'], decision)
     description = packet.get('description') or ''
-    if not description:
-        root = case['schema']
-        for pointer, metadata in sorted(surrogate['committed'].items(), key=lambda item:len(item[0])):
-            if pointer.endswith('/@schema') and isinstance(metadata, dict) and 'schema_json' in metadata:
-                scope = pointer[:-len('/@schema')]
-                if decision['path'] == scope or decision['path'].startswith(scope + '/'):
-                    root = parse_json(metadata['schema_json'])
-        resolved = _deref(local, root)
-        if isinstance(resolved, dict):
-            description = resolved.get('description', '')
+    references = {}
+    if projection is not None:
+        local, source_description, references = projection
+        # Preserve specialized role instructions supplied by prompt_packet.
+        if not description:
+            description = source_description
+    constraints = deepcopy(decision.get('schema_constraints', local))
     restrictions = {'schema': constraints}
     if local is not True and exact_json(_canonical(local)) != exact_json(_canonical(constraints)):
         restrictions['source_schema'] = deepcopy(local)
+    if references:
+        restrictions['source_reference_targets'] = references
     if packet.get('domain_restrictions'):
         restrictions['domain_restrictions'] = deepcopy(packet['domain_restrictions'])
     options = ()

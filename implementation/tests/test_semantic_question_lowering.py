@@ -102,6 +102,78 @@ class LoweringTests(unittest.TestCase):
         same=lower_decision(self.case({'type':'number'}),self.decision('VALUE','',schema_constraints={'type':'number'}),OptionRegistry())
         self.assertNotIn('source_schema',same.question.field.restrictions)
 
+    def test_ancestor_references_array_tuple_and_escaped_name(self):
+        schema={'type':'object','properties':{'rows':{'$ref':'#/$defs/rows'}}, '$defs':{
+            'rows':{'type':'array','prefixItems':[{'$ref':'#/$defs/record'}],
+                    'items':{'$ref':'#/$defs/record'}},
+            'record':{'type':'object','properties':{'a/b~c':{'type':'string','description':'Exact field description'}}}}}
+        for index in (0, 3):
+            d=self.decision('OPTIONAL_VALUE',f'/rows/{index}/a~1b~0c',schema_constraints={'type':'string'})
+            result=lower_decision(self.case(schema),d,OptionRegistry())
+            self.assertEqual(result.question.field.description,'Exact field description')
+            self.assertEqual(result.mask_decision,d)
+
+    def test_reference_siblings_are_not_assertion_merged(self):
+        leaf={'$ref':'#/$defs/value','description':'Use this field description','maxLength':5}
+        schema={'properties':{'x':leaf},'$defs':{'value':{'type':'string','minLength':2,'description':'Target description'}}}
+        result=lower_decision(self.case(schema),self.decision('OPTIONAL_VALUE','/x',schema_constraints={'type':'string'}),OptionRegistry())
+        self.assertEqual(result.question.field.description,'Use this field description')
+        self.assertEqual(result.question.field.restrictions['source_schema'],leaf)
+        self.assertEqual(result.question.field.restrictions['source_reference_targets']['#/$defs/value'],schema['$defs']['value'])
+
+    def test_selected_branch_ancestor_refs_keep_resolution_root(self):
+        schema={'properties':{'group':{'properties':{'x':{'description':'Unselected'}}}},
+                '$defs':{'record':{'properties':{'x':{'description':'Original root definition','type':'string'}}}}}
+        d=self.decision('OPTIONAL_VALUE','/group/x',schema_constraints={'type':'string'})
+        d['committed']={'/group/@schema':{'schema_json':json.dumps({'$ref':'#/$defs/record'})}}
+        result=lower_decision(self.case(schema),d,OptionRegistry())
+        self.assertEqual(result.question.field.description,'Original root definition')
+        branch={'$ref':'#/$defs/record','$defs':{'record':{'properties':{'x':{'description':'Selected local definition'}}}}}
+        d['committed']['/group/@schema']['schema_json']=json.dumps(branch)
+        result=lower_decision(self.case(schema),d,OptionRegistry())
+        self.assertEqual(result.question.field.description,'Selected local definition')
+
+    def test_unresolved_and_conflicting_reference_paths_do_not_guess(self):
+        for ref in ('#/$defs/missing','https://example.org/schema'):
+            schema={'properties':{'group':{'$ref':ref}}}
+            result=lower_decision(self.case(schema),self.decision('MAP_VALUE','/group/x',schema_constraints={'type':'object'}),OptionRegistry())
+            self.assertEqual(result.question.field.description,'')
+        schema={'properties':{'group':{'$ref':'#/$defs/group','properties':{'x':{'description':'Sibling'}}}},
+                '$defs':{'group':{'properties':{'x':{'description':'Target'}}}}}
+        result=lower_decision(self.case(schema),self.decision('VALUE','/group/x',schema_constraints={'type':'string'}),OptionRegistry())
+        # Existing projection remains available; no fabricated merged schema.
+        self.assertNotIn('source_reference_targets',result.question.field.restrictions)
+
+    def test_nonreference_role_projection_is_unchanged_and_cycles_stop(self):
+        schema={'type':'object','properties':{'known':{'type':'string'}}}
+        d=self.decision('VALUE','',role='additional_properties',excluded_keys=['known'],
+                        schema_constraints={'type':'object','additionalProperties':{'type':'number'}})
+        result=lower_decision(self.case(schema),d,OptionRegistry())
+        self.assertNotIn('source_schema',result.question.field.restrictions)
+        cycle={'properties':{'group':{'$ref':'#/$defs/loop'}},'$defs':{'loop':{'$ref':'#/$defs/loop'}}}
+        result=lower_decision(self.case(cycle),self.decision('VALUE','/group/x',schema_constraints={'type':'string'}),OptionRegistry())
+        self.assertEqual(result.question.field.description,'')
+
+    def test_saved_benchson_map_requests_restore_descriptions_without_answers(self):
+        from pathlib import Path
+        root=Path(__file__).resolve().parents[2]/'experiments/results/20261129_original60_semantic_maps/evaluations'
+        for task in ('B-kb_159_Normalized','B-kb_859_Normalized'):
+            path=root/(task+'.json')
+            if not path.exists():
+                self.skipTest('Saved scalar-map diagnostic cohort is not available')
+            saved=json.loads(path.read_text())
+            case=self.case(saved['schema'])
+            seen=set()
+            for trace in saved['generation']['trace']:
+                decision=trace['decision']
+                if decision['kind']=='MAP_VALUE' and decision['path'].endswith(('/annotations','/labels')):
+                    result=lower_decision(case,decision,OptionRegistry())
+                    field=decision['path'].rsplit('/',1)[1]
+                    self.assertIn('Annotations' if field=='annotations' else 'Map of string keys',result.question.field.description)
+                    self.assertEqual(result.mask_decision,decision)
+                    seen.add(field)
+            self.assertEqual(seen,{'annotations','labels'})
+
     def test_unknown_native_kind_explicit(self):
         with self.assertRaisesRegex(ValueError,'UNSUPPORTED_SEMANTIC_DECISION'):
             lower_decision(self.case({}),self.decision('MYSTERY',''),OptionRegistry())
