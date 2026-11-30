@@ -5,7 +5,7 @@ User correction: M-eval-287 and T20 MUST be rejected. Earlier all-eight acceptan
 
 ## Current stage
 
-Gates **3/7 verified** under the broader goal. The automatic optimization goal remains paused; current work follows direct user requests. The original60 semantic-question GPU run is complete and synced. Its RunPod session has stopped. No new GPU session is running.
+Gates **3/7 verified** under the broader goal. The automatic optimization goal remains paused; current work follows direct user requests. The original60 semantic-question GPU run is complete and synced. Its RunPod session has stopped. A separately approved scalar-map follow-up session is now starting (details below).
 
 - **Schema priority:** successful documents must satisfy the original supported schema. Semantic optimization must not weaken this contract; failures/rejections stay explicit.
 - **Measured:** Qwen3-8B, reasoning off, original60, ours only, no document retries. 58 schema-valid documents, M-eval-287/T20 expected rejects, zero runtime failures/deadlines.
@@ -380,3 +380,12 @@ Frozen generation source4eb8ee2b8d1611113cdc9df791b57dfd5bda4850; source archive
 SHA256ed516c293805286e6f23177e1ca7e0fda8b87fb2850b2abeaf9185dd9a7842bc.
 Remote root/work logs `/workspace/semantic-questions60`; new local cohort
 `experiments/results/20261129_original60_semantic_questions`. No baseline reruns.
+
+### Approved scalar-map follow-up session — 2026-11-29
+
+- User approved one GPU>=24GB, <=$2/hour, <=2hours, original60, Qwen3-8B reasoning off, ours only, no retries.
+- Selected pod `b48ocqs0aju9cv`, L40S48GB, $1.09/hour plus storage. Session deadline 2026-11-29 22:32:46 America/Chicago. Lifecycle guard enabled.
+- Frozen measured source `ccf6d796d`; source archive/session metadata and launch script saved under `experiments/results/20261129_original60_semantic_maps/host/`. Source/hash manifest captured by runner.
+- Remote root `/workspace/semantic-maps60`; new local result cohort `experiments/results/20261129_original60_semantic_maps`. Original semantic-question results immutable.
+- Preparation underway. Guard sync-up initially lacked nested parent directories; those were created and maintained sync rerun. No model generation or results affected.
+- Website cohort `semantic_maps`; pending until raw outputs sync and derived reports are generated locally.
