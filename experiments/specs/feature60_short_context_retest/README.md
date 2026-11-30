@@ -22,7 +22,9 @@ Reuse all60 tasks and source/reference rubrics in
   only the initial source prefix between holes. No disk-load performance claim.
 - Existing execution policy unchanged:4096 value bytes,16 items,16 properties,
   128 key bytes,128 recursive calls, JSON depth3.
-- 60 tasks x4 models x2 systems x2 cache conditions =960 scheduled evaluations.
+- 60 tasks x4 models x(2 constrained systems x2 cache conditions +1 unconstrained)
+  =1,200 scheduled evaluations. Unconstrained uses no masks or schema compilation
+  and runs once per task with the same source/schema prompt as XGrammar.
   All refusals/failures stay in the report. No post-result task substitutions.
 
 ## Measurements and acceptance
@@ -51,6 +53,7 @@ Use a new result directory, leaving original feature60 results immutable:
 
 ```
 python -m implementation.feature60_experiment --model MODEL --context-mode independent \
+  --systems ours,xgrammar_ordered,unconstrained \
   --output NEW_MODEL_DIRECTORY --session-deadline UNIX_LEASE_DEADLINE \
   --container-digest PINNED_IMAGE_DIGEST
 ```
@@ -66,7 +69,9 @@ Use four matching48GB GPUs, one per model, if approved. Previous model blocks
 recorded1.33h Qwen8,1.59h Qwen14,1.32h Mistral7 and1.68h Nemo in request latency.
 Budget3–4h including setup, admission overhead and changed behavior; not a promised
 finish time. Guards stay enabled, raw results sync to the Mac before analysis.
-New paid-session approval is required. No pods are currently available.
+User approved four matching L40S GPUs at up to$2/GPU-hour for four hours on
+2026-11-30, and added unconstrained. Preserve that lease; partial results remain
+visible if1,200 evaluations do not finish. No extra session is authorized.
 
 Local validation:104 focused tests passed;60-task dry run yields240 cells/model
 and checks all60 reference rubrics. CPU evidence is not GPU validation.
