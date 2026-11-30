@@ -28,6 +28,37 @@ class Tokenizer:
 class ResidentTests(unittest.TestCase):
     task = dict(id='test', schema={'type':'null'}, input={'prompt_or_description':'Return null'})
 
+    def test_decoding_settings_and_baseline_diagnostics(self):
+        from implementation.resident_experiment import SAMPLING, sampling_config
+        self.assertEqual(sampling_config(), SAMPLING)
+        with self.assertRaisesRegex(ValueError, 'UNKNOWN_DECODING'):
+            evaluate(self.task, 'unconstrained', None, None, None, Tokenizer(),
+                     None, Session, 300, 0, decoding='typo')
+        for decoding in ('sampled', 'greedy'):
+            seen = []
+            class ConfigSession(Session):
+                def generate(self, *args, **kwargs):
+                    seen.append(dict(self.config))
+                    engine = kwargs['engine']
+                    engine.mask(torch.tensor([1., 2.]))
+                    return super().generate(*args, **kwargs)
+            class Mask:
+                def mask(self, logits):logits[0] = -float('inf')
+            baselines = SimpleNamespace(instantiate=lambda *args:Mask())
+            row = evaluate(self.task, 'xgrammar_ordered', None, baselines, None,
+                Tokenizer(), SimpleNamespace(seed_phase=lambda _:None), ConfigSession,
+                300, 0, decoding=decoding)
+            self.assertEqual(row['status'], 'valid_completion')
+            self.assertEqual(row['sampling'], seen[0])
+            self.assertEqual(row['decoding'], decoding)
+            self.assertEqual(seen[0]['do_sample'], decoding == 'sampled')
+            temperature = .6 if decoding == 'sampled' else 1.
+            expected = torch.softmax(torch.tensor([1., 2.])/temperature, dim=-1)[0].item()
+            self.assertAlmostEqual(row['mask_metrics']['removed_mass_sum'], expected)
+            if decoding == 'greedy':
+                self.assertEqual(row['mask_metrics']['distribution'], 'raw_logit_softmax_for_greedy')
+        self.assertTrue(SAMPLING['do_sample'])
+
     def test_unconstrained_timers_include_prompt_before_validation(self):
         marks = iter([1., 2., 5., 6., 8., 9.])
         with patch('implementation.resident_experiment.time.monotonic', side_effect=lambda:next(marks)), \
@@ -58,6 +89,41 @@ class ResidentTests(unittest.TestCase):
         self.assertEqual(row['status'],'valid_completion')
         self.assertIsNotNone(row['timing']['validation_seconds'])
         self.assertIsNotNone(row['timing']['generation_seconds'])
+
+    def test_greedy_reaches_each_ours_interface_without_prompt_changes(self):
+        for interface in ('questions', 'json_stream', 'semantic_questions'):
+            seen = []
+            def generate(session, task, *, task_id, observer, **kwargs):
+                seen.append((dict(session.config), task, kwargs))
+                for event in ('generator_ready', 'generation_done', 'validation_start', 'validation_done'):
+                    observer(event)
+                return dict(result={'status':'success', 'value':None}, output='null', schema_valid=True)
+            artifact = SimpleNamespace(generate=generate, generate_stream=generate,
+                generate_semantic=generate, _holes=SimpleNamespace(client=SimpleNamespace(command=lambda **kw:{})))
+            row = evaluate(self.task, 'ours', artifact, None, None, Tokenizer(),
+                SimpleNamespace(seed_phase=lambda _:None), Session, 300, 0,
+                interface=interface, decoding='greedy')
+            self.assertEqual(row['status'], 'valid_completion')
+            self.assertFalse(seen[0][0]['do_sample'])
+            self.assertEqual(seen[0][1], 'Return null')
+            self.assertEqual(seen[0][2], {'prompt_style':'upstream'} if interface == 'json_stream' else
+                             {'schema_context':'include'} if interface == 'semantic_questions' else {})
+
+    def test_omitted_schema_routes_only_to_semantic_interface(self):
+        for interface in ('questions', 'json_stream'):
+            with self.assertRaisesRegex(ValueError, 'OMIT_REQUIRES'):
+                evaluate(self.task, 'ours', None, None, None, Tokenizer(), None,
+                         Session, 300, 0, interface=interface, schema_context='omit')
+        def generate(session, task, *, task_id, observer, schema_context):
+            self.assertEqual(schema_context, 'omit')
+            return dict(result={'status':'success', 'value':None}, output='null', schema_valid=True)
+        artifact = SimpleNamespace(generate_semantic=generate,
+            _holes=SimpleNamespace(client=SimpleNamespace(command=lambda **kw:{})))
+        row = evaluate(self.task, 'ours', artifact, None, None, Tokenizer(),
+            SimpleNamespace(seed_phase=lambda _:None), Session, 300, 0,
+            interface='semantic_questions', schema_context='omit')
+        self.assertEqual(row['schema_context'], 'omit')
+        self.assertEqual(row['status'], 'valid_completion')
 
     def test_stream_setup_failure_is_not_model_generation(self):
         def generate(session, task, *, task_id, observer, prompt_style):

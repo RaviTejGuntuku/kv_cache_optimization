@@ -35,6 +35,10 @@ def selected_tasks(path, ids=None):
 def run_tasks(args, tasks, tokenizer, vocabulary, vocab_size, model, backend, session_type):
     from implementation.json_stream import validate_prompt_style
     validate_prompt_style(getattr(args, "prompt_style", "upstream"), getattr(args, "interface", "json_stream"))
+    schema_context = getattr(args, "schema_context", "include")
+    resident.validate_schema_context(schema_context, getattr(args, "interface", "json_stream"))
+    decoding = getattr(args, "decoding", "sampled")
+    sampling = resident.sampling_config(decoding)
     for task in tasks:
         result_path = args.output/'evaluations'/f'{task["id"]}.json'
         reserved = args.output/'started'/f'{task["id"]}.json'
@@ -42,7 +46,7 @@ def run_tasks(args, tasks, tokenizer, vocabulary, vocab_size, model, backend, se
             continue
         if reserved.exists():
             write_immutable(result_path, dict(id=task['id'], system='ours', status='interrupted',
-                generation_ran=None, retries=0, note='Reserved cell not rerun automatically'))
+                generation_ran=None, retries=0, decoding=decoding, sampling=sampling, schema_context=schema_context, note='Reserved cell not rerun automatically'))
             continue
         print('PREPARE '+task['id'], flush=True)
         artifact = None
@@ -66,13 +70,13 @@ def run_tasks(args, tasks, tokenizer, vocabulary, vocab_size, model, backend, se
                 row = dict(id=task['id'],system='ours',status=prep['status'],
                            generation_ran=False,preparation=prep,retries=0)
             else:
-                write_immutable(reserved,dict(started_at=time.time(),interface=args.interface,seed=args.seed))
+                write_immutable(reserved,dict(started_at=time.time(),interface=args.interface,seed=args.seed,decoding=decoding,sampling=sampling,schema_context=schema_context))
                 print('GENERATE '+task['id'],flush=True)
                 row = resident.evaluate(task,'ours',artifact,None,model,tokenizer,backend,
-                    session_type,args.generation_seconds,args.seed,interface=args.interface,prompt_style=getattr(args,'prompt_style','upstream'),
+                    session_type,args.generation_seconds,args.seed,decoding=decoding,schema_context=schema_context,interface=args.interface,prompt_style=getattr(args,'prompt_style','upstream'),
                     checkpoint=lambda snap:write_immutable(args.output/'checkpoints'/task['id']/f'{time.time_ns()}.json',snap))
                 row = finish_row(task,row,prep,'cold')
-            row.update(reasoning=False,seed=args.seed,retries=0,condition='cold',
+            row.update(reasoning=False,seed=args.seed,retries=0,condition='cold',decoding=decoding,sampling=sampling,schema_context=schema_context,
                        generation_interface=args.interface,prompt_style=getattr(args,'prompt_style','upstream'))
             write_immutable(result_path,row)
             print('RESULT '+task['id']+' '+row['status'],flush=True)
@@ -90,11 +94,14 @@ def main():
     parser.add_argument('--prompt-style',choices=['upstream','extraction_complete'],default='upstream')
     parser.add_argument('--generation-seconds',type=float,default=300)
     parser.add_argument('--seed',type=int,default=0)
+    parser.add_argument('--decoding',choices=['sampled','greedy'],default='sampled')
+    parser.add_argument('--schema-context',choices=['include','omit'],default='include')
     parser.add_argument('--source-revision',help='Verified source commit for a synced checkout without Git metadata')
     parser.add_argument('--preflight-only',action='store_true')
     args = parser.parse_args()
     from implementation.json_stream import validate_prompt_style
     validate_prompt_style(args.prompt_style,args.interface)
+    resident.validate_schema_context(args.schema_context,args.interface)
     if args.generation_seconds <= 0:
         parser.error('generation-seconds must be positive')
     args.policy = policy_values({'max_value_bytes':4096})
@@ -113,7 +120,7 @@ def main():
         resident.RUNTIME.with_name('mask-server'),Path(backend.__file__)]
     manifest = dict(protocol='ours-semantic-pilot-v1',systems=['ours'],model=resident.MODEL,
         model_revision=resident.REVISION,reasoning=False,interface=args.interface,prompt_style=args.prompt_style,
-        seed=args.seed,sampling=resident.SAMPLING,completion_policy=args.policy,
+        seed=args.seed,decoding=args.decoding,schema_context=args.schema_context,sampling=resident.sampling_config(args.decoding),completion_policy=args.policy,
         generation_seconds=args.generation_seconds,repetitions=1,retries=0,
         cross_document_kv=False,within_document_kv=True,
         mask_measurement=('actual-full-local-mask-only' if args.interface=='semantic_questions' else 'interface-default'),

@@ -22,6 +22,22 @@ from implementation.artifact_memory import MemoryProbe
 SYSTEMS = ('ours', 'xgrammar_ordered', 'xgrammar_any_order', 'llguidance', 'unconstrained')
 
 
+def sampling_config(decoding="sampled"):
+    """Return actual sampler settings without mutating the shared defaults."""
+    if decoding == "sampled":
+        return dict(SAMPLING)
+    if decoding == "greedy":
+        return dict(SAMPLING, do_sample=False, temperature=1., top_p=1., top_k=0)
+    raise ValueError("UNKNOWN_DECODING: " + str(decoding))
+
+
+def validate_schema_context(schema_context, interface):
+    if schema_context not in {"include", "omit"}:
+        raise ValueError("UNKNOWN_SCHEMA_CONTEXT: " + str(schema_context))
+    if schema_context == "omit" and interface != "semantic_questions":
+        raise ValueError("SCHEMA_CONTEXT_OMIT_REQUIRES_SEMANTIC_QUESTIONS")
+
+
 class BaselineArtifacts:
     """Own shared tokenizer preprocessing and immutable per-schema preparations."""
     def __init__(self, tokenizer, vocab_size, eos):
@@ -96,7 +112,8 @@ class MeasuredMask:
         total = sum(s['removed_mass'] for s in self.steps)
         return dict(per_step=self.steps, removed_mass_sum=total,
             removed_mass_mean=total/len(self.steps) if self.steps else 0,
-            distribution='temperature_before_mask_and_top_k_top_p')
+            distribution=('temperature_before_mask_and_top_k_top_p' if self.temperature
+                          else 'raw_logit_softmax_for_greedy'))
 
 
 def preparation_failure(error):
@@ -172,16 +189,18 @@ def disk_check(system, artifact, path, baselines, vocabulary, tokenizer, vocab_s
 
 
 def evaluate(task, system, artifact, baselines, model, tokenizer, backend, session_type, seconds, seed,
-             checkpoint=None, interface="questions", prompt_style="upstream"):
+             checkpoint=None, interface="questions", prompt_style="upstream", decoding="sampled", schema_context="include"):
     from implementation.json_stream import validate_prompt_style
     validate_prompt_style(prompt_style, interface)
     if interface not in {"questions", "json_stream", "semantic_questions"}:
         raise ValueError("UNKNOWN_GENERATION_INTERFACE: "+interface)
+    validate_schema_context(schema_context, interface)
+    sampling = sampling_config(decoding)
     backend.seed_phase(seed)
     session = session_type(model, tokenizer, MODEL, generation_seconds=seconds, instrument=True)
     if checkpoint is not None:
         session.checkpoint = checkpoint
-    session.config.update(SAMPLING)
+    session.config.update(sampling)
     events = {}
     def observe(event):
         events[event] = time.monotonic()
@@ -191,6 +210,7 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
             session.deadline = events[event] + seconds
     row = dict(id=task['id'], system=system, reasoning=False, mask_mode=2 if system=='ours' else None,
                schema=task['schema'], original_input=task['input'], retries=0, prompt_style=prompt_style,
+               decoding=decoding, sampling=sampling, schema_context=schema_context,
                artifact_cache='resident', generation_cap_seconds=seconds, generation_ran=True)
     engine = None
     session.sync()
@@ -207,7 +227,8 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
             generate = (artifact.generate_stream if interface == 'json_stream' else
                         artifact.generate_semantic if interface == 'semantic_questions' else artifact.generate)
             row['generation_interface'] = interface
-            options = {'prompt_style': prompt_style} if interface == 'json_stream' else {}
+            options = ({'prompt_style': prompt_style} if interface == 'json_stream' else
+                       {'schema_context': schema_context} if interface == 'semantic_questions' else {})
             result = generate(session, instruction(task), task_id=task['id'], observer=observe, **options)
             row.update(generation=result, output=result.get('output', ''),
                        schema_valid=result['schema_valid'], status=classify_ours(result))
@@ -218,7 +239,8 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
                 row['artifact_reuse'] = result.get('artifact_reuse')
         else:
             if system != 'unconstrained':
-                engine = MeasuredMask(baselines.instantiate(system, artifact), session.eos, SAMPLING['temperature'])
+                engine = MeasuredMask(baselines.instantiate(system, artifact), session.eos,
+                    sampling['temperature'] if sampling['do_sample'] else 0.)
             observe('generator_ready')
             prompt = baseline_prompt(task)
             row['prompt'] = prompt

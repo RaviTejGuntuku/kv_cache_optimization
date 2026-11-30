@@ -23,6 +23,21 @@ class OptimizationPilotTests(unittest.TestCase):
         self.assertNotIn('T20',[t['id'] for t in tasks])
         with self.assertRaises(ValueError):selected_tasks(TASKS,['T19','T19'])
 
+    def test_invalid_decoding_fails_before_preparation(self):
+        args = SimpleNamespace(decoding='typo')
+        with patch('implementation.optimization_pilot.resident.PreparedSchema.prepare') as prepare:
+            with self.assertRaisesRegex(ValueError, 'UNKNOWN_DECODING'):
+                run_tasks(args, [], None, None, None, None, None, None)
+            prepare.assert_not_called()
+
+    def test_schema_omission_requires_semantic_interface(self):
+        for interface in ('questions', 'json_stream'):
+            with self.assertRaisesRegex(ValueError, 'OMIT_REQUIRES'):
+                run_tasks(SimpleNamespace(interface=interface, schema_context='omit'),
+                          [], None, None, None, None, None, None)
+        run_tasks(SimpleNamespace(interface='semantic_questions', schema_context='omit'),
+                  [], None, None, None, None, None, None)
+
     def test_invalid_style_fails_before_preparation(self):
         for style, interface in [('typo', 'json_stream'), ('extraction_complete', 'questions')]:
             args = SimpleNamespace(prompt_style=style, interface=interface)
@@ -46,7 +61,7 @@ class OptimizationPilotTests(unittest.TestCase):
 
     def test_one_ours_generation_with_fresh_reservation(self):
         with tempfile.TemporaryDirectory() as tmp:
-            args=SimpleNamespace(output=Path(tmp),policy={},interface='json_stream',prompt_style='extraction_complete',seed=0,generation_seconds=300)
+            args=SimpleNamespace(output=Path(tmp),policy={},interface='json_stream',prompt_style='extraction_complete',decoding='greedy',seed=0,generation_seconds=300)
             task={'id':'test','schema':{'type':'null'}}
             artifact=SimpleNamespace(timings={},close=lambda:None)
             def evaluate(*pos,**kw):
@@ -54,6 +69,8 @@ class OptimizationPilotTests(unittest.TestCase):
                 self.assertIsNone(pos[3])  # no baseline engines
                 self.assertEqual(kw['interface'],'json_stream')
                 self.assertEqual(kw['prompt_style'],'extraction_complete')
+                self.assertEqual(kw['decoding'],'greedy')
+                self.assertEqual(kw['schema_context'],'include')
                 self.assertTrue((args.output/'started'/'test.json').exists())
                 return dict(status='valid_completion')
             with patch('implementation.optimization_pilot.resident.PreparedSchema.prepare',return_value=artifact), \
@@ -65,6 +82,10 @@ class OptimizationPilotTests(unittest.TestCase):
                 self.assertEqual(generate.call_count,1)
             result=json.loads((args.output/'evaluations'/'test.json').read_text())
             self.assertEqual(result['prompt_style'],'extraction_complete')
+            self.assertEqual(result['decoding'],'greedy')
+            self.assertEqual(result['schema_context'],'include')
+            self.assertFalse(result['sampling']['do_sample'])
+            self.assertEqual(result['sampling']['temperature'],1.)
             self.assertFalse(result['reasoning'])
             self.assertEqual(result['retries'],0)
 
