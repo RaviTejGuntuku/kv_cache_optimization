@@ -1,0 +1,214 @@
+"""Conservative semantic-question execution costs, without prompt tokenization.
+
+Bounds describe all permitted executions, not existence of one fitting execution.
+The callback charges one complete hole interaction (prompt, answer and framing).
+"""
+from dataclasses import dataclass
+from typing import Any, Callable, Mapping
+
+
+@dataclass(frozen=True)
+class Hole:
+    kind: str
+    op: str
+    node: Mapping[str, Any]
+    path: str
+    path_max_bytes: int
+    answer_tokens: int
+    role: str = ''
+    options: tuple = ()
+    option_count: int = 0
+
+
+@dataclass(frozen=True)
+class Sequence:
+    children: tuple
+
+
+@dataclass(frozen=True)
+class Alternative:
+    children: tuple
+
+
+@dataclass(frozen=True)
+class Repeat:
+    maximum: int
+    child: Any
+
+
+@dataclass(frozen=True)
+class Cost:
+    max_tokens: int
+    max_holes: int
+    peak_tokens: int
+
+
+def fold_cost(plan, cost: Callable[[Hole], int]) -> Cost:
+    """Max cumulative cost and independent-hole peak; never sums alternatives."""
+    memo = {}
+    def visit(p):
+        if id(p) in memo:return memo[id(p)]
+        if isinstance(p, Hole):
+            n = cost(p)
+            if type(n) is not int or n < 0:raise ValueError('INVALID_HOLE_COST')
+            result = Cost(n, 1, n)
+        elif isinstance(p, Repeat):
+            if type(p.maximum) is not int or p.maximum < 0:raise ValueError('INVALID_REPEAT_BOUND')
+            c = visit(p.child) if p.maximum else Cost(0,0,0)
+            result = Cost(c.max_tokens*p.maximum,c.max_holes*p.maximum,c.peak_tokens)
+        elif isinstance(p, (Sequence, Alternative)):
+            children = [visit(c) for c in p.children]
+            combine = sum if isinstance(p, Sequence) else lambda xs:max(xs,default=0)
+            result = Cost(combine(c.max_tokens for c in children),
+                          combine(c.max_holes for c in children),
+                          max((c.peak_tokens for c in children),default=0))
+        else:raise ValueError('UNKNOWN_CONTEXT_COST_OPERATOR')
+        memo[id(p)] = result
+        return result
+    return visit(plan)
+
+
+def lower_context_plan(artifact, semantic_index_capacity):
+    """Lower the completion-certified artifact, mirroring native semantic grouping.
+
+    `path` uses '*' for bounded dynamic segments; path_max_bytes bounds its actual
+    JSON Pointer UTF-8 bytes. Node metadata is retained for renderer-side bounds.
+    Independent object constraints can make these safe bounds conservative.
+    """
+    if type(semantic_index_capacity) is not int or semantic_index_capacity < 0:
+        raise ValueError('INVALID_SEMANTIC_INDEX_CAPACITY')
+    index_tokens = len(str(max(0,semantic_index_capacity-1)))+1
+    procedures = artifact.get('procedures', [])
+    empty = Sequence(())
+    memo, active = {}, set()
+    def bound(node, key):
+        value = node.get(key)
+        if type(value) is not int or value < 0:raise ValueError('MISSING_CONTEXT_BOUND: '+key)
+        return value
+    def scalar(p, reference=False, seen=()):
+        op=p.get('op')
+        if op=='call' and reference:
+            i=p['procedure']
+            if i in seen:raise ValueError('RECURSIVE_CONTEXT_PROCEDURE')
+            return scalar(procedures[i],True,seen+(i,))
+        if op in {'string','string_dfa','number','number_dfa','integer'}:return True
+        if op=='canonical_dfa':return p.get('shape','') not in {'object','array','json'}
+        if op=='finite':return all(not isinstance(v,(list,dict)) for v in p['values'])
+        if op=='literal_choices':
+            from implementation.run_semantic_tasks import parse_json
+            return all(not isinstance(parse_json(v),(list,dict)) for v in p['wires'])
+        if op=='union':return all(scalar(b['plan'],reference,seen) for b in p['branches'])
+        return False
+    def simple_list(p):
+        op=p['op']
+        if op=='array':return p['item'] is None or scalar(p['item'])
+        if op=='tuple':return all(scalar(x) for x in p['prefix']) and (p['tail'] is None or scalar(p['tail']))
+        if op in {'unique_array','matching_array'}:return all(not isinstance(v,(list,dict)) for v in p['values'])
+        if op=='distinct_array':return scalar(p['item'])
+        if op=='partitioned_array':return all(p[k] is None or scalar(p[k]) for k in ('matching_item','other_item'))
+        if op=='distinct_matching_array':return all(p[k] is None or scalar(p[k]['item']) for k in ('matching_domain','other_domain'))
+        return False
+    def simple_map(p):
+        return (p['op']=='object' and not p['slots'] and p['open'] and scalar(p['additional_value'],True) or
+                p['op']=='dictionary' and all(scalar(d['value'],True) for d in p['domains']))
+    def pointer(s):return str(s).replace('~','~0').replace('/','~1')
+    def child_path(path,size,key):
+        segment=pointer(key)
+        return path+'/'+segment,size+1+len(segment.encode())
+    def dynamic_path(path,size,maximum_bytes):return path+'/*',size+1+maximum_bytes
+    def hole(p,path,size,kind='VALUE',role='',tokens=None):
+        return Hole(kind,p['op'],p,path,size,bound(p,'completion_max_bytes')+1 if tokens is None else tokens,role)
+    def choice(p,path,size,n,role=''):
+        if n<=1:return empty
+        if n>semantic_index_capacity:raise ValueError('SEMANTIC_INDEX_CAPACITY_TOO_SMALL')
+        if role=='presence':options=('omit','include')
+        elif role=='additional_field_presence':options=('finish object','add field')
+        elif role=='contains_count':options=()  # Symbolic range 0..max_items in node.
+        elif role=='contains_partition':options=({'matches_contains':False},{'matches_contains':True})
+        elif role=='additional_key_domain':options=tuple({k:d[k] for k in ('pattern','key_schema_json') if k in d} for d in p['domains'])
+        elif p['op'] in {'union','dispatch'}:options=tuple(b['option'] for b in p['branches'])
+        elif 'values' in p:options=tuple(p['values'])
+        elif p['op']=='literal_choices':
+            options=tuple({'serialized_json':v} for v in p['wires'])
+        else:options=()
+        return Hole('PRESENCE' if role=='presence' else 'CHOICE',p['op'],p,path,size,index_tokens,role,options,n)
+    def count(p,path,size):
+        hi=bound(p,'max_items')
+        return hole(p,path,size,'COUNT','',len(str(hi))+1) if p.get('min_items',0)!=hi else empty
+    def visit(p,path,size):
+        key=(id(p),path,size)
+        if key in memo:return memo[key]
+        op=p.get('op')
+        if op=='call':
+            i=p['procedure']
+            if type(i) is not int or i<0 or i>=len(procedures):raise ValueError('INVALID_CONTEXT_PROCEDURE')
+            if i in active:raise ValueError('RECURSIVE_CONTEXT_PROCEDURE')
+            active.add(i)
+            result=visit(procedures[i],path,size)
+            active.remove(i)
+        elif simple_list(p) or simple_map(p):
+            result=hole(p,path,size,'MAP_VALUE' if simple_map(p) else 'LIST_VALUE')
+        elif op in {'finite','literal_choices'}:
+            result=choice(p,path,size,len(p['values'] if op=='finite' else p['wires']))
+        elif op in {'string','number','string_dfa','number_dfa','canonical_dfa'}:
+            result=hole(p,path,size)
+        elif op in {'union','dispatch'}:
+            cp,cs=child_path(path,size,p['controller']) if op=='dispatch' else (path,size)
+            result=Sequence((choice(p,cp,cs,len(p['branches']),'conditional_choice' if op=='dispatch' else ''),
+                              Alternative(tuple(visit(b['plan'],path,size) for b in p['branches']))))
+        elif op=='object_merge':
+            result=Sequence(tuple(visit(x['plan'],path,size) for x in p['parts']))
+        elif op in {'object','counted_object'}:
+            parts=[]
+            for slot in p['slots']:
+                child=slot['plan'];cp,cs=child_path(path,size,slot['name'])
+                if not slot['required'] and (scalar(child) or simple_list(child)):
+                    parts.append(hole(child,cp,cs,'OPTIONAL_VALUE',tokens=max(16,bound(child,'completion_max_bytes'))+1))
+                elif not slot['required']:
+                    parts.append(Sequence((choice(p,cp,cs,2,'presence'),Alternative((empty,visit(child,cp,cs))))))
+                else:parts.append(visit(child,cp,cs))
+            if p.get('open'):
+                n=bound(p,'completion_max_properties');k=bound(p,'completion_max_key_bytes')
+                cp,cs=dynamic_path(path,size,2*k)
+                item=Sequence((choice(p,path,size,2,'additional_field_presence'),
+                    hole(p,path,size,'VALUE','additional_field_key',k+1),visit(p['additional_value'],cp,cs)))
+                parts.extend((Repeat(n,item),choice(p,path,size,2,'additional_field_presence')))
+            result=Sequence(tuple(parts))
+        elif op=='dictionary':
+            n=bound(p,'completion_max_properties');k=bound(p,'completion_max_key_bytes');parts=[]
+            required=p.get('required_keys',[])
+            for entry in required:
+                cp,cs=child_path(path,size,entry['key'])
+                parts.append(visit(p['domains'][entry['domain']]['value'],cp,cs))
+            cp,cs=dynamic_path(path,size,2*k)
+            per=Sequence((choice(p,path,size,2,'additional_field_presence'),
+                choice(p,path,size,len(p['domains']),'additional_key_domain'),
+                hole(p,path,size,'VALUE','additional_field_key',k+1),
+                Alternative(tuple(visit(d['value'],cp,cs) for d in p['domains']))))
+            parts.extend((Repeat(max(0,n-len(required)),per),choice(p,path,size,2,'additional_field_presence')))
+            result=Sequence(tuple(parts))
+        elif op in {'array','tuple','unique_array','matching_array','distinct_array','partitioned_array','distinct_matching_array'}:
+            n=bound(p,'max_items');cp,cs=dynamic_path(path,size,len(str(max(0,n-1))))
+            parts=[count(p,path,size)]
+            if op=='array':item=visit(p['item'],cp,cs) if p['item'] is not None else empty
+            elif op=='tuple':
+                for i,child in enumerate(p['prefix'][:n]):parts.append(visit(child,*child_path(path,size,i)))
+                if n>len(p['prefix']):
+                    if p['tail'] is None:raise ValueError('MISSING_TUPLE_TAIL')
+                    parts.append(Repeat(n-len(p['prefix']),visit(p['tail'],cp,cs)))
+                result=Sequence(tuple(parts));memo[key]=result;return result
+            elif op in {'unique_array','matching_array'}:
+                if op=='matching_array':parts.append(choice(p,path,size,n+1,'contains_count'))
+                item=choice(p,cp,cs,len(p['values']),'unique_item')
+            elif op=='distinct_array':item=hole(p['item'],cp,cs)
+            else:
+                parts.append(choice(p,path,size,n+1,'contains_count'))
+                names=('matching_item','other_item') if op=='partitioned_array' else ('matching_domain','other_domain')
+                children=[p[k] for k in names if p[k] is not None]
+                item=Sequence((choice(p,cp,cs,2,'contains_partition'),Alternative(tuple(
+                    visit(c,cp,cs) if op=='partitioned_array' else hole(c['item'],cp,cs) for c in children))))
+            parts.append(Repeat(n,item));result=Sequence(tuple(parts))
+        else:raise ValueError('UNSUPPORTED_CONTEXT_PLAN_OPERATOR: '+str(op))
+        memo[key]=result
+        return result
+    return visit(artifact['plan'],'',0)
