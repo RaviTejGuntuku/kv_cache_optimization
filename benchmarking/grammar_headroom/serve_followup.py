@@ -213,10 +213,11 @@ def main():
                 try:
                     from benchmarking.grammar_headroom import feature60_review as review
                     endpoint=u.path.rsplit('/',1)[-1];q=parse_qs(u.query)
-                    if endpoint=='index':value=review.index()
-                    elif endpoint=='detail':value=review.detail(q.get('id',[''])[0])
-                    elif endpoint=='export':value=review.export_reviews()
-                    elif endpoint=='trace':value=review.trace(q.get('id',[''])[0],int(q.get('step',['0'])[0]),offset=int(q.get('offset',['0'])[0]),limit=int(q.get('limit',['100'])[0]))
+                    cohort=q.get('cohort',['earlier'])[0]
+                    if endpoint=='index':value=review.index(cohort=cohort)
+                    elif endpoint=='detail':value=review.detail(q.get('id',[''])[0],cohort=cohort)
+                    elif endpoint=='export':value=review.export_reviews(cohort=cohort)
+                    elif endpoint=='trace':value=review.trace(q.get('id',[''])[0],int(q.get('step',['0'])[0]),offset=int(q.get('offset',['0'])[0]),limit=int(q.get('limit',['100'])[0]),cohort=cohort)
                     else:self.send_error(404);return
                     self.review_json(value)
                 except (ValueError,KeyError,OSError,TypeError,IndexError) as error:
