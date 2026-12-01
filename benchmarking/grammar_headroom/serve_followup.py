@@ -227,6 +227,16 @@ def main():
                 content=Path('tools/grammar_headroom_viewer/followup.html').read_bytes();kind='text/html'
             elif u.path=='/feature60-review':
                 content=Path('tools/grammar_headroom_viewer/feature60-review.html').read_bytes();kind='text/html'
+            elif u.path=='/best-prompt-review':
+                content=Path('tools/grammar_headroom_viewer/best-prompt-review.html').read_bytes();kind='text/html'
+            elif u.path=='/best-prompt-review-data.json':
+                content=Path('experiments/results/20261201_best_prompt_review/report.json').read_bytes();kind='application/json'
+            elif u.path.startswith('/best-prompt-review-data/'):
+                directory=Path('experiments/results/20261201_best_prompt_review').resolve()
+                path=(directory/u.path.split('/',2)[2]).resolve()
+                if not path.is_relative_to(directory) or path.suffix!='.json' or not path.is_file():
+                    self.send_error(404);return
+                content=path.read_bytes();kind='application/json'
             elif u.path=='/schema.js':
                 content=Path('tools/grammar_headroom_viewer/schema.js').read_bytes();kind='application/javascript'
             elif u.path=='/schema-coverage':
