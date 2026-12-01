@@ -65,5 +65,48 @@ class ReviewTests(unittest.TestCase):
         self.assertIsNone(api.index()['cells'][0]['review'])
         self.assertIsNone(api.detail(self.cell)['review'])
 
+    def make_v2(self):
+        root=self.root/'v2';path=root/'raw/main/model/rep-0/evaluations/a.json'
+        path.parent.mkdir(parents=True);path.write_bytes(self.path.read_bytes())
+        (root/'raw/main/model/vocabulary.json').write_bytes((self.root/'model/vocabulary.json').read_bytes())
+        task_path=root/'provenance/experiments/specs/feature_coverage60_candidate/tasks.json'
+        task_path.parent.mkdir(parents=True);task_path.write_bytes(self.tasks.read_bytes())
+        row=dict(id='a',model='model',system='unconstrained',condition='uncached',repetition=0,
+            status='valid_completion',schema_valid=True,raw_result=str(path.relative_to(root)),
+            raw_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),saved_score={'passed':True},
+            sweep_score={'passed':False})
+        (root/'semantic_sweep.json').write_text(json.dumps(dict(rows=[row],observed=1,scheduled=3,pending=2)))
+        patch.object(api,'V2_COHORT',root).start()
+        return root,path,row
+
+    def test_v2_snapshot_scores_reviews_and_traces_are_isolated(self):
+        root,path,row=self.make_v2()
+        old_id=self.cell;index=api.index('v2');cell=index['cells'][0]['cell_id']
+        self.assertNotEqual(cell,old_id)
+        self.assertEqual(index['pending'],2)
+        self.assertEqual(index['cells'][0]['system'],'unconstrained')
+        self.assertTrue(index['cells'][0]['semantic_pass']) # Original score, not rescored value.
+        d=api.detail(cell,'v2');self.assertEqual(d['reference'],'a')
+        self.assertEqual(d['calls'][0]['input_text'],'Prompt')
+        self.assertEqual(api.trace(cell,0,cohort='v2')['prefix'],'"')
+        api.save_review(dict(cohort='v2',cell_id=cell,raw_result_sha256=d['raw_result_sha256'],decision='fail'))
+        self.assertEqual(api.export_reviews('v2')['decisions'][cell]['decision'],'fail')
+        self.assertEqual(api.export_reviews()['decisions'],{})
+        self.assertEqual(api.index()['cells'][0]['cell_id'],old_id)
+        self.assertTrue(api.detail(cell,'v2')['semantic_score']['passed'])
+        with self.assertRaises(ValueError):api.detail(cell)
+        with self.assertRaises(ValueError):api.detail(old_id,'v2')
+        path.write_text('{}')
+        with self.assertRaisesRegex(ValueError,'checksum'):api.detail(cell,'v2')
+
+    def test_v2_unknown_cohort_and_escape_rejected(self):
+        root,path,row=self.make_v2()
+        for value in ('../v2','other',''):
+            with self.assertRaises(ValueError):api.index(value)
+            with self.assertRaises(ValueError):api.export_reviews(value)
+        row['raw_result']='../outside.json'
+        (root/'semantic_sweep.json').write_text(json.dumps(dict(rows=[row],observed=1,scheduled=3,pending=2)))
+        with self.assertRaisesRegex(ValueError,'source path'):api.index('v2')
+
 
 if __name__=='__main__':unittest.main()
