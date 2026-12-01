@@ -778,3 +778,24 @@ certificate for the restored typed template remains unresolved; existing short
 prompt certificate must not be reused for it. This is a diagnostic repeatability
 pilot, not the completed production admission gate. Raw outputs must be synced
 before local analysis. Do not start another allocation while this one is queued.
+
+## Original60 strict three-system comparison — 2026-12-01
+
+User authorized strongest-template ours versus XGrammar versus unconstrained on
+sameoriginal60, semantic and schema scoring, estimate required before submission.
+Estimate announced45–90minutes GPU plus queue;onegh-devnode02:00:00.
+Pilot1185939 completed5m03s;37rawfiles synced and inventory verified. M179/M052/M364
+allthree repetitions each identical prompt/output tokens, recordedmaskhashes and
+JSON;9/9schema-valid. Semantics M052pass,M179/M364fail. No crosshardwareclaim.
+
+Implementation8f71ab7ee: original60_deterministic_comparison,180cells,greedystrict,
+reasoningoff,Qwen3-8BBF16,schemahidden typedseed forours,orderedXGjumpforward,
+onegeneration/cell,noretries. Sameautomaticsemantic scorerallmethods;singlefence
+semanticextraction logged without relaxing schema validity. Compilation/request/
+validation timings separate;tokens/maskmass retained.15checkspassed,dryrun60tasks.
+
+Vista1186305 submittedCCR26042,1gh-devnode,02:00:00. LatestPENDING(Priority),tentative
+start2026-12-01 14:55:46Central. Run20261201T201857Z__prompt_comparison_tacc_full;
+stdout/scratch/11504/ravitejg/headroom_results/original60-1186305.log. Inspectfirst
+three-systemgroup;syncrawbeforeanalysis. No new measured results yet. Typedprompt
+AOTcontextcertificate remains unestablished, diagnostic run labels this explicitly.
