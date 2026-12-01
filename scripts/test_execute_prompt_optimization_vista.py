@@ -54,6 +54,15 @@ class LauncherTests(unittest.TestCase):
         self.assertIn('--ids M-eval-179 M-eval-052 M-eval-364', commands)
         self.assertIn('CUBLAS_WORKSPACE_CONFIG=:4096:8', commands)
 
+    def test_comparison_dispatch(self):
+        self.env['EXPERIMENT_MODE'] = 'comparison'
+        self.env['RUN_NAME'] = '20261201T000000Z__prompt_comparison_tacc_full'
+        result = self.run_launcher()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        commands = (self.root/'commands.log').read_text()
+        self.assertIn('--stage compare --strict-determinism --repetitions 1', commands)
+        self.assertNotIn('--ids ', commands)
+
     def test_multi_node_rejected(self):
         self.env['SLURM_NNODES']='2';r=self.run_launcher()
         self.assertEqual(r.returncode,2);self.assertIn('exactly one node',r.stderr)

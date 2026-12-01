@@ -8,8 +8,8 @@ block() { printf 'BLOCKED: %s\n' "$*" >&2; exit 2; }
 [[ -n "${SCRATCH:-}" ]] || block 'SCRATCH is required.'
 RUN_NAME="${RUN_NAME:?Set a new timestamped run name}"
 EXPERIMENT_MODE="${EXPERIMENT_MODE:-optimize}"
-[[ "$EXPERIMENT_MODE" == optimize || "$EXPERIMENT_MODE" == reproducibility ]] || block 'Unknown experiment mode.'
-[[ "$RUN_NAME" =~ ^[0-9]{8}T[0-9]{6}Z__prompt_(optimization|reproducibility)_tacc_pilot$ ]] || block 'Invalid pilot run name.'
+[[ "$EXPERIMENT_MODE" == optimize || "$EXPERIMENT_MODE" == reproducibility || "$EXPERIMENT_MODE" == comparison ]] || block 'Unknown experiment mode.'
+[[ "$RUN_NAME" =~ ^[0-9]{8}T[0-9]{6}Z__prompt_(optimization|reproducibility|comparison)_tacc_(pilot|full)$ ]] || block 'Invalid run name.'
 SOURCE_REVISION="${SOURCE_REVISION:?Set the source Git commit}"
 [[ "$SOURCE_REVISION" =~ ^[0-9a-f]{40}$ ]] || block 'SOURCE_REVISION must be an immutable Git40.'
 REPO_ROOT="$SCRATCH/kv_cache_research"
@@ -145,6 +145,10 @@ extra=(--stage optimize)
 if [[ "$EXPERIMENT_MODE" == reproducibility ]]; then
   STAGE=pilot_reproducibility
   extra=(--stage evaluate --strict-determinism --repetitions 3 --ids M-eval-179 M-eval-052 M-eval-364)
+fi
+if [[ "$EXPERIMENT_MODE" == comparison ]]; then
+  STAGE=original60_comparison
+  extra=(--stage compare --strict-determinism --repetitions 1)
 fi
 printf 'STAGE %s model=Qwen/Qwen3-8B precision=bf16 schema_context=omit budget=12 reasoning=off retries=0\n' "$STAGE"
 REMAINING=$((DEADLINE-$(date +%s)))

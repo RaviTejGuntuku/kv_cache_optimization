@@ -194,7 +194,7 @@ class LocalEvaluator:
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--output', type=Path, required=True)
-    p.add_argument('--stage', choices=['optimize','evaluate'], required=True)
+    p.add_argument('--stage', choices=['optimize','evaluate','compare'], required=True)
     p.add_argument('--schema-context', choices=['include','omit'], default='omit')
     p.add_argument('--model', default='Qwen/Qwen3-8B')
     p.add_argument('--weight-precision', choices=['bf16','nf4'], default='bf16')
@@ -213,6 +213,8 @@ def main():
     p.add_argument('--strict-determinism', action='store_true')
     p.add_argument('--repetitions', type=int, default=1)
     a = p.parse_args()
+    if a.stage == 'compare' and (not a.strict_determinism or a.repetitions != 1 or a.schema_context != 'omit'):
+        p.error('Comparison requires strict determinism, one repetition, schema-context omit')
     if a.budget <= 0 or a.generation_seconds <= 0 or a.repetitions < 1:
         p.error('positive budget and generation seconds required')
     tasks = selected_tasks(a.tasks)
@@ -243,6 +245,9 @@ def main():
                 evaluator=evaluator, reflection=evaluator.reflect, run_dir=a.output/'optimizer',
                 max_metric_calls=a.budget, seed=a.seed, forbidden_terms=forbidden_terms(tasks),
                 reflection_minibatch_size=a.reflection_minibatch_size)
+        elif a.stage == 'compare':
+            from implementation.original60_deterministic_comparison import run
+            run(evaluator, selected_tasks(a.tasks, a.ids), bundle)
         else:
             from implementation.deterministic_runtime import signature
             for task in selected_tasks(a.tasks, a.ids):
