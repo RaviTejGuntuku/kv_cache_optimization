@@ -44,6 +44,16 @@ class LauncherTests(unittest.TestCase):
         self.assertEqual(r.returncode,2);self.assertIn('authorized Vista allocation',r.stderr)
         self.assertFalse((self.root/'commands.log').exists())
 
+    def test_reproducibility_dispatch(self):
+        self.env['EXPERIMENT_MODE'] = 'reproducibility'
+        self.env['RUN_NAME'] = '20261201T000000Z__prompt_reproducibility_tacc_pilot'
+        result = self.run_launcher()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        commands = (self.root/'commands.log').read_text()
+        self.assertIn('--stage evaluate --strict-determinism --repetitions 3', commands)
+        self.assertIn('--ids M-eval-179 M-eval-052 M-eval-364', commands)
+        self.assertIn('CUBLAS_WORKSPACE_CONFIG=:4096:8', commands)
+
     def test_multi_node_rejected(self):
         self.env['SLURM_NNODES']='2';r=self.run_launcher()
         self.assertEqual(r.returncode,2);self.assertIn('exactly one node',r.stderr)

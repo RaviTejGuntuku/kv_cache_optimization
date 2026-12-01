@@ -117,8 +117,8 @@ class SemanticGenerationTests(unittest.TestCase):
         schema = dict(type='object', properties={'kind':{'enum':['air','ground']},'name':{'type':'string'}},
                       required=['kind','name'],additionalProperties=False)
         result, session = self.run_case(schema, ['0','"Ada"'], {'kind':'air','name':'Ada'})
-        self.assertIn('resolved_choice', result['trace'][1]['question'])
-        self.assertIn('"value":"air"', result['trace'][1]['question'])
+        self.assertIn('Field /kind: accepted option 0', result['trace'][1]['question'])
+        self.assertIn('"air"', result['trace'][1]['question'])
         self.assertEqual(session.calls[1]['conversation_messages'][-2]['content'], '0')
 
     def test_native_constraints_still_block_duplicate_items(self):
@@ -156,7 +156,7 @@ class SemanticGenerationTests(unittest.TestCase):
         # First value menu a,b has IDs0,1; second c,d retains new IDs2,3.
         result, _ = self.run_case(schema, ['0','0','1','2'],
                                  [{'route':'A','value':'a'}, {'route':'B','value':'c'}])
-        self.assertIn('"index":2,"value":"c"', result['trace'][-1]['question'])
+        self.assertIn('2: "c"', result['trace'][-1]['question'])
 
 
 if __name__ == '__main__':

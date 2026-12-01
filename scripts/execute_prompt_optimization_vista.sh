@@ -7,7 +7,9 @@ block() { printf 'BLOCKED: %s\n' "$*" >&2; exit 2; }
 [[ "$(uname -m)" == aarch64 ]] || block 'Expected Vista ARM64; never run Mac native artifacts.'
 [[ -n "${SCRATCH:-}" ]] || block 'SCRATCH is required.'
 RUN_NAME="${RUN_NAME:?Set a new timestamped run name}"
-[[ "$RUN_NAME" =~ ^[0-9]{8}T[0-9]{6}Z__prompt_optimization_tacc_pilot$ ]] || block 'Invalid pilot run name.'
+EXPERIMENT_MODE="${EXPERIMENT_MODE:-optimize}"
+[[ "$EXPERIMENT_MODE" == optimize || "$EXPERIMENT_MODE" == reproducibility ]] || block 'Unknown experiment mode.'
+[[ "$RUN_NAME" =~ ^[0-9]{8}T[0-9]{6}Z__prompt_(optimization|reproducibility)_tacc_pilot$ ]] || block 'Invalid pilot run name.'
 SOURCE_REVISION="${SOURCE_REVISION:?Set the source Git commit}"
 [[ "$SOURCE_REVISION" =~ ^[0-9a-f]{40}$ ]] || block 'SOURCE_REVISION must be an immutable Git40.'
 REPO_ROOT="$SCRATCH/kv_cache_research"
@@ -44,6 +46,7 @@ container() {
   apptainer exec --nv --bind "$REPO_ROOT:/workspace" --bind "$SCRATCH:/scratch" \
     --env "PYTHONPATH=/scratch/prompt-optimizer-deps-$REQ_HASH:/scratch/structured-generation-deps-$BASE_HASH:/workspace" \
     --env PYTHONUNBUFFERED=1 --env TOKENIZERS_PARALLELISM=false --env OMP_NUM_THREADS=8 \
+    --env PYTHONHASHSEED=0 --env CUBLAS_WORKSPACE_CONFIG=:4096:8 \
     --env HF_HOME=/scratch/hf_home --env TRANSFORMERS_CACHE=/scratch/hf_home/transformers \
     --env OPAMROOT=/scratch/headroom-toolchain/opam --env OPAMSWITCH=4.14.2 \
     --env CMAKE_PREFIX_PATH=/scratch/headroom-toolchain --env C_INCLUDE_PATH=/scratch/headroom-toolchain/include \
@@ -138,13 +141,18 @@ STAGE=native_smoke
 container bash -c 'cd /workspace && python -m unittest implementation.tests.test_forced_tokens -v' 2>&1 | tee "$OUT_HOST/forced-span-helper-tests.log"
 check_time
 STAGE=pilot_optimization
+extra=(--stage optimize)
+if [[ "$EXPERIMENT_MODE" == reproducibility ]]; then
+  STAGE=pilot_reproducibility
+  extra=(--stage evaluate --strict-determinism --repetitions 3 --ids M-eval-179 M-eval-052 M-eval-364)
+fi
 printf 'STAGE %s model=Qwen/Qwen3-8B precision=bf16 schema_context=omit budget=12 reasoning=off retries=0\n' "$STAGE"
 REMAINING=$((DEADLINE-$(date +%s)))
 [[ "$REMAINING" -gt 0 ]] || block 'No optimization time remains.'
 # The runner obeys its epoch deadline; timeout is only an administrative backup.
 container timeout --signal=TERM --kill-after=30 "$REMAINING" bash -c \
   'cd /workspace && exec python -m implementation.prompt_optimization_tacc "$@"' _ \
-  --output "/scratch/headroom_results/$RUN_NAME/raw" --stage optimize --schema-context omit \
+  --output "/scratch/headroom_results/$RUN_NAME/raw" "${extra[@]}" --schema-context omit \
   --model Qwen/Qwen3-8B --weight-precision bf16 --budget 12 \
   --split "$SPLIT" --tasks "$TASKS" --source-revision "$SOURCE_REVISION" \
   --session-deadline "$DEADLINE" --generation-seconds 300 2>&1 | tee "$OUT_HOST/pilot.log"

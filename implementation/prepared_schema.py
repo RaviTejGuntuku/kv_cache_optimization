@@ -191,10 +191,15 @@ class PreparedSchema:
         finally:
             self._lock.release()
 
-    def generate_semantic(self, session, task, source='', *, task_id='prepared', observer=None, schema_context='include', template_bundle=None,
+    def generate_semantic(self, session, task, source='', *, task_id='prepared', observer=None, schema_context=None, template_bundle=None,
                           context_mode=None):
         """Experimental semantic questions; one answer per local decision, no retry."""
         from implementation.semantic_question_generation import generate_semantic_questions
+        if schema_context is None:
+            schema_context = 'omit'
+            if template_bundle is None and context_mode is None:
+                from implementation.prompt_template_bundle import default_template_bundle
+                template_bundle = default_template_bundle()
         self._acquire()
         try:
             if session.tokenizer is not self._holes.tokenizer:

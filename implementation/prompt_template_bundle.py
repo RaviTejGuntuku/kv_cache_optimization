@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 
 VERSION = 'semantic-prompt-template-v1'
+DEFAULT_TEMPLATE = Path(__file__).resolve().parents[1] / 'experiments/specs/prompt_optimization_tacc/typed_seed_template.json'
+DEFAULT_TEMPLATE_SHA = '5d7839d99f8a77970e2170d9f2a9fc8ffe78d097479d1f948343abc9a94b5030'
 KINDS = ('category', 'value', 'optional_value', 'simple_list', 'scalar_map', 'group')
 MAX_COMPONENT_CHARS = 2048
 MAX_TOTAL_CHARS = 8192
@@ -77,3 +79,10 @@ def load_template_bundle(path):
             result[key] = value
         return result
     return TemplateBundle.from_dict(json.loads(Path(path).read_text(),object_pairs_hook=pairs))
+
+
+def default_template_bundle():
+    bundle = load_template_bundle(DEFAULT_TEMPLATE)
+    if bundle.sha256 != DEFAULT_TEMPLATE_SHA:
+        raise ValueError('DEFAULT_PROMPT_TEMPLATE_CHANGED')
+    return bundle

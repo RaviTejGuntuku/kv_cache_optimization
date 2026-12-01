@@ -59,6 +59,10 @@ def check_split(tasks, split):
 class LocalEvaluator:
     def __init__(self, args):
         import torch
+        determinism = None
+        if getattr(args, 'strict_determinism', False):
+            from implementation.deterministic_runtime import configure
+            determinism = configure(args.seed)
         import xgrammar as xgr
         from transformers import AutoTokenizer, AutoConfig, AutoModelForCausalLM, GenerationConfig
         from benchmarking.grammar_headroom import structured_generation_session as backend
@@ -89,7 +93,7 @@ class LocalEvaluator:
         self.artifacts, self.counter, self.reflections = {}, 0, 0
         import importlib.metadata as md
         write_immutable(args.output/'startup.json', dict(model=args.model, revision=self.revision,
-            weight_precision=args.weight_precision, load_seconds=time.monotonic()-started,
+            weight_precision=args.weight_precision, determinism=determinism, load_seconds=time.monotonic()-started,
             gpu=torch.cuda.get_device_name(0), context_tokens=config.max_position_embeddings,
             versions={p: md.version(p) for p in ('torch','transformers','xgrammar','gepa')},
             template_sha256=hashlib.sha256(self.tokenizer.get_chat_template().encode()).hexdigest()))
@@ -206,17 +210,18 @@ def main():
     p.add_argument('--session-deadline', type=float, required=True)
     p.add_argument('--source-revision', required=True)
     p.add_argument('--dry-run', action='store_true')
+    p.add_argument('--strict-determinism', action='store_true')
+    p.add_argument('--repetitions', type=int, default=1)
     a = p.parse_args()
-    if a.budget <= 0 or a.generation_seconds <= 0:
+    if a.budget <= 0 or a.generation_seconds <= 0 or a.repetitions < 1:
         p.error('positive budget and generation seconds required')
     tasks = selected_tasks(a.tasks)
     split = json.loads(a.split.read_text())
     if hashlib.sha256(a.tasks.read_bytes()).hexdigest() != split['task_manifest_sha256']:
         raise ValueError('TASK_MANIFEST_CHANGED')
     by_id = check_split(tasks, split)
-    from implementation.prompt_template_bundle import TemplateBundle, load_template_bundle
-    bundle = load_template_bundle(a.template) if a.template else TemplateBundle.from_candidate(
-        {'initial_instruction': 'Use the source evidence to answer the current question accurately and completely.'})
+    from implementation.prompt_template_bundle import load_template_bundle, default_template_bundle
+    bundle = load_template_bundle(a.template) if a.template else default_template_bundle()
     if a.dry_run:
         print(json.dumps(dict(stage=a.stage, split=split, model=a.model, template=bundle.to_dict()))); return
     a.output.mkdir(parents=True, exist_ok=False)
@@ -224,6 +229,7 @@ def main():
         revision=pinned_revision(a.model), weight_precision=a.weight_precision, stage=a.stage,
         source_revision=a.source_revision, split=split, seed=a.seed, schema_context=a.schema_context,
         reasoning=False, retries=0, mask_mode=2, generation_seconds=a.generation_seconds,
+        strict_determinism=a.strict_determinism, repetitions=a.repetitions,
         session_deadline=a.session_deadline, metric_budget=a.budget,
         reflection_minibatch_size=a.reflection_minibatch_size, reflection_feedback=a.reflection_feedback,
         template=bundle.to_dict(),
@@ -238,8 +244,21 @@ def main():
                 max_metric_calls=a.budget, seed=a.seed, forbidden_terms=forbidden_terms(tasks),
                 reflection_minibatch_size=a.reflection_minibatch_size)
         else:
+            from implementation.deterministic_runtime import signature
             for task in selected_tasks(a.tasks, a.ids):
-                evaluator(dict(bundle.instructions, initial_instruction=bundle.initial_instruction), task)
+                signatures = []
+                for repetition in range(a.repetitions):
+                    result = evaluator(dict(bundle.instructions, initial_instruction=bundle.initial_instruction), task)
+                    row = json.loads(Path(result['evidence']['raw_path']).read_text())
+                    signatures.append(signature(row))
+                check = dict(task=task['id'], repetitions=a.repetitions,
+                             identical=all(s == signatures[0] for s in signatures),
+                             completed=all(s['status'] == 'valid_completion' for s in signatures))
+                write_immutable(a.output/'reproducibility'/f'{task["id"]}.json', check)
+                if not check['identical']:
+                    raise RuntimeError('REPRODUCIBILITY_MISMATCH: '+task['id'])
+                if a.repetitions > 1 and not check['completed']:
+                    raise RuntimeError('REPRODUCIBILITY_PILOT_INCOMPLETE: '+task['id'])
         write_immutable(a.output/'completed.json', dict(documents=evaluator.counter,
                                                        reflections=evaluator.reflections))
     finally:
