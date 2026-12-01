@@ -755,3 +755,26 @@ byte-for-byte identical to the previously invalid-labelled diagnostic. Commit
 6c7987c4f fixes exact numeric bound and equality semantics in the independent
 validator, with10newtests. No generation algorithm, schema, or mask weakened.
 Original failing record retained; corrected cohort20261130_budget256_oracle_corrected.
+
+## Restored sequential interface and strict repeatability — 2026-12-01
+
+User requested the strongest original60 prompt and deterministic runtime testing.
+Commit d8e98ef40 restores the frozen typed schema-hidden sequential default for
+PreparedSchema.generate_semantic and the evaluation CLI. Explicit historical
+schema-context/template arguments retain their meaning. Schema/mask rules unchanged.
+Strict reproducibility is opt-in: deterministic PyTorch errors, math SDPA, TF32
+and reduced precision reductions disabled, fixed seed/threads/workspace. Runtime
+settings recorded. Exact prompt/output tokens, mask hashes and final JSON compared
+across fresh-document repetitions; no majority selection. 33 integration/runtime
+checks passed, then all8launcher checks passed after adding reproducibility routing.
+
+Vista job1185939: CCR26042, one gh-dev node,02:00:00; latest state PENDING(Resources),
+no scheduler start estimate. qdevelopment MaxWall verified02:00:00. SSH authenticated.
+PilotQwen3-8B BF16,reasoningoff,mask2,three independent executions each of M179,M052,
+M364. Run20261201T180000Z__prompt_reproducibility_tacc_pilot; remote stdout
+/scratch/11504/ravitejg/headroom_results/prompt-repeat-1185939.log.
+No GPU result or cross-hardware bitwise guarantee yet. Request-owned AOT context
+certificate for the restored typed template remains unresolved; existing short
+prompt certificate must not be reused for it. This is a diagnostic repeatability
+pilot, not the completed production admission gate. Raw outputs must be synced
+before local analysis. Do not start another allocation while this one is queued.
