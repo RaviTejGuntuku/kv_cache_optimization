@@ -84,3 +84,19 @@ GEPA_SEARCH_REVIEW.md; the original60 confirmation reproduces the malformed cont
    unmasked semantic errors rather than applying one explanation to everything.
 5. Highest recorded reviewed score is still imperfect; keep exact-source review,
    automatic scores, schema validity and unresolved/no-document outcomes visible.
+
+## Actual earlier-ours field changes on the same examples
+
+Historical ours uses the same fixed repetition2/resident files and sampled
+configuration described above. This is observational before/after, not an isolated
+prompt ablation. A field regression can occur even when the earlier whole document
+was already scored fail.
+
+| Task/field | Historical ours | Best-reviewed seed | Interpretation |
+|---|---|---|---|
+| M179 coupe_designation | `" Coupe A-47"` | `"coupe_designation"` | Source identifier retained previously (with extra label/space), now replaced by field name. Other earlier numeric errors existed. |
+| M364 odor_profile | `"mild anise"` | Omitted | Genuine source-fact omission regression; earlier automatic whole-document score was unresolved. |
+| M219 notes_ref | `"C12 notes reference"` | Repetitive malformed content after C12 | Field-level regression; earlier whole-document score already failed for other facts. |
+| B451 frontend port | Omitted | `"80"` | Changed error, not loss of a previously correct frontend port. |
+| B97 nonResourceURLs | `["/healthz","/metrics"]` | `["healthz","metrics"]` | Identifier-copying regression despite earlier whole-document failures elsewhere. |
+| B159 labels/annotations/false flag | Empty maps and omitted flag | Source-supported maps and `false` | Concrete improvement; source review accepts the unspecified annotation key. |
