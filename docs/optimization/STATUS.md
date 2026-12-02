@@ -799,3 +799,20 @@ start2026-12-01 14:55:46Central. Run20261201T201857Z__prompt_comparison_tacc_ful
 stdout/scratch/11504/ravitejg/headroom_results/original60-1186305.log. Inspectfirst
 three-systemgroup;syncrawbeforeanalysis. No new measured results yet. Typedprompt
 AOTcontextcertificate remains unestablished, diagnostic run labels this explicitly.
+
+## Original60 deterministic comparison complete — 2026-12-01
+
+Job1186305 COMPLETED exit0 after01:07:54. All180cells recorded. Synced cohort
+20261201T201857Z__prompt_comparison_tacc_full; inventory verified919files locally.
+Automatic scores (no prior manual-review overlays):
+ours:58valid_completion,2expectedcompilerrejects(M287,T20);semantic32pass18fail,
+8review+2nodocument;32joint. No observed runtime incomplete/invalid generation.
+XGrammarordered:51valid,4schema-invalid,1invalidJSON,4generationdeadline;
+semantic25pass24fail11unknown/nodocument;25joint. DeadlinesM287,M290,M324,B47.
+Plain:57valid,2schema-invalid,1invalidJSON;semantic39pass10fail11unknown;39joint.
+Allgeneratedrows do_sampleFalse,top_p1,top_k0;startup strictmathSDPA enabled,
+TF32/reducedprecision reductions disabled,deterministic errors enabled.
+Requesttime totals excludingprep/validation:ours1035.59s,XG1826.33s,plain612.15s;
+these totals include deadline costs and aren't matched-valid speedup estimates.
+User-facing reviewed38 from priorcohort must not be compared directly to these
+newautomatic counts. Review XG errors/forcedspans before interpreting causation.
