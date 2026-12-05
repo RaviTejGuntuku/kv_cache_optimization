@@ -51,7 +51,7 @@ def store(out,cohort,model,task,cards,reference,notes):
     return dict(task=task,model=model,file=f'tasks/{key}.json',status=main['status'],schema=main['schema_valid'],
         semantic=semantic(main),automatic=main['automatic'].get('passed'),baseline_better=semantic(main)=='fail' and any(semantic(c)=='pass' for c in cards[1:] if c['system']!='ours'),
         version_regression=any(c['label'].startswith('V2') and semantic(main)=='pass' and semantic(c)=='fail' for c in cards),
-        methods=[dict(label=c['label'],semantic=semantic(c),schema=c['schema_valid']) for c in cards])
+        methods=[dict(label=c['label'],semantic=semantic(c),schema=c['schema_valid'],reviewable=bool(c.get('output'))) for c in cards])
 def review_link(cohort,model,task):
     return '/feature60-review#cohort='+cohort+'&model='+quote(model,safe='')+'&cache=resident&task='+quote(task,safe='')
 def build(out=OUT):

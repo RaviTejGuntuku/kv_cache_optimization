@@ -192,7 +192,7 @@ def main():
             self.end_headers();self.wfile.write(content)
 
         def do_POST(self):
-            if urlparse(self.path).path!='/api/feature60-review/review':
+            if urlparse(self.path).path not in ('/api/feature60-review/review','/api/best-prompt-review/review'):
                 self.send_error(404);return
             # Local review writes must originate from this viewer, not another site.
             origin=self.headers.get('Origin')
@@ -203,12 +203,19 @@ def main():
                 length=int(self.headers.get('Content-Length','0'))
                 if not 0<length<=65536:raise ValueError('Invalid request size')
                 value=json.loads(self.rfile.read(length))
-                self.review_json(review.save_review(value))
+                if urlparse(self.path).path=='/api/best-prompt-review/review':
+                    from benchmarking.grammar_headroom.best_prompt_source_review import save
+                    self.review_json(save(value))
+                else:
+                    self.review_json(review.save_review(value))
             except (ValueError,KeyError,OSError,TypeError) as error:
                 self.review_json({'error':str(error)},400)
 
         def do_GET(self):
             u=urlparse(self.path)
+            if u.path=='/api/best-prompt-review/reviews':
+                from benchmarking.grammar_headroom.best_prompt_source_review import load
+                self.review_json(load());return
             if u.path.startswith('/api/feature60-review/'):
                 try:
                     from benchmarking.grammar_headroom import feature60_review as review
