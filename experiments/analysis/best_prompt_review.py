@@ -24,7 +24,10 @@ def compact(path,label,review=None,link=None):
     identity=hashlib.sha256(Path(path).read_bytes()).hexdigest()
     adjudications=Path('docs/optimization/source_issue_reviews.json')
     issue_reviews=[r for r in read(adjudications) if r['raw_result_sha256']==identity] if adjudications.exists() else []
+    category_file=Path('experiments/results/20261201T201857Z__prompt_comparison_tacc_full/analysis/output_categories.json')
+    classification=read(category_file)['records'].get(identity) if category_file.exists() else None
     return dict(label=label,system=row.get('system'),status=row.get('status'),schema_valid=row.get('schema_valid'),
+        classification=classification,
         issue_reviews=issue_reviews,
         automatic=score(row),review=review,output=row.get('output'),partial_output=row.get('partial_output'),
         prompt=row.get('prompt'),schema=row.get('schema'),original_input=row.get('original_input'),
@@ -55,7 +58,7 @@ def store(out,cohort,model,task,cards,reference,notes):
     return dict(task=task,model=model,file=f'tasks/{key}.json',status=main['status'],schema=main['schema_valid'],
         semantic=semantic(main),automatic=main['automatic'].get('passed'),baseline_better=semantic(main)=='fail' and any(semantic(c)=='pass' for c in cards[1:] if c['system']!='ours'),
         version_regression=any(c['label'].startswith('V2') and semantic(main)=='pass' and semantic(c)=='fail' for c in cards),
-        methods=[dict(label=c['label'],semantic=semantic(c),schema=c['schema_valid'],reviewable=bool(c.get('output'))) for c in cards])
+        methods=[dict(label=c['label'],semantic=semantic(c),schema=c['schema_valid'],reviewable=bool(c.get('output')),categories=(c.get('classification') or {}).get('categories',[])) for c in cards])
 def review_link(cohort,model,task):
     return '/feature60-review#cohort='+cohort+'&model='+quote(model,safe='')+'&cache=resident&task='+quote(task,safe='')
 def build(out=OUT):
