@@ -21,7 +21,11 @@ def score(row):
     return value if isinstance(value,dict) else {}
 def compact(path,label,review=None,link=None):
     row=read(path)
+    identity=hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    adjudications=Path('docs/optimization/source_issue_reviews.json')
+    issue_reviews=[r for r in read(adjudications) if r['raw_result_sha256']==identity] if adjudications.exists() else []
     return dict(label=label,system=row.get('system'),status=row.get('status'),schema_valid=row.get('schema_valid'),
+        issue_reviews=issue_reviews,
         automatic=score(row),review=review,output=row.get('output'),partial_output=row.get('partial_output'),
         prompt=row.get('prompt'),schema=row.get('schema'),original_input=row.get('original_input'),
         calls=[{k:c[k] for k in ('input_text','text','hole','lowering','phase','finish_reason','context_budget') if k in c} for c in row.get('calls',[])],
