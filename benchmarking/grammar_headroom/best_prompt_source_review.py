@@ -37,8 +37,8 @@ def load(root=ROOT):
 
 
 def save(value, root=ROOT):
-    if value.get('decision') not in ('pass', 'fail', 'clear'):
-        raise ValueError('Decision must be pass, fail or clear')
+    if value.get('decision') not in ('pass', 'fail', 'classified', 'clear'):
+        raise ValueError('Decision must be pass, fail, classified or clear')
     if not isinstance(value.get('note', ''), str) or len(value.get('note', '')) > 4000:
         raise ValueError('Invalid review note')
     try:
@@ -47,7 +47,7 @@ def save(value, root=ROOT):
         raise ValueError('Unknown result') from error
     if value.get('raw_result_sha256') != card['raw_result_sha256']:
         raise ValueError('Result changed; refresh before reviewing')
-    if value['decision'] != 'clear' and not card.get('output'):
+    if value['decision'] in ('pass','fail') and not card.get('output'):
         raise ValueError('Cannot source-review a missing completed output')
     record = {k:value[k] for k in ('cohort','model','task','method','decision','raw_result_sha256')}
     record.update(note=value.get('note',''), reviewed_at=datetime.now(timezone.utc).isoformat())
