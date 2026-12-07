@@ -59,3 +59,45 @@ a necessary follow-up before alleging an automaton implementation defect.
 4. For category selection inspect controlled index-vs-literal / schema-label
    variants separately; do not conclude from one unmasked wrong index that a
    numeric choice interface is inherently unsuitable.
+
+## Research-guided next iteration — 2026-12-07
+
+JSON Schema2020-12 Core4.2.1/4.2.2 defines unordered objects and order-independent
+object equality. Canonical key order is our internal uniqueness representation,
+not a schema assertion. Immediate controlled fix: display canonical record fields
+in accepted wire order. Longer-term: accept arbitrary key order while retaining
+semantic equality/uniqueness checks; canonicalizing only after completion does not
+by itself prevent duplicate-item dead ends under no-retry bounded completion.
+https://json-schema.org/draft/2020-12/json-schema-core
+
+Grammar-Aligned Decoding (Park et al.,2024), sections2–3: binary prefix legality
+ignores model probability of eventual valid completion. ASAp estimates expected
+future grammaticality across samples, preserving grammaticality and approaching
+the conditional distribution asymptotically. It is not a cheap drop-in guarantee
+for one greedy document or semantic correctness. Model-dependent future mass is
+not computable from a schema-only AOT artifact.
+https://arxiv.org/html/2405.21047v1
+
+DOMINO (Beurer-Kellner et al.,2024), sections2–4: subword/grammar boundary alignment,
+including bridge tokens, matters for task quality. Borrow a CPU audit of legal
+cross-boundary tokens and needless format restrictions. Do not interpret this as
+permission to allow an object-opening token in a scalar-only language.
+https://arxiv.org/html/2403.06988v1
+
+Flexible and Efficient Grammar-Constrained Decoding (Park et al.,ICML2025):
+preprocessing/token alignment efficiency is useful for reusable linking; not a
+solution by itself to semantic extraction or arbitrary-order uniqueness.
+https://proceedings.mlr.press/v267/park25l.html
+
+Next frozen experiments: (A) scalar-only/no-field-name wording restoration;
+(B) child-field names in complex presence questions; (C) canonical field-table
+ordering. Separate variants, same deterministic greedy settings and source/history.
+Use diagnosed cases plus passing controls for quick screening; evaluate selected
+candidate on all original60, preserve regressions and all variant results, no
+per-task best-output selection. Optional category literal-vs-index experiment is
+separate because it changes the answer interface. All GPU sessions need platform
+authorization; no new GPU session launched by this research review.
+
+Defer both weight fine-tuning and offline model-generated schema descriptions /
+semantic dependencies until these evidenced interface problems are resolved and
+further deterministic iterations stop producing reproducible improvements.
