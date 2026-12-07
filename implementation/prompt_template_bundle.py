@@ -30,8 +30,13 @@ def validate_candidate(candidate):
 class TemplateBundle:
     initial_instruction: str = ''
     instructions: tuple[tuple[str, str], ...] = ()
+    renderer: str = 'legacy'
 
     def __post_init__(self):
+        if self.renderer not in {'legacy', 'deterministic-local-v1'}:
+            raise ValueError('UNKNOWN_PROMPT_RENDERER')
+        if self.renderer != 'legacy' and self.instructions:
+            raise ValueError('LOCAL_RENDERER_USES_FIXED_STEMS')
         if not isinstance(self.instructions, tuple) or any(
                 not isinstance(pair, tuple) or len(pair) != 2 for pair in self.instructions):
             raise ValueError('IMMUTABLE_TEMPLATE_INSTRUCTIONS_REQUIRED')
@@ -49,17 +54,20 @@ class TemplateBundle:
 
     @classmethod
     def from_dict(cls, data):
-        if not isinstance(data, dict) or set(data) != {'version','initial_instruction','instructions'}:
+        if not isinstance(data, dict) or set(data) - {'version','initial_instruction','instructions','renderer'} or not {'version','initial_instruction','instructions'} <= set(data):
             raise ValueError('INVALID_TEMPLATE_BUNDLE')
         if data['version'] != VERSION or not isinstance(data['instructions'], dict):
             raise ValueError('INVALID_TEMPLATE_BUNDLE_VERSION_OR_INSTRUCTIONS')
         if set(data['instructions']) - set(KINDS):
             raise ValueError('INVALID_TEMPLATE_COMPONENTS')
-        return cls.from_candidate(dict(data['instructions'], initial_instruction=data['initial_instruction']))
+        return cls(data['initial_instruction'], tuple(data['instructions'].items()), data.get('renderer', 'legacy'))
 
     def to_dict(self):
-        return dict(version=VERSION, initial_instruction=self.initial_instruction,
+        data = dict(version=VERSION, initial_instruction=self.initial_instruction,
                     instructions=dict(self.instructions))
+        if self.renderer != 'legacy':
+            data['renderer'] = self.renderer
+        return data
 
     @property
     def sha256(self):

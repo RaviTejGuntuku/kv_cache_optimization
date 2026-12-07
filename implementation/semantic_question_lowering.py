@@ -235,7 +235,7 @@ def lower_decision(case, decision, registry, *, choice_encoding='index'):
                 'LIST_VALUE':Kind.SIMPLE_LIST, 'MAP_VALUE':Kind.SCALAR_MAP}[native_kind]
     field = Field(decision['path'], description=description, restrictions=restrictions,
                   optional=native_kind == 'OPTIONAL_VALUE')
-    question = Question(kind, field, options=options, choice_encoding=choice_encoding)
+    question = Question(kind, field, options=options, choice_encoding=choice_encoding, native_kind=native_kind)
     mask = deepcopy(decision)
     if options:
         mask['semantic_index_values'] = list(mapping)

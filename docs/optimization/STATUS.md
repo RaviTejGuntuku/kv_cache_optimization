@@ -816,3 +816,17 @@ Requesttime totals excludingprep/validation:ours1035.59s,XG1826.33s,plain612.15s
 these totals include deadline costs and aren't matched-valid speedup estimates.
 User-facing reviewed38 from priorcohort must not be compared directly to these
 newautomatic counts. Review XG errors/forcedspans before interpreting causation.
+
+## Deterministic local-question renderer — 2026-12-06
+
+Implemented opt-in `deterministic-local-v1` bundle; legacy default and historical
+results remain unchanged. Initial context/history, answer grammars, masks, and
+ordering are unchanged. Action-specific stems, deduplicated conjunctive local
+constraints, required-constant controller labels, and object field tables.
+51 targeted CPU tests passed, including real-schema lowering and native-mask
+integration. No GPU execution or semantic-improvement claim. Preview:
+DETERMINISTIC_LOCAL_RENDERED_EXAMPLES.md; contract: DETERMINISTIC_PROMPT_REVISION.md.
+Typed AOT context admission remains an existing unresolved gate. No new global
+goal gate is claimed complete by this renderer-only change. Next: user review of
+prompts, then separately authorized evaluation. Learned field descriptions and
+semantic dependency suggestions remain deferred.

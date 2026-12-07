@@ -44,6 +44,7 @@ class Question:
     options: tuple[Option, ...] = ()
     choice_encoding: str = 'index'
     group_fields: tuple[Field, ...] = ()
+    native_kind: str = ''
 
     def __post_init__(self):
         if not isinstance(self.kind, Kind):
@@ -324,6 +325,9 @@ def render_question(packet, *, schema_context='include', template_bundle=None):
     """Fixed stems, compiler metadata, and response shapes; no LLM phrasing pass."""
     if schema_context not in {'include', 'omit'}:
         raise ValueError('INVALID_SCHEMA_CONTEXT: ' + str(schema_context))
+    if template_bundle is not None and getattr(template_bundle, 'renderer', 'legacy') == 'deterministic-local-v1':
+        from implementation.deterministic_local_prompt import render_local_question
+        return dict(role='user', content=render_local_question(packet))
     data = dict(decision=_field(packet.field), kind=packet.kind.value)
     if packet.kind == Kind.CATEGORY:
         stem = 'Which supplied alternative best satisfies the request and source for this field?'

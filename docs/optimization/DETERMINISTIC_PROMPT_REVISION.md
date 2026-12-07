@@ -1,7 +1,14 @@
 # Deterministic local-question revision — 2026-12-06
 
-Status: proposed rendering contract and reviewed trace examples; not implemented
-or GPU-evaluated. Historical results remain immutable.
+Status: implemented as opt-in `deterministic-local-v1`; not GPU-evaluated.
+Historical results and the default legacy bundle remain immutable. Use
+`--template experiments/specs/prompt_optimization_tacc/deterministic_local_v1.json`
+with the existing prompt evaluation runner, or load this bundle and pass it to
+`generate_semantic(template_bundle=...)`. Local integration verifies unchanged
+mask rejection of invalid answers and unchanged initial context. The typed
+backend's existing AOT context-certificate limitation remains; this change does
+not establish a new admission guarantee. Effective schema/execution constraints
+are labeled together where the existing packet lacks separate provenance.
 
 ## Isolated variable
 
