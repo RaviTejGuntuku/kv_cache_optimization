@@ -12,10 +12,10 @@ from implementation.targeted_semantic_scoring import score
 SYSTEMS = ('ours', 'xgrammar_ordered', 'unconstrained')
 
 
-def schedule(tasks):
+def schedule(tasks, systems=SYSTEMS):
     for index, task in enumerate(tasks):
-        shift = index % len(SYSTEMS)
-        for system in SYSTEMS[shift:] + SYSTEMS[:shift]:
+        shift = index % len(systems)
+        for system in systems[shift:] + systems[:shift]:
             yield task, system
 
 
@@ -33,17 +33,21 @@ def semantic_result(task, row):
 
 def run(evaluator, tasks, bundle):
     args = evaluator.args
+    systems = tuple(getattr(args, 'systems', SYSTEMS))
+    if not systems or len(set(systems)) != len(systems) or set(systems) - set(SYSTEMS):
+        raise ValueError('INVALID_COMPARISON_SYSTEMS')
+    total = len(tasks) * len(systems)
     baselines = resident.BaselineArtifacts(evaluator.tokenizer, evaluator.model.config.vocab_size, evaluator.eos)
     write_immutable(args.output/'comparison.json', dict(
-        systems=SYSTEMS, tasks=[t['id'] for t in tasks], scheduled=len(tasks)*3,
+        systems=systems, tasks=[t['id'] for t in tasks], scheduled=total,
         repetitions=1, reasoning=False, decoding='greedy', strict_determinism=True,
         xgrammar_any_order=False, xgrammar_jump_forward=True,
         template_sha256=bundle.sha256, admission='typed-context-certificate-not-established'))
-    for index, (task, system) in enumerate(schedule(tasks), 1):
+    for index, (task, system) in enumerate(schedule(tasks, systems), 1):
         evaluator.seconds_remaining()
         cell = args.output/'evaluations'/f'{task["id"]}__{system}'
         write_immutable(cell/'reservation.json', dict(task=task['id'], system=system, retries=0))
-        print(f'STAGE comparison {index}/{len(tasks)*3} {task["id"]} {system}', flush=True)
+        print(f'STAGE comparison {index}/{total} {task["id"]} {system}', flush=True)
         artifact = None
         try:
             artifact, prep = shared.prepare(task, system, baselines, evaluator.vocabulary,
@@ -74,7 +78,7 @@ def run(evaluator, tasks, bundle):
             row['joint_valid'] = row.get('schema_valid') is True and row['semantic_score'].get('passed') is True
             write_immutable(cell/'result.json', row)
             evaluator.counter += 1
-            print(f'RESULT {index}/{len(tasks)*3} {task["id"]} {system} {row["status"]} semantic={row["semantic_score"].get("passed")}', flush=True)
+            print(f'RESULT {index}/{total} {task["id"]} {system} {row["status"]} semantic={row["semantic_score"].get("passed")}', flush=True)
         finally:
             if system == 'ours' and artifact is not None:
                 artifact.close()

@@ -16,6 +16,9 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(len(cells), 180)
         self.assertEqual(len(set(cells)), 180)
         self.assertEqual([s for _, s in cells[:3]], list(study.SYSTEMS))
+        ours = list(study.schedule(tasks, ('ours',)))
+        self.assertEqual(len(ours), 60)
+        self.assertEqual({system for _, system in ours}, {'ours'})
 
     def test_semantics_independent_of_schema(self):
         with patch.object(study, 'score', return_value={'passed': True}) as scorer:

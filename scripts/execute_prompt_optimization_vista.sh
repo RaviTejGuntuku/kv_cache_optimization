@@ -8,7 +8,9 @@ block() { printf 'BLOCKED: %s\n' "$*" >&2; exit 2; }
 [[ -n "${SCRATCH:-}" ]] || block 'SCRATCH is required.'
 RUN_NAME="${RUN_NAME:?Set a new timestamped run name}"
 EXPERIMENT_MODE="${EXPERIMENT_MODE:-optimize}"
-[[ "$EXPERIMENT_MODE" == optimize || "$EXPERIMENT_MODE" == reproducibility || "$EXPERIMENT_MODE" == comparison ]] || block 'Unknown experiment mode.'
+MODEL_ID="${MODEL_ID:-Qwen/Qwen3-8B}"
+WEIGHT_PRECISION="${WEIGHT_PRECISION:-bf16}"
+[[ "$EXPERIMENT_MODE" == optimize || "$EXPERIMENT_MODE" == reproducibility || "$EXPERIMENT_MODE" == comparison || "$EXPERIMENT_MODE" == local_prompts ]] || block 'Unknown experiment mode.'
 [[ "$RUN_NAME" =~ ^[0-9]{8}T[0-9]{6}Z__prompt_(optimization|reproducibility|comparison)_tacc_(pilot|full)$ ]] || block 'Invalid run name.'
 SOURCE_REVISION="${SOURCE_REVISION:?Set the source Git commit}"
 [[ "$SOURCE_REVISION" =~ ^[0-9a-f]{40}$ ]] || block 'SOURCE_REVISION must be an immutable Git40.'
@@ -150,14 +152,19 @@ if [[ "$EXPERIMENT_MODE" == comparison ]]; then
   STAGE=original60_comparison
   extra=(--stage compare --strict-determinism --repetitions 1)
 fi
-printf 'STAGE %s model=Qwen/Qwen3-8B precision=bf16 schema_context=omit budget=12 reasoning=off retries=0\n' "$STAGE"
+if [[ "$EXPERIMENT_MODE" == local_prompts ]]; then
+  STAGE=original60_local_prompts
+  extra=(--stage compare --strict-determinism --repetitions 1 --systems ours
+    --template experiments/specs/prompt_optimization_tacc/deterministic_local_v1.json)
+fi
+printf 'STAGE %s model=%s precision=%s schema_context=omit budget=12 reasoning=off retries=0\n' "$STAGE" "$MODEL_ID" "$WEIGHT_PRECISION"
 REMAINING=$((DEADLINE-$(date +%s)))
 [[ "$REMAINING" -gt 0 ]] || block 'No optimization time remains.'
 # The runner obeys its epoch deadline; timeout is only an administrative backup.
 container timeout --signal=TERM --kill-after=30 "$REMAINING" bash -c \
   'cd /workspace && exec python -m implementation.prompt_optimization_tacc "$@"' _ \
   --output "/scratch/headroom_results/$RUN_NAME/raw" "${extra[@]}" --schema-context omit \
-  --model Qwen/Qwen3-8B --weight-precision bf16 --budget 12 \
+  --model "$MODEL_ID" --weight-precision "$WEIGHT_PRECISION" --budget 12 \
   --split "$SPLIT" --tasks "$TASKS" --source-revision "$SOURCE_REVISION" \
   --session-deadline "$DEADLINE" --generation-seconds 300 2>&1 | tee "$OUT_HOST/pilot.log"
 STAGE=complete

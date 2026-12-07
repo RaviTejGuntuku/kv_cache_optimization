@@ -204,6 +204,8 @@ def main():
     p.add_argument('--split', type=Path, default=Path('experiments/specs/prompt_optimization_tacc/split.json'))
     p.add_argument('--tasks', type=Path, default=Path('experiments/specs/targeted_semantic60/tasks.json'))
     p.add_argument('--template', type=Path)
+    p.add_argument('--systems', nargs='+', choices=['ours','xgrammar_ordered','unconstrained'],
+                   default=['ours','xgrammar_ordered','unconstrained'])
     p.add_argument('--ids', nargs='+')
     p.add_argument('--seed', type=int, default=0)
     p.add_argument('--generation-seconds', type=float, default=300)

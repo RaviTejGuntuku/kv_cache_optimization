@@ -35,3 +35,29 @@ Do not silently apply the prior ours-only manual review to this new cohort.
 This diagnostic comparison does not claim AOT context certification for the typed
 prompt backend; that remains an outstanding production gate. Record every failure.
 GPU raw data must be synced and verified locally before analysis and graphs.
+
+## Other-model extension, authorized December 5
+
+Same tasks/templates/three systems, greedy and strict deterministic settings.
+Three separate one-node gh-dev jobs,02:00:00 each, for Qwen3-14B,
+Mistral-7B-Instruct-v0.3 and Mistral-Nemo-Instruct-2407. BF16 for all three;
+Nemo differs from historical NF4 cohorts, so no isolated prompt-effect claim
+across that precision change. Each model has its own raw directory and manifest.
+Current qdevelopment allows1running/3submitted jobs; no multi-node workaround.
+Observe first task group for infrastructure errors; do not silently substitute
+sampling or disable deterministic algorithms. Completion within two hours is
+not guaranteed, especially for larger models; keep partial records, no retries.
+
+## Local deterministic renderer, ours-only — authorized December 6
+
+One GH node, gh-dev, up to two hours; Qwen3-8B BF16, same pinned revision and
+original60 manifest. Use deterministic_local_v1.json and the comparison runner
+restricted to `ours`. One generation/task, no retries, greedy, reasoning off,
+strict deterministic algorithms/math SDPA, mask2, max_value_bytes4096, existing
+300-second generation observation ceiling. Context/history and response grammar
+unchanged; typed AOT certificate remains unestablished. Keep new outputs separate.
+Capture prompts, tokens, mask mass, timing, schema and semantic validation using
+the same reference-facts scorer as the previous matched comparison. Do not rerun
+baselines. First real tasks are the execution smoke check; preserve all outcomes.
+Sync/inventory-verify raw artifacts locally before analysis. Compare semantics
+against saved controls; timing across separate allocations is descriptive.
