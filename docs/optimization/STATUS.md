@@ -884,3 +884,10 @@ and their combination. Qwen3-8B BF16, strict deterministic greedy decoding,
 reasoningoff, mask2, ours-only, no retries. Original context/history and masks
 remain unchanged. No new global completion gate is claimed. Next: verify runtime
 startup and frozen screen manifest, then sync raw results before analysis.
+
+Status follow-up: the existing SSH master answers its local control check but the
+remote scheduler/log query stalls. A fresh noninteractive connection reaches Vista
+but requires authentication. Cancelled only the stalled status-query client; no job
+cancellation or resubmission. Current scheduler state and semantic results are
+unverified; no local copy of this run exists yet. Fresh MFA is needed to retrieve
+job1201169 and its outputs. The last verified state remains queued.
