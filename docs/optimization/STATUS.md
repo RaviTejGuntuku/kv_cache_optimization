@@ -841,3 +841,16 @@ reasoningoff, original60, no retries, new deterministic-local-v1 bundle.
 Scheduler history inspected December6: the prior other-model full extension was
 not submitted; only1185939 and1186305 appear since December1. Earlier12-task
 screens must not be presented as that full extension.
+
+## Local-prompt original60 completed and verified — December 6, 2026 Central
+
+Job1198940 COMPLETED exit0 in22m26s. Synced run
+20261207T035427Z__prompt_comparison_tacc_full; verified193inventory files.
+New ours:58valid completions,2compiler rejections,0deadlines/invalid completions.
+Automatic semantics30pass/23fail/5review plus2rejections; old matched ours
+32pass/18fail/8review plus2rejections. Same reference-facts-v2 hash. New renderer
+is not an accuracy improvement overall and must not replace the control by claim.
+Request time925.16s vs1035.59s; generatedtokens6086 vs6696 (separate allocations).
+M364 now includesaccuracy7 and odor mildanise (paraphrase review). M296 recovers
+sugar/presentation but chooseschicken instead ofbrisket. T03 emits1of3records.
+Next: inspect precise changed decision chains before further renderer changes.
