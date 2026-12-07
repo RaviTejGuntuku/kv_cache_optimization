@@ -830,3 +830,14 @@ Typed AOT context admission remains an existing unresolved gate. No new global
 goal gate is claimed complete by this renderer-only change. Next: user review of
 prompts, then separately authorized evaluation. Learned field descriptions and
 semantic dependency suggestions remain deferred.
+
+## GH-dev local-question original60 submitted — December 6, 2026 Central
+
+Authorized ours-only evaluation submitted as Vista job1198940, one node gh-dev,
+02:00:00, accountCCR26042. Run20261207T035427Z__prompt_comparison_tacc_full
+(UTC identifier). Source05bb8fa2bd87ce7396784dcc36d4e35db74a5c29;
+EXPERIMENT_MODE=local_prompts; Qwen3-8B BF16, strict determinism, greedy,
+reasoningoff, original60, no retries, new deterministic-local-v1 bundle.
+Scheduler history inspected December6: the prior other-model full extension was
+not submitted; only1185939 and1186305 appear since December1. Earlier12-task
+screens must not be presented as that full extension.
