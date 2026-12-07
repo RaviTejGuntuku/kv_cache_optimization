@@ -871,3 +871,16 @@ Qwen8BF16,greedy,reasoningoff,strictdeterminism,ours-only. GPUauth pending.
 Runtime scalar collections are not implemented by this prompt-only checkpoint;
 uniqueness suffix feasibility and incremental array reservation remain separate
 subsequent work. No new completion or semantic-quality claim.
+
+## Authorized GH-dev prompt screen submitted — December 7, 2026 Central
+
+User refreshed MFA and authorized the prepared two-hour, one-node GH-dev screen.
+Vista job1201169 is PENDING (Priority), not yet generating. Run identifier:
+20261207T211724Z__prompt_comparison_tacc_pilot; source
+dd116ec3c22788591fb1725d81f5969a5996bf41. AccountCCR26042, gh-dev, one node,
+eight CPUs, two-hour allocation. Frozen12 tasks times four variants =48 documents;
+scalar wording, optional-parent child descriptions, canonical record prompt order,
+and their combination. Qwen3-8B BF16, strict deterministic greedy decoding,
+reasoningoff, mask2, ours-only, no retries. Original context/history and masks
+remain unchanged. No new global completion gate is claimed. Next: verify runtime
+startup and frozen screen manifest, then sync raw results before analysis.
