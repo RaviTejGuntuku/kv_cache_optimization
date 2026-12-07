@@ -891,3 +891,16 @@ but requires authentication. Cancelled only the stalled status-query client; no 
 cancellation or resubmission. Current scheduler state and semantic results are
 unverified; no local copy of this run exists yet. Fresh MFA is needed to retrieve
 job1201169 and its outputs. The last verified state remains queued.
+
+## Prompt screen completed and locally verified — December 7, 2026
+
+Fresh MFA restored the original tacc control socket. Job1201169 COMPLETED exit0
+in21m13s; all161 files synced and inventory-verified. All48/48 documents are
+schema-valid completions, greedy/reasoningoff/no retries. Automatic semantic
+pass/fail/review: scalar6/3/3, presence3/7/2, order3/7/2, combined6/2/4; savedv1
+on the same12 is3/7/2. Source inspection supports9/12 combined versus4/12v1,
+retaining automatic scores and distinguishing analyst review from user approval.
+Scalar formatting repairs calendar/M176/M267; presence restores M086 habitat.
+M296 category, T09 omitted fields, M219 repeated think markers remain failures.
+See LOCAL_PROMPT_SCREEN_RESULTS.md for evidence and caveats. No universal
+completion gate or full60 semantic-improvement claim is established.
