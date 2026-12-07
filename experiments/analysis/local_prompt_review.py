@@ -12,8 +12,11 @@ def build():
     for task in read('experiments/specs/targeted_semantic60/tasks.json')['tasks']:
         tid = task['id']
         cards = []
-        for root, label in [(NEW, 'New local prompts · ours'), (OLD, 'Previous prompts · ours')]:
-            path = root/'raw/evaluations'/f'{tid}__ours'/'result.json'
+        for root, system, label in [(NEW, 'ours', 'New local prompts · ours'),
+                                   (OLD, 'ours', 'Previous prompts · ours'),
+                                   (OLD, 'xgrammar_ordered', 'XGrammar · saved previous run'),
+                                   (OLD, 'unconstrained', 'Unconstrained · saved previous run')]:
+            path = root/'raw/evaluations'/f'{tid}__{system}'/'result.json'
             raw = read(path)
             card = compact(path, label)
             card.update(schema=task['schema'], original_input=task['input'], calls=[], sequence=[],
@@ -34,7 +37,7 @@ def build():
         notes = ['New deterministic-local-v1 versus the previous typed-seed prompts. Same original60 tasks, Qwen3-8B BF16, greedy, reasoning off, strict deterministic settings, mask2; no retries.',
                  'Both versions completed 58 schema-valid documents and rejected 2 schemas. Automatic semantic passes: new 30, previous 32. Review flags are not confirmed failures.',
                  'New job1198940 finished in22m26s; 193 raw inventory files verified locally. Controls are saved results from job1186305, not reruns. Separate allocations: timing is descriptive.',
-                 'Use the workload/version selector for the previous three-way XGrammar/unconstrained comparison. Reviews here are keyed to this version and exact raw output hash.']
+                 'XGrammar and unconstrained outputs below are saved controls from the previous run, not new GPU evaluations. Reviews here are keyed to this version and exact raw output hash.']
         rows.append(store(OUT,COHORT,'Qwen/Qwen3-8B',tid,cards,task.get('reference'),notes))
     report = read(OUT/'report.json')
     cohort = dict(id=COHORT,title='Original 60 · NEW local prompts vs previous',
