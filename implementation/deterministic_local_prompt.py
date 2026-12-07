@@ -63,7 +63,7 @@ def _constraints(clauses):
     return '; '.join(dict.fromkeys(p for p in parts if p and p != 'any value'))
 
 
-def _record_constraints(clauses):
+def _record_constraints(clauses, *, canonical_order=False):
     fields = {}
     required = set()
     remaining = []
@@ -77,7 +77,8 @@ def _record_constraints(clauses):
             fields.setdefault(name, []).extend(_clauses(child))
         remaining.append(rest)
     lines = []
-    for name, constraints in fields.items():
+    for name in sorted(fields) if canonical_order else fields:
+        constraints = fields[name]
         lines.append(f'- {_json(name)} ({"required" if name in required else "optional"}): '
                      + _constraints(constraints))
     # Required but undeclared names must remain visible too.
@@ -123,7 +124,13 @@ def _controller(options):
     return None
 
 
-def render_local_question(packet):
+def render_local_question(packet, *, variant='deterministic-local-v1'):
+    from implementation.prompt_template_bundle import LOCAL_RENDERERS
+    if variant not in LOCAL_RENDERERS:
+        raise ValueError('UNKNOWN_LOCAL_RENDERER')
+    scalar_fix = variant in {'deterministic-local-v2-scalar', 'deterministic-local-v2-combined'}
+    presence_fix = variant in {'deterministic-local-v2-presence', 'deterministic-local-v2-combined'}
+    order_fix = variant in {'deterministic-local-v2-order', 'deterministic-local-v2-combined'}
     path = packet.field.path or '/'
     clauses = _schemas(packet)
     types = {t for c in clauses if isinstance(c, dict) for t in
@@ -147,6 +154,11 @@ def render_local_question(packet):
             lines.append('Record fields: ' + ', '.join(dict.fromkeys(props)) + '.')
     elif packet.native_kind == 'PRESENCE':
         lines.append(f'Does the source supply {path}?')
+        if presence_fix:
+            fields = list(dict.fromkeys(name for c in clauses if isinstance(c, dict)
+                                       for name in c.get('properties', {})))
+            if fields:
+                lines.append('Fields: ' + ', '.join(fields) + '.')
     elif packet.kind == Kind.CATEGORY:
         continuation = {o.value for o in options if isinstance(o.value, str)}
         lines.append(f'Are there additional requested fields for {path}?' if
@@ -177,7 +189,7 @@ def render_local_question(packet):
     if packet.kind != Kind.CATEGORY:
         # COUNT's source_schema describes items, not the integer answer.
         answer_clauses = _clauses(restrictions.get('schema', {})) if packet.native_kind == 'COUNT' else clauses
-        constraints = (_record_constraints(answer_clauses) if types == {'object'}
+        constraints = (_record_constraints(answer_clauses, canonical_order=order_fix) if types == {'object'}
                        else _constraints(answer_clauses))
         if constraints:
             lines.append('Effective answer constraints (schema and execution): ' + constraints)
@@ -209,6 +221,8 @@ def render_local_question(packet):
     else:
         noun = 'integer' if packet.native_kind == 'COUNT' else next(iter(types)) if len(types) == 1 else 'value'
         answer = f'Return a JSON {noun}.'
+        if scalar_fix and types and types <= {'string', 'integer', 'number', 'boolean', 'null'}:
+            answer = f'Return only the JSON {noun} value, not the field name or a key-value object.'
         if packet.kind == Kind.OPTIONAL_VALUE:
             answer += ' If not supplied, return {"missing":true}.'
         if types == {'array'} or packet.kind == Kind.SIMPLE_LIST:

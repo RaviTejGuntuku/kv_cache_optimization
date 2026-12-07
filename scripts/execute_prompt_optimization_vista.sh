@@ -10,7 +10,7 @@ RUN_NAME="${RUN_NAME:?Set a new timestamped run name}"
 EXPERIMENT_MODE="${EXPERIMENT_MODE:-optimize}"
 MODEL_ID="${MODEL_ID:-Qwen/Qwen3-8B}"
 WEIGHT_PRECISION="${WEIGHT_PRECISION:-bf16}"
-[[ "$EXPERIMENT_MODE" == optimize || "$EXPERIMENT_MODE" == reproducibility || "$EXPERIMENT_MODE" == comparison || "$EXPERIMENT_MODE" == local_prompts ]] || block 'Unknown experiment mode.'
+[[ "$EXPERIMENT_MODE" == optimize || "$EXPERIMENT_MODE" == reproducibility || "$EXPERIMENT_MODE" == comparison || "$EXPERIMENT_MODE" == local_prompts || "$EXPERIMENT_MODE" == local_screen ]] || block 'Unknown experiment mode.'
 [[ "$RUN_NAME" =~ ^[0-9]{8}T[0-9]{6}Z__prompt_(optimization|reproducibility|comparison)_tacc_(pilot|full)$ ]] || block 'Invalid run name.'
 SOURCE_REVISION="${SOURCE_REVISION:?Set the source Git commit}"
 [[ "$SOURCE_REVISION" =~ ^[0-9a-f]{40}$ ]] || block 'SOURCE_REVISION must be an immutable Git40.'
@@ -156,6 +156,10 @@ if [[ "$EXPERIMENT_MODE" == local_prompts ]]; then
   STAGE=original60_local_prompts
   extra=(--stage compare --strict-determinism --repetitions 1 --systems ours
     --template experiments/specs/prompt_optimization_tacc/deterministic_local_v1.json)
+fi
+if [[ "$EXPERIMENT_MODE" == local_screen ]]; then
+  STAGE=local_prompt_screen
+  extra=(--stage local-screen --strict-determinism --repetitions 1 --systems ours)
 fi
 printf 'STAGE %s model=%s precision=%s schema_context=omit budget=12 reasoning=off retries=0\n' "$STAGE" "$MODEL_ID" "$WEIGHT_PRECISION"
 REMAINING=$((DEADLINE-$(date +%s)))

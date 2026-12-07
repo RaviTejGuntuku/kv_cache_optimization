@@ -325,9 +325,9 @@ def render_question(packet, *, schema_context='include', template_bundle=None):
     """Fixed stems, compiler metadata, and response shapes; no LLM phrasing pass."""
     if schema_context not in {'include', 'omit'}:
         raise ValueError('INVALID_SCHEMA_CONTEXT: ' + str(schema_context))
-    if template_bundle is not None and getattr(template_bundle, 'renderer', 'legacy') == 'deterministic-local-v1':
+    if template_bundle is not None and getattr(template_bundle, 'renderer', 'legacy') != 'legacy':
         from implementation.deterministic_local_prompt import render_local_question
-        return dict(role='user', content=render_local_question(packet))
+        return dict(role='user', content=render_local_question(packet, variant=template_bundle.renderer))
     data = dict(decision=_field(packet.field), kind=packet.kind.value)
     if packet.kind == Kind.CATEGORY:
         stem = 'Which supplied alternative best satisfies the request and source for this field?'

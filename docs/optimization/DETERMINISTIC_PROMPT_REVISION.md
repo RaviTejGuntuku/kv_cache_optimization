@@ -89,3 +89,33 @@ presence/empty/null distinctions, and unchanged response grammars. Review the
 before/after text with the user. Compare deterministic rendering on repeated
 inputs. Run local context admission and existing mask/answer integration tests.
 No new GPU session or accuracy claim is authorized by this document alone.
+
+## Authorized next phases — 2026-12-07
+
+User requested CPU mask audit, isolated prompt changes, GPU diagnostic evaluation,
+and subsequent runtime-assembled record/array experiments. GPU authorization must
+be requested when ready. Do not conflate these phases or claim scalar collection
+support before it exists.
+
+CPU audit uses real saved Qwen vocabulary and exact saved domains for calendar,
+M176,M086,M296,M219,T09. Correct values must remain reachable through both byte and
+multi-byte token sequences. Equivalent wire spellings are probes, not silently
+assumed supported. See experiments/analysis/local_mask_reachability_audit.py.
+
+Four fixed rendering variants: v2-scalar restores explicit value-only framing;
+v2-presence restores child-field names; v2-order aligns field-table order with
+canonical object encoding; v2-combined applies all three. Source/history, masks,
+order, answer wire formats unchanged. Fixed diagnostic12: calendar,M176,M086,M296,
+T09,M219,M364,M267,B831,M076 plus successful controlsM140,M088. Each variant gets
+all12tasks, one document per configuration, no document retries. Compare with saved
+v1 and old control, retain all outcomes and source reviews separately. No baselines
+rerun. Only after this screen select a candidate for full60 confirmation; do not
+choose a separate winner per task. This is development, not held-out evaluation.
+
+Subsequent collection phase: test optional next-item/stop decisions with runtime
+array construction and scalar record fields. Must preserve minimum-item reserves,
+maximum counts, equality/uniqueness feasibility, and every branch's bounded valid
+completion. Initial nonunique arrays can be isolated; distinct records require
+suffix-feasibility/exclusion support before production activation. No fallback to
+post-hoc validation/retry, no dropping uniqueItems. These are separate runtime and
+artifact changes, not prompt-template ablations.

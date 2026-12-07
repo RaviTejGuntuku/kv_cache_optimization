@@ -94,4 +94,20 @@ class LocalPromptTests(unittest.TestCase):
                 with self.assertRaisesRegex(AssertionError,'blocked'):
                     handle.generate_semantic(ScriptedAnswers(tokenizer,['"Z"']), 'Extract Z.', template_bundle=self.bundle)
 
+    def test_isolated_v2_variants_preserve_context_and_target_one_change(self):
+        from dataclasses import replace
+        from implementation.semantic_question_prompt import build_context
+        scalar=Question(Kind.VALUE,Field('/id',restrictions={'schema':{'type':'string'}}))
+        presence=Question(Kind.CATEGORY,Field('/habitat',restrictions={'schema':{'type':'object','properties':{'substrate_type':{},'canopy_cover_pct':{}}}}),
+                          (Option('omit',0,'omit'),Option('include',1,'include')),native_kind='PRESENCE')
+        record=Question(Kind.VALUE,Field('/row',restrictions={'schema':{'type':'object','properties':{'z':{'type':'string'},'a':{'type':'number'}}}}))
+        for name in ['scalar','presence','order','combined']:
+            bundle=replace(self.bundle,renderer='deterministic-local-v2-'+name)
+            self.assertEqual(build_context('task','source',{},template_bundle=bundle),build_context('task','source',{},template_bundle=self.bundle))
+            render=lambda q:render_question(q,template_bundle=bundle)['content']
+            self.assertEqual('not the field name or a key-value object' in render(scalar),name in ['scalar','combined'])
+            self.assertEqual('Fields: substrate_type, canopy_cover_pct.' in render(presence),name in ['presence','combined'])
+            text=render(record)
+            self.assertEqual(text.index('- "a"')<text.index('- "z"'),name in ['order','combined'])
+
 if __name__=='__main__': unittest.main()

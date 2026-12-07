@@ -854,3 +854,20 @@ Request time925.16s vs1035.59s; generatedtokens6086 vs6696 (separate allocations
 M364 now includesaccuracy7 and odor mildanise (paraphrase review). M296 recovers
 sugar/presentation but chooseschicken instead ofbrisket. T03 emits1of3records.
 Next: inspect precise changed decision chains before further renderer changes.
+
+## CPU reachability and fixed prompt screen ready — 2026-12-07
+
+Saved report:experiments/results/20261207_local_mask_audit/report.json.
+35 CPU probes on actual saved Qwen vocabulary/native masks:12correct-wire replays
+passed (six cases,two tokenizations). Twelve equivalent formatting probes were
+rejected (Unicode escapes8,record order2,record whitespace2); these are canonical
+wire restrictions, not lost semantic values. Script exits1 on the8Unicode probes
+whose initial expected acceptance exposed this restriction; retain the findings.
+All object-wrapper/short-string/insufficient-budget negative probes rejected.
+
+Separate fixed renderer candidatesv2-scalar,v2-presence,v2-order,v2-combined,
+legacy andv1preserved. Local tests35pass. Frozen12-task screen48generations,
+Qwen8BF16,greedy,reasoningoff,strictdeterminism,ours-only. GPUauth pending.
+Runtime scalar collections are not implemented by this prompt-only checkpoint;
+uniqueness suffix feasibility and incremental array reservation remain separate
+subsequent work. No new completion or semantic-quality claim.

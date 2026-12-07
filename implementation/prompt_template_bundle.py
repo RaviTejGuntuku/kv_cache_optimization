@@ -10,6 +10,9 @@ DEFAULT_TEMPLATE_SHA = '5d7839d99f8a77970e2170d9f2a9fc8ffe78d097479d1f948343abc9
 KINDS = ('category', 'value', 'optional_value', 'simple_list', 'scalar_map', 'group')
 MAX_COMPONENT_CHARS = 2048
 MAX_TOTAL_CHARS = 8192
+LOCAL_RENDERERS = ('deterministic-local-v1', 'deterministic-local-v2-scalar',
+                   'deterministic-local-v2-presence', 'deterministic-local-v2-order',
+                   'deterministic-local-v2-combined')
 
 
 def validate_candidate(candidate):
@@ -33,7 +36,7 @@ class TemplateBundle:
     renderer: str = 'legacy'
 
     def __post_init__(self):
-        if self.renderer not in {'legacy', 'deterministic-local-v1'}:
+        if self.renderer not in {'legacy', *LOCAL_RENDERERS}:
             raise ValueError('UNKNOWN_PROMPT_RENDERER')
         if self.renderer != 'legacy' and self.instructions:
             raise ValueError('LOCAL_RENDERER_USES_FIXED_STEMS')
