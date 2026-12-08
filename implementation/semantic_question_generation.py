@@ -137,7 +137,7 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
                 break
             lowered = lower_decision(case, decision, registry)
             literal_wires = linked.manifest.get('semantic_literal_wires', [])
-            if template_bundle is not None and template_bundle.renderer == 'deterministic-local-v3':
+            if template_bundle is not None and template_bundle.renderer in {'deterministic-local-v3', 'deterministic-local-v4'}:
                 from implementation.literal_choice_prompt import literal_question, literal_spec
                 lowered = literal_question(lowered, literal_wires)
             literal = lowered.question.choice_encoding == 'literal'

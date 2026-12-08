@@ -128,10 +128,10 @@ def render_local_question(packet, *, variant='deterministic-local-v1'):
     from implementation.prompt_template_bundle import LOCAL_RENDERERS
     if variant not in LOCAL_RENDERERS:
         raise ValueError('UNKNOWN_LOCAL_RENDERER')
-    scalar_fix = variant in {'deterministic-local-v2-scalar', 'deterministic-local-v2-combined', 'deterministic-local-v3'}
-    presence_fix = variant in {'deterministic-local-v2-presence', 'deterministic-local-v2-combined', 'deterministic-local-v3'}
-    order_fix = variant in {'deterministic-local-v2-order', 'deterministic-local-v2-combined', 'deterministic-local-v3'}
-    refined = variant == 'deterministic-local-v3'
+    scalar_fix = variant in {'deterministic-local-v2-scalar', 'deterministic-local-v2-combined', 'deterministic-local-v3', 'deterministic-local-v4'}
+    presence_fix = variant in {'deterministic-local-v2-presence', 'deterministic-local-v2-combined', 'deterministic-local-v3', 'deterministic-local-v4'}
+    order_fix = variant in {'deterministic-local-v2-order', 'deterministic-local-v2-combined', 'deterministic-local-v3', 'deterministic-local-v4'}
+    refined = variant in {'deterministic-local-v3', 'deterministic-local-v4'}
     path = packet.field.path or '/'
     clauses = _schemas(packet)
     types = {t for c in clauses if isinstance(c, dict) for t in
@@ -214,7 +214,7 @@ def render_local_question(packet, *, variant='deterministic-local-v1'):
             lines.append('Include when the source supplies relevant facts for these fields; schema-optional does not mean ignore supplied facts.')
         elif packet.kind == Kind.CATEGORY:
             lines.append('Choose the value supported by the source for this field.')
-        elif types == {'string'}:
+        elif types == {'string'} and variant == 'deterministic-local-v3':
             minimum = max((c.get('minLength', 0) for c in clauses if isinstance(c, dict)), default=0)
             if minimum:
                 lines.append(f'Use source-supported wording of at least {minimum} characters. If an identifier alone is too short, include surrounding source wording. Do not invent details or add filler; preserve identifiers exactly.')

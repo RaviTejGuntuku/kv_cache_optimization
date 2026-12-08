@@ -975,3 +975,6 @@ Follow-through requirement: monitor through terminal status, exclude `.pending-*
 from incremental sync, verify final inventory, and report completion or verification
 failure immediately while working. Do not treat a running monitor as a delivered
 result. No current GPU experiment remains running under this job.
+
+## 2026-12-08 — remove identifier-padding advice
+New deterministic-local-v4 retains v3 category and parent/child rules but removes minimum-length wording expansion advice. Ordinary schema length restrictions and masks remain. V3 is frozen for reproducibility. Added explicitly adapted M219 identifier fixture under experiments/specs/adapted_development; original benchmark and raw scores unchanged. No GPU rerun yet.
