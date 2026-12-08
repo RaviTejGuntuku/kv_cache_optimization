@@ -176,7 +176,7 @@ class PreparedSchema:
         finally:
             self._lock.release()
 
-    def preflight_context(self, task, source='', *, context_limit, mode='sequential', model_id='', schema_context='include'):
+    def preflight_context(self, task, source='', *, context_limit, mode='sequential', model_id='', schema_context='omit'):
         """Certify a concrete task before generation; no model/session is needed."""
         from implementation.context_admission import ContextAdmission
         self._acquire()

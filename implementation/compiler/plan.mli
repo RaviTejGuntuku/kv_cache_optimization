@@ -26,6 +26,7 @@ type canonical_domain = {
   wire_maximum : int;
   shape : canonical_shape;
   contains_array : bool;
+  field_names : string list;
   schema_json : string;
 }
 

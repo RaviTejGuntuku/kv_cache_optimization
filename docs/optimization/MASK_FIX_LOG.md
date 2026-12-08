@@ -34,3 +34,33 @@ and exclusion tests passed before job1203529. These checks do not constitute a
 proof of the whole system's completion invariant or a full legal-token audit.
 Raw CPU reachability report: `experiments/results/20261207_local_mask_audit/report.json`.
 GPU v3 run: `20261208T162824Z__prompt_comparison_tacc_full`, job1203529.
+
+## Fieldwise unique records — December 8 implementation
+
+The semantic runtime no longer requests whole canonical records from distinct-array
+or distinct-matching-array plans. It emits keys, braces, separators and nested
+record structure itself. Optional properties receive presence questions; included
+scalar fields receive separate VALUE holes. Scalar-valued dictionaries likewise
+use separate key/value requests rather than MAP_VALUE blobs.
+
+Compiler metadata retains all possible property names. Before model execution,
+the runtime prepares a constructor frontier for each feasible array length.
+Each scalar token must remain inside its scalar lexical boundary AND preserve a
+valid completion of the entire fixed-length unique array. This reuses existing
+exact distinct-capacity and contains-count accounting. Equality remains canonical
+whole-value equality; identifiers alone are not treated as unique. No retries,
+post-hoc duplicate rejection, or weakening of uniqueItems is introduced.
+
+Tests cover duplicate blocking, same-ID distinct records, nested optional fields,
+contains plus uniqueness, scalar-boundary enforcement, and a completion-resistant
+byte-token selector on the actual T09 schema. Existing unsupported unique records
+containing arrays remain rejected. Old complex canonical artifacts without the
+new metadata require recompilation rather than silently using whole-record holes.
+
+Context admission now accounts for individual calls, using a conservative bound
+derived from array byte limits and property-name inventory. This may reject more
+small-context configurations; it must not retain the previous one-hole-per-record
+estimate. Preflight and generation now default to the same schema-context mode.
+Per-length constructor preparation and frontier masking may add CPU time/memory;
+no GPU semantic or performance improvement is claimed yet. The separately running
+v3 prompt study uses its frozen earlier implementation, not these changes.

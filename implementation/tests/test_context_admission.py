@@ -126,13 +126,13 @@ class AdmissionTests(unittest.TestCase):
 
     def test_grouped_lists_and_maps_match_runtime_reservation(self):
         for schema, answer in [
-            (dict(type='array',items=dict(type='string'),maxItems=3),'["a","b"]'),
-            (dict(type='object',additionalProperties=dict(type='integer')),'{"a":1}')]:
+            (dict(type='array',items=dict(type='string'),maxItems=3),['["a","b"]']),
+            (dict(type='object',additionalProperties=dict(type='integer')),['1','"a"','1','0'])]:
             with self.subTest(schema=schema):
                 handle = self.prepare(schema)
                 c = handle.preflight_context('Extract.',context_limit=100000)
-                self.assertEqual(c['maximum_holes'],1)
-                session = ScriptedAnswers(self.tokenizer,[answer])
+                self.assertEqual(c['maximum_holes'],1 if schema['type']=='array' else 10)
+                session = ScriptedAnswers(self.tokenizer,answer)
                 session.context = c['required_context_tokens']+1
                 result = handle.generate_semantic(session,'Extract.',context_mode='sequential')
                 self.assertTrue(result['schema_valid'])

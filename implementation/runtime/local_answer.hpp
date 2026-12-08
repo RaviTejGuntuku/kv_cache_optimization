@@ -13,6 +13,7 @@ class LocalAnswers {
     };
     std::map<const Json*,std::shared_ptr<Prepared>> prepared;
     std::shared_ptr<Prepared> missing;
+    std::map<const Json*,std::map<size_t,std::shared_ptr<Prepared>>> records;
     const Json* procedures=nullptr;
     bool scalar_reference(const Json& p) const {
         if(p.value("op",std::string{})=="call")
@@ -82,7 +83,36 @@ public:
         }
         return false;
     }
+    static bool fieldwise(const Json& node) {
+        if(node.value("op",std::string{})=="distinct_array") return node.at("item").contains("field_names") && !scalar(node.at("item"));
+        if(node.value("op",std::string{})=="distinct_matching_array") {
+            for(const auto* key:{"matching_domain","other_domain"}) if(!node.at(key).is_null() && fieldwise(node.at(key))) return true;
+        }
+        return false;
+    }
+    static std::vector<std::string> record_keys(const Json& node) {
+        if(node.at("op")=="distinct_array") return node.at("item").value("field_names",std::vector<std::string>{});
+        std::set<std::string> keys;
+        for(const auto* key:{"matching_domain","other_domain"}) if(!node.at(key).is_null())
+            for(const auto& name:record_keys(node.at(key))) keys.insert(name);
+        return {keys.begin(),keys.end()};
+    }
+    StreamFrontier record_array(const Json& node,size_t count,size_t budget) const {
+        auto result=records.at(&node).at(count)->initial;
+        if(!result.restrict_budget(budget)) throw std::logic_error("INFEASIBLE_RECORD_ARRAY");
+        return result;
+    }
     void prepare(const Json& node,size_t budget) {
+        if(node.is_object() && node.value("op",std::string{})=="distinct_array" &&
+           !scalar(node.at("item")) && !node.at("item").contains("field_names"))
+            throw StreamUnsupported("FIELDWISE_RECORD_METADATA_REQUIRED: recompile the schema artifact");
+        if(node.is_object() && fieldwise(node)) {
+            for(size_t n=node.at("min_items").get<size_t>();n<=node.at("max_items").get<size_t>();++n) {
+                auto fixed=node;fixed["min_items"]=n;fixed["max_items"]=n;
+                records[&node][n]=std::make_shared<Prepared>(fixed,node.value("completion_max_bytes",budget));
+            }
+            return;
+        }
         if(node.is_object() && node.contains("op") && map(node)) {
             prepared[&node]=std::make_shared<Prepared>(map_plan(node),node.value("completion_max_bytes",budget));
             return;

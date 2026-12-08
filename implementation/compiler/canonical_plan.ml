@@ -151,6 +151,21 @@ let rec contains_array (plan : Plan.t) =
       |> List.exists (fun (branch : Plan.branch) -> contains_array branch.alternative)
   | _ -> false
 
+let rec literal_field_names = function
+  | Literal_value.Object fields -> List.concat_map (fun (name,value) -> name :: literal_field_names value) fields
+  | Literal_value.Array values -> List.concat_map literal_field_names values
+  | _ -> []
+
+let rec field_names (plan : Plan.t) =
+  match plan.node with
+  | Plan.Literal_choices values -> List.concat_map literal_field_names (Plan.Nonempty.to_list values)
+  | Plan.Object record ->
+      List.concat_map (fun (slot : Plan.slot) -> slot.name :: field_names slot.plan) record.slots
+  | Plan.Array array -> Option.fold ~none:[] ~some:field_names array.item
+  | Plan.Tuple tuple -> List.concat_map field_names tuple.prefix @ Option.fold ~none:[] ~some:field_names tuple.tail
+  | Plan.Union branches -> List.concat_map (fun (branch : Plan.branch) -> field_names branch.alternative) (Plan.Nonempty.to_list branches)
+  | _ -> []
+
 let compile ~numeric_profile ~max_bytes ~schema plan =
   let automaton, minimum = compile_expr (expression numeric_profile plan) in
   let maximum =
@@ -176,5 +191,6 @@ let compile ~numeric_profile ~max_bytes ~schema plan =
     wire_maximum = maximum;
     shape;
     contains_array = contains_array plan;
+    field_names = List.sort_uniq String.compare (field_names plan);
     schema_json = Json.to_string schema;
   }

@@ -49,11 +49,12 @@ class ContextPlanTests(unittest.TestCase):
         ir=lower(p);self.assertEqual(ir.children[0].child.children[-1].children[0].path_max_bytes,27)
 
     def test_scalar_map_and_optional_map_native_distinction(self):
-        p=dict(op='dictionary',domains=[dict(value=scalar())],completion_max_bytes=99)
-        self.assertEqual(lower(p).kind,'MAP_VALUE')
-        # Native optional slots group scalars/lists, but a map gets presence then MAP_VALUE.
+        p=dict(op='dictionary',domains=[dict(value=scalar(),pattern='.*',key_schema_json='{}')],completion_max_bytes=99,
+               completion_max_properties=2,completion_max_key_bytes=8)
+        holes=fold_cost(lower(p),lambda h:1).max_holes
+        self.assertEqual(holes,7)
         ir=lower(obj([slot('map',p,False)]))
-        self.assertEqual(fold_cost(ir,lambda h:1).max_holes,2)
+        self.assertEqual(fold_cost(ir,lambda h:1).max_holes,holes+1)
 
     def test_procedures_unknown_and_cycles(self):
         p=dict(op='call',procedure=0,completion_max_bytes=20)
@@ -74,19 +75,20 @@ class ContextPlanTests(unittest.TestCase):
         self.assertEqual(fold_cost(ir,lambda h:1).max_holes,2)
 
     def test_remaining_collection_ops_and_symbolic_count_menu(self):
-        record=dict(op='canonical_dfa',shape='object',completion_max_bytes=20)
+        record=dict(op='canonical_dfa',shape='object',completion_max_bytes=20,field_names=['x'])
         for op in ('unique_array','matching_array'):
             p=dict(op=op,values=[{'x':1},{'x':2}],min_items=0,max_items=2,completion_max_bytes=50)
             self.assertEqual(fold_cost(lower(p),lambda h:1).max_holes,4)
         p=dict(op='distinct_array',item=record,min_items=0,max_items=2,completion_max_bytes=50)
-        self.assertEqual(fold_cost(lower(p),lambda h:1).max_holes,3)
+        self.assertEqual(fold_cost(lower(p),lambda h:1).max_holes,201)
         for op in ('partitioned_array','distinct_matching_array'):
             p=dict(op=op,min_items=0,max_items=2,completion_max_bytes=50)
             if op=='partitioned_array':p.update(matching_item=obj([slot('x',scalar())]),other_item=None)
             else:p.update(matching_domain=dict(item=record),other_domain=None)
             ir=lower(p)
-            menu=ir.children[1]
-            self.assertEqual((menu.role,menu.option_count,menu.options),('contains_count',3,()))
+            if op=='partitioned_array':
+                menu=ir.children[1]
+                self.assertEqual((menu.role,menu.option_count,menu.options),('contains_count',3,()))
             self.assertGreater(fold_cost(ir,lambda h:1).max_holes,0)
 
     def test_rendered_menu_values_decode_literal_and_dispatch_wires(self):

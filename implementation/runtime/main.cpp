@@ -17,6 +17,7 @@
 #include "string_length_dfa.hpp"
 #include "stream_frontier.hpp"
 #include "local_answer.hpp"
+#include "fieldwise_record.hpp"
 using J = nlohmann::ordered_json;
 struct Stop { J response; };
 void error(const std::string& code, const std::string& detail) {
@@ -567,6 +568,81 @@ struct Executor {
             }
         }
     }
+    void record_scalar(StreamFrontier& frontier,const std::string& path) {
+        RecordScalar scalar;
+        J request={{"status","need_input"},{"kind","VALUE"},{"path",path},
+            {"answer_index",used},{"committed",committed},{"local_frontier",true},
+            {"semantic_protocol","local-answer-v1"},{"schema_constraints",J::object()},
+            {"max_value_bytes",frontier.remaining_byte_allowance()}};
+        if(interactive) std::cout<<request.dump()<<'\n'<<std::flush;
+        while(true) {
+            J command;
+            if(interactive) {
+                std::string line;if(!std::getline(std::cin,line)) error("INPUT_ERROR","Scalar input closed");
+                command=J::parse(line);
+            } else {if(used==answers.size()) throw Stop{request};command=answers.at(used);}
+            bool finish=false;
+            if(command.is_string()) {
+                auto wire=command.get<std::string>();
+                if(!scalar.accept(frontier,{wire.begin(),wire.end()})) error("MODEL_OUTPUT_INVALID","Invalid record scalar");
+                finish=true;
+            } else if(command.is_object()) {
+                const auto operation=command.value("op",std::string{});
+                if(operation=="register_vocabulary") {
+                    local_answers.vocabulary=std::make_unique<StreamVocabulary>(command.at("vocabulary").get<std::vector<std::vector<unsigned char>>>(),command.value("eos_ids",std::vector<size_t>{}));
+                    std::cout<<J{{"status","stream_vocabulary"},{"single_byte_coverage",local_answers.vocabulary->byte_coverage()}}.dump()<<'\n'<<std::flush;
+                } else if(operation=="mask") {
+                    if(!local_answers.vocabulary) error("INVALID_REQUEST","Register vocabulary first");
+                    std::cout<<J{{"status","stream_mask"},{"allowed",scalar.mask(frontier,*local_answers.vocabulary)},
+                        {"can_finish",scalar.complete(frontier)}}.dump()<<'\n'<<std::flush;
+                } else if(operation=="accept") {
+                    if(!scalar.accept(frontier,command.at("bytes").get<std::vector<unsigned char>>())) error("MODEL_OUTPUT_INVALID","Scalar leaves feasible array frontier");
+                    std::cout<<J{{"status","need_local_input"},{"prefix_bytes",scalar.bytes()},{"can_finish",scalar.complete(frontier)}}.dump()<<'\n'<<std::flush;
+                } else if(operation=="finish") finish=true;
+                else error("INVALID_REQUEST","Unknown record scalar operation");
+            } else error("MODEL_OUTPUT_INVALID","Expected scalar wire or stream command");
+            if(finish) {
+                if(!scalar.complete(frontier)) error("MODEL_OUTPUT_INCOMPLETE","Record scalar incomplete");
+                ++used;return;
+            }
+        }
+    }
+    void record_value(StreamFrontier& f,const std::vector<std::string>& keys,const std::string& path) {
+        const auto start=f.bytes().size();
+        auto commit=[&](){auto bytes=f.bytes();committed[path]=J{{"serialized_json",std::string(bytes.begin()+start,bytes.end())}};};
+        auto possible=[&](const std::string& s){return f.accepts({s.begin(),s.end()});};
+        auto emit=[&](const std::string& s){if(!f.accept({s.begin(),s.end()})) error("INVARIANT_VIOLATION","Record structure leaves feasible frontier");};
+        J types=J::array();std::vector<int> kinds;
+        if(possible("{")){types.push_back("object");kinds.push_back(0);}
+        if(possible("[")){types.push_back("array");kinds.push_back(1);}
+        bool scalar=false;for(char c:std::string("\"-0123456789tfn")) scalar=scalar || possible(std::string(1,c));
+        if(scalar){types.push_back("scalar value");kinds.push_back(2);}
+        if(kinds.empty()) error("INVARIANT_VIOLATION","No feasible record value");
+        int kind=kinds.size()==1?kinds[0]:kinds.at(choose(path,"CHOICE",types));
+        if(kind==2) {record_scalar(f,path);commit();return;}
+        if(kind==1) {
+            emit("[");size_t index=0;
+            while(true) {
+                bool close=possible("]");std::string separator=index?",":"";
+                bool more=false;for(char c:std::string("{[\"-0123456789tfn")) more=more || possible(separator+std::string(1,c));
+                if(close && (!more || choose(path,"CHOICE",J::array({"finish array","add item"}))==0)) {emit("]");commit();return;}
+                if(!more) error("INVARIANT_VIOLATION","No feasible nested array continuation");
+                emit(separator);record_value(f,keys,path+"/"+std::to_string(index++));
+            }
+        }
+        emit("{");size_t emitted=0;
+        for(size_t i=0;i<keys.size();++i) {
+            std::string separator=emitted?",":"";
+            auto member=separator+J(keys[i]).dump()+":";
+            if(!possible(member)) continue;
+            bool omit=possible("}");
+            for(size_t j=i+1;j<keys.size() && !omit;++j) omit=possible(separator+J(keys[j]).dump()+":");
+            if(omit && choose(path+"/"+pointer(keys[i]),"PRESENCE",J::array({"omit","include"}))==0) continue;
+            emit(member);record_value(f,keys,path+"/"+pointer(keys[i]));++emitted;
+        }
+        emit("}");commit();
+    }
+
     std::string string_answer(J request) {
         if(expose_prefix) request["response_codec"]="json_value_text";
         J response=answer(request);
@@ -632,7 +708,7 @@ struct Executor {
         auto array_position=[&](const std::string& body,size_t index) {
             if(expose_prefix) json_prefix=base+"["+body+(index?",":"");
         };
-        if(semantic && (LocalAnswers::list(p) || local_answers.map(p))) {
+        if(semantic && LocalAnswers::list(p)) {
             auto value=local_answer(p,budget,path);
             if(!value) error("INVARIANT_VIOLATION","Required local value omitted");
             return *value;
@@ -729,6 +805,17 @@ struct Executor {
                 count=response.get<size_t>();
             }
             committed[path+"/@count"]=count;
+            if(semantic && LocalAnswers::fieldwise(p)) {
+                auto frontier=local_answers.record_array(p,count,budget);
+                auto keys=LocalAnswers::record_keys(p);
+                auto emit=[&](const std::string& wire){if(!frontier.accept({wire.begin(),wire.end()})) error("INVARIANT_VIOLATION","Distinct array structure invalid");};
+                emit("[");
+                for(size_t i=0;i<count;++i) {
+                    if(i) emit(",");
+                    record_value(frontier,keys,path+"/"+std::to_string(i));
+                }
+                emit("]");return frontier.finish();
+            }
             std::vector<size_t> used(capacity.counts.size(),0);std::vector<std::string> excluded;
             std::string body;
             for(size_t i=0;i<count;++i) {
@@ -776,6 +863,17 @@ struct Executor {
                 count=a.get<size_t>();
             }
             committed[path+"/@count"]=count;
+            if(semantic && LocalAnswers::fieldwise(p)) {
+                auto frontier=local_answers.record_array(p,count,budget);
+                auto keys=LocalAnswers::record_keys(p);
+                auto emit=[&](const std::string& wire){if(!frontier.accept({wire.begin(),wire.end()})) error("INVARIANT_VIOLATION","Distinct array structure invalid");};
+                emit("[");
+                for(size_t i=0;i<count;++i) {
+                    if(i) emit(",");
+                    record_value(frontier,keys,path+"/"+std::to_string(i));
+                }
+                emit("]");return frontier.finish();
+            }
             auto mp=DistinctPartition::prefixes(matching,count),up=DistinctPartition::prefixes(other,count);
             J choices=J::array();std::vector<size_t> feasible;
             size_t low=p.at("min_contains").get<size_t>(),high=std::min(count,p.at("max_contains").get<size_t>());

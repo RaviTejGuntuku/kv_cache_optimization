@@ -932,3 +932,17 @@ Mask changes and outstanding restrictions are recorded in MASK_FIX_LOG.md.
 The new literal-menu exclusion and byte-bound errors were caught during local
 development; they are not asserted to explain old semantic failures. T09 ordering
 and M219 string repetition remain unresolved by mask changes in v3.
+
+## Fieldwise uniqueness runtime — December 8 local implementation
+
+Compiler retains canonical record field-name metadata; runtime asks individual
+scalar values for distinct and distinct-matching records, with global constructor
+frontier masks preserving unique feasible completion. Dictionaries also use
+individual key/value calls. No whole-record fallback for old artifacts lacking
+metadata. Context bounds updated for increased hole count, with conservative
+byte/property-derived bounds; preflight schema-context default aligned with actual
+semantic generation. 60 runtime/compiler regressions and51 context tests passed;
+OCaml runtest passed. Additional small-domain test confirms same IDs can coexist
+when another field differs. Actual T09 completes schema-valid under the local
+completion-resistant selector. GPU semantics/performance not measured for this
+revision; do not mix with frozen job1203529.

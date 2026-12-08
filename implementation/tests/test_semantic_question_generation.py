@@ -127,24 +127,22 @@ class SemanticGenerationTests(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, 'token blocked'):
             self.run_case(schema, ['["red","red"]'], ['red','red'])
 
-    def test_complete_scalar_mapping_and_missing_key_is_data(self):
+    def test_scalar_mapping_uses_individual_keys_and_values(self):
         schema = dict(type='object', additionalProperties={'type':'boolean'})
-        result, _ = self.run_case(schema, ['{"missing":true,"enabled":false}'],
+        result, _ = self.run_case(schema, ['1','"missing"','1','1','"enabled"','0','0'],
                                   {'missing':True,'enabled':False}, measure_mass=True)
-        self.assertEqual([t['decision']['kind'] for t in result['trace']], ['MAP_VALUE'])
-        self.assertIn('complete mapping', result['trace'][0]['question'])
-        self.assertGreater(result['trace'][0]['mask_metrics']['steps'], 0)
-        self.assertFalse(result['trace'][0]['mask_metrics']['per_step'][0]['eos_allowed'])
-        self.assertTrue(result['trace'][0]['mask_metrics']['per_step'][-1]['eos_allowed'])
+        self.assertNotIn('MAP_VALUE',[t['decision']['kind'] for t in result['trace']])
+        self.assertIn('/missing',[t['decision']['path'] for t in result['trace']])
         with self.assertRaisesRegex(AssertionError, 'token blocked'):
-            self.run_case(schema, ['{"enabled":true,"enabled":false}'], {})
+            self.run_case(schema, ['1','"enabled"','1','1','"enabled"'], {})
 
-    def test_optional_mapping_keeps_presence_then_extracts_all_entries(self):
+    def test_optional_mapping_keeps_presence_then_extracts_individual_entries(self):
         schema = dict(type='object', properties={'labels':dict(type='object',additionalProperties={'type':'string'})},
                       additionalProperties=False)
-        result, _ = self.run_case(schema, ['1','{"env":"prod","team":"ops"}'],
+        result, _ = self.run_case(schema, ['1','1','"env"','"prod"','1','"team"','"ops"','0'],
                                   {'labels':{'env':'prod','team':'ops'}})
-        self.assertEqual([t['decision']['kind'] for t in result['trace']], ['PRESENCE','MAP_VALUE'])
+        self.assertEqual(result['trace'][0]['decision']['kind'],'PRESENCE')
+        self.assertNotIn('MAP_VALUE',[t['decision']['kind'] for t in result['trace']])
 
     def test_disjoint_branch_menus_keep_stable_indices_with_prepared_masks(self):
         item = {'type':'object', 'properties':{'route':{'enum':['A','B']}, 'value':{'type':'string'}},

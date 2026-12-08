@@ -159,8 +159,23 @@ def lower_context_plan(artifact, semantic_index_capacity):
             active.add(i)
             result=visit(procedures[i],path,size)
             active.remove(i)
-        elif simple_list(p) or simple_map(p):
-            result=hole(p,path,size,'MAP_VALUE' if simple_map(p) else 'LIST_VALUE')
+        elif p.get('op') in {'distinct_array','distinct_matching_array'} and not simple_list(p):
+            domains=[p['item']] if p['op']=='distinct_array' else [p[k]['item'] for k in ('matching_domain','other_domain') if p[k] is not None]
+            if any('field_names' not in d for d in domains):
+                raise ValueError('FIELDWISE_RECORD_METADATA_REQUIRED')
+            names={name for d in domains for name in d['field_names']}
+            budget=bound(p,'completion_max_bytes')
+            # Each visited JSON value consumes at least one byte. Per value,
+            # bound all property presence checks, type selection, scalar answer,
+            # and array continuation choices. No full execution tree expansion.
+            cp,cs=dynamic_path(path,size,2*budget)
+            local=Alternative((hole(p,cp,cs,tokens=budget+1),
+                Hole('PRESENCE',p['op'],p,cp,cs,index_tokens,options=('omit','include'),option_count=2),
+                Hole('CHOICE',p['op'],p,cp,cs,index_tokens,options=('object','array','scalar value'),option_count=3),
+                Hole('CHOICE',p['op'],p,cp,cs,index_tokens,options=('finish array','add item'),option_count=2)))
+            result=Sequence((count(p,path,size),Repeat(budget*(len(names)+3),local)))
+        elif simple_list(p):
+            result=hole(p,path,size,'LIST_VALUE')
         elif op in {'finite','literal_choices'}:
             result=choice(p,path,size,len(p['values'] if op=='finite' else p['wires']))
         elif op in {'string','number','string_dfa','number_dfa','canonical_dfa'}:
@@ -233,7 +248,7 @@ def lower_context_plan(artifact, semantic_index_capacity):
     # costs monotone in path_max_bytes, though maxima can lose path correlation.
     def edges(p):
         op=p.get('op')
-        if simple_list(p) or simple_map(p):return []
+        if simple_list(p):return []
         if op=='call':
             i=p['procedure']
             if type(i) is not int or i<0 or i>=len(procedures):raise ValueError('INVALID_CONTEXT_PROCEDURE')

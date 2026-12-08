@@ -93,6 +93,14 @@ class PreparedMasks:
             if isinstance(node, list):
                 return sum(plan_sites(v) for v in node)
             return 0
+        def has_fieldwise(node):
+            if isinstance(node, dict):
+                return 'field_names' in node or any(has_fieldwise(v) for k,v in node.items() if k not in ('transitions','token_transitions'))
+            return isinstance(node,list) and any(has_fieldwise(v) for v in node)
+        # Fieldwise canonical records expose presence, array continuation, and
+        # scalar/object/array menus even though their old DFA hid those choices.
+        if has_fieldwise(self.artifact):
+            inventory['choice_max'] = max(3, inventory['choice_max'])
         semantic_capacity = inventory['choice_max'] * max(1, plan_sites(self.artifact))
         if semantic_capacity:
             specs.append(semantic_index_spec(semantic_capacity))

@@ -136,3 +136,21 @@ Validate CPU mapping/masks and frozen rendering before an ours-only Qwen3-8B
 60-task run, reasoning off and greedy, no retries, with 12 diagnostic tasks first.
 Preserve each result; continue the remaining48 only if pilot completions remain
 schema-valid and the allocation has time. Sync raw artifacts to Mac before scoring.
+
+## December 8: runtime-owned records even under uniqueness
+
+User requirement: structured records must use individual field-value questions,
+including unique record arrays. Canonical serialization is internal runtime work.
+Compiler artifacts now retain the finite property-name inventory from canonical
+record plans (including nested records, union branches and literal objects).
+For each feasible array count, load-time preparation builds a constructor frontier
+with that exact count. Scalar masks consult the full remaining array frontier:
+field bytes must have a distinct, bounded continuation, not merely be locally
+valid. Optional presence choices also retain only feasible continuations. Runtime
+emits keys/punctuation and recursively traverses nested objects/arrays. Model
+scalar tokens cannot contain surrounding object structure or cross field boundaries.
+Distinct matching arrays use the same frontier with contains counts intact.
+Canonical numeric/string spellings and key order remain internal; arbitrary
+object output order is no longer requested from the model. Existing artifacts
+without record metadata require recompilation; they must not silently revert to
+whole-record holes. This change is separate from the running v3 prompt-only study.
