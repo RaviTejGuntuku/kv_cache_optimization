@@ -921,3 +921,9 @@ Qwen3-8B BF16, greedy, strict deterministic settings, reasoningoff, mask2, no re
 Twelve diagnostic tasks first; continue remaining48 only with12 valid completions
 and at least6 automatic semantic passes (the previous combined-template count).
 All results retained. Original60 corpus unchanged; no baseline reruns.
+
+Additional prepared-artifact and exclusion tests12pass (52 targeted tests total).
+Local monitor started in exec session72867 via /tmp/watch_prompt_v3_1203529.py:
+checks job and syncs available raw results every60s, verifies final inventory, and
+stops after terminal job status or four hours. It does not submit/retry GPU jobs.
+Initial scheduler estimate10:57:51 Central December8 is provisional; job pending.
