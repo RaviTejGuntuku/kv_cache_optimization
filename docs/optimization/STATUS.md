@@ -904,3 +904,20 @@ Scalar formatting repairs calendar/M176/M267; presence restores M086 habitat.
 M296 category, T09 omitted fields, M219 repeated think markers remain failures.
 See LOCAL_PROMPT_SCREEN_RESULTS.md for evidence and caveats. No universal
 completion gate or full60 semantic-improvement claim is established.
+
+## V3 templates and original60 submitted — December 8, 2026 Central
+
+Committed v3 general stems and exact literal category answers at0dd586841.
+Literal inventory is linked into an exclusion-capable DFA before generation;
+active menu labels map injectively back to original runtime indices. CPU tests40
+pass, including cross-field label exclusion, conditional branch identity, Unicode,
+shared prefixes, and pilot gate/no-repeat scheduling. Historical renderers remain.
+No semantic success claim from these CPU tests. T09 scalar-record execution is not
+implemented by this prompt revision.
+
+Authorized Vista job1203529, accountCCR26042, one gh-dev node, two hours;
+run20261208T162824Z__prompt_comparison_tacc_full. Last observed PENDING(Resources).
+Qwen3-8B BF16, greedy, strict deterministic settings, reasoningoff, mask2, no retries.
+Twelve diagnostic tasks first; continue remaining48 only with12 valid completions
+and at least6 automatic semantic passes (the previous combined-template count).
+All results retained. Original60 corpus unchanged; no baseline reruns.
