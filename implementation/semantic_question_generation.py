@@ -136,6 +136,12 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
                 result = decision
                 break
             lowered = lower_decision(case, decision, registry)
+            literal_wires = linked.manifest.get('semantic_literal_wires', [])
+            if template_bundle is not None and template_bundle.renderer == 'deterministic-local-v3':
+                from implementation.literal_choice_prompt import literal_question
+                lowered = literal_question(lowered, literal_wires)
+            literal = lowered.question.choice_encoding == 'literal'
+
             question = (short_question(case, decision, lowered) if admission else
                         render_question(lowered.question, schema_context=schema_context, template_bundle=template_bundle)['content'])
             if acknowledgement is not None:
@@ -175,6 +181,13 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
                 budget = decision['max_value_bytes'] + 1
                 engine = LocalAnswerEngine(runtime, vocabulary, session.eos,
                                            temperature=temperature, measure=measure_mass)
+            elif literal:
+                values = [exact_json(o.value) for o in lowered.question.options]
+                budget = max(len(v.encode('utf-8')) for v in values) + 1
+                active = linked.make_native(dict(kind='finite', values=literal_wires), budget,
+                    dict(excluded_wires=[v for v in literal_wires if v not in values]))
+                engine = MaskEngine(active, 'semantic_literal_choices', mode=2,
+                                    temperature=temperature, measure=measure_mass)
             elif lowered.stable_to_runtime:
                 # Finite answer IDs are representation-only; map once after the
                 # answer. Never renumber a previously exposed semantic option.
@@ -244,12 +257,17 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
                 pending = engine.next_event
             else:
                 if lowered.stable_to_runtime:
-                    if type(answer) is not int or answer not in lowered.stable_to_runtime:
+                    if literal:
+                        matches = [o.index for o in lowered.question.options if exact_json(o.value) == exact_json(answer)]
+                        stable = matches[0] if len(matches) == 1 else None
+                    else:
+                        stable = answer if type(answer) is int else None
+                    if stable not in lowered.stable_to_runtime:
                         result = dict(status='error', code='MODEL_OUTPUT_INVALID', message='Not a supplied option index')
                         break
                     acknowledgement = (short_ack(decision, lowered, answer) if admission and context_mode == 'sequential'
                         else None if admission else acknowledge_choice(lowered.question, answer, schema_context=schema_context)['content'])
-                    answer = lowered.stable_to_runtime[answer]
+                    answer = lowered.stable_to_runtime[stable]
                 elif decision.get('response_codec') in ('json_number_text', 'json_object_text', 'json_value_text'):
                     answer = wire
                 runtime.send(answer)

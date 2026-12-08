@@ -12,7 +12,7 @@ MAX_COMPONENT_CHARS = 2048
 MAX_TOTAL_CHARS = 8192
 LOCAL_RENDERERS = ('deterministic-local-v1', 'deterministic-local-v2-scalar',
                    'deterministic-local-v2-presence', 'deterministic-local-v2-order',
-                   'deterministic-local-v2-combined')
+                   'deterministic-local-v2-combined', 'deterministic-local-v3')
 
 
 def validate_candidate(candidate):

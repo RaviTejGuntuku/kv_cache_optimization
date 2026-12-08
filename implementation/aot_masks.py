@@ -78,6 +78,10 @@ class PreparedMasks:
             raise CompletionUncertified('Strict linking requires all 256 single-byte fallback tokens')
         inventory = linked['domains']
         specs = list(inventory['native_specs'])
+        from implementation.literal_choice_prompt import literal_inventory
+        literal_wires = literal_inventory(self.artifact)
+        if literal_wires:
+            specs.append(dict(kind='finite', values=literal_wires))
         # Semantic questions preserve option IDs across repeated item menus.
         # A field can visit distinct plan sites with disjoint menus. The number
         # of sites times the largest menu bounds their union without enumerating
@@ -176,7 +180,7 @@ class PreparedMasks:
             raise CompletionUncertified(str(seal))
         self.sealed = True
         self.manifest = dict(linked['certificate'], tokenizer_profile=profile, native_domains=len(self.registry),
-                             semantic_index_capacity=semantic_capacity,
+                             semantic_index_capacity=semantic_capacity, semantic_literal_wires=literal_wires,
                              syntax_domains=len(self.syntax), mask_mode=mode, measure_mass=measure,
                              preparation='sealed-before-first-model-token',
                              domains_sha256=hashlib.sha256(json.dumps(self.specs, sort_keys=True).encode()).hexdigest())

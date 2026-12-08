@@ -194,7 +194,7 @@ class LocalEvaluator:
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--output', type=Path, required=True)
-    p.add_argument('--stage', choices=['optimize','evaluate','compare','local-screen'], required=True)
+    p.add_argument('--stage', choices=['optimize','evaluate','compare','local-screen', 'local-revision'], required=True)
     p.add_argument('--schema-context', choices=['include','omit'], default='omit')
     p.add_argument('--model', default='Qwen/Qwen3-8B')
     p.add_argument('--weight-precision', choices=['bf16','nf4'], default='bf16')
@@ -250,6 +250,9 @@ def main():
         elif a.stage == 'local-screen':
             from implementation.local_prompt_screen import screen
             screen(evaluator, tasks)
+        elif a.stage == 'local-revision':
+            from implementation.local_prompt_screen import revision
+            revision(evaluator, tasks)
         elif a.stage == 'compare':
             from implementation.original60_deterministic_comparison import run
             run(evaluator, selected_tasks(a.tasks, a.ids), bundle)

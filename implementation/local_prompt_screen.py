@@ -26,3 +26,33 @@ def screen(evaluator, tasks):
             run(evaluator,chosen,bundle)
     finally:
         args.output, args.systems = original_output, original_systems
+
+
+def revision(evaluator, tasks):
+    """One fixed v3 candidate: diagnostic12, then remaining48 if pilot passes."""
+    import json
+    args = evaluator.args
+    original_output, original_systems = args.output, args.systems
+    bundle = load_template_bundle(Path('experiments/specs/prompt_optimization_tacc/deterministic_local_v3.json'))
+    by_id = {t['id']:t for t in tasks}
+    pilot = [by_id[i] for i in TASK_IDS]
+    rest = [t for t in tasks if t['id'] not in TASK_IDS]
+    write_immutable(original_output/'revision.json',dict(pilot=TASK_IDS,remaining=[t['id'] for t in rest],
+        template=bundle.to_dict(),template_sha256=bundle.sha256,retries=0,
+        gate='12 valid completions and at least 6 automatic semantic passes'))
+    try:
+        args.systems = ['ours']
+        args.output = original_output/'pilot'
+        run(evaluator,pilot,bundle)
+        rows = [json.loads((args.output/'evaluations'/f'{i}__ours'/'result.json').read_text()) for i in TASK_IDS]
+        valid = sum(r.get('status')=='valid_completion' and r.get('schema_valid') is True for r in rows)
+        semantic = sum(r.get('semantic_score',{}).get('passed') is True for r in rows)
+        passed = valid == len(TASK_IDS) and semantic >= 6
+        write_immutable(original_output/'pilot_gate.json',dict(passed=passed,valid=valid,semantic=semantic))
+        print(f'STAGE revision pilot gate passed={passed} valid={valid} semantic={semantic}',flush=True)
+        if passed:
+            evaluator.seconds_remaining()
+            args.output = original_output/'confirmation'
+            run(evaluator,rest,bundle)
+    finally:
+        args.output, args.systems = original_output, original_systems

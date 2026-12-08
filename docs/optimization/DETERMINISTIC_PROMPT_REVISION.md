@@ -119,3 +119,20 @@ completion. Initial nonunique arrays can be isolated; distinct records require
 suffix-feasibility/exclusion support before production activation. No fallback to
 post-hoc validation/retry, no dropping uniqueItems. These are separate runtime and
 artifact changes, not prompt-template ablations.
+
+## December 8 revision: v3 general templates
+
+Authorized deterministic revisions retain source/history and legacy/v2 controls.
+String-valued CHOICE menus (including proven distinct required-constant branch
+labels) may answer with exact JSON strings; presence/control menus retain indices.
+Prepare their finite literal inventory at tokenizer linking; filter to the active
+menu without changing branch identity. Fall back to indices when no unambiguous
+string-label mapping exists. No task IDs or answer references enter lowering.
+Minimum-length strings request source-supported surrounding wording and prohibit
+filler. Other stems clarify source inclusion, record association, complete lists,
+and counts of records rather than mentions. Existing masks and schema constraints
+remain mandatory. T09 scalar-record construction is a separate runtime change.
+Validate CPU mapping/masks and frozen rendering before an ours-only Qwen3-8B
+60-task run, reasoning off and greedy, no retries, with 12 diagnostic tasks first.
+Preserve each result; continue the remaining48 only if pilot completions remain
+schema-valid and the allocation has time. Sync raw artifacts to Mac before scoring.

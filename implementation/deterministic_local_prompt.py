@@ -128,9 +128,10 @@ def render_local_question(packet, *, variant='deterministic-local-v1'):
     from implementation.prompt_template_bundle import LOCAL_RENDERERS
     if variant not in LOCAL_RENDERERS:
         raise ValueError('UNKNOWN_LOCAL_RENDERER')
-    scalar_fix = variant in {'deterministic-local-v2-scalar', 'deterministic-local-v2-combined'}
-    presence_fix = variant in {'deterministic-local-v2-presence', 'deterministic-local-v2-combined'}
-    order_fix = variant in {'deterministic-local-v2-order', 'deterministic-local-v2-combined'}
+    scalar_fix = variant in {'deterministic-local-v2-scalar', 'deterministic-local-v2-combined', 'deterministic-local-v3'}
+    presence_fix = variant in {'deterministic-local-v2-presence', 'deterministic-local-v2-combined', 'deterministic-local-v3'}
+    order_fix = variant in {'deterministic-local-v2-order', 'deterministic-local-v2-combined', 'deterministic-local-v3'}
+    refined = variant == 'deterministic-local-v3'
     path = packet.field.path or '/'
     clauses = _schemas(packet)
     types = {t for c in clauses if isinstance(c, dict) for t in
@@ -195,7 +196,7 @@ def render_local_question(packet, *, variant='deterministic-local-v1'):
             lines.append('Effective answer constraints (schema and execution): ' + constraints)
     for i, option in enumerate(options):
         label = _json(controller[1][i]) if controller else _option_text(option.value)
-        lines.append(f'{option.index}: {label}' + (' — ' + option.description if option.description else ''))
+        lines.append((f'{option.index}: {label}' if packet.choice_encoding == 'index' else label) + (' — ' + option.description if option.description else ''))
     for rule in restrictions.get('domain_restrictions', []):
         if not isinstance(rule, dict):
             continue
@@ -206,6 +207,21 @@ def render_local_question(packet, *, variant='deterministic-local-v1'):
             if rule.get(key):
                 lines.append(label + ': ' + ', '.join(_json(v) for v in rule[key]))
 
+    if refined:
+        if packet.native_kind == 'COUNT':
+            lines.append('Count the requested records, not repeated mentions of the same record. Do not invent records to fill capacity.')
+        elif packet.native_kind == 'PRESENCE':
+            lines.append('Include when the source supplies relevant facts for these fields; schema-optional does not mean ignore supplied facts.')
+        elif packet.kind == Kind.CATEGORY:
+            lines.append('Choose the value supported by the source for this field.')
+        elif types == {'string'}:
+            minimum = max((c.get('minLength', 0) for c in clauses if isinstance(c, dict)), default=0)
+            if minimum:
+                lines.append(f'Use source-supported wording of at least {minimum} characters. If an identifier alone is too short, include surrounding source wording. Do not invent details or add filler; preserve identifiers exactly.')
+        elif types == {'object'} or packet.kind == Kind.SCALAR_MAP:
+            lines.append('Include every requested source-supported field, including optional fields. Keep facts attached to the correct record; do not copy parent metadata into children.')
+        if packet.kind == Kind.OPTIONAL_VALUE:
+            lines.append('Use the missing marker only when the source supplies no value; zero, false, null, and empty values are not missing.')
     if packet.kind == Kind.CATEGORY:
         lines.append('Return one option index as a JSON integer.' if packet.choice_encoding == 'index'
                      else 'Return one option value as its exact JSON literal.')
