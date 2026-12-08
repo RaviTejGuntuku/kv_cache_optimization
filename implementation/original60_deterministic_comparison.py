@@ -9,7 +9,7 @@ from implementation.headroom_replay import write_immutable
 from implementation.run_semantic_tasks import parse_json
 from implementation.targeted_semantic_scoring import score
 
-SYSTEMS = ('ours', 'xgrammar_ordered', 'unconstrained')
+SYSTEMS = ('ours', 'xgrammar_ordered', 'xgrammar_any_order', 'unconstrained')
 
 
 def schedule(tasks, systems=SYSTEMS):
@@ -41,7 +41,7 @@ def run(evaluator, tasks, bundle):
     write_immutable(args.output/'comparison.json', dict(
         systems=systems, tasks=[t['id'] for t in tasks], scheduled=total,
         repetitions=1, reasoning=False, decoding='greedy', strict_determinism=True,
-        xgrammar_any_order=False, xgrammar_jump_forward=True,
+        xgrammar_any_order={s: s == 'xgrammar_any_order' for s in systems if s.startswith('xgrammar_')}, xgrammar_jump_forward=True,
         template_sha256=bundle.sha256, admission='typed-context-certificate-not-established'))
     for index, (task, system) in enumerate(schedule(tasks, systems), 1):
         evaluator.seconds_remaining()
@@ -65,7 +65,7 @@ def run(evaluator, tasks, bundle):
                     model_id=evaluator.model_id, model_revision=evaluator.revision,
                     weight_precision=args.weight_precision,
                     template_bundle=bundle if system == 'ours' else None,
-                    baseline_forced_tokens=system == 'xgrammar_ordered',
+                    baseline_forced_tokens=system in {'xgrammar_ordered', 'xgrammar_any_order'},
                     checkpoint=lambda snap: write_immutable(cell/'checkpoints'/f'{time.time_ns()}.json', snap))
             row['legacy_semantic_score'] = row.pop('semantic_score', None)
             started = time.monotonic()
@@ -82,5 +82,5 @@ def run(evaluator, tasks, bundle):
         finally:
             if system == 'ours' and artifact is not None:
                 artifact.close()
-            if system == 'xgrammar_ordered':
+            if system in {'xgrammar_ordered', 'xgrammar_any_order'}:
                 baselines.compilers[system] = None

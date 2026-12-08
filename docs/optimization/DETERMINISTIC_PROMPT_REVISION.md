@@ -154,3 +154,13 @@ Canonical numeric/string spellings and key order remain internal; arbitrary
 object output order is no longer requested from the model. Existing artifacts
 without record metadata require recompilation; they must not silently revert to
 whole-record holes. This change is separate from the running v3 prompt-only study.
+
+## Baseline ordering comparison
+
+Future matched comparisons include XGrammar any_order=False and True as separate
+systems, both with jump-forward enabled and one compiler thread. Preserve both
+outputs and timings. A per-task best-of-two validity result is an explicitly
+labeled oracle upper bound; it is not a single deployed configuration. For latency,
+report each configuration and optionally the minimum among successful runs,
+retaining the selection rule and additional cost of running both. Do not combine
+one configuration's semantic outcome with another configuration's timing.

@@ -13,9 +13,9 @@ class ComparisonTests(unittest.TestCase):
     def test_schedule_exact_cells(self):
         tasks = [{'id': str(i)} for i in range(60)]
         cells = [(t['id'], s) for t, s in study.schedule(tasks)]
-        self.assertEqual(len(cells), 180)
-        self.assertEqual(len(set(cells)), 180)
-        self.assertEqual([s for _, s in cells[:3]], list(study.SYSTEMS))
+        self.assertEqual(len(cells), 240)
+        self.assertEqual(len(set(cells)), 240)
+        self.assertEqual([s for _, s in cells[:4]], list(study.SYSTEMS))
         ours = list(study.schedule(tasks, ('ours',)))
         self.assertEqual(len(ours), 60)
         self.assertEqual({system for _, system in ours}, {'ours'})
@@ -49,14 +49,14 @@ class ComparisonTests(unittest.TestCase):
                  patch.object(study.resident, 'evaluate', side_effect=evaluate), \
                  patch.object(study, 'score', return_value={'passed':True}):
                 study.run(ev, [{'id':'test','schema':{}}], default_template_bundle())
-            self.assertEqual(ev.counter, 3)
-            self.assertEqual(len(calls), 3)
+            self.assertEqual(ev.counter, 4)
+            self.assertEqual(len(calls), 4)
             for system, options in calls:
                 self.assertEqual(options['decoding'], 'greedy')
-                self.assertEqual(options['baseline_forced_tokens'], system == 'xgrammar_ordered')
+                self.assertEqual(options['baseline_forced_tokens'], system in {'xgrammar_ordered','xgrammar_any_order'})
                 self.assertEqual(options['template_bundle'] is not None, system == 'ours')
             rows = list(Path(tmp).glob('evaluations/*/result.json'))
-            self.assertEqual(len(rows), 3)
+            self.assertEqual(len(rows), 4)
             self.assertTrue(all(json.loads(p.read_text())['joint_valid'] for p in rows))
 
 

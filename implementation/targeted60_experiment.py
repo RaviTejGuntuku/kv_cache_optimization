@@ -103,7 +103,7 @@ def prepare(task, system, baselines, vocabulary, tokenizer, vocab_size, completi
         if system == 'ours':
             artifact = resident.PreparedSchema.prepare(task['schema'], vocabulary, tokenizer,
                 vocab_size, mask_mode=2, measure_mass=True, completion_policy=completion_policy)
-        elif system == 'xgrammar_ordered':
+        elif system in {'xgrammar_ordered', 'xgrammar_any_order'}:
             baselines.compilers[system] = xgr.GrammarCompiler(baselines.info, max_threads=1, cache_enabled=True)
             artifact = baselines.prepare(system, task['schema'])
         elif system == 'llguidance':artifact = baselines.prepare(system, task['schema'])

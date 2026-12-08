@@ -201,8 +201,8 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
              checkpoint=None, interface="questions", prompt_style="upstream", decoding="sampled", schema_context="include", model_id=MODEL, model_revision=REVISION, weight_precision="bf16", template_bundle=None, baseline_forced_tokens=False, context_mode=None):
     if type(baseline_forced_tokens) is not bool:
         raise ValueError('baseline_forced_tokens must be a boolean')
-    if baseline_forced_tokens and system not in {'xgrammar_ordered', 'llguidance'}:
-        raise ValueError('FORCED_BASELINE_REQUIRES_ORDERED_XGRAMMAR_OR_LLGUIDANCE')
+    if baseline_forced_tokens and system not in {'xgrammar_ordered', 'xgrammar_any_order', 'llguidance'}:
+        raise ValueError('FORCED_BASELINE_REQUIRES_XGRAMMAR_OR_LLGUIDANCE')
     from implementation.json_stream import validate_prompt_style
     validate_prompt_style(prompt_style, interface)
     if interface not in {"questions", "json_stream", "semantic_questions"}:

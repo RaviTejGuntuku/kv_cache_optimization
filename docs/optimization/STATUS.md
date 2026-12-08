@@ -946,3 +946,8 @@ OCaml runtest passed. Additional small-domain test confirms same IDs can coexist
 when another field differs. Actual T09 completes schema-valid under the local
 completion-resistant selector. GPU semantics/performance not measured for this
 revision; do not mix with frozen job1203529.
+
+Comparison runner now accepts both XGrammar ordering settings, with forced-token
+execution enabled for either. Added any-order routing to preparation and CLI;
+prior frozen GPU runs are unchanged. Runner tests cover four distinct systems and
+no retries. No new baseline GPU run was launched in this revision.
