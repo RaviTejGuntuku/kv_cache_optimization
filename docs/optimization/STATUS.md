@@ -951,3 +951,27 @@ Comparison runner now accepts both XGrammar ordering settings, with forced-token
 execution enabled for either. Added any-order routing to preparation and CLI;
 prior frozen GPU runs are unchanged. Runner tests cover four distinct systems and
 no retries. No new baseline GPU run was launched in this revision.
+
+## Job1203529 completed: full60 results verified — December 8
+
+The monitor observed COMPLETED and synced all60 rows, but final verification failed
+because it copied a zero-byte `.pending-0daf1hgp` temporary file mid-write. The
+extra file was absent from the GPU inventory. Moved only that stale empty file to
+/tmp; all196 inventoried files now verify against the GPU-generated hashes. No raw
+result was edited. The reporting/verification issue was not surfaced promptly;
+submission alone is not completion of experiment follow-through.
+
+V3 prompt-only outcome:58 schema-valid completions,2 compiler rejections (T20,
+M287),0 invalid/incomplete outputs. Automatic semantic34pass/15fail/9review plus
+2no-document. Previous localv1:30/23/5 plus2reject; all30 automatic passes retained.
+New automatic passes:calendar,M267,M296,T03. M219 no longer emits repeated think
+markers, but adds surrounding sediment facts to notes_ref: retain source review.
+T09 still fails (this run predates fieldwise-record runtime c790c12eb).
+Compared saved Qwen8 controls:orderedXG25 automatic semantic passes, plain39;
+remaining baseline reviews unresolved. Request seconds851.48 excluding preparation
+and validation; generatedtokens6089. Summary saved under the run's analysis/.
+
+Follow-through requirement: monitor through terminal status, exclude `.pending-*`
+from incremental sync, verify final inventory, and report completion or verification
+failure immediately while working. Do not treat a running monitor as a delivered
+result. No current GPU experiment remains running under this job.
