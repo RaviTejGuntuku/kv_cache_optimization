@@ -55,3 +55,21 @@ def literal_question(lowered, inventory):
     options = tuple(Option(o.id, o.index, label, o.description) for o,label in zip(q.options,labels))
     return replace(lowered, question=replace(q, field=field, options=options, choice_encoding='literal'),
                    metadata={**lowered.metadata, 'choice_encoding':'literal'})
+
+
+def literal_spec(wires):
+    """Byte trie with precomputed token transitions and runtime word exclusions."""
+    transitions, accepting = [[-1]*256], [False]
+    for wire in wires:
+        state = 0
+        for byte in wire.encode('utf-8'):
+            target = transitions[state][byte]
+            if target < 0:
+                target = len(transitions)
+                transitions[state][byte] = target
+                transitions.append([-1]*256)
+                accepting.append(False)
+            state = target
+        accepting[state] = True
+    return dict(kind='dfa', byte_dfa=dict(transitions=transitions,accepting=accepting),
+                max_value_bytes=max(len(w.encode('utf-8')) for w in wires),prepare_exclusions=True)

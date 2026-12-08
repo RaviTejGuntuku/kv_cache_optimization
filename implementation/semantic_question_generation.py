@@ -138,7 +138,7 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
             lowered = lower_decision(case, decision, registry)
             literal_wires = linked.manifest.get('semantic_literal_wires', [])
             if template_bundle is not None and template_bundle.renderer == 'deterministic-local-v3':
-                from implementation.literal_choice_prompt import literal_question
+                from implementation.literal_choice_prompt import literal_question, literal_spec
                 lowered = literal_question(lowered, literal_wires)
             literal = lowered.question.choice_encoding == 'literal'
 
@@ -184,8 +184,8 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
             elif literal:
                 values = [exact_json(o.value) for o in lowered.question.options]
                 budget = max(len(v.encode('utf-8')) for v in values) + 1
-                active = linked.make_native(dict(kind='finite', values=literal_wires), budget,
-                    dict(excluded_wires=[v for v in literal_wires if v not in values]))
+                active = linked.make_native(literal_spec(literal_wires), budget,
+                    dict(max_value_bytes=budget-1, excluded_wires=[v for v in literal_wires if v not in values]))
                 engine = MaskEngine(active, 'semantic_literal_choices', mode=2,
                                     temperature=temperature, measure=measure_mass)
             elif lowered.stable_to_runtime:

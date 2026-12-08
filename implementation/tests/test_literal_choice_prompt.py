@@ -38,10 +38,10 @@ class LiteralChoiceTests(unittest.TestCase):
         self.assertIn('semantic_literal_choices',[t['mask_metrics']['mask_kind'] for t in r['trace']])
 
     def test_global_inventory_does_not_allow_other_fields_values(self):
-        schema={'type':'object','additionalProperties':False,'properties':{'a':{'enum':['x','y']},'b':{'enum':['red','blue']}},'required':['a','b']}
-        self.generate(schema,['"x"','"red"'],{'a':'x','b':'red'})
+        schema={'type':'object','additionalProperties':False,'properties':{'a':{'enum':['x','y']},'b':{'enum':['r','b']}},'required':['a','b']}
+        self.generate(schema,['"x"','"r"'],{'a':'x','b':'r'})
         with self.assertRaisesRegex(AssertionError,'blocked'):
-            self.generate(schema,['"red"'],{})
+            self.generate(schema,['"r"'],{})
 
     def test_minimum_length_rule_is_schema_derived(self):
         q=Question(Kind.VALUE,Field('/arbitrary',restrictions={'schema':{'type':'string','minLength':17}}))
