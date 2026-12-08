@@ -927,3 +927,8 @@ Local monitor started in exec session72867 via /tmp/watch_prompt_v3_1203529.py:
 checks job and syncs available raw results every60s, verifies final inventory, and
 stops after terminal job status or four hours. It does not submit/retry GPU jobs.
 Initial scheduler estimate10:57:51 Central December8 is provisional; job pending.
+
+Mask changes and outstanding restrictions are recorded in MASK_FIX_LOG.md.
+The new literal-menu exclusion and byte-bound errors were caught during local
+development; they are not asserted to explain old semantic failures. T09 ordering
+and M219 string repetition remain unresolved by mask changes in v3.
