@@ -278,7 +278,17 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
     serialization_seconds = time.monotonic() - serialization_started
     observe('generation_done')
     observe('validation_start')
-    valid = validator_for(case['schema']).is_valid(result['value']) if result['status'] == 'success' else None
+    # The public postcondition concerns the serialized document, not just the
+    # runtime's separately reported value. Parse strictly (including duplicate
+    # keys) and validate the actual bytes returned to the caller.
+    valid = None
+    if result['status'] == 'success':
+        try:
+            document = parse_json(output)
+        except (ValueError, TypeError) as error:
+            raise AssertionError('INVALID_SERIALIZED_SEMANTIC_SUCCESS') from error
+        validator = validator_for(case['schema'])
+        valid = validator.is_valid(document) and validator.is_valid(result['value'])
     if valid is False:
         raise AssertionError('SCHEMA_VIOLATING_SEMANTIC_SUCCESS')
     observe('validation_done')
