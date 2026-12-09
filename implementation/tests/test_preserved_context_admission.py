@@ -123,6 +123,47 @@ class PreservedAdmissionTests(unittest.TestCase):
                 self.assertLessEqual(len(row['question'].encode()),max(r['question_max_bytes']+r['acknowledgment_max_bytes'] for r in bounds))
                 self.assertTrue(row['context_budget']['full_hole_reservation'])
 
+    def test_static_scalar_record_is_not_charged_for_every_renderer_branch(self):
+        schema=dict(type='object',properties={f'value{i}':dict(type='string',maxLength=4)
+                    for i in range(12)},required=[f'value{i}' for i in range(12)],additionalProperties=False)
+        handle=self.prepare(schema)
+        certificate=self.certificate(handle,limit=10000)
+        self.assertEqual(certificate['maximum_holes'],12)
+        self.assertTrue(all(r['question_bound_kind']=='rendered-static' for r in certificate['per_hole_bounds']))
+        self.assertLess(max(r['question_max_bytes'] for r in certificate['per_hole_bounds']),500)
+        session=ResistantAnswers(self.tokenizer);session.context=10000
+        self.assertTrue(self.generate(handle,session,'preserve')['schema_valid'])
+
+    def test_static_questions_cover_actual_native_metadata_and_choice_encodings(self):
+        cases=[
+            (dict(type='number',minimum=-2,maximum=2,multipleOf=0.25),['1.25']),
+            (dict(type='object',properties={'n':dict(type='number',minimum=0,maximum=2)},additionalProperties=False),['1']),
+            (dict(enum=['finish object','add field','other']),['"other"']),
+            (dict(enum=[False,None,'yes']),['0']),
+            (dict(type='array',items=dict(type='number',minimum=0,maximum=2),maxItems=3),['[1,2]']),
+            (dict(type='object',properties={'雪/~':dict(type='string',maxLength=3,description='Quoted “text”. '+('x'*500))},required=['雪/~'],additionalProperties=False),['"雪"']),
+            (dict(type='object',properties={'record':dict(type='object',properties={'v':dict(type='string',maxLength=3)},required=['v'],additionalProperties=False)},additionalProperties=False),['1','"x"']),
+        ]
+        for schema,answers in cases:
+            with self.subTest(schema=schema):
+                h=self.prepare(schema);cert=self.certificate(h)
+                session=ScriptedAnswers(self.tokenizer,answers);session.context=cert['required_context_tokens']+1
+                result=self.generate(h,session,'preserve')
+                self.assertTrue(result['schema_valid'])
+                previous_ack=0
+                for row in result['trace']:
+                    candidates=[r for r in cert['per_hole_bounds'] if r['kind']==row['decision']['kind'] and r['path']==row['decision']['path']]
+                    self.assertTrue(candidates)
+                    self.assertTrue(all(r['question_bound_kind']=='rendered-static' for r in candidates))
+                    self.assertLessEqual(len(row['question'].encode()),max(r['question_max_bytes'] for r in candidates)+previous_ack)
+                    previous_ack=max(r['acknowledgment_max_bytes'] for r in candidates)
+
+    def test_dynamic_and_branch_metadata_keep_generic_fallback(self):
+        for schema in [dict(type='object',additionalProperties=dict(type='string')),
+                       dict(anyOf=[dict(type='string'),dict(type='integer')])]:
+            h=self.prepare(schema);cert=self.certificate(h)
+            self.assertTrue(all(r['question_bound_kind']=='generic' for r in cert['per_hole_bounds']))
+
     def test_eos_resistant_answers_fit_admitted_context(self):
         h=self.prepare({'type':'string'});cert=self.certificate(h)
         session=ResistantAnswers(self.tokenizer);session.context=cert['required_context_tokens']+1

@@ -20,7 +20,7 @@ from implementation.semantic_question_prompt import (build_context, _annotation_
 from implementation.prompt_model_catalog import adapt_context
 from implementation.sequential_holes import CHAT_TEMPLATE_OPTIONS
 
-VERSION = 'preserved-local-context-v4'
+VERSION = 'preserved-local-context-v5'
 
 
 def size(text):
@@ -68,6 +68,75 @@ def native_constraints(node, procedures):
         if op in {'unique_array','distinct_array','distinct_matching_array'}:value['uniqueItems']=True
         return value
     return {}
+
+
+def static_question_bounds(artifact, plan, schema, capacity):
+    """Render bounded questions for closed scalar/object trees at preparation.
+
+    These plans cannot commit branch schemas, dynamic keys, exclusions or repeated
+    paths. Keep the generic all-path envelope for every other operator. A finite
+    menu can shrink with remaining byte capacity, so charge its full menu under
+    both answer encodings and the largest possible index width.
+    """
+    def scalar(node):
+        return node.get('op') in {'string','string_dfa','number','number_dfa'} or (
+            node.get('op')=='finite' and all(not isinstance(v,(dict,list)) for v in node['values'])) or (
+            node.get('op')=='literal_choices' and all(not isinstance(parse_json(v),(dict,list)) for v in node['wires']))
+    def closed(node):
+        op=node.get('op')
+        if op in {'string','string_dfa','number','number_dfa'}:return True
+        if op=='finite':return all(not isinstance(v,(dict,list)) for v in node['values'])
+        if op=='literal_choices':return all(not isinstance(parse_json(v),(dict,list)) for v in node['wires'])
+        if op=='array':return node['item'] is None or scalar(node['item'])
+        if op=='tuple':return all(scalar(c) for c in node['prefix']) and (node['tail'] is None or scalar(node['tail']))
+        if op in {'unique_array','matching_array'}:return all(not isinstance(v,(dict,list)) for v in node['values'])
+        if op=='distinct_array':return scalar(node['item'])
+        if op=='partitioned_array':return all(node[k] is None or scalar(node[k]) for k in ('matching_item','other_item'))
+        if op=='distinct_matching_array':return all(node[k] is None or scalar(node[k]['item']) for k in ('matching_domain','other_domain'))
+        if op in {'object','counted_object'}:
+            return not node.get('open') and all(closed(s['plan']) for s in node['slots'])
+        return False
+    if not closed(artifact['plan']):return {}
+    from dataclasses import replace
+    from implementation.semantic_question_lowering import OptionRegistry
+    case=dict(id='static-envelope',schema=schema,task='',source='',
+              max_output_bytes=artifact['max_output_bytes'])
+    def local_constraints(node):
+        result=native_constraints(node,[])
+        if node['op'] in {'number','number_dfa'}:
+            result={'type':'integer' if node.get('integer') else 'number'}
+        if node.get('item') is not None:
+            result['items']=local_constraints(node['item'])
+        return result
+    bounds={}
+    def visit(hole):
+        node=hole.node
+        decision=dict(path=hole.path,kind=hole.kind,committed={})
+        if hole.options:
+            decision['options']=list(hole.options)
+        else:
+            constraints=local_constraints(node)
+            if node['op'] in {'number','number_dfa'}:
+                constraints={'type':'integer' if node.get('integer') else 'number'}
+                if node['op']=='number_dfa' and hole.kind=='VALUE':
+                    constraints['description']='Numeric constraints: '+node['constraints_json']
+            decision['schema_constraints']=constraints
+        lowered=lower_decision(case,decision,OptionRegistry())
+        question=lowered.question
+        variants=[question]
+        if hole.options:variants.append(replace(question,choice_encoding='literal'))
+        # Both supported renderer variants are covered; neither actual renderer
+        # nor its input packet is changed by constructing this certificate.
+        maximum=max(size(render_local_question(q,variant=v)) for q in variants
+                    for v in ('deterministic-local-v3','deterministic-local-v4'))
+        if hole.options:
+            maximum+=len(hole.options)*len(str(max(0,capacity-1)))
+            # A remaining subset can be exactly the object-navigation labels.
+            maximum+=size('Are there additional requested fields for ?')
+        bounds[id(hole)]=maximum
+        return 0
+    fold_cost(plan,visit)
+    return bounds
 
 
 class PreparedPromptEnvelope:
@@ -120,6 +189,7 @@ class PreparedPromptEnvelope:
         self.index_bytes=len(str(max(0,capacity-1)))
         from implementation.literal_choice_prompt import literal_inventory
         self.literal_bytes=max((size(w) for w in literal_inventory(artifact)),default=0)
+        self.static_questions=static_question_bounds(artifact,self.plan,schema,capacity)
 
 
 class PreservedPromptAdmission:
@@ -183,11 +253,13 @@ class PreservedPromptAdmission:
             exclusions=30*self.document_bytes+6*self.field_names
         constraints=0 if hole.kind in {'CHOICE','PRESENCE'} else 2*self.constraints
         question=self.fixed+path+constraints+self.description+2*self.field_names+menu+exclusions
+        if id(hole) in self.static_questions:
+            question=min(question,self.static_questions[id(hole)])
         ack=size('Previous accepted choice:\nField : accepted option  — \n\n')+path+self.index_bytes+max(option_sizes,default=0) if hole.option_count else 0
         answer=max(hole.answer_tokens,self.literal_bytes+1) if hole.option_count else hole.answer_tokens
         tokens=self.profile.bound(question+ack+self.framing)+answer
         self.rows.append(dict(path=hole.path,kind=hole.kind,role=hole.role,path_max_bytes=path,
-            question_max_bytes=question,acknowledgment_max_bytes=ack,answer_tokens=answer,total_tokens=tokens))
+            question_max_bytes=question,question_bound_kind='rendered-static' if id(hole) in self.static_questions else 'generic',acknowledgment_max_bytes=ack,answer_tokens=answer,total_tokens=tokens))
         return tokens
 
     def check_call(self,ids,allowance):
