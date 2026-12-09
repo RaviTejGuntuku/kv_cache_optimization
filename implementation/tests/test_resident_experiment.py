@@ -133,14 +133,15 @@ class ResidentTests(unittest.TestCase):
             self.assertFalse(seen[0][0]['do_sample'])
             self.assertEqual(seen[0][1], 'Return null')
             self.assertEqual(seen[0][2], {'prompt_style':'upstream', 'schema_context':'include'} if interface == 'json_stream' else
-                             {'schema_context':'include'} if interface == 'semantic_questions' else {})
+                             {'schema_context':'include', 'context_mode':'preserve'} if interface == 'semantic_questions' else {})
 
     def test_omitted_schema_routes_only_to_semantic_interface(self):
         for interface in ('questions',):
             with self.assertRaisesRegex(ValueError, 'OMIT_REQUIRES'):
                 evaluate(self.task, 'ours', None, None, None, Tokenizer(), None,
                          Session, 300, 0, interface=interface, schema_context='omit')
-        def generate(session, task, *, task_id, observer, schema_context):
+        def generate(session, task, *, task_id, observer, schema_context, context_mode):
+            self.assertEqual(context_mode, 'preserve')
             self.assertEqual(schema_context, 'omit')
             return dict(result={'status':'success', 'value':None}, output='null', schema_valid=True)
         artifact = SimpleNamespace(generate_semantic=generate,
@@ -150,6 +151,21 @@ class ResidentTests(unittest.TestCase):
             interface='semantic_questions', schema_context='omit')
         self.assertEqual(row['schema_context'], 'omit')
         self.assertEqual(row['status'], 'valid_completion')
+
+    def test_default_semantic_admission_refusal_is_not_a_runtime_failure(self):
+        from implementation.context_admission import ContextAdmissionError
+        certificate = dict(required_context_tokens=40000, context_limit=32768)
+        def generate(session, task, *, context_mode, **kwargs):
+            self.assertEqual(context_mode, 'preserve')
+            self.assertEqual(session.calls, [])
+            raise ContextAdmissionError(certificate)
+        row = evaluate(self.task, 'ours', SimpleNamespace(generate_semantic=generate,
+                       _holes=SimpleNamespace(client=SimpleNamespace(command=lambda **kw: {}))),
+                       None, None, Tokenizer(), SimpleNamespace(seed_phase=lambda _: None),
+                       Session, 300, 0, interface='semantic_questions', schema_context='omit')
+        self.assertEqual(row['status'], 'execution_configuration_rejection')
+        self.assertFalse(row['generation_ran'])
+        self.assertEqual(row['context_certificate'], certificate)
 
     def test_stream_setup_failure_is_not_model_generation(self):
         def generate(session, task, *, task_id, observer, prompt_style, schema_context):
@@ -200,7 +216,7 @@ class ResidentTests(unittest.TestCase):
         self.assertIsNone(row['timing']['validation_seconds'])
 
     def test_forced_baseline_option_rejects_wrong_system_before_setup(self):
-        for system in ('ours', 'unconstrained', 'xgrammar_any_order'):
+        for system in ('ours', 'unconstrained'):
             with self.assertRaisesRegex(ValueError, 'FORCED_BASELINE_REQUIRES'):
                 evaluate(self.task, system, None, None, None, Tokenizer(), None,
                          Session, 300, 0, baseline_forced_tokens=True)

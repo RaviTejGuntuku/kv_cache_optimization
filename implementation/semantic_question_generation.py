@@ -113,7 +113,17 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
     context_metadata['local_constraint_rendering'] = 'english' if schema_context == 'omit' else 'schema_json'
     observe = observer or (lambda _: None)
     admission = None
-    if context_mode is not None:
+    if context_mode == 'preserve':
+        from implementation.preserved_context_admission import PreservedPromptAdmission
+        observe('context_admission_start')
+        admission = PreservedPromptAdmission(linked.artifact, linked.manifest['semantic_index_capacity'],
+            case, session.tokenizer, session.context, model_id=model_id,
+            schema_context=schema_context, template_bundle=template_bundle)
+        observe('context_admission_done')
+        context_metadata.update(context_mode=context_mode, prompt_backend=template_bundle.renderer,
+            context_admission={key:admission.certificate[key] for key in
+                ('identity','status','required_context_tokens','context_limit')})
+    elif context_mode is not None:
         if template_bundle is not None:
             raise ValueError('STATIC_CONTEXT_TEMPLATE_BUNDLE_UNSUPPORTED')
         from implementation.context_admission import ContextAdmission, short_question, short_ack
@@ -125,6 +135,7 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
         context_metadata.update(context_mode=context_mode, prompt_backend=admission.certificate['version'],
             local_constraint_rendering='shallow_json', context_admission={key:admission.certificate[key] for key in
                 ('identity', 'status', 'required_context_tokens', 'context_limit')})
+    short_backend = admission is not None and context_mode != 'preserve'
     trace, registry = [], OptionRegistry()
     previous_ids = None
     acknowledgement = None
@@ -156,19 +167,19 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
                 lowered = literal_question(lowered, linked.semantic_literal_inventory)
             literal = lowered.question.choice_encoding == 'literal'
 
-            question = (short_question(case, decision, lowered) if admission else
+            question = (short_question(case, decision, lowered) if short_backend else
                         render_question(lowered.question, schema_context=schema_context, template_bundle=template_bundle)['content'])
             if acknowledgement is not None:
-                question = (acknowledgement + question if admission else
+                question = (acknowledgement + question if short_backend else
                             'Previous accepted choice:\n' + acknowledgement + '\n\n' + question)
-            if admission and context_mode == 'independent':
+            if short_backend and context_mode == 'independent':
                 messages = deepcopy(admission.messages)
                 messages[-1]['content'] += '\n\n' + question
             elif previous_ids is None:
                 messages[-1]['content'] += '\n\n' + question
             else:
                 messages.append(dict(role='user', content=question))
-            ids = (admission.prompt_ids(question, previous_ids) if admission else
+            ids = (admission.prompt_ids(question, previous_ids) if short_backend else
                    append_prompt_ids(session.tokenizer, messages, previous_ids, reasoning=False))
             entry = dict(protocol=PROTOCOL, schema_context=schema_context, context_metadata=deepcopy(context_metadata), decision=deepcopy(decision), question=question,
                          lowering=lowered.metadata, model_call_started=False,
@@ -280,8 +291,8 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
                     if stable not in lowered.stable_to_runtime:
                         result = dict(status='error', code='MODEL_OUTPUT_INVALID', message='Not a supplied option index')
                         break
-                    acknowledgement = (short_ack(decision, lowered, answer) if admission and context_mode == 'sequential'
-                        else None if admission else acknowledge_choice(lowered.question, answer, schema_context=schema_context)['content'])
+                    acknowledgement = (short_ack(decision, lowered, answer) if short_backend and context_mode == 'sequential'
+                        else None if short_backend else acknowledge_choice(lowered.question, answer, schema_context=schema_context)['content'])
                     answer = lowered.stable_to_runtime[stable]
                 elif decision.get('response_codec') in ('json_number_text', 'json_object_text', 'json_value_text'):
                     answer = wire

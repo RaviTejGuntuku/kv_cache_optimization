@@ -208,7 +208,9 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
     if interface not in {"questions", "json_stream", "semantic_questions"}:
         raise ValueError("UNKNOWN_GENERATION_INTERFACE: "+interface)
     validate_schema_context(schema_context, interface)
-    if context_mode is not None and (system != 'ours' or interface != 'semantic_questions' or context_mode not in {'sequential','independent'}):
+    if system == 'ours' and interface == 'semantic_questions' and context_mode is None:
+        context_mode = 'preserve'
+    if context_mode is not None and (system != 'ours' or interface != 'semantic_questions' or context_mode not in {'sequential','independent','preserve'}):
         raise ValueError('STATIC_CONTEXT_REQUIRES_OURS_SEMANTIC_QUESTIONS')
     from implementation.prompt_model_catalog import precision_settings
     precision = precision_settings(weight_precision)

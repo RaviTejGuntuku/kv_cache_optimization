@@ -1,0 +1,75 @@
+"""Admission must precede generation and preserve the original v3 token sequence."""
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from implementation.context_admission import ByteChatTokenizer, ContextAdmissionError
+from implementation.prepared_schema import PreparedSchema
+from implementation.tests.test_literal_choice_prompt import BUNDLE
+from implementation.tests.test_semantic_question_generation import ScriptedAnswers
+from implementation.tests.test_context_admission import ResistantAnswers
+
+
+class PreservedAdmissionTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
+        self.vocab=Path(self.tmp.name)/'vocab.json'
+        self.vocab.write_text(json.dumps(dict(vocabulary=[[i] for i in range(256)]+[[]],eos_id=256)))
+        self.tokenizer=ByteChatTokenizer()
+
+    def prepare(self,schema):
+        handle=PreparedSchema.prepare(schema,self.vocab,self.tokenizer,257,measure_mass=False,
+            completion_policy=dict(max_value_bytes=16,max_items=3,max_properties=3,max_key_bytes=8))
+        self.addCleanup(handle.close);return handle
+
+    def certificate(self,handle,limit=10**15):
+        return handle.preflight_context('Extract the supplied values.',context_limit=limit,
+            mode='preserve',template_bundle=BUNDLE)
+
+    def generate(self,handle,session,mode):
+        return handle.generate_semantic(session,'Extract the supplied values.',schema_context='omit',
+            template_bundle=BUNDLE,context_mode=mode)
+
+    def test_exact_boundary_rejects_before_native_or_model(self):
+        h=self.prepare(dict(type='array',items=dict(type='string'),minItems=2,maxItems=2))
+        cert=self.certificate(h);needed=cert['required_context_tokens']
+        for limit in (1,needed-1,needed):
+            session=ScriptedAnswers(self.tokenizer,[]);session.context=limit
+            with patch('implementation.semantic_question_generation.RuntimeSession') as native:
+                with self.assertRaises(ContextAdmissionError) as raised:self.generate(h,session,'preserve')
+                native.assert_not_called()
+            self.assertEqual(session.calls,[])
+            self.assertEqual(raised.exception.certificate['required_context_tokens'],needed)
+
+    def test_prompt_tokens_masks_answers_and_acknowledgments_are_unchanged(self):
+        schemas_answers=[
+            ({'type':'number','minimum':0,'maximum':10},['2']),
+            ({'type':'object','properties':{'é/☃':{'type':'string','minLength':3,'maxLength':8}},'required':['é/☃'],'additionalProperties':False},['"雪abc"']),
+            ({'type':'object','additionalProperties':False,'properties':{'a':{'enum':['x','y']},'b':{'enum':['r','s']}},'required':['a','b']},['"x"','"r"']),
+            ({'type':'array','items':{'type':'object','properties':{'x':{'type':'string','maxLength':3}},'required':['x'],'additionalProperties':False},'minItems':2,'maxItems':2,'uniqueItems':True},['"a"','"b"']),
+            ({'type':'object','additionalProperties':{'type':'string'}},['1','"key"','"v"','0']),
+        ]
+        for schema,answers in schemas_answers:
+            h=self.prepare(schema);cert=self.certificate(h);results=[];calls=[]
+            for mode in (None,'preserve'):
+                session=ScriptedAnswers(self.tokenizer,answers);session.context=cert['required_context_tokens']+1
+                result=self.generate(h,session,mode);results.append(result)
+                calls.append([(c['input_ids'],c['output_ids'],c['mask_metrics']) for c in session.calls])
+            self.assertEqual(calls[0],calls[1]);self.assertEqual(results[0]['output'],results[1]['output'])
+            self.assertTrue(results[1]['schema_valid'])
+            for row in results[1]['trace']:
+                bounds=[r for r in cert['per_hole_bounds'] if r['kind']==row['decision']['kind']]
+                self.assertLessEqual(len(row['question'].encode()),max(r['question_max_bytes']+r['acknowledgment_max_bytes'] for r in bounds))
+                self.assertTrue(row['context_budget']['full_hole_reservation'])
+
+    def test_eos_resistant_answers_fit_admitted_context(self):
+        h=self.prepare({'type':'string'});cert=self.certificate(h)
+        session=ResistantAnswers(self.tokenizer);session.context=cert['required_context_tokens']+1
+        result=self.generate(h,session,'preserve')
+        self.assertTrue(result['schema_valid'])
+        self.assertLessEqual(len(session.calls),cert['maximum_holes'])
+
+
+if __name__=='__main__':unittest.main()

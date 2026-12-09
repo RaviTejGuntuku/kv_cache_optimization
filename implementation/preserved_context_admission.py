@@ -1,0 +1,163 @@
+"""Conservative all-path admission for unchanged deterministic-local prompts.
+
+The execution plan bounds holes/answers. The renderer envelope accounts for
+static metadata, dynamic paths and exclusions, and the audited chat framing.
+It does not change prompt tokenization or select an easier execution path.
+"""
+import ast
+from copy import deepcopy
+import inspect
+
+from implementation.context_admission import (ContextAdmissionError, EncodingProfile,
+    _metadata_nodes, digest)
+from implementation.context_plan import lower_context_plan, fold_cost
+from implementation.deterministic_local_prompt import (_clauses, _constraints,
+    _record_constraints, render_local_question)
+from implementation.run_semantic_tasks import parse_json, prompt_packet
+from implementation.semantic_question_lowering import lower_decision
+from implementation.semantic_question_prompt import (build_context, _annotation_text, _option_text)
+from implementation.prompt_model_catalog import adapt_context
+from implementation.sequential_holes import CHAT_TEMPLATE_OPTIONS
+
+VERSION = 'preserved-local-context-v1'
+
+
+def size(text):
+    return len(text.encode('utf-8'))
+
+
+def fixed_text(function):
+    # Each fixed instruction is charged, including mutually exclusive branches.
+    # Repeated option/field/exclusion entries are charged separately below.
+    strings = [n.value for n in ast.walk(ast.parse(inspect.getsource(function)))
+               if isinstance(n, ast.Constant) and isinstance(n.value, str)]
+    return sum(size(s)+1 for s in strings)
+
+
+def native_constraints(node, procedures):
+    """Envelope candidates for LocalAnswers::constraints and scalar requests."""
+    op = node.get('op')
+    if op == 'call':return native_constraints(procedures[node['procedure']], procedures)
+    if op == 'finite':return {'enum':node['values']}
+    if op == 'union':return {'anyOf':[native_constraints(b['plan'],procedures) for b in node['branches']]}
+    if op in {'string','string_dfa'}:
+        return dict(type='string', **{target:node[key] for key,target in
+            [('pattern','pattern'),('min_chars','minLength'),('max_chars','maxLength')]
+            if node.get(key) is not None})
+    if op in {'number','number_dfa'}:
+        return {'type':'integer' if node.get('integer') else 'number',
+                    **(parse_json(node['constraints_json']) if 'constraints_json' in node else {})}
+    if op in {'object','dictionary'}:
+        value = dict(type='object',maxProperties=node.get('completion_max_properties',0))
+        if op=='object' and node.get('additional_value') is not None:
+            value['additionalProperties']=native_constraints(node['additional_value'],procedures)
+        return value
+    if op in {'array','tuple','unique_array','matching_array','distinct_array','partitioned_array','distinct_matching_array'}:
+        value = dict(type='array',**{target:node[key] for key,target in
+            [('min_items','minItems'),('max_items','maxItems'),('min_contains','minContains'),('max_contains','maxContains')]
+            if key in node})
+        if node.get('item') is not None:value['items']=native_constraints(node['item'],procedures)
+        if op in {'unique_array','distinct_array','distinct_matching_array'}:value['uniqueItems']=True
+        return value
+    return {}
+
+
+class PreservedPromptAdmission:
+    def __init__(self, artifact, capacity, case, tokenizer, context_limit, *,
+                 model_id='', schema_context='omit', template_bundle=None):
+        if type(context_limit) is not int or context_limit<1:raise ValueError('INVALID_CONTEXT_LIMIT')
+        if template_bundle is None or template_bundle.renderer not in {'deterministic-local-v3','deterministic-local-v4'}:
+            raise ValueError('PRESERVED_CONTEXT_REQUIRES_LOCAL_V3_OR_V4')
+        if schema_context!='omit':raise ValueError('PRESERVED_CONTEXT_REQUIRES_SCHEMA_OMIT')
+        self.limit=context_limit;self.profile=EncodingProfile(tokenizer);self.calls=0
+        plan=lower_context_plan(artifact,capacity)  # Validate bounded/nonrecursive IR first.
+        nodes=list(_metadata_nodes(case['schema']))+list(_metadata_nodes(artifact))
+        def schema_nodes(schema):
+            if not isinstance(schema,dict):return
+            yield schema
+            for key in ('properties','patternProperties','$defs','definitions','dependentSchemas'):
+                for child in schema.get(key,{}).values():yield from schema_nodes(child)
+            for key in ('allOf','anyOf','oneOf','prefixItems'):
+                for child in schema.get(key,[]):yield from schema_nodes(child)
+            for key in ('items','contains','additionalProperties','unevaluatedProperties','propertyNames','if','then','else','not'):
+                yield from schema_nodes(schema.get(key))
+        candidates=list(schema_nodes(case['schema']))
+        for node in nodes:
+            for key,value in node.items():
+                if (key.endswith('schema_json') or key=='constraints_json') and isinstance(value,str):
+                    candidates.extend(schema_nodes(parse_json(value)))
+        candidates += [native_constraints(n,artifact.get('procedures',[])) for n in nodes if 'op' in n]
+        # Local/source constraints are at most two conjunctive views. Summing
+        # their separate renderings overcharges deduplication and merged bounds.
+        self.constraints=max((max(size(_constraints(_clauses(n))),size(_record_constraints(_clauses(n))))
+                              for n in candidates),default=0)
+        descriptions=[n['description'] for n in nodes if isinstance(n.get('description'),str)]
+        self.description=max((size(d)+size(_annotation_text(d)) for d in descriptions),default=0)
+        names=[k for n in candidates if isinstance(n.get('properties'),dict) for k in n['properties']]
+        self.field_names=sum(size(k)+2 for k in names)
+        self.controller_path=max((size(k.replace('~','~0').replace('/','~1')) for k in names),default=0)+1
+        # Numeric bounds also appear outside the constraints paragraph (v3's
+        # minimum-length advice and generated COUNT constraints).
+        numeric_bytes=sum(len(str(v)) for n in nodes for v in n.values()
+                          if isinstance(v,(int,float)) and not isinstance(v,bool))
+        self.fixed=2*fixed_text(render_local_question)+2*fixed_text(prompt_packet)+fixed_text(lower_decision)+4*numeric_bytes
+        self.document_bytes=artifact['plan']['completion_max_bytes']
+        self.index_bytes=len(str(max(0,capacity-1)))
+        from implementation.literal_choice_prompt import literal_inventory
+        self.literal_bytes=max((size(w) for w in literal_inventory(artifact)),default=0)
+        self.rows=[]
+        # Audited templates are text-only and append fixed turn framing. Charge
+        # UTF-8 envelopes, not separately tokenized pieces: generation continues
+        # to use append_prompt_ids exactly as before.
+        messages=adapt_context(build_context(case['task'],case.get('source',''),case['schema'],
+            schema_context=schema_context,template_bundle=template_bundle),model_id)
+        marker='__PRESERVED_CONTEXT_QUESTION__'
+        while any(marker in m['content'] for m in messages):marker+='_'
+        initial=deepcopy(messages);initial[-1]['content']+='\n\n'+marker
+        first=tokenizer.apply_chat_template(initial,tokenize=False,**CHAT_TEMPLATE_OPTIONS)
+        if first.count(marker)!=1:raise ValueError('CONTEXT_CHAT_FRAMING_UNSUPPORTED')
+        before,after=first.split(marker)
+        following=tokenizer.apply_chat_template([dict(role='user',content='context'),
+            dict(role='assistant',content='__LAST_ANSWER__'),dict(role='user',content=marker)],
+            tokenize=False,**CHAT_TEMPLATE_OPTIONS)
+        suffix=following.split('__LAST_ANSWER__',1)[1]
+        if suffix.count(marker)!=1:raise ValueError('CONTEXT_CHAT_FRAMING_UNSUPPORTED')
+        self.framing=max(size(after),size(suffix.replace(marker,'')))
+        prefix=self.profile.bound(size(before))
+        cost=fold_cost(plan,self._cost)
+        needed=prefix+cost.max_tokens if cost.max_holes else 0
+        self.certificate=dict(version=VERSION,status='admitted' if needed<context_limit else 'rejected',
+            rejection_scope='execution_configuration',context_mode='preserve',required_context_tokens=needed,
+            context_limit=context_limit,maximum_holes=cost.max_holes,maximum_path_tokens=cost.max_tokens,
+            initial_prefix_tokens=prefix,per_hole_bounds=self.rows,prompt_backend=template_bundle.renderer,
+            source_truncated=False,prompt_sequence_changed=False,
+            bound_kind='conservative-all-executions-upper-bound',tokenizer_profile=self.profile.identity,
+            identity=digest(dict(artifact=artifact,case=case,template=template_bundle.to_dict(),
+                profile=self.profile.identity,version=VERSION,limit=context_limit)))
+        if needed>=context_limit:raise ContextAdmissionError(self.certificate)
+
+    def _cost(self,hole):
+        path=max(1,hole.path_max_bytes)+(self.controller_path if hole.kind=='CHOICE' else 0)
+        option_sizes=[max(size(_option_text(o)),self.literal_bytes) for o in hole.options]
+        if hole.option_count and not option_sizes:
+            if hole.role!='contains_count':raise ValueError('CONTEXT_MENU_BOUND_UNAVAILABLE: '+hole.role)
+            option_sizes=[size('matching_items: ')+len(str(hole.node['max_items']))]*hole.option_count
+        menu=sum(n+self.index_bytes+size(':  — \n') for n in option_sizes)
+        # Canonical prior wires can expand sixfold when JSON-quoted; each wire
+        # consumes at least one document byte. Three printed exclusion lists,
+        # including separators/quotes, are each bounded by 10 document bytes.
+        exclusions=0
+        if hole.role in {'additional_field_presence','additional_field_key'} or hole.op=='canonical_dfa':
+            exclusions=30*self.document_bytes+6*self.field_names
+        question=self.fixed+path+2*self.constraints+self.description+2*self.field_names+menu+exclusions
+        ack=size('Previous accepted choice:\nField : accepted option  — \n\n')+path+self.index_bytes+max(option_sizes,default=0) if hole.option_count else 0
+        answer=max(hole.answer_tokens,self.literal_bytes+1) if hole.option_count else hole.answer_tokens
+        tokens=self.profile.bound(question+ack+self.framing)+answer
+        self.rows.append(dict(path=hole.path,kind=hole.kind,role=hole.role,path_max_bytes=path,
+            question_max_bytes=question,acknowledgment_max_bytes=ack,answer_tokens=answer,total_tokens=tokens))
+        return tokens
+
+    def check_call(self,ids,allowance):
+        self.calls+=1
+        if self.calls>self.certificate['maximum_holes'] or len(ids)+allowance>=self.limit or len(ids)+allowance>self.certificate['required_context_tokens']:
+            raise RuntimeError('CONTEXT_CERTIFICATE_INVARIANT_VIOLATION')

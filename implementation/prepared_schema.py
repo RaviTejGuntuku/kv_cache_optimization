@@ -176,7 +176,7 @@ class PreparedSchema:
         finally:
             self._lock.release()
 
-    def preflight_context(self, task, source='', *, context_limit, mode='sequential', model_id='', schema_context='omit'):
+    def preflight_context(self, task, source='', *, context_limit, mode='sequential', model_id='', schema_context='omit', template_bundle=None):
         """Certify a concrete task before generation; no model/session is needed."""
         from implementation.context_admission import ContextAdmission
         self._acquire()
@@ -185,6 +185,11 @@ class PreparedSchema:
                 raise ValueError('STATIC_CONTEXT_REQUIRES_COMPLETION_MASK')
             case = deepcopy(self._prepared['case'])
             case.update(task=task, source=source)
+            if mode == 'preserve':
+                from implementation.preserved_context_admission import PreservedPromptAdmission
+                return PreservedPromptAdmission(self._masks.artifact, self._masks.manifest['semantic_index_capacity'],
+                    case, self._holes.tokenizer, context_limit, model_id=model_id,
+                    schema_context=schema_context, template_bundle=template_bundle).certificate
             return ContextAdmission(self._masks.artifact, self._masks.manifest['semantic_index_capacity'],
                 case, self._holes.tokenizer, context_limit, mode=mode, model_id=model_id,
                 schema_context=schema_context).certificate
