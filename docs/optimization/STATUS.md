@@ -1068,3 +1068,7 @@ The eight TOKEN_FIELDWISE_COMPLETION_UNCERTIFIED records (four tasks on each Qwe
 ## Final analysis — December 9, 2026
 
 480/480 cells complete and verified; both experiment pods EXITED. Reproducible local report: experiments/results/schemamason-preparation-fix-20261209/analysis/RESULTS.md; browser dashboard: experiments/results/schemamason-preparation-fix-20261209/analysis/index.html; slide-ready PNG/SVG and all-graphs.pdf; all 480 cell records in experiments/results/schemamason-preparation-fix-20261209/analysis/cells.csv. SchemaMason: 8/60 valid outputs, 7/60 joint schema+semantic passes, 1 unresolved semantic score per model; 45 context refusals and 7 AOT/compiler refusals per model. Matched schema-valid precompiled speedup vs XGrammar: 1.484x (8B), 1.431x (4B), n=8 each; compilation-inclusive 0.792x / 0.771x (slower). One measurement per cell, no stability claim. CPU masking on M-eval-140 is 7.1–7.3s of a 14.7s request. Broader gates remain 3/7.
+
+## Context admission overconservatism audit — 2026-12-09
+
+See CONTEXT_ADMISSION_OVERCONSERVATISM.md. Of 45 refusals/model, 14 have small modeled hole counts but inflated generic prompt envelopes; 31 expand open-object navigation to over 100000 holes. M-eval-277 charges the same named scalar prompt 506 vs 28539 tokens across static/generic branch records. No admission change or new GPU run; preserve certified all-path upper bounds while replacing global envelopes with path-sensitive bounds. Gates remain 3/7.
