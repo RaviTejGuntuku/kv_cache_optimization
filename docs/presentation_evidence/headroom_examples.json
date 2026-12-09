@@ -1,0 +1,2136 @@
+{
+  "scope": "Candidate presentation evidence from the November 12 original 44-schema / four-model / three-decoder run. User confirmation of intended original four studies and target deck is pending. Exact original schemas and prompts, with recorded diagnostics; no generated substitutes.",
+  "source_study": "20261112T203524Z__structured_generation_headroom_full",
+  "examples": [
+    {
+      "interpretation": "Unconstrained: literal dotted property names were replaced by nested objects.",
+      "source_file": "experiments/results/20261112T203524Z__structured_generation_headroom_full/raw/9267d3647a48ef7cecaf9895/final.json",
+      "source_sha256": "e5c9afa918aa8ff0530d390f50c8931c3aa86dbfb4c4f5e31c42177032c4130f",
+      "attempt_id": "9267d3647a48ef7cecaf9895",
+      "task_id": "benchmark-control-15",
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "system": "unconstrained",
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "title": "Parameters for Detection By Tracker Node",
+        "type": "object",
+        "definitions": {
+          "detection_by_tracker": {
+            "type": "object",
+            "properties": {
+              "tracker_ignore_label.UNKNOWN": {
+                "type": "boolean",
+                "default": true,
+                "description": "If true, the node will ignore the tracker if its label is unknown."
+              },
+              "tracker_ignore_label.CAR": {
+                "type": "boolean",
+                "default": false,
+                "description": "If true, the node will ignore the tracker if its label is CAR."
+              },
+              "tracker_ignore_label.PEDESTRIAN": {
+                "type": "boolean",
+                "default": false,
+                "description": "If true, the node will ignore the tracker if its label is pedestrian."
+              },
+              "tracker_ignore_label.BICYCLE": {
+                "type": "boolean",
+                "default": false,
+                "description": "If true, the node will ignore the tracker if its label is bicycle."
+              },
+              "tracker_ignore_label.MOTORCYCLE": {
+                "type": "boolean",
+                "default": false,
+                "description": "If true, the node will ignore the tracker if its label is motorcycle."
+              },
+              "tracker_ignore_label.BUS": {
+                "type": "boolean",
+                "default": false,
+                "description": "If true, the node will ignore the tracker if its label is bus."
+              },
+              "tracker_ignore_label.TRUCK": {
+                "type": "boolean",
+                "default": false,
+                "description": "If true, the node will ignore the tracker if its label is truck."
+              },
+              "tracker_ignore_label.TRAILER": {
+                "type": "boolean",
+                "default": false,
+                "description": "If true, the node will ignore the tracker if its label is TRAILER."
+              }
+            },
+            "required": [
+              "tracker_ignore_label.UNKNOWN",
+              "tracker_ignore_label.CAR",
+              "tracker_ignore_label.PEDESTRIAN",
+              "tracker_ignore_label.BICYCLE",
+              "tracker_ignore_label.MOTORCYCLE",
+              "tracker_ignore_label.BUS",
+              "tracker_ignore_label.TRUCK",
+              "tracker_ignore_label.TRAILER"
+            ]
+          }
+        },
+        "properties": {
+          "/**": {
+            "type": "object",
+            "properties": {
+              "ros__parameters": {
+                "$ref": "#/definitions/detection_by_tracker"
+              }
+            },
+            "required": [
+              "ros__parameters"
+            ]
+          }
+        },
+        "required": [
+          "/**"
+        ]
+      },
+      "prompt": "Produce one JSON instance that validates against the following schema. Any valid instance is acceptable. Reason about its requirements before answering. Return only the JSON instance as your final answer.\nSchema:\n{\"$schema\": \"http://json-schema.org/draft-07/schema#\", \"title\": \"Parameters for Detection By Tracker Node\", \"type\": \"object\", \"definitions\": {\"detection_by_tracker\": {\"type\": \"object\", \"properties\": {\"tracker_ignore_label.UNKNOWN\": {\"type\": \"boolean\", \"default\": true, \"description\": \"If true, the node will ignore the tracker if its label is unknown.\"}, \"tracker_ignore_label.CAR\": {\"type\": \"boolean\", \"default\": false, \"description\": \"If true, the node will ignore the tracker if its label is CAR.\"}, \"tracker_ignore_label.PEDESTRIAN\": {\"type\": \"boolean\", \"default\": false, \"description\": \"If true, the node will ignore the tracker if its label is pedestrian.\"}, \"tracker_ignore_label.BICYCLE\": {\"type\": \"boolean\", \"default\": false, \"description\": \"If true, the node will ignore the tracker if its label is bicycle.\"}, \"tracker_ignore_label.MOTORCYCLE\": {\"type\": \"boolean\", \"default\": false, \"description\": \"If true, the node will ignore the tracker if its label is motorcycle.\"}, \"tracker_ignore_label.BUS\": {\"type\": \"boolean\", \"default\": false, \"description\": \"If true, the node will ignore the tracker if its label is bus.\"}, \"tracker_ignore_label.TRUCK\": {\"type\": \"boolean\", \"default\": false, \"description\": \"If true, the node will ignore the tracker if its label is truck.\"}, \"tracker_ignore_label.TRAILER\": {\"type\": \"boolean\", \"default\": false, \"description\": \"If true, the node will ignore the tracker if its label is TRAILER.\"}}, \"required\": [\"tracker_ignore_label.UNKNOWN\", \"tracker_ignore_label.CAR\", \"tracker_ignore_label.PEDESTRIAN\", \"tracker_ignore_label.BICYCLE\", \"tracker_ignore_label.MOTORCYCLE\", \"tracker_ignore_label.BUS\", \"tracker_ignore_label.TRUCK\", \"tracker_ignore_label.TRAILER\"]}}, \"properties\": {\"/**\": {\"type\": \"object\", \"properties\": {\"ros__parameters\": {\"$ref\": \"#/definitions/detection_by_tracker\"}}, \"required\": [\"ros__parameters\"]}}, \"required\": [\"/**\"]}",
+      "status": "schema_error",
+      "output": "```json\n{\n  \"/**\": {\n    \"ros__parameters\": {\n      \"tracker_ignore_label\": {\n        \"UNKNOWN\": true,\n        \"CAR\": false,\n        \"PEDESTRIAN\": false,\n        \"BICYCLE\": false,\n        \"MOTORCYCLE\": false,\n        \"BUS\": false,\n        \"TRUCK\": false,\n        \"TRAILER\": false\n      }\n    }\n  }\n}\n```",
+      "normalized_output": "{\n  \"/**\": {\n    \"ros__parameters\": {\n      \"tracker_ignore_label\": {\n        \"UNKNOWN\": true,\n        \"CAR\": false,\n        \"PEDESTRIAN\": false,\n        \"BICYCLE\": false,\n        \"MOTORCYCLE\": false,\n        \"BUS\": false,\n        \"TRUCK\": false,\n        \"TRAILER\": false\n      }\n    }\n  }\n}",
+      "errors": [
+        {
+          "validator": "required",
+          "message": "'tracker_ignore_label.UNKNOWN' is a required property",
+          "path": [
+            "/**",
+            "ros__parameters"
+          ],
+          "schema_path": [
+            "properties",
+            "/**",
+            "properties",
+            "ros__parameters",
+            "required"
+          ],
+          "context": []
+        },
+        {
+          "validator": "required",
+          "message": "'tracker_ignore_label.CAR' is a required property",
+          "path": [
+            "/**",
+            "ros__parameters"
+          ],
+          "schema_path": [
+            "properties",
+            "/**",
+            "properties",
+            "ros__parameters",
+            "required"
+          ],
+          "context": []
+        },
+        {
+          "validator": "required",
+          "message": "'tracker_ignore_label.PEDESTRIAN' is a required property",
+          "path": [
+            "/**",
+            "ros__parameters"
+          ],
+          "schema_path": [
+            "properties",
+            "/**",
+            "properties",
+            "ros__parameters",
+            "required"
+          ],
+          "context": []
+        },
+        {
+          "validator": "required",
+          "message": "'tracker_ignore_label.BICYCLE' is a required property",
+          "path": [
+            "/**",
+            "ros__parameters"
+          ],
+          "schema_path": [
+            "properties",
+            "/**",
+            "properties",
+            "ros__parameters",
+            "required"
+          ],
+          "context": []
+        },
+        {
+          "validator": "required",
+          "message": "'tracker_ignore_label.MOTORCYCLE' is a required property",
+          "path": [
+            "/**",
+            "ros__parameters"
+          ],
+          "schema_path": [
+            "properties",
+            "/**",
+            "properties",
+            "ros__parameters",
+            "required"
+          ],
+          "context": []
+        },
+        {
+          "validator": "required",
+          "message": "'tracker_ignore_label.BUS' is a required property",
+          "path": [
+            "/**",
+            "ros__parameters"
+          ],
+          "schema_path": [
+            "properties",
+            "/**",
+            "properties",
+            "ros__parameters",
+            "required"
+          ],
+          "context": []
+        },
+        {
+          "validator": "required",
+          "message": "'tracker_ignore_label.TRUCK' is a required property",
+          "path": [
+            "/**",
+            "ros__parameters"
+          ],
+          "schema_path": [
+            "properties",
+            "/**",
+            "properties",
+            "ros__parameters",
+            "required"
+          ],
+          "context": []
+        },
+        {
+          "validator": "required",
+          "message": "'tracker_ignore_label.TRAILER' is a required property",
+          "path": [
+            "/**",
+            "ros__parameters"
+          ],
+          "schema_path": [
+            "properties",
+            "/**",
+            "properties",
+            "ros__parameters",
+            "required"
+          ],
+          "context": []
+        }
+      ],
+      "compiler_warnings": [],
+      "normalization_edits": [],
+      "stop_reason": null,
+      "generation_calls": [
+        {
+          "phase": "reasoning",
+          "finish_reason": "eos",
+          "output_token_count": 306
+        },
+        {
+          "phase": "final",
+          "finish_reason": "eos",
+          "output_token_count": 115
+        }
+      ],
+      "continuation": null,
+      "continuation_source": null
+    },
+    {
+      "interpretation": "XGrammar: completed JSON omitted required decorations[0].opacity. This demonstrates a pipeline/schema-enforcement failure; it does not isolate the model from the decoder.",
+      "source_file": "experiments/results/20261112T203524Z__structured_generation_headroom_full/raw/3a8e2ad6c3ce09517c0fa5ca/final.json",
+      "source_sha256": "bdb1e7114f021b9630e9b046e3bf8470eda83ebcf5e60d4781f019e60ee13c42",
+      "attempt_id": "3a8e2ad6c3ce09517c0fa5ca",
+      "task_id": "benchmark-stress-44",
+      "model": "mistralai/Mistral-Small-24B-Instruct-2501",
+      "revision": "9527884be6e5616bdd54de542f9ae13384489724",
+      "system": "xgrammar",
+      "schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "areas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "border-color": {
+                  "type": "object",
+                  "properties": {
+                    "red": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "green": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "blue": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    }
+                  },
+                  "required": [
+                    "red",
+                    "green",
+                    "blue"
+                  ]
+                },
+                "border-mode": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "hidden"
+                  ]
+                },
+                "fill-color": {
+                  "type": "object",
+                  "properties": {
+                    "red": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "green": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "blue": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    }
+                  },
+                  "required": [
+                    "red",
+                    "green",
+                    "blue"
+                  ]
+                },
+                "fill-mode": {
+                  "type": "string",
+                  "enum": [
+                    "solid",
+                    "hidden"
+                  ]
+                },
+                "height": {
+                  "type": "number"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "points": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ]
+                  }
+                },
+                "type": {
+                  "type": "string",
+                  "const": "rectangular-area"
+                }
+              },
+              "required": [
+                "border-color",
+                "border-mode",
+                "fill-color",
+                "fill-mode",
+                "height",
+                "id",
+                "name",
+                "points",
+                "type"
+              ]
+            }
+          },
+          "buildings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "bounds": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "object",
+                      "properties": {
+                        "max": {
+                          "type": "number"
+                        },
+                        "min": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "max",
+                        "min"
+                      ]
+                    },
+                    "y": {
+                      "type": "object",
+                      "properties": {
+                        "max": {
+                          "type": "number"
+                        },
+                        "min": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "max",
+                        "min"
+                      ]
+                    },
+                    "z": {
+                      "type": "object",
+                      "properties": {
+                        "max": {
+                          "type": "number"
+                        },
+                        "min": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "max",
+                        "min"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "z"
+                  ]
+                },
+                "color": {
+                  "type": "object",
+                  "properties": {
+                    "red": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "green": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "blue": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    }
+                  },
+                  "required": [
+                    "red",
+                    "green",
+                    "blue"
+                  ]
+                },
+                "floors": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "rooms": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "y": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y"
+                  ]
+                },
+                "type": {
+                  "type": "string",
+                  "const": "building"
+                },
+                "visible": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "bounds",
+                "color",
+                "floors",
+                "id",
+                "rooms",
+                "type",
+                "visible"
+              ]
+            }
+          },
+          "configuration": {
+            "type": "object",
+            "properties": {
+              "max-time-ms": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "time-step": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "module-version": {
+                "type": "object",
+                "properties": {
+                  "major": {
+                    "type": "integer"
+                  },
+                  "minor": {
+                    "type": "integer"
+                  },
+                  "patch": {
+                    "type": "integer"
+                  },
+                  "suffix": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "major",
+                  "minor",
+                  "patch",
+                  "suffix"
+                ]
+              }
+            },
+            "required": [
+              "module-version"
+            ]
+          },
+          "decorations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "target-scale": {
+                  "type": "object",
+                  "properties": {
+                    "keep-ratio": {
+                      "type": "boolean"
+                    },
+                    "height": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "width": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "depth": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "keep-ratio"
+                  ]
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "model": {
+                  "type": "string"
+                },
+                "orientation": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "z": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "z"
+                  ]
+                },
+                "position": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "z": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "z"
+                  ]
+                },
+                "scale": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "type": {
+                  "type": "string",
+                  "const": "decoration"
+                }
+              },
+              "required": [
+                "target-scale",
+                "id",
+                "model",
+                "opacity",
+                "orientation",
+                "position",
+                "scale",
+                "type"
+              ]
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "allOf": [
+                {
+                  "properties": {
+                    "nanoseconds": {
+                      "type": "integer"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "nanoseconds",
+                    "type"
+                  ]
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "node-position"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      },
+                      "z": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "x",
+                      "y",
+                      "z"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "node-model-change"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "model": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "model"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "node-orientation"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      },
+                      "z": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "x",
+                      "y",
+                      "z"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "node-color"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "color-type": {
+                        "type": "string",
+                        "enum": [
+                          "base",
+                          "highlight"
+                        ]
+                      },
+                      "color": {
+                        "type": "object",
+                        "properties": {
+                          "red": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          "green": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          "blue": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          }
+                        },
+                        "required": [
+                          "red",
+                          "green",
+                          "blue"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "color-type"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "decoration-position"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      },
+                      "z": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "x",
+                      "y",
+                      "z"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "decoration-orientation"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      },
+                      "z": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "x",
+                      "y",
+                      "z"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "xy-series-append"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "series-id": {
+                        "type": "integer"
+                      },
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "series-id",
+                      "x",
+                      "y"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "xy-series-append-array"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "series-id": {
+                        "type": "integer"
+                      },
+                      "points": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "x": {
+                              "type": "number"
+                            },
+                            "y": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "series-id",
+                      "points"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "xy-series-clear"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "series-id": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "series-id"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "category-series-append"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "series-id": {
+                        "type": "integer"
+                      },
+                      "category": {
+                        "type": "integer"
+                      },
+                      "value": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "series-id",
+                      "category",
+                      "value"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "stream-append"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "stream-id": {
+                        "type": "integer"
+                      },
+                      "data": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "stream-id",
+                      "data"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "logical-link-create"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "link-id": {
+                        "type": "integer"
+                      },
+                      "nodes": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer"
+                        }
+                      },
+                      "active": {
+                        "type": "boolean"
+                      },
+                      "color": {
+                        "type": "object",
+                        "properties": {
+                          "red": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          "green": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          "blue": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          }
+                        },
+                        "required": [
+                          "red",
+                          "green",
+                          "blue"
+                        ]
+                      },
+                      "diameter": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "link-id",
+                      "nodes",
+                      "active",
+                      "color",
+                      "diameter"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "logical-link-update"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "link-id": {
+                        "type": "integer"
+                      },
+                      "nodes": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer"
+                        }
+                      },
+                      "active": {
+                        "type": "boolean"
+                      },
+                      "color": {
+                        "type": "object",
+                        "properties": {
+                          "red": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          "green": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          "blue": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          }
+                        },
+                        "required": [
+                          "red",
+                          "green",
+                          "blue"
+                        ]
+                      },
+                      "diameter": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "link-id",
+                      "nodes",
+                      "active",
+                      "color",
+                      "diameter"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "target-scale": {
+                  "type": "object",
+                  "properties": {
+                    "keep-ratio": {
+                      "type": "boolean"
+                    },
+                    "height": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "width": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "depth": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "keep-ratio"
+                  ]
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "model": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "offset": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "z": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "z"
+                  ]
+                },
+                "orientation": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "z": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "z"
+                  ]
+                },
+                "position": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "z": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "z"
+                  ]
+                },
+                "base-color": {
+                  "type": "object",
+                  "properties": {
+                    "red": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "green": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "blue": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    }
+                  },
+                  "required": [
+                    "red",
+                    "green",
+                    "blue"
+                  ]
+                },
+                "highlight-color": {
+                  "type": "object",
+                  "properties": {
+                    "red": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "green": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "blue": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    }
+                  },
+                  "required": [
+                    "red",
+                    "green",
+                    "blue"
+                  ]
+                },
+                "trail-enabled": {
+                  "type": "boolean"
+                },
+                "trail-color": {
+                  "type": "object",
+                  "properties": {
+                    "red": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "green": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "blue": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    }
+                  },
+                  "required": [
+                    "red",
+                    "green",
+                    "blue"
+                  ]
+                },
+                "scale": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "visible": {
+                  "type": "boolean"
+                },
+                "type": {
+                  "type": "string",
+                  "const": "node"
+                }
+              },
+              "required": [
+                "target-scale",
+                "id",
+                "model",
+                "name",
+                "offset",
+                "orientation",
+                "position",
+                "trail-enabled",
+                "trail-color",
+                "scale",
+                "type",
+                "visible"
+              ]
+            }
+          },
+          "series": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "xy-series"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "color": {
+                        "type": "object",
+                        "properties": {
+                          "alpha": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          "red": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          "green": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          "blue": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          }
+                        },
+                        "required": [
+                          "alpha",
+                          "red",
+                          "green",
+                          "blue"
+                        ]
+                      },
+                      "connection": {
+                        "type": "string",
+                        "enum": [
+                          "none",
+                          "line",
+                          "spline"
+                        ]
+                      },
+                      "id": {
+                        "type": "integer"
+                      },
+                      "labels": {
+                        "type": "string",
+                        "enum": [
+                          "hidden",
+                          "shown"
+                        ]
+                      },
+                      "legend": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "visible": {
+                        "type": "boolean"
+                      },
+                      "x-axis": {
+                        "type": "object",
+                        "properties": {
+                          "bound-mode": {
+                            "type": "string",
+                            "enum": [
+                              "fixed",
+                              "highest value"
+                            ]
+                          },
+                          "max": {
+                            "type": "number"
+                          },
+                          "min": {
+                            "type": "number"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "scale": {
+                            "type": "string",
+                            "enum": [
+                              "linear",
+                              "logarithmic"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "bound-mode",
+                          "max",
+                          "min",
+                          "name",
+                          "scale"
+                        ]
+                      },
+                      "y-axis": {
+                        "type": "object",
+                        "properties": {
+                          "bound-mode": {
+                            "type": "string",
+                            "enum": [
+                              "fixed",
+                              "highest value"
+                            ]
+                          },
+                          "max": {
+                            "type": "number"
+                          },
+                          "min": {
+                            "type": "number"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "scale": {
+                            "type": "string",
+                            "enum": [
+                              "linear",
+                              "logarithmic"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "bound-mode",
+                          "max",
+                          "min",
+                          "name",
+                          "scale"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "color",
+                      "connection",
+                      "id",
+                      "labels",
+                      "legend",
+                      "name",
+                      "visible",
+                      "x-axis",
+                      "y-axis"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "category-value-series"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "auto-update": {
+                        "type": "boolean"
+                      },
+                      "auto-update-interval": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "auto-update-increment": {
+                        "type": "number"
+                      },
+                      "color": {
+                        "type": "object",
+                        "properties": {
+                          "alpha": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          "red": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          "green": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          "blue": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          }
+                        },
+                        "required": [
+                          "alpha",
+                          "red",
+                          "green",
+                          "blue"
+                        ]
+                      },
+                      "id": {
+                        "type": "integer"
+                      },
+                      "legend": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "visible": {
+                        "type": "boolean"
+                      },
+                      "x-axis": {
+                        "type": "object",
+                        "properties": {
+                          "bound-mode": {
+                            "type": "string",
+                            "enum": [
+                              "fixed",
+                              "highest value"
+                            ]
+                          },
+                          "max": {
+                            "type": "number"
+                          },
+                          "min": {
+                            "type": "number"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "scale": {
+                            "type": "string",
+                            "enum": [
+                              "linear",
+                              "logarithmic"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "bound-mode",
+                          "max",
+                          "min",
+                          "name",
+                          "scale"
+                        ]
+                      },
+                      "y-axis": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "values": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "integer"
+                                },
+                                "value": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "value"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "values"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "auto-update",
+                      "color",
+                      "id",
+                      "legend",
+                      "name",
+                      "visible",
+                      "x-axis",
+                      "y-axis"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "series-collection"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "child-series": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer"
+                        }
+                      },
+                      "id": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "x-axis": {
+                        "type": "object",
+                        "properties": {
+                          "bound-mode": {
+                            "type": "string",
+                            "enum": [
+                              "fixed",
+                              "highest value"
+                            ]
+                          },
+                          "max": {
+                            "type": "number"
+                          },
+                          "min": {
+                            "type": "number"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "scale": {
+                            "type": "string",
+                            "enum": [
+                              "linear",
+                              "logarithmic"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "bound-mode",
+                          "max",
+                          "min",
+                          "name",
+                          "scale"
+                        ]
+                      },
+                      "y-axis": {
+                        "type": "object",
+                        "properties": {
+                          "bound-mode": {
+                            "type": "string",
+                            "enum": [
+                              "fixed",
+                              "highest value"
+                            ]
+                          },
+                          "max": {
+                            "type": "number"
+                          },
+                          "min": {
+                            "type": "number"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "scale": {
+                            "type": "string",
+                            "enum": [
+                              "linear",
+                              "logarithmic"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "bound-mode",
+                          "max",
+                          "min",
+                          "name",
+                          "scale"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "child-series",
+                      "id",
+                      "name",
+                      "x-axis",
+                      "y-axis"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "streams": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "color": {
+                  "type": "object",
+                  "properties": {
+                    "red": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "green": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "blue": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    }
+                  },
+                  "required": [
+                    "red",
+                    "green",
+                    "blue"
+                  ]
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "const": "stream"
+                },
+                "visible": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "type",
+                "visible"
+              ]
+            }
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "allOf": [
+                {
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "point-to-point"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "node-ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "required": [
+                      "node-ids"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "logical"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "color": {
+                        "type": "object",
+                        "properties": {
+                          "red": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          "green": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          "blue": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          }
+                        },
+                        "required": [
+                          "red",
+                          "green",
+                          "blue"
+                        ]
+                      },
+                      "active": {
+                        "type": "boolean"
+                      },
+                      "diameter": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "nodes": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "color",
+                      "active",
+                      "diameter",
+                      "nodes"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "areas",
+          "buildings",
+          "configuration",
+          "decorations",
+          "events",
+          "nodes",
+          "series",
+          "streams",
+          "links"
+        ]
+      },
+      "prompt": "Produce one JSON instance that validates against the following schema. Any valid instance is acceptable. Reason about its requirements before answering. Return only the JSON instance as your final answer.\nSchema:\n{\"$schema\": \"http://json-schema.org/draft-07/schema#\", \"type\": \"object\", \"properties\": {\"areas\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"border-color\": {\"type\": \"object\", \"properties\": {\"red\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"green\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"blue\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}}, \"required\": [\"red\", \"green\", \"blue\"]}, \"border-mode\": {\"type\": \"string\", \"enum\": [\"solid\", \"hidden\"]}, \"fill-color\": {\"type\": \"object\", \"properties\": {\"red\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"green\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"blue\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}}, \"required\": [\"red\", \"green\", \"blue\"]}, \"fill-mode\": {\"type\": \"string\", \"enum\": [\"solid\", \"hidden\"]}, \"height\": {\"type\": \"number\"}, \"id\": {\"type\": \"integer\"}, \"name\": {\"type\": \"string\"}, \"points\": {\"type\": \"array\", \"minItems\": 4, \"maxItems\": 4, \"items\": {\"type\": \"object\", \"properties\": {\"x\": {\"type\": \"number\"}, \"y\": {\"type\": \"number\"}}, \"required\": [\"x\", \"y\"]}}, \"type\": {\"type\": \"string\", \"const\": \"rectangular-area\"}}, \"required\": [\"border-color\", \"border-mode\", \"fill-color\", \"fill-mode\", \"height\", \"id\", \"name\", \"points\", \"type\"]}}, \"buildings\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"bounds\": {\"type\": \"object\", \"properties\": {\"x\": {\"type\": \"object\", \"properties\": {\"max\": {\"type\": \"number\"}, \"min\": {\"type\": \"number\"}}, \"required\": [\"max\", \"min\"]}, \"y\": {\"type\": \"object\", \"properties\": {\"max\": {\"type\": \"number\"}, \"min\": {\"type\": \"number\"}}, \"required\": [\"max\", \"min\"]}, \"z\": {\"type\": \"object\", \"properties\": {\"max\": {\"type\": \"number\"}, \"min\": {\"type\": \"number\"}}, \"required\": [\"max\", \"min\"]}}, \"required\": [\"x\", \"y\", \"z\"]}, \"color\": {\"type\": \"object\", \"properties\": {\"red\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"green\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"blue\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}}, \"required\": [\"red\", \"green\", \"blue\"]}, \"floors\": {\"type\": \"integer\", \"minimum\": 0}, \"id\": {\"type\": \"integer\"}, \"rooms\": {\"type\": \"object\", \"properties\": {\"x\": {\"type\": \"integer\", \"minimum\": 0}, \"y\": {\"type\": \"integer\", \"minimum\": 0}}, \"required\": [\"x\", \"y\"]}, \"type\": {\"type\": \"string\", \"const\": \"building\"}, \"visible\": {\"type\": \"boolean\"}}, \"required\": [\"bounds\", \"color\", \"floors\", \"id\", \"rooms\", \"type\", \"visible\"]}}, \"configuration\": {\"type\": \"object\", \"properties\": {\"max-time-ms\": {\"type\": \"integer\", \"minimum\": 0}, \"time-step\": {\"type\": \"integer\", \"minimum\": 0}, \"module-version\": {\"type\": \"object\", \"properties\": {\"major\": {\"type\": \"integer\"}, \"minor\": {\"type\": \"integer\"}, \"patch\": {\"type\": \"integer\"}, \"suffix\": {\"type\": \"string\"}}, \"required\": [\"major\", \"minor\", \"patch\", \"suffix\"]}}, \"required\": [\"module-version\"]}, \"decorations\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"target-scale\": {\"type\": \"object\", \"properties\": {\"keep-ratio\": {\"type\": \"boolean\"}, \"height\": {\"type\": \"number\", \"minimum\": 0}, \"width\": {\"type\": \"number\", \"minimum\": 0}, \"depth\": {\"type\": \"number\", \"minimum\": 0}}, \"required\": [\"keep-ratio\"]}, \"id\": {\"type\": \"integer\"}, \"model\": {\"type\": \"string\"}, \"orientation\": {\"type\": \"object\", \"properties\": {\"x\": {\"type\": \"number\"}, \"y\": {\"type\": \"number\"}, \"z\": {\"type\": \"number\"}}, \"required\": [\"x\", \"y\", \"z\"]}, \"position\": {\"type\": \"object\", \"properties\": {\"x\": {\"type\": \"number\"}, \"y\": {\"type\": \"number\"}, \"z\": {\"type\": \"number\"}}, \"required\": [\"x\", \"y\", \"z\"]}, \"scale\": {\"type\": \"number\", \"minimum\": 0}, \"type\": {\"type\": \"string\", \"const\": \"decoration\"}}, \"required\": [\"target-scale\", \"id\", \"model\", \"opacity\", \"orientation\", \"position\", \"scale\", \"type\"]}}, \"events\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"allOf\": [{\"properties\": {\"nanoseconds\": {\"type\": \"integer\"}, \"type\": {\"type\": \"string\"}}, \"required\": [\"nanoseconds\", \"type\"]}, {\"if\": {\"properties\": {\"type\": {\"const\": \"node-position\"}}}, \"then\": {\"properties\": {\"id\": {\"type\": \"integer\"}, \"x\": {\"type\": \"number\"}, \"y\": {\"type\": \"number\"}, \"z\": {\"type\": \"number\"}}, \"required\": [\"id\", \"x\", \"y\", \"z\"]}}, {\"if\": {\"properties\": {\"type\": {\"const\": \"node-model-change\"}}}, \"then\": {\"properties\": {\"id\": {\"type\": \"integer\"}, \"model\": {\"type\": \"string\"}}, \"required\": [\"id\", \"model\"]}}, {\"if\": {\"properties\": {\"type\": {\"const\": \"node-orientation\"}}}, \"then\": {\"properties\": {\"id\": {\"type\": \"integer\"}, \"x\": {\"type\": \"number\"}, \"y\": {\"type\": \"number\"}, \"z\": {\"type\": \"number\"}}, \"required\": [\"id\", \"x\", \"y\", \"z\"]}}, {\"if\": {\"properties\": {\"type\": {\"const\": \"node-color\"}}}, \"then\": {\"properties\": {\"id\": {\"type\": \"integer\"}, \"color-type\": {\"type\": \"string\", \"enum\": [\"base\", \"highlight\"]}, \"color\": {\"type\": \"object\", \"properties\": {\"red\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"green\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"blue\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}}, \"required\": [\"red\", \"green\", \"blue\"]}}, \"required\": [\"id\", \"color-type\"]}}, {\"if\": {\"properties\": {\"type\": {\"const\": \"decoration-position\"}}}, \"then\": {\"properties\": {\"id\": {\"type\": \"integer\"}, \"x\": {\"type\": \"number\"}, \"y\": {\"type\": \"number\"}, \"z\": {\"type\": \"number\"}}, \"required\": [\"id\", \"x\", \"y\", \"z\"]}}, {\"if\": {\"properties\": {\"type\": {\"const\": \"decoration-orientation\"}}}, \"then\": {\"properties\": {\"id\": {\"type\": \"integer\"}, \"x\": {\"type\": \"number\"}, \"y\": {\"type\": \"number\"}, \"z\": {\"type\": \"number\"}}, \"required\": [\"id\", \"x\", \"y\", \"z\"]}}, {\"if\": {\"properties\": {\"type\": {\"const\": \"xy-series-append\"}}}, \"then\": {\"properties\": {\"series-id\": {\"type\": \"integer\"}, \"x\": {\"type\": \"number\"}, \"y\": {\"type\": \"number\"}}, \"required\": [\"series-id\", \"x\", \"y\"]}}, {\"if\": {\"properties\": {\"type\": {\"const\": \"xy-series-append-array\"}}}, \"then\": {\"properties\": {\"series-id\": {\"type\": \"integer\"}, \"points\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"x\": {\"type\": \"number\"}, \"y\": {\"type\": \"number\"}}, \"required\": [\"x\", \"y\"]}}}, \"required\": [\"series-id\", \"points\"]}}, {\"if\": {\"properties\": {\"type\": {\"const\": \"xy-series-clear\"}}}, \"then\": {\"properties\": {\"series-id\": {\"type\": \"integer\"}}, \"required\": [\"series-id\"]}}, {\"if\": {\"properties\": {\"type\": {\"const\": \"category-series-append\"}}}, \"then\": {\"properties\": {\"series-id\": {\"type\": \"integer\"}, \"category\": {\"type\": \"integer\"}, \"value\": {\"type\": \"number\"}}, \"required\": [\"series-id\", \"category\", \"value\"]}}, {\"if\": {\"properties\": {\"type\": {\"const\": \"stream-append\"}}}, \"then\": {\"properties\": {\"stream-id\": {\"type\": \"integer\"}, \"data\": {\"type\": \"string\"}}, \"required\": [\"stream-id\", \"data\"]}}, {\"if\": {\"properties\": {\"type\": {\"const\": \"logical-link-create\"}}}, \"then\": {\"properties\": {\"link-id\": {\"type\": \"integer\"}, \"nodes\": {\"type\": \"array\", \"items\": {\"type\": \"integer\"}}, \"active\": {\"type\": \"boolean\"}, \"color\": {\"type\": \"object\", \"properties\": {\"red\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"green\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"blue\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}}, \"required\": [\"red\", \"green\", \"blue\"]}, \"diameter\": {\"type\": \"integer\", \"minimum\": 0}}, \"required\": [\"link-id\", \"nodes\", \"active\", \"color\", \"diameter\"]}}, {\"if\": {\"properties\": {\"type\": {\"const\": \"logical-link-update\"}}}, \"then\": {\"properties\": {\"link-id\": {\"type\": \"integer\"}, \"nodes\": {\"type\": \"array\", \"items\": {\"type\": \"integer\"}}, \"active\": {\"type\": \"boolean\"}, \"color\": {\"type\": \"object\", \"properties\": {\"red\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"green\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"blue\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}}, \"required\": [\"red\", \"green\", \"blue\"]}, \"diameter\": {\"type\": \"integer\", \"minimum\": 0}}, \"required\": [\"link-id\", \"nodes\", \"active\", \"color\", \"diameter\"]}}]}}, \"nodes\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"target-scale\": {\"type\": \"object\", \"properties\": {\"keep-ratio\": {\"type\": \"boolean\"}, \"height\": {\"type\": \"number\", \"minimum\": 0}, \"width\": {\"type\": \"number\", \"minimum\": 0}, \"depth\": {\"type\": \"number\", \"minimum\": 0}}, \"required\": [\"keep-ratio\"]}, \"id\": {\"type\": \"integer\"}, \"model\": {\"type\": \"string\"}, \"name\": {\"type\": \"string\"}, \"offset\": {\"type\": \"object\", \"properties\": {\"x\": {\"type\": \"number\"}, \"y\": {\"type\": \"number\"}, \"z\": {\"type\": \"number\"}}, \"required\": [\"x\", \"y\", \"z\"]}, \"orientation\": {\"type\": \"object\", \"properties\": {\"x\": {\"type\": \"number\"}, \"y\": {\"type\": \"number\"}, \"z\": {\"type\": \"number\"}}, \"required\": [\"x\", \"y\", \"z\"]}, \"position\": {\"type\": \"object\", \"properties\": {\"x\": {\"type\": \"number\"}, \"y\": {\"type\": \"number\"}, \"z\": {\"type\": \"number\"}}, \"required\": [\"x\", \"y\", \"z\"]}, \"base-color\": {\"type\": \"object\", \"properties\": {\"red\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"green\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"blue\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}}, \"required\": [\"red\", \"green\", \"blue\"]}, \"highlight-color\": {\"type\": \"object\", \"properties\": {\"red\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"green\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"blue\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}}, \"required\": [\"red\", \"green\", \"blue\"]}, \"trail-enabled\": {\"type\": \"boolean\"}, \"trail-color\": {\"type\": \"object\", \"properties\": {\"red\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"green\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"blue\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}}, \"required\": [\"red\", \"green\", \"blue\"]}, \"scale\": {\"type\": \"number\", \"minimum\": 0}, \"visible\": {\"type\": \"boolean\"}, \"type\": {\"type\": \"string\", \"const\": \"node\"}}, \"required\": [\"target-scale\", \"id\", \"model\", \"name\", \"offset\", \"orientation\", \"position\", \"trail-enabled\", \"trail-color\", \"scale\", \"type\", \"visible\"]}}, \"series\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"allOf\": [{\"if\": {\"properties\": {\"type\": {\"const\": \"xy-series\"}}}, \"then\": {\"properties\": {\"color\": {\"type\": \"object\", \"properties\": {\"alpha\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"red\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"green\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"blue\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}}, \"required\": [\"alpha\", \"red\", \"green\", \"blue\"]}, \"connection\": {\"type\": \"string\", \"enum\": [\"none\", \"line\", \"spline\"]}, \"id\": {\"type\": \"integer\"}, \"labels\": {\"type\": \"string\", \"enum\": [\"hidden\", \"shown\"]}, \"legend\": {\"type\": \"string\"}, \"name\": {\"type\": \"string\"}, \"visible\": {\"type\": \"boolean\"}, \"x-axis\": {\"type\": \"object\", \"properties\": {\"bound-mode\": {\"type\": \"string\", \"enum\": [\"fixed\", \"highest value\"]}, \"max\": {\"type\": \"number\"}, \"min\": {\"type\": \"number\"}, \"name\": {\"type\": \"string\"}, \"scale\": {\"type\": \"string\", \"enum\": [\"linear\", \"logarithmic\"]}}, \"required\": [\"bound-mode\", \"max\", \"min\", \"name\", \"scale\"]}, \"y-axis\": {\"type\": \"object\", \"properties\": {\"bound-mode\": {\"type\": \"string\", \"enum\": [\"fixed\", \"highest value\"]}, \"max\": {\"type\": \"number\"}, \"min\": {\"type\": \"number\"}, \"name\": {\"type\": \"string\"}, \"scale\": {\"type\": \"string\", \"enum\": [\"linear\", \"logarithmic\"]}}, \"required\": [\"bound-mode\", \"max\", \"min\", \"name\", \"scale\"]}}, \"required\": [\"color\", \"connection\", \"id\", \"labels\", \"legend\", \"name\", \"visible\", \"x-axis\", \"y-axis\"]}}, {\"if\": {\"properties\": {\"type\": {\"const\": \"category-value-series\"}}}, \"then\": {\"properties\": {\"auto-update\": {\"type\": \"boolean\"}, \"auto-update-interval\": {\"type\": \"number\", \"minimum\": 0}, \"auto-update-increment\": {\"type\": \"number\"}, \"color\": {\"type\": \"object\", \"properties\": {\"alpha\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"red\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"green\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"blue\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}}, \"required\": [\"alpha\", \"red\", \"green\", \"blue\"]}, \"id\": {\"type\": \"integer\"}, \"legend\": {\"type\": \"string\"}, \"name\": {\"type\": \"string\"}, \"visible\": {\"type\": \"boolean\"}, \"x-axis\": {\"type\": \"object\", \"properties\": {\"bound-mode\": {\"type\": \"string\", \"enum\": [\"fixed\", \"highest value\"]}, \"max\": {\"type\": \"number\"}, \"min\": {\"type\": \"number\"}, \"name\": {\"type\": \"string\"}, \"scale\": {\"type\": \"string\", \"enum\": [\"linear\", \"logarithmic\"]}}, \"required\": [\"bound-mode\", \"max\", \"min\", \"name\", \"scale\"]}, \"y-axis\": {\"type\": \"object\", \"properties\": {\"name\": {\"type\": \"string\"}, \"values\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"integer\"}, \"value\": {\"type\": \"string\"}}, \"required\": [\"id\", \"value\"]}}}, \"required\": [\"name\", \"values\"]}}, \"required\": [\"auto-update\", \"color\", \"id\", \"legend\", \"name\", \"visible\", \"x-axis\", \"y-axis\"]}}, {\"if\": {\"properties\": {\"type\": {\"const\": \"series-collection\"}}}, \"then\": {\"properties\": {\"child-series\": {\"type\": \"array\", \"items\": {\"type\": \"integer\"}}, \"id\": {\"type\": \"integer\"}, \"name\": {\"type\": \"string\"}, \"x-axis\": {\"type\": \"object\", \"properties\": {\"bound-mode\": {\"type\": \"string\", \"enum\": [\"fixed\", \"highest value\"]}, \"max\": {\"type\": \"number\"}, \"min\": {\"type\": \"number\"}, \"name\": {\"type\": \"string\"}, \"scale\": {\"type\": \"string\", \"enum\": [\"linear\", \"logarithmic\"]}}, \"required\": [\"bound-mode\", \"max\", \"min\", \"name\", \"scale\"]}, \"y-axis\": {\"type\": \"object\", \"properties\": {\"bound-mode\": {\"type\": \"string\", \"enum\": [\"fixed\", \"highest value\"]}, \"max\": {\"type\": \"number\"}, \"min\": {\"type\": \"number\"}, \"name\": {\"type\": \"string\"}, \"scale\": {\"type\": \"string\", \"enum\": [\"linear\", \"logarithmic\"]}}, \"required\": [\"bound-mode\", \"max\", \"min\", \"name\", \"scale\"]}}, \"required\": [\"child-series\", \"id\", \"name\", \"x-axis\", \"y-axis\"]}}]}}, \"streams\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"color\": {\"type\": \"object\", \"properties\": {\"red\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"green\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"blue\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}}, \"required\": [\"red\", \"green\", \"blue\"]}, \"id\": {\"type\": \"integer\"}, \"name\": {\"type\": \"string\"}, \"type\": {\"type\": \"string\", \"const\": \"stream\"}, \"visible\": {\"type\": \"boolean\"}}, \"required\": [\"id\", \"name\", \"type\", \"visible\"]}}, \"links\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"allOf\": [{\"properties\": {\"type\": {\"type\": \"string\"}}, \"required\": [\"type\"]}, {\"if\": {\"properties\": {\"type\": {\"const\": \"point-to-point\"}}}, \"then\": {\"properties\": {\"node-ids\": {\"type\": \"array\", \"items\": {\"type\": \"integer\"}}}, \"required\": [\"node-ids\"]}}, {\"if\": {\"properties\": {\"type\": {\"const\": \"logical\"}}}, \"then\": {\"properties\": {\"id\": {\"type\": \"integer\", \"minimum\": 0}, \"color\": {\"type\": \"object\", \"properties\": {\"red\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"green\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}, \"blue\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 255}}, \"required\": [\"red\", \"green\", \"blue\"]}, \"active\": {\"type\": \"boolean\"}, \"diameter\": {\"type\": \"integer\", \"minimum\": 0}, \"nodes\": {\"type\": \"array\", \"items\": {\"type\": \"integer\"}}}, \"required\": [\"id\", \"color\", \"active\", \"diameter\", \"nodes\"]}}]}}}, \"required\": [\"areas\", \"buildings\", \"configuration\", \"decorations\", \"events\", \"nodes\", \"series\", \"streams\", \"links\"]}",
+      "status": "schema_error",
+      "output": "{\n  \"areas\": [\n    {\n      \"border-color\": {\n        \"red\": 255,\n        \"green\": 0,\n        \"blue\": 0\n      },\n      \"border-mode\": \"solid\",\n      \"fill-color\": {\n        \"red\": 0,\n        \"green\": 255,\n        \"blue\": 0\n      },\n      \"fill-mode\": \"solid\",\n      \"height\": 100,\n      \"id\": 1,\n      \"name\": \"Area 1\",\n      \"points\": [\n        { \"x\": 0, \"y\": 0 },\n        { \"x\": 100, \"y\": 0 },\n        { \"x\": 100, \"y\": 100 },\n        { \"x\": 0, \"y\": 100 }\n      ],\n      \"type\": \"rectangular-area\"\n    }\n  ],\n  \"buildings\": [\n    {\n      \"bounds\": {\n        \"x\": { \"max\": 50, \"min\": 0 },\n        \"y\": { \"max\": 50, \"min\": 0 },\n        \"z\": { \"max\": 10, \"min\": 0 }\n      },\n      \"color\": {\n        \"red\": 100,\n        \"green\": 100,\n        \"blue\": 100\n      },\n      \"floors\": 3,\n      \"id\": 1,\n      \"rooms\": { \"x\": 5, \"y\": 5 },\n      \"type\": \"building\",\n      \"visible\": true\n    }\n  ],\n  \"configuration\": {\n    \"module-version\": {\n      \"major\": 1,\n      \"minor\": 0,\n      \"patch\": 0,\n      \"suffix\": \"alpha\"\n    }\n  },\n  \"decorations\": [\n    {\n      \"target-scale\": {\n        \"keep-ratio\": true\n      },\n      \"id\": 1,\n      \"model\": \"tree\",\n      \"orientation\": { \"x\": 0, \"y\": 0, \"z\": 0 },\n      \"position\": { \"x\": 50, \"y\": 50, \"z\": 0 },\n      \"scale\": 1.0,\n      \"type\": \"decoration\"\n    }\n  ],\n  \"events\": [\n    {\n      \"nanoseconds\": 1672531199,\n      \"type\": \"node-position\",\n      \"id\": 1,\n      \"x\": 10,\n      \"y\": 20,\n      \"z\": 0\n    }\n  ],\n  \"nodes\": [\n    {\n      \"target-scale\": {\n        \"keep-ratio\": true\n      },\n      \"id\": 1,\n      \"model\": \"car\",\n      \"name\": \"Node 1\",\n      \"offset\": { \"x\": 0, \"y\": 0, \"z\": 0 },\n      \"orientation\": { \"x\": 0, \"y\": 0, \"z\": 0 },\n      \"position\": { \"x\": 10, \"y\": 20, \"z\": 0 },\n      \"base-color\": { \"red\": 255, \"green\": 255, \"blue\": 255 },\n      \"highlight-color\": { \"red\": 255, \"green\": 0, \"blue\": 0 },\n      \"trail-enabled\": true,\n      \"trail-color\": { \"red\": 0, \"green\": 0, \"blue\": 255 },\n      \"scale\": 1.0,\n      \"visible\": true,\n      \"type\": \"node\"\n    }\n  ],\n  \"series\": [\n    {\n      \"color\": {\n        \"alpha\": 255,\n        \"red\": 255,\n        \"green\": 0,\n        \"blue\": 0\n      },\n      \"connection\": \"line\",\n      \"id\": 1,\n      \"labels\": \"shown\",\n      \"legend\": \"Series 1\",\n      \"name\": \"Series 1\",\n      \"visible\": true,\n      \"x-axis\": {\n        \"bound-mode\": \"fixed\",\n        \"max\": 100,\n        \"min\": 0,\n        \"name\": \"X Axis\",\n        \"scale\": \"linear\"\n      },\n      \"y-axis\": {\n        \"bound-mode\": \"fixed\",\n        \"max\": 100,\n        \"min\": 0,\n        \"name\": \"Y Axis\",\n        \"scale\": \"linear\"\n      },\n      \"type\": \"xy-series\"\n    }\n  ],\n  \"streams\": [\n    {\n      \"color\": {\n        \"red\": 0,\n        \"green\": 255,\n        \"blue\": 0\n      },\n      \"id\": 1,\n      \"name\": \"Stream 1\",\n      \"type\": \"stream\",\n      \"visible\": true\n    }\n  ],\n  \"links\": [\n    {\n      \"type\": \"logical\",\n      \"id\": 1,\n      \"color\": {\n        \"red\": 0,\n        \"green\": 0,\n        \"blue\": 255\n      },\n      \"active\": true,\n      \"diameter\": 5,\n      \"nodes\": [1, 2]\n    }\n  ]\n}",
+      "normalized_output": "{\n  \"areas\": [\n    {\n      \"border-color\": {\n        \"red\": 255,\n        \"green\": 0,\n        \"blue\": 0\n      },\n      \"border-mode\": \"solid\",\n      \"fill-color\": {\n        \"red\": 0,\n        \"green\": 255,\n        \"blue\": 0\n      },\n      \"fill-mode\": \"solid\",\n      \"height\": 100,\n      \"id\": 1,\n      \"name\": \"Area 1\",\n      \"points\": [\n        { \"x\": 0, \"y\": 0 },\n        { \"x\": 100, \"y\": 0 },\n        { \"x\": 100, \"y\": 100 },\n        { \"x\": 0, \"y\": 100 }\n      ],\n      \"type\": \"rectangular-area\"\n    }\n  ],\n  \"buildings\": [\n    {\n      \"bounds\": {\n        \"x\": { \"max\": 50, \"min\": 0 },\n        \"y\": { \"max\": 50, \"min\": 0 },\n        \"z\": { \"max\": 10, \"min\": 0 }\n      },\n      \"color\": {\n        \"red\": 100,\n        \"green\": 100,\n        \"blue\": 100\n      },\n      \"floors\": 3,\n      \"id\": 1,\n      \"rooms\": { \"x\": 5, \"y\": 5 },\n      \"type\": \"building\",\n      \"visible\": true\n    }\n  ],\n  \"configuration\": {\n    \"module-version\": {\n      \"major\": 1,\n      \"minor\": 0,\n      \"patch\": 0,\n      \"suffix\": \"alpha\"\n    }\n  },\n  \"decorations\": [\n    {\n      \"target-scale\": {\n        \"keep-ratio\": true\n      },\n      \"id\": 1,\n      \"model\": \"tree\",\n      \"orientation\": { \"x\": 0, \"y\": 0, \"z\": 0 },\n      \"position\": { \"x\": 50, \"y\": 50, \"z\": 0 },\n      \"scale\": 1.0,\n      \"type\": \"decoration\"\n    }\n  ],\n  \"events\": [\n    {\n      \"nanoseconds\": 1672531199,\n      \"type\": \"node-position\",\n      \"id\": 1,\n      \"x\": 10,\n      \"y\": 20,\n      \"z\": 0\n    }\n  ],\n  \"nodes\": [\n    {\n      \"target-scale\": {\n        \"keep-ratio\": true\n      },\n      \"id\": 1,\n      \"model\": \"car\",\n      \"name\": \"Node 1\",\n      \"offset\": { \"x\": 0, \"y\": 0, \"z\": 0 },\n      \"orientation\": { \"x\": 0, \"y\": 0, \"z\": 0 },\n      \"position\": { \"x\": 10, \"y\": 20, \"z\": 0 },\n      \"base-color\": { \"red\": 255, \"green\": 255, \"blue\": 255 },\n      \"highlight-color\": { \"red\": 255, \"green\": 0, \"blue\": 0 },\n      \"trail-enabled\": true,\n      \"trail-color\": { \"red\": 0, \"green\": 0, \"blue\": 255 },\n      \"scale\": 1.0,\n      \"visible\": true,\n      \"type\": \"node\"\n    }\n  ],\n  \"series\": [\n    {\n      \"color\": {\n        \"alpha\": 255,\n        \"red\": 255,\n        \"green\": 0,\n        \"blue\": 0\n      },\n      \"connection\": \"line\",\n      \"id\": 1,\n      \"labels\": \"shown\",\n      \"legend\": \"Series 1\",\n      \"name\": \"Series 1\",\n      \"visible\": true,\n      \"x-axis\": {\n        \"bound-mode\": \"fixed\",\n        \"max\": 100,\n        \"min\": 0,\n        \"name\": \"X Axis\",\n        \"scale\": \"linear\"\n      },\n      \"y-axis\": {\n        \"bound-mode\": \"fixed\",\n        \"max\": 100,\n        \"min\": 0,\n        \"name\": \"Y Axis\",\n        \"scale\": \"linear\"\n      },\n      \"type\": \"xy-series\"\n    }\n  ],\n  \"streams\": [\n    {\n      \"color\": {\n        \"red\": 0,\n        \"green\": 255,\n        \"blue\": 0\n      },\n      \"id\": 1,\n      \"name\": \"Stream 1\",\n      \"type\": \"stream\",\n      \"visible\": true\n    }\n  ],\n  \"links\": [\n    {\n      \"type\": \"logical\",\n      \"id\": 1,\n      \"color\": {\n        \"red\": 0,\n        \"green\": 0,\n        \"blue\": 255\n      },\n      \"active\": true,\n      \"diameter\": 5,\n      \"nodes\": [1, 2]\n    }\n  ]\n}",
+      "errors": [
+        {
+          "validator": "required",
+          "message": "'opacity' is a required property",
+          "path": [
+            "decorations",
+            0
+          ],
+          "schema_path": [
+            "properties",
+            "decorations",
+            "items",
+            "required"
+          ],
+          "context": []
+        }
+      ],
+      "compiler_warnings": [
+        "[20:57:25] /project/cpp/json_schema_converter.cc:3510: Warning: Support for allOf with multiple options is still ongoing",
+        "[20:57:25] /project/cpp/json_schema_converter.cc:3510: Warning: Support for allOf with multiple options is still ongoing",
+        "[20:57:25] /project/cpp/json_schema_converter.cc:3510: Warning: Support for allOf with multiple options is still ongoing"
+      ],
+      "normalization_edits": [],
+      "stop_reason": null,
+      "generation_calls": [
+        {
+          "phase": "reasoning",
+          "finish_reason": "eos",
+          "output_token_count": 1217
+        },
+        {
+          "phase": "final",
+          "finish_reason": "eos",
+          "output_token_count": 1152
+        }
+      ],
+      "continuation": null,
+      "continuation_source": null
+    },
+    {
+      "interpretation": "llguidance: unfinished generation, not a completed schema-invalid answer. Original final call exhausted 4096 tokens; subsequent continuation also timed out.",
+      "source_file": "experiments/results/20261112T203524Z__structured_generation_headroom_full/raw/8544982135950878957ecfc8/final.json",
+      "source_sha256": "61131d03869e7348ee2db49e92d2159536d287969a42b6dd47f094a74a535250",
+      "attempt_id": "8544982135950878957ecfc8",
+      "task_id": "benchmark-control-13",
+      "model": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "system": "llguidance",
+      "schema": {
+        "type": "object",
+        "required": [
+          "name",
+          "podSelector",
+          "targetPort"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "default": "my-custom-service"
+          },
+          "namespace": {
+            "type": "string"
+          },
+          "podSelector": {
+            "type": "string",
+            "default": "app: my-app"
+          },
+          "servicePort": {
+            "type": "number",
+            "default": 80
+          },
+          "targetPort": {
+            "type": "number"
+          },
+          "serviceType": {
+            "type": "string",
+            "default": "LoadBalancer",
+            "enum": [
+              "LoadBalancer",
+              "NodePort",
+              "ClusterIP"
+            ]
+          }
+        }
+      },
+      "prompt": "Produce one JSON instance that validates against the following schema. Any valid instance is acceptable. Reason about its requirements before answering. Return only the JSON instance as your final answer.\nSchema:\n{\"type\": \"object\", \"required\": [\"name\", \"podSelector\", \"targetPort\"], \"properties\": {\"name\": {\"type\": \"string\", \"default\": \"my-custom-service\"}, \"namespace\": {\"type\": \"string\"}, \"podSelector\": {\"type\": \"string\", \"default\": \"app: my-app\"}, \"servicePort\": {\"type\": \"number\", \"default\": 80}, \"targetPort\": {\"type\": \"number\"}, \"serviceType\": {\"type\": \"string\", \"default\": \"LoadBalancer\", \"enum\": [\"LoadBalancer\", \"NodePort\", \"ClusterIP\"]}}}",
+      "status": "incomplete",
+      "output": "{\n\n\"name\": \"my-custom-service\",\n\"podSelector\": \"app: my-app\",\n\"targetPort\": 8080,\n\"servicePort”: 8080,  // Note: This is a typo in the original schema, but assuming it's a number, I'll use 8080 as targetPort and servicePort for clarity. However, since servicePort has a default of 80, it's optional. But to demonstrate, I'll include it here. However, the correct JSON should not have the typo. So correcting it to \"  \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n",
+      "normalized_output": "{\n\n\"name\": \"my-custom-service\",\n\"podSelector\": \"app: my-app\",\n\"targetPort\": 8080,\n\"servicePort”: 8080,  // Note: This is a typo in the original schema, but assuming it's a number, I'll use 8080 as targetPort and servicePort for clarity. However, since servicePort has a default of 80, it's optional. But to demonstrate, I'll include it here. However, the correct JSON should not have the typo. So correcting it to \"  \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n \r\n\n",
+      "errors": [
+        {
+          "message": "final_token_budget"
+        }
+      ],
+      "compiler_warnings": [],
+      "normalization_edits": [],
+      "stop_reason": "final_token_budget",
+      "generation_calls": [
+        {
+          "phase": "reasoning",
+          "finish_reason": "reasoning_boundary",
+          "output_token_count": 1593
+        },
+        {
+          "phase": "final",
+          "finish_reason": "token_limit",
+          "output_token_count": 4096
+        }
+      ],
+      "continuation": {
+        "attempt_id": "8544982135950878957ecfc8",
+        "model": "Qwen/Qwen3-8B",
+        "task_id": "benchmark-control-13",
+        "system": "llguidance",
+        "original_status": "incomplete",
+        "outcome": "final_wall_timeout",
+        "prior_assessment": "likely_persistent_repetition",
+        "stop_reason": "continuation_wall_timeout",
+        "additional_reasoning_tokens": 0,
+        "additional_final_tokens": 9406,
+        "additional_tokens": 9406,
+        "elapsed_seconds": 300.00334896999993,
+        "schema_ok": false,
+        "errors": [
+          {
+            "kind": "json_syntax",
+            "message": "Expecting ':' delimiter: line 13388 column 1 (char 27180)"
+          }
+        ]
+      },
+      "continuation_source": "experiments/results/20261113T180247Z__schema_continuations_full/analysis/cases.json"
+    },
+    {
+      "interpretation": "llguidance: uniqueItems rejected at compilation. This is a backend support limitation, not an LLM generation error.",
+      "source_file": "experiments/results/20261112T203524Z__structured_generation_headroom_full/raw/cd750a650f2c58ef203a35dc/final.json",
+      "source_sha256": "570d36c53fc7ccaf1115edd5c3ff520ac53321209ab37ec770413a26c5138bea",
+      "attempt_id": "cd750a650f2c58ef203a35dc",
+      "task_id": "benchmark-control-16",
+      "model": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "system": "llguidance",
+      "schema": {
+        "$id": "https://openminds.om-i.org/types/Disease?format=json-schema",
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "description": "Structured information on a disease.",
+        "properties": {
+          "@id": {
+            "description": "Metadata node identifier.",
+            "type": "string"
+          },
+          "@type": {
+            "const": "https://openminds.om-i.org/types/Disease",
+            "description": "Metadata schema identifier.",
+            "type": "string"
+          },
+          "https://openminds.om-i.org/props/definition": {
+            "description": "Short, but precise statement of the meaning of a word, word group, sign or a symbol.",
+            "name": "definition",
+            "type": "string"
+          },
+          "https://openminds.om-i.org/props/description": {
+            "description": "Longer statement or account giving the characteristics of someone or something.",
+            "name": "description",
+            "type": "string"
+          },
+          "https://openminds.om-i.org/props/interlexIdentifier": {
+            "description": "Persistent identifier for a term registered in the InterLex project.",
+            "format": "iri",
+            "name": "interlexIdentifier",
+            "type": "string"
+          },
+          "https://openminds.om-i.org/props/knowledgeSpaceLink": {
+            "description": "Persistent link to an encyclopedia entry in the Knowledge Space project.",
+            "format": "iri",
+            "name": "knowledgeSpaceLink",
+            "type": "string"
+          },
+          "https://openminds.om-i.org/props/name": {
+            "description": "Word or phrase that constitutes the distinctive designation of a being or thing.",
+            "name": "name",
+            "type": "string"
+          },
+          "https://openminds.om-i.org/props/preferredOntologyIdentifier": {
+            "description": "Persistent identifier of a preferred ontological term.",
+            "format": "iri",
+            "name": "preferredOntologyIdentifier",
+            "type": "string"
+          },
+          "https://openminds.om-i.org/props/synonym": {
+            "description": "Words or expressions used in the same language that have the same or nearly the same meaning in some or all senses.",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "name": "synonym",
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "@id",
+          "@type",
+          "https://openminds.om-i.org/props/name"
+        ],
+        "title": "Disease",
+        "type": "object"
+      },
+      "prompt": "Produce one JSON instance that validates against the following schema. Any valid instance is acceptable. Reason about its requirements before answering. Return only the JSON instance as your final answer.\nSchema:\n{\"$id\": \"https://openminds.om-i.org/types/Disease?format=json-schema\", \"$schema\": \"http://json-schema.org/draft-07/schema#\", \"description\": \"Structured information on a disease.\", \"properties\": {\"@id\": {\"description\": \"Metadata node identifier.\", \"type\": \"string\"}, \"@type\": {\"const\": \"https://openminds.om-i.org/types/Disease\", \"description\": \"Metadata schema identifier.\", \"type\": \"string\"}, \"https://openminds.om-i.org/props/definition\": {\"description\": \"Short, but precise statement of the meaning of a word, word group, sign or a symbol.\", \"name\": \"definition\", \"type\": \"string\"}, \"https://openminds.om-i.org/props/description\": {\"description\": \"Longer statement or account giving the characteristics of someone or something.\", \"name\": \"description\", \"type\": \"string\"}, \"https://openminds.om-i.org/props/interlexIdentifier\": {\"description\": \"Persistent identifier for a term registered in the InterLex project.\", \"format\": \"iri\", \"name\": \"interlexIdentifier\", \"type\": \"string\"}, \"https://openminds.om-i.org/props/knowledgeSpaceLink\": {\"description\": \"Persistent link to an encyclopedia entry in the Knowledge Space project.\", \"format\": \"iri\", \"name\": \"knowledgeSpaceLink\", \"type\": \"string\"}, \"https://openminds.om-i.org/props/name\": {\"description\": \"Word or phrase that constitutes the distinctive designation of a being or thing.\", \"name\": \"name\", \"type\": \"string\"}, \"https://openminds.om-i.org/props/preferredOntologyIdentifier\": {\"description\": \"Persistent identifier of a preferred ontological term.\", \"format\": \"iri\", \"name\": \"preferredOntologyIdentifier\", \"type\": \"string\"}, \"https://openminds.om-i.org/props/synonym\": {\"description\": \"Words or expressions used in the same language that have the same or nearly the same meaning in some or all senses.\", \"items\": {\"type\": \"string\"}, \"minItems\": 1, \"name\": \"synonym\", \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"@id\", \"@type\", \"https://openminds.om-i.org/props/name\"], \"title\": \"Disease\", \"type\": \"object\"}",
+      "status": "unsupported_schema",
+      "output": "",
+      "normalized_output": "",
+      "errors": [
+        {
+          "message": "Unimplemented keys: [\"uniqueItems\"]"
+        }
+      ],
+      "compiler_warnings": [],
+      "normalization_edits": [
+        {
+          "rule": "nonasserting-format",
+          "path": [
+            "properties",
+            "https://openminds.om-i.org/props/preferredOntologyIdentifier",
+            "format"
+          ],
+          "before": "iri"
+        },
+        {
+          "rule": "nonasserting-format",
+          "path": [
+            "properties",
+            "https://openminds.om-i.org/props/knowledgeSpaceLink",
+            "format"
+          ],
+          "before": "iri"
+        },
+        {
+          "rule": "nonasserting-format",
+          "path": [
+            "properties",
+            "https://openminds.om-i.org/props/interlexIdentifier",
+            "format"
+          ],
+          "before": "iri"
+        }
+      ],
+      "stop_reason": "Unimplemented keys: [\"uniqueItems\"]",
+      "generation_calls": [],
+      "continuation": null,
+      "continuation_source": null
+    }
+  ]
+}
