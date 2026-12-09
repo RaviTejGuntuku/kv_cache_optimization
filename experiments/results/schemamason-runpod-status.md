@@ -663,3 +663,13 @@ Broader gates remain 3/7. Results and handoff:
 `experiments/results/schemamason-local-admission-resume-20261209/RESULTS.md`.
 Raw CPU certificates and adversarial traces are under `cpu-final/` and
 `stress-final/` in that folder; hashes recorded in `SHA256SUMS`.
+
+## Active rejected-cohort cold/warm rerun — 2026-12-09 15:25 Central
+
+Pod rt6slyqmjwdsl3 restarted on the same A100-SXM4-80GB used previously; $2.19/h.
+Qwen3-8B then Qwen3-4B, SchemaMason only, 52 prior refusals/model, separate cold/warm
+requests, strict determinism. Target results by 16:10 Central. Guard enabled with
+two-hour backstop. Current: package/bootstrap setup; 0 measured cells.
+Configuration/results: experiments/results/schemamason-rejected-warm-cold-20261209/CONFIGURATION_AND_RESULTS.md.
+Local raw destination: experiments/results/schemamason-rejected-warm-cold-20261209/raw.
+Stop not yet confirmed for this new session; pod is RUNNING.
