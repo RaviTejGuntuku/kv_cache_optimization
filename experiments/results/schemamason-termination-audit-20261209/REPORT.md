@@ -1,6 +1,6 @@
 # Termination stress and admission audit — December 9, 2026
 
-444 admitted production-mask executions terminated with independently schema-valid JSON. No admitted execution failed, exhausted its answer/context budget, reached the observation cutoff, or returned invalid JSON. These finite tests strengthen confidence; they are not a universal proof or semantic-accuracy measurement.
+448 admitted production-mask executions terminated with independently schema-valid JSON. No admitted execution failed, exhausted its answer/context budget, reached the observation cutoff, or returned invalid JSON. These finite tests strengthen confidence; they are not a universal proof or semantic-accuracy measurement.
 
 ## What ran
 
@@ -9,6 +9,7 @@
 | Four actual pinned tokenizers, normal model context windows | 188 | 88 | 4 |
 | Mistral tokenizer, explicit diagnostic 1,000,000-token window | 64 | 9 | 0 |
 | 64 generated schemas × 3 adversaries, reference byte tokenizer | 192 | 0 | 0 |
+| Production-size4096-byte holes, actual Mistral tokenizer/window | 4 | 0 | 0 |
 
 Normal-window runs use Mistral7B, Nemo, Qwen8B and Qwen14B. Four selectors prefer extension, whitespace, long tokens, or a seeded random token ranking; EOS is chosen only when every non-EOS token is blocked. The generated cohort varies ranking by seed. Features include bounded strings, Unicode/patterns, integers, decimals, mixed/string enums, lists, uniqueness, tuples, optional properties, escaped paths, maps, nested records and disjoint branches. A numeric contains fixture was structurally unsupported in each real-tokenizer preparation; the separate large-window cohort tests a supported string contains fixture instead. These are explicitly development fixtures, not benchmark accuracy tasks.
 
@@ -31,3 +32,7 @@ The initial real-tokenizer runner completed Mistral and stopped before Nemo beca
 Raw cohort directories are siblings of this report, named `schemamason-termination-stress-20261209`, `schemamason-termination-stress-20261209-remaining`, `schemamason-large-context-stress-20261209`, and `schemamason-generated-stress-v2-20261209`. Coverage: `schemamason-admission-coverage-v4-20261209/coverage.json`. Reproducible drivers: experiments/analysis/schemamason_{termination_stress,large_context_stress,generated_termination_stress}.py. No original GPU scores were changed.
 
 The separate A40 GPU pilot compares the two committed runtime optimizations with their unchanged admission-v3 control, preserving matched prompts and masks. It does not mix this admission-v4 change into the speed comparison. GPU smoke, end-to-end timings, semantic-equivalence verification and stop confirmation remain in progress. Broader project gates are not reassessed by this finite stress evidence.
+
+## Full production hole limits
+
+Four additional actual-Mistral adversarial executions use the original4096-byte hole budget and32768-token context window: unconstrained strings and `^a*b$` strings, each with extension/whitespace preference. All four reach exactly4096 serialized bytes and4097 selected tokens including EOS, terminate schema-valid, and stay below their admitted context bound. The suffix-required strings retain the mandatory `b` before closure. Evidence: `schemamason-full-hole-stress-20261209/`; driver `experiments/analysis/schemamason_full_hole_stress.py`. This directly exercises long repeated patterns/whitespace at production limits.
