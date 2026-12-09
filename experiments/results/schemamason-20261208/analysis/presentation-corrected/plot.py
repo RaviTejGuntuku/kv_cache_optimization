@@ -32,7 +32,7 @@ for ax,model,title in zip(axes.flat,models,titles):
    if v: ax.text(left[i]+v/2,i,str(v),ha='center',va='center',color='white' if st in ['valid_completion','runtime_failure','invalid_json'] else 'black')
   left=[a+b for a,b in zip(left,vals)]
  assert left==[60]*4
- ax.invert_yaxis();ax.set_xlim(0,60);ax.set_title(title);ax.set_xlabel('Scheduled tasks (60 per method)')
+ ax.invert_yaxis();ax.set_xlim(0,60);context=json.loads((Path('experiments/results/schemamason-final-token-20261209')/f'preflight-{model}'/'manifest.json').read_text())['context_limit'];ax.set_title(f'{title}\nContext window: {context:,} tokens',fontsize=13);ax.set_xlabel('Scheduled tasks (60 per method)')
 fig.suptitle('Schema outcomes · successes and failures',fontsize=20)
 fig.legend([Patch(facecolor=c,hatch='///' if s=='corrected_aot' else None) for c,s in zip(colors,statuses)],labels,loc='lower center',ncol=4,bbox_to_anchor=(.5,.045))
 
