@@ -609,3 +609,7 @@ Monitor 2026-12-09T19:57:59Z: full release=False; (model, cells, confirmed stopp
 ## Final completion — 2026-12-09 13:58 Central
 
 Both models completed 240/240 cells, worker exit 0. Raw results synced locally under experiments/results/schemamason-preparation-fix-20261209/raw/{qwen8b,qwen4b}. SHA256 checks passed: 1126 and 1094 files, zero mismatches. Both experiment pods confirmed EXITED: rt6slyqmjwdsl3 and 7y0m7my24649mc. Compute stopped; disks retained. Final secondary guard sync for Qwen4 differed only in SHA256.json timestamp (not measurement data); automatic deletion disabled for that stop. See completion-and-stop.json.
+
+## Final analysis — December 9, 2026
+
+480/480 cells complete and verified; both experiment pods EXITED. Reproducible local report: schemamason-preparation-fix-20261209/analysis/RESULTS.md; browser dashboard: schemamason-preparation-fix-20261209/analysis/index.html; slide-ready PNG/SVG and all-graphs.pdf; all 480 cell records in schemamason-preparation-fix-20261209/analysis/cells.csv. SchemaMason: 8/60 valid outputs, 7/60 joint schema+semantic passes, 1 unresolved semantic score per model; 45 context refusals and 7 AOT/compiler refusals per model. Matched schema-valid precompiled speedup vs XGrammar: 1.484x (8B), 1.431x (4B), n=8 each; compilation-inclusive 0.792x / 0.771x (slower). One measurement per cell, no stability claim. CPU masking on M-eval-140 is 7.1–7.3s of a 14.7s request. Broader gates remain 3/7.
