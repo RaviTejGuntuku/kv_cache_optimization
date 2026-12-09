@@ -1,0 +1,227 @@
+--- control/implementation/aot_masks.py
++++ optimized/implementation/aot_masks.py
+@@ -195,7 +195,18 @@
+         from implementation.run_semantic_tasks import exact_json
+         self.manifest['prepared_artifact_sha256'] = hashlib.sha256(exact_json(self.artifact).encode()).hexdigest()
+         self.manifest['source_artifact_sha256'] = hashlib.sha256(exact_json(compiled['artifact']).encode()).hexdigest()
++        self.prepare_semantic_codecs()
+         self.manifest['prepare_seconds'] = time.perf_counter() - started
++
++    def prepare_semantic_codecs(self):
++        """Resolve schema-wide menu descriptions once, before model execution."""
++        from implementation.literal_choice_prompt import literal_spec
++        capacity = self.manifest['semantic_index_capacity']
++        self.semantic_index_wires = tuple(str(i) for i in range(capacity))
++        self.semantic_index_domain = self.specs[key(semantic_index_spec(capacity))] if capacity else None
++        wires = self.manifest.get('semantic_literal_wires', [])
++        self.semantic_literal_inventory = frozenset(wires)
++        self.semantic_literal_domain = self.specs[key(literal_spec(wires))] if wires else None
+ 
+     @staticmethod
+     def _spec_allowance(spec):
+@@ -220,7 +231,8 @@
+ 
+     def make_native(self, spec, tokens, decision):
+         signature = key(spec)
+-        self.domain(spec)
++        if not self.sealed or signature not in self.registry:
++            raise RuntimeError('COMPLETION_INVARIANT_VIOLATION: unprepared mask domain')
+         prepared = self.specs[signature]
+         decision = dict(decision)
+         if spec['kind'] in ('string','number','dfa'):
+--- control/implementation/prepared_schema.py
++++ optimized/implementation/prepared_schema.py
+@@ -289,6 +289,7 @@
+             masks.client, masks.tokenizer, masks.vocab_size = holes.client, tokenizer, vocab_size
+             masks.registry, masks.specs = payload['registry'], payload['specs']
+             masks.manifest = payload['manifest']
++            masks.prepare_semantic_codecs()
+             masks.max_value_bytes = payload['max_value_bytes']
+             masks.serial, masks.sealed, masks.prepare_seconds = 0, True, 0.0
+             masks.syntax = {}
+--- control/implementation/semantic_question_generation.py
++++ optimized/implementation/semantic_question_generation.py
+@@ -15,7 +15,6 @@
+ from implementation.sequential_holes import append_prompt_ids, common_prefix_length, aggregate_mask_metrics
+ from implementation.semantic_question_prompt import build_context, render_question, acknowledge_choice, Kind
+ from implementation.semantic_question_lowering import OptionRegistry, lower_decision
+-from implementation.aot_masks import semantic_index_spec
+ 
+ PROTOCOL = 'semantic-questions-v1'
+ 
+@@ -33,20 +32,35 @@
+ 
+     def mask(self, logits):
+         import torch
+-        self.runtime.send({'op': 'mask'})
++        self.runtime.send({'op': 'mask', 'mask_encoding': 'bitset_hex_lsb'})
+         response = self.runtime.receive()
+         if response.get('status') != 'stream_mask':
+             raise RuntimeError('LOCAL_MASK_FAILED: ' + exact_json(response))
+-        allowed = torch.tensor(response['allowed'], dtype=torch.bool, device=logits.device)
++        # The native mask already lives on the host. Compute its diagnostics
++        # there before uploading, rather than downloading it again for hashing.
++        if 'allowed_bitset_hex' in response:
++            import numpy as np
++            size = response['vocabulary_size']
++            packed = bytes.fromhex(response['allowed_bitset_hex'])
++            if size != logits.numel() or len(packed) != (size + 7) // 8:
++                raise RuntimeError('LOCAL_MASK_INVALID_VOCABULARY_OR_EMPTY')
++            bits = np.unpackbits(np.frombuffer(packed, dtype=np.uint8), bitorder='little', count=size)
++            host_allowed = torch.from_numpy(bits.view(np.bool_))
++        else:
++            # Older frozen runtimes ignore the requested encoding.
++            host_allowed = torch.tensor(response['allowed'], dtype=torch.bool, device='cpu')
+         for token in self.eos:
+-            allowed[token] = response['can_finish']
+-        if allowed.numel() != logits.numel() or not bool(allowed.any()):
++            host_allowed[token] = response['can_finish']
++        allowed_tokens = int(host_allowed.sum())
++        if host_allowed.numel() != logits.numel() or not allowed_tokens:
+             raise RuntimeError('LOCAL_MASK_INVALID_VOCABULARY_OR_EMPTY')
+-        row = dict(argmax_token=int(logits.argmax()),
+-                   argmax_blocked=not bool(allowed[logits.argmax()]),
+-                   allowed_tokens=int(allowed.sum()), prefix_bytes=len(self.wire),
+-                   eos_allowed=any(bool(allowed[t]) for t in self.eos),
+-                   mask_sha256=hashlib.sha256(bytes(allowed.cpu().tolist())).hexdigest())
++        argmax_token = int(logits.argmax())
++        row = dict(argmax_token=argmax_token,
++                   argmax_blocked=not bool(host_allowed[argmax_token]),
++                   allowed_tokens=allowed_tokens, prefix_bytes=len(self.wire),
++                   eos_allowed=any(bool(host_allowed[t]) for t in self.eos),
++                   mask_sha256=hashlib.sha256(host_allowed.numpy().tobytes()).hexdigest())
++        allowed = host_allowed.to(device=logits.device)
+         if self.measure:
+             probabilities = torch.softmax(logits.float() / (self.temperature or 1.), dim=-1)
+             if not bool(torch.isfinite(probabilities).all()):
+@@ -149,8 +163,8 @@
+             lowered = lower_decision(case, decision, registry)
+             literal_wires = linked.manifest.get('semantic_literal_wires', [])
+             if template_bundle is not None and template_bundle.renderer in {'deterministic-local-v3', 'deterministic-local-v4'}:
+-                from implementation.literal_choice_prompt import literal_question, literal_spec
+-                lowered = literal_question(lowered, literal_wires)
++                from implementation.literal_choice_prompt import literal_question
++                lowered = literal_question(lowered, linked.semantic_literal_inventory)
+             literal = lowered.question.choice_encoding == 'literal'
+ 
+             question = (short_question(case, decision, lowered) if short_backend else
+@@ -195,20 +209,21 @@
+             elif literal:
+                 values = [exact_json(o.value) for o in lowered.question.options]
+                 budget = max(len(v.encode('utf-8')) for v in values) + 1
+-                active = linked.make_native(literal_spec(literal_wires), budget,
+-                    dict(max_value_bytes=budget-1, excluded_wires=[v for v in literal_wires if v not in values]))
++                allowed_values = set(values)
++                active = linked.make_native(linked.semantic_literal_domain, budget,
++                    dict(max_value_bytes=budget-1, excluded_wires=[v for v in literal_wires if v not in allowed_values]))
+                 engine = MaskEngine(active, 'semantic_literal_choices', mode=2,
+                                     temperature=temperature, measure=measure_mass)
+             elif lowered.stable_to_runtime:
+                 # Finite answer IDs are representation-only; map once after the
+                 # answer. Never renumber a previously exposed semantic option.
+-                values = [str(i) for i in lowered.stable_to_runtime]
++                values = {str(i) for i in lowered.stable_to_runtime}
+                 upper = linked.manifest['semantic_index_capacity']
+                 budget = len(str(upper - 1)) + 1
+                 if max(lowered.stable_to_runtime) >= upper:
+                     raise RuntimeError('SEMANTIC_INDEX_INVENTORY_MISMATCH')
+-                full = [str(i) for i in range(upper)]
+-                active = linked.make_native(semantic_index_spec(upper), budget,
++                full = linked.semantic_index_wires
++                active = linked.make_native(linked.semantic_index_domain, budget,
+                     dict(excluded_wires=[v for v in full if v not in values]))
+                 engine = MaskEngine(active, 'stable_semantic_indices', mode=2,
+                                     temperature=temperature, measure=measure_mass)
+--- control/implementation/mask_modes.py
++++ optimized/implementation/mask_modes.py
+@@ -85,7 +85,7 @@
+         import torch
+         if self.closed:
+             raise RuntimeError('MASK_ENGINE_CLOSED')
+-        original = logits.clone()
++        original = logits
+         # Zero probes recover the actual token mask even if an original logit is
+         # already -inf. Hard masks are required to preserve all allowed logits.
+         def allowed(mask):
+@@ -106,17 +106,19 @@
+                 raise RuntimeError('NONFINITE_PREMASK_DISTRIBUTION')
+             def removed(bits):
+                 return max(0.0, min(1.0, float(probabilities[~bits].sum().item())))
++            host_allowed = active_allowed.detach().cpu()
++            argmax_token = int(original.argmax())
+             row = dict(removed_mass=removed(active_allowed),
+-                       mask_sha256=hashlib.sha256(bytes(active_allowed.cpu().tolist())).hexdigest(),
+-                       argmax_blocked=not bool(active_allowed[original.argmax()].item()),
+-                       argmax_token=int(original.argmax()), allowed_tokens=int(active_allowed.sum()))
++                       mask_sha256=hashlib.sha256(host_allowed.numpy().tobytes()).hexdigest(),
++                       argmax_blocked=not bool(host_allowed[argmax_token]),
++                       argmax_token=argmax_token, allowed_tokens=int(host_allowed.sum()))
+             if self.eos_ids is not None:
+-                row['eos_allowed'] = any(bool(active_allowed[t]) for t in self.eos_ids)
++                row['eos_allowed'] = any(bool(host_allowed[t]) for t in self.eos_ids)
+             if syntax_allowed is not None:
+                 row['syntax_removed_mass'] = removed(syntax_allowed)
+                 row['additional_constraint_mass'] = max(0.0, row['removed_mass'] - row['syntax_removed_mass'])
+             self.steps.append(row)
+-        logits.copy_(original.masked_fill(~active_allowed, -float('inf')))
++        logits.masked_fill_(~active_allowed, -float('inf'))
+         if self.completion_control is not None:
+             self.completion_control.apply(logits, active_allowed)
+ 
+--- control/implementation/runtime/main.cpp
++++ optimized/implementation/runtime/main.cpp
+@@ -20,6 +20,22 @@
+ #include "fieldwise_record.hpp"
+ using J = nlohmann::ordered_json;
+ struct Stop { J response; };
++J local_mask_response(const std::vector<bool>& allowed,bool can_finish,const J& command) {
++    J response={{"status","stream_mask"},{"can_finish",can_finish}};
++    if(command.value("mask_encoding",std::string{})=="bitset_hex_lsb") {
++        static constexpr char hex[]="0123456789abcdef";
++        std::string packed;packed.reserve(2*((allowed.size()+7)/8));
++        for(size_t offset=0;offset<allowed.size();offset+=8) {
++            unsigned char byte=0;
++            for(size_t bit=0;bit<8 && offset+bit<allowed.size();++bit)
++                if(allowed[offset+bit]) byte|=1u<<bit;
++            packed+=hex[byte>>4];packed+=hex[byte&15];
++        }
++        response["allowed_bitset_hex"]=packed;
++        response["vocabulary_size"]=allowed.size();
++    } else response["allowed"]=allowed;
++    return response;
++}
+ void error(const std::string& code, const std::string& detail) {
+     throw Stop{J{{"status","error"},{"code",code},{"message",detail}}};
+ }
+@@ -534,7 +550,7 @@
+                         {"single_byte_coverage",local_answers.vocabulary->byte_coverage()},
+                         {"completion_token_upper_bound",bound()}}.dump()<<'\n'<<std::flush;
+                 } else if(operation=="mask") {
+-                    J mask=J::array();
++                    std::vector<bool> mask;
+                     if(command.contains("vocabulary")) {
+                         for(const auto& token:command.at("vocabulary")) {
+                             const auto wire=bytes(token);bool allowed=false;
+@@ -550,8 +566,9 @@
+                         }
+                         mask=allowed;
+                     }
+-                    std::cout<<J{{"status","stream_mask"},{"allowed",mask},{"can_finish",complete()},
+-                        {"completion_token_upper_bound",bound()}}.dump()<<'\n'<<std::flush;
++                    auto response=local_mask_response(mask,complete(),command);
++                    response["completion_token_upper_bound"]=bound();
++                    std::cout<<response.dump()<<'\n'<<std::flush;
+                 } else if(operation=="accept") {
+                     accept(bytes(command.at("bytes")));size_t minimum=SIZE_MAX;
+                     for(const auto& f:frontiers) minimum=std::min(minimum,f.minimum_completion_bytes());
+@@ -593,8 +610,8 @@
+                     std::cout<<J{{"status","stream_vocabulary"},{"single_byte_coverage",local_answers.vocabulary->byte_coverage()}}.dump()<<'\n'<<std::flush;
+                 } else if(operation=="mask") {
+                     if(!local_answers.vocabulary) error("INVALID_REQUEST","Register vocabulary first");
+-                    std::cout<<J{{"status","stream_mask"},{"allowed",scalar.mask(frontier,*local_answers.vocabulary)},
+-                        {"can_finish",scalar.complete(frontier)}}.dump()<<'\n'<<std::flush;
++                    std::cout<<local_mask_response(scalar.mask(frontier,*local_answers.vocabulary),
++                        scalar.complete(frontier),command).dump()<<'\n'<<std::flush;
+                 } else if(operation=="accept") {
+                     if(!scalar.accept(frontier,command.at("bytes").get<std::vector<unsigned char>>())) error("MODEL_OUTPUT_INVALID","Scalar leaves feasible array frontier");
+                     std::cout<<J{{"status","need_local_input"},{"prefix_bytes",scalar.bytes()},{"can_finish",scalar.complete(frontier)}}.dump()<<'\n'<<std::flush;

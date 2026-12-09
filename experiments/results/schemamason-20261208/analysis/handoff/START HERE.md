@@ -27,3 +27,5 @@ All graphs describe the frozen GPU experiment, with the adjudication overlay. No
 All four experiment pods were confirmed stopped after syncing; no new GPU session was started for this handoff. Raw artifacts remain in the project rather than duplicating the large dataset onto the Desktop. This folder contains portable presentation exports and references to the raw evidence.
 
 Latest CPU check: **Adversarial Termination Check.md** and **Adversarial Termination Evidence/**. All eight overflow configurations and the timeout configuration reject before selection; an admitted EOS-resistant control terminates.
+
+Latest GPU result: **GPU Performance Pilot/** contains the 120-request paired experiment, means/medians, all observations, component timings and confirmed stop status. Mean latency decreased 2.6% including compilation and 4.8% with a precompiled schema; the primary task-median speedup missed the 5% full-rerun gate.
