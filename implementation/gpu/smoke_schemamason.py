@@ -21,11 +21,13 @@ def main():
         stage='compare', systems=['ours','xgrammar_any_order','llguidance','unconstrained'],
         semantic_scoring='revised60-facts-v1')
     a.output.mkdir(parents=True, exist_ok=False)
-    task = dict(id='synthetic-schemamason-smoke', input='Return the record: color is blue, count is 2.',
+    task = dict(id='synthetic-schemamason-smoke', input={'kind':'extraction', 'prompt_or_description':'Return the record: color is blue, count is 2.'},
         schema={'type':'object','properties':{'color':{'enum':['red','blue']},
             'count':{'type':'integer','minimum':0,'maximum':3}},
             'required':['color','count'],'additionalProperties':False},
         reference={'color':'blue','count':2})
+    from implementation.experiment1_gpu import instruction
+    assert instruction(task)
     bundle = load_template_bundle(Path('experiments/specs/prompt_optimization_tacc/deterministic_local_v3.json'))
     ev = LocalEvaluator(args)
     try:
