@@ -341,3 +341,27 @@ Monitor 2026-12-09T17:40:38Z: full release=True; (model, cells, confirmed stoppe
 User explicitly answered: "Yes—disable both; I accept continued billing". Unloaded launchd services for current Qwen4 and replacement Qwen8, plus original failed Qwen8 guard. Verified no schemamason-qwen-final service remains loaded. Other unrelated pod guards remain untouched; default backup profile resolves a different historical pod name and refuses unrelated pods. AUTOMATIC_STOPS_DISABLED exists in this run folder. Monitor now syncs/reports only and will not stop pods on completion or at 2 p.m.; it does not exit at the old deadline. Billing can continue until manual stop or guards are restored. Monitor PID is in monitor.pid; Mac idle sleep inhibited for its lifetime.
 
 IMPORTANT remaining limit: already-running Python workers retain their original 1796846340 (1:59 p.m.) internal administrative deadline. It cannot be changed merely by unloading launchd or editing the on-disk script. No active measured cell was interrupted or restarted. If still incomplete then, preserve reserved/unfinished cells and continue only unattempted cells in a separate segment; never repeat measured attempts. This continuation has NOT yet been implemented or armed. Per-cell 300-second generation limits and strict determinism are unchanged.
+
+Monitor 2026-12-09T17:45:12Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b_retry1', 10, False, False), ('qwen4b', 16, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
+
+Monitor 2026-12-09T17:45:46Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b_retry1', 13, False, False), ('qwen4b', 16, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
+
+Monitor 2026-12-09T17:48:05Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b_retry1', 13, False, False), ('qwen4b', 17, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
+
+Monitor 2026-12-09T17:48:39Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b_retry1', 13, False, False), ('qwen4b', 23, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
+
+Monitor 2026-12-09T17:49:13Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b_retry1', 13, False, False), ('qwen4b', 26, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
+
+Monitor 2026-12-09T17:51:28Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b_retry1', 14, False, False), ('qwen4b', 26, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
+
+Monitor 2026-12-09T17:52:02Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b_retry1', 16, False, False), ('qwen4b', 26, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
+
+Monitor 2026-12-09T17:55:59Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b_retry1', 16, False, False), ('qwen4b', 29, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
+
+December 9 bottleneck check: verified synced completed-result hashes against GPU copies. Qwen4 completed-row preparation ~1687s versus generation ~152s; Qwen8 ~842s versus ~104s at this checkpoint. Several SchemaMason cells spent 338–472s preparing before conservative context-admission rejection without generation. Code prepares masks/completion artifacts before request-specific admission. User authorizes early abort for repetitive sequences/whitespace; distinguish heuristic early-stop from elapsed-time timeout, retain prefix/tokens/trigger and never claim repetition proves nontermination. No new live repetition detector has been installed; the current dominant delay is preparation, where no generation tokens exist to inspect.
+
+## Live demo ready — 2026-12-09T18:00:11.614485+00:00
+
+Dedicated pod y36f31k9g9ua4y, Secure RTX4090, $0.89/hour, pinned Qwen3-8B. Server ready at http://127.0.0.1:8788 through SSH tunnel; raw SSE requests/results under experiments/results/schemamason-live-demo-20261209/raw/. Primary unchanged flight run 20261209T175344Z-72de8eee: unconstrained schema-invalid, XGrammar any_order+jump-forward schema-invalid, SchemaMason valid and reference-matching. Baselines emitted forbidden flightId for rebook. All eight raw primary files SHA-256 verified locally; real stream events verified before final results. Separate UI repeat and custom boolean smoke retained; no retries merged into primary. Static tests 5 pass, JS syntax/format preservation checked, real browser tests passed incl mobile width and exports. Historical fallback evidence hash-verified and explicitly labeled.
+
+Demo guards are OFF under user's continued-billing instruction, pod remains RUNNING for interactive use; no stop confirmed. Continuous sync PID recorded in demo sync.pid; tunnel PID in tunnel.pid. Do not duplicate servers. Source/usage root DEMO.md; compact results in demo RESULTS.md and flight-comparison.json. Easy access: ~/Desktop/SchemaMason Live Demo/. Existing two full-run pods and their monitor remain independent; original full workers still have the 1:59 p.m. application deadline despite billing guards being disabled. Do not claim the application deadline was removed. Gates remain 3/7.

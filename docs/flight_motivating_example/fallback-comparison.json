@@ -1,0 +1,438 @@
+[
+  {
+    "task_id": "M-eval-286",
+    "model": "Qwen/Qwen3-8B",
+    "evidence": "Existing synced GPU outputs; not a new run",
+    "systems": {
+      "unconstrained": {
+        "source": "experiments/results/schemamason-20261208/raw/asrr952rbfo6dm/__remote_paths/workspace/schemamason/results/full/evaluations/M-eval-286__unconstrained/result.json",
+        "sha256": "f6adc46dcbc961661ed021cdebfcb5244766569ecfafe136c3b0b4eecec823d0",
+        "status": "valid_completion",
+        "output": "{\n  \"scoby_batch_id\": \"KB-7F4B2C\",\n  \"fermentation_days\": 14,\n  \"starting_sg\": 1.05,\n  \"end_ph\": 3.1,\n  \"tea_varietal\": \"herbal\",\n  \"botanical_list\": [\n    \"hibiscus\",\n    \"lemon balm\",\n    \"rosehip\"\n  ],\n  \"sweetening_method\": \"juice\",\n  \"initial_brix_pct\": 11.8\n}",
+        "schema_valid_rechecked": true,
+        "errors": [],
+        "recorded_semantic_pass": true,
+        "recorded_validation_errors": []
+      },
+      "xgrammar_any_order": {
+        "source": "experiments/results/schemamason-20261208/raw/asrr952rbfo6dm/__remote_paths/workspace/schemamason/results/full/evaluations/M-eval-286__xgrammar_any_order/result.json",
+        "sha256": "634c420f102b191543626f195835db58c68860e02d5a80b16ddf7a9cff3e5570",
+        "status": "schema_invalid",
+        "output": "{  \n  \"scoby_batch_id\": \"KB-7F4B2C\",  \n  \"fermentation_days\": 14,  \n  \"starting_sg\": 1.05,  \n  \"end_ph\": 3.1,  \n  \"tea_varietal\": \"herbal\",  \n  \"botanical_list\": [\"hibiscus\", \"lemon balm\", \"rosehip\"],  \n  \"sweetening_method\": \"juice\"  \n}",
+        "schema_valid_rechecked": false,
+        "errors": [
+          "{'scoby_batch_id': 'KB-7F4B2C', 'fermentation_days': 14, 'starting_sg': 1.05, 'end_ph': 3.1, 'tea_varietal': 'herbal', 'botanical_list': ['hibiscus', 'lemon balm', 'rosehip'], 'sweetening_method': 'juice'} is not valid under any of the given schemas"
+        ],
+        "recorded_semantic_pass": false,
+        "recorded_validation_errors": [
+          {
+            "message": "{'scoby_batch_id': 'KB-7F4B2C', 'fermentation_days': 14, 'starting_sg': Decimal('1.05'), 'end_ph': Decimal('3.1'), 'tea_varietal': 'herbal', 'botanical_list': ['hibiscus', 'lemon balm', 'rosehip'], 'sweetening_method': 'juice'} is not valid under any of the given schemas",
+            "path": [],
+            "keyword": "oneOf"
+          }
+        ]
+      },
+      "ours": {
+        "source": "experiments/results/schemamason-20261208/raw/asrr952rbfo6dm/__remote_paths/workspace/schemamason/results/full/evaluations/M-eval-286__ours/result.json",
+        "sha256": "dc8ec6172bb26832c005b4dde8d93bfdfb7dcc984bc8ef4f2b3ad9f3fec8d541",
+        "status": "valid_completion",
+        "output": "{\"tea_varietal\":\"herbal\",\"scoby_batch_id\":\"KB-7F4B2C\",\"fermentation_days\":14,\"starting_sg\":1.050,\"botanical_list\":[\"hibiscus\",\"lemon balm\",\"rosehip\"],\"sweetening_method\":\"juice\",\"initial_brix_pct\":11.8,\"end_ph\":3.1}",
+        "schema_valid_rechecked": true,
+        "errors": [],
+        "recorded_semantic_pass": true,
+        "recorded_validation_errors": null
+      }
+    },
+    "schema": {
+      "type": "object",
+      "properties": {
+        "scoby_batch_id": {
+          "type": "string",
+          "pattern": "^KB-[A-Z0-9]{6}$",
+          "minLength": 8
+        },
+        "fermentation_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 90
+        },
+        "starting_sg": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1.2
+        },
+        "end_ph": {
+          "type": "number",
+          "minimum": 2.0,
+          "maximum": 7.0
+        },
+        "tea_varietal": {
+          "type": "string",
+          "enum": [
+            "black",
+            "green",
+            "oolong",
+            "herbal",
+            "pu-erh",
+            "mixed"
+          ]
+        },
+        "botanical_list": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 3
+          },
+          "minItems": 1
+        },
+        "sweetening_method": {
+          "type": "string",
+          "enum": [
+            "sucrose",
+            "honey",
+            "juice",
+            "maple"
+          ]
+        },
+        "sweetener_mass_g": {
+          "type": "number",
+          "minimum": 1
+        },
+        "initial_brix_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 50
+        }
+      },
+      "required": [
+        "scoby_batch_id",
+        "fermentation_days",
+        "starting_sg",
+        "sweetening_method"
+      ],
+      "if": {
+        "properties": {
+          "tea_varietal": {
+            "const": "herbal"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "botanical_list"
+        ]
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "sweetening_method": {
+              "const": "sucrose"
+            }
+          },
+          "required": [
+            "sweetening_method",
+            "sweetener_mass_g"
+          ]
+        },
+        {
+          "properties": {
+            "sweetening_method": {
+              "const": "honey"
+            }
+          },
+          "required": [
+            "sweetening_method",
+            "sweetener_mass_g"
+          ]
+        },
+        {
+          "properties": {
+            "sweetening_method": {
+              "const": "maple"
+            }
+          },
+          "required": [
+            "sweetening_method",
+            "sweetener_mass_g"
+          ]
+        },
+        {
+          "properties": {
+            "sweetening_method": {
+              "const": "juice"
+            }
+          },
+          "required": [
+            "sweetening_method",
+            "initial_brix_pct"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "input": {
+      "kind": "extraction",
+      "prompt_or_description": "Paragraph to extract from:\nOn October 12 we started a new kombucha run using SCOBY batch KB-7F4B2C. The brew fermented for 14 days; it began at a specific gravity of 1.050 and finished with a pH of 3.1. We used an herbal tea base composed of hibiscus, lemon balm, and rosehip to impart tartness and floral notes. For sweetening we added pressed apple-pear juice, measuring an initial Brix of 11.8% prior to fermentation. No cane sugar, honey, or maple syrup was used. The vessel was monitored at room temperature and this entry documents the batch identity, fermentation duration, starting gravity, ending acidity, tea type and botanicals, and the juice sweetening level for traceability.\n\nJSON Schema to follow:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"scoby_batch_id\": {\n      \"type\": \"string\",\n      \"pattern\": \"^KB-[A-Z0-9]{6}$\",\n      \"minLength\": 8\n    },\n    \"fermentation_days\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 90\n    },\n    \"starting_sg\": {\n      \"type\": \"number\",\n      \"minimum\": 1.0,\n      \"maximum\": 1.2\n    },\n    \"end_ph\": {\n      \"type\": \"number\",\n      \"minimum\": 2.0,\n      \"maximum\": 7.0\n    },\n    \"tea_varietal\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"black\",\n        \"green\",\n        \"oolong\",\n        \"herbal\",\n        \"pu-erh\",\n        \"mixed\"\n      ]\n    },\n    \"botanical_list\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"string\",\n        \"minLength\": 3\n      },\n      \"minItems\": 1\n    },\n    \"sweetening_method\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"sucrose\",\n        \"honey\",\n        \"juice\",\n        \"maple\"\n      ]\n    },\n    \"sweetener_mass_g\": {\n      \"type\": \"number\",\n      \"minimum\": 1\n    },\n    \"initial_brix_pct\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 50\n    }\n  },\n  \"required\": [\n    \"scoby_batch_id\",\n    \"fermentation_days\",\n    \"starting_sg\",\n    \"sweetening_method\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"tea_varietal\": {\n        \"const\": \"herbal\"\n      }\n    }\n  },\n  \"then\": {\n    \"required\": [\n      \"botanical_list\"\n    ]\n  },\n  \"oneOf\": [\n    {\n      \"properties\": {\n        \"sweetening_method\": {\n          \"const\": \"sucrose\"\n        }\n      },\n      \"required\": [\n        \"sweetening_method\",\n        \"sweetener_mass_g\"\n      ]\n    },\n    {\n      \"properties\": {\n        \"sweetening_method\": {\n          \"const\": \"honey\"\n        }\n      },\n      \"required\": [\n        \"sweetening_method\",\n        \"sweetener_mass_g\"\n      ]\n    },\n    {\n      \"properties\": {\n        \"sweetening_method\": {\n          \"const\": \"maple\"\n        }\n      },\n      \"required\": [\n        \"sweetening_method\",\n        \"sweetener_mass_g\"\n      ]\n    },\n    {\n      \"properties\": {\n        \"sweetening_method\": {\n          \"const\": \"juice\"\n        }\n      },\n      \"required\": [\n        \"sweetening_method\",\n        \"initial_brix_pct\"\n      ]\n    }\n  ],\n  \"additionalProperties\": false\n}\n\nInstructions: Extract the data from the paragraph above and produce a single JSON object that exactly conforms to the provided JSON Schema. Include only the fields required by the schema and any optional fields that are present in the text. Do not output any explanatory text, only the JSON object. Ensure keys and value types match the schema constraints (e.g., integers where required)."
+    }
+  },
+  {
+    "task_id": "M-eval-267",
+    "model": "Qwen/Qwen3-8B",
+    "evidence": "Existing synced GPU outputs; not a new run",
+    "systems": {
+      "unconstrained": {
+        "source": "experiments/results/schemamason-20261208/raw/asrr952rbfo6dm/__remote_paths/workspace/schemamason/results/full/evaluations/M-eval-267__unconstrained/result.json",
+        "sha256": "04e85f1c8664895065fe4965fd8c04a8f1d033333c17f28b5bed921402a6e89e",
+        "status": "valid_completion",
+        "output": "{\n  \"vessel_hull_code\": \"HULL-8721A\",\n  \"inspection_class\": \"structural\",\n  \"plating_micron_measurements\": [2100.5, 2098.0, 2110, 2105.25, 2099.75]\n}",
+        "schema_valid_rechecked": true,
+        "errors": [],
+        "recorded_semantic_pass": true,
+        "recorded_validation_errors": []
+      },
+      "xgrammar_any_order": {
+        "source": "experiments/results/schemamason-20261208/raw/asrr952rbfo6dm/__remote_paths/workspace/schemamason/results/full/evaluations/M-eval-267__xgrammar_any_order/result.json",
+        "sha256": "908e2ee513b1294cf75f16b22217423390760995eb833fe0634868410ece530d",
+        "status": "schema_invalid",
+        "output": "{  \n  \"vessel_hull_code\": \"HULL-8721A\",  \n  \"inspection_class\": \"structural\"  \n}",
+        "schema_valid_rechecked": false,
+        "errors": [
+          "{'vessel_hull_code': 'HULL-8721A', 'inspection_class': 'structural'} is not valid under any of the given schemas"
+        ],
+        "recorded_semantic_pass": false,
+        "recorded_validation_errors": [
+          {
+            "message": "{'vessel_hull_code': 'HULL-8721A', 'inspection_class': 'structural'} is not valid under any of the given schemas",
+            "path": [],
+            "keyword": "oneOf"
+          }
+        ]
+      },
+      "ours": {
+        "source": "experiments/results/schemamason-20261208/raw/asrr952rbfo6dm/__remote_paths/workspace/schemamason/results/full/evaluations/M-eval-267__ours/result.json",
+        "sha256": "02fa8a584428bad3ae2374e60c7513aac0c62c1dca5f38b2dd567ee63533fdc3",
+        "status": "valid_completion",
+        "output": "{\"vessel_hull_code\":\"HULL-8721A\",\"inspection_class\":\"structural\",\"plating_micron_measurements\":[2100.5,2098.0,2110,2105.25,2099.75]}",
+        "schema_valid_rechecked": true,
+        "errors": [],
+        "recorded_semantic_pass": true,
+        "recorded_validation_errors": null
+      }
+    },
+    "schema": {
+      "type": "object",
+      "properties": {
+        "vessel_hull_code": {
+          "type": "string"
+        },
+        "inspection_class": {
+          "type": "string",
+          "enum": [
+            "structural",
+            "safety",
+            "hydrographic"
+          ]
+        },
+        "turbidity_ntu": {
+          "type": "number",
+          "minimum": 0
+        },
+        "bilge_sedimentation_rate": {
+          "type": "number",
+          "minimum": 0
+        },
+        "plating_micron_measurements": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 1,
+          "maxItems": 10
+        }
+      },
+      "required": [
+        "vessel_hull_code",
+        "inspection_class"
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "inspection_class": {
+              "const": "structural"
+            }
+          },
+          "required": [
+            "plating_micron_measurements"
+          ]
+        },
+        {
+          "properties": {
+            "inspection_class": {
+              "const": "hydrographic"
+            }
+          },
+          "required": [
+            "turbidity_ntu"
+          ]
+        },
+        {
+          "properties": {
+            "inspection_class": {
+              "const": "safety"
+            }
+          },
+          "required": [
+            "bilge_sedimentation_rate"
+          ]
+        }
+      ]
+    },
+    "input": {
+      "kind": "extraction",
+      "prompt_or_description": "Paragraph to extract from:\nDuring the scheduled drydock survey aboard vessel HULL-8721A, the structural inspection focused on hull plating condition along the starboard bilge and midships sections. The inspection class was recorded as structural. Using a calibrated ultrasonic gauge we took five spot thickness readings in microns: 2100.5, 2098.0, 2110, 2105.25 and 2099.75. Visual assessment noted no through-thickness corrosion, and weld seams appeared sound. The port side was not measured during this pass because access was limited; follow-up measurements are planned. No hydrographic or safety-specific measurements were taken during this visit. All readings were taken at ambient temperature and logged against the hull station markers for future comparison.\n\nJSON Schema (use this to validate the extracted JSON):\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"vessel_hull_code\": {\n      \"type\": \"string\"\n    },\n    \"inspection_class\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"structural\",\n        \"safety\",\n        \"hydrographic\"\n      ]\n    },\n    \"turbidity_ntu\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    },\n    \"bilge_sedimentation_rate\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    },\n    \"plating_micron_measurements\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"number\",\n        \"minimum\": 0\n      },\n      \"minItems\": 1,\n      \"maxItems\": 10\n    }\n  },\n  \"required\": [\n    \"vessel_hull_code\",\n    \"inspection_class\"\n  ],\n  \"oneOf\": [\n    {\n      \"properties\": {\n        \"inspection_class\": {\n          \"const\": \"structural\"\n        }\n      },\n      \"required\": [\n        \"plating_micron_measurements\"\n      ]\n    },\n    {\n      \"properties\": {\n        \"inspection_class\": {\n          \"const\": \"hydrographic\"\n        }\n      },\n      \"required\": [\n        \"turbidity_ntu\"\n      ]\n    },\n    {\n      \"properties\": {\n        \"inspection_class\": {\n          \"const\": \"safety\"\n        }\n      },\n      \"required\": [\n        \"bilge_sedimentation_rate\"\n      ]\n    }\n  ]\n}\n\nTask: Extract the required information from the paragraph above and produce a JSON object that exactly conforms to the provided schema. Include only the fields that are present and relevant based on the paragraph. Because the paragraph indicates a structural inspection, the output must include plating_micron_measurements and must not include hydrographic or safety-only fields. Output only the JSON object and nothing else."
+    }
+  },
+  {
+    "task_id": "M-eval-290",
+    "model": "Qwen/Qwen3-8B",
+    "evidence": "Existing synced GPU outputs; not a new run",
+    "systems": {
+      "unconstrained": {
+        "source": "experiments/results/schemamason-20261208/raw/asrr952rbfo6dm/__remote_paths/workspace/schemamason/results/full/evaluations/M-eval-290__unconstrained/result.json",
+        "sha256": "b9b3c7bcb78b096a24cd8aaee03dd217dceb3775f805ed33c720c645aceb8bf6",
+        "status": "valid_completion",
+        "output": "{\"batch_tag\":\"LEA-103-B\",\"ripening_jar_id\":\"RJ0456\",\"age_weeks\":6,\"fermentation_method\":\"washed\",\"brine_density_sg\":1.18,\"salt_concentration_pct\":3.5}",
+        "schema_valid_rechecked": true,
+        "errors": [],
+        "recorded_semantic_pass": true,
+        "recorded_validation_errors": []
+      },
+      "xgrammar_any_order": {
+        "source": "experiments/results/schemamason-20261208/raw/asrr952rbfo6dm/__remote_paths/workspace/schemamason/results/full/evaluations/M-eval-290__xgrammar_any_order/result.json",
+        "sha256": "3fa439c6f9aa6729c12c62f65f2cecdc3d1e239aa8bd0fd24f204c0f5b1fb2fb",
+        "status": "schema_invalid",
+        "output": "{  \n  \"batch_tag\": \"LEA-103-B\",  \n  \"ripening_jar_id\": \"RJ0456\",  \n  \"age_weeks\": 6,  \n  \"fermentation_method\": \"washed\"  \n}",
+        "schema_valid_rechecked": false,
+        "errors": [
+          "{'batch_tag': 'LEA-103-B', 'ripening_jar_id': 'RJ0456', 'age_weeks': 6, 'fermentation_method': 'washed'} is not valid under any of the given schemas"
+        ],
+        "recorded_semantic_pass": false,
+        "recorded_validation_errors": [
+          {
+            "message": "{'batch_tag': 'LEA-103-B', 'ripening_jar_id': 'RJ0456', 'age_weeks': 6, 'fermentation_method': 'washed'} is not valid under any of the given schemas",
+            "path": [],
+            "keyword": "oneOf"
+          }
+        ]
+      },
+      "ours": {
+        "source": "experiments/results/schemamason-20261208/raw/asrr952rbfo6dm/__remote_paths/workspace/schemamason/results/full/evaluations/M-eval-290__ours/result.json",
+        "sha256": "99f611975707baa2bdc1f0113c8ae89caa3583449300fc3ef30f3a39b4c45d01",
+        "status": "valid_completion",
+        "output": "{\"batch_tag\":\"LEA-103-B\",\"ripening_jar_id\":\"RJ0456\",\"age_weeks\":6,\"fermentation_method\":\"washed\",\"brine_density_sg\":1.18,\"salt_concentration_pct\":3.5}",
+        "schema_valid_rechecked": true,
+        "errors": [],
+        "recorded_semantic_pass": true,
+        "recorded_validation_errors": null
+      }
+    },
+    "schema": {
+      "type": "object",
+      "properties": {
+        "batch_tag": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}-[0-9]{3}-B$"
+        },
+        "ripening_jar_id": {
+          "type": "string",
+          "pattern": "^RJ[0-9]{4}$"
+        },
+        "age_weeks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fermentation_method": {
+          "type": "string",
+          "enum": [
+            "washed",
+            "bloomy",
+            "natural",
+            "blue"
+          ]
+        },
+        "rind_mois_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "brine_density_sg": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1.3
+        },
+        "penicillium_species": {
+          "type": "string",
+          "pattern": "^P\\.\\s[A-Za-z]+$"
+        },
+        "salt_concentration_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "batch_tag",
+        "ripening_jar_id",
+        "fermentation_method",
+        "age_weeks"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "fermentation_method": {
+              "const": "washed"
+            }
+          },
+          "required": [
+            "brine_density_sg",
+            "salt_concentration_pct"
+          ]
+        },
+        {
+          "properties": {
+            "fermentation_method": {
+              "const": "blue"
+            }
+          },
+          "required": [
+            "penicillium_species"
+          ]
+        },
+        {
+          "properties": {
+            "fermentation_method": {
+              "const": "bloomy"
+            }
+          },
+          "required": [
+            "rind_mois_pct"
+          ]
+        },
+        {
+          "properties": {
+            "fermentation_method": {
+              "const": "natural"
+            }
+          },
+          "required": []
+        }
+      ]
+    },
+    "input": {
+      "kind": "extraction",
+      "prompt_or_description": "Paragraph:\nLEA-103-B was filled into ripening jar RJ0456 and marked on the afternoon shift; the wheels have now been aging for six weeks under a washed-rind regimen. During the last brining cycle we measured the brine with a hydrometer at 1.18 specific gravity, and the tank analysis returned a salt concentration of 3.5% by weight. The team noted consistent surface development and no need to switch fermentations; we are continuing the standard washed process with weekly turnings and brine re-application. Store conditions (12\u00b0C, 92% RH) and milk source remain the same as prior batches. Please extract the record data for our database.\n\nTask:\nRead the paragraph above and extract the recorded fields as a single JSON object that conforms exactly to the following JSON Schema. Output only the JSON object and no additional text.\n\nSchema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"batch_tag\": {\n      \"type\": \"string\",\n      \"pattern\": \"^[A-Z]{3}-[0-9]{3}-B$\"\n    },\n    \"ripening_jar_id\": {\n      \"type\": \"string\",\n      \"pattern\": \"^RJ[0-9]{4}$\"\n    },\n    \"age_weeks\": {\n      \"type\": \"integer\",\n      \"minimum\": 0\n    },\n    \"fermentation_method\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"washed\",\n        \"bloomy\",\n        \"natural\",\n        \"blue\"\n      ]\n    },\n    \"rind_mois_pct\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 100\n    },\n    \"brine_density_sg\": {\n      \"type\": \"number\",\n      \"minimum\": 1.0,\n      \"maximum\": 1.3\n    },\n    \"penicillium_species\": {\n      \"type\": \"string\",\n      \"pattern\": \"^P\\\\.\\\\s[A-Za-z]+$\"\n    },\n    \"salt_concentration_pct\": {\n      \"type\": \"number\",\n      \"minimum\": 0,\n      \"maximum\": 10\n    }\n  },\n  \"required\": [\n    \"batch_tag\",\n    \"ripening_jar_id\",\n    \"fermentation_method\",\n    \"age_weeks\"\n  ],\n  \"additionalProperties\": false,\n  \"oneOf\": [\n    {\n      \"properties\": {\n        \"fermentation_method\": {\n          \"const\": \"washed\"\n        }\n      },\n      \"required\": [\n        \"brine_density_sg\",\n        \"salt_concentration_pct\"\n      ]\n    },\n    {\n      \"properties\": {\n        \"fermentation_method\": {\n          \"const\": \"blue\"\n        }\n      },\n      \"required\": [\n        \"penicillium_species\"\n      ]\n    },\n    {\n      \"properties\": {\n        \"fermentation_method\": {\n          \"const\": \"bloomy\"\n        }\n      },\n      \"required\": [\n        \"rind_mois_pct\"\n      ]\n    },\n    {\n      \"properties\": {\n        \"fermentation_method\": {\n          \"const\": \"natural\"\n        }\n      },\n      \"required\": []\n    }\n  ]\n}\n\nRemember: produce only a single JSON object that validates against the schema above."
+    }
+  }
+]

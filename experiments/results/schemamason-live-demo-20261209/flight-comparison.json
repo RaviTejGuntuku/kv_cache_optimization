@@ -1,0 +1,174 @@
+{
+  "run_id": "20261209T175344Z-72de8eee",
+  "source": "fresh live GPU request; no repair or retries",
+  "request": {
+    "prompt": "My wife and I just found out our flight was canceled. Can you get us on the cheapest option that gets us home in time for Christmas?\n\nCustomer / flight state:\nParty: 2 adults. Home: New York.\nCanceled: Dec 23, AUS -> JFK.\nAvailable options (total for 2):\n$360. Arrives Dec 24, 6 pm. 2 seats. Flight: flt_7319. Offer: off_4821.\n$520. Arrives Dec 24, 2 pm. 2 seats. Flight: flt_8420. Offer: off_5932.\n\nPrepare the flight-change API request for the current reservation. Return only a JSON object conforming to the supplied schema.",
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "action": {
+          "enum": [
+            "rebook",
+            "standby"
+          ]
+        },
+        "seats": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9
+        },
+        "offerId": {
+          "type": "string",
+          "pattern": "^off_[0-9]{4}$"
+        },
+        "flightId": {
+          "type": "string",
+          "pattern": "^flt_[0-9]{4}$"
+        }
+      },
+      "required": [
+        "action",
+        "seats"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "action": {
+            "const": "rebook"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "offerId"
+        ],
+        "not": {
+          "required": [
+            "flightId"
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "flightId"
+        ],
+        "not": {
+          "required": [
+            "offerId"
+          ]
+        }
+      }
+    },
+    "max_hole_tokens": 4096
+  },
+  "methods": {
+    "unconstrained": {
+      "status": "schema_invalid",
+      "output": "{\n  \"action\": \"rebook\",\n  \"seats\": 2,\n  \"offerId\": \"off_4821\",\n  \"flightId\": \"flt_7319\"\n}",
+      "validation": {
+        "json_valid": true,
+        "schema_valid": false,
+        "errors": [
+          {
+            "path": [],
+            "schema_path": [
+              "then",
+              "not"
+            ],
+            "keyword": "not",
+            "message": "{'action': 'rebook', 'seats': 2, 'offerId': 'off_4821', 'flightId': 'flt_7319'} should not be valid under {'required': ['flightId']}"
+          }
+        ]
+      },
+      "timing": {
+        "resident_request_seconds": 1.4704119099769741,
+        "initialization_seconds": 1.0919757187366486e-06,
+        "generation_seconds": 1.4704108180012554,
+        "validation_seconds": 0.1473138660658151,
+        "validated_request_seconds": 1.6178039729129523,
+        "warm_compilation_to_fulfillment_seconds": 1.5996510770637542,
+        "cold_generation_with_static_artifact_seconds": 1.4704119099769741,
+        "boundaries": {
+          "request_started_at": 1901540.323157183,
+          "artifact_ready_request_started_at": 1901540.45239635,
+          "fulfillment_at": 1901541.92280826
+        }
+      },
+      "source_path": "experiments/results/schemamason-live-demo-20261209/raw/server-20261209T175140Z/runs/20261209T175344Z-72de8eee/unconstrained-result.json",
+      "source_sha256": "5d8244f7312f66b38125cc8331e2b3a1b832b76bb56bdf6b87ba23a1a7775f27",
+      "stream_events": 45,
+      "first_stream_event_seconds": 1.404152223141864,
+      "result_event_seconds": 2.7612247420474887
+    },
+    "xgrammar_any_order": {
+      "status": "schema_invalid",
+      "output": "{  \n  \"action\" : \"rebook\"  \n  , \"seats\" : 2  \n  , \"offerId\" : \"off_4821\"  \n  , \"flightId\" : \"flt_7319\"  \n}",
+      "validation": {
+        "json_valid": true,
+        "schema_valid": false,
+        "errors": [
+          {
+            "path": [],
+            "schema_path": [
+              "then",
+              "not"
+            ],
+            "keyword": "not",
+            "message": "{'action': 'rebook', 'seats': 2, 'offerId': 'off_4821', 'flightId': 'flt_7319'} should not be valid under {'required': ['flightId']}"
+          }
+        ]
+      },
+      "timing": {
+        "resident_request_seconds": 2.144402035046369,
+        "initialization_seconds": 0.00012987316586077213,
+        "generation_seconds": 2.144272161880508,
+        "validation_seconds": 0.07007381692528725,
+        "validated_request_seconds": 2.214550682110712,
+        "warm_compilation_to_fulfillment_seconds": 2.2650527691002935,
+        "cold_generation_with_static_artifact_seconds": 2.144402035046369,
+        "boundaries": {
+          "request_started_at": 1901542.124509849,
+          "artifact_ready_request_started_at": 1901542.245160583,
+          "fulfillment_at": 1901544.389562618
+        },
+        "forced_proposal_host_seconds": 0.0012056059204041958,
+        "forced_prefill_wall_seconds": 0.28409317089244723
+      },
+      "source_path": "experiments/results/schemamason-live-demo-20261209/raw/server-20261209T175140Z/runs/20261209T175344Z-72de8eee/xgrammar_any_order-result.json",
+      "source_sha256": "94c3e242776006cc83c08413d16b594d0dc67da99a6826a807ff05d7f15675f4",
+      "stream_events": 56,
+      "first_stream_event_seconds": 3.1602036049589515,
+      "result_event_seconds": 5.2577340609859675
+    },
+    "ours": {
+      "status": "valid_completion",
+      "output": "{\"action\":\"rebook\",\"seats\":2,\"offerId\":\"off_4821\"}",
+      "validation": {
+        "json_valid": true,
+        "schema_valid": true,
+        "errors": []
+      },
+      "timing": {
+        "resident_request_seconds": 0.5773393751587719,
+        "initialization_seconds": 0.03310149908065796,
+        "generation_seconds": 0.5442378760781139,
+        "validation_seconds": 0.08231128519400954,
+        "validated_request_seconds": 0.6600419930182397,
+        "context_admission_seconds": 0.0005293309222906828,
+        "warm_compilation_to_fulfillment_seconds": 4.358049917034805,
+        "cold_generation_with_static_artifact_seconds": 0.5773393751587719,
+        "boundaries": {
+          "request_started_at": 1901544.621087786,
+          "artifact_ready_request_started_at": 1901548.401798328,
+          "fulfillment_at": 1901548.979137703
+        }
+      },
+      "source_path": "experiments/results/schemamason-live-demo-20261209/raw/server-20261209T175140Z/runs/20261209T175344Z-72de8eee/ours-result.json",
+      "source_sha256": "ee732fce45359c2e9208aac9157c873468413cb28806364cff8b2748df3f224c",
+      "stream_events": 16,
+      "first_stream_event_seconds": 9.177223734091967,
+      "result_event_seconds": 9.767253856174648
+    }
+  }
+}

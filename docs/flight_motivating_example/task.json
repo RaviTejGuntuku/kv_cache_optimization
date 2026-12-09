@@ -1,0 +1,72 @@
+{
+  "id": "holiday-flight-change",
+  "name": "Holiday flight rebooking from customer and flight state",
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "action": {
+        "enum": [
+          "rebook",
+          "standby"
+        ]
+      },
+      "seats": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9
+      },
+      "offerId": {
+        "type": "string",
+        "pattern": "^off_[0-9]{4}$"
+      },
+      "flightId": {
+        "type": "string",
+        "pattern": "^flt_[0-9]{4}$"
+      }
+    },
+    "required": [
+      "action",
+      "seats"
+    ],
+    "additionalProperties": false,
+    "if": {
+      "properties": {
+        "action": {
+          "const": "rebook"
+        }
+      }
+    },
+    "then": {
+      "required": [
+        "offerId"
+      ],
+      "not": {
+        "required": [
+          "flightId"
+        ]
+      }
+    },
+    "else": {
+      "required": [
+        "flightId"
+      ],
+      "not": {
+        "required": [
+          "offerId"
+        ]
+      }
+    }
+  },
+  "input": {
+    "kind": "extraction",
+    "prompt_or_description": "My wife and I just found out our flight was canceled. Can you get us on the cheapest option that gets us home in time for Christmas?\n\nCustomer / flight state:\nParty: 2 adults. Home: New York.\nCanceled: Dec 23, AUS -> JFK.\nAvailable options (total for 2):\n$360. Arrives Dec 24, 6 pm. 2 seats. Flight: flt_7319. Offer: off_4821.\n$520. Arrives Dec 24, 2 pm. 2 seats. Flight: flt_8420. Offer: off_5932.\n\nPrepare the flight-change API request for the current reservation. Return only a JSON object conforming to the supplied schema."
+  },
+  "reference": {
+    "action": "rebook",
+    "seats": 2,
+    "offerId": "off_4821"
+  },
+  "schema_origin": "Presentation flight-change API contract",
+  "task_origin": "User-approved holiday scenario"
+}
