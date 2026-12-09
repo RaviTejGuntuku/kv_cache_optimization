@@ -1,4 +1,5 @@
 import math
+import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -70,6 +71,7 @@ class MaskModesTests(unittest.TestCase):
         self.assertEqual(step['token'], 0)
         self.assertEqual(step['allowed_tokens'], 2)
         self.assertTrue(step['eos_allowed'])
+        self.assertEqual(step['mask_sha256'], hashlib.sha256(bytes([1, 0, 1])).hexdigest())
 
     def test_subset_and_cleanup(self):
         full, syntax = fixed_mask([0, 1]), fixed_mask([0])

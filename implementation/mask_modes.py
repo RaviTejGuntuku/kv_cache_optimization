@@ -85,7 +85,7 @@ class MaskEngine:
         import torch
         if self.closed:
             raise RuntimeError('MASK_ENGINE_CLOSED')
-        original = logits.clone()
+        original = logits
         # Zero probes recover the actual token mask even if an original logit is
         # already -inf. Hard masks are required to preserve all allowed logits.
         def allowed(mask):
@@ -106,17 +106,19 @@ class MaskEngine:
                 raise RuntimeError('NONFINITE_PREMASK_DISTRIBUTION')
             def removed(bits):
                 return max(0.0, min(1.0, float(probabilities[~bits].sum().item())))
+            host_allowed = active_allowed.detach().cpu()
+            argmax_token = int(original.argmax())
             row = dict(removed_mass=removed(active_allowed),
-                       mask_sha256=hashlib.sha256(bytes(active_allowed.cpu().tolist())).hexdigest(),
-                       argmax_blocked=not bool(active_allowed[original.argmax()].item()),
-                       argmax_token=int(original.argmax()), allowed_tokens=int(active_allowed.sum()))
+                       mask_sha256=hashlib.sha256(host_allowed.numpy().tobytes()).hexdigest(),
+                       argmax_blocked=not bool(host_allowed[argmax_token]),
+                       argmax_token=argmax_token, allowed_tokens=int(host_allowed.sum()))
             if self.eos_ids is not None:
-                row['eos_allowed'] = any(bool(active_allowed[t]) for t in self.eos_ids)
+                row['eos_allowed'] = any(bool(host_allowed[t]) for t in self.eos_ids)
             if syntax_allowed is not None:
                 row['syntax_removed_mass'] = removed(syntax_allowed)
                 row['additional_constraint_mass'] = max(0.0, row['removed_mass'] - row['syntax_removed_mass'])
             self.steps.append(row)
-        logits.copy_(original.masked_fill(~active_allowed, -float('inf')))
+        logits.masked_fill_(~active_allowed, -float('inf'))
         if self.completion_control is not None:
             self.completion_control.apply(logits, active_allowed)
 
