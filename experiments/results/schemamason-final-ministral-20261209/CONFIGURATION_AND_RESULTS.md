@@ -21,7 +21,7 @@ One pinned model per independently guarded Secure RunPod GPU. Verify live price,
 
 ## Replacement validation
 
-Pinned Ministral config reports `MistralForCausalLM`, BF16, vocabulary 131072, and **32768 max_position_embeddings** with interleaved sliding/full attention. Use the pinned config's limit; do not silently substitute the model card's advertised 128k context. Tokenizer/chat framing, attention/cache behavior, masks, request admission and GPU smoke remain to be validated before measured execution.
+Pinned Ministral config reports `MistralForCausalLM`, BF16, vocabulary 131072, and **32768 max_position_embeddings** with interleaved sliding/full attention. Use the pinned config's limit; do not silently substitute the model card's advertised 128k context. Tokenizer/config download succeeded. Initial admission-profile check returned `CONTEXT_TOKENIZER_PROFILE_UNSUPPORTED`; the new tokenizer fingerprint must be audited before enabling it. Tokenizer/chat framing, attention/cache behavior, masks, request admission and GPU smoke remain to be validated before measured execution. Evidence: `logs/tokenizer-check.json`.
 
 ## Results — current status
 
