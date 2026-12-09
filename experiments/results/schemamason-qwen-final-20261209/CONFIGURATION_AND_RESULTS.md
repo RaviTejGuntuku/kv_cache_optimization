@@ -21,3 +21,11 @@ Only analyze after syncing raw results to this Mac and verifying hashes. Compare
 ## 11:24 a.m. deadline update
 
 User requested no premature stop and continuous syncing. Both maintained interactive DEADLINE confirmations applied: 1796846400 (2 p.m. Central). Planned worker deadline 1796846340 (1:59 p.m.; one minute save reserve). Monitor replaces only the idle post-smoke supervisor, preserving setup and smoke artifacts and refusing if measured cells already exist; no model/prompt/decoding changes or repeated measured cells. Raw worker-extension.json records the transition. Sync approximately every 30 seconds plus transfer time. Two pods from 11:13 to 2 p.m. cost at most about $1.50 compute plus storage. Full completion remains unverified until throughput is measured.
+
+## 11:28 a.m. recovery / active execution
+
+Qwen4 pod bhi27qtzdu3i75 passed every smoke gate including synthetic facts; full 240-cell schedule running, first seven rows synced. Worker extension verified at 1796846340, without repeating smoke. Qwen8 original pod ib24kvgek9fkc1 stopped after a missing-module smoke import failure (benchmarking/grammar_headroom omitted from upload). No model measurement was attempted there. Restart and replacement A5000 provisioning failed capacity. Failed attempt artifacts remain under raw/qwen8b.
+
+Qwen8 replacement jnlebmmkco14e2 is Secure A100-SXM4-80GB at $2.19/hour. Bootstrapped; corrected worker launched. Raw artifacts now use raw/qwen8b_retry1. Active combined price $2.46/hour; expected total compute through 2 p.m. remains below $7, plus storage, including the stopped attempt. Both hard guard deadlines confirmed 2 p.m. Interactive CREATE and DEADLINE used. Different GPU architectures across models: compare arms within model, not cross-model absolute latency.
+
+Smoke gates are now independent per model: a passing model proceeds immediately. Monitor stops only a successful complete worker; failed workers remain available for repair under the hard deadline. The previous behavior stopped a repairable Qwen8 setup failure too early; it has been corrected. Partial results sync about every 30 seconds plus transfer time. Full completion ETA is not established yet.

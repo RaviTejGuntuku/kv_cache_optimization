@@ -305,3 +305,17 @@ Vista authentication failed; user explicitly authorized two RunPods. Secure RTX4
 Monitor 2026-12-09T17:17:30Z: full release=False; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 0, False, False), ('qwen4b', 0, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
 
 Deadline update 2026-12-09 11:24 Central: user requested continued execution and syncing. Both pods remain RUNNING. Maintained interactive DEADLINE confirmations applied for 2 p.m. Central, 1796846400; guards enabled. Full worker extension to 1:59 p.m. is queued at the post-smoke gate, with no setup/smoke repeat. No measured cells yet; syncing continues. Qwen8 CUDA kernel passed, Qwen4 toolchain build in progress. Neither pod stopped.
+
+Monitor 2026-12-09T17:22:44Z: full release=False; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 0, True, False), ('qwen4b', 0, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
+
+Monitor 2026-12-09T17:24:39Z: full release=False; (model, cells, confirmed stopped, monitor error)=[('qwen8b', None, False, True), ('qwen4b', 0, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
+
+11:25 Central: Qwen4 bhi27qtzdu3i75 passed ALL smoke checks (including synthetic facts and strict determinism); full 240-cell run released with worker deadline 1:59 p.m., guard 2 p.m. Original Qwen8 ib24kvgek9fkc1 smoke import failed because deployment omitted benchmarking/grammar_headroom; 0 measured cells. Monitor stopped it (confirmed EXITED), restart failed capacity. Corrected source upload; no measurement retry. Monitor now stops only successful complete workers, retaining failed workers for repair until hard deadline. Replacement Qwen8 Secure A100-SXM4-80GB jnlebmmkco14e2 allocated $2.19/hour; bootstrap active. Combined active rate $2.46/hour within later $4–5/h approval. Raw logs of failed attempt retained; smoke gates now per model so Qwen4 is not blocked by replacement setup.
+
+Monitor 2026-12-09T17:25:45Z: full release=False; (model, cells, confirmed stopped, monitor error)=[('qwen8b', None, False, True), ('qwen4b', 2, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
+
+Monitor 2026-12-09T17:26:18Z: full release=False; (model, cells, confirmed stopped, monitor error)=[('qwen8b_retry1', 0, False, True), ('qwen4b', 6, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
+
+Monitor 2026-12-09T17:26:52Z: full release=False; (model, cells, confirmed stopped, monitor error)=[('qwen8b_retry1', 0, False, True), ('qwen4b', 7, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
+
+Monitor 2026-12-09T17:27:26Z: full release=False; (model, cells, confirmed stopped, monitor error)=[('qwen8b_retry1', 0, False, False), ('qwen4b', 7, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.

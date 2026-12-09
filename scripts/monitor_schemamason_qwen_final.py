@@ -32,6 +32,7 @@ def read(name):
  f=p/name
  return json.loads(f.read_text()) if f.exists() else None
 print(json.dumps(dict(smoke=read('smoke/smoke-checks.json'),exit=read('worker.exit.json'),
+ released=(p/'RELEASE_FULL_RUN').exists(),
  cells=len(list((p/'full').glob('**/result.json'))),
  log_tail=(p/'worker.log').read_text()[-1200:] if (p/'worker.log').exists() else 'waiting')))
 """ % REMOTE
@@ -132,19 +133,17 @@ def main():
             try:
                 states[key] = snapshot(pod)
                 sync(pod, final=states[key]['exit'] is not None)
-                if not released and states[key].get('smoke', {}) and states[key]['smoke'].get('passed') and not states[key]['exit']:
+                if not states[key].get('released') and states[key].get('smoke', {}) and states[key]['smoke'].get('passed') and not states[key]['exit']:
                     extend_waiting_worker(pod)
-                if states[key]['exit'] is not None:
+                    if not (RUN / 'HOLD_FULL_RUN').exists():
+                        ssh(pod, 'touch ' + REMOTE + '/RELEASE_FULL_RUN')
+                        states[key]['released'] = True
+                if states[key]['exit'] is not None and states[key]['exit'].get('exit_code') == 0 and states[key]['exit'].get('stage') == 'complete':
                     stop(pod)
                     stopped.add(key)
             except Exception as exc:
                 states.setdefault(key, {})['monitor_error'] = str(exc)[-1500:]
-        if not released and not (RUN / 'HOLD_FULL_RUN').exists() and len(states) == len(PODS) and all(
-                s.get('smoke') and s['smoke'].get('passed') and not s.get('exit')
-                and not s.get('monitor_error') for s in states.values()):
-            for pod in PODS:
-                ssh(pod, 'touch ' + REMOTE + '/RELEASE_FULL_RUN')
-            released = True
+        released = all(p['key'] in stopped or states.get(p['key'], {}).get('released') for p in PODS)
         state = dict(updated_at=time.time(), released=released, confirmed_stopped=sorted(stopped), models=states)
         (RUN / 'live-status.json').write_text(json.dumps(state, indent=2))
         print(json.dumps(state), flush=True)
