@@ -82,3 +82,7 @@ Large raw GPU artifacts, copied build trees, website assets, and unrelated histo
 Desktop folders: `~/Desktop/SchemaMason Results - 2026-12-08/` (historical reports, GPU Runtime Validation, Token Budget Correctness, Final Token-Policy GPU Launch), `~/Desktop/SchemaMason Final Experiment - Dec 9/`. Local report site historically at `http://127.0.0.1:8771/schemamason-report/`; verify server state. Shared durable ledger: `experiments/results/schemamason-runpod-status.md`. Most important latest-request override is this document.
 
 Remaining unrelated/unpublished edits include short-context pilot README/runner/tests, best-prompt-review webpage, research documents and historical artifacts. Preserve them. Do not assume their provenance or stage them just to make the tree clean.
+
+## Active-run checkpoint, 11:36 a.m. Central
+
+11:36 Central: BOTH models passed all synthetic smoke checks including strict determinism and synthetic facts; full runs released independently. Qwen4 >=13/240 cells, Qwen8 replacement measured run starting. M-eval-088 SchemaMason Qwen4 compilation ~453s then context admission rejection (no generation); retain as rejection, not timeout or successful document. All live worker deadlines 1:59 p.m., guard deadlines 2 p.m. Continuous sync healthy, Mac idle sleep inhibited for monitor lifetime. Full completion before 2 p.m. remains uncertain; no stable latency or overall-validity claim yet. Gates remain 3/7.

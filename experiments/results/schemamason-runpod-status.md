@@ -319,3 +319,11 @@ Monitor 2026-12-09T17:26:18Z: full release=False; (model, cells, confirmed stopp
 Monitor 2026-12-09T17:26:52Z: full release=False; (model, cells, confirmed stopped, monitor error)=[('qwen8b_retry1', 0, False, True), ('qwen4b', 7, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
 
 Monitor 2026-12-09T17:27:26Z: full release=False; (model, cells, confirmed stopped, monitor error)=[('qwen8b_retry1', 0, False, False), ('qwen4b', 7, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
+
+Monitor 2026-12-09T17:34:12Z: full release=False; (model, cells, confirmed stopped, monitor error)=[('qwen8b_retry1', 0, False, False), ('qwen4b', 10, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
+
+Monitor 2026-12-09T17:34:46Z: full release=False; (model, cells, confirmed stopped, monitor error)=[('qwen8b_retry1', 0, False, False), ('qwen4b', 13, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
+
+Monitor 2026-12-09T17:35:21Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b_retry1', 0, False, False), ('qwen4b', 13, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
+
+11:36 Central: BOTH models passed all synthetic smoke checks including strict determinism and synthetic facts; full runs released independently. Qwen4 >=13/240 cells, Qwen8 replacement measured run starting. M-eval-088 SchemaMason Qwen4 compilation ~453s then context admission rejection (no generation); retain as rejection, not timeout or successful document. All live worker deadlines 1:59 p.m., guard deadlines 2 p.m. Continuous sync healthy, Mac idle sleep inhibited for monitor lifetime. Full completion before 2 p.m. remains uncertain; no stable latency or overall-validity claim yet. Gates remain 3/7.
