@@ -1,0 +1,43 @@
+{
+  "scope": "Original frozen GPU run; no post-optimization GPU timing yet",
+  "comparison": [
+    {
+      "model": "mistral7b",
+      "common_valid_tasks": 19,
+      "ours_mean_seconds": 13.704163645369638,
+      "xgrammar_mean_seconds": 10.34832396506528,
+      "mean_ratio": 1.3242882317593918
+    },
+    {
+      "model": "mistralnemo",
+      "common_valid_tasks": 29,
+      "ours_mean_seconds": 12.134349784556905,
+      "xgrammar_mean_seconds": 9.32403586496567,
+      "mean_ratio": 1.3014053099206502
+    },
+    {
+      "model": "qwen14b",
+      "common_valid_tasks": 29,
+      "ours_mean_seconds": 22.655412713563518,
+      "xgrammar_mean_seconds": 18.087683543586976,
+      "mean_ratio": 1.2525325677535992
+    },
+    {
+      "model": "qwen8b",
+      "common_valid_tasks": 28,
+      "ours_mean_seconds": 24.039457619855447,
+      "xgrammar_mean_seconds": 19.200850828567386,
+      "mean_ratio": 1.2519996032722203
+    }
+  ],
+  "explanation": [
+    "Failures inflate the Mistral7 mean: eight context exhaustions and one deadline are retained, not excluded as successful completions.",
+    "On the common all-method valid cohort, SchemaMason mean request latency is approximately 25\u201332% higher than XGrammar.",
+    "Native mask handling includes IPC, JSON processing, host/device transfers, diagnostics and synchronization; its timer is not pure native mask computation.",
+    "Separate field prompts add sequential launches and incremental prefill over growing context; KV is already reused.",
+    "Artifact preparation adds costs; immutable artifact caching must be reported as a separate serving regime for all methods."
+  ],
+  "implemented": "LocalAnswerEngine computes mask hash, cardinality and EOS diagnostics from the original host mask, then uploads once. Argmax is computed once. Effective mask, removed-mass calculation, prompt construction and decoding settings are unchanged.",
+  "validation": "27 targeted CPU tests passed, including exact mask/logit/greedy-choice/fingerprint/mass equivalence and native compiler/runtime regressions. CUDA equivalence test runs automatically when CUDA is available; not exercised on this Mac.",
+  "limitations": "No measured GPU speedup or end-to-end generated-token equivalence claim yet. Host and GPU timing regions overlap and cannot be added or subtracted as independent costs. Context-admission correctness remains unresolved."
+}

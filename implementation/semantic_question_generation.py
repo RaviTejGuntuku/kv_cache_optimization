@@ -37,16 +37,21 @@ class LocalAnswerEngine:
         response = self.runtime.receive()
         if response.get('status') != 'stream_mask':
             raise RuntimeError('LOCAL_MASK_FAILED: ' + exact_json(response))
-        allowed = torch.tensor(response['allowed'], dtype=torch.bool, device=logits.device)
+        # The native mask already lives on the host. Compute its diagnostics
+        # there before uploading, rather than downloading it again for hashing.
+        host_allowed = torch.tensor(response['allowed'], dtype=torch.bool, device='cpu')
         for token in self.eos:
-            allowed[token] = response['can_finish']
-        if allowed.numel() != logits.numel() or not bool(allowed.any()):
+            host_allowed[token] = response['can_finish']
+        allowed_tokens = int(host_allowed.sum())
+        if host_allowed.numel() != logits.numel() or not allowed_tokens:
             raise RuntimeError('LOCAL_MASK_INVALID_VOCABULARY_OR_EMPTY')
-        row = dict(argmax_token=int(logits.argmax()),
-                   argmax_blocked=not bool(allowed[logits.argmax()]),
-                   allowed_tokens=int(allowed.sum()), prefix_bytes=len(self.wire),
-                   eos_allowed=any(bool(allowed[t]) for t in self.eos),
-                   mask_sha256=hashlib.sha256(bytes(allowed.cpu().tolist())).hexdigest())
+        argmax_token = int(logits.argmax())
+        row = dict(argmax_token=argmax_token,
+                   argmax_blocked=not bool(host_allowed[argmax_token]),
+                   allowed_tokens=allowed_tokens, prefix_bytes=len(self.wire),
+                   eos_allowed=any(bool(host_allowed[t]) for t in self.eos),
+                   mask_sha256=hashlib.sha256(host_allowed.numpy().tobytes()).hexdigest())
+        allowed = host_allowed.to(device=logits.device)
         if self.measure:
             probabilities = torch.softmax(logits.float() / (self.temperature or 1.), dim=-1)
             if not bool(torch.isfinite(probabilities).all()):

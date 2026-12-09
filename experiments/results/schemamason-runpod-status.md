@@ -84,3 +84,18 @@ Local audit: `experiments/results/schemamason-20261208/analysis/completion-contr
 Website remediation plan updated. Remaining: implement and validate the exact v3
 all-path admission envelope, audit global feasibility/progress, then rerun the
 eight authorized cases without overwriting original measurements.
+
+## Prompt-preserving operational performance work — December 8 Central
+
+On common all-method schema-valid tasks, mean request time is 25–32% above
+XGrammar; Mistral's all-task mean additionally includes the eight context failures
+and timeout. Mask host timing includes IPC/transfers/diagnostics/synchronization,
+not just native constraint computation. Existing document KV reuse is preserved.
+
+Implemented host-side LocalAnswerEngine mask fingerprint/cardinality/EOS metrics
+before the single GPU upload, removing the mask download and Python boolean-list
+conversion. Reuse one argmax for diagnostics. No prompt, ordering, effective mask,
+removed-mass formula, precision or decoding setting change. 27 targeted CPU tests
+passed; exact GPU trajectory equivalence and latency benefit are not yet measured.
+No new GPU pod provisioned; eight-case correctness rerun still outstanding.
+Audit: `experiments/results/schemamason-20261208/analysis/operational-performance-audit.json`.
