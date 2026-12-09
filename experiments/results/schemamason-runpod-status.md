@@ -391,3 +391,221 @@ Monitor 2026-12-09T18:25:03Z: full release=True; (model, cells, confirmed stoppe
 Monitor 2026-12-09T18:25:37Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 15, False, False), ('qwen4b', 6, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
 
 2026-12-09T12:25:56-06:00: both fresh A100 models passed GPU smoke and five-case preparation pilot; full 480-cell rerun released. Slow cases now 22–32s on GPU hosts, all token bounds/admission outcomes exact. Initial13 Qwen8 matched cells retain identical status/output/prompt+output IDs. 64 regressions pass. Pilot and initial completed rows SHA256-verified locally. Status-only monitor running; guards and administrative deadlines disabled by explicit user authorization. See schemamason-preparation-fix-20261209/VALIDATION.md.
+
+Monitor 2026-12-09T18:26:11Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 17, False, False), ('qwen4b', 9, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:26:44Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 23, False, False), ('qwen4b', 13, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:27:18Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 26, False, False), ('qwen4b', 16, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:27:52Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 27, False, False), ('qwen4b', 18, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:28:26Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 30, False, False), ('qwen4b', 23, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:29:00Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 32, False, False), ('qwen4b', 26, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:29:34Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 35, False, False), ('qwen4b', 27, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:30:08Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 38, False, False), ('qwen4b', 30, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:30:42Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 42, False, False), ('qwen4b', 32, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:31:16Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 45, False, False), ('qwen4b', 35, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:31:50Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 48, False, False), ('qwen4b', 38, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:32:24Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 49, False, True), ('qwen4b', 43, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:32:58Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 53, False, False), ('qwen4b', 45, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:33:32Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 58, False, False), ('qwen4b', 48, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:34:06Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 64, False, False), ('qwen4b', 50, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:34:40Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 68, False, False), ('qwen4b', 54, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:35:14Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 73, False, False), ('qwen4b', 58, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:35:48Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 77, False, False), ('qwen4b', 64, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:36:22Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 81, False, False), ('qwen4b', 69, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:36:57Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 84, False, False), ('qwen4b', 73, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:37:31Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 89, False, False), ('qwen4b', 77, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:38:05Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 92, False, False), ('qwen4b', 81, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:38:39Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 96, False, False), ('qwen4b', 86, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:39:14Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 100, False, False), ('qwen4b', 89, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:39:48Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 100, False, False), ('qwen4b', 92, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:40:22Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 100, False, False), ('qwen4b', 96, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:40:57Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 101, False, False), ('qwen4b', 100, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:42:06Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 101, False, False), ('qwen4b', 101, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:46:07Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 102, False, False), ('qwen4b', 101, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:47:16Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 103, False, False), ('qwen4b', 102, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:47:50Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 103, False, False), ('qwen4b', 103, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:51:15Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 104, False, False), ('qwen4b', 103, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:51:49Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 106, False, False), ('qwen4b', 103, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:52:24Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 106, False, False), ('qwen4b', 106, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:52:59Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 109, False, False), ('qwen4b', 106, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:53:33Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 111, False, False), ('qwen4b', 107, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:54:08Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 111, False, False), ('qwen4b', 109, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:54:42Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 111, False, False), ('qwen4b', 116, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:55:17Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 111, False, False), ('qwen4b', 119, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:55:51Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 111, False, False), ('qwen4b', 124, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:56:26Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 111, False, False), ('qwen4b', 128, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:57:35Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 111, False, False), ('qwen4b', 129, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:58:10Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 111, False, False), ('qwen4b', 135, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:58:44Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 116, False, False), ('qwen4b', 140, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:59:18Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 119, False, False), ('qwen4b', 142, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:59:53Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 123, False, False), ('qwen4b', 148, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:00:27Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 128, False, False), ('qwen4b', 154, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:01:37Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 129, False, False), ('qwen4b', 156, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:02:12Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 135, False, False), ('qwen4b', 160, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:02:46Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 140, False, False), ('qwen4b', 160, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:03:21Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 142, False, False), ('qwen4b', 163, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:03:55Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 148, False, False), ('qwen4b', 167, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:04:29Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 154, False, False), ('qwen4b', 167, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:05:38Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 156, False, False), ('qwen4b', 171, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:06:13Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 160, False, False), ('qwen4b', 171, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:07:22Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 163, False, False), ('qwen4b', 171, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:07:57Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 167, False, False), ('qwen4b', 171, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:09:41Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 173, False, False), ('qwen4b', 171, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:10:16Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 179, False, False), ('qwen4b', 171, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:10:51Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 181, False, False), ('qwen4b', 176, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:11:26Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 183, False, False), ('qwen4b', 180, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:12:01Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 185, False, False), ('qwen4b', 182, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:12:36Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 187, False, False), ('qwen4b', 183, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:13:11Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 190, False, False), ('qwen4b', 186, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:13:46Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 195, False, False), ('qwen4b', 187, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:14:21Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 197, False, False), ('qwen4b', 192, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:14:56Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 199, False, False), ('qwen4b', 196, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:15:31Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 201, False, False), ('qwen4b', 197, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:16:06Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 204, False, False), ('qwen4b', 200, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:16:41Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 205, False, False), ('qwen4b', 203, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:17:16Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 207, False, False), ('qwen4b', 205, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:17:51Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 208, False, False), ('qwen4b', 206, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:18:27Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 208, False, False), ('qwen4b', 207, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:19:02Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 208, False, False), ('qwen4b', 208, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:22:31Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 209, False, False), ('qwen4b', 208, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:23:41Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 210, False, False), ('qwen4b', 209, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:24:16Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 211, False, False), ('qwen4b', 210, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:24:51Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 212, False, False), ('qwen4b', 212, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:25:26Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 213, False, False), ('qwen4b', 213, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:26:01Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 215, False, False), ('qwen4b', 215, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:31:15Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 216, False, False), ('qwen4b', 216, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:31:51Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 217, False, False), ('qwen4b', 217, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:32:25Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 217, False, False), ('qwen4b', 218, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:33:00Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 218, False, False), ('qwen4b', 218, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:37:04Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 219, False, False), ('qwen4b', 221, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:37:39Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 219, False, False), ('qwen4b', 224, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:38:14Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 222, False, False), ('qwen4b', 224, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:38:49Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 224, False, False), ('qwen4b', 224, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:41:44Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 224, False, False), ('qwen4b', 226, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:42:20Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 225, False, False), ('qwen4b', 226, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:42:55Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 226, False, False), ('qwen4b', 226, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:47:01Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 226, False, False), ('qwen4b', 228, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:47:36Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 227, False, False), ('qwen4b', 229, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:48:12Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 228, False, False), ('qwen4b', 230, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:48:47Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 229, False, False), ('qwen4b', 231, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:49:22Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 230, False, False), ('qwen4b', 231, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:49:57Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 231, False, False), ('qwen4b', 231, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:51:07Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 231, False, False), ('qwen4b', 232, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:51:43Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 231, False, False), ('qwen4b', 233, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:52:18Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 232, False, False), ('qwen4b', 235, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:52:53Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 233, False, False), ('qwen4b', 236, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:53:28Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 235, False, False), ('qwen4b', 237, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:54:03Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 236, False, False), ('qwen4b', 238, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:54:44Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 237, False, False), ('qwen4b', 240, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:55:23Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 238, False, False), ('qwen4b', 240, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:56:06Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 240, False, False), ('qwen4b', 240, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T19:57:59Z: full release=False; (model, cells, confirmed stopped, monitor error)=[('qwen8b', None, False, True), ('qwen4b', None, False, True)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+## Final completion — 2026-12-09 13:58 Central
+
+Both models completed 240/240 cells, worker exit 0. Raw results synced locally under experiments/results/schemamason-preparation-fix-20261209/raw/{qwen8b,qwen4b}. SHA256 checks passed: 1126 and 1094 files, zero mismatches. Both experiment pods confirmed EXITED: rt6slyqmjwdsl3 and 7y0m7my24649mc. Compute stopped; disks retained. Final secondary guard sync for Qwen4 differed only in SHA256.json timestamp (not measurement data); automatic deletion disabled for that stop. See completion-and-stop.json.
