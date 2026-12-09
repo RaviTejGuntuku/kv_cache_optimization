@@ -284,3 +284,5 @@ Final recheck: restart requests for **all four** original pods returned HTTP400,
 ## Revised lineup and deadline
 
 User requires two Qwen and two Mistral models, excluding Nemo, with a hard stop by December 9 at 1 p.m. Central. Selected pinned Ministral-8B-Instruct-2410 as replacement; tokenizer/cache/mask validation and GPU smoke pending. Authoritative next-run configuration/results document: `schemamason-final-ministral-20261209/CONFIGURATION_AND_RESULTS.md`. No new pods or measured cells in this replacement cohort. Existing runtime/spend caps still apply.
+
+Vista fallback check: user permits two Qwen models, ours-only, gh-dev, <=2h and 1pm deadline. SSH authentication prevented queue/image checks; no job submitted. Historical baseline timings cannot support matched GH speedup claims. Ministral CPU token-policy scalar and collection checks passed; GPU validation pending.

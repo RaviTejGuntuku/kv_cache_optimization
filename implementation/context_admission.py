@@ -69,6 +69,9 @@ class ByteChatTokenizer:
 # Audited text-only, reasoning-off chat and encoding profiles. A changed template
 # or tokenizer must be audited, rather than silently inheriting this certificate.
 PROFILES = {
+    # Ministral 2410: no normalizer/prefix insertion, byte-level BPE; audited V3 framing.
+    '06051e741f561e4584704180944a0ec4b5108260dd331f20a73abfe54501aa2f':
+        ('e4676cb56dffea7782fd3e2b577cfaf1e123537e6ef49b3ec7caa6c095c62272', 'byte_bpe'),
     'a63080b4b30dc861fe1b0e420c53a241304dc81aff3d9bb315e6e33e2a1ab794':
         ('a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8', 'nfc_byte_bpe'),
     'b416887368c51e5dd129e48ee8016c89b538601b778b1e16fcb22567ef302b34':

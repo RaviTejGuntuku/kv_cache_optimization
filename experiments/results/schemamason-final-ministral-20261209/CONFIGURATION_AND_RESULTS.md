@@ -34,3 +34,9 @@ Raw results will be stored under `raw/`, derived tables/graphs under `analysis/`
 ## Handoff
 
 Machine-readable configuration: `configuration.json`. Shared status: `../schemamason-runpod-status.md`. Broader correctness gates remain 3/7; this experiment does not constitute formal verification.
+
+## Vista fallback — user authorized
+
+Qwen3-8B and Qwen3-14B may run SchemaMason-only on gh-dev (120 cells total), within two hours and before 1 p.m. Central. Saved baseline outputs/scores remain historical controls, subject to matching configuration. Old RunPod latency is not a matched baseline for new GH measurements; deterministic decoding does not remove hardware effects or guarantee cross-hardware identical outputs. Fresh head-to-head speedups require matched baseline measurements. See `experiments/specs/schemamason_final_qwen_vista/README.md`.
+
+Read-only Vista SSH check failed authentication (publickey/keyboard-interactive); no jobs submitted. Runtime feasibility and queue availability remain unverified. Replacement Ministral CPU scalar/collection adversaries now both pass, including strict context-boundary rejection, after auditing/registering its byte-BPE profile and preserved-context framing. GPU/attention-cache validation remains pending.

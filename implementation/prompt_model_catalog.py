@@ -28,7 +28,7 @@ def require_text_causal_config(config):
 
 
 def chat_policy(model):
-    return 'system_in_first_user' if model in {'mistralai/Mistral-7B-Instruct-v0.3', 'mistralai/Mistral-Nemo-Instruct-2407'} else 'native'
+    return 'system_in_first_user' if model in {'mistralai/Ministral-8B-Instruct-2410', 'mistralai/Mistral-7B-Instruct-v0.3', 'mistralai/Mistral-Nemo-Instruct-2407'} else 'native'
 
 
 def adapt_context(messages, model):
