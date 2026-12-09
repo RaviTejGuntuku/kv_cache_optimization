@@ -19,9 +19,15 @@ def ensure_tunnel():
     """Recover a disconnected local tunnel without restarting GPU inference."""
     pid_file = RUN/'tunnel.pid'
     if pid_file.exists():
+        pid = int(pid_file.read_text())
         try:
-            os.kill(int(pid_file.read_text()), 0)
-            return
+            finished, _ = os.waitpid(pid, os.WNOHANG)
+        except ChildProcessError:
+            finished = 0  # The original tunnel may have a different parent.
+        try:
+            if not finished:
+                os.kill(pid, 0)
+                return
         except ProcessLookupError:
             pass
     with (RUN/'tunnel.log').open('a') as log:
