@@ -123,3 +123,17 @@ Five additional examples are installed: unsupported regex lookahead, one-token h
 Remote supervisor PID31688 (`scripts/keep_schemamason_demo_alive.sh`) recovered an intentionally ended idle server: replacement PID31964, fresh output `/workspace/schemamason-live-demo/results/server-20261209T205900Z-3584`, model load27.37s. It does not retry interrupted requests or provision GPUs. Live process IDs may change; inspect supervisor log. Mac sync monitor PID59466, tunnel recovery and caffeinate active. No 5PM stop cutoff. Keep Mac open/online. Stop supervisor/server only after presentation use or explicit user instruction, then use maintained pod stop tooling.
 
 Instructions, expected facts, limitations, and demo order: root `DEMO.md`, also served at `/DEMO.md` via the website's Demo guide link. Core inference/compiler files were not updated in this demo deployment.
+
+## Local repair completed — 2026-12-09 (after user requested retry)
+
+No GPUs restarted; experiment pods remain at their last confirmed EXITED state
+(14:36 Central). Fixed stale native deployment and tightened bounded-array
+context accounting without changing prompts or schema alternatives. Final CPU
+audit: Qwen3-8B and Qwen3-4B each admit 15/60 (previously 13); 38 context refusals
+and 7 preparation/AOT refusals remain, zero unexpected errors, no lost admissions.
+70 regression tests and 8 adversarial real-tokenizer runs pass; all 190 generated
+holes meet their token caps and end in EOS. No new GPU latency/semantic claims.
+Broader gates remain 3/7. Results and handoff:
+`experiments/results/schemamason-local-admission-resume-20261209/RESULTS.md`.
+Raw CPU certificates and adversarial traces are under `cpu-final/` and
+`stress-final/` in that folder; hashes recorded in `SHA256SUMS`.

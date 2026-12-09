@@ -1084,3 +1084,17 @@ User explicitly requested stopping work. Both experiment pods confirmed EXITED: 
 ## Presentation demo examples — 2026-12-09T21:00:51.974085+00:00
 
 Broader correctness gates remain 3/7. Added and live-tested AOT support/budget refusals and a schema-valid but wrong invoice calculation; no core compiler/inference optimization in this change. Five additional examples and honest historical semantic failure evidence documented in root DEMO.md. Demo GPU remains running by explicit authorization; details and raw-result paths in experiments/results/schemamason-runpod-status.md. Remaining broad correctness/admission gates are not established by these curated examples.
+
+## Local repair completed — 2026-12-09 (after user requested retry)
+
+No GPUs restarted; experiment pods remain at their last confirmed EXITED state
+(14:36 Central). Fixed stale native deployment and tightened bounded-array
+context accounting without changing prompts or schema alternatives. Final CPU
+audit: Qwen3-8B and Qwen3-4B each admit 15/60 (previously 13); 38 context refusals
+and 7 preparation/AOT refusals remain, zero unexpected errors, no lost admissions.
+70 regression tests and 8 adversarial real-tokenizer runs pass; all 190 generated
+holes meet their token caps and end in EOS. No new GPU latency/semantic claims.
+Broader gates remain 3/7. Results and handoff:
+`experiments/results/schemamason-local-admission-resume-20261209/RESULTS.md`.
+Raw CPU certificates and adversarial traces are under `cpu-final/` and
+`stress-final/` in that folder; hashes recorded in `SHA256SUMS`.
