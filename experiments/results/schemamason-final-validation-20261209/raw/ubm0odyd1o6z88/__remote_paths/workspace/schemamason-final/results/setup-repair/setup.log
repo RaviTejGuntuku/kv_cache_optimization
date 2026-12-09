@@ -1,0 +1,197 @@
+[WARNING] Running as root is not recommended
+[WARNING] Running as root is not recommended
+Entering directory '/workspace/schemamason-final/source/optimized/implementation'
+capacity multiplicities: exact counts and saturation verified
+Leaving directory '/workspace/schemamason-final/source/optimized/implementation'
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found nlohmann_json: /usr/local/share/cmake/nlohmann_json/nlohmann_jsonConfig.cmake (found suitable version "3.12.0", minimum required is "3.12") 
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /workspace/schemamason-final/source/optimized/implementation/build-linux
+[ 25%] Building CXX object CMakeFiles/mask-server.dir/runtime/mask_server.cpp.o
+[ 25%] Building CXX object CMakeFiles/string-prefix.dir/runtime/string_prefix_cli.cpp.o
+[ 37%] Building CXX object CMakeFiles/schema-runtime.dir/runtime/main.cpp.o
+[ 50%] Building CXX object CMakeFiles/finite-mask.dir/runtime/mask_cli.cpp.o
+In file included from /workspace/schemamason-final/source/optimized/implementation/runtime/string_prefix_cli.cpp:4:
+/workspace/schemamason-final/source/optimized/implementation/runtime/string_prefix.hpp: In member function ‘bool StringPrefix::step(unsigned char)’:
+/workspace/schemamason-final/source/optimized/implementation/runtime/string_prefix.hpp:59:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   59 |             if(c=='b') return emit('\b'); if(c=='f') return emit('\f');
+      |             ^~
+/workspace/schemamason-final/source/optimized/implementation/runtime/string_prefix.hpp:59:43: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   59 |             if(c=='b') return emit('\b'); if(c=='f') return emit('\f');
+      |                                           ^~
+/workspace/schemamason-final/source/optimized/implementation/runtime/string_prefix.hpp:60:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   60 |             if(c=='n') return emit('\n'); if(c=='r') return emit('\r'); if(c=='t') return emit('\t');
+      |             ^~
+/workspace/schemamason-final/source/optimized/implementation/runtime/string_prefix.hpp:60:43: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   60 |             if(c=='n') return emit('\n'); if(c=='r') return emit('\r'); if(c=='t') return emit('\t');
+      |                                           ^~
+In file included from /workspace/schemamason-final/source/optimized/implementation/runtime/main.cpp:8:
+/workspace/schemamason-final/source/optimized/implementation/runtime/raw_json.hpp: In lambda function:
+/workspace/schemamason-final/source/optimized/implementation/runtime/raw_json.hpp:53:17: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   53 |                 if(!digit()) bad(); while(digit()) ++pos;
+      |                 ^~
+/workspace/schemamason-final/source/optimized/implementation/runtime/raw_json.hpp:53:37: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   53 |                 if(!digit()) bad(); while(digit()) ++pos;
+      |                                     ^~~~~
+/workspace/schemamason-final/source/optimized/implementation/runtime/raw_json.hpp: In function ‘RawObject parse_raw_json(const string&, bool)’:
+/workspace/schemamason-final/source/optimized/implementation/runtime/raw_json.hpp:72:17: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   72 |                 if(c!=':') bad(); ++pos; output.compact+=':'; frame.state=2;
+      |                 ^~
+/workspace/schemamason-final/source/optimized/implementation/runtime/raw_json.hpp:72:35: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   72 |                 if(c!=':') bad(); ++pos; output.compact+=':'; frame.state=2;
+      |                                   ^~
+In file included from /workspace/schemamason-final/source/optimized/implementation/runtime/main.cpp:10:
+/workspace/schemamason-final/source/optimized/implementation/runtime/string_prefix.hpp: In member function ‘bool StringPrefix::step(unsigned char)’:
+/workspace/schemamason-final/source/optimized/implementation/runtime/string_prefix.hpp:59:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   59 |             if(c=='b') return emit('\b'); if(c=='f') return emit('\f');
+      |             ^~
+/workspace/schemamason-final/source/optimized/implementation/runtime/string_prefix.hpp:59:43: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   59 |             if(c=='b') return emit('\b'); if(c=='f') return emit('\f');
+      |                                           ^~
+/workspace/schemamason-final/source/optimized/implementation/runtime/string_prefix.hpp:60:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   60 |             if(c=='n') return emit('\n'); if(c=='r') return emit('\r'); if(c=='t') return emit('\t');
+      |             ^~
+/workspace/schemamason-final/source/optimized/implementation/runtime/string_prefix.hpp:60:43: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   60 |             if(c=='n') return emit('\n'); if(c=='r') return emit('\r'); if(c=='t') return emit('\t');
+      |                                           ^~
+In file included from /workspace/schemamason-final/source/optimized/implementation/runtime/mask_session.hpp:14,
+                 from /workspace/schemamason-final/source/optimized/implementation/runtime/mask_server.cpp:5:
+/workspace/schemamason-final/source/optimized/implementation/runtime/table_dfa_mask.hpp: In member function ‘size_t TableDfaMask::initial_state(size_t) const’:
+/workspace/schemamason-final/source/optimized/implementation/runtime/table_dfa_mask.hpp:125:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  125 |         if(bytes>limit) throw std::invalid_argument("Budget exceeds compiled DFA byte table");return limit-bytes;
+      |         ^~
+/workspace/schemamason-final/source/optimized/implementation/runtime/table_dfa_mask.hpp:125:95: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  125 |         if(bytes>limit) throw std::invalid_argument("Budget exceeds compiled DFA byte table");return limit-bytes;
+      |                                                                                               ^~~~~~
+In file included from /workspace/schemamason-final/source/optimized/implementation/runtime/mask_cli.cpp:10:
+/workspace/schemamason-final/source/optimized/implementation/runtime/table_dfa_mask.hpp: In member function ‘size_t TableDfaMask::initial_state(size_t) const’:
+/workspace/schemamason-final/source/optimized/implementation/runtime/table_dfa_mask.hpp:125:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  125 |         if(bytes>limit) throw std::invalid_argument("Budget exceeds compiled DFA byte table");return limit-bytes;
+      |         ^~
+/workspace/schemamason-final/source/optimized/implementation/runtime/table_dfa_mask.hpp:125:95: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  125 |         if(bytes>limit) throw std::invalid_argument("Budget exceeds compiled DFA byte table");return limit-bytes;
+      |                                                                                               ^~~~~~
+In file included from /workspace/schemamason-final/source/optimized/implementation/runtime/main.cpp:18:
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp: In member function ‘std::string StreamFrontier::key(const StreamFrontier::State&) const’:
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp:455:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  455 |         for(size_t count:s.objects) out+=std::to_string(count)+",";out+='|';
+      |         ^~~
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp:455:68: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  455 |         for(size_t count:s.objects) out+=std::to_string(count)+",";out+='|';
+      |                                                                    ^~~
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp: In lambda function:
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp:473:17: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  473 |                 for(bool b:frame.required) out+=b?'1':'0';out+=':';
+      |                 ^~~
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp:473:59: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  473 |                 for(bool b:frame.required) out+=b?'1':'0';out+=':';
+      |                                                           ^~~
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp: In member function ‘void StreamFrontier::normalize()’:
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp:529:21: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  529 |                     if(a->index) push(s,",");pending.push_back(std::move(s));
+      |                     ^~
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp:529:46: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  529 |                     if(a->index) push(s,",");pending.push_back(std::move(s));
+      |                                              ^~~~~~~
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp:565:21: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  565 |                     if(comma) push(next,",");pending.push_back(std::move(next));
+      |                     ^~
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp:565:46: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  565 |                     if(comma) push(next,",");pending.push_back(std::move(next));
+      |                                              ^~~~~~~
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp:603:21: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  603 |                     if(comma) push(s,",");pending.push_back(std::move(s));
+      |                     ^~
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp:603:43: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  603 |                     if(comma) push(s,",");pending.push_back(std::move(s));
+      |                                           ^~~~~~~
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp:628:25: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  628 |                         if(comma) push(next,",");pending.push_back(std::move(next));
+      |                         ^~
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp:628:50: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  628 |                         if(comma) push(next,",");pending.push_back(std::move(next));
+      |                                                  ^~~~~~~
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp:682:21: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  682 |                     if(!frame.fragment) push(s,"{");pending.push_back(std::move(s));
+      |                     ^~
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp:682:53: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  682 |                     if(!frame.fragment) push(s,"{");pending.push_back(std::move(s));
+      |                                                     ^~~~~~~
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp:693:21: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  693 |                     if(!frame.fragment) push(s,"{");pending.push_back(std::move(s));
+      |                     ^~
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp:693:53: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  693 |                     if(!frame.fragment) push(s,"{");pending.push_back(std::move(s));
+      |                                                     ^~~~~~~
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp: In member function ‘bool StreamFrontier::accept(const std::vector<unsigned char>&)’:
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp:755:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  755 |         for(unsigned char c:token) byte(c);return true;
+      |         ^~~
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp:755:44: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  755 |         for(unsigned char c:token) byte(c);return true;
+      |                                            ^~~~~~
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp: In member function ‘std::string StreamFrontier::finish() const’:
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp:797:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  797 |         if(!complete()) throw std::invalid_argument("STREAM_INCOMPLETE");return output;
+      |         ^~
+/workspace/schemamason-final/source/optimized/implementation/runtime/stream_frontier.hpp:797:74: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  797 |         if(!complete()) throw std::invalid_argument("STREAM_INCOMPLETE");return output;
+      |                                                                          ^~~~~~
+In file included from /workspace/schemamason-final/source/optimized/implementation/runtime/main.cpp:19:
+/workspace/schemamason-final/source/optimized/implementation/runtime/local_answer.hpp: In static member function ‘static bool LocalAnswers::list(const Json&)’:
+/workspace/schemamason-final/source/optimized/implementation/runtime/local_answer.hpp:73:13: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   73 |             for(const auto& value:p.at("values")) if(value.is_structured()) return false;return true;
+      |             ^~~
+/workspace/schemamason-final/source/optimized/implementation/runtime/local_answer.hpp:73:90: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   73 |             for(const auto& value:p.at("values")) if(value.is_structured()) return false;return true;
+      |                                                                                          ^~~~~~
+/workspace/schemamason-final/source/optimized/implementation/runtime/main.cpp: In member function ‘std::optional<std::__cxx11::basic_string<char> > Executor::local_answer(const J&, size_t, const string&, bool, bool)’:
+/workspace/schemamason-final/source/optimized/implementation/runtime/main.cpp:528:17: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  528 |                 if(used==answers.size()) throw Stop{request};command=answers.at(used);
+      |                 ^~
+/workspace/schemamason-final/source/optimized/implementation/runtime/main.cpp:528:62: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  528 |                 if(used==answers.size()) throw Stop{request};command=answers.at(used);
+      |                                                              ^~~~~~~
+/workspace/schemamason-final/source/optimized/implementation/runtime/main.cpp: In member function ‘std::string Executor::run_plan(const J&, size_t, const string&, size_t)’:
+/workspace/schemamason-final/source/optimized/implementation/runtime/main.cpp:861:17: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  861 |                 if(i) body+=',';body+=wire;
+      |                 ^~
+/workspace/schemamason-final/source/optimized/implementation/runtime/main.cpp:861:33: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  861 |                 if(i) body+=',';body+=wire;
+      |                                 ^~~~
+/workspace/schemamason-final/source/optimized/implementation/runtime/main.cpp:937:17: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  937 |                 if(i) body+=',';body+=wire;matches=future_matches;
+      |                 ^~
+/workspace/schemamason-final/source/optimized/implementation/runtime/main.cpp:937:33: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  937 |                 if(i) body+=',';body+=wire;matches=future_matches;
+      |                                 ^~~~
+[ 62%] Linking CXX executable string-prefix
+[ 62%] Built target string-prefix
+[ 75%] Linking CXX executable finite-mask
+[ 75%] Built target finite-mask
+[ 87%] Linking CXX executable mask-server
+[ 87%] Built target mask-server
+[100%] Linking CXX executable schema-runtime
+[100%] Built target schema-runtime
+[WARNING] Running as root is not recommended
+
+STAGE 2026-12-09T08:08:13Z cuda-kernel-smoke
+CUDA_KERNEL_PASS 0 NVIDIA A40
+PACKAGE torch 2.9.0+cu128
+PACKAGE transformers 4.57.1
+PACKAGE xgrammar 0.2.8
+PACKAGE llguidance 1.9.1
+PACKAGE jsonschema 4.25.1
+PACKAGE accelerate 1.16.0
+DECODER_IMPORT_PASS; run per-model synthetic smoke before measured attempts
+
+STAGE 2026-12-09T08:08:36Z setup-complete
+Compiler: /workspace/schemamason-final/source/optimized/implementation/_build/default/compiler/compile.exe
+Runtime: /workspace/schemamason-final/source/optimized/implementation/build-linux/schema-runtime
+Next: SchemaMason synthetic smoke and telemetry gate before scheduled cells.
