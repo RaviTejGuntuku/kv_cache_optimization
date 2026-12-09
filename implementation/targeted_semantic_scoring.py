@@ -41,7 +41,7 @@ def _rubrics():
     return json.loads(raw), hashlib.sha256(raw).hexdigest()
 
 
-def score(task, value):
+def score(task, value, *, ignored_paths=()):
     """Return semantic_pass/semantic_fail/unscored and field-level diagnostics.
 
     Schema validity MUST be checked separately. Missing, ambiguous, or unsupported
@@ -60,6 +60,7 @@ def score(task, value):
                         issues=[dict(reason='rubric_task_mismatch', component=name)])
     fields = rubric['fields']
     arrays = rubric['arrays']
+    ignored_paths = frozenset(ignored_paths)
     issues = []
     counts = Counter()
 
@@ -68,7 +69,17 @@ def score(task, value):
         issues.append(dict(path=path, reason=reason, disposition=kind,
                            expected=expected, actual=actual))
 
+    def has_scored_content(expected, path):
+        if path in ignored_paths:
+            return False
+        if isinstance(expected, dict) and expected:
+            return any(has_scored_content(child, _pointer(path, key))
+                       for key, child in expected.items())
+        return True
+
     def compare(expected, actual, path=''):
+        if path in ignored_paths:
+            return
         rule = fields.get(path, {})
         mode = rule.get('mode')
         if mode == 'manual_review_always':
@@ -80,6 +91,8 @@ def score(task, value):
             for key, child in expected.items():
                 sub = _pointer(path, key)
                 if key not in actual:
+                    if ignored_paths and not has_scored_content(child, sub):
+                        continue
                     if fields.get(sub, {}).get('optional_omission'):
                         counts['pass'] += 1
                     elif fields.get(sub, {}).get('omission_review'):
@@ -89,7 +102,9 @@ def score(task, value):
                 else:
                     compare(child, actual[key], sub)
             for key in actual.keys() - expected.keys():
-                issue(_pointer(path, key), 'Extra content requires source review', 'review', actual=actual[key])
+                sub = _pointer(path, key)
+                if sub not in ignored_paths:
+                    issue(sub, 'Extra content requires source review', 'review', actual=actual[key])
             return
         if isinstance(expected, list):
             if not isinstance(actual, list):
