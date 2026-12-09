@@ -59,15 +59,21 @@ def build():
         if detail['status'] != 'valid_completion':
             verdict = 'fail'
             reason += ' Independently, this output is '+detail['status']+' and cannot count as a valid success.'
-        reviewed.append(dict(common, verdict=verdict, reason=reason, source_excerpt=evidence,
-                             reviewed_issues=issues))
+        analyst_verdict = verdict
+        if verdict == 'rubric_ambiguous':
+            assert task == 'M-eval-462' and detail['status'] == 'valid_completion'
+            verdict = 'pass'
+            reason = 'User-approved rubric decision, December 8, 2026: count all nine formerly ambiguous M-eval-462 outputs as semantic passes. The meaning of required was unspecified. Original analyst judgment and automated score remain available.'
+        reviewed.append(dict(common, verdict=verdict, analyst_verdict_before_user_decision=analyst_verdict,
+                             decision_basis='user_rubric_override' if analyst_verdict == 'rubric_ambiguous' else 'source_review',
+                             reason=reason, source_excerpt=evidence, reviewed_issues=issues))
     assert len(reviewed) == 55 and len(existing_failures) == 75
-    return dict(version='analyst-review-2026-12-08-v1', author='assistant source review; not user sign-off',
+    return dict(version='adjudicated-review-2026-12-08-v2', author='assistant source review plus explicit user approval of nine M-eval-462 passes',
         scope='All 55 semantic-unscored cells across all four models/methods. Adjudicates flagged issues against original source and schema; retains other automated fact checks. Not a fresh full-output rescore.',
-        policy='Accept faithful paraphrases and source-supported additions permitted by both schema and instructions. Reject invented facts, entity/path misattribution, schema leakage and explicit instruction violations. Missing measurements are not zero. Treat underspecified rubric mappings separately. Original raw scores and outcome plots are immutable.',
-        counts=dict(Counter(r['verdict'] for r in reviewed)), reviewed=reviewed,
+        policy='Accept faithful paraphrases and source-supported additions permitted by both schema and instructions. Reject invented facts, entity/path misattribution, schema leakage and explicit instruction violations. Missing measurements are not zero. Treat underspecified rubric mappings separately. Original raw scores are immutable; derived semantic totals incorporate this overlay. The user approved all nine formerly ambiguous M-eval-462 outputs as passes.',
+        counts=dict(Counter(r['verdict'] for r in reviewed)), user_approved_passes=sum(r['decision_basis']=='user_rubric_override' for r in reviewed), reviewed=reviewed,
         existing_failures=existing_failures, remaining_review_only_cells=0,
-        caveat='Rubric-ambiguous verdicts remain unresolved for semantic accuracy, not promoted to pass. No generation prompt, schema, reference score or raw artifact is modified.')
+        caveat='Nine passes are explicit user rubric overrides, not new model evidence. No generation prompt, schema, original reference score or raw artifact is modified.')
 
 
 if __name__ == '__main__':
