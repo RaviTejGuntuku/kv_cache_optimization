@@ -301,3 +301,5 @@ Latest requested cohort supersedes preceding fallback notes: Qwen3-8B + Qwen3-4B
 ## December 9 — 11:15 a.m. Central: two Qwen pods allocated
 
 Vista authentication failed; user explicitly authorized two RunPods. Secure RTX4090 and RTX PRO4500 requests failed capacity checks; no pods allocated by those attempts. Secure RTX A5000 pods now RUNNING: Qwen3-8B ib24kvgek9fkc1, Qwen3-4B bhi27qtzdu3i75, each $0.27/hour. Independent maintained launchd guards loaded at 60-second cadence, 7140-second session caps (~1:13 p.m. stop), interactive CREATE used. Setup in progress, 0/240 cells per model, smoke gates not yet passed. Neither pod stopped yet. Local raw paths: schemamason-qwen-final-20261209/raw/qwen8b and raw/qwen4b. Configuration/results: schemamason-qwen-final-20261209/CONFIGURATION_AND_RESULTS.md. Strict determinism mandatory across all four arms.
+
+Monitor 2026-12-09T17:17:30Z: full release=False; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 0, False, False), ('qwen4b', 0, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.

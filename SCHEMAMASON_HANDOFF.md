@@ -10,7 +10,11 @@ The user wants measured speedups. Fresh matched hardware/software baseline timin
 
 Report both end-to-end boundaries: compilation/preparation through fulfillment, and generation with a precompiled artifact and empty document KV. Record mean/median per task when repetitions exist, stage bottlenecks, token work, correctness and semantic failures. One sample per cell is not a stable repeated-measure estimate. Previous five/ten-repeat studies are separate cohorts.
 
-## Current state / immediate next steps
+## Live run update — December 9, 11:18 a.m. Central
+
+Two Secure RunPod RTX A5000 pods are now running setup: Qwen3-8B `ib24kvgek9fkc1`, Qwen3-4B `bhi27qtzdu3i75`, $0.27/hour each. This supersedes the older no-submission status below. Vista authentication failed again. Maintained independent 60-second guards enforce 7140-second session caps (~1:13 p.m. Central); do not extend them. Qwen4 pin is integrated and actual tokenizer/profile fingerprint check passed. Both workers launched; GPU smoke and full 480 measurements pending. Controller `scripts/monitor_schemamason_qwen_final.py` runs locally, PID recorded in the run folder; checks both smoke gates before release, syncs raw artifacts, verifies final hashes, and uses the maintained guard to stop each completed pod. Independent guards remain active if controller fails. Follow `experiments/results/schemamason-qwen-final-20261209/{CONFIGURATION_AND_RESULTS.md,pods.json,live-status.json,monitor.log}` and shared `schemamason-runpod-status.md`. Never start duplicate workers or controllers. Source bundle SHA recorded in `bundle.sha256`; exact deployed archive remains `/tmp/schemamason-final-token-bundle/bundle.tar.gz`.
+
+## Earlier state / preparation notes (superseded where noted)
 
 - Branch: `codex/static-context-short-prompts`; origin: `https://github.com/RaviTejGuntuku/kv_cache_optimization.git`. Work is on this branch, not merged into main. Fetch/check remote before continuing; avoid force-push or rewriting history.
 - User authenticated Vista through an SSH control connection. Last successful check: `ssh -S /tmp/schemamason-vista-auth/control ravitejg@vista.tacc.utexas.edu ...`. The socket is ephemeral, not a credential archive. If expired, the user must authenticate in their own Terminal; never request passwords in chat.
