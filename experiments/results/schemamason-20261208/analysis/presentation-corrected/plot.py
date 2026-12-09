@@ -20,7 +20,7 @@ for r in rows:
 assert len(overlays)==8
 (out/'overlay.json').write_text(json.dumps(overlays,indent=2))
 statuses=['valid_completion','compiler_rejection','invalid_json','schema_invalid','generation_deadline','runtime_failure']
-labels=['Conformant JSON','AOT rejection','Malformed JSON','Schema violation','Historical timeout','Runtime error']
+labels=['Conformant JSON','AOT rejection','Malformed JSON','Schema violation','Historical timeout','GPU out of memory']
 colors=['#269468','#87919e','#d32f2f','#f07836','#d3aa13','#422756']
 fig,axes=plt.subplots(2,2,figsize=(15,8))
 for ax,model,title in zip(axes.flat,models,titles):
