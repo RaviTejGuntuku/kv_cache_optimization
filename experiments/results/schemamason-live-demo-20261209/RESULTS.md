@@ -21,3 +21,7 @@ Historical fallback source hashes and full-schema results were rechecked for M-e
 ## Live service
 
 Open http://127.0.0.1:8788. Operation and demo script: root DEMO.md. Pod y36f31k9g9ua4y remains RUNNING at $0.89/hour for interactive use. Automatic guards are disabled under the user’s accepted continued-billing instruction; continuous sync remains active. Manual stop required after use.
+
+## Presentation uptime authorized — 2026-12-09T18:14:25.555564+00:00
+
+User explicitly requests keeping the live demo available through the December 9, 5 p.m. America/Chicago presentation. Keep demo pod y36f31k9g9ua4y and its model server running; do not stop at 2 p.m. or automatically at 5 p.m. No automatic billing guard is enabled. Sync remains active; monitor now reconnects a dead SSH tunnel without restarting inference. Mac idle sleep is inhibited for monitor lifetime; Mac must remain open and online. Latest health check: ready, pinned Qwen3-8B, strict determinism enabled. Stop only after presentation use is finished or user requests it. This instruction concerns the dedicated demo pod, not indefinite retention of completed full-experiment pods.

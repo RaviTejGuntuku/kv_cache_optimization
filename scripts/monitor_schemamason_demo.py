@@ -1,6 +1,7 @@
 """Sync this authorized demo's raw runs; never stop its pod automatically."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import shlex
 import subprocess
@@ -13,9 +14,29 @@ SSH = ['ssh', '-i', str(Path.home()/'.ssh/id_ed25519'), '-o', 'BatchMode=yes',
        '-o', 'ConnectTimeout=10', '-p', str(POD['port'])]
 REMOTE = '/workspace/schemamason-live-demo/results'
 
+
+def ensure_tunnel():
+    """Recover a disconnected local tunnel without restarting GPU inference."""
+    pid_file = RUN/'tunnel.pid'
+    if pid_file.exists():
+        try:
+            os.kill(int(pid_file.read_text()), 0)
+            return
+        except ProcessLookupError:
+            pass
+    with (RUN/'tunnel.log').open('a') as log:
+        process = subprocess.Popen(SSH + ['-N', '-o', 'ExitOnForwardFailure=yes',
+            '-o', 'ServerAliveInterval=30', '-o', 'ServerAliveCountMax=3',
+            '-L', '127.0.0.1:8788:127.0.0.1:8788', 'root@'+POD['host']],
+            stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
+            start_new_session=True)
+    pid_file.write_text(str(process.pid)+'\n')
+
+
 while True:
     status = dict(updated_at=time.time(), pod_id=POD['pod_id'], guard_enabled=False)
     try:
+        ensure_tunnel()
         code = """
 from pathlib import Path
 import hashlib,json

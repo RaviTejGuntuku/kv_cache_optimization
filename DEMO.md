@@ -93,3 +93,7 @@ Do not delete a pod or raw data to clean up a presentation. A stopped pod may re
 - **Schema invalid:** expand/read the exact validation errors and compare their paths with the input schema. This is independent of semantic correctness.
 - **Rejected / no document:** distinguish compiler refusal and context admission from malformed JSON or truncated generation. Current broad correctness gates remain 3/7; this demo is finite evidence, not a formal proof.
 - **Connection interrupted:** preserve the run ID and use synced raw results. Don't present a partial stream as a complete document.
+
+## Presentation uptime authorized — 2026-12-09T18:14:25.555564+00:00
+
+User explicitly requests keeping the live demo available through the December 9, 5 p.m. America/Chicago presentation. Keep demo pod y36f31k9g9ua4y and its model server running; do not stop at 2 p.m. or automatically at 5 p.m. No automatic billing guard is enabled. Sync remains active; monitor now reconnects a dead SSH tunnel without restarting inference. Mac idle sleep is inhibited for monitor lifetime; Mac must remain open and online. Latest health check: ready, pinned Qwen3-8B, strict determinism enabled. Stop only after presentation use is finished or user requests it. This instruction concerns the dedicated demo pod, not indefinite retention of completed full-experiment pods.
