@@ -1,0 +1,1414 @@
+{
+  "task_id": "B-kb_1028_Normalized",
+  "certificate": {
+    "version": "preserved-local-context-v1",
+    "status": "rejected",
+    "rejection_scope": "execution_configuration",
+    "context_mode": "preserve",
+    "required_context_tokens": 373469569711009840428,
+    "context_limit": 32768,
+    "maximum_holes": 90037611,
+    "maximum_path_tokens": 373469569711009833555,
+    "initial_prefix_tokens": 6873,
+    "per_hole_bounds": [
+      {
+        "path": "/provisioner",
+        "kind": "CHOICE",
+        "role": "",
+        "path_max_bytes": 39,
+        "question_max_bytes": 39100,
+        "acknowledgment_max_bytes": 113,
+        "answer_tokens": 15,
+        "total_tokens": 117711
+      },
+      {
+        "path": "/provisioner",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 12,
+        "question_max_bytes": 39023,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121223
+      },
+      {
+        "path": "/allowVolumeExpansion",
+        "kind": "OPTIONAL_VALUE",
+        "role": "",
+        "path_max_bytes": 21,
+        "question_max_bytes": 39032,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 17,
+        "total_tokens": 117170
+      },
+      {
+        "path": "/allowVolumeExpansion",
+        "kind": "CHOICE",
+        "role": "",
+        "path_max_bytes": 48,
+        "question_max_bytes": 39134,
+        "acknowledgment_max_bytes": 122,
+        "answer_tokens": 15,
+        "total_tokens": 117840
+      },
+      {
+        "path": "/allowedTopologies",
+        "kind": "PRESENCE",
+        "role": "presence",
+        "path_max_bytes": 18,
+        "question_max_bytes": 39079,
+        "acknowledgment_max_bytes": 92,
+        "answer_tokens": 15,
+        "total_tokens": 117585
+      },
+      {
+        "path": "/allowedTopologies",
+        "kind": "CHOICE",
+        "role": "",
+        "path_max_bytes": 45,
+        "question_max_bytes": 39106,
+        "acknowledgment_max_bytes": 119,
+        "answer_tokens": 15,
+        "total_tokens": 117747
+      },
+      {
+        "path": "/allowedTopologies",
+        "kind": "COUNT",
+        "role": "",
+        "path_max_bytes": 18,
+        "question_max_bytes": 39029,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 3,
+        "total_tokens": 117147
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions",
+        "kind": "PRESENCE",
+        "role": "presence",
+        "path_max_bytes": 43,
+        "question_max_bytes": 39104,
+        "acknowledgment_max_bytes": 117,
+        "answer_tokens": 15,
+        "total_tokens": 117735
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions",
+        "kind": "COUNT",
+        "role": "",
+        "path_max_bytes": 43,
+        "question_max_bytes": 39054,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 3,
+        "total_tokens": 117222
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/key",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 50,
+        "question_max_bytes": 39061,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121337
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/values",
+        "kind": "LIST_VALUE",
+        "role": "",
+        "path_max_bytes": 53,
+        "question_max_bytes": 39064,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 65554,
+        "total_tokens": 182803
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 73,
+        "question_max_bytes": 2681520847053,
+        "acknowledgment_max_bytes": 148,
+        "answer_tokens": 15,
+        "total_tokens": 8044562541675
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*",
+        "kind": "VALUE",
+        "role": "additional_field_key",
+        "path_max_bytes": 46,
+        "question_max_bytes": 2681520846975,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 129,
+        "total_tokens": 8044562541111
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*",
+        "kind": "CHOICE",
+        "role": "",
+        "path_max_bytes": 330,
+        "question_max_bytes": 39492,
+        "acknowledgment_max_bytes": 405,
+        "answer_tokens": 15,
+        "total_tokens": 119763
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 303,
+        "question_max_bytes": 39314,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 32,
+        "total_tokens": 118031
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 303,
+        "question_max_bytes": 39314,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 122096
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*",
+        "kind": "CHOICE",
+        "role": "",
+        "path_max_bytes": 330,
+        "question_max_bytes": 39391,
+        "acknowledgment_max_bytes": 404,
+        "answer_tokens": 15,
+        "total_tokens": 119457
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*",
+        "kind": "COUNT",
+        "role": "",
+        "path_max_bytes": 303,
+        "question_max_bytes": 39314,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 3,
+        "total_tokens": 118002
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*/*",
+        "kind": "CHOICE",
+        "role": "",
+        "path_max_bytes": 587,
+        "question_max_bytes": 39749,
+        "acknowledgment_max_bytes": 662,
+        "answer_tokens": 15,
+        "total_tokens": 121305
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*/*",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 560,
+        "question_max_bytes": 39571,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 32,
+        "total_tokens": 118802
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*/*",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 560,
+        "question_max_bytes": 39571,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 122867
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*/*",
+        "kind": "CHOICE",
+        "role": "",
+        "path_max_bytes": 587,
+        "question_max_bytes": 39648,
+        "acknowledgment_max_bytes": 661,
+        "answer_tokens": 15,
+        "total_tokens": 120999
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*/*",
+        "kind": "COUNT",
+        "role": "",
+        "path_max_bytes": 560,
+        "question_max_bytes": 39571,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 3,
+        "total_tokens": 118773
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*/*/*",
+        "kind": "CHOICE",
+        "role": "",
+        "path_max_bytes": 844,
+        "question_max_bytes": 40006,
+        "acknowledgment_max_bytes": 919,
+        "answer_tokens": 15,
+        "total_tokens": 122847
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*/*/*",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 817,
+        "question_max_bytes": 39828,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 32,
+        "total_tokens": 119573
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*/*/*",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 817,
+        "question_max_bytes": 39828,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 123638
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*/*/*",
+        "kind": "CHOICE",
+        "role": "",
+        "path_max_bytes": 844,
+        "question_max_bytes": 39905,
+        "acknowledgment_max_bytes": 918,
+        "answer_tokens": 15,
+        "total_tokens": 122541
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*/*/*",
+        "kind": "COUNT",
+        "role": "",
+        "path_max_bytes": 817,
+        "question_max_bytes": 39828,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 3,
+        "total_tokens": 119544
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*/*/*/*",
+        "kind": "CHOICE",
+        "role": "",
+        "path_max_bytes": 1101,
+        "question_max_bytes": 40263,
+        "acknowledgment_max_bytes": 1176,
+        "answer_tokens": 15,
+        "total_tokens": 124389
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*/*/*/*",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 1074,
+        "question_max_bytes": 40085,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 32,
+        "total_tokens": 120344
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*/*/*/*",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 1074,
+        "question_max_bytes": 40085,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 124409
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*/*/*/*",
+        "kind": "CHOICE",
+        "role": "",
+        "path_max_bytes": 1101,
+        "question_max_bytes": 40162,
+        "acknowledgment_max_bytes": 1175,
+        "answer_tokens": 15,
+        "total_tokens": 124083
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*/*/*/*",
+        "kind": "LIST_VALUE",
+        "role": "",
+        "path_max_bytes": 1074,
+        "question_max_bytes": 40085,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 3,
+        "total_tokens": 120315
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*/*/*",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 844,
+        "question_max_bytes": 2681520847824,
+        "acknowledgment_max_bytes": 919,
+        "answer_tokens": 15,
+        "total_tokens": 8044562546301
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*/*/*",
+        "kind": "VALUE",
+        "role": "additional_field_key",
+        "path_max_bytes": 817,
+        "question_max_bytes": 2681520847746,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 129,
+        "total_tokens": 8044562543424
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*/*/*",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 844,
+        "question_max_bytes": 2681520847824,
+        "acknowledgment_max_bytes": 919,
+        "answer_tokens": 15,
+        "total_tokens": 8044562546301
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*/*",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 587,
+        "question_max_bytes": 2681520847567,
+        "acknowledgment_max_bytes": 662,
+        "answer_tokens": 15,
+        "total_tokens": 8044562544759
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*/*",
+        "kind": "VALUE",
+        "role": "additional_field_key",
+        "path_max_bytes": 560,
+        "question_max_bytes": 2681520847489,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 129,
+        "total_tokens": 8044562542653
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*/*",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 587,
+        "question_max_bytes": 2681520847567,
+        "acknowledgment_max_bytes": 662,
+        "answer_tokens": 15,
+        "total_tokens": 8044562544759
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 330,
+        "question_max_bytes": 2681520847310,
+        "acknowledgment_max_bytes": 405,
+        "answer_tokens": 15,
+        "total_tokens": 8044562543217
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*",
+        "kind": "VALUE",
+        "role": "additional_field_key",
+        "path_max_bytes": 303,
+        "question_max_bytes": 2681520847232,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 129,
+        "total_tokens": 8044562541882
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*/*",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 330,
+        "question_max_bytes": 2681520847310,
+        "acknowledgment_max_bytes": 405,
+        "answer_tokens": 15,
+        "total_tokens": 8044562543217
+      },
+      {
+        "path": "/allowedTopologies/*/matchLabelExpressions/*",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 73,
+        "question_max_bytes": 2681520847053,
+        "acknowledgment_max_bytes": 148,
+        "answer_tokens": 15,
+        "total_tokens": 8044562541675
+      },
+      {
+        "path": "/allowedTopologies/*",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 48,
+        "question_max_bytes": 2681520847028,
+        "acknowledgment_max_bytes": 123,
+        "answer_tokens": 15,
+        "total_tokens": 8044562541525
+      },
+      {
+        "path": "/allowedTopologies/*",
+        "kind": "VALUE",
+        "role": "additional_field_key",
+        "path_max_bytes": 21,
+        "question_max_bytes": 2681520846950,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 129,
+        "total_tokens": 8044562541036
+      },
+      {
+        "path": "/allowedTopologies/*",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 48,
+        "question_max_bytes": 2681520847028,
+        "acknowledgment_max_bytes": 123,
+        "answer_tokens": 15,
+        "total_tokens": 8044562541525
+      },
+      {
+        "path": "/apiVersion",
+        "kind": "OPTIONAL_VALUE",
+        "role": "",
+        "path_max_bytes": 11,
+        "question_max_bytes": 39022,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121220
+      },
+      {
+        "path": "/apiVersion",
+        "kind": "CHOICE",
+        "role": "",
+        "path_max_bytes": 38,
+        "question_max_bytes": 39099,
+        "acknowledgment_max_bytes": 112,
+        "answer_tokens": 15,
+        "total_tokens": 117705
+      },
+      {
+        "path": "/apiVersion",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 11,
+        "question_max_bytes": 39022,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121220
+      },
+      {
+        "path": "/kind",
+        "kind": "OPTIONAL_VALUE",
+        "role": "",
+        "path_max_bytes": 5,
+        "question_max_bytes": 39016,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 17,
+        "total_tokens": 117122
+      },
+      {
+        "path": "/metadata",
+        "kind": "PRESENCE",
+        "role": "presence",
+        "path_max_bytes": 9,
+        "question_max_bytes": 39070,
+        "acknowledgment_max_bytes": 83,
+        "answer_tokens": 15,
+        "total_tokens": 117531
+      },
+      {
+        "path": "/metadata/annotations",
+        "kind": "PRESENCE",
+        "role": "presence",
+        "path_max_bytes": 21,
+        "question_max_bytes": 39082,
+        "acknowledgment_max_bytes": 95,
+        "answer_tokens": 15,
+        "total_tokens": 117603
+      },
+      {
+        "path": "/metadata/annotations",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 48,
+        "question_max_bytes": 2681520847028,
+        "acknowledgment_max_bytes": 123,
+        "answer_tokens": 15,
+        "total_tokens": 8044562541525
+      },
+      {
+        "path": "/metadata/annotations",
+        "kind": "VALUE",
+        "role": "additional_field_key",
+        "path_max_bytes": 21,
+        "question_max_bytes": 2681520846950,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 129,
+        "total_tokens": 8044562541036
+      },
+      {
+        "path": "/metadata/annotations/*",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 278,
+        "question_max_bytes": 39289,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 122021
+      },
+      {
+        "path": "/metadata/annotations",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 48,
+        "question_max_bytes": 2681520847028,
+        "acknowledgment_max_bytes": 123,
+        "answer_tokens": 15,
+        "total_tokens": 8044562541525
+      },
+      {
+        "path": "/metadata/clusterName",
+        "kind": "OPTIONAL_VALUE",
+        "role": "",
+        "path_max_bytes": 21,
+        "question_max_bytes": 39032,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121250
+      },
+      {
+        "path": "/metadata/clusterName",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 21,
+        "question_max_bytes": 39032,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121250
+      },
+      {
+        "path": "/metadata/creationTimestamp",
+        "kind": "OPTIONAL_VALUE",
+        "role": "",
+        "path_max_bytes": 27,
+        "question_max_bytes": 39038,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121268
+      },
+      {
+        "path": "/metadata/creationTimestamp",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 27,
+        "question_max_bytes": 39038,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121268
+      },
+      {
+        "path": "/metadata/deletionGracePeriodSeconds",
+        "kind": "OPTIONAL_VALUE",
+        "role": "",
+        "path_max_bytes": 36,
+        "question_max_bytes": 39047,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 32,
+        "total_tokens": 117230
+      },
+      {
+        "path": "/metadata/deletionGracePeriodSeconds",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 36,
+        "question_max_bytes": 39047,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 32,
+        "total_tokens": 117230
+      },
+      {
+        "path": "/metadata/deletionTimestamp",
+        "kind": "OPTIONAL_VALUE",
+        "role": "",
+        "path_max_bytes": 27,
+        "question_max_bytes": 39038,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121268
+      },
+      {
+        "path": "/metadata/deletionTimestamp",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 27,
+        "question_max_bytes": 39038,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121268
+      },
+      {
+        "path": "/metadata/finalizers",
+        "kind": "OPTIONAL_VALUE",
+        "role": "",
+        "path_max_bytes": 20,
+        "question_max_bytes": 39031,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 65554,
+        "total_tokens": 182704
+      },
+      {
+        "path": "/metadata/finalizers",
+        "kind": "LIST_VALUE",
+        "role": "",
+        "path_max_bytes": 20,
+        "question_max_bytes": 39031,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 65554,
+        "total_tokens": 182704
+      },
+      {
+        "path": "/metadata/generateName",
+        "kind": "OPTIONAL_VALUE",
+        "role": "",
+        "path_max_bytes": 22,
+        "question_max_bytes": 39033,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121253
+      },
+      {
+        "path": "/metadata/generateName",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 22,
+        "question_max_bytes": 39033,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121253
+      },
+      {
+        "path": "/metadata/generation",
+        "kind": "PRESENCE",
+        "role": "presence",
+        "path_max_bytes": 20,
+        "question_max_bytes": 39081,
+        "acknowledgment_max_bytes": 94,
+        "answer_tokens": 15,
+        "total_tokens": 117597
+      },
+      {
+        "path": "/metadata/generation",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 20,
+        "question_max_bytes": 39031,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 32,
+        "total_tokens": 117182
+      },
+      {
+        "path": "/metadata/labels",
+        "kind": "PRESENCE",
+        "role": "presence",
+        "path_max_bytes": 16,
+        "question_max_bytes": 39077,
+        "acknowledgment_max_bytes": 90,
+        "answer_tokens": 15,
+        "total_tokens": 117573
+      },
+      {
+        "path": "/metadata/labels",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 43,
+        "question_max_bytes": 2681520847023,
+        "acknowledgment_max_bytes": 118,
+        "answer_tokens": 15,
+        "total_tokens": 8044562541495
+      },
+      {
+        "path": "/metadata/labels",
+        "kind": "VALUE",
+        "role": "additional_field_key",
+        "path_max_bytes": 16,
+        "question_max_bytes": 2681520846945,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 129,
+        "total_tokens": 8044562541021
+      },
+      {
+        "path": "/metadata/labels/*",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 273,
+        "question_max_bytes": 39284,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 122006
+      },
+      {
+        "path": "/metadata/labels",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 43,
+        "question_max_bytes": 2681520847023,
+        "acknowledgment_max_bytes": 118,
+        "answer_tokens": 15,
+        "total_tokens": 8044562541495
+      },
+      {
+        "path": "/metadata/managedFields",
+        "kind": "PRESENCE",
+        "role": "presence",
+        "path_max_bytes": 23,
+        "question_max_bytes": 39084,
+        "acknowledgment_max_bytes": 97,
+        "answer_tokens": 15,
+        "total_tokens": 117615
+      },
+      {
+        "path": "/metadata/managedFields",
+        "kind": "COUNT",
+        "role": "",
+        "path_max_bytes": 23,
+        "question_max_bytes": 39034,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 3,
+        "total_tokens": 117162
+      },
+      {
+        "path": "/metadata/managedFields/*/apiVersion",
+        "kind": "OPTIONAL_VALUE",
+        "role": "",
+        "path_max_bytes": 37,
+        "question_max_bytes": 39048,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121298
+      },
+      {
+        "path": "/metadata/managedFields/*/apiVersion",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 37,
+        "question_max_bytes": 39048,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121298
+      },
+      {
+        "path": "/metadata/managedFields/*/fieldsType",
+        "kind": "OPTIONAL_VALUE",
+        "role": "",
+        "path_max_bytes": 37,
+        "question_max_bytes": 39048,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121298
+      },
+      {
+        "path": "/metadata/managedFields/*/fieldsType",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 37,
+        "question_max_bytes": 39048,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121298
+      },
+      {
+        "path": "/metadata/managedFields/*/fieldsV1",
+        "kind": "PRESENCE",
+        "role": "presence",
+        "path_max_bytes": 35,
+        "question_max_bytes": 39096,
+        "acknowledgment_max_bytes": 109,
+        "answer_tokens": 15,
+        "total_tokens": 117687
+      },
+      {
+        "path": "/metadata/managedFields/*/fieldsV1",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 62,
+        "question_max_bytes": 2681520847042,
+        "acknowledgment_max_bytes": 137,
+        "answer_tokens": 15,
+        "total_tokens": 8044562541609
+      },
+      {
+        "path": "/metadata/managedFields/*/fieldsV1",
+        "kind": "VALUE",
+        "role": "additional_field_key",
+        "path_max_bytes": 35,
+        "question_max_bytes": 2681520846964,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 129,
+        "total_tokens": 8044562541078
+      },
+      {
+        "path": "/metadata/managedFields/*/fieldsV1",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 62,
+        "question_max_bytes": 2681520847042,
+        "acknowledgment_max_bytes": 137,
+        "answer_tokens": 15,
+        "total_tokens": 8044562541609
+      },
+      {
+        "path": "/metadata/managedFields/*/manager",
+        "kind": "OPTIONAL_VALUE",
+        "role": "",
+        "path_max_bytes": 34,
+        "question_max_bytes": 39045,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121289
+      },
+      {
+        "path": "/metadata/managedFields/*/manager",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 34,
+        "question_max_bytes": 39045,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121289
+      },
+      {
+        "path": "/metadata/managedFields/*/operation",
+        "kind": "OPTIONAL_VALUE",
+        "role": "",
+        "path_max_bytes": 36,
+        "question_max_bytes": 39047,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121295
+      },
+      {
+        "path": "/metadata/managedFields/*/operation",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 36,
+        "question_max_bytes": 39047,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121295
+      },
+      {
+        "path": "/metadata/managedFields/*/time",
+        "kind": "OPTIONAL_VALUE",
+        "role": "",
+        "path_max_bytes": 31,
+        "question_max_bytes": 39042,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121280
+      },
+      {
+        "path": "/metadata/managedFields/*/time",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 31,
+        "question_max_bytes": 39042,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121280
+      },
+      {
+        "path": "/metadata/managedFields/*",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 53,
+        "question_max_bytes": 2681520847033,
+        "acknowledgment_max_bytes": 128,
+        "answer_tokens": 15,
+        "total_tokens": 8044562541555
+      },
+      {
+        "path": "/metadata/managedFields/*",
+        "kind": "VALUE",
+        "role": "additional_field_key",
+        "path_max_bytes": 26,
+        "question_max_bytes": 2681520846955,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 129,
+        "total_tokens": 8044562541051
+      },
+      {
+        "path": "/metadata/managedFields/*",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 53,
+        "question_max_bytes": 2681520847033,
+        "acknowledgment_max_bytes": 128,
+        "answer_tokens": 15,
+        "total_tokens": 8044562541555
+      },
+      {
+        "path": "/metadata/name",
+        "kind": "OPTIONAL_VALUE",
+        "role": "",
+        "path_max_bytes": 14,
+        "question_max_bytes": 39025,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121229
+      },
+      {
+        "path": "/metadata/name",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 14,
+        "question_max_bytes": 39025,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121229
+      },
+      {
+        "path": "/metadata/namespace",
+        "kind": "OPTIONAL_VALUE",
+        "role": "",
+        "path_max_bytes": 19,
+        "question_max_bytes": 39030,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121244
+      },
+      {
+        "path": "/metadata/namespace",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 19,
+        "question_max_bytes": 39030,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121244
+      },
+      {
+        "path": "/metadata/ownerReferences",
+        "kind": "PRESENCE",
+        "role": "presence",
+        "path_max_bytes": 25,
+        "question_max_bytes": 39086,
+        "acknowledgment_max_bytes": 99,
+        "answer_tokens": 15,
+        "total_tokens": 117627
+      },
+      {
+        "path": "/metadata/ownerReferences",
+        "kind": "COUNT",
+        "role": "",
+        "path_max_bytes": 25,
+        "question_max_bytes": 39036,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 3,
+        "total_tokens": 117168
+      },
+      {
+        "path": "/metadata/ownerReferences/*/apiVersion",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 39,
+        "question_max_bytes": 39050,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121304
+      },
+      {
+        "path": "/metadata/ownerReferences/*/kind",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 33,
+        "question_max_bytes": 39044,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121286
+      },
+      {
+        "path": "/metadata/ownerReferences/*/name",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 33,
+        "question_max_bytes": 39044,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121286
+      },
+      {
+        "path": "/metadata/ownerReferences/*/uid",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 32,
+        "question_max_bytes": 39043,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121283
+      },
+      {
+        "path": "/metadata/ownerReferences/*/blockOwnerDeletion",
+        "kind": "OPTIONAL_VALUE",
+        "role": "",
+        "path_max_bytes": 47,
+        "question_max_bytes": 39058,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 17,
+        "total_tokens": 117248
+      },
+      {
+        "path": "/metadata/ownerReferences/*/blockOwnerDeletion",
+        "kind": "CHOICE",
+        "role": "",
+        "path_max_bytes": 74,
+        "question_max_bytes": 39135,
+        "acknowledgment_max_bytes": 148,
+        "answer_tokens": 15,
+        "total_tokens": 117921
+      },
+      {
+        "path": "/metadata/ownerReferences/*/controller",
+        "kind": "OPTIONAL_VALUE",
+        "role": "",
+        "path_max_bytes": 39,
+        "question_max_bytes": 39050,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 17,
+        "total_tokens": 117224
+      },
+      {
+        "path": "/metadata/ownerReferences/*/controller",
+        "kind": "CHOICE",
+        "role": "",
+        "path_max_bytes": 66,
+        "question_max_bytes": 39127,
+        "acknowledgment_max_bytes": 140,
+        "answer_tokens": 15,
+        "total_tokens": 117873
+      },
+      {
+        "path": "/metadata/ownerReferences/*",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 55,
+        "question_max_bytes": 2681520847035,
+        "acknowledgment_max_bytes": 130,
+        "answer_tokens": 15,
+        "total_tokens": 8044562541567
+      },
+      {
+        "path": "/metadata/ownerReferences/*",
+        "kind": "VALUE",
+        "role": "additional_field_key",
+        "path_max_bytes": 28,
+        "question_max_bytes": 2681520846957,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 129,
+        "total_tokens": 8044562541057
+      },
+      {
+        "path": "/metadata/ownerReferences/*",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 55,
+        "question_max_bytes": 2681520847035,
+        "acknowledgment_max_bytes": 130,
+        "answer_tokens": 15,
+        "total_tokens": 8044562541567
+      },
+      {
+        "path": "/metadata/resourceVersion",
+        "kind": "OPTIONAL_VALUE",
+        "role": "",
+        "path_max_bytes": 25,
+        "question_max_bytes": 39036,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121262
+      },
+      {
+        "path": "/metadata/resourceVersion",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 25,
+        "question_max_bytes": 39036,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121262
+      },
+      {
+        "path": "/metadata/selfLink",
+        "kind": "OPTIONAL_VALUE",
+        "role": "",
+        "path_max_bytes": 18,
+        "question_max_bytes": 39029,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121241
+      },
+      {
+        "path": "/metadata/selfLink",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 18,
+        "question_max_bytes": 39029,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121241
+      },
+      {
+        "path": "/metadata/uid",
+        "kind": "OPTIONAL_VALUE",
+        "role": "",
+        "path_max_bytes": 13,
+        "question_max_bytes": 39024,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121226
+      },
+      {
+        "path": "/metadata/uid",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 13,
+        "question_max_bytes": 39024,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121226
+      },
+      {
+        "path": "/metadata",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 36,
+        "question_max_bytes": 2681520847016,
+        "acknowledgment_max_bytes": 111,
+        "answer_tokens": 15,
+        "total_tokens": 8044562541453
+      },
+      {
+        "path": "/metadata",
+        "kind": "VALUE",
+        "role": "additional_field_key",
+        "path_max_bytes": 9,
+        "question_max_bytes": 2681520846938,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 129,
+        "total_tokens": 8044562541000
+      },
+      {
+        "path": "/metadata",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 36,
+        "question_max_bytes": 2681520847016,
+        "acknowledgment_max_bytes": 111,
+        "answer_tokens": 15,
+        "total_tokens": 8044562541453
+      },
+      {
+        "path": "/mountOptions",
+        "kind": "PRESENCE",
+        "role": "presence",
+        "path_max_bytes": 13,
+        "question_max_bytes": 39074,
+        "acknowledgment_max_bytes": 87,
+        "answer_tokens": 15,
+        "total_tokens": 117555
+      },
+      {
+        "path": "/mountOptions",
+        "kind": "CHOICE",
+        "role": "",
+        "path_max_bytes": 40,
+        "question_max_bytes": 39101,
+        "acknowledgment_max_bytes": 114,
+        "answer_tokens": 15,
+        "total_tokens": 117717
+      },
+      {
+        "path": "/mountOptions",
+        "kind": "LIST_VALUE",
+        "role": "",
+        "path_max_bytes": 13,
+        "question_max_bytes": 39024,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 65554,
+        "total_tokens": 182683
+      },
+      {
+        "path": "/parameters",
+        "kind": "PRESENCE",
+        "role": "presence",
+        "path_max_bytes": 11,
+        "question_max_bytes": 39072,
+        "acknowledgment_max_bytes": 85,
+        "answer_tokens": 15,
+        "total_tokens": 117543
+      },
+      {
+        "path": "/parameters",
+        "kind": "CHOICE",
+        "role": "",
+        "path_max_bytes": 38,
+        "question_max_bytes": 39099,
+        "acknowledgment_max_bytes": 112,
+        "answer_tokens": 15,
+        "total_tokens": 117705
+      },
+      {
+        "path": "/parameters",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 38,
+        "question_max_bytes": 2681520847018,
+        "acknowledgment_max_bytes": 113,
+        "answer_tokens": 15,
+        "total_tokens": 8044562541465
+      },
+      {
+        "path": "/parameters",
+        "kind": "VALUE",
+        "role": "additional_field_key",
+        "path_max_bytes": 11,
+        "question_max_bytes": 2681520846940,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 129,
+        "total_tokens": 8044562541006
+      },
+      {
+        "path": "/parameters/*",
+        "kind": "CHOICE",
+        "role": "",
+        "path_max_bytes": 295,
+        "question_max_bytes": 39356,
+        "acknowledgment_max_bytes": 369,
+        "answer_tokens": 15,
+        "total_tokens": 119247
+      },
+      {
+        "path": "/parameters/*",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 268,
+        "question_max_bytes": 39279,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121991
+      },
+      {
+        "path": "/parameters",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 38,
+        "question_max_bytes": 2681520847018,
+        "acknowledgment_max_bytes": 113,
+        "answer_tokens": 15,
+        "total_tokens": 8044562541465
+      },
+      {
+        "path": "/reclaimPolicy",
+        "kind": "OPTIONAL_VALUE",
+        "role": "",
+        "path_max_bytes": 14,
+        "question_max_bytes": 39025,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121229
+      },
+      {
+        "path": "/reclaimPolicy",
+        "kind": "CHOICE",
+        "role": "",
+        "path_max_bytes": 41,
+        "question_max_bytes": 39102,
+        "acknowledgment_max_bytes": 115,
+        "answer_tokens": 15,
+        "total_tokens": 117723
+      },
+      {
+        "path": "/reclaimPolicy",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 14,
+        "question_max_bytes": 39025,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121229
+      },
+      {
+        "path": "/volumeBindingMode",
+        "kind": "OPTIONAL_VALUE",
+        "role": "",
+        "path_max_bytes": 18,
+        "question_max_bytes": 39029,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121241
+      },
+      {
+        "path": "/volumeBindingMode",
+        "kind": "CHOICE",
+        "role": "",
+        "path_max_bytes": 45,
+        "question_max_bytes": 39106,
+        "acknowledgment_max_bytes": 119,
+        "answer_tokens": 15,
+        "total_tokens": 117747
+      },
+      {
+        "path": "/volumeBindingMode",
+        "kind": "VALUE",
+        "role": "",
+        "path_max_bytes": 18,
+        "question_max_bytes": 39029,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 4097,
+        "total_tokens": 121241
+      },
+      {
+        "path": "",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 28,
+        "question_max_bytes": 2681520847008,
+        "acknowledgment_max_bytes": 103,
+        "answer_tokens": 15,
+        "total_tokens": 8044562541405
+      },
+      {
+        "path": "",
+        "kind": "VALUE",
+        "role": "additional_field_key",
+        "path_max_bytes": 1,
+        "question_max_bytes": 2681520846930,
+        "acknowledgment_max_bytes": 0,
+        "answer_tokens": 129,
+        "total_tokens": 8044562540976
+      },
+      {
+        "path": "",
+        "kind": "CHOICE",
+        "role": "additional_field_presence",
+        "path_max_bytes": 28,
+        "question_max_bytes": 2681520847008,
+        "acknowledgment_max_bytes": 103,
+        "answer_tokens": 15,
+        "total_tokens": 8044562541405
+      }
+    ],
+    "prompt_backend": "deterministic-local-v3",
+    "source_truncated": false,
+    "prompt_sequence_changed": false,
+    "bound_kind": "conservative-all-executions-upper-bound",
+    "tokenizer_profile": "6a29b21cd60345826c6fa6c3346879b89263f09ecece51117f832e1e879c2783:e16746b40344d6c5b5265988e0328a0bf7277be86f1c335156eae07e29c82826",
+    "identity": "924b8584a42df87a3dc51f0da4e44f312824a0ab3a85d3d529eca74f7bb78221"
+  },
+  "generation_ran": false,
+  "seconds": 2.4814509999996517
+}

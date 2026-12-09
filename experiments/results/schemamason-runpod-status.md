@@ -165,3 +165,11 @@ joint = schema AND semantics for every row. Main UI shows all 16 cohorts and the
 correct 240-cell aggregates. Opened /schemamason-results#semantic for the user.
 No new GPU resources provisioned. Context admission repair and eight-case rerun
 remain outstanding, independently of this scoring decision.
+
+## December 8 handoff: saved results and context-admission repair
+
+Easy-access folder: `/Users/tejguntuku/Desktop/SchemaMason Results - 2026-12-08`. Contains all PNG/SVG figures, 960-cell CSV, adjudicated reports, user-override provenance and the local website shortcut. Raw GPU artifacts remain at `experiments/results/schemamason-20261208/raw/`; none were modified. Four pods remain stopped/deleted as previously confirmed; no new pod was provisioned.
+
+Resident semantic generation now defaults to preserved-v3/v4 context admission. Eight historical Mistral overflow configurations all reject before generation with the pinned tokenizer and original policy/window. CPU-only evidence: `experiments/results/schemamason-context-admission-20261208/summary.json`. Bounds are very conservative, not minimum required context. Original 960 outcomes and latency graphs remain unchanged; these refusals are not GPU successes.
+
+Explanations: `experiments/results/schemamason-20261208/analysis/handoff/` contains AOT cause/fix, semantic versus compiler rejections, and all four operational optimizations with CPU measurements and GPU limitations. Remaining work: tighter bounds/coverage audit, universal completion proof, matched post-optimization GPU validation. Low-level uncertified reproduction mode remains available (context_mode=None); only supported request admission may be advertised as certified.

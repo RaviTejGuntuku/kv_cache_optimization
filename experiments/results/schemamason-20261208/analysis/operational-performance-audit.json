@@ -39,7 +39,7 @@
   ],
   "implemented": "LocalAnswerEngine computes mask hash, cardinality and EOS diagnostics from the original host mask, then uploads once. Argmax is computed once. Effective mask, removed-mass calculation, prompt construction and decoding settings are unchanged.",
   "validation": "27 targeted CPU tests passed, including exact mask/logit/greedy-choice/fingerprint/mass equivalence and native compiler/runtime regressions. CUDA equivalence test runs automatically when CUDA is available; not exercised on this Mac.",
-  "limitations": "No measured GPU speedup or end-to-end generated-token equivalence claim yet. Host and GPU timing regions overlap and cannot be added or subtracted as independent costs. Context-admission correctness remains unresolved.",
+  "limitations": "No measured GPU speedup or end-to-end generated-token equivalence claim yet. Host and GPU timing regions overlap and cannot be added or subtracted as independent costs. The missing admission check was repaired in the resident runner after this GPU run; eight CPU admission refusals are separately documented in handoff/AOT Context Overflow Fix.md. Full formal correctness and post-fix GPU performance remain unestablished.",
   "additional_optimizations": {
     "native_transport": "Opt-in LSB-first hex bitsets replace per-vocabulary JSON boolean arrays in both local-answer and fieldwise-record mask responses. Legacy callers retain the original format; the Python client accepts old frozen runtimes.",
     "scalar_mask_engine": "Removed original-logit clone and masked-output copy. Reuse one argmax and the existing CPU mask snapshot for count, EOS and fingerprint diagnostics. Probability reductions remain unchanged.",

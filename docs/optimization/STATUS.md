@@ -978,3 +978,9 @@ result. No current GPU experiment remains running under this job.
 
 ## 2026-12-08 — remove identifier-padding advice
 New deterministic-local-v4 retains v3 category and parent/child rules but removes minimum-length wording expansion advice. Ordinary schema length restrictions and masks remain. V3 is frozen for reproducibility. Added explicitly adapted M219 identifier fixture under experiments/specs/adapted_development; original benchmark and raw scores unchanged. No GPU rerun yet.
+
+## December 8 — preserved-prompt admission and results handoff
+
+Fixed the experiment runner's missing whole-request context admission (9ec93b66b). Deterministic-local-v3/v4 schema-omit prompts retain their original token sequence; admission precedes generation. 56 targeted tests pass. All eight frozen Mistral context-exhaustion configurations refuse admission with the pinned tokenizer/original policy and 32768-token window in a separate CPU-only regression. Bounds are very conservative; feasible-request coverage and a universal proof remain unresolved. Original GPU outcomes are unchanged.
+
+Saved verified presentation exports to `/Users/tejguntuku/Desktop/SchemaMason Results - 2026-12-08`; explanations and evidence live in `experiments/results/schemamason-20261208/analysis/handoff/` and `experiments/results/schemamason-context-admission-20261208/`. No new GPU session. Prior broader-goal gate count remains 3/7; this repair does not establish the remaining completion/performance gates. Next work: tighter bound coverage and matched GPU validation of the operational optimizations.
