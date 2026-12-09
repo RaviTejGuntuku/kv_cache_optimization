@@ -447,6 +447,7 @@ struct Executor {
     bool interactive=false, expose_prefix=false, semantic=false;
     LocalAnswers local_answers{};
     size_t max_hole_tokens=SIZE_MAX;
+    J hole_token_limits=J::object();
     std::string json_prefix{};
     bool object_fragment=false, leading_comma=false;
     struct PrefixScope {
@@ -489,11 +490,12 @@ struct Executor {
     std::optional<std::string> local_answer(const J& plan,size_t budget,const std::string& path,
                                             bool allow_missing=false,bool allow_value=true) {
         auto frontiers=local_answers.start(plan,budget,allow_value,allow_missing);
-        size_t remaining_tokens=max_hole_tokens;
+        const size_t hole_tokens=hole_token_limits.contains(path)?hole_token_limits.at(path).get<size_t>():max_hole_tokens;
+        size_t remaining_tokens=hole_tokens;
         if(frontiers.empty()) error("INVARIANT_VIOLATION","No feasible local answer");
         auto complete=[&](){return std::any_of(frontiers.begin(),frontiers.end(),[](const auto& f){return f.complete();});};
         auto allowance=[&](){size_t n=0;for(const auto& f:frontiers) n=std::max(n,f.remaining_byte_allowance());return n;};
-        if(max_hole_tokens!=SIZE_MAX && allowance()<SIZE_MAX) remaining_tokens=std::min(max_hole_tokens,allowance()+1);
+        if(hole_tokens!=SIZE_MAX && allowance()<SIZE_MAX) remaining_tokens=std::min(hole_tokens,allowance()+1);
         auto bound=[&]()->J {return local_answers.vocabulary && local_answers.vocabulary->byte_coverage()==256
             && allowance()<SIZE_MAX?J(allowance()+1):J(nullptr);};
         auto bytes=[](const J& values) {
@@ -1433,6 +1435,14 @@ int main(int argc,char** argv) {
                 error("INVALID_ARTIFACT","Invalid hole token limit");
             ex.max_hole_tokens=tokens.get<size_t>();
             if(!ex.max_hole_tokens || !semantic) error("INVALID_REQUEST","Token policy requires semantic execution");
+            ex.hole_token_limits=a.at("completion_token_policy").value("hole_token_limits",J::object());
+            if(!ex.hole_token_limits.is_object()) error("INVALID_ARTIFACT","Invalid per-hole token limits");
+            for(const auto& item:ex.hole_token_limits.items()) {
+                const auto& value=item.value();
+                if((!item.key().empty() && item.key()[0]!='/') || !value.is_number_integer() ||
+                   value.get<int64_t>()<=0 || value.get<uint64_t>()>ex.max_hole_tokens)
+                    error("INVALID_ARTIFACT","Invalid per-hole token limit");
+            }
         }
         if(semantic) {
             ex.local_answers.set_procedures(ex.procedures);

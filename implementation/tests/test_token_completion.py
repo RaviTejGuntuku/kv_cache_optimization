@@ -73,6 +73,16 @@ class TokenCompletionTests(unittest.TestCase):
             PreparedSchema.prepare(schema,path,tok,len(vocab),max_hole_tokens=20,
                                    hole_token_limits={'/long':3},measure_mass=False)
 
+    def test_optional_frontier_whitespace_respects_smaller_path_budget(self):
+        tok,vocab,path=self.profile()
+        schema=dict(type='object',properties={'value':dict(type='string')},additionalProperties=False)
+        with PreparedSchema.prepare(schema,path,tok,len(vocab),max_hole_tokens=64,
+                hole_token_limits={'/value':20},measure_mass=False) as h:
+            result,session=self.generate(h,tok,vocab)
+            self.assertEqual(len(session.calls),1)
+            self.assertEqual(len(session.calls[0]['output_ids']),20)
+            self.assertEqual(result['trace'][0]['hole_token_allowance'],20)
+
     def test_scalar_completion_uses_multiple_merged_token_edges(self):
         h,t,v,_=self.prepare(dict(type='string',pattern='^abcdefghij$'),3,[b'"abcde',b'fghij"'])
         result,session=self.generate(h,t,v)
