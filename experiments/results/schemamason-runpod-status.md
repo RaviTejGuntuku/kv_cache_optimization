@@ -1,5 +1,11 @@
 # SchemaMason RunPod status
 
+**Complete: 960/960 cells. All four pods confirmed stopped. All 4,388 raw files and 7,956 source-file copies passed SHA-256 verification.**
+
+Final report: [results](schemamason-20261208/analysis/results.md), [four-model panels](schemamason-20261208/analysis/four-model-headlines.png), [per-cell CSV](schemamason-20261208/analysis/scheduled-cells.csv), [session closure](schemamason-20261208/analysis/session-closure.json).
+
+Estimated compute: $6.14 plus storage, below the $15.60 compute cap. Every pod stopped within three hours.
+
 Updated: 2026-12-09T02:41:39.671367+00:00
 
 Four separate Secure Cloud L40S pods, one pinned model per pod. Approved cap: three hours per pod and $15.60 compute plus storage. Live confirmed price: $1.09/GPU-hour. All guards remain enabled; independent launchd profiles run every 20 seconds with 10740-second stop deadlines. Worker generation deadlines are 180 seconds earlier.
@@ -14,7 +20,7 @@ Four separate Secure Cloud L40S pods, one pinned model per pod. Approved cap: th
 ## Current progress and blockers
 
 - Qwen3-14B has recorded CUDA out-of-memory outcomes for three long-document tasks in the whole-document baselines; these remain outcomes with no retries.
-- Preliminary automatic results show strong SchemaMason schema validity, mixed factual accuracy, and generally longer paired successful latency. Semantic review flags remain unresolved, separate from confirmed factual failures. Final report: `experiments/results/schemamason-20261208/analysis/` after all raw copies verify.
+- Preliminary automatic results show strong SchemaMason schema validity, mixed factual accuracy, and generally longer paired successful latency. Semantic review flags remain unresolved, separate from confirmed factual failures. Final report: `experiments/results/schemamason-20261208/analysis/`; all raw copies verified.
 
 - **Qwen/Qwen3-8B**: {"completed": 240, "reserved": 240, "exit": {"exit_code": 0, "stage": "complete", "finished_at": 1796783098.808416}, "smoke": {"checks": {"baseline_prompt_ids_equal": true, "all_schema_valid": true, "synthetic_facts": true, "trace_every_output_position": true, "direct_timing_windows": true, "forced_paths_exercised": true, "vanilla_zero_mass": true, "greedy_no_reasoning": true, "scorer_policy": true, "pinned_software": true, "strict_determinism": true, "trace_probe_same_tokens": true}, "passed": true, "scope": "Synthetic smoke only; no scheduled cell attempted", "finished_at": 1796778113.8873646}, "worker.log": ["STAGE comparison 240/240 B-kb_47_Normalized llguidance", "Baseline sampled tokens: 128", "RESULT 240/240 B-kb_47_Normalized llguidance valid_completion semantic=False", "STAGE complete Qwen/Qwen3-8B"], "setup-launch.log": ["STAGE 2026-12-09T00:57:57Z setup-complete", "Compiler: /workspace/schemamason/source/implementation/_build/default/compiler/compile.exe", "Runtime: /workspace/schemamason/source/implementation/build-linux/schema-runtime", "Next: SchemaMason synthetic smoke and telemetry gate before scheduled cells."]}
 - **Qwen/Qwen3-14B**: {"completed": 240, "reserved": 240, "exit": {"exit_code": 0, "stage": "complete", "finished_at": 1796782009.5641913}, "smoke": {"checks": {"baseline_prompt_ids_equal": true, "all_schema_valid": true, "synthetic_facts": true, "trace_every_output_position": true, "direct_timing_windows": true, "forced_paths_exercised": true, "vanilla_zero_mass": true, "greedy_no_reasoning": true, "scorer_policy": true, "pinned_software": true, "strict_determinism": true, "trace_probe_same_tokens": true}, "passed": true, "scope": "Synthetic smoke only; no scheduled cell attempted", "finished_at": 1796778238.6225755}, "worker.log": ["STAGE comparison 240/240 B-kb_47_Normalized llguidance", "Baseline sampled tokens: 128", "RESULT 240/240 B-kb_47_Normalized llguidance valid_completion semantic=True", "STAGE complete Qwen/Qwen3-14B"]}
@@ -36,3 +42,12 @@ Four separate Secure Cloud L40S pods, one pinned model per pod. Approved cap: th
 - Raw results stay remote until synced. Per-worker `source-sha256.json` records the actual checkout, including pre-existing uncommitted changes.
 - Launch scripts: `scripts/setup_schemamason_runpod.sh`, `scripts/run_schemamason_runpod.sh`. Profiles: `~/.runpod_idle_guard/schemamason-20261208-{qwen8b,qwen14b,mistral7b,mistralnemo}.env`.
 - Stop each completed/failed worker using the maintained guard `--stop`, which syncs and verifies before stopping. Hash verification of raw artifacts must be recorded before final analysis. No destructive termination requested.
+
+## Final lifecycle verification
+
+- API confirmed EXITED for every pod. Nemo auto-deleted at 02:22:57 UTC and Qwen14B at 02:37:51 UTC under the maintained 1800-second stopped-pod cleanup policy; both are now absent from inventory. Their verified Mac copies remain available.
+- Qwen8B and Mistral7B are stopped and remain under the enabled guard for scheduled cleanup. Final non-destructive guard checks passed after reconciliation.
+- A scheduled probe overlapped the final Mistral7B manual stop and overwrote its local stop timestamp. Commit `c14e3b403` makes manual stops acquire the same lock as scheduled checks; nine guard tests passed. The stop record was restored under that lock using confirmed API EXITED and the passing raw verification timestamp. Before/after records are in `schemamason-20261208/control/mistral7b-state-*.txt`.
+- One redundant periodic sync attempted after Mistral7B was already stopped and received connection refused. Its preceding complete sync and SHA-256 verification had passed; no artifacts were lost.
+- Independent schema validation agreed on 960/960 records. Trace audit covered 6,529 calls, 179,216 output positions, and 504 baseline prompt-pair comparisons with zero issues.
+- No GPU jobs remain active. Automatic semantic review cases remain unresolved and are explicitly reported; no adjudicated accuracy claims are made.
