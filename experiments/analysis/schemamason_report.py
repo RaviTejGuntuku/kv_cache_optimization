@@ -50,14 +50,22 @@ def main():
                 status=status, record_present=bool(row), schema_valid=verified_schema_valid,
                 schema_verdict_agrees=(row.get('schema_valid') is True)==verified_schema_valid,
                 semantic_pass=row.get('semantic_score', {}).get('passed') is True,
-                joint_pass=verified_schema_valid and row.get('semantic_score', {}).get('passed') is True, raw_path=str(file) if row else ''))
+                joint_pass=verified_schema_valid and row.get('semantic_score', {}).get('passed') is True,
+                semantic_status=row.get('semantic_score', {}).get('status', 'missing'),
+                warm_seconds=row.get('timing', {}).get('warm_compilation_to_fulfillment_seconds'),
+                cold_seconds=row.get('timing', {}).get('cold_generation_with_static_artifact_seconds'),
+                actual_model_input_tokens=row.get('token_accounting', {}).get('actual_model_input_tokens'),
+                model_selected_output_tokens=row.get('token_accounting', {}).get('model_selected_output_tokens'),
+                final_document_tokens=row.get('token_accounting', {}).get('final_document_tokens'),
+                raw_path=str(file) if row else ''))
         for index, system in enumerate(systems):
             cohort = [c for c in cells if c['model']==state['model'] and c['system']==system]
             measured = [r for (task, arm), r in records.items() if arm==system]
             summary = dict(model=state['model'], system=system, scheduled=60,
                 records=len(measured), statuses=dict(Counter(c['status'] for c in cohort)),
                 semantic_statuses=dict(Counter(r.get('semantic_score', {}).get('status', 'missing') for r in measured)),
-                needs_review=sum(any(i.get('disposition')=='review' for i in r.get('semantic_score', {}).get('issues', [])) for r in measured))
+                needs_review=sum(r.get('semantic_score', {}).get('passed') is None and any(i.get('disposition')=='review' for i in r.get('semantic_score', {}).get('issues', [])) for r in measured),
+                records_with_review_flags=sum(any(i.get('disposition')=='review' for i in r.get('semantic_score', {}).get('issues', [])) for r in measured))
             for metric in ('schema_valid','semantic_pass','joint_pass'):
                 summary[metric] = sum(c[metric] for c in cohort)
             for metric in ('warm_compilation_to_fulfillment_seconds','cold_generation_with_static_artifact_seconds'):
@@ -71,6 +79,7 @@ def main():
                         if mass is not None: masses.append(mass)
                         else: forced+=1
             summary['mask_pressure'] = dict(measured_positions=len(masses), bypass_positions=forced,
+                constructor_serialization_positions=sum(len(r.get('constructor_emission', {}).get('token_ids', [])) for r in measured),
                 sum=float(sum(masses)), mean=float(np.mean(masses)) if masses else None,
                 p95=float(np.percentile(masses,95)) if masses else None,
                 p99=float(np.percentile(masses,99)) if masses else None)
