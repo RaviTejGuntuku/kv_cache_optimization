@@ -1,32 +1,31 @@
 # SchemaMason RunPod status
 
-Updated: 2026-12-09T00:43:10.330644+00:00
+Updated: 2026-12-09T00:58:32.770220+00:00
 
-Status: preflight; no pods created by this session. Existing account pods are not yet verified.
+Four separate Secure Cloud L40S pods, one pinned model per pod. Approved cap: three hours per pod and $15.60 compute plus storage. Live confirmed price: $1.09/GPU-hour. All guards remain enabled; independent launchd profiles run every 20 seconds with 10740-second stop deadlines. Worker generation deadlines are 180 seconds earlier.
 
-Authorization: four separate Secure Cloud pods, one L40S and one pinned model each; at most three hours per pod at $1.30/GPU-hour, $15.60 total compute plus storage. Guard must remain enabled; interactive CREATE required. The four-pod layout supersedes the configuration file.
+| Model | Pod ID | Status | Scheduled cells | Smoke | Synced local results | Confirmed stop |
+|---|---|---|---|---|---|---|
+| Qwen/Qwen3-8B | asrr952rbfo6dm | RUNNING | 0/240 results; 0 reserved | pending | Pending | No |
+| Qwen/Qwen3-14B | q9uo98ox5mkz9x | RUNNING | 0/240 results; 0 reserved | pending | Pending | No |
+| mistralai/Mistral-7B-Instruct-v0.3 | g3fu5nvpr60tf8 | RUNNING | 0/240 results; 0 reserved | pending | Pending | No |
+| mistralai/Mistral-Nemo-Instruct-2407 | xl4s9y49nma7n8 | RUNNING | 0/240 results; 0 reserved | pending | Pending | No |
 
-Configuration: `/tmp/schemamason-experimental-configuration.md`.
+## Current progress and blockers
 
-| Model | Pinned revision | Pod ID | Scheduled progress | Synced raw result path | Confirmed stop |
-|---|---|---|---|---|---|
-| Qwen/Qwen3-8B | b968826d9c46dd6066d109eabc6255188de91218 | Not created | 0/240 | None | N/A |
-| Qwen/Qwen3-14B | 40c069824f4251a91eefaf281ebe4c544efd3e18 | Not created | 0/240 | None | N/A |
-| mistralai/Mistral-7B-Instruct-v0.3 | c170c708c41dac9275d15a8fff4eca08d52bab71 | Not created | 0/240 | None | N/A |
-| mistralai/Mistral-Nemo-Instruct-2407 | 04d8a90549d23fc6bd7f642064003592df51e9b3 | Not created | 0/240 | None | N/A |
+- **Qwen/Qwen3-8B**: {"completed": 0, "reserved": 0, "setup-launch.log": ["STAGE 2026-12-09T00:57:57Z setup-complete", "Compiler: /workspace/schemamason/source/implementation/_build/default/compiler/compile.exe", "Runtime: /workspace/schemamason/source/implementation/build-linux/schema-runtime", "Next: SchemaMason synthetic smoke and telemetry gate before scheduled cells."]}
+- **Qwen/Qwen3-14B**: {"completed": 0, "reserved": 0, "worker.log": ["Unpacking ocaml-interp (4.13.1-3ubuntu1) ...", "Selecting previously unselected package ocaml.", "Preparing to unpack .../35-ocaml_4.13.1-3ubuntu1_amd64.deb ...", "Unpacking ocaml (4.13.1-3ubuntu1) ..."]}
+- **mistralai/Mistral-7B-Instruct-v0.3**: {"completed": 0, "reserved": 0, "worker.log": ["  Attempting uninstall: typing-extensions", "    Found existing installation: typing_extensions 4.12.2", "    Uninstalling typing_extensions-4.12.2:", "      Successfully uninstalled typing_extensions-4.12.2"]}
+- **mistralai/Mistral-Nemo-Instruct-2407**: {"completed": 0, "reserved": 0, "worker.log": ["∗ installed ocaml-config.2", "∗ installed ocaml.4.13.1", "Done.", "# Run eval $(opam env --switch=default) to update the current shell environment"]}
 
-## Preflight findings and blockers
+## Verified preflight
 
-- Direct guard resolution fails in the sandbox: `curl: (6) Could not resolve host: api.runpod.io`. Escalated network check requested. The dry-run's “no resolvable RunPod pod” is not proof of an empty account.
-- Live availability, price, and duplicate-run check remain unverified.
-- launchd guard is loaded at a 300-second interval; observed last exit code is 1.
-- Existing profile currently ends with four A100-SXM4-80GB GPUs and a 14400-second limit. It must not be used to create this session as-is.
-- Maintained guard has per-profile state/lock files and SESSION_STOP_AT enforcement, but four independently scheduled profiles have not yet been configured or verified.
-- Image digest, software versions, GPU smoke checks, full telemetry coverage, and input hashes remain to be verified.
-
-## Required execution gates
-
-1. Verify account pods, live Secure L40S price/availability, image, and four-pod guard deadline enforcement.
-2. Create using interactive CREATE; record each pod ID and deadline immediately.
-3. Run GPU smoke checks before the 960-cell schedule. BF16, strict determinism, greedy, seed 0, reasoning off, one attempt per cell.
-4. Monitor, sync raw artifacts to this Mac, verify integrity, and stop each pod when complete. Record confirmed API stop status.
+- Existing inventory had seven older pods, all EXITED; no duplicate SchemaMason run.
+- Four interactive CREATE confirmations used the maintained lifecycle guard. Each profile has isolated state, lock, log, and deadline. Mock API deadline enforcement passed for all four states; loaded schedules returned exit 0.
+- Task SHA-256: `2a2669c5cfb0a260903434c94666a297b1413b666fb97fcb7680ff8740f65843`. Split SHA-256: `731e74dba6d945a6a353a1f0210fc6e42509d06376c6fbe495373fb79d74dc89`.
+- Base image: `runpod/pytorch@sha256:cb154fcca15d1d6ce858cfa672b76505e30861ef981d28ec94bd44168767d853`. Runtime upgrade verified first on Qwen3-8B: torch 2.9.0+cu128, transformers 4.57.1, xgrammar 0.2.8, llguidance 1.9.1.
+- Strict BF16 CUDA kernel test passed first on Qwen3-8B. Native build and model-specific synthetic four-arm smoke gates precede every full 240-cell worker. Synthetic smoke attempts are disjoint from scheduled cells.
+- Config: `/tmp/schemamason-experimental-configuration.md`; four-pod user override applied. BF16, strict determinism, greedy, seed 0, reasoning disabled, one attempt per scheduled cell.
+- Raw results stay remote until synced. Per-worker `source-sha256.json` records the actual checkout, including pre-existing uncommitted changes.
+- Launch scripts: `scripts/setup_schemamason_runpod.sh`, `scripts/run_schemamason_runpod.sh`. Profiles: `~/.runpod_idle_guard/schemamason-20261208-{qwen8b,qwen14b,mistral7b,mistralnemo}.env`.
+- Stop each completed/failed worker using the maintained guard `--stop`, which syncs and verifies before stopping. Hash verification of raw artifacts must be recorded before final analysis. No destructive termination requested.
