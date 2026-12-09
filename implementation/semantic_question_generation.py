@@ -101,7 +101,7 @@ class LocalAnswerEngine:
 
 def generate_semantic_questions(session, prepared, holes, linked, artifact_path, *,
                                 measure_mass=True, observer=None, schema_context='include', template_bundle=None,
-                                context_mode=None, _preserved_envelope=None):
+                                context_mode=None, _preserved_envelope=None, _local_vocabulary=None):
     """Reasoning off, fresh document context, exact answer tokens retained in KV."""
     if session.ids or session.calls or getattr(session, 'cache', None) is not None:
         raise ValueError('FRESH_MODEL_SESSION_REQUIRED')
@@ -143,10 +143,14 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
     registered = False
     generated_tokens = 0
     mask_prepare_seconds = 0.
-    vocabulary = [bytes(v) for v in holes.vocabulary_bytes]
-    for token in set(getattr(session.tokenizer, 'all_special_ids', [])) | set(session.eos):
-        if 0 <= token < len(vocabulary):
-            vocabulary[token] = b''
+    registration = None
+    if _local_vocabulary is not None:
+        vocabulary, registration = _local_vocabulary.registration(session.eos)
+    else:
+        vocabulary = [bytes(v) for v in holes.vocabulary_bytes]
+        for token in set(getattr(session.tokenizer, 'all_special_ids', [])) | set(session.eos):
+            if 0 <= token < len(vocabulary):
+                vocabulary[token] = b''
     temperature = session.config.get('temperature', 1.) if session.config.get('do_sample', True) else 0.
     result = None
     with RuntimeSession(artifact_path, semantic=True,
@@ -195,8 +199,11 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
             local = bool(decision.get('local_frontier'))
             if local:
                 if not registered:
-                    runtime.send(dict(op='register_vocabulary', vocabulary=[list(v) for v in vocabulary],
-                                      eos_ids=sorted(session.eos)))
+                    if registration is None:
+                        runtime.send(dict(op='register_vocabulary', vocabulary=[list(v) for v in vocabulary],
+                                          eos_ids=sorted(session.eos)))
+                    else:
+                        runtime._send_serialized(registration)
                     response = runtime.receive()
                     if response.get('status') != 'stream_vocabulary':
                         raise RuntimeError('LOCAL_VOCABULARY_REGISTRATION_FAILED: ' + exact_json(response))

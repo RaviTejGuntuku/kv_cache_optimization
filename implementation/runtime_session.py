@@ -33,7 +33,11 @@ class RuntimeSession:
         return parse_final(line)
 
     def send(self, answer):
-        self.process.stdin.write(exact_json(answer) + '\n')
+        self._send_serialized(exact_json(answer))
+
+    def _send_serialized(self, payload):
+        """Send trusted, already serialized compiler-owned protocol data."""
+        self.process.stdin.write(payload + '\n')
         self.process.stdin.flush()
 
     def close(self):

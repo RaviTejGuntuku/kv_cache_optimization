@@ -1,0 +1,42 @@
+{
+  "scope": "CPU conversion and serialization only; excludes pipe transfer, native registration and model execution",
+  "model": "mistralai/Mistral-Nemo-Instruct-2407",
+  "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+  "vocabulary_path": "experiments/results/schemamason-performance-20261208/raw/2wsht7gif0k1rr/__remote_paths/workspace/schemamason-perf/results/measured/rep-0/optimized/vocabulary.json",
+  "vocabulary_sha256": "96713ee3d834f6a36c8fa675d62702b4caa87572ced355524dd511486d5f5009",
+  "vocabulary_size": 131072,
+  "eos_ids": [
+    2
+  ],
+  "payload_bytes": 3624838,
+  "payload_sha256": "c0e78870dfc8be6d6b7de2a98ef8f3bfb6329da4511d2a119c699b1c3fffe0e2",
+  "payloads_exactly_equal": true,
+  "added_prepare_seconds": 1.0872732500138227,
+  "retained_prefix_bytes": 3624823,
+  "repetitions": 5,
+  "order": "alternated, after one unmeasured equality comparison",
+  "seconds": {
+    "baseline": [
+      1.0997147079906426,
+      1.0598906250088476,
+      0.9545684170152526,
+      1.1272262079874054,
+      1.038982500002021
+    ],
+    "prepared": [
+      0.0010951659933198243,
+      0.0007062919903546572,
+      0.001569500018376857,
+      0.0009952500113286078,
+      0.0016130419971887022
+    ]
+  },
+  "mean_seconds": {
+    "baseline": 1.0560764916008338,
+    "prepared": 0.0011958500021137298
+  },
+  "median_seconds": {
+    "baseline": 1.0598906250088476,
+    "prepared": 0.0010951659933198243
+  }
+}
