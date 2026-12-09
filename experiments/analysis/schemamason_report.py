@@ -3,6 +3,7 @@ import argparse
 import csv
 import itertools
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -25,7 +26,7 @@ def main():
     assert len(ids) == 60
     output = a.run/'analysis'
     output.mkdir(exist_ok=True)
-    summaries, cells, paired, audits = [], [], [], []
+    summaries, cells, paired, audits, failure_patterns = [], [], [], [], []
     fig, axes = plt.subplots(2, 2, figsize=(13, 9), sharey=True)
     for ax, control in zip(axes.flat, sorted((a.run/'control').glob('*.json'))):
         state = json.loads(control.read_text())
@@ -40,6 +41,16 @@ def main():
             if row:
                 records[task, system] = row
             status = row.get('status', 'job_interrupted' if (cell/'reservation.json').exists() else 'unfinished_at_termination')
+            if status in {'generation_deadline', 'context_exhaustion'}:
+                for call in row.get('calls', []):
+                    text = call.get('output_text', call.get('text', ''))
+                    whitespace = max((len(m.group()) for m in re.finditer(r'\s+', text)), default=0)
+                    repeat = next((n for n in range(1, min(256, len(text)//8)+1) if text.endswith(text[-n:]*8)), None)
+                    if whitespace >= 64 or repeat:
+                        failure_patterns.append(dict(model=state['model'], task=task, system=system, status=status,
+                            call_id=call.get('call_id'), longest_whitespace_run=whitespace,
+                            tail_pattern_chars=repeat, repeated_tail=text[-repeat:] if repeat else None,
+                            tail=text[-200:], raw_path=str(file)))
             verified_schema_valid = False
             if status in {'valid_completion','schema_invalid','invalid_json'}:
                 try:
@@ -130,6 +141,8 @@ def main():
     fig.tight_layout()
     fig.savefig(output/'four-model-headlines.png',dpi=180)
     (output/'summary.json').write_text(json.dumps(dict(cohorts=summaries,paired=paired,trace_audits=audits,
+        failure_pattern_flags=failure_patterns,
+        failure_pattern_rule='Diagnostic only: failed call has >=64 consecutive whitespace characters or ends in eight identical blocks of 1–256 characters. Not an early-stopping rule or exhaustive degeneration detector.',
         timing_labels={'warm':'Warm · compilation to fulfillment: request entry before preparation through returned response',
             'cold':'Cold · generation with static artifact: artifact ready and fresh document KV through returned response'},
         timing='instrumented; GPU events and overlapping wall stages must not be summed',
