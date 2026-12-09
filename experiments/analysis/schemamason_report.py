@@ -56,7 +56,8 @@ def main():
             measured = [r for (task, arm), r in records.items() if arm==system]
             summary = dict(model=state['model'], system=system, scheduled=60,
                 records=len(measured), statuses=dict(Counter(c['status'] for c in cohort)),
-                needs_review=sum(r.get('semantic_score', {}).get('status')=='needs_review' for r in measured))
+                semantic_statuses=dict(Counter(r.get('semantic_score', {}).get('status', 'missing') for r in measured)),
+                needs_review=sum(any(i.get('disposition')=='review' for i in r.get('semantic_score', {}).get('issues', [])) for r in measured))
             for metric in ('schema_valid','semantic_pass','joint_pass'):
                 summary[metric] = sum(c[metric] for c in cohort)
             for metric in ('warm_compilation_to_fulfillment_seconds','cold_generation_with_static_artifact_seconds'):
@@ -84,7 +85,13 @@ def main():
                     label=metric.replace('_',' ') if index==0 else None)
         for left,right in itertools.combinations(systems,2):
             common=[task for task in ids if (task,left) in records and (task,right) in records]
+            timing_key = 'warm_compilation_to_fulfillment_seconds'
+            ratios = [records[t,right]['timing'][timing_key]/records[t,left]['timing'][timing_key]
+                for t in common if records[t,left].get('joint_valid') is True and records[t,right].get('joint_valid') is True
+                and records[t,left].get('timing', {}).get(timing_key, 0)>0
+                and records[t,right].get('timing', {}).get(timing_key, 0)>0]
             paired.append(dict(model=state['model'],left=left,right=right,paired_denominator=len(common),
+                jointly_successful_warm_timing=dict(n=len(ratios), median_right_over_left=float(np.median(ratios)) if ratios else None),
                 joint_pass_difference=(sum((records[t,left].get('joint_valid') is True)-(records[t,right].get('joint_valid') is True) for t in common)/len(common)) if common else None))
         ax.set_title(state['model'])
         ax.set_xticks(range(4),names,rotation=15)
