@@ -38,7 +38,7 @@ class LocalAnswerEngine:
         if response.get('status') != 'stream_mask':
             raise RuntimeError('LOCAL_MASK_FAILED: ' + exact_json(response))
         if self.remaining_tokens is not None and response.get('remaining_tokens') != self.remaining_tokens:
-            raise RuntimeError('LOCAL_TOKEN_BUDGET_MISMATCH')
+            raise RuntimeError(f"LOCAL_TOKEN_BUDGET_MISMATCH: native={response.get('remaining_tokens')} python={self.remaining_tokens}")
         # The native mask already lives on the host. Compute its diagnostics
         # there before uploading, rather than downloading it again for hashing.
         if 'allowed_bitset_hex' in response:

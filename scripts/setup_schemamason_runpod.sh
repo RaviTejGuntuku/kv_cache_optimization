@@ -44,7 +44,7 @@ stage native-linux-build
 opam exec --switch=default -- dune build --root implementation
 opam exec --switch=default -- dune runtest --root implementation
 cmake -S implementation -B implementation/build-linux -DCMAKE_BUILD_TYPE=Release
-cmake --build implementation/build-linux -j 8
+cmake --build implementation/build-linux --clean-first -j 8
 export SCHEMA_COMPILER="$PWD/implementation/_build/default/compiler/compile.exe"
 export SCHEMA_RUNTIME="$PWD/implementation/build-linux/schema-runtime"
 sha256sum "$SCHEMA_COMPILER" "$SCHEMA_RUNTIME" "$(dirname "$SCHEMA_RUNTIME")/mask-server" > "$setup_dir/native-binaries.sha256"

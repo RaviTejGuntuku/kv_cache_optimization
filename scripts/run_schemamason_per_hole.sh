@@ -12,6 +12,13 @@ trap finish EXIT
 if ! python -c 'import torch,transformers,xgrammar,llguidance; assert torch.__version__=="2.9.0+cu128"; assert transformers.__version__=="4.57.1"'; then
  bash scripts/setup_schemamason_runpod.sh "$results/setup"
 fi
+stage=native-build-and-token-gate
+# Archived source can have older mtimes than an existing object file. Never
+# trust an incremental build to identify the runtime used by this experiment.
+cmake -S implementation -B implementation/build-linux -DCMAKE_BUILD_TYPE=Release
+cmake --build implementation/build-linux --clean-first -j 4
+sha256sum "$SCHEMA_RUNTIME" "$(dirname "$SCHEMA_RUNTIME")/mask-server" > "$results/native-binaries.sha256"
+python -m unittest implementation.tests.test_token_completion
 stage=smoke
 python -m implementation.gpu.smoke_schemamason --model "$model" --output "$results/smoke" --max-hole-tokens 512 --context-headroom-tokens 8
 common=(--stage compare --model "$model" --source-revision "$revision" --systems ours --strict-determinism --seed 0 --repetitions 1 --weight-precision bf16 --schema-context omit --semantic-scoring revised60-facts-v1 --template experiments/specs/prompt_optimization_tacc/deterministic_local_v3.json --tasks experiments/specs/revised_semantic60/tasks.json --split experiments/specs/revised_semantic60/split.json --generation-seconds 300 --max-hole-tokens 512 --context-headroom-tokens 8 --hole-token-limits experiments/specs/per_hole_token_rerun/limits.json)
