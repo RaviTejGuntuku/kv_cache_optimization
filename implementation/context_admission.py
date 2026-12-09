@@ -98,6 +98,7 @@ class EncodingProfile:
         self.tokenizer = tokenizer
         if type(tokenizer) is ByteChatTokenizer:
             self.identity, self.factor, self.extra = 'reference-utf8-bytes-v1', 1, 0
+            self.kind = 'reference'
             return
         backend = getattr(tokenizer, 'backend_tokenizer', None)
         template = getattr(tokenizer, 'chat_template', None)
@@ -108,9 +109,20 @@ class EncodingProfile:
         if identity not in PROFILES or PROFILES[identity][0] != template_hash:
             raise ValueError('CONTEXT_TOKENIZER_PROFILE_UNSUPPORTED')
         kind = PROFILES[identity][1]
+        self.kind = kind
         self.identity = identity + ':' + template_hash
         self.factor = nfc_byte_expansion() if kind == 'nfc_byte_bpe' else 3 if kind == 'metaspace_bpe' else 1
         self.extra = 3 if kind == 'metaspace_bpe' else 0
+
+    def bound_text(self, text):
+        # For known NFC input, NFD byte length bounds the normalized byte BPE
+        # alphabet without charging every ASCII byte for Unicode expansion.
+        # Decomposition is additive across segment boundaries up to reordering;
+        # joining an unknown neighboring segment does not invalidate the sum.
+        if self.kind == 'nfc_byte_bpe':
+            from tokenizers.normalizers import NFD
+            return len(NFD().normalize_str(text).encode('utf-8'))
+        return self.bound(len(text.encode('utf-8')))
 
     def bound(self, utf8_bytes):
         # Byte BPE can merge but cannot increase its byte alphabet length.

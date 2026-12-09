@@ -23,12 +23,13 @@ class LocalAnswerEngine:
     """Native mask protocol for one answer; EOS commits and returns the next event."""
     kind = 'native_local_constructor'
 
-    def __init__(self, runtime, vocabulary, eos_ids, *, temperature, measure):
+    def __init__(self, runtime, vocabulary, eos_ids, *, temperature, measure, max_tokens=None):
         self.runtime, self.vocabulary, self.eos = runtime, vocabulary, set(eos_ids)
         self.temperature, self.measure = temperature, measure
         self.steps, self.wire = [], bytearray()
         self.next_event = None
         self.closed = False
+        self.remaining_tokens=max_tokens
 
     def mask(self, logits):
         import torch
@@ -71,12 +72,15 @@ class LocalAnswerEngine:
 
     def accept(self, token):
         self.steps[-1]['token'] = token
+        if self.remaining_tokens is not None:
+            if self.remaining_tokens<1:raise RuntimeError('LOCAL_TOKEN_BUDGET_EXHAUSTED')
+            self.remaining_tokens-=1
         if token in self.eos:
             self.runtime.send({'op': 'finish'})
             self.next_event = self.runtime.receive()
         else:
             piece = self.vocabulary[token]
-            self.runtime.send({'op': 'accept', 'bytes': list(piece)})
+            self.runtime.send({'op': 'accept', 'bytes': list(piece), 'token_id':int(token)})
             response = self.runtime.receive()
             if response.get('status') != 'need_local_input':
                 raise RuntimeError('LOCAL_ACCEPT_FAILED: ' + exact_json(response))
@@ -106,6 +110,9 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
     if session.ids or session.calls or getattr(session, 'cache', None) is not None:
         raise ValueError('FRESH_MODEL_SESSION_REQUIRED')
     case = prepared['case']
+    token_policy=getattr(linked,'token_policy',None)
+    if token_policy and context_mode!='preserve':
+        raise ValueError('TOKEN_POLICY_REQUIRES_PRESERVED_CONTEXT_ADMISSION')
     context_metadata = {}
     from implementation.prompt_model_catalog import adapt_context, chat_policy
     model_id = getattr(session, 'model_id', '')
@@ -210,15 +217,18 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
                     if response.get('single_byte_coverage') != 256:
                         raise RuntimeError('LOCAL_COMPLETION_REQUIRES_BYTE_COMPLETE_VOCABULARY')
                     registered = True
-                budget = decision['max_value_bytes'] + 1
+                budget = linked.token_allowance(decision)
                 engine = LocalAnswerEngine(runtime, vocabulary, session.eos,
-                                           temperature=temperature, measure=measure_mass)
+                                           temperature=temperature, measure=measure_mass,
+                                           max_tokens=budget if token_policy else None)
             elif literal:
                 values = [exact_json(o.value) for o in lowered.question.options]
                 budget = max(len(v.encode('utf-8')) for v in values) + 1
+                wire_limit=budget-1
+                if token_policy:budget=min(budget,token_policy['max_hole_tokens'])
                 allowed_values = set(values)
                 active = linked.make_native(linked.semantic_literal_domain, budget,
-                    dict(max_value_bytes=budget-1, excluded_wires=[v for v in literal_wires if v not in allowed_values]))
+                    dict(max_value_bytes=wire_limit, excluded_wires=[v for v in literal_wires if v not in allowed_values]))
                 engine = MaskEngine(active, 'semantic_literal_choices', mode=2,
                                     temperature=temperature, measure=measure_mass)
             elif lowered.stable_to_runtime:
@@ -227,6 +237,7 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
                 values = {str(i) for i in lowered.stable_to_runtime}
                 upper = linked.manifest['semantic_index_capacity']
                 budget = len(str(upper - 1)) + 1
+                if token_policy:budget=min(budget,token_policy['max_hole_tokens'])
                 if max(lowered.stable_to_runtime) >= upper:
                     raise RuntimeError('SEMANTIC_INDEX_INVENTORY_MISMATCH')
                 full = linked.semantic_index_wires

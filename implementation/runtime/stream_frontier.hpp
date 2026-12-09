@@ -27,7 +27,7 @@ struct StreamVocabulary {
     explicit StreamVocabulary(const std::vector<std::vector<unsigned char>>& vocabulary,const std::vector<size_t>& eos={}):size(vocabulary.size()) {
         byte_tokens.fill(-1);
         for(size_t token=0;token<vocabulary.size();++token) {
-            const auto& bytes=vocabulary[token];if(bytes.empty()) continue;
+            const auto& bytes=vocabulary[token];if(bytes.empty() || std::find(eos.begin(),eos.end(),token)!=eos.end()) continue;
             if(bytes.size()==1 && byte_tokens[bytes[0]]<0 && std::find(eos.begin(),eos.end(),token)==eos.end()) byte_tokens[bytes[0]]=static_cast<int64_t>(token);
             size_t node=0;
             for(unsigned char byte:bytes) {
@@ -38,6 +38,17 @@ struct StreamVocabulary {
             }
             nodes[node].tokens.push_back(token);
         }
+    }
+    bool matches(size_t token,const std::vector<unsigned char>& bytes) const {
+        if(bytes.empty()) return false;
+        size_t node=0;
+        for(auto byte:bytes) {
+            size_t next=SIZE_MAX;
+            for(auto [label,child]:nodes[node].children) if(label==byte) {next=child;break;}
+            if(next==SIZE_MAX) return false;
+            node=next;
+        }
+        return std::find(nodes[node].tokens.begin(),nodes[node].tokens.end(),token)!=nodes[node].tokens.end();
     }
     size_t byte_coverage() const {return std::count_if(byte_tokens.begin(),byte_tokens.end(),[](auto token){return token>=0;});}
 };
@@ -735,10 +746,15 @@ public:
         if(token.empty()) return false;
         auto copy=*this;for(unsigned char c:token) if(!copy.byte(c)) return false;return true;
     }
-    std::vector<bool> mask(const StreamVocabulary& vocabulary) const {
+    std::vector<bool> mask(const StreamVocabulary& vocabulary,size_t remaining_tokens=SIZE_MAX) const {
         std::vector<bool> allowed(vocabulary.size,false);
         std::function<void(size_t,const StreamFrontier&)> visit=[&](size_t node,const StreamFrontier& state) {
-            for(size_t token:vocabulary.nodes[node].tokens) allowed[token]=true;
+            // A non-EOS token consumes one slot. Reserve a constructive
+            // single-byte-token suffix plus EOS; this is sufficient, not an
+            // exact shortest-token oracle for a compound constructor.
+            if(!vocabulary.nodes[node].tokens.empty() && (remaining_tokens==SIZE_MAX ||
+               (remaining_tokens>1 && state.minimum_completion_bytes()<remaining_tokens-1)))
+                for(size_t token:vocabulary.nodes[node].tokens) allowed[token]=true;
             for(auto [label,child]:vocabulary.nodes[node].children) {
                 auto next=state;
                 if(next.byte(label)) visit(child,next);

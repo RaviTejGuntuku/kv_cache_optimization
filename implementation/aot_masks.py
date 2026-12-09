@@ -62,12 +62,14 @@ def semantic_index_spec(capacity):
 
 
 class PreparedMasks:
-    def __init__(self, compiled, holes, policy, mode, measure):
+    def __init__(self, compiled, holes, policy, mode, measure, token_policy=None):
         started = time.perf_counter()
         if compiled.get('compilation_limit_failures'):
             raise CompletionUncertified('Compilation encountered a size-limit failure; alternative preservation uncertified')
         linked = certify_artifact(compiled['artifact'], policy)
         self.artifact = linked['artifact']
+        self.token_policy = token_policy
+        if token_policy:self.artifact['completion_token_policy']=deepcopy(token_policy)
         self.client, self.tokenizer, self.vocab_size = holes.client, holes.tokenizer, holes.vocab_size
         self.registry, self.specs, self.syntax = {}, {}, {}
         self.serial, self.sealed, self.prepare_seconds = 0, False, 0.
@@ -104,6 +106,7 @@ class PreparedMasks:
         semantic_capacity = inventory['choice_max'] * max(1, plan_sites(self.artifact))
         if semantic_capacity:
             specs.append(semantic_index_spec(semantic_capacity))
+        self.semantic_capacity,self.literal_wires=semantic_capacity,literal_wires
         # Every dynamically filtered menu still uses a contiguous index codec.
         for n in range(1, inventory['choice_max'] + 1):
             specs.append(dict(kind='finite', values=[str(i) for i in range(n)]))
@@ -183,6 +186,10 @@ class PreparedMasks:
                 signature = json.dumps(shape, sort_keys=True)
                 if signature not in self.syntax:
                     self.syntax[signature] = BaselineMask('xgrammar_any_order', shape, self.tokenizer, self.vocab_size)
+        token_proof=None
+        if token_policy:
+            from implementation.token_completion import certify_tokens
+            token_proof=certify_tokens(self,inventory,token_policy)
         seal = self.client.command(op='seal', id='strict-registry')
         if seal.get('status') != 'sealed':
             raise CompletionUncertified(str(seal))
@@ -192,6 +199,7 @@ class PreparedMasks:
                              syntax_domains=len(self.syntax), mask_mode=mode, measure_mass=measure,
                              preparation='sealed-before-first-model-token',
                              domains_sha256=hashlib.sha256(json.dumps(self.specs, sort_keys=True).encode()).hexdigest())
+        if token_proof:self.manifest['token_completion']=token_proof
         from implementation.run_semantic_tasks import exact_json
         self.manifest['prepared_artifact_sha256'] = hashlib.sha256(exact_json(self.artifact).encode()).hexdigest()
         self.manifest['source_artifact_sha256'] = hashlib.sha256(exact_json(compiled['artifact']).encode()).hexdigest()
@@ -217,6 +225,10 @@ class PreparedMasks:
         return spec['max_value_bytes'] + 1
 
     def token_allowance(self, decision):
+        allowance=self._legacy_token_allowance(decision)
+        return min(allowance,self.token_policy["max_hole_tokens"]) if self.token_policy else allowance
+
+    def _legacy_token_allowance(self, decision):
         if decision['kind'] in ('CHOICE','PRESENCE'):
             return len(str(len(decision['options'])-1)) + 1
         if decision['kind'] == 'COUNT':
@@ -280,5 +292,5 @@ class PreparedMasks:
         return engine
 
 
-def prepare_strict(compiled, holes, policy=None, mask_mode=2, measure_mass=True):
-    return PreparedMasks(compiled, holes, policy, mask_mode, measure_mass)
+def prepare_strict(compiled, holes, policy=None, mask_mode=2, measure_mass=True, token_policy=None):
+    return PreparedMasks(compiled, holes, policy, mask_mode, measure_mass, token_policy)

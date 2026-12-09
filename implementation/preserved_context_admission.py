@@ -20,7 +20,7 @@ from implementation.semantic_question_prompt import (build_context, _annotation_
 from implementation.prompt_model_catalog import adapt_context
 from implementation.sequential_holes import CHAT_TEMPLATE_OPTIONS
 
-VERSION = 'preserved-local-context-v6'
+VERSION = 'preserved-local-context-v8-token-policy'
 
 
 def size(text):
@@ -70,7 +70,7 @@ def native_constraints(node, procedures):
     return {}
 
 
-def static_question_bounds(artifact, plan, schema, capacity):
+def static_question_bounds(artifact, plan, schema, capacity, profile):
     """Render bounded questions for static scalar/collection paths at preparation.
 
     These plans cannot commit dictionary schemas, dynamic keys or exclusions.
@@ -153,13 +153,16 @@ def static_question_bounds(artifact, plan, schema, capacity):
         if hole.options:variants.append(replace(question,choice_encoding='literal'))
         # Both supported renderer variants are covered; neither actual renderer
         # nor its input packet is changed by constructing this certificate.
-        maximum=max(size(render_local_question(q,variant=v)) for q in variants
-                    for v in ('deterministic-local-v3','deterministic-local-v4'))
+        rendered=[render_local_question(q,variant=v) for q in variants
+                  for v in ('deterministic-local-v3','deterministic-local-v4')]
+        extra=0
         if hole.options:
-            maximum+=len(hole.options)*len(str(max(0,capacity-1)))
+            extra+=len(hole.options)*len(str(max(0,capacity-1)))
             # A remaining subset can be exactly the object-navigation labels.
-            maximum+=size('Are there additional requested fields for ?')
-        bounds[id(hole)]=maximum
+            extra+=size('Are there additional requested fields for ?')
+        bounds[id(hole)]=(max(map(size,rendered))+extra,
+                          max(profile.bound_text(text) for text in rendered)+profile.bound(extra),
+                          tuple(rendered) if not hole.options else None)
         return 0
     fold_cost(plan,visit)
     return bounds
@@ -172,6 +175,7 @@ class PreparedPromptEnvelope:
     """
     def __init__(self, artifact, capacity, schema, tokenizer):
         self.profile=EncodingProfile(tokenizer)
+        self.token_policy=artifact.get('completion_token_policy')
         # Preserve the exact legacy certificate hash, but serialize the large
         # immutable automaton only once. Each request copies this SHA256 state.
         self._identity_prefix=hashlib.sha256(('{"artifact":'+exact_json(artifact)+',').encode())
@@ -215,7 +219,10 @@ class PreparedPromptEnvelope:
         self.index_bytes=len(str(max(0,capacity-1)))
         from implementation.literal_choice_prompt import literal_inventory
         self.literal_bytes=max((size(w) for w in literal_inventory(artifact)),default=0)
-        self.static_questions=static_question_bounds(artifact,self.plan,schema,capacity)
+        self.static_questions=static_question_bounds(artifact,self.plan,schema,capacity,self.profile)
+        static_flags=[]
+        fold_cost(self.plan,lambda h: static_flags.append(id(h) in self.static_questions and self.static_questions[id(h)][2] is not None) or 0)
+        self.fully_static_prompts=all(static_flags)
 
 
 class PreservedPromptAdmission:
@@ -228,6 +235,9 @@ class PreservedPromptAdmission:
         self.limit=context_limit;self.calls=0
         envelope = _envelope or PreparedPromptEnvelope(artifact,capacity,case['schema'],tokenizer)
         self.__dict__.update(vars(envelope))
+        headroom=self.token_policy['context_headroom_tokens'] if self.token_policy else 0
+        self.limit=context_limit-headroom
+        if self.limit<1:raise ValueError('CONTEXT_HEADROOM_EXHAUSTS_WINDOW')
         self.rows=[]
         # Audited templates are text-only and append fixed turn framing. Charge
         # UTF-8 envelopes, not separately tokenized pieces: generation continues
@@ -246,18 +256,30 @@ class PreservedPromptAdmission:
         suffix=following.split('__LAST_ANSWER__',1)[1]
         if suffix.count(marker)!=1:raise ValueError('CONTEXT_CHAT_FRAMING_UNSUPPORTED')
         self.framing=max(size(after),size(suffix.replace(marker,'')))
-        prefix=self.profile.bound(size(before))
+        prefix=self.profile.bound_text(before)
+        self.pretokenized_costs={}
+        if self.fully_static_prompts:
+            # Tokenize whole framed chunks, never add independently tokenized
+            # string pieces. Prior sampled answer IDs are retained verbatim by
+            # append_prompt_ids. Charge the initial source exactly once.
+            prefix=len(tokenizer.encode(before,add_special_tokens=False))
+            for ident,(_,_,variants) in self.static_questions.items():
+                first_tokens=max(len(tokenizer.encode(before+q+after,add_special_tokens=False)) for q in variants)
+                following_tokens=max(len(tokenizer.encode(suffix.replace(marker,q),add_special_tokens=False)) for q in variants)
+                self.pretokenized_costs[ident]=max(first_tokens-prefix,following_tokens)
         cost=fold_cost(self.plan,self._cost)
         needed=prefix+cost.max_tokens if cost.max_holes else 0
-        self.certificate=dict(version=VERSION,status='admitted' if needed<context_limit else 'rejected',
+        self.certificate=dict(version=VERSION,status='admitted' if needed<self.limit else 'rejected',
             rejection_scope='execution_configuration',context_mode='preserve',required_context_tokens=needed,
-            context_limit=context_limit,maximum_holes=cost.max_holes,maximum_path_tokens=cost.max_tokens,
+            context_limit=context_limit,usable_context_tokens=self.limit,context_headroom_tokens=headroom,
+            hole_budget_unit="tokens" if self.token_policy else "legacy-byte-derived-token-bound",maximum_holes=cost.max_holes,maximum_path_tokens=cost.max_tokens,
             initial_prefix_tokens=prefix,per_hole_bounds=self.rows,prompt_backend=template_bundle.renderer,
+            prompt_accounting='pretokenized-framed-prompts' if self.fully_static_prompts else 'tokenizer-profile-upper-bounds',
             source_truncated=False,prompt_sequence_changed=False,
             bound_kind='conservative-all-executions-upper-bound',tokenizer_profile=self.profile.identity,
             identity=self._identity(dict(case=case,template=template_bundle.to_dict(),
                 profile=self.profile.identity,version=VERSION,limit=context_limit)))
-        if needed>=context_limit:raise ContextAdmissionError(self.certificate)
+        if needed>=self.limit:raise ContextAdmissionError(self.certificate)
 
     def _identity(self, suffix):
         state=self._identity_prefix.copy()
@@ -280,12 +302,16 @@ class PreservedPromptAdmission:
         constraints=0 if hole.kind in {'CHOICE','PRESENCE'} else 2*self.constraints
         question=self.fixed+path+constraints+self.description+2*self.field_names+menu+exclusions
         if id(hole) in self.static_questions:
-            question=min(question,self.static_questions[id(hole)])
+            question=min(question,self.static_questions[id(hole)][0])
         ack=size('Previous accepted choice:\nField : accepted option  — \n\n')+path+self.index_bytes+max(option_sizes,default=0) if hole.option_count else 0
         answer=max(hole.answer_tokens,self.literal_bytes+1) if hole.option_count else hole.answer_tokens
+        if self.token_policy:answer=min(answer,self.token_policy['max_hole_tokens'])
         tokens=self.profile.bound(question+ack+self.framing)+answer
+        if id(hole) in self.static_questions:
+            tokens=min(tokens,self.static_questions[id(hole)][1]+self.profile.bound(ack+self.framing)+answer)
+        if id(hole) in self.pretokenized_costs:tokens=self.pretokenized_costs[id(hole)]+answer
         self.rows.append(dict(path=hole.path,kind=hole.kind,role=hole.role,path_max_bytes=path,
-            question_max_bytes=question,question_bound_kind='rendered-static' if id(hole) in self.static_questions else 'generic',acknowledgment_max_bytes=ack,answer_tokens=answer,total_tokens=tokens))
+            question_max_bytes=question,question_bound_kind='rendered-static' if id(hole) in self.static_questions else 'generic',acknowledgment_max_bytes=ack,answer_tokens=answer,prompt_tokens=tokens-answer,total_tokens=tokens))
         return tokens
 
     def check_call(self,ids,allowance):

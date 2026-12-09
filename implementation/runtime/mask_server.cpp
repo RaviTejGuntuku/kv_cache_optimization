@@ -4,6 +4,7 @@
 #include <list>
 #include "mask_session.hpp"
 #include "mask_persistence.hpp"
+#include "stream_frontier.hpp"
 using J=MaskJson;
 int main(int argc,char** argv) {
     try {
@@ -28,6 +29,7 @@ int main(int argc,char** argv) {
         size_t cache_hits=0,cache_misses=0,cache_evictions=0;
         size_t generation=0;
         bool sealed=false;
+        std::unique_ptr<StreamVocabulary> frontier_vocabulary;
         std::array<bool,256> byte_fallback{};
         for(size_t i=0;i<vocabulary->bytes.size();++i)
             if(i!=vocabulary->eos && vocabulary->bytes[i].size()==1)
@@ -65,6 +67,20 @@ int main(int argc,char** argv) {
                         }
                     }
                     domains.emplace(id,std::move(domain)); response={{"status","compiled"},{"cache_hit",hit}};
+                } else if(op=="probe_frontier_tokens") {
+                    if(sealed) throw std::invalid_argument("AOT_MASK_REGISTRY_SEALED");
+                    if(!frontier_vocabulary) {
+                        std::vector<std::vector<unsigned char>> wires;
+                        for(const auto& wire:vocabulary->bytes) wires.emplace_back(wire.begin(),wire.end());
+                        frontier_vocabulary=std::make_unique<StreamVocabulary>(wires,std::vector<size_t>{vocabulary->eos});
+                    }
+                    if(frontier_vocabulary->byte_coverage()!=256) throw std::invalid_argument("TOKEN_PROOF_REQUIRES_BYTE_FALLBACK");
+                    StreamFrontier frontier(request.at("artifact"));
+                    size_t tokens=mask_bound(request,"max_tokens");
+                    auto allowed=frontier.mask(*frontier_vocabulary,tokens);
+                    bool feasible=(tokens && frontier.complete()) || std::any_of(allowed.begin(),allowed.end(),[](bool b){return b;});
+                    response={{"status","token_frontier_proof"},{"feasible",feasible},{"max_tokens",tokens},
+                        {"oracle","token-edge-plus-byte-fallback-suffix"}};
                 } else if(op=="export_registry") {
                     if(!sealed) throw std::invalid_argument("AOT_MASK_REGISTRY_NOT_SEALED");
                     J records=J::object();

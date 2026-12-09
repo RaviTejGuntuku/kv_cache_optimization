@@ -446,6 +446,7 @@ struct Executor {
     J selected_contains=J::object();
     bool interactive=false, expose_prefix=false, semantic=false;
     LocalAnswers local_answers{};
+    size_t max_hole_tokens=SIZE_MAX;
     std::string json_prefix{};
     bool object_fragment=false, leading_comma=false;
     struct PrefixScope {
@@ -488,9 +489,11 @@ struct Executor {
     std::optional<std::string> local_answer(const J& plan,size_t budget,const std::string& path,
                                             bool allow_missing=false,bool allow_value=true) {
         auto frontiers=local_answers.start(plan,budget,allow_value,allow_missing);
+        size_t remaining_tokens=max_hole_tokens;
         if(frontiers.empty()) error("INVARIANT_VIOLATION","No feasible local answer");
         auto complete=[&](){return std::any_of(frontiers.begin(),frontiers.end(),[](const auto& f){return f.complete();});};
         auto allowance=[&](){size_t n=0;for(const auto& f:frontiers) n=std::max(n,f.remaining_byte_allowance());return n;};
+        if(max_hole_tokens!=SIZE_MAX && allowance()<SIZE_MAX) remaining_tokens=std::min(max_hole_tokens,allowance()+1);
         auto bound=[&]()->J {return local_answers.vocabulary && local_answers.vocabulary->byte_coverage()==256
             && allowance()<SIZE_MAX?J(allowance()+1):J(nullptr);};
         auto bytes=[](const J& values) {
@@ -536,6 +539,7 @@ struct Executor {
             }
             bool finish=false;
             if(command.is_string()) {
+                if(max_hole_tokens!=SIZE_MAX) error("INVALID_REQUEST","Token-limited local answers require token events");
                 if(!prefix.empty()) error("MODEL_OUTPUT_INVALID","Whole answer after partial token answer");
                 const auto wire=command.get<std::string>();accept({wire.begin(),wire.end()});finish=true;
             } else if(command.is_object() && command.contains("op")) {
@@ -552,6 +556,7 @@ struct Executor {
                 } else if(operation=="mask") {
                     std::vector<bool> mask;
                     if(command.contains("vocabulary")) {
+                        if(max_hole_tokens!=SIZE_MAX) error("INVALID_REQUEST","Token-limited masks require registered vocabulary");
                         for(const auto& token:command.at("vocabulary")) {
                             const auto wire=bytes(token);bool allowed=false;
                             for(const auto& f:frontiers) allowed=allowed || f.accepts(wire);
@@ -561,16 +566,27 @@ struct Executor {
                         if(!local_answers.vocabulary) error("INVALID_REQUEST","Register vocabulary before mask");
                         std::vector<bool> allowed(local_answers.vocabulary->size,false);
                         for(const auto& f:frontiers) {
-                            const auto part=f.mask(*local_answers.vocabulary);
+                            const auto part=f.mask(*local_answers.vocabulary,remaining_tokens);
                             for(size_t i=0;i<part.size();++i) allowed[i]=allowed[i] || part[i];
                         }
                         mask=allowed;
                     }
-                    auto response=local_mask_response(mask,complete(),command);
+                    auto response=local_mask_response(mask,complete() && remaining_tokens>0,command);
+                    response["remaining_tokens"]=remaining_tokens;
                     response["completion_token_upper_bound"]=bound();
                     std::cout<<response.dump()<<'\n'<<std::flush;
                 } else if(operation=="accept") {
-                    accept(bytes(command.at("bytes")));size_t minimum=SIZE_MAX;
+                    const auto wire=bytes(command.at("bytes"));
+                    if(max_hole_tokens!=SIZE_MAX) {
+                        if(!local_answers.vocabulary || remaining_tokens<=1 || !command.contains("token_id") ||
+                           !local_answers.vocabulary->matches(command.at("token_id").get<size_t>(),wire))
+                            error("MODEL_OUTPUT_INVALID","Invalid or exhausted local token event");
+                        bool feasible=false;
+                        for(auto f:frontiers) if(f.accept(wire) && f.minimum_completion_bytes()<remaining_tokens-1) feasible=true;
+                        if(!feasible) error("MODEL_OUTPUT_INVALID","Token leaves no certified token-budget completion");
+                        --remaining_tokens;
+                    }
+                    accept(wire);size_t minimum=SIZE_MAX;
                     for(const auto& f:frontiers) minimum=std::min(minimum,f.minimum_completion_bytes());
                     std::cout<<J{{"status","need_local_input"},{"prefix_bytes",prefix},{"can_finish",complete()},
                         {"minimum_completion_bytes",minimum},{"completion_token_upper_bound",bound()}}.dump()<<'\n'<<std::flush;
@@ -578,6 +594,7 @@ struct Executor {
                 else error("INVALID_REQUEST","Unknown local answer operation");
             } else error("MODEL_OUTPUT_INVALID","Expected serialized local answer or command");
             if(finish) {
+                if(!remaining_tokens) error("MODEL_OUTPUT_INCOMPLETE","Local EOS exceeds token budget");
                 if(!complete()) error("MODEL_OUTPUT_INCOMPLETE","Local answer is incomplete");
                 ++used;std::string wire(prefix.begin(),prefix.end());
                 if(allow_missing && J::parse(wire)==J{{"missing",true}}) return std::nullopt;
@@ -1410,6 +1427,13 @@ int main(int argc,char** argv) {
         if((number.at("op")!="number" && number.at("op")!="number_dfa") || number.at("integer")!=false || check_plan(number)!=1)
             error("INVALID_ARTIFACT","Invalid unrestricted numeric constructor");
         Executor ex{answers};ex.procedures=procedures;ex.unconstrained_number=number;ex.interactive=interactive;ex.expose_prefix=expose_prefix;ex.semantic=semantic;
+        if(a.contains("completion_token_policy")) {
+            const auto tokens=a.at("completion_token_policy").at("max_hole_tokens");
+            if(!tokens.is_number_unsigned() && (!tokens.is_number_integer() || tokens.get<int64_t>()<=0))
+                error("INVALID_ARTIFACT","Invalid hole token limit");
+            ex.max_hole_tokens=tokens.get<size_t>();
+            if(!ex.max_hole_tokens || !semantic) error("INVALID_REQUEST","Token policy requires semantic execution");
+        }
         if(semantic) {
             ex.local_answers.set_procedures(ex.procedures);
             ex.local_answers.prepare(a.at("plan"),budget);

@@ -1,0 +1,168 @@
+{
+  "model": "mistralai/Mistral-7B-Instruct-v0.3",
+  "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+  "vocabulary_sha256": "387db821b89beb437f042f35ada438420fbaf190edec82b03eb4a3e162b000f0",
+  "max_hole_tokens": 32,
+  "eos_included": true,
+  "headroom_tokens": 8,
+  "scope": "CPU adversarial selector; no LLM/GPU; semantic accuracy not measured",
+  "rows": [
+    {
+      "name": "scalar",
+      "schema": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 12
+      },
+      "output": "\"aaaaaaaaaaaa\"",
+      "certificate": {
+        "version": "preserved-local-context-v8-token-policy",
+        "status": "admitted",
+        "rejection_scope": "execution_configuration",
+        "context_mode": "preserve",
+        "required_context_tokens": 371,
+        "context_limit": 32768,
+        "usable_context_tokens": 32760,
+        "context_headroom_tokens": 8,
+        "hole_budget_unit": "tokens",
+        "maximum_holes": 1,
+        "maximum_path_tokens": 132,
+        "initial_prefix_tokens": 239,
+        "per_hole_bounds": [
+          {
+            "path": "",
+            "kind": "VALUE",
+            "role": "",
+            "path_max_bytes": 1,
+            "question_max_bytes": 427,
+            "question_bound_kind": "rendered-static",
+            "acknowledgment_max_bytes": 0,
+            "answer_tokens": 32,
+            "prompt_tokens": 100,
+            "total_tokens": 132
+          }
+        ],
+        "prompt_backend": "deterministic-local-v3",
+        "prompt_accounting": "pretokenized-framed-prompts",
+        "source_truncated": false,
+        "prompt_sequence_changed": false,
+        "bound_kind": "conservative-all-executions-upper-bound",
+        "tokenizer_profile": "6a29b21cd60345826c6fa6c3346879b89263f09ecece51117f832e1e879c2783:e16746b40344d6c5b5265988e0328a0bf7277be86f1c335156eae07e29c82826",
+        "identity": "6f6138010ef48eff4bbaf3981a55e0eb75e81eee2a4660578ec491105cb6d476"
+      },
+      "calls": [
+        {
+          "input_tokens": 336,
+          "output_ids": [
+            805,
+            868,
+            868,
+            868,
+            868,
+            868,
+            868,
+            868,
+            868,
+            868,
+            868,
+            868,
+            868,
+            805,
+            2
+          ]
+        }
+      ],
+      "boundary_rejected": true,
+      "seconds": 0.5622572500142269
+    },
+    {
+      "name": "collection",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "maxLength": 5
+        },
+        "minItems": 1,
+        "maxItems": 2
+      },
+      "output": "[\"\"]",
+      "certificate": {
+        "version": "preserved-local-context-v8-token-policy",
+        "status": "admitted",
+        "rejection_scope": "execution_configuration",
+        "context_mode": "preserve",
+        "required_context_tokens": 381,
+        "context_limit": 32768,
+        "usable_context_tokens": 32760,
+        "context_headroom_tokens": 8,
+        "hole_budget_unit": "tokens",
+        "maximum_holes": 1,
+        "maximum_path_tokens": 142,
+        "initial_prefix_tokens": 239,
+        "per_hole_bounds": [
+          {
+            "path": "",
+            "kind": "LIST_VALUE",
+            "role": "",
+            "path_max_bytes": 1,
+            "question_max_bytes": 447,
+            "question_bound_kind": "rendered-static",
+            "acknowledgment_max_bytes": 0,
+            "answer_tokens": 32,
+            "prompt_tokens": 110,
+            "total_tokens": 142
+          }
+        ],
+        "prompt_backend": "deterministic-local-v3",
+        "prompt_accounting": "pretokenized-framed-prompts",
+        "source_truncated": false,
+        "prompt_sequence_changed": false,
+        "bound_kind": "conservative-all-executions-upper-bound",
+        "tokenizer_profile": "6a29b21cd60345826c6fa6c3346879b89263f09ecece51117f832e1e879c2783:e16746b40344d6c5b5265988e0328a0bf7277be86f1c335156eae07e29c82826",
+        "identity": "8b8dd7e7375d9a04f5e64a8c48b8150508e360e27846c3add4e281ed1714f0ca"
+      },
+      "calls": [
+        {
+          "input_tokens": 346,
+          "output_ids": [
+            803,
+            803,
+            803,
+            803,
+            803,
+            803,
+            803,
+            803,
+            803,
+            803,
+            803,
+            803,
+            803,
+            803,
+            803,
+            803,
+            803,
+            803,
+            803,
+            803,
+            803,
+            803,
+            803,
+            803,
+            803,
+            803,
+            803,
+            862,
+            805,
+            805,
+            864,
+            2
+          ]
+        }
+      ],
+      "boundary_rejected": true,
+      "seconds": 0.5887162080034614
+    }
+  ]
+}

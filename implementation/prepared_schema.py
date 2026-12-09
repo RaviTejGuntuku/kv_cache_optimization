@@ -61,8 +61,10 @@ def digest(value):
 def compatibility(vocabulary, tokenizer, vocab_size):
     root = Path(__file__).parent
     dependencies = ['prepared_schema.py', 'aot_masks.py', 'completion_certificate.py',
-                    'sequential_holes.py', 'mask_modes.py', 'model_prompt.py',
-                    'hole_prompt_templates.py', 'live_comparison.py', 'runtime_session.py']
+                    'sequential_holes.py', 'mask_modes.py', 'model_prompt.py', 'token_completion.py',
+                    'hole_prompt_templates.py', 'live_comparison.py', 'runtime_session.py',
+                    'context_plan.py', 'context_admission.py', 'preserved_context_admission.py',
+                    'semantic_question_generation.py', 'prepared_local_vocabulary.py']
     files = [root / name for name in dependencies if (root / name).exists()]
     files += [RUNTIME, RUNTIME.with_name('mask-server')]
     return dict(vocabulary_sha256=digest(parse_json(Path(vocabulary).read_text())),
@@ -115,9 +117,16 @@ class PreparedSchema:
 
     @classmethod
     def prepare(cls, schema, vocabulary, tokenizer, vocab_size, *, completion_policy=None,
-                mask_mode=2, measure_mass=True):
+                mask_mode=2, measure_mass=True, max_hole_tokens=None, context_headroom_tokens=0):
         started = time.perf_counter()
-        policy = policy_values(completion_policy)
+        token_policy=None
+        if max_hole_tokens is not None:
+            if mask_mode!=2:raise ValueError('TOKEN_COMPLETION_REQUIRES_FULL_MASK')
+            from implementation.token_completion import derive_policy
+            policy,token_policy=derive_policy(vocabulary,tokenizer,max_hole_tokens,completion_policy,context_headroom_tokens)
+        else:
+            if context_headroom_tokens:raise ValueError('HEADROOM_REQUIRES_TOKEN_POLICY')
+            policy=policy_values(completion_policy)
         identity = compatibility(vocabulary, tokenizer, vocab_size)
         prepared = prepare_strict_source(schema, '', completion_policy=policy)
         if prepared['compiled']['status'] != 'compiled' or prepared.get('preparation_error'):
@@ -125,7 +134,7 @@ class PreparedSchema:
         holes = HoleMasks(vocabulary, tokenizer, vocab_size)
         try:
             masks = prepare_strict(prepared['compiled'], holes, policy=policy,
-                                   mask_mode=mask_mode, measure_mass=measure_mass)
+                                   mask_mode=mask_mode, measure_mass=measure_mass, token_policy=token_policy)
             return cls(prepared, masks, holes, identity, policy, mask_mode, measure_mass,
                        dict(compile_seconds=prepared['compile_seconds'],
                             mask_prepare_seconds=masks.manifest['prepare_seconds'],
@@ -151,6 +160,7 @@ class PreparedSchema:
     def generate(self, session, task, source='', *, task_id='prepared', reasoning=False,
                  reasoning_budget=None, observer=None):
         from implementation.sequential_holes import generate_sequential
+        if self._masks.token_policy:raise ValueError('TOKEN_POLICY_REQUIRES_SEMANTIC_CONTEXT_ADMISSION')
         self._acquire()
         try:
             if getattr(session, 'calls', None) or getattr(session, 'ids', None) or getattr(session, 'cache', None) is not None:
@@ -172,6 +182,7 @@ class PreparedSchema:
 
     def generate_stream(self, session, task, source='', *, task_id='prepared', max_sampled_tokens=None, observer=None, prompt_style='upstream', schema_context='include'):
         """Experimental byte frontier; token-table reuse is not yet implemented."""
+        if self._masks.token_policy:raise ValueError('TOKEN_POLICY_REQUIRES_SEMANTIC_CONTEXT_ADMISSION')
         from implementation.stream_generation import generate_stream
         from implementation.json_stream import validate_prompt_style
         validate_prompt_style(prompt_style)
@@ -195,6 +206,8 @@ class PreparedSchema:
 
     def preflight_context(self, task, source='', *, context_limit, mode='sequential', model_id='', schema_context='omit', template_bundle=None):
         """Certify a concrete task before generation; no model/session is needed."""
+        if self._masks.token_policy and mode != 'preserve':
+            raise ValueError('TOKEN_POLICY_REQUIRES_PRESERVED_CONTEXT_ADMISSION')
         from implementation.context_admission import ContextAdmission
         self._acquire()
         try:
@@ -217,6 +230,12 @@ class PreparedSchema:
                           context_mode=None):
         """Experimental semantic questions; one answer per local decision, no retry."""
         from implementation.semantic_question_generation import generate_semantic_questions
+        if self._masks.token_policy:
+            context_mode=context_mode or 'preserve'
+            if context_mode!='preserve':raise ValueError('TOKEN_POLICY_REQUIRES_PRESERVED_CONTEXT_ADMISSION')
+            if template_bundle is None:
+                from implementation.prompt_template_bundle import default_template_bundle
+                template_bundle=default_template_bundle()
         if schema_context is None:
             schema_context = 'omit'
             if template_bundle is None and context_mode is None:
@@ -307,6 +326,7 @@ class PreparedSchema:
             masks.client, masks.tokenizer, masks.vocab_size = holes.client, tokenizer, vocab_size
             masks.registry, masks.specs = payload['registry'], payload['specs']
             masks.manifest = payload['manifest']
+            masks.token_policy = masks.artifact.get('completion_token_policy')
             masks.prepare_semantic_codecs()
             masks.max_value_bytes = payload['max_value_bytes']
             masks.serial, masks.sealed, masks.prepare_seconds = 0, True, 0.0
