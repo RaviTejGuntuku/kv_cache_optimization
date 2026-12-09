@@ -36,7 +36,8 @@ def read(name):
 print(json.dumps(dict(smoke=read('smoke/smoke-checks.json'),exit=read('worker.exit.json'),
  preparation_pilot=read('preparation-pilot.json'),
  released=(p/'RELEASE_FULL_RUN').exists(),
- cells=len(list((p/'full').glob('**/result.json'))),
+ cells=len(list((p/'full').glob('**/result.json')))+len(list((p/'pilot/evaluations').glob('*/result.json'))),
+ pilot_cells=len(list((p/'pilot/evaluations').glob('*/result.json'))),
  log_tail=(p/'worker.log').read_text()[-1200:] if (p/'worker.log').exists() else 'waiting')))
 """ % REMOTE
     return json.loads(ssh(pod, 'python -c ' + shlex.quote(code)))
