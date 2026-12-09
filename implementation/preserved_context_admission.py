@@ -20,7 +20,7 @@ from implementation.semantic_question_prompt import (build_context, _annotation_
 from implementation.prompt_model_catalog import adapt_context
 from implementation.sequential_holes import CHAT_TEMPLATE_OPTIONS
 
-VERSION = 'preserved-local-context-v5'
+VERSION = 'preserved-local-context-v6'
 
 
 def size(text):
@@ -71,19 +71,25 @@ def native_constraints(node, procedures):
 
 
 def static_question_bounds(artifact, plan, schema, capacity):
-    """Render bounded questions for closed scalar/object trees at preparation.
+    """Render bounded questions for static scalar/collection paths at preparation.
 
-    These plans cannot commit branch schemas, dynamic keys, exclusions or repeated
-    paths. Keep the generic all-path envelope for every other operator. A finite
+    These plans cannot commit dictionary schemas, dynamic keys or exclusions.
+    Branch-choice prompts retain the generic bound; scalar children use their
+    exact native metadata and the unchanged source projection. Keep the generic all-path envelope for every other operator. A finite
     menu can shrink with remaining byte capacity, so charge its full menu under
     both answer encodings and the largest possible index width.
     """
+    from collections import Counter
+    procedures=artifact.get('procedures',[])
+    references=Counter(n['procedure'] for n in _metadata_nodes(artifact) if n.get('op')=='call')
     def scalar(node):
         return node.get('op') in {'string','string_dfa','number','number_dfa'} or (
+            node.get('op')=='canonical_dfa' and node.get('shape','') not in {'object','array','json'}) or (
             node.get('op')=='finite' and all(not isinstance(v,(dict,list)) for v in node['values'])) or (
             node.get('op')=='literal_choices' and all(not isinstance(parse_json(v),(dict,list)) for v in node['wires']))
     def closed(node):
         op=node.get('op')
+        if op=='call':return references[node['procedure']]==1 and closed(procedures[node['procedure']])
         if op in {'string','string_dfa','number','number_dfa'}:return True
         if op=='finite':return all(not isinstance(v,(dict,list)) for v in node['values'])
         if op=='literal_choices':return all(not isinstance(parse_json(v),(dict,list)) for v in node['wires'])
@@ -93,16 +99,34 @@ def static_question_bounds(artifact, plan, schema, capacity):
         if op=='distinct_array':return scalar(node['item'])
         if op=='partitioned_array':return all(node[k] is None or scalar(node[k]) for k in ('matching_item','other_item'))
         if op=='distinct_matching_array':return all(node[k] is None or scalar(node[k]['item']) for k in ('matching_domain','other_domain'))
+        if op in {'union','dispatch'}:return all(closed(b['plan']) for b in node['branches'])
+        if op=='object_merge':return all(closed(b['plan']) for b in node['parts'])
         if op in {'object','counted_object'}:
             return not node.get('open') and all(closed(s['plan']) for s in node['slots'])
         return False
-    if not closed(artifact['plan']):return {}
+    eligible=set()
+    def collect(node):
+        if closed(node):
+            eligible.update(id(n) for n in _metadata_nodes(node) if 'op' in n)
+            for n in _metadata_nodes(node):
+                if n.get('op')=='call' and references[n['procedure']]==1:collect(procedures[n['procedure']])
+        elif node.get('op') in {'object','counted_object'}:
+            for slot in node['slots']:collect(slot['plan'])
+        elif node.get('op') in {'union','dispatch','object_merge'}:
+            for branch in node['parts' if node['op']=='object_merge' else 'branches']:collect(branch['plan'])
+        elif node.get('op')=='call' and references[node['procedure']]==1:
+            collect(procedures[node['procedure']])
+        # Shared calls have different source projections; dynamic paths
+        # and dictionary metadata need separate bounds. Never use one exemplar.
+    collect(artifact['plan'])
+    if not eligible:return {}
     from dataclasses import replace
     from implementation.semantic_question_lowering import OptionRegistry
     case=dict(id='static-envelope',schema=schema,task='',source='',
               max_output_bytes=artifact['max_output_bytes'])
     def local_constraints(node):
         result=native_constraints(node,[])
+        if node['op']=='union':result={'anyOf':[local_constraints(b['plan']) for b in node['branches']]}
         if node['op'] in {'number','number_dfa'}:
             result={'type':'integer' if node.get('integer') else 'number'}
         if node.get('item') is not None:
@@ -111,6 +135,8 @@ def static_question_bounds(artifact, plan, schema, capacity):
     bounds={}
     def visit(hole):
         node=hole.node
+        if id(node) not in eligible:return 0
+        if hole.options and node['op'] in {'union','dispatch'}:return 0
         decision=dict(path=hole.path,kind=hole.kind,committed={})
         if hole.options:
             decision['options']=list(hole.options)
