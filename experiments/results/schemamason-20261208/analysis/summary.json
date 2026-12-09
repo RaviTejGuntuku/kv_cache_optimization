@@ -1,0 +1,1258 @@
+{
+  "cohorts": [
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "system": "ours",
+      "scheduled": 60,
+      "records": 60,
+      "statuses": {
+        "valid_completion": 50,
+        "context_exhaustion": 8,
+        "compiler_rejection": 1,
+        "generation_deadline": 1
+      },
+      "semantic_statuses": {
+        "semantic_pass": 26,
+        "semantic_fail": 19,
+        "unscored": 15
+      },
+      "needs_review": 5,
+      "records_with_review_flags": 14,
+      "schema_valid": 50,
+      "semantic_pass": 26,
+      "joint_pass": 26,
+      "warm_compilation_to_fulfillment_seconds": {
+        "n": 50,
+        "median": 9.335144239477813
+      },
+      "cold_generation_with_static_artifact_seconds": {
+        "n": 50,
+        "median": 4.741849353886209
+      },
+      "mask_pressure": {
+        "measured_positions": 14096,
+        "bypass_positions": 0,
+        "constructor_serialization_positions": 6404,
+        "sum": 244.20181090075891,
+        "mean": 0.01732419203325475,
+        "p95": 0.02212312538176775,
+        "p99": 0.7941588521003694
+      },
+      "token_totals": {
+        "logical_input_tokens": 35004880,
+        "prefix_reused_tokens": 34611303,
+        "prefix_processed_tokens": 393577,
+        "actual_model_input_tokens": 404829,
+        "model_selected_output_tokens": 11252,
+        "eos_tokens": 2844,
+        "final_document_tokens": 6404
+      },
+      "input_work": {
+        "completed_forward_tokens": 404829,
+        "attempted_forward_tokens": 404829,
+        "note": "Raw completed flags distinguish successful model forwards from interrupted/OOM attempts; partial GPU work is not inferred."
+      }
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "system": "xgrammar_any_order",
+      "scheduled": 60,
+      "records": 60,
+      "statuses": {
+        "generation_deadline": 1,
+        "valid_completion": 55,
+        "schema_invalid": 4
+      },
+      "semantic_statuses": {
+        "unscored": 6,
+        "semantic_pass": 34,
+        "semantic_fail": 20
+      },
+      "needs_review": 5,
+      "records_with_review_flags": 11,
+      "schema_valid": 55,
+      "semantic_pass": 34,
+      "joint_pass": 34,
+      "warm_compilation_to_fulfillment_seconds": {
+        "n": 55,
+        "median": 8.191746158991009
+      },
+      "cold_generation_with_static_artifact_seconds": {
+        "n": 55,
+        "median": 7.584372506011277
+      },
+      "mask_pressure": {
+        "measured_positions": 14801,
+        "bypass_positions": 3579,
+        "constructor_serialization_positions": 0,
+        "sum": 24.575035769271107,
+        "mean": 0.0016603632031127026,
+        "p95": 3.077046858379617e-05,
+        "p99": 0.0017018485814332962
+      },
+      "token_totals": {
+        "logical_input_tokens": 87008,
+        "prefix_processed_tokens": 87008,
+        "actual_model_input_tokens": 105329,
+        "forced_prefill_tokens": 3579,
+        "model_selected_output_tokens": 14742,
+        "eos_tokens": 59,
+        "final_document_tokens": 12000
+      },
+      "input_work": {
+        "completed_forward_tokens": 105329,
+        "attempted_forward_tokens": 105329,
+        "note": "Raw completed flags distinguish successful model forwards from interrupted/OOM attempts; partial GPU work is not inferred."
+      }
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "system": "llguidance",
+      "scheduled": 60,
+      "records": 60,
+      "statuses": {
+        "valid_completion": 32,
+        "compiler_rejection": 27,
+        "generation_deadline": 1
+      },
+      "semantic_statuses": {
+        "semantic_pass": 15,
+        "semantic_fail": 15,
+        "unscored": 30
+      },
+      "needs_review": 2,
+      "records_with_review_flags": 9,
+      "schema_valid": 32,
+      "semantic_pass": 15,
+      "joint_pass": 15,
+      "warm_compilation_to_fulfillment_seconds": {
+        "n": 32,
+        "median": 7.470621140906587
+      },
+      "cold_generation_with_static_artifact_seconds": {
+        "n": 32,
+        "median": 7.305293218465522
+      },
+      "mask_pressure": {
+        "measured_positions": 8842,
+        "bypass_positions": 1157,
+        "constructor_serialization_positions": 0,
+        "sum": 74.66550592571544,
+        "mean": 0.00844441369890471,
+        "p95": 0.001990383176598697,
+        "p99": 0.11801085785031323
+      },
+      "token_totals": {
+        "logical_input_tokens": 63591,
+        "prefix_processed_tokens": 63591,
+        "actual_model_input_tokens": 73558,
+        "forced_prefill_tokens": 1157,
+        "model_selected_output_tokens": 8810,
+        "eos_tokens": 32,
+        "final_document_tokens": 6620
+      },
+      "input_work": {
+        "completed_forward_tokens": 73558,
+        "attempted_forward_tokens": 73558,
+        "note": "Raw completed flags distinguish successful model forwards from interrupted/OOM attempts; partial GPU work is not inferred."
+      }
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "system": "unconstrained",
+      "scheduled": 60,
+      "records": 60,
+      "statuses": {
+        "valid_completion": 51,
+        "schema_invalid": 6,
+        "invalid_json": 3
+      },
+      "semantic_statuses": {
+        "semantic_pass": 37,
+        "semantic_fail": 16,
+        "unscored": 7
+      },
+      "needs_review": 5,
+      "records_with_review_flags": 9,
+      "schema_valid": 51,
+      "semantic_pass": 37,
+      "joint_pass": 36,
+      "warm_compilation_to_fulfillment_seconds": {
+        "n": 51,
+        "median": 7.649231359129772
+      },
+      "cold_generation_with_static_artifact_seconds": {
+        "n": 51,
+        "median": 7.452441942179576
+      },
+      "mask_pressure": {
+        "measured_positions": 11811,
+        "bypass_positions": 0,
+        "constructor_serialization_positions": 0,
+        "sum": 0.0,
+        "mean": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "token_totals": {
+        "logical_input_tokens": 87008,
+        "prefix_processed_tokens": 87008,
+        "actual_model_input_tokens": 98759,
+        "model_selected_output_tokens": 11751,
+        "eos_tokens": 60,
+        "final_document_tokens": 11751
+      },
+      "input_work": {
+        "completed_forward_tokens": 98759,
+        "attempted_forward_tokens": 98759,
+        "note": "Raw completed flags distinguish successful model forwards from interrupted/OOM attempts; partial GPU work is not inferred."
+      }
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "system": "ours",
+      "scheduled": 60,
+      "records": 60,
+      "statuses": {
+        "valid_completion": 59,
+        "compiler_rejection": 1
+      },
+      "semantic_statuses": {
+        "semantic_pass": 30,
+        "unscored": 6,
+        "semantic_fail": 24
+      },
+      "needs_review": 5,
+      "records_with_review_flags": 17,
+      "schema_valid": 59,
+      "semantic_pass": 30,
+      "joint_pass": 30,
+      "warm_compilation_to_fulfillment_seconds": {
+        "n": 59,
+        "median": 9.082474888069555
+      },
+      "cold_generation_with_static_artifact_seconds": {
+        "n": 59,
+        "median": 5.3197650101501495
+      },
+      "mask_pressure": {
+        "measured_positions": 6007,
+        "bypass_positions": 0,
+        "constructor_serialization_positions": 7055,
+        "sum": 81.04609874509455,
+        "mean": 0.013491942524570429,
+        "p95": 0.02354565672576427,
+        "p99": 0.522366429567335
+      },
+      "token_totals": {
+        "logical_input_tokens": 2607424,
+        "prefix_reused_tokens": 2480921,
+        "prefix_processed_tokens": 126503,
+        "actual_model_input_tokens": 131452,
+        "model_selected_output_tokens": 4949,
+        "eos_tokens": 1058,
+        "final_document_tokens": 7055
+      },
+      "input_work": {
+        "completed_forward_tokens": 131452,
+        "attempted_forward_tokens": 131452,
+        "note": "Raw completed flags distinguish successful model forwards from interrupted/OOM attempts; partial GPU work is not inferred."
+      }
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "system": "xgrammar_any_order",
+      "scheduled": 60,
+      "records": 60,
+      "statuses": {
+        "valid_completion": 55,
+        "schema_invalid": 4,
+        "generation_deadline": 1
+      },
+      "semantic_statuses": {
+        "semantic_fail": 23,
+        "semantic_pass": 34,
+        "unscored": 3
+      },
+      "needs_review": 2,
+      "records_with_review_flags": 5,
+      "schema_valid": 55,
+      "semantic_pass": 34,
+      "joint_pass": 34,
+      "warm_compilation_to_fulfillment_seconds": {
+        "n": 55,
+        "median": 5.725902420002967
+      },
+      "cold_generation_with_static_artifact_seconds": {
+        "n": 55,
+        "median": 4.611549499910325
+      },
+      "mask_pressure": {
+        "measured_positions": 11052,
+        "bypass_positions": 4030,
+        "constructor_serialization_positions": 0,
+        "sum": 28.500922095910216,
+        "mean": 0.002578802216423291,
+        "p95": 0.0020573533256538134,
+        "p99": 0.011742522874847049
+      },
+      "token_totals": {
+        "logical_input_tokens": 74058,
+        "prefix_processed_tokens": 74058,
+        "actual_model_input_tokens": 89081,
+        "forced_prefill_tokens": 4030,
+        "model_selected_output_tokens": 10993,
+        "eos_tokens": 59,
+        "final_document_tokens": 8961
+      },
+      "input_work": {
+        "completed_forward_tokens": 89081,
+        "attempted_forward_tokens": 89081,
+        "note": "Raw completed flags distinguish successful model forwards from interrupted/OOM attempts; partial GPU work is not inferred."
+      }
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "system": "llguidance",
+      "scheduled": 60,
+      "records": 60,
+      "statuses": {
+        "valid_completion": 32,
+        "compiler_rejection": 27,
+        "generation_deadline": 1
+      },
+      "semantic_statuses": {
+        "semantic_pass": 19,
+        "unscored": 28,
+        "semantic_fail": 13
+      },
+      "needs_review": 0,
+      "records_with_review_flags": 8,
+      "schema_valid": 32,
+      "semantic_pass": 19,
+      "joint_pass": 19,
+      "warm_compilation_to_fulfillment_seconds": {
+        "n": 32,
+        "median": 5.542607119074091
+      },
+      "cold_generation_with_static_artifact_seconds": {
+        "n": 32,
+        "median": 5.440420979983173
+      },
+      "mask_pressure": {
+        "measured_positions": 8536,
+        "bypass_positions": 969,
+        "constructor_serialization_positions": 0,
+        "sum": 25.99281478615324,
+        "mean": 0.003045081394816453,
+        "p95": 5.119111028761836e-05,
+        "p99": 0.002627976192161414
+      },
+      "token_totals": {
+        "logical_input_tokens": 54596,
+        "prefix_processed_tokens": 54596,
+        "actual_model_input_tokens": 64069,
+        "forced_prefill_tokens": 969,
+        "model_selected_output_tokens": 8504,
+        "eos_tokens": 32,
+        "final_document_tokens": 6032
+      },
+      "input_work": {
+        "completed_forward_tokens": 64069,
+        "attempted_forward_tokens": 64069,
+        "note": "Raw completed flags distinguish successful model forwards from interrupted/OOM attempts; partial GPU work is not inferred."
+      }
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "system": "unconstrained",
+      "scheduled": 60,
+      "records": 60,
+      "statuses": {
+        "valid_completion": 58,
+        "invalid_json": 2
+      },
+      "semantic_statuses": {
+        "semantic_pass": 46,
+        "semantic_fail": 12,
+        "unscored": 2
+      },
+      "needs_review": 2,
+      "records_with_review_flags": 3,
+      "schema_valid": 58,
+      "semantic_pass": 46,
+      "joint_pass": 46,
+      "warm_compilation_to_fulfillment_seconds": {
+        "n": 58,
+        "median": 5.017603948013857
+      },
+      "cold_generation_with_static_artifact_seconds": {
+        "n": 58,
+        "median": 4.921336295083165
+      },
+      "mask_pressure": {
+        "measured_positions": 9973,
+        "bypass_positions": 0,
+        "constructor_serialization_positions": 0,
+        "sum": 0.0,
+        "mean": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "token_totals": {
+        "logical_input_tokens": 74058,
+        "prefix_processed_tokens": 74058,
+        "actual_model_input_tokens": 83971,
+        "model_selected_output_tokens": 9913,
+        "eos_tokens": 60,
+        "final_document_tokens": 9913
+      },
+      "input_work": {
+        "completed_forward_tokens": 83971,
+        "attempted_forward_tokens": 83971,
+        "note": "Raw completed flags distinguish successful model forwards from interrupted/OOM attempts; partial GPU work is not inferred."
+      }
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "system": "ours",
+      "scheduled": 60,
+      "records": 60,
+      "statuses": {
+        "valid_completion": 59,
+        "compiler_rejection": 1
+      },
+      "semantic_statuses": {
+        "semantic_pass": 38,
+        "unscored": 5,
+        "semantic_fail": 17
+      },
+      "needs_review": 4,
+      "records_with_review_flags": 12,
+      "schema_valid": 59,
+      "semantic_pass": 38,
+      "joint_pass": 38,
+      "warm_compilation_to_fulfillment_seconds": {
+        "n": 59,
+        "median": 14.32173231919296
+      },
+      "cold_generation_with_static_artifact_seconds": {
+        "n": 59,
+        "median": 8.107185778906569
+      },
+      "mask_pressure": {
+        "measured_positions": 5832,
+        "bypass_positions": 0,
+        "constructor_serialization_positions": 6701,
+        "sum": 41.43327212625288,
+        "mean": 0.007104470529192882,
+        "p95": 0.008656347543001167,
+        "p99": 0.18277290269732474
+      },
+      "token_totals": {
+        "logical_input_tokens": 2579093,
+        "prefix_reused_tokens": 2450792,
+        "prefix_processed_tokens": 128301,
+        "actual_model_input_tokens": 133133,
+        "model_selected_output_tokens": 4832,
+        "eos_tokens": 1000,
+        "final_document_tokens": 6701
+      },
+      "input_work": {
+        "completed_forward_tokens": 133133,
+        "attempted_forward_tokens": 133133,
+        "note": "Raw completed flags distinguish successful model forwards from interrupted/OOM attempts; partial GPU work is not inferred."
+      }
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "system": "xgrammar_any_order",
+      "scheduled": 60,
+      "records": 60,
+      "statuses": {
+        "valid_completion": 52,
+        "schema_invalid": 4,
+        "runtime_failure": 3,
+        "generation_deadline": 1
+      },
+      "semantic_statuses": {
+        "semantic_fail": 15,
+        "semantic_pass": 37,
+        "unscored": 8
+      },
+      "needs_review": 4,
+      "records_with_review_flags": 4,
+      "schema_valid": 52,
+      "semantic_pass": 37,
+      "joint_pass": 37,
+      "warm_compilation_to_fulfillment_seconds": {
+        "n": 52,
+        "median": 9.721382031450048
+      },
+      "cold_generation_with_static_artifact_seconds": {
+        "n": 52,
+        "median": 7.73180646833498
+      },
+      "mask_pressure": {
+        "measured_positions": 11359,
+        "bypass_positions": 2260,
+        "constructor_serialization_positions": 0,
+        "sum": 20.583363647167108,
+        "mean": 0.0018120753276844011,
+        "p95": 2.94177257842421e-07,
+        "p99": 2.572444827819709e-06
+      },
+      "token_totals": {
+        "logical_input_tokens": 72708,
+        "prefix_processed_tokens": 72708,
+        "actual_model_input_tokens": 86271,
+        "forced_prefill_tokens": 2260,
+        "model_selected_output_tokens": 11303,
+        "eos_tokens": 56,
+        "final_document_tokens": 9318
+      },
+      "input_work": {
+        "completed_forward_tokens": 66810,
+        "attempted_forward_tokens": 86271,
+        "note": "Raw completed flags distinguish successful model forwards from interrupted/OOM attempts; partial GPU work is not inferred."
+      }
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "system": "llguidance",
+      "scheduled": 60,
+      "records": 60,
+      "statuses": {
+        "valid_completion": 29,
+        "compiler_rejection": 27,
+        "runtime_failure": 3,
+        "generation_deadline": 1
+      },
+      "semantic_statuses": {
+        "semantic_pass": 22,
+        "unscored": 35,
+        "semantic_fail": 3
+      },
+      "needs_review": 4,
+      "records_with_review_flags": 5,
+      "schema_valid": 29,
+      "semantic_pass": 22,
+      "joint_pass": 22,
+      "warm_compilation_to_fulfillment_seconds": {
+        "n": 29,
+        "median": 7.626575014088303
+      },
+      "cold_generation_with_static_artifact_seconds": {
+        "n": 29,
+        "median": 7.486734746024013
+      },
+      "mask_pressure": {
+        "measured_positions": 8288,
+        "bypass_positions": 808,
+        "constructor_serialization_positions": 0,
+        "sum": 25.22459283050093,
+        "mean": 0.0030435078222129505,
+        "p95": 7.904826743470034e-05,
+        "p99": 0.001109416768886147
+      },
+      "token_totals": {
+        "logical_input_tokens": 53362,
+        "prefix_processed_tokens": 53362,
+        "actual_model_input_tokens": 62429,
+        "forced_prefill_tokens": 808,
+        "model_selected_output_tokens": 8259,
+        "eos_tokens": 29,
+        "final_document_tokens": 5037
+      },
+      "input_work": {
+        "completed_forward_tokens": 42968,
+        "attempted_forward_tokens": 62429,
+        "note": "Raw completed flags distinguish successful model forwards from interrupted/OOM attempts; partial GPU work is not inferred."
+      }
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "system": "unconstrained",
+      "scheduled": 60,
+      "records": 60,
+      "statuses": {
+        "valid_completion": 56,
+        "schema_invalid": 1,
+        "runtime_failure": 3
+      },
+      "semantic_statuses": {
+        "semantic_pass": 46,
+        "unscored": 9,
+        "semantic_fail": 5
+      },
+      "needs_review": 6,
+      "records_with_review_flags": 6,
+      "schema_valid": 56,
+      "semantic_pass": 46,
+      "joint_pass": 46,
+      "warm_compilation_to_fulfillment_seconds": {
+        "n": 56,
+        "median": 7.105822499026544
+      },
+      "cold_generation_with_static_artifact_seconds": {
+        "n": 56,
+        "median": 6.913098952965811
+      },
+      "mask_pressure": {
+        "measured_positions": 8463,
+        "bypass_positions": 0,
+        "constructor_serialization_positions": 0,
+        "sum": 0.0,
+        "mean": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "token_totals": {
+        "logical_input_tokens": 72708,
+        "prefix_processed_tokens": 72708,
+        "actual_model_input_tokens": 81114,
+        "model_selected_output_tokens": 8406,
+        "eos_tokens": 57,
+        "final_document_tokens": 8406
+      },
+      "input_work": {
+        "completed_forward_tokens": 61653,
+        "attempted_forward_tokens": 81114,
+        "note": "Raw completed flags distinguish successful model forwards from interrupted/OOM attempts; partial GPU work is not inferred."
+      }
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "system": "ours",
+      "scheduled": 60,
+      "records": 60,
+      "statuses": {
+        "valid_completion": 59,
+        "compiler_rejection": 1
+      },
+      "semantic_statuses": {
+        "semantic_pass": 42,
+        "unscored": 5,
+        "semantic_fail": 13
+      },
+      "needs_review": 4,
+      "records_with_review_flags": 8,
+      "schema_valid": 59,
+      "semantic_pass": 42,
+      "joint_pass": 42,
+      "warm_compilation_to_fulfillment_seconds": {
+        "n": 59,
+        "median": 16.56764617189765
+      },
+      "cold_generation_with_static_artifact_seconds": {
+        "n": 59,
+        "median": 9.234641030896455
+      },
+      "mask_pressure": {
+        "measured_positions": 5833,
+        "bypass_positions": 0,
+        "constructor_serialization_positions": 6679,
+        "sum": 8.898101096510397,
+        "mean": 0.001525475929454894,
+        "p95": 1.8956013809656722e-05,
+        "p99": 0.000556127466261387
+      },
+      "token_totals": {
+        "logical_input_tokens": 2699848,
+        "prefix_reused_tokens": 2568425,
+        "prefix_processed_tokens": 131423,
+        "actual_model_input_tokens": 136242,
+        "model_selected_output_tokens": 4819,
+        "eos_tokens": 1014,
+        "final_document_tokens": 6679
+      },
+      "input_work": {
+        "completed_forward_tokens": 136242,
+        "attempted_forward_tokens": 136242,
+        "note": "Raw completed flags distinguish successful model forwards from interrupted/OOM attempts; partial GPU work is not inferred."
+      }
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "system": "xgrammar_any_order",
+      "scheduled": 60,
+      "records": 60,
+      "statuses": {
+        "valid_completion": 49,
+        "invalid_json": 2,
+        "schema_invalid": 8,
+        "generation_deadline": 1
+      },
+      "semantic_statuses": {
+        "semantic_fail": 25,
+        "semantic_pass": 31,
+        "unscored": 4
+      },
+      "needs_review": 1,
+      "records_with_review_flags": 5,
+      "schema_valid": 49,
+      "semantic_pass": 31,
+      "joint_pass": 31,
+      "warm_compilation_to_fulfillment_seconds": {
+        "n": 49,
+        "median": 13.645006843842566
+      },
+      "cold_generation_with_static_artifact_seconds": {
+        "n": 49,
+        "median": 10.54555279808119
+      },
+      "mask_pressure": {
+        "measured_positions": 12548,
+        "bypass_positions": 3259,
+        "constructor_serialization_positions": 0,
+        "sum": 42.89473643418454,
+        "mean": 0.00341845205882886,
+        "p95": 3.78293260610007e-06,
+        "p99": 0.02280470926314611
+      },
+      "token_totals": {
+        "logical_input_tokens": 72708,
+        "prefix_processed_tokens": 72708,
+        "actual_model_input_tokens": 88456,
+        "forced_prefill_tokens": 3259,
+        "model_selected_output_tokens": 12489,
+        "eos_tokens": 59,
+        "final_document_tokens": 10729
+      },
+      "input_work": {
+        "completed_forward_tokens": 88456,
+        "attempted_forward_tokens": 88456,
+        "note": "Raw completed flags distinguish successful model forwards from interrupted/OOM attempts; partial GPU work is not inferred."
+      }
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "system": "llguidance",
+      "scheduled": 60,
+      "records": 60,
+      "statuses": {
+        "valid_completion": 30,
+        "compiler_rejection": 27,
+        "generation_deadline": 3
+      },
+      "semantic_statuses": {
+        "semantic_pass": 20,
+        "unscored": 31,
+        "semantic_fail": 9
+      },
+      "needs_review": 1,
+      "records_with_review_flags": 5,
+      "schema_valid": 30,
+      "semantic_pass": 20,
+      "joint_pass": 20,
+      "warm_compilation_to_fulfillment_seconds": {
+        "n": 30,
+        "median": 9.75141556293238
+      },
+      "cold_generation_with_static_artifact_seconds": {
+        "n": 30,
+        "median": 9.523183564888313
+      },
+      "mask_pressure": {
+        "measured_positions": 15043,
+        "bypass_positions": 874,
+        "constructor_serialization_positions": 0,
+        "sum": 51.871025249035625,
+        "mean": 0.0034481835570721016,
+        "p95": 5.419527515186928e-05,
+        "p99": 0.005510882232338181
+      },
+      "token_totals": {
+        "logical_input_tokens": 53362,
+        "prefix_processed_tokens": 53362,
+        "actual_model_input_tokens": 69249,
+        "forced_prefill_tokens": 874,
+        "model_selected_output_tokens": 15013,
+        "eos_tokens": 30,
+        "final_document_tokens": 5343
+      },
+      "input_work": {
+        "completed_forward_tokens": 69248,
+        "attempted_forward_tokens": 69249,
+        "note": "Raw completed flags distinguish successful model forwards from interrupted/OOM attempts; partial GPU work is not inferred."
+      }
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "system": "unconstrained",
+      "scheduled": 60,
+      "records": 60,
+      "statuses": {
+        "valid_completion": 57,
+        "schema_invalid": 2,
+        "invalid_json": 1
+      },
+      "semantic_statuses": {
+        "semantic_pass": 41,
+        "unscored": 6,
+        "semantic_fail": 13
+      },
+      "needs_review": 5,
+      "records_with_review_flags": 9,
+      "schema_valid": 57,
+      "semantic_pass": 41,
+      "joint_pass": 41,
+      "warm_compilation_to_fulfillment_seconds": {
+        "n": 57,
+        "median": 8.145975383929908
+      },
+      "cold_generation_with_static_artifact_seconds": {
+        "n": 57,
+        "median": 7.93061717110686
+      },
+      "mask_pressure": {
+        "measured_positions": 9796,
+        "bypass_positions": 0,
+        "constructor_serialization_positions": 0,
+        "sum": 0.0,
+        "mean": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "token_totals": {
+        "logical_input_tokens": 72708,
+        "prefix_processed_tokens": 72708,
+        "actual_model_input_tokens": 82444,
+        "model_selected_output_tokens": 9736,
+        "eos_tokens": 60,
+        "final_document_tokens": 9736
+      },
+      "input_work": {
+        "completed_forward_tokens": 82444,
+        "attempted_forward_tokens": 82444,
+        "note": "Raw completed flags distinguish successful model forwards from interrupted/OOM attempts; partial GPU work is not inferred."
+      }
+    }
+  ],
+  "paired": [
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "left": "ours",
+      "right": "xgrammar_any_order",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 20,
+        "median_right_over_left": 0.9482162180242208
+      },
+      "joint_pass_difference": -0.13333333333333333
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "left": "ours",
+      "right": "llguidance",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 8,
+        "median_right_over_left": 0.8853581144284681
+      },
+      "joint_pass_difference": 0.18333333333333332
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "left": "ours",
+      "right": "unconstrained",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 21,
+        "median_right_over_left": 0.9614936474000336
+      },
+      "joint_pass_difference": -0.16666666666666666
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "left": "xgrammar_any_order",
+      "right": "llguidance",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 13,
+        "median_right_over_left": 0.8239958925652966
+      },
+      "joint_pass_difference": 0.31666666666666665
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "left": "xgrammar_any_order",
+      "right": "unconstrained",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 31,
+        "median_right_over_left": 0.9506809067361892
+      },
+      "joint_pass_difference": -0.03333333333333333
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "left": "llguidance",
+      "right": "unconstrained",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 12,
+        "median_right_over_left": 1.1719964316210905
+      },
+      "joint_pass_difference": -0.35
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "left": "ours",
+      "right": "xgrammar_any_order",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 23,
+        "median_right_over_left": 0.6110736433216406
+      },
+      "joint_pass_difference": -0.06666666666666667
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "left": "ours",
+      "right": "llguidance",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 10,
+        "median_right_over_left": 0.6272940914079821
+      },
+      "joint_pass_difference": 0.18333333333333332
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "left": "ours",
+      "right": "unconstrained",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 29,
+        "median_right_over_left": 0.6428810490683194
+      },
+      "joint_pass_difference": -0.26666666666666666
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "left": "xgrammar_any_order",
+      "right": "llguidance",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 14,
+        "median_right_over_left": 0.8908551962219383
+      },
+      "joint_pass_difference": 0.25
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "left": "xgrammar_any_order",
+      "right": "unconstrained",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 32,
+        "median_right_over_left": 0.9310852234542303
+      },
+      "joint_pass_difference": -0.2
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "left": "llguidance",
+      "right": "unconstrained",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 19,
+        "median_right_over_left": 1.089138231241282
+      },
+      "joint_pass_difference": -0.45
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "left": "ours",
+      "right": "xgrammar_any_order",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 29,
+        "median_right_over_left": 0.7279104317058871
+      },
+      "joint_pass_difference": 0.016666666666666666
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "left": "ours",
+      "right": "llguidance",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 16,
+        "median_right_over_left": 0.5869579441234453
+      },
+      "joint_pass_difference": 0.26666666666666666
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "left": "ours",
+      "right": "unconstrained",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 35,
+        "median_right_over_left": 0.5636478927639644
+      },
+      "joint_pass_difference": -0.13333333333333333
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "left": "xgrammar_any_order",
+      "right": "llguidance",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 17,
+        "median_right_over_left": 0.7408755312705098
+      },
+      "joint_pass_difference": 0.25
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "left": "xgrammar_any_order",
+      "right": "unconstrained",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 36,
+        "median_right_over_left": 0.7901019360556789
+      },
+      "joint_pass_difference": -0.15
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "left": "llguidance",
+      "right": "unconstrained",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 22,
+        "median_right_over_left": 1.0365984437678248
+      },
+      "joint_pass_difference": -0.4
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "left": "ours",
+      "right": "xgrammar_any_order",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 26,
+        "median_right_over_left": 0.7470811296781616
+      },
+      "joint_pass_difference": 0.18333333333333332
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "left": "ours",
+      "right": "llguidance",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 13,
+        "median_right_over_left": 0.6175988134815192
+      },
+      "joint_pass_difference": 0.36666666666666664
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "left": "ours",
+      "right": "unconstrained",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 34,
+        "median_right_over_left": 0.5171084168215411
+      },
+      "joint_pass_difference": 0.016666666666666666
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "left": "xgrammar_any_order",
+      "right": "llguidance",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 14,
+        "median_right_over_left": 0.7128607592014902
+      },
+      "joint_pass_difference": 0.18333333333333332
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "left": "xgrammar_any_order",
+      "right": "unconstrained",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 29,
+        "median_right_over_left": 0.8379982773814564
+      },
+      "joint_pass_difference": -0.16666666666666666
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "left": "llguidance",
+      "right": "unconstrained",
+      "paired_denominator": 60,
+      "jointly_successful_warm_timing": {
+        "n": 18,
+        "median_right_over_left": 1.0527056754145896
+      },
+      "joint_pass_difference": -0.35
+    }
+  ],
+  "trace_audits": [
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "calls": 2998,
+      "positions": 54286,
+      "prompt_pairs": 126,
+      "issues": []
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "calls": 1211,
+      "positions": 40567,
+      "prompt_pairs": 126,
+      "issues": []
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "calls": 1153,
+      "positions": 37010,
+      "prompt_pairs": 126,
+      "issues": []
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "calls": 1167,
+      "positions": 47353,
+      "prompt_pairs": 126,
+      "issues": []
+    }
+  ],
+  "failure_pattern_flags": [
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "task": "M-eval-140",
+      "system": "xgrammar_any_order",
+      "status": "generation_deadline",
+      "call_id": 0,
+      "longest_whitespace_run": 9,
+      "tail_pattern_chars": 254,
+      "repeated_tail": "\n    }\n  } ,\n  \"inspector_registry\" : {\n    \"inspector_id\" : \"INSP-A1B2\" ,\n    \"qualifications\" : {\n      \"ultrasonic_cert\" : true ,\n      \"radiographic_cert\" : {\n        \"certificate_number\" : \"RAD987654\" ,\n        \"valid_through\" : \"2027-12-31\"\n      }",
+      "tail": "_id\" : \"INSP-A1B2\" ,\n    \"qualifications\" : {\n      \"ultrasonic_cert\" : true ,\n      \"radiographic_cert\" : {\n        \"certificate_number\" : \"RAD987654\" ,\n        \"valid_through\" : \"2027-12-31\"\n      }",
+      "raw_path": "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/results/schemamason-20261208/raw/g3fu5nvpr60tf8/__remote_paths/workspace/schemamason/results/full/evaluations/M-eval-140__xgrammar_any_order/result.json"
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "task": "B-kb_859_Normalized",
+      "system": "llguidance",
+      "status": "generation_deadline",
+      "call_id": 0,
+      "longest_whitespace_run": 9,
+      "tail_pattern_chars": 111,
+      "repeated_tail": " valid without it. The missing comma is not causing any issues in the provided JSON. The JSON provided is still",
+      "tail": " missing comma is not causing any issues in the provided JSON. The JSON provided is still valid without it. The missing comma is not causing any issues in the provided JSON. The JSON provided is still",
+      "raw_path": "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/results/schemamason-20261208/raw/g3fu5nvpr60tf8/__remote_paths/workspace/schemamason/results/full/evaluations/B-kb_859_Normalized__llguidance/result.json"
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "task": "M-eval-283",
+      "system": "xgrammar_any_order",
+      "status": "generation_deadline",
+      "call_id": 0,
+      "longest_whitespace_run": 3,
+      "tail_pattern_chars": 33,
+      "repeated_tail": "ungsten\" , \"bead_material\" :  \t\"t",
+      "tail": "\"tungsten\" , \"bead_material\" :  \t\"tungsten\" , \"bead_material\" :  \t\"tungsten\" , \"bead_material\" :  \t\"tungsten\" , \"bead_material\" :  \t\"tungsten\" , \"bead_material\" :  \t\"tungsten\" , \"bead_material\" :  \t\"t",
+      "raw_path": "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/results/schemamason-20261208/raw/xl4s9y49nma7n8/__remote_paths/workspace/schemamason/results/full/evaluations/M-eval-283__xgrammar_any_order/result.json"
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "task": "B-kb_1095_Normalized",
+      "system": "llguidance",
+      "status": "generation_deadline",
+      "call_id": 0,
+      "longest_whitespace_run": 5,
+      "tail_pattern_chars": 100,
+      "repeated_tail": "ZWVkIGEgY29tcHV0ZXIuCiAgICAtLSBQYXVsIFIuIEVocmVzaW9uLCBidXQgdG8gcmVhbGx5IGZvdWwgdGhpbmdzIHVwIHlvdSBu",
+      "tail": "ZWVkIGEgY29tcHV0ZXIuCiAgICAtLSBQYXVsIFIuIEVocmVzaW9uLCBidXQgdG8gcmVhbGx5IGZvdWwgdGhpbmdzIHVwIHlvdSBuZWVkIGEgY29tcHV0ZXIuCiAgICAtLSBQYXVsIFIuIEVocmVzaW9uLCBidXQgdG8gcmVhbGx5IGZvdWwgdGhpbmdzIHVwIHlvdSBu",
+      "raw_path": "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/results/schemamason-20261208/raw/xl4s9y49nma7n8/__remote_paths/workspace/schemamason/results/full/evaluations/B-kb_1095_Normalized__llguidance/result.json"
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "task": "B-kb_831_Normalized",
+      "system": "llguidance",
+      "status": "generation_deadline",
+      "call_id": 0,
+      "longest_whitespace_run": 5,
+      "tail_pattern_chars": 40,
+      "repeated_tail": "\\\": \" \n  ,\n  \"target\\\": { \" \n  :\n  \"name",
+      "tail": "\\\": \" \n  ,\n  \"target\\\": { \" \n  :\n  \"name\\\": \" \n  ,\n  \"target\\\": { \" \n  :\n  \"name\\\": \" \n  ,\n  \"target\\\": { \" \n  :\n  \"name\\\": \" \n  ,\n  \"target\\\": { \" \n  :\n  \"name\\\": \" \n  ,\n  \"target\\\": { \" \n  :\n  \"name",
+      "raw_path": "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/results/schemamason-20261208/raw/q9uo98ox5mkz9x/__remote_paths/workspace/schemamason/results/full/evaluations/B-kb_831_Normalized__llguidance/result.json"
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "task": "M-eval-304",
+      "system": "xgrammar_any_order",
+      "status": "generation_deadline",
+      "call_id": 0,
+      "longest_whitespace_run": 7,
+      "tail_pattern_chars": 110,
+      "repeated_tail": " , {  \n    \"sensor_id\" : \"SEN-9C3D\" ,  \n    \"calibration_date\" : \"2025-11-01\" ,  \n    \"offset_value\" : 0  \n  }",
+      "tail": "d\" : \"SEN-9C3D\" ,  \n    \"calibration_date\" : \"2025-11-01\" ,  \n    \"offset_value\" : 0  \n  } , {  \n    \"sensor_id\" : \"SEN-9C3D\" ,  \n    \"calibration_date\" : \"2025-11-01\" ,  \n    \"offset_value\" : 0  \n  }",
+      "raw_path": "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/results/schemamason-20261208/raw/q9uo98ox5mkz9x/__remote_paths/workspace/schemamason/results/full/evaluations/M-eval-304__xgrammar_any_order/result.json"
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "task": "B-kb_899_Normalized",
+      "system": "llguidance",
+      "status": "generation_deadline",
+      "call_id": 0,
+      "longest_whitespace_run": 5317,
+      "tail_pattern_chars": 4,
+      "repeated_tail": "   \n",
+      "tail": "   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n   \n",
+      "raw_path": "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/results/schemamason-20261208/raw/asrr952rbfo6dm/__remote_paths/workspace/schemamason/results/full/evaluations/B-kb_899_Normalized__llguidance/result.json"
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "task": "B-kb_831_Normalized",
+      "system": "llguidance",
+      "status": "generation_deadline",
+      "call_id": 0,
+      "longest_whitespace_run": 10043,
+      "tail_pattern_chars": 5,
+      "repeated_tail": "\t\t\t\n ",
+      "tail": "\t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n \t\t\t\n ",
+      "raw_path": "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/results/schemamason-20261208/raw/asrr952rbfo6dm/__remote_paths/workspace/schemamason/results/full/evaluations/B-kb_831_Normalized__llguidance/result.json"
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "task": "M-eval-283",
+      "system": "xgrammar_any_order",
+      "status": "generation_deadline",
+      "call_id": 0,
+      "longest_whitespace_run": 5,
+      "tail_pattern_chars": 35,
+      "repeated_tail": "tungsten\" ,  \n  \"bead_material\" : \"",
+      "tail": ",  \n  \"bead_material\" : \"tungsten\" ,  \n  \"bead_material\" : \"tungsten\" ,  \n  \"bead_material\" : \"tungsten\" ,  \n  \"bead_material\" : \"tungsten\" ,  \n  \"bead_material\" : \"tungsten\" ,  \n  \"bead_material\" : \"",
+      "raw_path": "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/results/schemamason-20261208/raw/asrr952rbfo6dm/__remote_paths/workspace/schemamason/results/full/evaluations/M-eval-283__xgrammar_any_order/result.json"
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "task": "B-kb_1028_Normalized",
+      "system": "llguidance",
+      "status": "generation_deadline",
+      "call_id": 0,
+      "longest_whitespace_run": 5016,
+      "tail_pattern_chars": 5,
+      "repeated_tail": " \r\n\n ",
+      "tail": " \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n  \r\n\n ",
+      "raw_path": "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/results/schemamason-20261208/raw/asrr952rbfo6dm/__remote_paths/workspace/schemamason/results/full/evaluations/B-kb_1028_Normalized__llguidance/result.json"
+    }
+  ],
+  "failure_pattern_rule": "Diagnostic only: failed call has >=64 consecutive whitespace characters or ends in eight identical blocks of 1\u2013256 characters. Not an early-stopping rule or exhaustive degeneration detector.",
+  "timing_labels": {
+    "warm": "Warm \u00b7 compilation to fulfillment: request entry before preparation through returned response",
+    "cold": "Cold \u00b7 generation with static artifact: artifact ready and fresh document KV through returned response"
+  },
+  "timing": "instrumented; GPU events and overlapping wall stages must not be summed",
+  "semantic": "automatic revised60-facts-v1; unresolved review outcomes retained; no adjudication",
+  "mask_pressure": "sum across positions is cumulative pressure, not a probability"
+}
