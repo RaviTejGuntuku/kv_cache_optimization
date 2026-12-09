@@ -15,10 +15,13 @@ def main():
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
+    from implementation.run_semantic_tasks import parse_json
+    from implementation.schema_validation import validator_for
     systems = ['ours', 'xgrammar_any_order', 'llguidance', 'unconstrained']
     names = ['SchemaMason', 'XGrammar', 'LLGuidance', 'Vanilla']
     tasks = json.loads(Path('experiments/specs/revised_semantic60/tasks.json').read_text())['tasks']
     ids = [t['id'] for t in tasks]
+    task_by_id = {t['id']:t for t in tasks}
     assert len(ids) == 60
     output = a.run/'analysis'
     output.mkdir(exist_ok=True)
@@ -37,10 +40,17 @@ def main():
             if row:
                 records[task, system] = row
             status = row.get('status', 'job_interrupted' if (cell/'reservation.json').exists() else 'unfinished_at_termination')
+            verified_schema_valid = False
+            if status in {'valid_completion','schema_invalid','invalid_json'}:
+                try:
+                    verified_schema_valid = validator_for(task_by_id[task]['schema']).is_valid(parse_json(row['output']))
+                except (ValueError, TypeError, KeyError):
+                    pass
             cells.append(dict(model=state['model'], pod_id=state['pod_id'], task=task, system=system,
-                status=status, record_present=bool(row), schema_valid=row.get('schema_valid') is True,
+                status=status, record_present=bool(row), schema_valid=verified_schema_valid,
+                schema_verdict_agrees=(row.get('schema_valid') is True)==verified_schema_valid,
                 semantic_pass=row.get('semantic_score', {}).get('passed') is True,
-                joint_pass=row.get('joint_valid') is True, raw_path=str(file) if row else ''))
+                joint_pass=verified_schema_valid and row.get('semantic_score', {}).get('passed') is True, raw_path=str(file) if row else ''))
         for index, system in enumerate(systems):
             cohort = [c for c in cells if c['model']==state['model'] and c['system']==system]
             measured = [r for (task, arm), r in records.items() if arm==system]
