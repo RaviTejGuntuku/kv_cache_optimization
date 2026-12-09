@@ -227,7 +227,10 @@ class PreparedMasks:
 
     def token_allowance(self, decision):
         allowance=self._legacy_token_allowance(decision)
-        return min(allowance,self.token_policy["max_hole_tokens"]) if self.token_policy else allowance
+        if self.token_policy:
+            from implementation.token_completion import hole_token_limit
+            return min(allowance,hole_token_limit(self.token_policy,decision['path']))
+        return allowance
 
     def _legacy_token_allowance(self, decision):
         if decision['kind'] in ('CHOICE','PRESENCE'):

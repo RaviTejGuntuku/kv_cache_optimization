@@ -9,11 +9,24 @@ from implementation.run_semantic_tasks import exact_json, parse_json
 VERSION = 'token-completion-v1'
 
 
-def derive_policy(vocabulary, tokenizer, max_hole_tokens, structural_policy=None, context_headroom_tokens=0):
+def hole_token_limit(policy, path, *, path_is_static=True, proof=False):
+    limits=policy.get('hole_token_limits',{})
+    if path_is_static:
+        return limits.get(path,policy['max_hole_tokens'])
+    # A compact shared/dynamic plan can represent multiple concrete paths.
+    # Prove feasibility at the smallest possible cap; reserve the largest.
+    return min([policy['max_hole_tokens'],*limits.values()]) if proof else policy['max_hole_tokens']
+
+
+def derive_policy(vocabulary, tokenizer, max_hole_tokens, structural_policy=None, context_headroom_tokens=0, hole_token_limits=None):
     if type(max_hole_tokens) is not int or max_hole_tokens < 1:
         raise ValueError('max_hole_tokens must be a positive integer including EOS')
     if type(context_headroom_tokens) is not int or context_headroom_tokens < 0:
         raise ValueError('context_headroom_tokens must be a nonnegative integer')
+    limits=dict(hole_token_limits or {})
+    if any(not isinstance(path,str) or (path and not path.startswith('/')) or
+           type(cap) is not int or not 1<=cap<=max_hole_tokens for path,cap in limits.items()):
+        raise ValueError('Hole token limits require JSON Pointer paths and positive token caps no greater than max_hole_tokens')
     if set(structural_policy or {}) & {'max_value_bytes','max_key_bytes'}:
         raise ValueError('Token policy does not accept independent value/key byte budgets')
     raw=parse_json(Path(vocabulary).read_text())
@@ -27,6 +40,7 @@ def derive_policy(vocabulary, tokenizer, max_hole_tokens, structural_policy=None
         context_headroom_tokens=context_headroom_tokens,max_token_bytes=maximum,
         derived_wire_envelope_bytes=envelope,
         vocabulary_sha256=hashlib.sha256(Path(vocabulary).read_bytes()).hexdigest())
+    if limits:token_policy['hole_token_limits']=limits
     return policy,token_policy
 
 
@@ -74,6 +88,8 @@ def certify_tokens(masks, inventory, token_policy):
         if result.get('status')!='pending':raise CompletionUncertified('TOKEN_SCALAR_COMPLETION_UNCERTIFIED: '+str(result))
         masks.client.command(op='cancel',id=name,generation=result['generation'])
     def visit(hole):
+        nonlocal tokens
+        tokens=hole_token_limit(token_policy,hole.path,path_is_static=hole.path_is_static,proof=True)
         if hole.kind in {'CHOICE','PRESENCE','COUNT'}:
             # Every reachable index/count must fit, including a singleton menu
             # selected by previous choices. Byte fallback is a sufficient token
@@ -101,6 +117,7 @@ def certify_tokens(masks, inventory, token_policy):
         proofs.append(dict(path=hole.path,kind=hole.kind,max_tokens=min(tokens,hole.answer_tokens)))
         return 0
     fold_cost(lower_context_plan(artifact,masks.semantic_capacity),visit)
+    tokens=min([token_policy['max_hole_tokens'],*token_policy.get('hole_token_limits',{}).values()])
     # String-label menus can be filtered to any one surviving label. Check each
     # label with the actual tokenizer rather than assuming its UTF-8 length.
     for i,wire in enumerate(masks.literal_wires):

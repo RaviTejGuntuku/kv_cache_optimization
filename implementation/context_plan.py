@@ -18,6 +18,8 @@ class Hole:
     role: str = ''
     options: tuple = ()
     option_count: int = 0
+    path_is_static: bool = False
+    static_paths: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -86,6 +88,8 @@ def lower_context_plan(artifact, semantic_index_capacity):
     empty = Sequence(())
     memo, active = {}, set()
     coordinates = {}
+    ambiguous_paths = set()
+    static_paths = {}
     def bound(node, key):
         value = node.get(key)
         if type(value) is not int or value < 0:raise ValueError('MISSING_CONTEXT_BOUND: '+key)
@@ -122,7 +126,9 @@ def lower_context_plan(artifact, semantic_index_capacity):
         return path+'/'+segment,size+1+len(segment.encode())
     def dynamic_path(path,size,maximum_bytes):return path+'/*',size+1+maximum_bytes
     def hole(p,path,size,kind='VALUE',role='',tokens=None):
-        return Hole(kind,p['op'],p,path,size,bound(p,'completion_max_bytes')+1 if tokens is None else tokens,role)
+        return Hole(kind,p['op'],p,path,size,bound(p,'completion_max_bytes')+1 if tokens is None else tokens,role,
+                    path_is_static=id(p) not in ambiguous_paths and '*' not in path,
+                    static_paths=tuple(sorted(static_paths.get(id(p)) or ())))
     def choice(p,path,size,n,role=''):
         if n<=1:return empty
         if n>semantic_index_capacity:raise ValueError('SEMANTIC_INDEX_CAPACITY_TOO_SMALL')
@@ -141,7 +147,10 @@ def lower_context_plan(artifact, semantic_index_capacity):
             from implementation.run_semantic_tasks import parse_json
             options=tuple(parse_json(v) for v in p['wires'])
         else:options=()
-        return Hole('PRESENCE' if role=='presence' else 'CHOICE',p['op'],p,path,size,index_tokens,role,options,n)
+        return Hole('PRESENCE' if role=='presence' else 'CHOICE',p['op'],p,path,size,index_tokens,role,options,n,
+                    path_is_static=id(p) not in ambiguous_paths and '*' not in path,
+                    static_paths=tuple(sorted(x+path[len(coordinates.get(id(p),(path,size))[0]):]
+                                             for x in static_paths.get(id(p)) or ())))
     def count(p,path,size):
         hi=bound(p,'max_items')
         return hole(p,path,size,'COUNT','',len(str(hi))+1) if p.get('min_items',0)!=hi else empty
@@ -284,10 +293,21 @@ def lower_context_plan(artifact, semantic_index_capacity):
         visiting.add(ident);adjacency[ident]=edges(p)
         for child,_,_ in adjacency[ident]:order(child)
         visiting.remove(ident);seen.add(ident);ordered.append(p)
-    root=artifact['plan'];order(root);coordinates[id(root)]=('',0)
+    root=artifact['plan'];order(root);coordinates[id(root)]=('',0);static_paths[id(root)]={''}
     for p in reversed(ordered):
         path,size=coordinates[id(p)]
         for child,suffix,delta in adjacency[id(p)]:
+            incoming=static_paths[id(p)]
+            previous=static_paths.get(id(child),set())
+            if incoming is None or previous is None or '*' in suffix:
+                static_paths[id(child)]=None
+            else:
+                paths=previous | {x+suffix for x in incoming}
+                # Enumeration is only an optimization. Large reference DAGs
+                # retain the generic sound envelope, never a truncated path set.
+                static_paths[id(child)]=paths if len(paths)<=64 else None
             proposed=(path+suffix,size+delta)
+            if id(p) in ambiguous_paths or (id(child) in coordinates and coordinates[id(child)][0]!=proposed[0]):
+                ambiguous_paths.add(id(child))
             if id(child) not in coordinates or proposed[1]>coordinates[id(child)][1]:coordinates[id(child)]=proposed
     return visit(root,'',0)

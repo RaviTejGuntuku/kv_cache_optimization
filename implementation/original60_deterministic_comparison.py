@@ -52,6 +52,7 @@ def run(evaluator, tasks, bundle):
         forced_baselines=[s for s in systems if s in FORCED_BASELINES],
         template_sha256=bundle.sha256, semantic_scoring=scoring_policy,
         admission=__import__('implementation.preserved_context_admission',fromlist=['VERSION']).VERSION,
+        hole_token_limits=getattr(args,'hole_token_limits',None),
         max_hole_tokens=getattr(args,'max_hole_tokens',None),
         context_headroom_tokens=getattr(args,'context_headroom_tokens',0)))
     for index, (task, system) in enumerate(schedule(tasks, systems), 1):
@@ -66,7 +67,8 @@ def run(evaluator, tasks, bundle):
                 evaluator.tokenizer, evaluator.model.config.vocab_size,
                 None if getattr(args,'max_hole_tokens',None) else policy_values({'max_value_bytes': 4096}),
                 max_hole_tokens=getattr(args,'max_hole_tokens',None),
-                context_headroom_tokens=getattr(args,'context_headroom_tokens',0))
+                context_headroom_tokens=getattr(args,'context_headroom_tokens',0),
+                hole_token_limits=(getattr(args,'hole_token_limits',None) or {}).get(task['id']))
             write_immutable(cell/'preparation.json', prep)
             if prep['status'] != 'prepared':
                 row = dict(prep, id=task['id'], system=system, generation_ran=False, retries=0)

@@ -20,7 +20,7 @@ from implementation.semantic_question_prompt import (build_context, _annotation_
 from implementation.prompt_model_catalog import adapt_context
 from implementation.sequential_holes import CHAT_TEMPLATE_OPTIONS
 
-VERSION = 'preserved-local-context-v8-token-policy'
+VERSION = 'preserved-local-context-v9-per-hole-policy'
 
 
 def size(text):
@@ -74,22 +74,25 @@ def static_question_bounds(artifact, plan, schema, capacity, profile):
     """Render bounded questions for static scalar/collection paths at preparation.
 
     These plans cannot commit dictionary schemas, dynamic keys or exclusions.
-    Branch-choice prompts retain the generic bound; scalar children use their
-    exact native metadata and the unchanged source projection. Keep the generic all-path envelope for every other operator. A finite
+    Root branch menus and scalar children use their native metadata and every
+    retained static source path. Nested branch menus and dynamic paths keep the
+    generic all-path envelope. A finite
     menu can shrink with remaining byte capacity, so charge its full menu under
     both answer encodings and the largest possible index width.
     """
-    from collections import Counter
     procedures=artifact.get('procedures',[])
-    references=Counter(n['procedure'] for n in _metadata_nodes(artifact) if n.get('op')=='call')
     def scalar(node):
         return node.get('op') in {'string','string_dfa','number','number_dfa'} or (
             node.get('op')=='canonical_dfa' and node.get('shape','') not in {'object','array','json'}) or (
             node.get('op')=='finite' and all(not isinstance(v,(dict,list)) for v in node['values'])) or (
             node.get('op')=='literal_choices' and all(not isinstance(parse_json(v),(dict,list)) for v in node['wires']))
+    closed_cache={}
     def closed(node):
+        if id(node) not in closed_cache:closed_cache[id(node)]=is_closed(node)
+        return closed_cache[id(node)]
+    def is_closed(node):
         op=node.get('op')
-        if op=='call':return references[node['procedure']]==1 and closed(procedures[node['procedure']])
+        if op=='call':return closed(procedures[node['procedure']])
         if op in {'string','string_dfa','number','number_dfa'}:return True
         if op=='finite':return all(not isinstance(v,(dict,list)) for v in node['values'])
         if op=='literal_choices':return all(not isinstance(parse_json(v),(dict,list)) for v in node['wires'])
@@ -104,20 +107,22 @@ def static_question_bounds(artifact, plan, schema, capacity, profile):
         if op in {'object','counted_object'}:
             return not node.get('open') and all(closed(s['plan']) for s in node['slots'])
         return False
-    eligible=set()
+    eligible=set(); collected=set()
     def collect(node):
+        if id(node) in collected:return
+        collected.add(id(node))
         if closed(node):
             eligible.update(id(n) for n in _metadata_nodes(node) if 'op' in n)
             for n in _metadata_nodes(node):
-                if n.get('op')=='call' and references[n['procedure']]==1:collect(procedures[n['procedure']])
+                if n.get('op')=='call':collect(procedures[n['procedure']])
         elif node.get('op') in {'object','counted_object'}:
             for slot in node['slots']:collect(slot['plan'])
         elif node.get('op') in {'union','dispatch','object_merge'}:
             for branch in node['parts' if node['op']=='object_merge' else 'branches']:collect(branch['plan'])
-        elif node.get('op')=='call' and references[node['procedure']]==1:
+        elif node.get('op')=='call':
             collect(procedures[node['procedure']])
-        # Shared calls have different source projections; dynamic paths
-        # and dictionary metadata need separate bounds. Never use one exemplar.
+        # Shared calls are eligible only when the lowered hole retains one
+        # unambiguous static source path; dynamic paths keep generic bounds.
     collect(artifact['plan'])
     if not eligible:return {}
     from dataclasses import replace
@@ -134,9 +139,20 @@ def static_question_bounds(artifact, plan, schema, capacity, profile):
         return result
     bounds={}
     def visit(hole):
+        if not hole.path_is_static and hole.static_paths:
+            variants=[]
+            for path in hole.static_paths:
+                alternative=replace(hole,path=path,path_is_static=True,static_paths=())
+                visit(alternative)
+                if id(alternative) not in bounds:return 0
+                variants.append(bounds.pop(id(alternative)))
+            bounds[id(hole)]=(max(x[0] for x in variants),max(x[1] for x in variants),
+                tuple(q for x in variants for q in x[2]) if all(x[2] is not None for x in variants) else None)
+            return 0
         node=hole.node
-        if id(node) not in eligible:return 0
-        if hole.options and node['op'] in {'union','dispatch'}:return 0
+        root_choice=node is artifact['plan'] and bool(hole.options)
+        if (id(node) not in eligible and not root_choice) or not hole.path_is_static:return 0
+        if hole.options and node['op'] in {'union','dispatch'} and not root_choice:return 0
         decision=dict(path=hole.path,kind=hole.kind,committed={})
         if hole.options:
             decision['options']=list(hole.options)
@@ -305,7 +321,9 @@ class PreservedPromptAdmission:
             question=min(question,self.static_questions[id(hole)][0])
         ack=size('Previous accepted choice:\nField : accepted option  — \n\n')+path+self.index_bytes+max(option_sizes,default=0) if hole.option_count else 0
         answer=max(hole.answer_tokens,self.literal_bytes+1) if hole.option_count else hole.answer_tokens
-        if self.token_policy:answer=min(answer,self.token_policy['max_hole_tokens'])
+        if self.token_policy:
+            from implementation.token_completion import hole_token_limit
+            answer=min(answer,hole_token_limit(self.token_policy,hole.path,path_is_static=hole.path_is_static))
         tokens=self.profile.bound(question+ack+self.framing)+answer
         if id(hole) in self.static_questions:
             tokens=min(tokens,self.static_questions[id(hole)][1]+self.profile.bound(ack+self.framing)+answer)

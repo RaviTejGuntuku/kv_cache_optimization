@@ -225,7 +225,9 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
                 values = [exact_json(o.value) for o in lowered.question.options]
                 budget = max(len(v.encode('utf-8')) for v in values) + 1
                 wire_limit=budget-1
-                if token_policy:budget=min(budget,token_policy['max_hole_tokens'])
+                if token_policy:
+                    from implementation.token_completion import hole_token_limit
+                    budget=min(budget,hole_token_limit(token_policy,decision['path']))
                 allowed_values = set(values)
                 active = linked.make_native(linked.semantic_literal_domain, budget,
                     dict(max_value_bytes=wire_limit, excluded_wires=[v for v in literal_wires if v not in allowed_values]))
@@ -237,7 +239,9 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
                 values = {str(i) for i in lowered.stable_to_runtime}
                 upper = linked.manifest['semantic_index_capacity']
                 budget = len(str(upper - 1)) + 1
-                if token_policy:budget=min(budget,token_policy['max_hole_tokens'])
+                if token_policy:
+                    from implementation.token_completion import hole_token_limit
+                    budget=min(budget,hole_token_limit(token_policy,decision['path']))
                 if max(lowered.stable_to_runtime) >= upper:
                     raise RuntimeError('SEMANTIC_INDEX_INVENTORY_MISMATCH')
                 full = linked.semantic_index_wires

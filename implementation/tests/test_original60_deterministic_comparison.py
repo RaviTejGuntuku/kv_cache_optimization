@@ -39,7 +39,7 @@ class ComparisonTests(unittest.TestCase):
             return dict(status='valid_completion', schema_valid=True, output='{}',
                         timing={'resident_request_seconds': 1})
         with tempfile.TemporaryDirectory() as tmp:
-            ev = SimpleNamespace(args=SimpleNamespace(output=Path(tmp), seed=0, weight_precision='bf16',max_hole_tokens=4096,context_headroom_tokens=8),
+            ev = SimpleNamespace(args=SimpleNamespace(output=Path(tmp), seed=0, weight_precision='bf16',max_hole_tokens=4096,context_headroom_tokens=8,hole_token_limits={'test':{'/x':32}}),
                 tokenizer=SimpleNamespace(encode=lambda *a, **k: []), model=SimpleNamespace(config=SimpleNamespace(vocab_size=1)), eos={0},
                 vocabulary=None, backend=None, session_type=None, model_id='Qwen/Qwen3-8B',
                 revision='pinned', counter=0, seconds_remaining=lambda: 300)
@@ -52,7 +52,7 @@ class ComparisonTests(unittest.TestCase):
             self.assertEqual(prepare.call_count,4)
             for call in prepare.call_args_list:
                 self.assertIsNone(call.args[-1])
-                self.assertEqual(call.kwargs,dict(max_hole_tokens=4096,context_headroom_tokens=8))
+                self.assertEqual(call.kwargs,dict(max_hole_tokens=4096,context_headroom_tokens=8,hole_token_limits={'/x':32}))
             manifest=json.loads((Path(tmp)/'comparison.json').read_text())
             self.assertEqual(manifest['max_hole_tokens'],4096)
             self.assertEqual(ev.counter, 4)

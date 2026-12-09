@@ -163,14 +163,15 @@ class PreservedAdmissionTests(unittest.TestCase):
             h=self.prepare(schema);cert=self.certificate(h)
             self.assertTrue(all(r['question_bound_kind']=='generic' for r in cert['per_hole_bounds']))
 
-    def test_branch_choices_keep_fallback_but_scalar_children_use_static_bounds(self):
+    def test_root_branch_choices_and_scalar_children_use_static_bounds(self):
         h=self.prepare(dict(anyOf=[dict(type='string',maxLength=3),dict(type='integer',minimum=0,maximum=3)]))
         cert=self.certificate(h)
-        self.assertTrue(any(r['kind']=='CHOICE' and r['question_bound_kind']=='generic' for r in cert['per_hole_bounds']))
+        self.assertTrue(any(r['kind']=='CHOICE' and r['question_bound_kind']=='rendered-static' for r in cert['per_hole_bounds']))
         self.assertTrue(any(r['kind']=='VALUE' and r['question_bound_kind']=='rendered-static' for r in cert['per_hole_bounds']))
         session=ResistantAnswers(self.tokenizer);session.context=cert['required_context_tokens']+1
         result=self.generate(h,session,'preserve')
         self.assertTrue(result['schema_valid'])
+
 
     def test_shared_procedure_does_not_reuse_one_source_path_envelope(self):
         schema=dict(type='object',properties={

@@ -9,6 +9,14 @@ def lower(p,procedures=()):return lower_context_plan(dict(plan=p,procedures=list
 
 
 class ContextPlanTests(unittest.TestCase):
+    def test_shared_scalar_retains_every_static_source_path(self):
+        shared=scalar()
+        plan=lower(obj([slot('a',shared),slot('long_name',shared)]))
+        holes=[];fold_cost(plan,lambda h:holes.append(h) or 0)
+        self.assertEqual(len(holes),1)
+        self.assertFalse(holes[0].path_is_static)
+        self.assertEqual(holes[0].static_paths,('/a','/long_name'))
+
     def test_alternative_combines_branch_cost(self):
         a=Hole('VALUE','string',{},'',0,3);b=Hole('VALUE','string',{},'',0,20)
         plan=Alternative((Sequence((a,a,a)),b))

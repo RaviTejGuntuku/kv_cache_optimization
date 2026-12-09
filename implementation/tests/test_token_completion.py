@@ -50,6 +50,29 @@ class TokenCompletionTests(unittest.TestCase):
         self.assertEqual(result['output'],'"abcdefghij"')
         self.assertEqual(len(session.calls[0]['output_ids']),2)
 
+    def test_per_hole_limits_are_certified_enforced_and_persisted(self):
+        tok,vocab,path=self.profile()
+        schema=dict(type='object',properties={k:dict(type='string') for k in ('short','long')},
+                    required=['short','long'],additionalProperties=False)
+        limits={'/short':5,'/long':9}
+        with PreparedSchema.prepare(schema,path,tok,len(vocab),max_hole_tokens=12,
+                hole_token_limits=limits,measure_mass=False) as h:
+            result,session=self.generate(h,tok,vocab)
+            self.assertEqual([len(c['output_ids']) for c in session.calls],[5,9])
+            self.assertEqual({r['path']:r['answer_tokens'] for r in result['context_certificate']['per_hole_bounds']},limits)
+            stored=Path(self.tmp.name)/'per-hole.json';h.save(stored)
+        with PreparedSchema.load(stored,path,tok,len(vocab)) as h:
+            self.assertEqual(h.manifest['token_completion']['hole_token_limits'],limits)
+            self.generate(h,tok,vocab)
+
+    def test_impossible_per_hole_budget_rejects_at_preparation(self):
+        tok,vocab,path=self.profile()
+        schema=dict(type='object',properties={'long':dict(type='string',pattern='^abcdefghij$')},
+                    required=['long'],additionalProperties=False)
+        with self.assertRaises(ValueError):
+            PreparedSchema.prepare(schema,path,tok,len(vocab),max_hole_tokens=20,
+                                   hole_token_limits={'/long':3},measure_mass=False)
+
     def test_scalar_completion_uses_multiple_merged_token_edges(self):
         h,t,v,_=self.prepare(dict(type='string',pattern='^abcdefghij$'),3,[b'"abcde',b'fghij"'])
         result,session=self.generate(h,t,v)

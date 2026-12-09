@@ -117,14 +117,15 @@ class PreparedSchema:
 
     @classmethod
     def prepare(cls, schema, vocabulary, tokenizer, vocab_size, *, completion_policy=None,
-                mask_mode=2, measure_mass=True, max_hole_tokens=None, context_headroom_tokens=0):
+                mask_mode=2, measure_mass=True, max_hole_tokens=None, context_headroom_tokens=0, hole_token_limits=None):
         started = time.perf_counter()
         token_policy=None
         if max_hole_tokens is not None:
             if mask_mode!=2:raise ValueError('TOKEN_COMPLETION_REQUIRES_FULL_MASK')
             from implementation.token_completion import derive_policy
-            policy,token_policy=derive_policy(vocabulary,tokenizer,max_hole_tokens,completion_policy,context_headroom_tokens)
+            policy,token_policy=derive_policy(vocabulary,tokenizer,max_hole_tokens,completion_policy,context_headroom_tokens,hole_token_limits)
         else:
+            if hole_token_limits:raise ValueError('HOLE_LIMITS_REQUIRE_TOKEN_POLICY')
             if context_headroom_tokens:raise ValueError('HEADROOM_REQUIRES_TOKEN_POLICY')
             policy=policy_values(completion_policy)
         identity = compatibility(vocabulary, tokenizer, vocab_size)

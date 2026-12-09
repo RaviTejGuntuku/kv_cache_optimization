@@ -223,6 +223,7 @@ def main():
     p.add_argument('--strict-determinism', action='store_true')
     p.add_argument('--repetitions', type=int, default=1)
     p.add_argument('--max-hole-tokens', type=int)
+    p.add_argument('--hole-token-limits', type=Path, help='JSON mapping task IDs to JSON Pointer token caps, including EOS')
     p.add_argument('--context-headroom-tokens', type=int, default=0)
     a = p.parse_args()
     if a.stage in {'compare','local-screen'} and (not a.strict_determinism or a.repetitions != 1 or a.schema_context != 'omit'):
@@ -233,6 +234,9 @@ def main():
         p.error('token policy requires positive --max-hole-tokens and compare stage')
     if a.context_headroom_tokens<0 or (a.context_headroom_tokens and a.max_hole_tokens is None):
         p.error('headroom requires token policy and a nonnegative value')
+    if a.hole_token_limits is not None:
+        if a.max_hole_tokens is None:p.error('per-hole limits require --max-hole-tokens')
+        a.hole_token_limits=json.loads(a.hole_token_limits.read_text())
     tasks = selected_tasks(a.tasks)
     split = json.loads(a.split.read_text())
     if hashlib.sha256(a.tasks.read_bytes()).hexdigest() != split['task_manifest_sha256']:
@@ -249,6 +253,7 @@ def main():
         reasoning=False, retries=0, mask_mode=2, generation_seconds=a.generation_seconds,
         strict_determinism=a.strict_determinism, repetitions=a.repetitions,
         max_hole_tokens=a.max_hole_tokens, context_headroom_tokens=a.context_headroom_tokens,
+        hole_token_limits=a.hole_token_limits,
         session_deadline=a.session_deadline, metric_budget=a.budget,
         reflection_minibatch_size=a.reflection_minibatch_size, reflection_feedback=a.reflection_feedback,
         template=bundle.to_dict(),
