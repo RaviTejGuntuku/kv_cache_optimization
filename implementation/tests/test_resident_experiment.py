@@ -186,6 +186,17 @@ class ResidentTests(unittest.TestCase):
         self.assertEqual(preparation_failure(actual)['status'], 'compiler_rejection')
         self.assertEqual(preparation_failure(ValueError('broken loader'))['status'], 'preparation_failure')
 
+    def test_fieldwise_token_certification_refusal_is_a_compiler_rejection(self):
+        from implementation.completion_certificate import CompletionUncertified
+        reason = 'TOKEN_FIELDWISE_COMPLETION_UNCERTIFIED'
+        row = preparation_failure(CompletionUncertified(reason, '#/items'))
+        self.assertEqual(row['status'], 'compiler_rejection')
+        self.assertEqual(row['error'], reason)
+        self.assertEqual(row['error_type'], 'CompletionUncertified')
+        self.assertEqual(row['detail'], dict(phase='aot_token_certification',
+                                           code=reason, path='#/items'))
+        self.assertEqual(preparation_failure(ValueError(reason))['status'], 'preparation_failure')
+
     def test_mass_uses_unfiltered_logits_and_does_not_consume_twice(self):
         class Engine:
             def __init__(self):self.mask_calls=0;self.tokens=[]

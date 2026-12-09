@@ -18,6 +18,7 @@ from implementation.prepared_schema import PreparedSchema
 from implementation.run_semantic_tasks import exact_json, parse_json, COMPILER, RUNTIME
 from implementation.schema_validation import validator_for
 from implementation.artifact_memory import MemoryProbe
+from implementation.completion_certificate import CompletionUncertified
 
 SYSTEMS = ('ours', 'xgrammar_ordered', 'xgrammar_any_order', 'llguidance', 'unconstrained')
 
@@ -127,6 +128,10 @@ class MeasuredMask:
 
 def preparation_failure(error):
     message = str(error)
+    if isinstance(error, CompletionUncertified) and message == 'TOKEN_FIELDWISE_COMPLETION_UNCERTIFIED':
+        return dict(status='compiler_rejection', error=message,
+                    error_type=type(error).__name__,
+                    detail=dict(phase='aot_token_certification', code=message, path=error.path))
     if message.startswith('SCHEMA_PREPARATION_FAILED: '):
         detail = parse_json(message.split(': ', 1)[1])
         # Retain the compiler's exact distinction rather than relabel every error.
