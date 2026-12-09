@@ -116,3 +116,25 @@ GPU, so this is NOT an end-to-end speedup. Raw local artifact:
 `experiments/results/schemamason-20261208/analysis/mask-transport-cpu-benchmark.json`.
 No new billed session started. Original GPU results unchanged; context-admission
 repair and the authorized eight-case corrected rerun remain outstanding.
+
+## Reusable schema preparation and semantic review — December 8 Central
+
+User prefers extra schema compilation/preparation work when it reduces runtime.
+Commit f60045a34 moves schema-wide literal/index descriptions and inventories out
+of repeated model calls; restored once on disk load and reused across documents.
+Dynamic menus/exclusions and prompts unchanged. 24 targeted tests passed, including
+exact resident/disk token and diagnostic equivalence with codec builders disabled
+during generation. Retains inventory memory per schema; GPU speedup unmeasured.
+
+Opened http://127.0.0.1:8771/schemamason-report/semantic-review.html and added a link
+from the failure/latency dashboard. Reviewed all 55 semantic-unscored cells: 25
+passes, 21 failures, 9 rubric-ambiguous (M-eval-462's undefined `required` field).
+SchemaMason subset: 18 cells, 8 passes, 7 failures, 3 rubric-ambiguous. All methods
+use the same analyst criteria. Another 75 cells already fail the original rubric
+and remain failures; their additional flags were not fully re-adjudicated. This is
+a flagged-issue overlay retaining other automated checks, not a fresh full rescore.
+Original schema outcomes and raw scores unchanged. Local evidence and judgments:
+`experiments/results/schemamason-20261208/analysis/semantic-review.json`.
+UI verified 55 rows, all 16 model/method summaries, 75 existing failures, and an
+18-row SchemaMason filter. Includes source, output, schema and reason per verdict.
+No new GPU pod provisioned; context admission repair/eight-case rerun outstanding.

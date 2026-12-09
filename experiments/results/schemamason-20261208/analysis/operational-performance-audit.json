@@ -51,5 +51,11 @@
       "836701bfc"
     ],
     "gpu_validation": "Not run; no new pod provisioned. End-to-end speedup and model trajectory equivalence remain unmeasured."
+  },
+  "schema_preparation_optimization": {
+    "commit": "f60045a34",
+    "change": "Resolve schema-wide literal/index descriptions and ordered index wires before generation; use prepared membership sets. Reuse across requests and reconstruct once on disk load. Dynamic options and exclusions remain request-specific. Remove one duplicate domain-key validation.",
+    "validation": "24 targeted tests passed, including runtime codec builders disabled, exact prompt/output token and diagnostic equivalence for resident and disk-loaded artifacts, repeated requests, literal and index menus.",
+    "tradeoff": "Retains ordered index strings and literal lookup sets per prepared schema; preparation/loading pays this cost once. No measured GPU speedup yet."
   }
 }

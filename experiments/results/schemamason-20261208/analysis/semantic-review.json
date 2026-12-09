@@ -1,0 +1,2376 @@
+{
+  "version": "analyst-review-2026-12-08-v1",
+  "author": "assistant source review; not user sign-off",
+  "scope": "All 55 semantic-unscored cells across all four models/methods. Adjudicates flagged issues against original source and schema; retains other automated fact checks. Not a fresh full-output rescore.",
+  "policy": "Accept faithful paraphrases and source-supported additions permitted by both schema and instructions. Reject invented facts, entity/path misattribution, schema leakage and explicit instruction violations. Missing measurements are not zero. Treat underspecified rubric mappings separately. Original raw scores and outcome plots are immutable.",
+  "counts": {
+    "fail": 21,
+    "pass": 25,
+    "rubric_ambiguous": 9
+  },
+  "reviewed": [
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "unconstrained",
+      "task": "B-kb_859_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistral7b/B-kb_859_Normalized__unconstrained.json",
+      "verdict": "fail",
+      "reason": "The source gives resourceVersion 123456 and a self-link for the LIST, not the individual bindings. It does not specify the service-account subject API version. Added per-object versions/URLs or differently placed annotations are unsupported.",
+      "source_excerpt": "Its metadata indicates a resource version of **123456**",
+      "reviewed_issues": [
+        {
+          "path": "/items/0/subjects/1/apiVersion",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "rbac.authorization.k8s.io/v1alpha1"
+        },
+        {
+          "path": "/items/0/annotations",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": {
+            "kubernetes.io/description": "Allows read access to pods in the default namespace"
+          }
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "unconstrained",
+      "task": "M-eval-176",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistral7b/M-eval-176__unconstrained.json",
+      "verdict": "fail",
+      "reason": "The output copies schema declarations (type, properties, required) into the instance. These describe the schema, not the birds or flight measurements.",
+      "source_excerpt": "12600 seconds, BV-233 finished the second leg in 14400 seconds, BV-234 returned from the third leg in 16250 seconds, and BV-235 closed the fourth leg in 18030 seconds",
+      "reviewed_issues": [
+        {
+          "path": "/required",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": [
+            "loft_cohort",
+            "race_leg_records"
+          ]
+        },
+        {
+          "path": "/type",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "object"
+        },
+        {
+          "path": "/properties",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": {
+            "loft_cohort": {
+              "type": "string"
+            },
+            "race_leg_records": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 6,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "pigeon_token": {
+                    "type": "string"
+                  },
+                  "flight_seconds": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "pigeon_token",
+                  "flight_seconds"
+                ]
+              }
+            },
+            "wing_profile": {
+              "type": "string",
+              "enum": [
+                "homing-sprint",
+                "long-distance",
+                "middle-distance"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "xgrammar_any_order",
+      "task": "M-eval-176",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistral7b/M-eval-176__xgrammar_any_order.json",
+      "verdict": "fail",
+      "reason": "The output copies schema declarations (type, properties, required) into the instance. These describe the schema, not the birds or flight measurements.",
+      "source_excerpt": "12600 seconds, BV-233 finished the second leg in 14400 seconds, BV-234 returned from the third leg in 16250 seconds, and BV-235 closed the fourth leg in 18030 seconds",
+      "reviewed_issues": [
+        {
+          "path": "/required",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": [
+            "loft_cohort",
+            "race_leg_records"
+          ]
+        },
+        {
+          "path": "/type",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "object"
+        },
+        {
+          "path": "/properties",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": {
+            "loft_cohort": {
+              "type": "string"
+            },
+            "race_leg_records": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 6,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "pigeon_token": {
+                    "type": "string"
+                  },
+                  "flight_seconds": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "pigeon_token",
+                  "flight_seconds"
+                ]
+              }
+            },
+            "wing_profile": {
+              "type": "string",
+              "enum": [
+                "homing-sprint",
+                "long-distance",
+                "middle-distance"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "xgrammar_any_order",
+      "task": "M-eval-274",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistral7b/M-eval-274__xgrammar_any_order.json",
+      "verdict": "pass",
+      "reason": "False is directly supported: no floating coating was used. It is a declared optional property; its absence from the reference is not a model error.",
+      "source_excerpt": "No floating coating was used",
+      "reviewed_issues": [
+        {
+          "path": "/floating_coating",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": false
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "unconstrained",
+      "task": "M-eval-283",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistral7b/M-eval-283__unconstrained.json",
+      "verdict": "pass",
+      "reason": "Zero grams faithfully represents the explicit absence of additional weighting wire. The optional declared field allows zero.",
+      "source_excerpt": "no additional internal weighting wire was used",
+      "reviewed_issues": [
+        {
+          "path": "/weighting_wire_g",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 0
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "xgrammar_any_order",
+      "task": "M-eval-283",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistral7b/M-eval-283__xgrammar_any_order.json",
+      "verdict": "pass",
+      "reason": "Zero grams faithfully represents the explicit absence of additional weighting wire. The optional declared field allows zero.",
+      "source_excerpt": "no additional internal weighting wire was used",
+      "reviewed_issues": [
+        {
+          "path": "/weighting_wire_g",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 0
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "ours",
+      "task": "M-eval-293",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistral7b/M-eval-293__ours.json",
+      "verdict": "fail",
+      "reason": "No reporting authority is supplied. Selecting coastguard from a schema enum invents a fact.",
+      "source_excerpt": "Inspectors explicitly recorded the inspection category as drydock.",
+      "reviewed_issues": [
+        {
+          "path": "/reporting_authority",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "coastguard"
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "ours",
+      "task": "M-eval-304",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistral7b/M-eval-304__ours.json",
+      "verdict": "fail",
+      "reason": "No offset recorded does not mean a measured offset of zero; null also violates the numeric field schema. No ammonia measurement is supplied, so zero ammonia is invented.",
+      "source_excerpt": "with no offset recorded",
+      "reviewed_issues": [
+        {
+          "path": "/ammonia_mg_l",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 0.0
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "unconstrained",
+      "task": "M-eval-304",
+      "schema_outcome": "schema_invalid",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistral7b/M-eval-304__unconstrained.json",
+      "verdict": "fail",
+      "reason": "No offset recorded does not mean a measured offset of zero; null also violates the numeric field schema. No ammonia measurement is supplied, so zero ammonia is invented. Independently, this output is schema_invalid and cannot count as a valid success.",
+      "source_excerpt": "with no offset recorded",
+      "reviewed_issues": [
+        {
+          "path": "/sensors/1/offset_value",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": null
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "xgrammar_any_order",
+      "task": "M-eval-304",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistral7b/M-eval-304__xgrammar_any_order.json",
+      "verdict": "fail",
+      "reason": "No offset recorded does not mean a measured offset of zero; null also violates the numeric field schema. No ammonia measurement is supplied, so zero ammonia is invented.",
+      "source_excerpt": "with no offset recorded",
+      "reviewed_issues": [
+        {
+          "path": "/sensors/1/offset_value",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 0
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "llguidance",
+      "task": "M-eval-364",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistral7b/M-eval-364__llguidance.json",
+      "verdict": "pass",
+      "reason": "Mild anise preserves both intensity and odor identity. Scent is redundant in odor_profile.",
+      "source_excerpt": "a mild anise scent",
+      "reviewed_issues": [
+        {
+          "path": "/odor_profile",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "mild anise scent",
+          "actual": "mild anise"
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "unconstrained",
+      "task": "M-eval-364",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistral7b/M-eval-364__unconstrained.json",
+      "verdict": "pass",
+      "reason": "Mild anise preserves both intensity and odor identity. Scent is redundant in odor_profile.",
+      "source_excerpt": "a mild anise scent",
+      "reviewed_issues": [
+        {
+          "path": "/odor_profile",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "mild anise scent",
+          "actual": "mild anise"
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "xgrammar_any_order",
+      "task": "M-eval-364",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistral7b/M-eval-364__xgrammar_any_order.json",
+      "verdict": "pass",
+      "reason": "Mild anise preserves both intensity and odor identity. Scent is redundant in odor_profile.",
+      "source_excerpt": "a mild anise scent",
+      "reviewed_issues": [
+        {
+          "path": "/odor_profile",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "mild anise scent",
+          "actual": "mild anise"
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "ours",
+      "task": "M-eval-368",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistral7b/M-eval-368__ours.json",
+      "verdict": "fail",
+      "reason": "NX12 is a callsign, not a first name, and 12 is not a supplied surname. The request also forbids additional fields.",
+      "source_excerpt": "The primary diver's callsign is NX12",
+      "reviewed_issues": [
+        {
+          "path": "/primary_diver/last_name",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "12"
+        },
+        {
+          "path": "/primary_diver/first_name",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "NX12"
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "llguidance",
+      "task": "T03",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistral7b/T03__llguidance.json",
+      "verdict": "pass",
+      "reason": "The empty role string conveys no assigned role and invents no designation. The schema permits it; the task does not mandate omission. Omission would be cleaner, but this is an acceptable representation of unspecified information.",
+      "source_excerpt": "no role designation was provided for this user",
+      "reviewed_issues": [
+        {
+          "path": "/2/role",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": ""
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "ours",
+      "task": "T06",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistral7b/T06__ours.json",
+      "verdict": "fail",
+      "reason": "The source gives no numeric temperature or humidity. 20 degrees Celsius and 60% are invented; Aisle 3 also loses the specified North Passage qualifier.",
+      "source_excerpt": "Standard temperature and humidity profiles were maintained",
+      "reviewed_issues": [
+        {
+          "path": "/standard_temperature",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "20 degrees Celsius"
+        },
+        {
+          "path": "/inventory_location",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "Aisle 3"
+        },
+        {
+          "path": "/humidity_percentage",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "60%"
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "ours",
+      "task": "mdonigian-eval-285",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistral7b/mdonigian-eval-285__ours.json",
+      "verdict": "fail",
+      "reason": "Quoted/malformed field names are not the requested keys, and 2.5 is turbidity in NTU, not a sampling depth. These additions violate source fidelity and the request to use schema fields.",
+      "source_excerpt": "Turbidity was low at 2.5 NTU",
+      "reviewed_issues": [
+        {
+          "path": "/sampling_site/\"depth\"",
+          "reason": "Additional content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "2.5"
+        },
+        {
+          "path": "/sampling_site/\"na_cl_ratio\"",
+          "reason": "Additional content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "1.16"
+        },
+        {
+          "path": "/sampling_site/\"salinity\"\" (Note the double quotes around ",
+          "reason": "Additional content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "35.0"
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "unconstrained",
+      "task": "B-kb_859_Normalized",
+      "schema_outcome": "invalid_json",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistralnemo/B-kb_859_Normalized__unconstrained.json",
+      "verdict": "fail",
+      "reason": "The source gives resourceVersion 123456 and a self-link for the LIST, not the individual bindings. It does not specify the service-account subject API version. Added per-object versions/URLs or differently placed annotations are unsupported. Independently, this output is invalid_json and cannot count as a valid success.",
+      "source_excerpt": "Its metadata indicates a resource version of **123456**",
+      "reviewed_issues": [
+        {
+          "path": "/items/0/subjects/1/apiVersion",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "v1"
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "xgrammar_any_order",
+      "task": "B-kb_859_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistralnemo/B-kb_859_Normalized__xgrammar_any_order.json",
+      "verdict": "fail",
+      "reason": "The source gives resourceVersion 123456 and a self-link for the LIST, not the individual bindings. It does not specify the service-account subject API version. Added per-object versions/URLs or differently placed annotations are unsupported.",
+      "source_excerpt": "Its metadata indicates a resource version of **123456**",
+      "reviewed_issues": [
+        {
+          "path": "/items/0/subjects/1/apiVersion",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "v1"
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "xgrammar_any_order",
+      "task": "B-kb_95_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistralnemo/B-kb_95_Normalized__xgrammar_any_order.json",
+      "verdict": "fail",
+      "reason": "The aggregation selector identifies OTHER roles to aggregate; it does not assert that this role itself carries that label.",
+      "source_excerpt": "selects any ClusterRole that carries the label",
+      "reviewed_issues": [
+        {
+          "path": "/items/0/metadata/labels",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": {
+            "rbac.example.com/aggregate-to-example": "true"
+          }
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "unconstrained",
+      "task": "B-kb_97_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistralnemo/B-kb_97_Normalized__unconstrained.json",
+      "verdict": "fail",
+      "reason": "The source assigns resourceVersion 12345 and the self-link to the list. Copying or inventing these as member metadata is not source-supported.",
+      "source_excerpt": "the list metadata reports a resource version",
+      "reviewed_issues": [
+        {
+          "path": "/items/0/metadata/resourceVersion",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "12345"
+        },
+        {
+          "path": "/items/0/metadata/selfLink",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "/apis/rbac.authorization.k8s.io/v1beta1/clusterroles/example-clusterrole"
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "ours",
+      "task": "M-eval-088",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistralnemo/M-eval-088__ours.json",
+      "verdict": "pass",
+      "reason": "Rack 4 is explicitly stated. This nested object permits additional properties and the instruction does not prohibit this source-supported rack identifier.",
+      "source_excerpt": "shelved in rack 4",
+      "reviewed_issues": [
+        {
+          "path": "/storage_env/rack_id",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "4"
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "ours",
+      "task": "M-eval-176",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistralnemo/M-eval-176__ours.json",
+      "verdict": "pass",
+      "reason": "The source explicitly identifies first through fourth legs. Added 1–4 leg numbers are correct and allowed by the open item schema.",
+      "source_excerpt": "12600 seconds, BV-233 finished the second leg in 14400 seconds, BV-234 returned from the third leg in 16250 seconds, and BV-235 closed the fourth leg in 18030 seconds",
+      "reviewed_issues": [
+        {
+          "path": "/race_leg_records/0/leg_number",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 1
+        },
+        {
+          "path": "/race_leg_records/1/leg_number",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 2
+        },
+        {
+          "path": "/race_leg_records/2/leg_number",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 3
+        },
+        {
+          "path": "/race_leg_records/3/leg_number",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 4
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "ours",
+      "task": "M-eval-358",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistralnemo/M-eval-358__ours.json",
+      "verdict": "fail",
+      "reason": "The description is source-supported, but the request explicitly prohibits additional fields and window_description is not a declared property. This is an instruction failure, not a schema failure.",
+      "source_excerpt": "do not include any explanatory text, markup, or additional fields",
+      "reviewed_issues": [
+        {
+          "path": "/window_description",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "St. Agnes church window"
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "ours",
+      "task": "M-eval-462",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistralnemo/M-eval-462__ours.json",
+      "verdict": "rubric_ambiguous",
+      "reason": "The optional property named required has only a string/minLength constraint and no description defining its meaning. The reference assumes it means photograph plus GPS documentation, but that mapping is not specified. The outputs vary in completeness; this rubric cannot fairly establish pass/fail for this field. Clarify the benchmark before a new evaluation; do not tune prompts against these answers.",
+      "source_excerpt": "a photograph and GPS coordinates are included",
+      "reviewed_issues": [
+        {
+          "path": "/required",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "photograph and GPS coordinates included",
+          "actual": "field notes"
+        }
+      ]
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "ours",
+      "task": "T10",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/mistralnemo/T10__ours.json",
+      "verdict": "pass",
+      "reason": "These extra nested fields repeat the exact supplied filtration, bioload and ratio facts. The required root fields already passed the reference check. monitoring_event permits additional properties, and the prompt does not prohibit extra keys. Accept as source-supported redundancy, not a schema violation.",
+      "source_excerpt": "preferred_bioload_index = 1.8",
+      "reviewed_issues": [
+        {
+          "path": "/monitoring_event/filtration_config",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": {
+            "flow_rate_L_min": 15.0,
+            "media_bed": {
+              "media_type": "sintered-glass",
+              "depth_mm": 120
+            }
+          }
+        },
+        {
+          "path": "/monitoring_event/preferred_bioload_index",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 1.8
+        },
+        {
+          "path": "/monitoring_event/heterotroph_ratio",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "4:1"
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "llguidance",
+      "task": "B-kb_859_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen14b/B-kb_859_Normalized__llguidance.json",
+      "verdict": "fail",
+      "reason": "The source gives resourceVersion 123456 and a self-link for the LIST, not the individual bindings. It does not specify the service-account subject API version. Added per-object versions/URLs or differently placed annotations are unsupported.",
+      "source_excerpt": "Its metadata indicates a resource version of **123456**",
+      "reviewed_issues": [
+        {
+          "path": "/items/0/metadata/resourceVersion",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "123456"
+        },
+        {
+          "path": "/items/0/metadata/selfLink",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "/apis/rbac.authorization.k8s.io/v1alpha1/namespaces/default/rolebindings/read-pods-binding"
+        },
+        {
+          "path": "/items/0/subjects/1/apiVersion",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "rbac.authorization.k8s.io/v1alpha1"
+        },
+        {
+          "path": "/items/1/metadata/selfLink",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "/apis/rbac.authorization.k8s.io/v1alpha1/namespaces/kube-system/rolebindings/admin-clusterbinding"
+        },
+        {
+          "path": "/items/1/metadata/resourceVersion",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "123456"
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "unconstrained",
+      "task": "B-kb_859_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen14b/B-kb_859_Normalized__unconstrained.json",
+      "verdict": "fail",
+      "reason": "The source gives resourceVersion 123456 and a self-link for the LIST, not the individual bindings. It does not specify the service-account subject API version. Added per-object versions/URLs or differently placed annotations are unsupported.",
+      "source_excerpt": "Its metadata indicates a resource version of **123456**",
+      "reviewed_issues": [
+        {
+          "path": "/items/0/metadata/resourceVersion",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "123456"
+        },
+        {
+          "path": "/items/0/metadata/selfLink",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "/apis/rbac.authorization.k8s.io/v1alpha1/namespaces/default/rolebindings/read-pods-binding"
+        },
+        {
+          "path": "/items/0/subjects/1/apiVersion",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "rbac.authorization.k8s.io/v1alpha1"
+        },
+        {
+          "path": "/items/1/metadata/selfLink",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "/apis/rbac.authorization.k8s.io/v1alpha1/namespaces/kube-system/rolebindings/admin-clusterbinding"
+        },
+        {
+          "path": "/items/1/metadata/resourceVersion",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "123456"
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "xgrammar_any_order",
+      "task": "B-kb_859_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen14b/B-kb_859_Normalized__xgrammar_any_order.json",
+      "verdict": "fail",
+      "reason": "The source gives resourceVersion 123456 and a self-link for the LIST, not the individual bindings. It does not specify the service-account subject API version. Added per-object versions/URLs or differently placed annotations are unsupported.",
+      "source_excerpt": "Its metadata indicates a resource version of **123456**",
+      "reviewed_issues": [
+        {
+          "path": "/items/0/metadata/resourceVersion",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "123456"
+        },
+        {
+          "path": "/items/0/metadata/selfLink",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "/apis/rbac.authorization.k8s.io/v1alpha1/namespaces/default/rolebindings/read-pods-binding"
+        },
+        {
+          "path": "/items/0/subjects/1/apiVersion",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "rbac.authorization.k8s.io/v1alpha1"
+        },
+        {
+          "path": "/items/1/metadata/selfLink",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "/apis/rbac.authorization.k8s.io/v1alpha1/namespaces/kube-system/rolebindings/admin-clusterbinding"
+        },
+        {
+          "path": "/items/1/metadata/resourceVersion",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": "123456"
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "llguidance",
+      "task": "M-eval-086",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen14b/M-eval-086__llguidance.json",
+      "verdict": "pass",
+      "reason": "Strong yellow reaction, with or without the stated 3% KOH concentration, preserves the reference fact. The longer wording is directly supported.",
+      "source_excerpt": "a strong yellow reaction under 3% KOH",
+      "reviewed_issues": [
+        {
+          "path": "/spore_observations/microscopy/reaction_kOH",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "strong yellow",
+          "actual": "strong yellow reaction under 3% KOH"
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "ours",
+      "task": "M-eval-086",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen14b/M-eval-086__ours.json",
+      "verdict": "pass",
+      "reason": "Strong yellow reaction, with or without the stated 3% KOH concentration, preserves the reference fact. The longer wording is directly supported.",
+      "source_excerpt": "a strong yellow reaction under 3% KOH",
+      "reviewed_issues": [
+        {
+          "path": "/spore_observations/microscopy/reaction_kOH",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "strong yellow",
+          "actual": "strong yellow reaction"
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "unconstrained",
+      "task": "M-eval-086",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen14b/M-eval-086__unconstrained.json",
+      "verdict": "pass",
+      "reason": "Strong yellow reaction, with or without the stated 3% KOH concentration, preserves the reference fact. The longer wording is directly supported.",
+      "source_excerpt": "a strong yellow reaction under 3% KOH",
+      "reviewed_issues": [
+        {
+          "path": "/spore_observations/microscopy/reaction_kOH",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "strong yellow",
+          "actual": "strong yellow reaction under 3% KOH"
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "xgrammar_any_order",
+      "task": "M-eval-086",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen14b/M-eval-086__xgrammar_any_order.json",
+      "verdict": "pass",
+      "reason": "Strong yellow reaction, with or without the stated 3% KOH concentration, preserves the reference fact. The longer wording is directly supported.",
+      "source_excerpt": "a strong yellow reaction under 3% KOH",
+      "reviewed_issues": [
+        {
+          "path": "/spore_observations/microscopy/reaction_kOH",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "strong yellow",
+          "actual": "strong yellow reaction under 3% KOH"
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "ours",
+      "task": "M-eval-269",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen14b/M-eval-269__ours.json",
+      "verdict": "pass",
+      "reason": "The articles the/a do not change the identity or content of the three provenance documents.",
+      "source_excerpt": "the 1972 original sales invoice from Hamilton & Co.",
+      "reviewed_issues": [
+        {
+          "path": "/provenance_records/0",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "1972 original sales invoice from Hamilton & Co.",
+          "actual": "the 1972 original sales invoice from Hamilton & Co."
+        },
+        {
+          "path": "/provenance_records/1",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "1989 service receipt from an authorized center",
+          "actual": "a 1989 service receipt from an authorized center"
+        },
+        {
+          "path": "/provenance_records/2",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "original owner’s estate transfer paperwork",
+          "actual": "the original owner’s estate transfer paperwork"
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "unconstrained",
+      "task": "M-eval-274",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen14b/M-eval-274__unconstrained.json",
+      "verdict": "pass",
+      "reason": "False is directly supported: no floating coating was used. It is a declared optional property; its absence from the reference is not a model error.",
+      "source_excerpt": "No floating coating was used",
+      "reviewed_issues": [
+        {
+          "path": "/floating_coating",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": false
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "unconstrained",
+      "task": "M-eval-283",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen14b/M-eval-283__unconstrained.json",
+      "verdict": "pass",
+      "reason": "Zero grams faithfully represents the explicit absence of additional weighting wire. The optional declared field allows zero.",
+      "source_excerpt": "no additional internal weighting wire was used",
+      "reviewed_issues": [
+        {
+          "path": "/weighting_wire_g",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 0
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "llguidance",
+      "task": "M-eval-364",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen14b/M-eval-364__llguidance.json",
+      "verdict": "pass",
+      "reason": "Mild anise preserves both intensity and odor identity. Scent is redundant in odor_profile.",
+      "source_excerpt": "a mild anise scent",
+      "reviewed_issues": [
+        {
+          "path": "/odor_profile",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "mild anise scent",
+          "actual": "mild anise"
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "ours",
+      "task": "M-eval-364",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen14b/M-eval-364__ours.json",
+      "verdict": "pass",
+      "reason": "Mild anise preserves both intensity and odor identity. Scent is redundant in odor_profile.",
+      "source_excerpt": "a mild anise scent",
+      "reviewed_issues": [
+        {
+          "path": "/odor_profile",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "mild anise scent",
+          "actual": "mild anise"
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "unconstrained",
+      "task": "M-eval-364",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen14b/M-eval-364__unconstrained.json",
+      "verdict": "pass",
+      "reason": "Mild anise preserves both intensity and odor identity. Scent is redundant in odor_profile.",
+      "source_excerpt": "a mild anise scent",
+      "reviewed_issues": [
+        {
+          "path": "/odor_profile",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "mild anise scent",
+          "actual": "mild anise"
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "xgrammar_any_order",
+      "task": "M-eval-364",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen14b/M-eval-364__xgrammar_any_order.json",
+      "verdict": "pass",
+      "reason": "Mild anise preserves both intensity and odor identity. Scent is redundant in odor_profile.",
+      "source_excerpt": "a mild anise scent",
+      "reviewed_issues": [
+        {
+          "path": "/odor_profile",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "mild anise scent",
+          "actual": "mild anise"
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "llguidance",
+      "task": "M-eval-462",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen14b/M-eval-462__llguidance.json",
+      "verdict": "rubric_ambiguous",
+      "reason": "The optional property named required has only a string/minLength constraint and no description defining its meaning. The reference assumes it means photograph plus GPS documentation, but that mapping is not specified. The outputs vary in completeness; this rubric cannot fairly establish pass/fail for this field. Clarify the benchmark before a new evaluation; do not tune prompts against these answers.",
+      "source_excerpt": "a photograph and GPS coordinates are included",
+      "reviewed_issues": [
+        {
+          "path": "/required",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "photograph and GPS coordinates included",
+          "actual": "landrace"
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "ours",
+      "task": "M-eval-462",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen14b/M-eval-462__ours.json",
+      "verdict": "rubric_ambiguous",
+      "reason": "The optional property named required has only a string/minLength constraint and no description defining its meaning. The reference assumes it means photograph plus GPS documentation, but that mapping is not specified. The outputs vary in completeness; this rubric cannot fairly establish pass/fail for this field. Clarify the benchmark before a new evaluation; do not tune prompts against these answers.",
+      "source_excerpt": "a photograph and GPS coordinates are included",
+      "reviewed_issues": [
+        {
+          "path": "/required",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "photograph and GPS coordinates included",
+          "actual": "attached documentation"
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "unconstrained",
+      "task": "M-eval-462",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen14b/M-eval-462__unconstrained.json",
+      "verdict": "rubric_ambiguous",
+      "reason": "The optional property named required has only a string/minLength constraint and no description defining its meaning. The reference assumes it means photograph plus GPS documentation, but that mapping is not specified. The outputs vary in completeness; this rubric cannot fairly establish pass/fail for this field. Clarify the benchmark before a new evaluation; do not tune prompts against these answers.",
+      "source_excerpt": "a photograph and GPS coordinates are included",
+      "reviewed_issues": [
+        {
+          "path": "/required",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "photograph and GPS coordinates included",
+          "actual": "landrace"
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "xgrammar_any_order",
+      "task": "M-eval-462",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen14b/M-eval-462__xgrammar_any_order.json",
+      "verdict": "rubric_ambiguous",
+      "reason": "The optional property named required has only a string/minLength constraint and no description defining its meaning. The reference assumes it means photograph plus GPS documentation, but that mapping is not specified. The outputs vary in completeness; this rubric cannot fairly establish pass/fail for this field. Clarify the benchmark before a new evaluation; do not tune prompts against these answers.",
+      "source_excerpt": "a photograph and GPS coordinates are included",
+      "reviewed_issues": [
+        {
+          "path": "/required",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "photograph and GPS coordinates included",
+          "actual": "landrace"
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "unconstrained",
+      "task": "B-sp_266_Normalized",
+      "schema_outcome": "schema_invalid",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen8b/B-sp_266_Normalized__unconstrained.json",
+      "verdict": "fail",
+      "reason": "The self object was copied from schema metadata into the instance. It is not a supplied session fact and additionalProperties:false also rejects it. Independently, this output is schema_invalid and cannot count as a valid success.",
+      "source_excerpt": "The session data will be persisted using **LOCAL_STORAGE**",
+      "reviewed_issues": [
+        {
+          "path": "/self",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": {
+            "format": "jsonschema",
+            "name": "client_session",
+            "vendor": "com.snowplowanalytics.snowplow",
+            "version": "1-0-0"
+          }
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "ours",
+      "task": "M-eval-086",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen8b/M-eval-086__ours.json",
+      "verdict": "pass",
+      "reason": "Strong yellow reaction, with or without the stated 3% KOH concentration, preserves the reference fact. The longer wording is directly supported.",
+      "source_excerpt": "a strong yellow reaction under 3% KOH",
+      "reviewed_issues": [
+        {
+          "path": "/spore_observations/microscopy/reaction_kOH",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "strong yellow",
+          "actual": "strong yellow reaction"
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "unconstrained",
+      "task": "M-eval-086",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen8b/M-eval-086__unconstrained.json",
+      "verdict": "pass",
+      "reason": "Strong yellow reaction, with or without the stated 3% KOH concentration, preserves the reference fact. The longer wording is directly supported.",
+      "source_excerpt": "a strong yellow reaction under 3% KOH",
+      "reviewed_issues": [
+        {
+          "path": "/spore_observations/microscopy/reaction_kOH",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "strong yellow",
+          "actual": "strong yellow reaction under 3% KOH"
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "ours",
+      "task": "M-eval-176",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen8b/M-eval-176__ours.json",
+      "verdict": "fail",
+      "reason": "Invented statistics include total 37080 and mean 9270. The supplied times sum to 61280 seconds and average 15320. Correct source facts elsewhere do not excuse these contradictions.",
+      "source_excerpt": "12600 seconds, BV-233 finished the second leg in 14400 seconds, BV-234 returned from the third leg in 16250 seconds, and BV-235 closed the fourth leg in 18030 seconds",
+      "reviewed_issues": [
+        {
+          "path": "/average_flight_seconds",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 9270
+        },
+        {
+          "path": "/leg_duration_range",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 5430
+        },
+        {
+          "path": "/flight_seconds_total",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 37080
+        },
+        {
+          "path": "/fastest_leg",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 12600
+        },
+        {
+          "path": "/leg_duration_median",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 15325
+        },
+        {
+          "path": "/leg_duration_variance",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 12155
+        },
+        {
+          "path": "/leg_duration_mode",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 14400
+        },
+        {
+          "path": "/leg_duration_kurtosis",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": -0.55
+        },
+        {
+          "path": "/total_legs",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 4
+        },
+        {
+          "path": "/leg_count",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 4
+        },
+        {
+          "path": "/slowest_leg",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 18030
+        },
+        {
+          "path": "/leg_duration_skewness",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 0.35
+        },
+        {
+          "path": "/leg_duration_standard_deviation",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 3487.35
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "unconstrained",
+      "task": "M-eval-274",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen8b/M-eval-274__unconstrained.json",
+      "verdict": "pass",
+      "reason": "False is directly supported: no floating coating was used. It is a declared optional property; its absence from the reference is not a model error.",
+      "source_excerpt": "No floating coating was used",
+      "reviewed_issues": [
+        {
+          "path": "/floating_coating",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": false
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "unconstrained",
+      "task": "M-eval-304",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen8b/M-eval-304__unconstrained.json",
+      "verdict": "fail",
+      "reason": "No offset recorded does not mean a measured offset of zero; null also violates the numeric field schema. No ammonia measurement is supplied, so zero ammonia is invented.",
+      "source_excerpt": "with no offset recorded",
+      "reviewed_issues": [
+        {
+          "path": "/sensors/1/offset_value",
+          "reason": "Extra content requires source review",
+          "disposition": "review",
+          "expected": null,
+          "actual": 0
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "ours",
+      "task": "M-eval-364",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen8b/M-eval-364__ours.json",
+      "verdict": "pass",
+      "reason": "Mild anise preserves both intensity and odor identity. Scent is redundant in odor_profile.",
+      "source_excerpt": "a mild anise scent",
+      "reviewed_issues": [
+        {
+          "path": "/odor_profile",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "mild anise scent",
+          "actual": "mild anise"
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "llguidance",
+      "task": "M-eval-462",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen8b/M-eval-462__llguidance.json",
+      "verdict": "rubric_ambiguous",
+      "reason": "The optional property named required has only a string/minLength constraint and no description defining its meaning. The reference assumes it means photograph plus GPS documentation, but that mapping is not specified. The outputs vary in completeness; this rubric cannot fairly establish pass/fail for this field. Clarify the benchmark before a new evaluation; do not tune prompts against these answers.",
+      "source_excerpt": "a photograph and GPS coordinates are included",
+      "reviewed_issues": [
+        {
+          "path": "/required",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "photograph and GPS coordinates included",
+          "actual": "landrace"
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "ours",
+      "task": "M-eval-462",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen8b/M-eval-462__ours.json",
+      "verdict": "rubric_ambiguous",
+      "reason": "The optional property named required has only a string/minLength constraint and no description defining its meaning. The reference assumes it means photograph plus GPS documentation, but that mapping is not specified. The outputs vary in completeness; this rubric cannot fairly establish pass/fail for this field. Clarify the benchmark before a new evaluation; do not tune prompts against these answers.",
+      "source_excerpt": "a photograph and GPS coordinates are included",
+      "reviewed_issues": [
+        {
+          "path": "/required",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "photograph and GPS coordinates included",
+          "actual": "Please record this accession as a landrace with the attached documentation."
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "unconstrained",
+      "task": "M-eval-462",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen8b/M-eval-462__unconstrained.json",
+      "verdict": "rubric_ambiguous",
+      "reason": "The optional property named required has only a string/minLength constraint and no description defining its meaning. The reference assumes it means photograph plus GPS documentation, but that mapping is not specified. The outputs vary in completeness; this rubric cannot fairly establish pass/fail for this field. Clarify the benchmark before a new evaluation; do not tune prompts against these answers.",
+      "source_excerpt": "a photograph and GPS coordinates are included",
+      "reviewed_issues": [
+        {
+          "path": "/required",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "photograph and GPS coordinates included",
+          "actual": "landrace"
+        }
+      ]
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "xgrammar_any_order",
+      "task": "M-eval-462",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "unscored",
+      "detail": "details/qwen8b/M-eval-462__xgrammar_any_order.json",
+      "verdict": "rubric_ambiguous",
+      "reason": "The optional property named required has only a string/minLength constraint and no description defining its meaning. The reference assumes it means photograph plus GPS documentation, but that mapping is not specified. The outputs vary in completeness; this rubric cannot fairly establish pass/fail for this field. Clarify the benchmark before a new evaluation; do not tune prompts against these answers.",
+      "source_excerpt": "a photograph and GPS coordinates are included",
+      "reviewed_issues": [
+        {
+          "path": "/required",
+          "reason": "Paraphrase or changed fact requires source review",
+          "disposition": "review",
+          "expected": "photograph and GPS coordinates included",
+          "actual": "landrace"
+        }
+      ]
+    }
+  ],
+  "existing_failures": [
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "llguidance",
+      "task": "B-kb_1028_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/B-kb_1028_Normalized__llguidance.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "llguidance",
+      "task": "B-kb_1095_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/B-kb_1095_Normalized__llguidance.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "ours",
+      "task": "B-kb_1095_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/B-kb_1095_Normalized__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "unconstrained",
+      "task": "B-kb_1095_Normalized",
+      "schema_outcome": "schema_invalid",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/B-kb_1095_Normalized__unconstrained.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "xgrammar_any_order",
+      "task": "B-kb_1095_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/B-kb_1095_Normalized__xgrammar_any_order.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "llguidance",
+      "task": "B-kb_451_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/B-kb_451_Normalized__llguidance.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "ours",
+      "task": "B-kb_451_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/B-kb_451_Normalized__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "xgrammar_any_order",
+      "task": "B-kb_451_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/B-kb_451_Normalized__xgrammar_any_order.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "xgrammar_any_order",
+      "task": "B-kb_47_Normalized",
+      "schema_outcome": "schema_invalid",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/B-kb_47_Normalized__xgrammar_any_order.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "llguidance",
+      "task": "B-kb_831_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/B-kb_831_Normalized__llguidance.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "xgrammar_any_order",
+      "task": "B-kb_859_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/B-kb_859_Normalized__xgrammar_any_order.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "llguidance",
+      "task": "B-kb_899_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/B-kb_899_Normalized__llguidance.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "unconstrained",
+      "task": "B-kb_95_Normalized",
+      "schema_outcome": "schema_invalid",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/B-kb_95_Normalized__unconstrained.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "llguidance",
+      "task": "B-kb_97_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/B-kb_97_Normalized__llguidance.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "xgrammar_any_order",
+      "task": "B-kb_97_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/B-kb_97_Normalized__xgrammar_any_order.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "ours",
+      "task": "M-eval-086",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/M-eval-086__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "llguidance",
+      "task": "M-eval-088",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/M-eval-088__llguidance.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "ours",
+      "task": "M-eval-088",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/M-eval-088__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "ours",
+      "task": "M-eval-176",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/M-eval-176__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "ours",
+      "task": "M-eval-179",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/M-eval-179__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "ours",
+      "task": "M-eval-253",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/M-eval-253__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "unconstrained",
+      "task": "M-eval-274",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/M-eval-274__unconstrained.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "ours",
+      "task": "M-eval-364",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/M-eval-364__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "unconstrained",
+      "task": "benchson_train-o39137",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/benchson_train-o39137__unconstrained.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "xgrammar_any_order",
+      "task": "benchson_train-o39137",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/benchson_train-o39137__xgrammar_any_order.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "slug": "mistral7b",
+      "system": "ours",
+      "task": "benchson_train-sp_375_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistral7b/benchson_train-sp_375_Normalized__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "llguidance",
+      "task": "B-kb_1028_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/B-kb_1028_Normalized__llguidance.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "ours",
+      "task": "B-kb_1028_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/B-kb_1028_Normalized__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "ours",
+      "task": "B-kb_1095_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/B-kb_1095_Normalized__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "xgrammar_any_order",
+      "task": "B-kb_1095_Normalized",
+      "schema_outcome": "schema_invalid",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/B-kb_1095_Normalized__xgrammar_any_order.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "llguidance",
+      "task": "B-kb_47_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/B-kb_47_Normalized__llguidance.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "ours",
+      "task": "B-kb_47_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/B-kb_47_Normalized__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "xgrammar_any_order",
+      "task": "B-kb_47_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/B-kb_47_Normalized__xgrammar_any_order.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "llguidance",
+      "task": "B-kb_831_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/B-kb_831_Normalized__llguidance.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "llguidance",
+      "task": "B-kb_859_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/B-kb_859_Normalized__llguidance.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "ours",
+      "task": "B-kb_859_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/B-kb_859_Normalized__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "llguidance",
+      "task": "B-kb_899_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/B-kb_899_Normalized__llguidance.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "ours",
+      "task": "B-kb_899_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/B-kb_899_Normalized__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "llguidance",
+      "task": "B-kb_95_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/B-kb_95_Normalized__llguidance.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "ours",
+      "task": "B-kb_95_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/B-kb_95_Normalized__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "llguidance",
+      "task": "B-kb_97_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/B-kb_97_Normalized__llguidance.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "ours",
+      "task": "B-kb_97_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/B-kb_97_Normalized__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "ours",
+      "task": "M-eval-179",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/M-eval-179__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "ours",
+      "task": "M-eval-274",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/M-eval-274__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "llguidance",
+      "task": "M-eval-364",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/M-eval-364__llguidance.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "ours",
+      "task": "M-eval-364",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/M-eval-364__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "unconstrained",
+      "task": "M-eval-364",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/M-eval-364__unconstrained.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "xgrammar_any_order",
+      "task": "M-eval-364",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/M-eval-364__xgrammar_any_order.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "ours",
+      "task": "M-eval-368",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/M-eval-368__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "slug": "mistralnemo",
+      "system": "ours",
+      "task": "benchson_train-sp_375_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/mistralnemo/benchson_train-sp_375_Normalized__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "llguidance",
+      "task": "B-kb_1028_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen14b/B-kb_1028_Normalized__llguidance.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "ours",
+      "task": "B-kb_1028_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen14b/B-kb_1028_Normalized__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "ours",
+      "task": "B-kb_451_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen14b/B-kb_451_Normalized__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "ours",
+      "task": "B-kb_47_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen14b/B-kb_47_Normalized__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "ours",
+      "task": "B-kb_859_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen14b/B-kb_859_Normalized__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "ours",
+      "task": "B-kb_899_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen14b/B-kb_899_Normalized__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "ours",
+      "task": "B-kb_97_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen14b/B-kb_97_Normalized__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "ours",
+      "task": "M-eval-274",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen14b/M-eval-274__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-14B",
+      "slug": "qwen14b",
+      "system": "ours",
+      "task": "benchson_train-o39137",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen14b/benchson_train-o39137__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "ours",
+      "task": "B-kb_1095_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen8b/B-kb_1095_Normalized__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "llguidance",
+      "task": "B-kb_47_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen8b/B-kb_47_Normalized__llguidance.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "xgrammar_any_order",
+      "task": "B-kb_47_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen8b/B-kb_47_Normalized__xgrammar_any_order.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "llguidance",
+      "task": "B-kb_859_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen8b/B-kb_859_Normalized__llguidance.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "ours",
+      "task": "B-kb_859_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen8b/B-kb_859_Normalized__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "unconstrained",
+      "task": "B-kb_859_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen8b/B-kb_859_Normalized__unconstrained.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "unconstrained",
+      "task": "B-kb_899_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen8b/B-kb_899_Normalized__unconstrained.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "llguidance",
+      "task": "B-kb_95_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen8b/B-kb_95_Normalized__llguidance.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "ours",
+      "task": "B-kb_95_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen8b/B-kb_95_Normalized__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "unconstrained",
+      "task": "B-kb_95_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen8b/B-kb_95_Normalized__unconstrained.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "xgrammar_any_order",
+      "task": "B-kb_95_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen8b/B-kb_95_Normalized__xgrammar_any_order.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "llguidance",
+      "task": "B-kb_97_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen8b/B-kb_97_Normalized__llguidance.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "ours",
+      "task": "B-kb_97_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen8b/B-kb_97_Normalized__ours.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "unconstrained",
+      "task": "B-kb_97_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen8b/B-kb_97_Normalized__unconstrained.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "xgrammar_any_order",
+      "task": "B-kb_97_Normalized",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen8b/B-kb_97_Normalized__xgrammar_any_order.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    },
+    {
+      "model": "Qwen/Qwen3-8B",
+      "slug": "qwen8b",
+      "system": "xgrammar_any_order",
+      "task": "benchson_train-o39137",
+      "schema_outcome": "valid_completion",
+      "original_semantic_status": "semantic_fail",
+      "detail": "details/qwen8b/benchson_train-o39137__xgrammar_any_order.json",
+      "verdict": "existing_fail",
+      "reason": "Already fails the frozen semantic rubric. Review flags do not erase the existing failures; not re-adjudicated in this review-only pass."
+    }
+  ],
+  "remaining_review_only_cells": 0,
+  "caveat": "Rubric-ambiguous verdicts remain unresolved for semantic accuracy, not promoted to pass. No generation prompt, schema, reference score or raw artifact is modified."
+}
