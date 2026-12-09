@@ -42,7 +42,9 @@ def run(evaluator, tasks, bundle):
         systems=systems, tasks=[t['id'] for t in tasks], scheduled=total,
         repetitions=1, reasoning=False, decoding='greedy', strict_determinism=True,
         xgrammar_any_order={s: s == 'xgrammar_any_order' for s in systems if s.startswith('xgrammar_')}, xgrammar_jump_forward=True,
-        template_sha256=bundle.sha256, admission='preserved-local-context-v3; request-level pre-generation admission'))
+        template_sha256=bundle.sha256, admission=__import__('implementation.preserved_context_admission',fromlist=['VERSION']).VERSION,
+        max_hole_tokens=getattr(args,'max_hole_tokens',None),
+        context_headroom_tokens=getattr(args,'context_headroom_tokens',0)))
     for index, (task, system) in enumerate(schedule(tasks, systems), 1):
         evaluator.seconds_remaining()
         cell = args.output/'evaluations'/f'{task["id"]}__{system}'
@@ -53,7 +55,9 @@ def run(evaluator, tasks, bundle):
             request_started_at = time.monotonic()
             artifact, prep = shared.prepare(task, system, baselines, evaluator.vocabulary,
                 evaluator.tokenizer, evaluator.model.config.vocab_size,
-                policy_values({'max_value_bytes': 4096}))
+                None if getattr(args,'max_hole_tokens',None) else policy_values({'max_value_bytes': 4096}),
+                max_hole_tokens=getattr(args,'max_hole_tokens',None),
+                context_headroom_tokens=getattr(args,'context_headroom_tokens',0))
             write_immutable(cell/'preparation.json', prep)
             if prep['status'] != 'prepared':
                 row = dict(prep, id=task['id'], system=system, generation_ran=False, retries=0)

@@ -94,7 +94,7 @@ def finish_row(task, row, prep, condition):
     return row
 
 
-def prepare(task, system, baselines, vocabulary, tokenizer, vocab_size, completion_policy=None):
+def prepare(task, system, baselines, vocabulary, tokenizer, vocab_size, completion_policy=None, *, max_hole_tokens=None, context_headroom_tokens=0):
     import xgrammar as xgr
     artifact = None
     memory = resident.MemoryProbe()
@@ -102,7 +102,8 @@ def prepare(task, system, baselines, vocabulary, tokenizer, vocab_size, completi
     try:
         if system == 'ours':
             artifact = resident.PreparedSchema.prepare(task['schema'], vocabulary, tokenizer,
-                vocab_size, mask_mode=2, measure_mass=True, completion_policy=completion_policy)
+                vocab_size, mask_mode=2, measure_mass=True, completion_policy=completion_policy,
+                max_hole_tokens=max_hole_tokens, context_headroom_tokens=context_headroom_tokens)
         elif system in {'xgrammar_ordered', 'xgrammar_any_order'}:
             baselines.compilers[system] = xgr.GrammarCompiler(baselines.info, max_threads=1, cache_enabled=True)
             artifact = baselines.prepare(system, task['schema'])

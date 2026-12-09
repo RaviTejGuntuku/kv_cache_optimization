@@ -217,11 +217,17 @@ def main():
     p.add_argument('--dry-run', action='store_true')
     p.add_argument('--strict-determinism', action='store_true')
     p.add_argument('--repetitions', type=int, default=1)
+    p.add_argument('--max-hole-tokens', type=int)
+    p.add_argument('--context-headroom-tokens', type=int, default=0)
     a = p.parse_args()
     if a.stage in {'compare','local-screen'} and (not a.strict_determinism or a.repetitions != 1 or a.schema_context != 'omit'):
         p.error('Comparison requires strict determinism, one repetition, schema-context omit')
     if a.budget <= 0 or a.generation_seconds <= 0 or a.repetitions < 1:
         p.error('positive budget and generation seconds required')
+    if a.max_hole_tokens is not None and (a.max_hole_tokens<1 or a.stage!='compare'):
+        p.error('token policy requires positive --max-hole-tokens and compare stage')
+    if a.context_headroom_tokens<0 or (a.context_headroom_tokens and a.max_hole_tokens is None):
+        p.error('headroom requires token policy and a nonnegative value')
     tasks = selected_tasks(a.tasks)
     split = json.loads(a.split.read_text())
     if hashlib.sha256(a.tasks.read_bytes()).hexdigest() != split['task_manifest_sha256']:
@@ -237,6 +243,7 @@ def main():
         source_revision=a.source_revision, split=split, seed=a.seed, schema_context=a.schema_context,
         reasoning=False, retries=0, mask_mode=2, generation_seconds=a.generation_seconds,
         strict_determinism=a.strict_determinism, repetitions=a.repetitions,
+        max_hole_tokens=a.max_hole_tokens, context_headroom_tokens=a.context_headroom_tokens,
         session_deadline=a.session_deadline, metric_budget=a.budget,
         reflection_minibatch_size=a.reflection_minibatch_size, reflection_feedback=a.reflection_feedback,
         template=bundle.to_dict(),

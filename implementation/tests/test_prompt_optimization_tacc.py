@@ -80,7 +80,8 @@ class PromptOptimizationTests(unittest.TestCase):
 
     def test_real_resident_handoff_excludes_references_and_preserves_bundle(self):
         seen=[]
-        def generate(session, task, *, task_id, observer, schema_context, template_bundle):
+        def generate(session, task, *, task_id, observer, schema_context, template_bundle, context_mode):
+            self.assertEqual(context_mode, 'preserve')
             seen.append((task,template_bundle,schema_context))
             for event in ('generator_ready','generation_done','validation_start','validation_done'):
                 observer(event)

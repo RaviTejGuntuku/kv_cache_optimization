@@ -11,6 +11,8 @@ def main():
     p.add_argument('--model', required=True)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--session-deadline', type=float, required=True)
+    p.add_argument('--max-hole-tokens', type=int)
+    p.add_argument('--context-headroom-tokens',type=int,default=0)
     a = p.parse_args()
     from implementation.prompt_optimization_tacc import LocalEvaluator
     from implementation.prompt_template_bundle import load_template_bundle
@@ -19,7 +21,8 @@ def main():
     args = SimpleNamespace(model=a.model, output=a.output, session_deadline=a.session_deadline,
         generation_seconds=120, seed=0, strict_determinism=True, weight_precision='bf16',
         stage='compare', systems=['ours','xgrammar_any_order','llguidance','unconstrained'],
-        semantic_scoring='revised60-facts-v1')
+        semantic_scoring='revised60-facts-v1',max_hole_tokens=a.max_hole_tokens,
+        context_headroom_tokens=a.context_headroom_tokens)
     a.output.mkdir(parents=True, exist_ok=False)
     task = dict(id='synthetic-schemamason-smoke', input={'kind':'extraction', 'prompt_or_description':'Return the record: color is blue, count is 2.'},
         schema={'type':'object','properties':{'color':{'enum':['red','blue']},
@@ -34,6 +37,10 @@ def main():
         run(ev, [task], bundle)
         rows = {s: json.loads((a.output/'evaluations'/f'{task["id"]}__{s}'/'result.json').read_text()) for s in args.systems}
         checks = {}
+        if a.max_hole_tokens:
+            cert=rows['ours'].get('generation',{}).get('context_certificate',{})
+            checks['token_policy_admitted']=cert.get('hole_budget_unit')=='tokens'
+            checks['hole_token_caps']=all(len(c['output_ids'])<=a.max_hole_tokens for c in rows['ours']['calls'])
         prompts = [rows[s]['calls'][0]['input_ids'] for s in args.systems[1:]]
         checks['baseline_prompt_ids_equal'] = all(ids == prompts[0] for ids in prompts)
         checks['all_schema_valid'] = all(r.get('schema_valid') is True for r in rows.values())
