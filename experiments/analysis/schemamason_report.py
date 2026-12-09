@@ -25,7 +25,7 @@ def main():
     assert len(ids) == 60
     output = a.run/'analysis'
     output.mkdir(exist_ok=True)
-    summaries, cells, paired = [], [], []
+    summaries, cells, paired, audits = [], [], [], []
     fig, axes = plt.subplots(2, 2, figsize=(13, 9), sharey=True)
     for ax, control in zip(axes.flat, sorted((a.run/'control').glob('*.json'))):
         state = json.loads(control.read_text())
@@ -102,6 +102,24 @@ def main():
             paired.append(dict(model=state['model'],left=left,right=right,paired_denominator=len(common),
                 jointly_successful_warm_timing=dict(n=len(ratios), median_right_over_left=float(np.median(ratios)) if ratios else None),
                 joint_pass_difference=(sum((records[t,left].get('joint_valid') is True)-(records[t,right].get('joint_valid') is True) for t in common)/len(common)) if common else None))
+        audit = dict(model=state['model'], calls=0, positions=0, prompt_pairs=0, issues=[])
+        for (task, system), row in records.items():
+            for call in row.get('calls', []):
+                events = call.get('token_events', [])
+                audit['calls'] += 1
+                audit['positions'] += len(events)
+                if [e['token_id'] for e in events] != call.get('output_ids', []):
+                    audit['issues'].append([task, system, 'output trace mismatch'])
+                if system == 'unconstrained' and any(e.get('mask_measurement', e).get('removed_mass') != 0 for e in events):
+                    audit['issues'].append([task, system, 'nonzero or missing vanilla mask mass'])
+        for task in ids:
+            prompts = [(system, records[task,system]['calls'][0]['input_ids']) for system in systems[1:]
+                if (task,system) in records and records[task,system].get('calls')]
+            for (left, pleft), (right, pright) in itertools.combinations(prompts, 2):
+                audit['prompt_pairs'] += 1
+                if pleft != pright:
+                    audit['issues'].append([task, left, right, 'baseline prompt mismatch'])
+        audits.append(audit)
         ax.set_title(state['model'])
         ax.set_xticks(range(4),names,rotation=15)
         ax.set_ylim(0,1)
@@ -111,7 +129,7 @@ def main():
     fig.suptitle('SchemaMason · BF16 · strict deterministic greedy · seed 0\nAutomatic semantic verdicts; no adjudication', fontsize=13)
     fig.tight_layout()
     fig.savefig(output/'four-model-headlines.png',dpi=180)
-    (output/'summary.json').write_text(json.dumps(dict(cohorts=summaries,paired=paired,
+    (output/'summary.json').write_text(json.dumps(dict(cohorts=summaries,paired=paired,trace_audits=audits,
         timing_labels={'warm':'Warm · compilation to fulfillment: request entry before preparation through returned response',
             'cold':'Cold · generation with static artifact: artifact ready and fresh document KV through returned response'},
         timing='instrumented; GPU events and overlapping wall stages must not be summed',
