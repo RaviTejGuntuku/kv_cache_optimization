@@ -25,3 +25,5 @@ All graphs describe the frozen GPU experiment, with the adjudication overlay. No
 - Eight-case CPU admission check: `/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/results/schemamason-context-admission-20261208`
 
 All four experiment pods were confirmed stopped after syncing; no new GPU session was started for this handoff. Raw artifacts remain in the project rather than duplicating the large dataset onto the Desktop. This folder contains portable presentation exports and references to the raw evidence.
+
+Latest CPU check: **Adversarial Termination Check.md** and **Adversarial Termination Evidence/**. All eight overflow configurations and the timeout configuration reject before selection; an admitted EOS-resistant control terminates.

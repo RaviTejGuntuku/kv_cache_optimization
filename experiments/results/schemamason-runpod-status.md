@@ -173,3 +173,9 @@ Easy-access folder: `/Users/tejguntuku/Desktop/SchemaMason Results - 2026-12-08`
 Resident semantic generation now defaults to preserved-v3/v4 context admission. Eight historical Mistral overflow configurations all reject before generation with the pinned tokenizer and original policy/window. CPU-only evidence: `experiments/results/schemamason-context-admission-20261208/summary.json`. Bounds are very conservative, not minimum required context. Original 960 outcomes and latency graphs remain unchanged; these refusals are not GPU successes.
 
 Explanations: `experiments/results/schemamason-20261208/analysis/handoff/` contains AOT cause/fix, semantic versus compiler rejections, and all four operational optimizations with CPU measurements and GPU limitations. Remaining work: tighter bounds/coverage audit, universal completion proof, matched post-optimization GPU validation. Low-level uncertified reproduction mode remains available (context_mode=None); only supported request admission may be advertised as certified.
+
+## December 8 — CPU adversarial check complete; no new GPU session
+
+All eight historical Mistral overflow configurations and the timeout configuration reject AOT using the actual pinned tokenizer/vocabulary and production generation entry point, with zero selector calls. An admitted control terminates under EOS resistance in 15 tokens. 56 targeted tests pass. All original pods remain stopped/deleted as previously confirmed; no new provisioning.
+
+Results: `experiments/results/schemamason-adversarial-termination-v3-20261208/`; easy copy: `/Users/tejguntuku/Desktop/SchemaMason Results - 2026-12-08/Adversarial Termination Evidence/`. Report explains the conservative refusal, two earlier rejected-control development checks, and the remaining universal termination proof obligation. Original GPU metrics remain immutable.

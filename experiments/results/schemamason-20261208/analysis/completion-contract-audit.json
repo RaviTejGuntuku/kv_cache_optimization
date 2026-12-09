@@ -87,12 +87,19 @@
   "root_cause": "The original runner omitted context_mode. The generator therefore bypassed ContextAdmission. Existing admission supports a different short-question renderer and explicitly refuses template bundles; enabling it unchanged would alter or reject the frozen v3 configuration.",
   "fix_verified": "Validate actual serialized output with strict JSON parsing and the original schema, in addition to the internal value. This enforces an output postcondition, not the missing termination theorem.",
   "remaining_obligations": [
-    "Static all-path context envelope for the unchanged v3 renderer, including history, acknowledgments, dynamic field paths, literal menus, and maximum hole answers.",
-    "Mandatory request admission before any model call; artifact preparation must not be labeled request acceptance.",
-    "Inductive preservation of global schema feasibility under every permitted model choice, and a decreasing finite progress measure for holes and tokens.",
-    "Adversarial production-mask regressions for EOS resistance, longest paths, repeated collections, dynamic keys, and context boundaries.",
-    "Original eight-case corrected rerun only after admission is implemented and checked; original results remain immutable."
+    "Inductive preservation of schema feasibility under every permitted action and finite progress through every supported runtime transition; universal contract not yet proved.",
+    "Tighter all-path context envelopes and admission coverage measurement; current sufficient bounds can reject feasible requests.",
+    "Ensure every deployed request entry point requires admission; low-level historical reproduction remains explicitly uncertified.",
+    "A hard wall-clock SLA requires certified backend time bounds; a timeout is never a successful completion."
   ],
-  "rerun_status": "not_started",
-  "new_gpu_session_started": false
+  "rerun_status": "CPU production-path regression complete: eight overflow and one timeout configuration reject before any selector call; admitted control terminates",
+  "new_gpu_session_started": false,
+  "admission_fix": {
+    "commit": "38478d672",
+    "backend": "preserved-local-context-v3",
+    "regression": "experiments/results/schemamason-adversarial-termination-v3-20261208",
+    "tests_passed": 56,
+    "admitted_control_output": "\"aaaaaaaaaaaa\"",
+    "admitted_control_tokens": 15
+  }
 }
