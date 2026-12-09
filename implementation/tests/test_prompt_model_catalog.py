@@ -5,7 +5,8 @@ from implementation.prompt_model_catalog import adapt_context, require_text_caus
 
 class ModelCatalogTests(unittest.TestCase):
     def test_original_four_models_and_no_implicit_vlm_adapter(self):
-        self.assertEqual(len(PINS),5)
+        self.assertTrue({'Qwen/Qwen3-8B','Qwen/Qwen3-14B','mistralai/Mistral-7B-Instruct-v0.3','mistralai/Mistral-Nemo-Instruct-2407'} <= PINS.keys())
+        self.assertEqual(PINS['Qwen/Qwen3-4B'],'1cfa9a7208912126459214e8b04321603b3df60c')
         self.assertEqual(PINS['mistralai/Mistral-Nemo-Instruct-2407'],'04d8a90549d23fc6bd7f642064003592df51e9b3')
         self.assertIn('mistralai/Mistral-Small-24B-Instruct-2501',PINS)
         with self.assertRaisesRegex(ValueError,'MULTIMODAL_MODEL_ADAPTER'):

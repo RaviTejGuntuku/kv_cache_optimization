@@ -291,3 +291,13 @@ Vista fallback check: user permits two Qwen models, ours-only, gh-dev, <=2h and 
 ## December 9 — historical timeout token-policy repetitions
 
 B-kb_859_Normalized is the single historical Mistral7 timeout (253 calls; 300-second generation deadline). Completed token-policy audit rejects this case and all eight original context exhaustions. Five fresh CPU admission repetitions started in `experiments/results/schemamason-timeout-token-repeats-20261209/`; not GPU timing results. GPU repeats blocked by request admission, whose bound estimates 300314764 holes for this task. No new pod provisioned. Guard dry-run resolves an EXITED pod without SSH. Gates 3/7; investigate conservative structural/prompt expansion before admitted GPU repetition.
+
+
+## December 9 — 11:09 a.m. Central status checkpoint
+
+Latest requested cohort supersedes preceding fallback notes: Qwen3-8B + Qwen3-4B, all four arms (SchemaMason, LLGuidance, XGrammar any_order with jump-forward, unconstrained), strict determinism enabled, 480 cells, 2 p.m. Central deadline. No submission/job ID or new measurements recorded; 0/480 completed. Last successful Vista queue check was ~10:54 a.m., with no user jobs. A fresh SSH status query at 11:08 a.m. has not returned, so live queue state is not verified. Authentication previously succeeded; remaining preparation includes integrating/auditing the Qwen3-4B pin, validating the latest four-arm Vista launcher, and GPU smoke before scaling. See root SCHEMAMASON_HANDOFF.md. Earlier four-pod run was confirmed stopped, 0/960 scheduled cells; this checkpoint does not constitute a new live RunPod query. No new speedup results from the requested Qwen cohort.
+
+
+## December 9 — 11:15 a.m. Central: two Qwen pods allocated
+
+Vista authentication failed; user explicitly authorized two RunPods. Secure RTX4090 and RTX PRO4500 requests failed capacity checks; no pods allocated by those attempts. Secure RTX A5000 pods now RUNNING: Qwen3-8B ib24kvgek9fkc1, Qwen3-4B bhi27qtzdu3i75, each $0.27/hour. Independent maintained launchd guards loaded at 60-second cadence, 7140-second session caps (~1:13 p.m. stop), interactive CREATE used. Setup in progress, 0/240 cells per model, smoke gates not yet passed. Neither pod stopped yet. Local raw paths: schemamason-qwen-final-20261209/raw/qwen8b and raw/qwen4b. Configuration/results: schemamason-qwen-final-20261209/CONFIGURATION_AND_RESULTS.md. Strict determinism mandatory across all four arms.
