@@ -37,8 +37,21 @@ class DemoContractTests(unittest.TestCase):
         corpus = json.loads((root/'experiments/specs/revised_semantic60/tasks.json').read_text())['tasks']
         by_id = {t['id']:t for t in corpus}
         for example in examples()[1:]:
-            self.assertEqual(example['schema'], by_id[example['id']]['schema'])
-            self.assertIn('historical', example['note'])
+            validate_request(example)
+            if example['id'] in by_id:
+                self.assertEqual(example['schema'], by_id[example['id']]['schema'])
+                self.assertEqual(example['prompt'], by_id[example['id']]['input']['prompt_or_description'])
+
+    def test_budget_example_reaches_admission_without_reference_leakage(self):
+        example = next(e for e in examples() if e['id'] == 'one-token-budget')
+        request = validate_request(example)
+        self.assertEqual(request['max_hole_tokens'], 1)
+        self.assertEqual(set(request), {'prompt', 'schema', 'max_hole_tokens'})
+        self.assertTrue(validation(example['schema'], '{"message":"abcdefghijklmnopqrst"}')['schema_valid'])
+
+    def test_unsupported_example_is_satisfiable_json_schema(self):
+        example = next(e for e in examples() if e['id'] == 'unsupported-lookahead')
+        self.assertTrue(validation(example['schema'], '"DEMO"')['schema_valid'])
 
 
 if __name__ == '__main__':

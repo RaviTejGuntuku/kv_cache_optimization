@@ -1,0 +1,377 @@
+{
+  "unsupported-lookahead": {
+    "run_id": "20261209T205146Z-a5caf236",
+    "local_raw": "experiments/results/schemamason-live-demo-20261209/raw/server-20261209T175140Z/runs/20261209T205146Z-a5caf236",
+    "sha256_verified": true,
+    "methods": {
+      "unconstrained": {
+        "status": "schema_invalid",
+        "output": "{\"value\": \"DEMO\"}",
+        "error": null,
+        "generation_ran": true,
+        "independent_validation": {
+          "json_valid": true,
+          "schema_valid": false,
+          "errors": [
+            {
+              "path": [],
+              "schema_path": [
+                "type"
+              ],
+              "keyword": "type",
+              "message": "{'value': 'DEMO'} is not of type 'string'"
+            }
+          ]
+        }
+      },
+      "xgrammar_any_order": {
+        "status": "valid_completion",
+        "output": "\"DEMO\"",
+        "error": null,
+        "generation_ran": true,
+        "independent_validation": {
+          "json_valid": true,
+          "schema_valid": true,
+          "errors": []
+        }
+      },
+      "ours": {
+        "status": "compiler_rejection",
+        "output": "",
+        "error": "SCHEMA_PREPARATION_FAILED: {\"status\":\"error\",\"code\":\"UNSUPPORTED_COMBINATION\",\"path\":\"#/pattern\",\"message\":\"Lookaround syntax is outside the initial regex adapter\"}",
+        "generation_ran": false,
+        "independent_validation": null
+      }
+    },
+    "operator_interruption": null
+  },
+  "one-token-budget": {
+    "run_id": "20261209T205149Z-cc88ccaa",
+    "local_raw": "experiments/results/schemamason-live-demo-20261209/raw/server-20261209T175140Z/runs/20261209T205149Z-cc88ccaa",
+    "sha256_verified": true,
+    "methods": {
+      "unconstrained": {
+        "status": "valid_completion",
+        "output": "{\"message\": \"abcdefghijklmnopqrst\"}",
+        "error": null,
+        "generation_ran": true,
+        "independent_validation": {
+          "json_valid": true,
+          "schema_valid": true,
+          "errors": []
+        }
+      },
+      "xgrammar_any_order": {
+        "status": "valid_completion",
+        "output": "{  \n  \"message\" : \"abcdefghijklmnopqrst\"  \n}",
+        "error": null,
+        "generation_ran": true,
+        "independent_validation": {
+          "json_valid": true,
+          "schema_valid": true,
+          "errors": []
+        }
+      },
+      "ours": {
+        "status": "preparation_failure",
+        "output": "",
+        "error": "TOKEN_SCALAR_COMPLETION_UNCERTIFIED: {'status': 'no_completion_within_limits', 'position': 0, 'generation': 5, 'remaining_tokens': 1, 'allowed': [], 'wire_bytes': [], 'wire': ''}",
+        "generation_ran": false,
+        "independent_validation": null
+      }
+    },
+    "operator_interruption": null
+  },
+  "vessel-4096-interrupted": {
+    "run_id": "20261209T205154Z-fc5057c3",
+    "local_raw": "experiments/results/schemamason-live-demo-20261209/raw/server-20261209T175140Z/runs/20261209T205154Z-fc5057c3",
+    "sha256_verified": true,
+    "methods": {
+      "unconstrained": {
+        "status": "valid_completion",
+        "output": "{\n  \"vessel_hull_code\": \"HULL-8721A\",\n  \"inspection_class\": \"structural\",\n  \"plating_micron_measurements\": [2100.5, 2098.0, 2110, 2105.25, 2099.75]\n}",
+        "error": null,
+        "generation_ran": true,
+        "independent_validation": {
+          "json_valid": true,
+          "schema_valid": true,
+          "errors": []
+        }
+      },
+      "xgrammar_any_order": {
+        "status": "schema_invalid",
+        "output": "{  \n  \"vessel_hull_code\": \"HULL-8721A\",  \n  \"inspection_class\": \"structural\"  \n}",
+        "error": null,
+        "generation_ran": true,
+        "independent_validation": {
+          "json_valid": true,
+          "schema_valid": false,
+          "errors": [
+            {
+              "path": [],
+              "schema_path": [
+                "oneOf"
+              ],
+              "keyword": "oneOf",
+              "message": "{'vessel_hull_code': 'HULL-8721A', 'inspection_class': 'structural'} is not valid under any of the given schemas"
+            }
+          ]
+        }
+      },
+      "ours": {
+        "status": "execution_configuration_rejection",
+        "output": null,
+        "error": "CONTEXT_COMPLETION_UNCERTIFIED: need an upper bound of 921204354539583805 tokens, window is 40960; no model call started",
+        "generation_ran": false,
+        "independent_validation": null
+      }
+    },
+    "operator_interruption": {
+      "status": "interrupted_during_preparation",
+      "reason": "Presentation readiness: several minutes without an ours prepared event at 4096 tokens/hole; operator ended this diagnostic to test a smaller budget. Not a compiler rejection or a valid completion.",
+      "time": 1796849755.576921
+    },
+    "interpretation": "Completed with execution_configuration_rejection before operator maintenance. The operator-interruption annotation was written after terminal done and is inaccurate about this run; preserve raw annotation but use terminal events as outcome evidence. Preparation took 197.49 seconds."
+  },
+  "vessel-128": {
+    "run_id": "20261209T205639Z-e588baba",
+    "local_raw": "experiments/results/schemamason-live-demo-20261209/raw/server-20261209T205602Z-21294/runs/20261209T205639Z-e588baba",
+    "sha256_verified": true,
+    "methods": {
+      "unconstrained": {
+        "status": "valid_completion",
+        "output": "{\n  \"vessel_hull_code\": \"HULL-8721A\",\n  \"inspection_class\": \"structural\",\n  \"plating_micron_measurements\": [2100.5, 2098.0, 2110, 2105.25, 2099.75]\n}",
+        "error": null,
+        "generation_ran": true,
+        "independent_validation": {
+          "json_valid": true,
+          "schema_valid": true,
+          "errors": []
+        }
+      },
+      "xgrammar_any_order": {
+        "status": "schema_invalid",
+        "output": "{  \n  \"vessel_hull_code\": \"HULL-8721A\",  \n  \"inspection_class\": \"structural\"  \n}",
+        "error": null,
+        "generation_ran": true,
+        "independent_validation": {
+          "json_valid": true,
+          "schema_valid": false,
+          "errors": [
+            {
+              "path": [],
+              "schema_path": [
+                "oneOf"
+              ],
+              "keyword": "oneOf",
+              "message": "{'vessel_hull_code': 'HULL-8721A', 'inspection_class': 'structural'} is not valid under any of the given schemas"
+            }
+          ]
+        }
+      },
+      "ours": {
+        "status": "execution_configuration_rejection",
+        "output": null,
+        "error": "CONTEXT_COMPLETION_UNCERTIFIED: need an upper bound of 28571594258038257 tokens, window is 40960; no model call started",
+        "generation_ran": false,
+        "independent_validation": null
+      }
+    },
+    "operator_interruption": null
+  },
+  "race-records-128": {
+    "run_id": "20261209T205656Z-baa7a1a1",
+    "local_raw": "experiments/results/schemamason-live-demo-20261209/raw/server-20261209T205602Z-21294/runs/20261209T205656Z-baa7a1a1",
+    "sha256_verified": true,
+    "methods": {
+      "unconstrained": {
+        "status": "valid_completion",
+        "output": "{\n  \"loft_cohort\": \"Brighton-Valley-2026\",\n  \"race_leg_records\": [\n    {\n      \"pigeon_token\": \"BV-232\",\n      \"flight_seconds\": 12600\n    },\n    {\n      \"pigeon_token\": \"BV-233\",\n      \"flight_seconds\": 14400\n    },\n    {\n      \"pigeon_token\": \"BV-234\",\n      \"flight_seconds\": 16250\n    },\n    {\n      \"pigeon_token\": \"BV-235\",\n      \"flight_seconds\": 18030\n    }\n  ],\n  \"wing_profile\": \"middle-distance\"\n}",
+        "error": null,
+        "generation_ran": true,
+        "independent_validation": {
+          "json_valid": true,
+          "schema_valid": true,
+          "errors": []
+        }
+      },
+      "xgrammar_any_order": {
+        "status": "valid_completion",
+        "output": "{  \n  \"loft_cohort\": \"Brighton-Valley-2026\",  \n  \"race_leg_records\": [  \n    {  \n      \"pigeon_token\": \"BV-232\",  \n      \"flight_seconds\": 12600  \n    },  \n    {  \n      \"pigeon_token\": \"BV-233\",  \n      \"flight_seconds\": 14400  \n    },  \n    {  \n      \"pigeon_token\": \"BV-234\",  \n      \"flight_seconds\": 16250  \n    },  \n    {  \n      \"pigeon_token\": \"BV-235\",  \n      \"flight_seconds\": 18030  \n    }  \n  ],  \n  \"wing_profile\": \"middle-distance\"  \n}",
+        "error": null,
+        "generation_ran": true,
+        "independent_validation": {
+          "json_valid": true,
+          "schema_valid": true,
+          "errors": []
+        }
+      },
+      "ours": {
+        "status": "execution_configuration_rejection",
+        "output": null,
+        "error": "CONTEXT_COMPLETION_UNCERTIFIED: need an upper bound of 1400000230747820885 tokens, window is 40960; no model call started",
+        "generation_ran": false,
+        "independent_validation": null
+      }
+    },
+    "operator_interruption": null
+  },
+  "invoice-arithmetic": {
+    "run_id": "20261209T205747Z-2fa6e14c",
+    "local_raw": "experiments/results/schemamason-live-demo-20261209/raw/server-20261209T205602Z-21294/runs/20261209T205747Z-2fa6e14c",
+    "sha256_verified": true,
+    "methods": {
+      "unconstrained": {
+        "status": "valid_completion",
+        "output": "{\n  \"total_cents\": 1921341119\n}",
+        "error": null,
+        "generation_ran": true,
+        "independent_validation": {
+          "json_valid": true,
+          "schema_valid": true,
+          "errors": []
+        }
+      },
+      "xgrammar_any_order": {
+        "status": "valid_completion",
+        "output": "{  \n  \"total_cents\" : 1919999919\n}",
+        "error": null,
+        "generation_ran": true,
+        "independent_validation": {
+          "json_valid": true,
+          "schema_valid": true,
+          "errors": []
+        }
+      },
+      "ours": {
+        "status": "valid_completion",
+        "output": "{\"total_cents\":6739100000}",
+        "error": null,
+        "generation_ran": true,
+        "independent_validation": {
+          "json_valid": true,
+          "schema_valid": true,
+          "errors": []
+        }
+      }
+    },
+    "operator_interruption": null
+  },
+  "budget-32": {
+    "run_id": "20261209T205754Z-ce214070",
+    "local_raw": "experiments/results/schemamason-live-demo-20261209/raw/server-20261209T205602Z-21294/runs/20261209T205754Z-ce214070",
+    "sha256_verified": true,
+    "methods": {
+      "unconstrained": {
+        "status": "valid_completion",
+        "output": "{\"message\": \"abcdefghijklmnopqrst\"}",
+        "error": null,
+        "generation_ran": true,
+        "independent_validation": {
+          "json_valid": true,
+          "schema_valid": true,
+          "errors": []
+        }
+      },
+      "xgrammar_any_order": {
+        "status": "valid_completion",
+        "output": "{  \n  \"message\" : \"abcdefghijklmnopqrst\"  \n}",
+        "error": null,
+        "generation_ran": true,
+        "independent_validation": {
+          "json_valid": true,
+          "schema_valid": true,
+          "errors": []
+        }
+      },
+      "ours": {
+        "status": "valid_completion",
+        "output": "{\"message\":\"abcdefghijklmnopqrst\"}",
+        "error": null,
+        "generation_ran": true,
+        "independent_validation": {
+          "json_valid": true,
+          "schema_valid": true,
+          "errors": []
+        }
+      }
+    },
+    "operator_interruption": null
+  },
+  "browser-budget-1": {
+    "run_id": "20261209T210016Z-ca5ca1d8",
+    "local_raw": "experiments/results/schemamason-live-demo-20261209/raw/server-20261209T205900Z-3584/runs/20261209T210016Z-ca5ca1d8",
+    "sha256_verified": true,
+    "methods": {
+      "unconstrained": {
+        "status": "valid_completion",
+        "output": "{\"message\": \"abcdefghijklmnopqrst\"}",
+        "error": null,
+        "generation_ran": true,
+        "independent_validation": {
+          "json_valid": true,
+          "schema_valid": true,
+          "errors": []
+        }
+      },
+      "xgrammar_any_order": {
+        "status": "valid_completion",
+        "output": "{  \n  \"message\" : \"abcdefghijklmnopqrst\"  \n}",
+        "error": null,
+        "generation_ran": true,
+        "independent_validation": {
+          "json_valid": true,
+          "schema_valid": true,
+          "errors": []
+        }
+      },
+      "ours": {
+        "status": "preparation_failure",
+        "output": "",
+        "error": "TOKEN_SCALAR_COMPLETION_UNCERTIFIED: {'status': 'no_completion_within_limits', 'position': 0, 'generation': 5, 'remaining_tokens': 1, 'allowed': [], 'wire_bytes': [], 'wire': ''}",
+        "generation_ran": false,
+        "independent_validation": null
+      }
+    }
+  },
+  "browser-invoice": {
+    "run_id": "20261209T210043Z-d9eb88f7",
+    "local_raw": "experiments/results/schemamason-live-demo-20261209/raw/server-20261209T205900Z-3584/runs/20261209T210043Z-d9eb88f7",
+    "sha256_verified": true,
+    "methods": {
+      "unconstrained": {
+        "status": "valid_completion",
+        "output": "{\n  \"total_cents\": 1921341119\n}",
+        "error": null,
+        "generation_ran": true,
+        "independent_validation": {
+          "json_valid": true,
+          "schema_valid": true,
+          "errors": []
+        }
+      },
+      "xgrammar_any_order": {
+        "status": "valid_completion",
+        "output": "{  \n  \"total_cents\" : 1919999919\n}",
+        "error": null,
+        "generation_ran": true,
+        "independent_validation": {
+          "json_valid": true,
+          "schema_valid": true,
+          "errors": []
+        }
+      },
+      "ours": {
+        "status": "valid_completion",
+        "output": "{\"total_cents\":6739100000}",
+        "error": null,
+        "generation_ran": true,
+        "independent_validation": {
+          "json_valid": true,
+          "schema_valid": true,
+          "errors": []
+        }
+      }
+    }
+  }
+}

@@ -1080,3 +1080,7 @@ Source ac67b3785 fixes shared-path generic overcharging and enforces explicit pe
 ## USER STOPPED — 2026-12-09 14:36 Central
 
 User explicitly requested stopping work. Both experiment pods confirmed EXITED: rt6slyqmjwdsl3 (Qwen8) and 7y0m7my24649mc (Qwen4). Compute billing ended; disks retained. Both final guard syncs verified zero remaining differences. Final copies under experiments/results/schemamason-per-hole-20261209/raw/<model>/<pod>/__remote_paths/workspace/schemamason-per-hole/results/. Monitor stopped; local stress work stopped/finished. This rerun is INCOMPLETE: three GPU pilot tasks/model passed, but control M-eval-140 exposed LOCAL_TOKEN_BUDGET_MISMATCH and workers were halted. Do not claim this repair fully validated or merge the partial run into the completed 480-cell cohort. No further investigation, provisioning, or reruns authorized by the stop request. See USER_STOPPED.json.
+
+## Presentation demo examples — 2026-12-09T21:00:51.974085+00:00
+
+Broader correctness gates remain 3/7. Added and live-tested AOT support/budget refusals and a schema-valid but wrong invoice calculation; no core compiler/inference optimization in this change. Five additional examples and honest historical semantic failure evidence documented in root DEMO.md. Demo GPU remains running by explicit authorization; details and raw-result paths in experiments/results/schemamason-runpod-status.md. Remaining broad correctness/admission gates are not established by these curated examples.

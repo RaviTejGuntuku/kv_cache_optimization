@@ -1,0 +1,12 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const html=fs.readFileSync('tools/schemamason_demo/index.html','utf8');
+const fn=html.slice(html.indexOf('function demoSemanticCheck'),html.indexOf('function renderFinal'));
+const context={};vm.createContext(context);vm.runInContext(fn,context);
+const cases=JSON.parse(fs.readFileSync('docs/flight_motivating_example/demo-examples.json','utf8'));
+const example=cases.find(e=>e.id==='invoice-arithmetic');
+assert.match(context.demoSemanticCheck(example,'{"total_cents":6739100000}',cases),/FAIL/);
+assert.match(context.demoSemanticCheck(example,'{"total_cents":1919228289}',cases),/PASS/);
+assert.equal(context.demoSemanticCheck({...example,prompt:'Different task'},'{"total_cents":0}',cases),null);
+assert.equal(context.demoSemanticCheck({...example,schema:{}},'{"total_cents":0}',cases),null);
+assert.equal(context.demoSemanticCheck(example,'broken',cases),null);
+console.log('Demo semantic checker separates arithmetic correctness and ignores edited tasks');

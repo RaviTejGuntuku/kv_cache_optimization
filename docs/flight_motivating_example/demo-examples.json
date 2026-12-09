@@ -1,0 +1,188 @@
+[
+  {
+    "id": "unsupported-lookahead",
+    "title": "Unsupported regex lookahead",
+    "prompt": "Return a JSON string containing the four-letter uppercase code DEMO.",
+    "schema": {
+      "type": "string",
+      "pattern": "^(?=.{4}$)[A-Z]+$"
+    },
+    "note": "Authored support-boundary example. The valid regex uses lookahead (?=...). SchemaMason should reject it before generation because its regex adapter does not support lookaround. This is not an unsatisfiable schema.",
+    "max_hole_tokens": 4096,
+    "recorded_available": false,
+    "origin": "authored demonstration, not a benchmark task"
+  },
+  {
+    "id": "one-token-budget",
+    "title": "Insufficient hole token budget",
+    "prompt": "Return an object with message equal to abcdefghijklmnopqrst.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 20
+        }
+      },
+      "required": [
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "max_hole_tokens": 1,
+    "note": "Authored budget example. A 20-character string cannot fit the one-token hole budget including EOS. SchemaMason should refuse before generation. Raise the hole budget to 32 to try the satisfiable configuration. This limit applies to SchemaMason holes, not the document baselines.",
+    "recorded_available": false,
+    "origin": "authored demonstration, not a benchmark task"
+  },
+  {
+    "id": "M-eval-267",
+    "title": "Vessel inspection",
+    "prompt": "Paragraph to extract from:\nDuring the scheduled drydock survey aboard vessel HULL-8721A, the structural inspection focused on hull plating condition along the starboard bilge and midships sections. The inspection class was recorded as structural. Using a calibrated ultrasonic gauge we took five spot thickness readings in microns: 2100.5, 2098.0, 2110, 2105.25 and 2099.75. Visual assessment noted no through-thickness corrosion, and weld seams appeared sound. The port side was not measured during this pass because access was limited; follow-up measurements are planned. No hydrographic or safety-specific measurements were taken during this visit. All readings were taken at ambient temperature and logged against the hull station markers for future comparison.\n\nJSON Schema (use this to validate the extracted JSON):\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"vessel_hull_code\": {\n      \"type\": \"string\"\n    },\n    \"inspection_class\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"structural\",\n        \"safety\",\n        \"hydrographic\"\n      ]\n    },\n    \"turbidity_ntu\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    },\n    \"bilge_sedimentation_rate\": {\n      \"type\": \"number\",\n      \"minimum\": 0\n    },\n    \"plating_micron_measurements\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"number\",\n        \"minimum\": 0\n      },\n      \"minItems\": 1,\n      \"maxItems\": 10\n    }\n  },\n  \"required\": [\n    \"vessel_hull_code\",\n    \"inspection_class\"\n  ],\n  \"oneOf\": [\n    {\n      \"properties\": {\n        \"inspection_class\": {\n          \"const\": \"structural\"\n        }\n      },\n      \"required\": [\n        \"plating_micron_measurements\"\n      ]\n    },\n    {\n      \"properties\": {\n        \"inspection_class\": {\n          \"const\": \"hydrographic\"\n        }\n      },\n      \"required\": [\n        \"turbidity_ntu\"\n      ]\n    },\n    {\n      \"properties\": {\n        \"inspection_class\": {\n          \"const\": \"safety\"\n        }\n      },\n      \"required\": [\n        \"bilge_sedimentation_rate\"\n      ]\n    }\n  ]\n}\n\nTask: Extract the required information from the paragraph above and produce a JSON object that exactly conforms to the provided schema. Include only the fields that are present and relevant based on the paragraph. Because the paragraph indicates a structural inspection, the output must include plating_micron_measurements and must not include hydrographic or safety-only fields. Output only the JSON object and nothing else.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "vessel_hull_code": {
+          "type": "string"
+        },
+        "inspection_class": {
+          "type": "string",
+          "enum": [
+            "structural",
+            "safety",
+            "hydrographic"
+          ]
+        },
+        "turbidity_ntu": {
+          "type": "number",
+          "minimum": 0
+        },
+        "bilge_sedimentation_rate": {
+          "type": "number",
+          "minimum": 0
+        },
+        "plating_micron_measurements": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 1,
+          "maxItems": 10
+        }
+      },
+      "required": [
+        "vessel_hull_code",
+        "inspection_class"
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "inspection_class": {
+              "const": "structural"
+            }
+          },
+          "required": [
+            "plating_micron_measurements"
+          ]
+        },
+        {
+          "properties": {
+            "inspection_class": {
+              "const": "hydrographic"
+            }
+          },
+          "required": [
+            "turbidity_ntu"
+          ]
+        },
+        {
+          "properties": {
+            "inspection_class": {
+              "const": "safety"
+            }
+          },
+          "required": [
+            "bilge_sedimentation_rate"
+          ]
+        }
+      ]
+    },
+    "note": "Unchanged corpus task. Expected: HULL-8721A, structural, and all five thickness readings: 2100.5, 2098, 2110, 2105.25, 2099.75. No safety or hydrographic measurements were taken. Historical evidence is separately labeled. Current live configuration conservatively refuses context admission. Use Recorded evidence for the historical output comparison.",
+    "max_hole_tokens": 128,
+    "recorded_available": true,
+    "origin": "unchanged corpus task"
+  },
+  {
+    "id": "M-eval-176",
+    "title": "Race records: semantic correctness",
+    "prompt": "Paragraph:\nAt Brighton Valley Loft the spring training cohort \"Brighton-Valley-2026\" prepared a small team of birds for a sequence of club races. For this report, the loft_cohort is Brighton-Valley-2026 and the birds were trained on a middle-distance wing profile. Records for four race legs were kept: pigeon token BV-232 completed the first leg in 12600 seconds, BV-233 finished the second leg in 14400 seconds, BV-234 returned from the third leg in 16250 seconds, and BV-235 closed the fourth leg in 18030 seconds. The records reflect flight seconds measured from release to loft return under standard club timing. Use these details to produce the JSON.\n\nSchema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"loft_cohort\": {\n      \"type\": \"string\"\n    },\n    \"race_leg_records\": {\n      \"type\": \"array\",\n      \"minItems\": 1,\n      \"maxItems\": 6,\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"pigeon_token\": {\n            \"type\": \"string\"\n          },\n          \"flight_seconds\": {\n            \"type\": \"number\"\n          }\n        },\n        \"required\": [\n          \"pigeon_token\",\n          \"flight_seconds\"\n        ]\n      }\n    },\n    \"wing_profile\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"homing-sprint\",\n        \"long-distance\",\n        \"middle-distance\"\n      ]\n    }\n  },\n  \"required\": [\n    \"loft_cohort\",\n    \"race_leg_records\"\n  ]\n}\n\nTask:\nExtract the information from the paragraph and output a single JSON object that exactly conforms to the schema above. Include loft_cohort, race_leg_records (1\u20136 items) with pigeon_token as strings and flight_seconds as numbers, and include wing_profile (use the value from the paragraph). Output only the JSON object and nothing else.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "loft_cohort": {
+          "type": "string"
+        },
+        "race_leg_records": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "properties": {
+              "pigeon_token": {
+                "type": "string"
+              },
+              "flight_seconds": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "pigeon_token",
+              "flight_seconds"
+            ]
+          }
+        },
+        "wing_profile": {
+          "type": "string",
+          "enum": [
+            "homing-sprint",
+            "long-distance",
+            "middle-distance"
+          ]
+        }
+      },
+      "required": [
+        "loft_cohort",
+        "race_leg_records"
+      ]
+    },
+    "note": "Unchanged corpus task. Schema validity is not factual correctness. Four flight times are 12600, 14400, 16250, 18030 seconds; total 61280 and mean 15320. Historical SchemaMason output invented total 37080 and mean 9270. A new live run may differ. Current live configuration conservatively refuses context admission. Use Recorded evidence for the historical output comparison.",
+    "max_hole_tokens": 128,
+    "recorded_available": true,
+    "origin": "unchanged corpus task"
+  },
+  {
+    "id": "invoice-arithmetic",
+    "title": "Invoice arithmetic: meaning vs shape",
+    "prompt": "A wholesaler sold 67391 cartons at 28479 cents per carton. Calculate the exact total cost in cents. Return only an object with total_cents.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "total_cents": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999999999
+        }
+      },
+      "required": [
+        "total_cents"
+      ],
+      "additionalProperties": false
+    },
+    "max_hole_tokens": 32,
+    "recorded_available": false,
+    "origin": "authored demonstration, not a benchmark task",
+    "note": "Authored arithmetic task. Expected total: 1919228289 cents. A valid integer can still be the wrong answer. Compare the number with the expected total; a green schema badge does not check arithmetic."
+  }
+]

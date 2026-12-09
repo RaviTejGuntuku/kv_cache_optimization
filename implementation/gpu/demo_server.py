@@ -57,12 +57,7 @@ def examples():
     items = [dict(id=flight['id'], title='Holiday flight change',
                   prompt=flight['input']['prompt_or_description'], schema=flight['schema'],
                   note='Presentation example. The live outcome is not predetermined.')]
-    corpus = json.loads((ROOT / 'experiments/specs/revised_semantic60/tasks.json').read_text())['tasks']
-    for task_id, title in [('M-eval-267', 'Vessel inspection'), ('M-eval-286', 'Kombucha batch'), ('M-eval-290', 'Cheese fermentation')]:
-        task = next(t for t in corpus if t['id'] == task_id)
-        items.append(dict(id=task_id, title=title, schema=task['schema'],
-                          prompt=task['input']['prompt_or_description'],
-                          note='Selected after observing a historical Qwen3-8B XGrammar schema failure. A new live run may differ.'))
+    items.extend(json.loads((ROOT / 'docs/flight_motivating_example/demo-examples.json').read_text()))
     return items
 
 
@@ -178,6 +173,14 @@ def main():
                 return self.json_response(examples())
             if self.path == '/api/recorded-examples':
                 return self.json_response(json.loads((ROOT / 'docs/flight_motivating_example/fallback-comparison.json').read_text()))
+            if self.path == '/DEMO.md':
+                content = (ROOT / 'DEMO.md').read_bytes()
+                self.send_response(200)
+                self.send_header('Content-Type', 'text/plain; charset=utf-8')
+                self.send_header('Content-Length', str(len(content)))
+                self.end_headers()
+                self.wfile.write(content)
+                return
             if self.path == '/':
                 content = (ROOT / 'tools/schemamason_demo/index.html').read_bytes()
                 self.send_response(200)
