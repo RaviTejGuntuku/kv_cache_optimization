@@ -15,7 +15,6 @@ from implementation.schema_validation import validator_for
 from implementation.sequential_holes import append_prompt_ids, common_prefix_length, aggregate_mask_metrics
 from implementation.semantic_question_prompt import build_context, render_question, acknowledge_choice, Kind
 from implementation.semantic_question_lowering import OptionRegistry, lower_decision
-from implementation.aot_masks import semantic_index_spec
 
 PROTOCOL = 'semantic-questions-v1'
 
@@ -153,8 +152,8 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
             lowered = lower_decision(case, decision, registry)
             literal_wires = linked.manifest.get('semantic_literal_wires', [])
             if template_bundle is not None and template_bundle.renderer in {'deterministic-local-v3', 'deterministic-local-v4'}:
-                from implementation.literal_choice_prompt import literal_question, literal_spec
-                lowered = literal_question(lowered, literal_wires)
+                from implementation.literal_choice_prompt import literal_question
+                lowered = literal_question(lowered, linked.semantic_literal_inventory)
             literal = lowered.question.choice_encoding == 'literal'
 
             question = (short_question(case, decision, lowered) if admission else
@@ -199,20 +198,21 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
             elif literal:
                 values = [exact_json(o.value) for o in lowered.question.options]
                 budget = max(len(v.encode('utf-8')) for v in values) + 1
-                active = linked.make_native(literal_spec(literal_wires), budget,
-                    dict(max_value_bytes=budget-1, excluded_wires=[v for v in literal_wires if v not in values]))
+                allowed_values = set(values)
+                active = linked.make_native(linked.semantic_literal_domain, budget,
+                    dict(max_value_bytes=budget-1, excluded_wires=[v for v in literal_wires if v not in allowed_values]))
                 engine = MaskEngine(active, 'semantic_literal_choices', mode=2,
                                     temperature=temperature, measure=measure_mass)
             elif lowered.stable_to_runtime:
                 # Finite answer IDs are representation-only; map once after the
                 # answer. Never renumber a previously exposed semantic option.
-                values = [str(i) for i in lowered.stable_to_runtime]
+                values = {str(i) for i in lowered.stable_to_runtime}
                 upper = linked.manifest['semantic_index_capacity']
                 budget = len(str(upper - 1)) + 1
                 if max(lowered.stable_to_runtime) >= upper:
                     raise RuntimeError('SEMANTIC_INDEX_INVENTORY_MISMATCH')
-                full = [str(i) for i in range(upper)]
-                active = linked.make_native(semantic_index_spec(upper), budget,
+                full = linked.semantic_index_wires
+                active = linked.make_native(linked.semantic_index_domain, budget,
                     dict(excluded_wires=[v for v in full if v not in values]))
                 engine = MaskEngine(active, 'stable_semantic_indices', mode=2,
                                     temperature=temperature, measure=measure_mass)

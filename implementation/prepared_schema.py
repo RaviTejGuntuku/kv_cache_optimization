@@ -284,6 +284,7 @@ class PreparedSchema:
             masks.client, masks.tokenizer, masks.vocab_size = holes.client, tokenizer, vocab_size
             masks.registry, masks.specs = payload['registry'], payload['specs']
             masks.manifest = payload['manifest']
+            masks.prepare_semantic_codecs()
             masks.max_value_bytes = payload['max_value_bytes']
             masks.serial, masks.sealed, masks.prepare_seconds = 0, True, 0.0
             masks.syntax = {}

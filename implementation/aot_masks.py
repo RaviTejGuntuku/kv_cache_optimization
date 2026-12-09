@@ -195,7 +195,18 @@ class PreparedMasks:
         from implementation.run_semantic_tasks import exact_json
         self.manifest['prepared_artifact_sha256'] = hashlib.sha256(exact_json(self.artifact).encode()).hexdigest()
         self.manifest['source_artifact_sha256'] = hashlib.sha256(exact_json(compiled['artifact']).encode()).hexdigest()
+        self.prepare_semantic_codecs()
         self.manifest['prepare_seconds'] = time.perf_counter() - started
+
+    def prepare_semantic_codecs(self):
+        """Resolve schema-wide menu descriptions once, before model execution."""
+        from implementation.literal_choice_prompt import literal_spec
+        capacity = self.manifest['semantic_index_capacity']
+        self.semantic_index_wires = tuple(str(i) for i in range(capacity))
+        self.semantic_index_domain = self.specs[key(semantic_index_spec(capacity))] if capacity else None
+        wires = self.manifest.get('semantic_literal_wires', [])
+        self.semantic_literal_inventory = frozenset(wires)
+        self.semantic_literal_domain = self.specs[key(literal_spec(wires))] if wires else None
 
     @staticmethod
     def _spec_allowance(spec):
@@ -220,7 +231,8 @@ class PreparedMasks:
 
     def make_native(self, spec, tokens, decision):
         signature = key(spec)
-        self.domain(spec)
+        if not self.sealed or signature not in self.registry:
+            raise RuntimeError('COMPLETION_INVARIANT_VIOLATION: unprepared mask domain')
         prepared = self.specs[signature]
         decision = dict(decision)
         if spec['kind'] in ('string','number','dfa'):
