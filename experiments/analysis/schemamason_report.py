@@ -64,6 +64,10 @@ def main():
                 p95=float(np.percentile(masses,95)) if masses else None,
                 p99=float(np.percentile(masses,99)) if masses else None)
             summary['token_totals'] = dict(sum((Counter(r.get('token_accounting', {})) for r in measured), Counter()))
+            inputs = [event for r in measured for call in r.get('calls', []) for event in call.get('model_inputs', [])]
+            summary['input_work'] = dict(completed_forward_tokens=sum(len(e['token_ids']) for e in inputs if e.get('completed')),
+                attempted_forward_tokens=sum(len(e['token_ids']) for e in inputs),
+                note='Raw completed flags distinguish successful model forwards from interrupted/OOM attempts; partial GPU work is not inferred.')
             summaries.append(summary)
             for offset, metric, color in [(-.24,'schema_valid','#4C78A8'),(0,'semantic_pass','#F58518'),(.24,'joint_pass','#54A24B')]:
                 ax.bar(index+offset, summary[metric]/60, width=.23, color=color,
