@@ -97,3 +97,11 @@ Do not delete a pod or raw data to clean up a presentation. A stopped pod may re
 ## Presentation uptime authorized — 2026-12-09T18:14:25.555564+00:00
 
 User explicitly requests keeping the live demo available through the December 9, 5 p.m. America/Chicago presentation. Keep demo pod y36f31k9g9ua4y and its model server running; do not stop at 2 p.m. or automatically at 5 p.m. No automatic billing guard is enabled. Sync remains active; monitor now reconnects a dead SSH tunnel without restarting inference. Mac idle sleep is inhibited for monitor lifetime; Mac must remain open and online. Latest health check: ready, pinned Qwen3-8B, strict determinism enabled. Stop only after presentation use is finished or user requests it. This instruction concerns the dedicated demo pod, not indefinite retention of completed full-experiment pods.
+
+## Renamed-key robustness check (December 9)
+
+Live run `20261209T181801Z-c9fe8b58` kept the flight prompt unchanged and consistently renamed `offerId` to `bookingOfferId` and `flightId` to `standbyFlightId` throughout the schema. SchemaMason compiled and returned `{"action":"rebook","seats":2,"bookingOfferId":"off_4821"}`, independently schema-valid. Unconstrained and XGrammar also returned schema-valid JSON in this variation. The original failure split is example-specific, not guaranteed after prompt/schema edits. Raw artifacts are synced and hash-verified under `experiments/results/schemamason-live-demo-20261209/raw/server-20261209T175140Z/runs/20261209T181801Z-c9fe8b58/`.
+
+For a live edit, change property references consistently in `properties`, `required`, and conditionals. A syntactically valid JSON Schema may still be unsupported or rejected by token/context admission. Accepted schemas should complete with a schema-conformant document; this check supports that behavior for renamed keys, not a universal correctness proof or a guarantee against infrastructure errors.
+
+Slide 5 of the existing presentation now shows the actual original flight outputs, with baseline `flightId` highlighted red. Speaker notes identify the primary run, settings, and this renamed-key result.
