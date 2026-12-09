@@ -1,0 +1,41 @@
+{
+  "scope": "Synthetic CPU JSON decode, host mask construction and hashing only; excludes native mask computation, native encoding, IPC and GPU execution.",
+  "machine": "arm64",
+  "python": "3.12.5",
+  "torch": "2.8.0",
+  "numpy": "2.5.4",
+  "repeats": 5,
+  "iterations_per_repeat": 20,
+  "rows": [
+    {
+      "vocabulary_size": 32768,
+      "legacy_bytes": 191939,
+      "packed_bytes": 8241,
+      "median_decode_hash_seconds": {
+        "legacy": 0.0016230916997301392,
+        "packed": 2.5360399740748106e-05
+      },
+      "exact_fingerprint_match": true
+    },
+    {
+      "vocabulary_size": 131072,
+      "legacy_bytes": 767720,
+      "packed_bytes": 32818,
+      "median_decode_hash_seconds": {
+        "legacy": 0.006373914550931658,
+        "packed": 0.00010307915072189644
+      },
+      "exact_fingerprint_match": true
+    },
+    {
+      "vocabulary_size": 151936,
+      "legacy_bytes": 889923,
+      "packed_bytes": 38034,
+      "median_decode_hash_seconds": {
+        "legacy": 0.00769308749877382,
+        "packed": 0.00010170210007345303
+      },
+      "exact_fingerprint_match": true
+    }
+  ]
+}

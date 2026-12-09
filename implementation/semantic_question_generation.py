@@ -33,13 +33,23 @@ class LocalAnswerEngine:
 
     def mask(self, logits):
         import torch
-        self.runtime.send({'op': 'mask'})
+        self.runtime.send({'op': 'mask', 'mask_encoding': 'bitset_hex_lsb'})
         response = self.runtime.receive()
         if response.get('status') != 'stream_mask':
             raise RuntimeError('LOCAL_MASK_FAILED: ' + exact_json(response))
         # The native mask already lives on the host. Compute its diagnostics
         # there before uploading, rather than downloading it again for hashing.
-        host_allowed = torch.tensor(response['allowed'], dtype=torch.bool, device='cpu')
+        if 'allowed_bitset_hex' in response:
+            import numpy as np
+            size = response['vocabulary_size']
+            packed = bytes.fromhex(response['allowed_bitset_hex'])
+            if size != logits.numel() or len(packed) != (size + 7) // 8:
+                raise RuntimeError('LOCAL_MASK_INVALID_VOCABULARY_OR_EMPTY')
+            bits = np.unpackbits(np.frombuffer(packed, dtype=np.uint8), bitorder='little', count=size)
+            host_allowed = torch.from_numpy(bits.view(np.bool_))
+        else:
+            # Older frozen runtimes ignore the requested encoding.
+            host_allowed = torch.tensor(response['allowed'], dtype=torch.bool, device='cpu')
         for token in self.eos:
             host_allowed[token] = response['can_finish']
         allowed_tokens = int(host_allowed.sum())

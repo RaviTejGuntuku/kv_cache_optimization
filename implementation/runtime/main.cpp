@@ -20,6 +20,22 @@
 #include "fieldwise_record.hpp"
 using J = nlohmann::ordered_json;
 struct Stop { J response; };
+J local_mask_response(const std::vector<bool>& allowed,bool can_finish,const J& command) {
+    J response={{"status","stream_mask"},{"can_finish",can_finish}};
+    if(command.value("mask_encoding",std::string{})=="bitset_hex_lsb") {
+        static constexpr char hex[]="0123456789abcdef";
+        std::string packed;packed.reserve(2*((allowed.size()+7)/8));
+        for(size_t offset=0;offset<allowed.size();offset+=8) {
+            unsigned char byte=0;
+            for(size_t bit=0;bit<8 && offset+bit<allowed.size();++bit)
+                if(allowed[offset+bit]) byte|=1u<<bit;
+            packed+=hex[byte>>4];packed+=hex[byte&15];
+        }
+        response["allowed_bitset_hex"]=packed;
+        response["vocabulary_size"]=allowed.size();
+    } else response["allowed"]=allowed;
+    return response;
+}
 void error(const std::string& code, const std::string& detail) {
     throw Stop{J{{"status","error"},{"code",code},{"message",detail}}};
 }
@@ -534,7 +550,7 @@ struct Executor {
                         {"single_byte_coverage",local_answers.vocabulary->byte_coverage()},
                         {"completion_token_upper_bound",bound()}}.dump()<<'\n'<<std::flush;
                 } else if(operation=="mask") {
-                    J mask=J::array();
+                    std::vector<bool> mask;
                     if(command.contains("vocabulary")) {
                         for(const auto& token:command.at("vocabulary")) {
                             const auto wire=bytes(token);bool allowed=false;
@@ -550,8 +566,9 @@ struct Executor {
                         }
                         mask=allowed;
                     }
-                    std::cout<<J{{"status","stream_mask"},{"allowed",mask},{"can_finish",complete()},
-                        {"completion_token_upper_bound",bound()}}.dump()<<'\n'<<std::flush;
+                    auto response=local_mask_response(mask,complete(),command);
+                    response["completion_token_upper_bound"]=bound();
+                    std::cout<<response.dump()<<'\n'<<std::flush;
                 } else if(operation=="accept") {
                     accept(bytes(command.at("bytes")));size_t minimum=SIZE_MAX;
                     for(const auto& f:frontiers) minimum=std::min(minimum,f.minimum_completion_bytes());
@@ -593,8 +610,8 @@ struct Executor {
                     std::cout<<J{{"status","stream_vocabulary"},{"single_byte_coverage",local_answers.vocabulary->byte_coverage()}}.dump()<<'\n'<<std::flush;
                 } else if(operation=="mask") {
                     if(!local_answers.vocabulary) error("INVALID_REQUEST","Register vocabulary first");
-                    std::cout<<J{{"status","stream_mask"},{"allowed",scalar.mask(frontier,*local_answers.vocabulary)},
-                        {"can_finish",scalar.complete(frontier)}}.dump()<<'\n'<<std::flush;
+                    std::cout<<local_mask_response(scalar.mask(frontier,*local_answers.vocabulary),
+                        scalar.complete(frontier),command).dump()<<'\n'<<std::flush;
                 } else if(operation=="accept") {
                     if(!scalar.accept(frontier,command.at("bytes").get<std::vector<unsigned char>>())) error("MODEL_OUTPUT_INVALID","Scalar leaves feasible array frontier");
                     std::cout<<J{{"status","need_local_input"},{"prefix_bytes",scalar.bytes()},{"can_finish",scalar.complete(frontier)}}.dump()<<'\n'<<std::flush;

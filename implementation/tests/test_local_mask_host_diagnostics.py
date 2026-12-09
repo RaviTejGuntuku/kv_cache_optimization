@@ -38,7 +38,7 @@ class HostDiagnosticsTests(unittest.TestCase):
                             self.assertTrue(torch.equal(logits, expected_logits))
                             self.assertEqual(int(logits.argmax()), int(expected_logits.argmax()))
                             self.assertEqual(engine.steps, [expected])
-                            runtime.send.assert_called_once_with({'op':'mask'})
+                            runtime.send.assert_called_once_with({'op':'mask', 'mask_encoding':'bitset_hex_lsb'})
 
     def test_empty_and_wrong_size_masks_still_fail(self):
         for bits in ([False]*6, [True]*7):
