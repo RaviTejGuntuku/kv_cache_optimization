@@ -623,3 +623,19 @@ Monitor 2026-12-09T20:24:31Z: full release=False; (model, cells, confirmed stopp
 ## Per-hole rerun active — 2026-12-09
 
 Explicit user-authorized targeted rerun. Existing Secure A100 pods restarted via maintained interactive START: qwen8b rt6slyqmjwdsl3 (154.54.102.53:12077), qwen4b 7y0m7my24649mc (154.54.102.47:18416), $2.19/h each. Both RUNNING, setup in progress; 0 measured cells. Guards and administrative deadlines remain disabled per user instruction; stop manually when work completes. New results root experiments/results/schemamason-per-hole-20261209; raw/<model> synced incrementally, pilot and full measured results remain separate from historical cohort. Local 65 regressions pass; Qwen8 sweep 60/60 yields 13 admissions (8 old +5 recovered), 40 context refusals, 7 preparation/AOT refusals. Qwen4 sweep in progress. Twelve initial adversarial checks passed (3 tasks x 2 selectors x 2 tokenizers); additional two recovered tasks under stress. GPU smoke plus three-task generation pilot required before release.
+
+Monitor 2026-12-09T20:31:46Z: full release=False; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 0, False, False), ('qwen4b', 1, False, False)]. Detail: schemamason-per-hole-20261209/live-status.json.
+
+Monitor 2026-12-09T20:32:20Z: full release=False; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 3, False, False), ('qwen4b', 3, False, False)]. Detail: schemamason-per-hole-20261209/live-status.json.
+
+Monitor 2026-12-09T20:33:28Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 3, False, False), ('qwen4b', 3, False, False)]. Detail: schemamason-per-hole-20261209/live-status.json.
+
+Monitor 2026-12-09T20:34:02Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 3, False, False), ('qwen4b', 4, False, False)]. Detail: schemamason-per-hole-20261209/live-status.json.
+
+Monitor 2026-12-09T20:34:35Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 9, False, False), ('qwen4b', 9, False, False)]. Detail: schemamason-per-hole-20261209/live-status.json.
+
+Monitor 2026-12-09T20:35:11Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 11, False, False), ('qwen4b', 11, False, False)]. Detail: schemamason-per-hole-20261209/live-status.json.
+
+## USER STOPPED — 2026-12-09 14:36 Central
+
+User explicitly requested stopping work. Both experiment pods confirmed EXITED: rt6slyqmjwdsl3 (Qwen8) and 7y0m7my24649mc (Qwen4). Compute billing ended; disks retained. Both final guard syncs verified zero remaining differences. Final copies under experiments/results/schemamason-per-hole-20261209/raw/<model>/<pod>/__remote_paths/workspace/schemamason-per-hole/results/. Monitor stopped; local stress work stopped/finished. This rerun is INCOMPLETE: three GPU pilot tasks/model passed, but control M-eval-140 exposed LOCAL_TOKEN_BUDGET_MISMATCH and workers were halted. Do not claim this repair fully validated or merge the partial run into the completed 480-cell cohort. No further investigation, provisioning, or reruns authorized by the stop request. See USER_STOPPED.json.
