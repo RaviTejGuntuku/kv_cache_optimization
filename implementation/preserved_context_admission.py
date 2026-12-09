@@ -19,7 +19,7 @@ from implementation.semantic_question_prompt import (build_context, _annotation_
 from implementation.prompt_model_catalog import adapt_context
 from implementation.sequential_holes import CHAT_TEMPLATE_OPTIONS
 
-VERSION = 'preserved-local-context-v1'
+VERSION = 'preserved-local-context-v3'
 
 
 def size(text):
@@ -98,9 +98,14 @@ class PreservedPromptAdmission:
         self.controller_path=max((size(k.replace('~','~0').replace('/','~1')) for k in names),default=0)+1
         # Numeric bounds also appear outside the constraints paragraph (v3's
         # minimum-length advice and generated COUNT constraints).
-        numeric_bytes=sum(len(str(v)) for n in nodes for v in n.values()
-                          if isinstance(v,(int,float)) and not isinstance(v,bool))
-        self.fixed=2*fixed_text(render_local_question)+2*fixed_text(prompt_packet)+fixed_text(lower_decision)+4*numeric_bytes
+        numeric_bytes=max((len(str(v)) for n in nodes for v in n.values()
+                          if isinstance(v,(int,float)) and not isinstance(v,bool)),default=1)
+        # Each renderer literal is used once; per-entry loop delimiters are
+        # charged in menu/exclusions. Only the additional-field instruction
+        # from prompt_packet can occur twice (description and domain rule).
+        packet_repeat=max(size(n.value)+1 for n in ast.walk(ast.parse(inspect.getsource(prompt_packet)))
+                          if isinstance(n,ast.Constant) and isinstance(n.value,str))
+        self.fixed=fixed_text(render_local_question)+fixed_text(prompt_packet)+packet_repeat+fixed_text(lower_decision)+4*numeric_bytes
         self.document_bytes=artifact['plan']['completion_max_bytes']
         self.index_bytes=len(str(max(0,capacity-1)))
         from implementation.literal_choice_prompt import literal_inventory

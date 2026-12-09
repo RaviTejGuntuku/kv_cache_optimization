@@ -42,7 +42,7 @@ def run(evaluator, tasks, bundle):
         systems=systems, tasks=[t['id'] for t in tasks], scheduled=total,
         repetitions=1, reasoning=False, decoding='greedy', strict_determinism=True,
         xgrammar_any_order={s: s == 'xgrammar_any_order' for s in systems if s.startswith('xgrammar_')}, xgrammar_jump_forward=True,
-        template_sha256=bundle.sha256, admission='preserved-local-context-v1; request-level pre-generation admission'))
+        template_sha256=bundle.sha256, admission='preserved-local-context-v3; request-level pre-generation admission'))
     for index, (task, system) in enumerate(schedule(tasks, systems), 1):
         evaluator.seconds_remaining()
         cell = args.output/'evaluations'/f'{task["id"]}__{system}'
