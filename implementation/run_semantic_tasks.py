@@ -59,6 +59,11 @@ def exact_json(value):
     if isinstance(value, dict):
         return '{' + ','.join(json.dumps(k) + ':' + exact_json(v) for k, v in value.items()) + '}'
     if isinstance(value, list):
+        # Capacity histograms and DFA rows can contain hundreds of thousands
+        # of exact integers. The C encoder preserves their spelling and order
+        # without a separate Python encoder invocation for every entry.
+        if all(type(v) is int for v in value):
+            return json.dumps(value, separators=(',', ':'), allow_nan=False)
         return '[' + ','.join(exact_json(v) for v in value) + ']'
     return json.dumps(value, ensure_ascii=False, allow_nan=False)
 

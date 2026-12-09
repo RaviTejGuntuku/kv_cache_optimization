@@ -14,7 +14,8 @@ from implementation.mask_modes import make_engine, syntax_schema
 
 
 def key(spec):
-    spec = deepcopy(spec)
+    # Only top-level normalization follows; nested DFA tables are read-only.
+    spec = dict(spec)
     spec.pop('max_value_bytes', None)
     spec.pop('prepare_exclusions', None)
     if spec.get('min_chars') == 0:

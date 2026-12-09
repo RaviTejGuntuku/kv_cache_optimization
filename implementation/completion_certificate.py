@@ -6,7 +6,7 @@ are rejected rather than silently assigned an optimistic bound. C++ execution
 must enforce the attached local bounds; the returned root limit is derived.
 """
 from copy import deepcopy
-from collections import deque
+from collections import Counter, deque
 import hashlib
 import struct
 
@@ -69,6 +69,9 @@ def _dfa_histogram(node, maximum, saturation):
         raise CompletionUncertified('Invalid DFA shape')
     current = [0] * len(transitions)
     current[0] = 1
+    # Several bytes can reach the same state. Preserve their multiplicity while
+    # performing one saturated addition per destination rather than per byte.
+    edges = [Counter(target for target in row if target >= 0) for row in transitions]
     counts = []
     for _ in range(maximum + 1):
         counts.append(min(saturation, sum(c for c, yes in zip(current, accepting) if yes)))
@@ -76,11 +79,16 @@ def _dfa_histogram(node, maximum, saturation):
         for q, count in enumerate(current):
             if not count:
                 continue
-            for target in transitions[q]:
-                if target >= 0:
-                    if target >= len(nxt):
-                        raise CompletionUncertified('Invalid DFA transition')
-                    nxt[target] = min(saturation, nxt[target] + count)
+            for target, multiplicity in edges[q].items():
+                if target >= len(nxt):
+                    raise CompletionUncertified('Invalid DFA transition')
+                nxt[target] = min(saturation, nxt[target] + count * multiplicity)
+        # This recurrence is deterministic. An unchanged complete state vector
+        # is a fixed point, so every remaining length has the same exact capped
+        # count. Equal accepted totals alone would not justify this shortcut.
+        if nxt == current:
+            counts.extend([counts[-1]] * (maximum + 1 - len(counts)))
+            break
         current = nxt
     return counts
 
