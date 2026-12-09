@@ -1,5 +1,6 @@
 """Exercise the maintained guard's actual selector without RunPod API calls."""
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -8,6 +9,29 @@ import unittest
 
 
 class PodResolutionTests(unittest.TestCase):
+    def test_manual_stop_cannot_overlap_scheduled_guard(self):
+        with tempfile.TemporaryDirectory() as directory:
+            lock = Path(directory)/'our-study.lock'
+            lock.mkdir()
+            env = dict(PATH=os.environ['PATH'], HOME=directory, RUNPOD_API_KEY='test',
+                       RUNPOD_SSH_KEY='test', RUNPOD_STATE_DIR=directory, RUNPOD_POD_NAME='our-study')
+            result = subprocess.run(['bash', 'scripts/runpod_idle_guard.sh', '--stop'],
+                                    env=env, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn('Another guard is running', result.stderr)
+            self.assertTrue(lock.is_dir())
+            self.assertFalse((Path(directory)/'our-study.state').exists())
+
+    def test_manual_stop_holds_lock_until_state_saved(self):
+        script = Path('scripts/runpod_idle_guard.sh').read_text()
+        body = script.split('  stop)\n', 1)[1].split('    ;;', 1)[0]
+        with tempfile.TemporaryDirectory() as directory:
+            lock = Path(directory)/'stop.lock'
+            harness = 'LOCK_DIR="$1"; stop_session() { test -d "$LOCK_DIR"; };\n' + body
+            result = subprocess.run(['bash', '-e', '-c', harness, 'bash', str(lock)], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertFalse(lock.exists())
+
     def select(self, payload):
         script=Path('scripts/runpod_idle_guard.sh').read_text()
         marker='python3 - "$RUNPOD_POD_NAME" "$json_file" <<\'PY\'\n'

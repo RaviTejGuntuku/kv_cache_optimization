@@ -965,6 +965,11 @@ case "$MODE" in
     start_pod
     ;;
   stop)
+    if ! mkdir "$LOCK_DIR" 2>/dev/null; then
+      echo "Another guard is running; retry after it finishes." >&2
+      exit 1
+    fi
+    trap 'rmdir "$LOCK_DIR"' EXIT
     stop_session
     ;;
   bootstrap)
