@@ -30,3 +30,5 @@ Local M-eval-088 preparation with the first two fixes completed in 17.44 seconds
 ## Partial run preserved
 
 User-requested stop confirmed both pods EXITED: Qwen8 jnlebmmkco14e2 and Qwen4 bhi27qtzdu3i75. Final guard syncs verified zero remaining differences. The old run has 16 and 29 completed cells respectively; current reserved cells were interrupted by the explicit stop, not retried silently. Evidence: `experiments/results/schemamason-qwen-final-20261209/user-requested-stop.json` and per-pod raw directories. User had explicitly disabled automatic guards and accepted continued billing; manual stop used maintained lifecycle tooling.
+
+Final checkpoint: 64 regression tests passed. Five actual-Qwen-tokenizer CPU checks preserve the original required_context_tokens and admission outcomes exactly: M088 16.75s, M086 16.71s, M368 16.09s, M364 24.69s, and admitted M140 2.94s. These are Mac preparation measurements; matched GPU-host validation is separately gated. Fresh two-A100 cohort uses experiments/results/schemamason-preparation-fix-20261209.

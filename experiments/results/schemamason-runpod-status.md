@@ -379,3 +379,15 @@ Two Secure A100-SXM4-80GB pods allocated via maintained interactive CREATE: Qwen
 ## Presentation uptime authorized — 2026-12-09T18:14:25.555564+00:00
 
 User explicitly requests keeping the live demo available through the December 9, 5 p.m. America/Chicago presentation. Keep demo pod y36f31k9g9ua4y and its model server running; do not stop at 2 p.m. or automatically at 5 p.m. No automatic billing guard is enabled. Sync remains active; monitor now reconnects a dead SSH tunnel without restarting inference. Mac idle sleep is inhibited for monitor lifetime; Mac must remain open and online. Latest health check: ready, pinned Qwen3-8B, strict determinism enabled. Stop only after presentation use is finished or user requests it. This instruction concerns the dedicated demo pod, not indefinite retention of completed full-experiment pods.
+
+Monitor 2026-12-09T18:23:21Z: full release=False; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 2, False, False), ('qwen4b', 0, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:23:55Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 5, False, False), ('qwen4b', 0, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:24:29Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 8, False, False), ('qwen4b', 0, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:25:03Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 13, False, False), ('qwen4b', 3, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+Monitor 2026-12-09T18:25:37Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 15, False, False), ('qwen4b', 6, False, False)]. Detail: schemamason-preparation-fix-20261209/live-status.json.
+
+2026-12-09T12:25:56-06:00: both fresh A100 models passed GPU smoke and five-case preparation pilot; full 480-cell rerun released. Slow cases now 22–32s on GPU hosts, all token bounds/admission outcomes exact. Initial13 Qwen8 matched cells retain identical status/output/prompt+output IDs. 64 regressions pass. Pilot and initial completed rows SHA256-verified locally. Status-only monitor running; guards and administrative deadlines disabled by explicit user authorization. See schemamason-preparation-fix-20261209/VALIDATION.md.

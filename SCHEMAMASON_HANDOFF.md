@@ -1,5 +1,8 @@
 # SchemaMason handoff — December 9, 2026
 
+**LATEST: both preparation-fix GPU pilots passed; full two-Qwen run active.** 
+2026-12-09T12:25:56-06:00: both fresh A100 models passed GPU smoke and five-case preparation pilot; full 480-cell rerun released. Slow cases now 22–32s on GPU hosts, all token bounds/admission outcomes exact. Initial13 Qwen8 matched cells retain identical status/output/prompt+output IDs. 64 regressions pass. Pilot and initial completed rows SHA256-verified locally. Status-only monitor running; guards and administrative deadlines disabled by explicit user authorization. See schemamason-preparation-fix-20261209/VALIDATION.md.
+
 ## CURRENT: preparation fix and fresh rerun
 
 ## Fresh GPU cohort — 2026-12-09T12:13:31-06:00
