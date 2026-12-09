@@ -299,6 +299,14 @@ def main():
                 if path is None:
                     self.send_error(404);return
                 content=path.read_bytes();kind='application/json'
+            elif u.path=='/schemamason-results' or u.path.startswith('/schemamason-report/'):
+                directory=Path('experiments/results/schemamason-20261208/analysis').resolve()
+                filename='index.html' if u.path=='/schemamason-results' else u.path.split('/',2)[2]
+                path=(directory/filename).resolve()
+                kinds={'.html':'text/html; charset=utf-8','.png':'image/png','.json':'application/json','.csv':'text/csv','.md':'text/plain; charset=utf-8'}
+                if not path.is_relative_to(directory) or path.suffix not in kinds or not path.is_file():
+                    self.send_error(404);return
+                content=path.read_bytes();kind=kinds[path.suffix]
             elif u.path=='/targeted60-results':
                 content=Path('tools/grammar_headroom_viewer/targeted60-results.html').read_bytes();kind='text/html'
             elif u.path.startswith('/targeted60-report/'):
