@@ -1039,3 +1039,8 @@ Admission repair checkpoint v6: CPU audit now admits Qwen8B11/60, Qwen14B11/60, 
 ## 2026-12-09: explicit token-budget completion checkpoint
 
 Implemented `max_hole_tokens` (including EOS), tokenizer-linked derived wire envelopes, native local-token feasibility enforcement, preserved-context headroom admission, and whole framed-chunk pre-tokenization for fully static plans. 117 regression tests passed. Two pinned Mistral CPU adversaries terminated within 32 tokens per hole and passed context-boundary rejection. No GPU used; original measurements unchanged. See [contract and limitations](TOKEN_COMPLETION_CONTRACT.md) and `experiments/results/schemamason-token-policy-20261209/`. Full-task token-policy coverage and large-budget scaling remain open; this does not advance all broader correctness gates to complete.
+
+
+## 2026-12-09: final four-GPU token-policy run launched
+
+User authorized final four-GPU run. Four Secure pods allocated: Qwen8 L40 g062ryeblzvrhh ($0.82/h), Qwen14 L40S u28tr7do00zr0b ($1.09/h), Mistral7 L40S 3hqxf2erwpgr2z ($1.09/h), Nemo A40 kl5i5de4wo8n2i ($0.59/h). $3.59/h total; independent maintained guards active on 60-second cadence with deadlines below three hours. Setup/smoke phase; full 960-cell release requires all four smoke gates. Explicit 4096-token holes including EOS and 8-token context headroom; one attempt/cell. Runner routing 19 tests pass; CPU full-suite audits in progress. Hardware shortages necessitated mixed GPUs across models; all arms stay matched within model. Gates remain 3/7. Evidence/status: `experiments/results/schemamason-final-token-20261209/` and `experiments/results/schemamason-runpod-status.md`.

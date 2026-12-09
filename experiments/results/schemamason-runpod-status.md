@@ -252,3 +252,21 @@ Presentation clarification: original SchemaMason schema validity remains Qwen8B5
 ## Token-policy CPU checkpoint — 2026-12-09
 
 Implemented explicit tokenizer-linked hole token budgets, EOS reservation, strict preserved-context admission with configurable token headroom, and pre-tokenized framed prompts for fully static plans. Pinned Mistral scalar and collection adversaries both terminated with schema-valid JSON at 32 tokens per hole; strict boundary rejected before generation. Evidence: `experiments/results/schemamason-token-policy-20261209/`; contract and limitations: `docs/optimization/TOKEN_COMPLETION_CONTRACT.md`. This is a separate policy cohort; original benchmark numbers are unchanged. No GPU provisioned for this work. Last confirmed pod `ubm0odyd1o6z88` remains recorded EXITED; no new live status query was needed for this CPU work. Full-task coverage, original-eight token-policy rerun, and large-budget compilation scaling remain unvalidated.
+
+
+## Final token-policy run — 2026-12-09 06:34 Central
+
+Launching a new four-model/four-arm cohort with `max_hole_tokens=4096` including EOS, context headroom 8, BF16, strict greedy seed 0, one attempt/cell and both direct timing windows. All four model smoke gates must pass before release of the 960 scheduled cells. CPU admission audits are running for all four pins.
+
+| Model | Pod | GPU | Compute/hour | Progress | Confirmed stopped |
+|---|---|---|---|---|---|
+| Qwen3-8B | g062ryeblzvrhh | L40 | $0.82 | bootstrap; 0/240 | No, RUNNING |
+| Qwen3-14B | u28tr7do00zr0b | L40S | $1.09 | bootstrap; 0/240 | No, RUNNING |
+| Mistral-7B | 3hqxf2erwpgr2z | L40S | $1.09 | bootstrap; 0/240 | No, RUNNING |
+| Mistral-Nemo | kl5i5de4wo8n2i | A40 | $0.59 | bootstrap; 0/240 | No, RUNNING |
+
+Stock changed during provisioning: first L40 accepted, second L40 rejected; two L40S accepted, third L40S rejected. No duplicate live runs found. Four dedicated maintained guards loaded with separate profiles/state, 60-second cadence, successful exits, and 10,740-second hard session limits (one minute below three hours). Current confirmed active spend $3.00/hour compute.
+
+Run root: `experiments/results/schemamason-final-token-20261209/`. Raw sync roots: `raw/qwen8b`, `raw/qwen14b`, `raw/mistral7b`, `raw/mistralnemo` beneath that directory. No raw measurements yet. Remote results: `/workspace/schemamason-final-token/results`. Source manifest frozen locally. Hardware differs across models; compare arms within each model/GPU only.
+
+Final allocation confirmed 06:37 Central: all four pods RUNNING, $3.59/hour compute, maximum $10.77 for three hours each plus storage. Per-pod deadlines and guard profiles: `experiments/results/schemamason-final-token-20261209/pods.json`. Fourth pod A40 became available on a fresh catalog check. All full-run release gates remain closed during setup.
