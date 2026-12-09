@@ -138,3 +138,30 @@ Original schema outcomes and raw scores unchanged. Local evidence and judgments:
 UI verified 55 rows, all 16 model/method summaries, 75 existing failures, and an
 18-row SchemaMason filter. Includes source, output, schema and reason per verdict.
 No new GPU pod provisioned; context admission repair/eight-case rerun outstanding.
+
+## User-approved rubric decision applied — December 8 Central
+
+User explicitly directed that all nine ambiguous M-eval-462 outputs pass. Applied
+that decision plus the prior source-review verdicts to current derived reports.
+All 55 review-only cases now resolve to 34 passes and 21 failures; nine passes
+have user_rubric_override provenance. No tasks excluded or model outputs rerun.
+Original automated summary/CSV/report/figure retained under analysis/original-automatic/.
+Raw model scores and artifacts unchanged; 55 detail views gain a separate
+semantic_adjudication field. Existing 75 already-failing flagged cases stay failures.
+
+Across 240 scheduled cells/method, current schema / semantic / joint counts:
+- SchemaMason: 227 / 147 / 147 (semantic 61.3%, previously 136 passes).
+- XGrammar: 211 / 143 / 143 (semantic 59.6%, previously 136 passes).
+- llguidance: 123 / 82 / 82 (semantic 34.2%, previously 76 passes).
+- Unconstrained: 222 / 180 / 179 (semantic 75.0%, joint 74.6%).
+SchemaMason joint passes per 60: Qwen8 45, Qwen14 42, Mistral7 26, Nemo 34.
+Schema counts and measured latencies unchanged; paired joint-success cohorts
+recomputed because semantic membership changed. This is not a runtime speedup.
+
+Updated and browser-verified main dashboard, review page, M-eval-462 page, headline
+PNG/SVG, summary.json, scheduled-cells.csv, results.md and presentation-figures.zip.
+Checks: 960 rows; 55 adjudications; exactly nine overrides; unchanged schema counts;
+joint = schema AND semantics for every row. Main UI shows all 16 cohorts and the
+correct 240-cell aggregates. Opened /schemamason-results#semantic for the user.
+No new GPU resources provisioned. Context admission repair and eight-case rerun
+remain outstanding, independently of this scoring decision.
