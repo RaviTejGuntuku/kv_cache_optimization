@@ -2,7 +2,7 @@
 import unittest
 import xgrammar as xgr
 import llguidance
-from implementation.forced_tokens import xgrammar_span, llguidance_span
+from implementation.forced_tokens import xgrammar_span, llguidance_span, encode_forced_text
 
 
 class ByteTokenizer:
@@ -25,6 +25,15 @@ class ByteTokenizer:
 
 
 class ForcedTokenTests(unittest.TestCase):
+    def test_sentencepiece_prefix_preserves_exact_forced_bytes(self):
+        class Tokenizer:
+            def encode(self, text, **kwargs):
+                return {'co':[0], '\nco':[1,2,3]}[text]
+        vocab=[b' co',b' ',b'\n',b'co']
+        ids=encode_forced_text(Tokenizer(), 'co', vocab)
+        self.assertEqual(ids,[3])
+        self.assertEqual(b''.join(vocab[i] for i in ids), b'co')
+
     def setUp(self):
         self.raw = ByteTokenizer()
         self.xinfo = xgr.TokenizerInfo(self.raw.tokens, stop_token_ids=[256])

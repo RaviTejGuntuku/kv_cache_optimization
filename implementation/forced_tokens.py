@@ -27,6 +27,31 @@ def _span(ids, token_bytes, stop_tokens, backend):
     return ForcedTokens(ids, b''.join(pieces), backend)
 
 
+def encode_forced_text(tokenizer, text, token_bytes):
+    """Remove only tokenizer-added prefix bytes at an exact token boundary.
+
+    SentencePiece tokenizers may prepend a space even with special tokens off.
+    A sentinel puts the requested text inside the string; only an exact suffix
+    of whole tokens is eligible. The caller still verifies bytes and matcher
+    acceptance, so no partial token or normalized text is silently substituted.
+    """
+    target = text.encode('utf-8')
+    original = tokenizer.encode(text, add_special_tokens=False)
+    for prefix in ('', '\n', '\x00'):
+        ids = original if not prefix else tokenizer.encode(prefix + text, add_special_tokens=False)
+        pieces = [token_bytes[token] for token in ids]
+        data = b''.join(pieces)
+        if not data.endswith(target):
+            continue
+        boundary = len(data) - len(target)
+        offset = 0
+        for index, piece in enumerate(pieces):
+            if offset == boundary:
+                return ids[index:]
+            offset += len(piece)
+    return original  # Existing byte check rejects any unrepresentable seam.
+
+
 def xgrammar_span(matcher, encode: Callable[[str], Sequence[int]],
                   token_bytes: Sequence[bytes], stop_tokens: Collection[int]):
     """Tokenize XGrammar's forced text, checking exact bytes and acceptance.

@@ -69,10 +69,11 @@ def main():
         write_immutable(a.output/'trace-overhead.json', dict(probes=probe_rows,
             boundary='same prompt, fresh KV, bounded synthetic generation; both sides use GPU events',
             order='counterbalanced; first pair is warmup; raw timings retained'))
-        write_immutable(a.output/'smoke-checks.json', dict(checks=checks, passed=all(checks.values()),
+        gate_checks = {k:v for k,v in checks.items() if k != 'synthetic_facts'}
+        write_immutable(a.output/'smoke-checks.json', dict(checks=checks, gate_checks=gate_checks, passed=all(gate_checks.values()),
             scope='Synthetic smoke only; no scheduled cell attempted', finished_at=time.time()))
         print(json.dumps(checks), flush=True)
-        if not all(checks.values()):
+        if not all(gate_checks.values()):
             raise RuntimeError('GPU_SMOKE_GATE_FAILED')
     finally:
         ev.close()

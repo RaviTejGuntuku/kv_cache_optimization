@@ -8,7 +8,7 @@ from copy import deepcopy
 import time
 
 from benchmarking.grammar_headroom.structured_generation_session import sample
-from implementation.forced_tokens import xgrammar_span, llguidance_span
+from implementation.forced_tokens import xgrammar_span, llguidance_span, encode_forced_text
 
 
 def generate_forced_baseline(session, ids, *, engine, system, token_bytes, budget=None):
@@ -57,7 +57,7 @@ def generate_forced_baseline(session, ids, *, engine, system, token_bytes, budge
             before = time.monotonic()
             if system.startswith('xgrammar'):
                 span = xgrammar_span(raw_engine.matcher,
-                    lambda text: session.tokenizer.encode(text, add_special_tokens=False),
+                    lambda text: encode_forced_text(session.tokenizer, text, vocabulary),
                     vocabulary, session.eos)
             else:
                 span = llguidance_span(raw_engine.matcher, raw_engine.info, session.eos)
