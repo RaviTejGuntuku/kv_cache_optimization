@@ -137,6 +137,36 @@ def main():
         mask_pressure='sum across positions is cumulative pressure, not a probability'),indent=2))
     with (output/'scheduled-cells.csv').open('w') as f:
         writer=csv.DictWriter(f,fieldnames=list(cells[0]));writer.writeheader();writer.writerows(cells)
+    lines = ['# SchemaMason results', '',
+        'All counts use 60 scheduled tasks per model and method. Semantic and joint passes are automatic revised60-facts-v1 verdicts; unresolved review cases are not counted as passes or silently converted into factual failures.', '',
+        '| Model | Method | Schema valid | Semantic pass | Joint pass | Needs review |',
+        '|---|---|---:|---:|---:|---:|']
+    for s in summaries:
+        lines.append(f"| {s['model']} | {names[systems.index(s['system'])]} | {s['schema_valid']}/60 | {s['semantic_pass']}/60 | {s['joint_pass']}/60 | {s['needs_review']} |")
+    lines += ['', '## Paired successful latency', '',
+        'Instrumented warm window: immediately before per-request compilation/preparation through response fulfillment, including final serialization. Each comparison includes only tasks where both methods jointly passed. Baseline/SchemaMason ratios below one mean SchemaMason took longer. Different pairs have different success subsets.', '',
+        '| Model | Baseline | Paired successes | Median baseline/SchemaMason seconds ratio |',
+        '|---|---|---:|---:|']
+    for pair in paired:
+        if pair['left'] != 'ours':
+            continue
+        t = pair['jointly_successful_warm_timing']
+        ratio = f"{t['median_right_over_left']:.3f}" if t['n'] else 'N/A'
+        lines.append(f"| {pair['model']} | {pair['right']} | {t['n']} | {ratio} |")
+    lines += ['', '## Recorded outcomes', '']
+    for s in summaries:
+        lines.append(f"- {s['model']} / {s['system']}: " + ', '.join(f'{k}={v}' for k,v in s['statuses'].items()))
+    lines += ['', '## Verification and interpretation', '',
+        f"- Independently revalidated schema verdicts: {sum(c['schema_verdict_agrees'] for c in cells)}/{len(cells)} agree with recorded verdicts.",
+        f"- Trace audit: {sum(a['calls'] for a in audits)} calls, {sum(a['positions'] for a in audits)} output positions, {sum(a['prompt_pairs'] for a in audits)} baseline prompt-pair comparisons; {sum(len(a['issues']) for a in audits)} issues. See summary.json for details.",
+        '- Every included model requires a passing local SHA-256 verification record before this report runs.',
+        '- Compiler rejection, generation deadlines, context exhaustion, and GPU memory errors remain outcomes. No scheduled cell was retried.',
+        '- The Mistral-7B tokenizer forced-span fix was deployed before its scheduled cells; other models retain their earlier frozen source. Per-model source hashes preserve this difference.',
+        '- Trace-overhead smoke probes use the same short synthetic prompt and GPU events on both sides; they do not estimate all instrumentation overhead on long workloads.',
+        '- Constructor-serialized document tokens and model answers are separate representations; their counts must not be added as if they were one generated stream.',
+        '- Detailed warm/cold timing, token work, mask-pressure aggregates, and pairwise joint-pass differences are in summary.json; per-cell values and exact raw paths are in scheduled-cells.csv.',
+        '- Cold window: artifact ready and fresh document KV through response fulfillment. CPU/GPU substage durations can overlap and must not be summed into wall totals.', '']
+    (output/'results.md').write_text('\n'.join(lines))
     print(output)
 
 
