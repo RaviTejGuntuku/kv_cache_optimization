@@ -1049,3 +1049,8 @@ User authorized final four-GPU run. Four Secure pods allocated: Qwen8 L40 g062ry
 ## 2026-12-09: final GPU launch blocked after safe setup stop
 
 Nemo setup hit the mounted-filesystem `dune clean` rmdir failure. Removed the unnecessary clean (deployment excludes Mac build caches); shell syntax validates. Mistral7 passed operational four-arm GPU smoke with token-policy checks, schema conformance, prompt equality and direct timing windows; synthetic factual check remained false and visible. Full 960-cell gate was never released. Monitor synced evidence and stopped all four pods; all EXITED confirmed. All four subsequent maintained-tool restart requests failed HTTP400 for insufficient free host GPUs. No compute remains running and no automated restart is armed. Qwen14 disk retained because final shutdown sync changed; other guard syncs reported zero diffs. Original results unchanged. CPU token-policy admission audits still running locally. Gates3/7 unchanged; next step is capacity recovery and remaining three model smoke gates with the corrected setup.
+
+
+## December 9 — historical timeout token-policy repetitions
+
+B-kb_859_Normalized is the single historical Mistral7 timeout (253 calls; 300-second generation deadline). Completed token-policy audit rejects this case and all eight original context exhaustions. Five fresh CPU admission repetitions started in `experiments/results/schemamason-timeout-token-repeats-20261209/`; not GPU timing results. GPU repeats blocked by request admission, whose bound estimates 300314764 holes for this task. No new pod provisioned. Guard dry-run resolves an EXITED pod without SSH. Gates 3/7; investigate conservative structural/prompt expansion before admitted GPU repetition.
