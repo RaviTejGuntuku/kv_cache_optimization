@@ -50,8 +50,12 @@ def measure(ev, task, bundle, destination):
             row['legacy_semantic_score'] = row.pop('semantic_score', None)
             row['semantic_score'], row['semantic_extraction'] = semantic_result(task, row, score)
             row.update(measurement_mode=mode, retries=0, fresh_document_kv=True)
-            row.setdefault('timing', {}).update(measured_end_to_end_seconds=elapsed,
-                includes_schema_preparation=mode=='cold', schema_preparation_seconds=prep['preparation_seconds'] if mode=='cold' else 0)
+            timing = row.setdefault('timing', {})
+            preparation_seconds = prep['preparation_seconds'] if mode=='cold' else 0
+            timing.update(measured_end_to_end_seconds=(timing['validated_request_seconds']+preparation_seconds
+                if 'validated_request_seconds' in timing else elapsed),
+                instrumented_wrapper_seconds=elapsed, includes_schema_preparation=mode=='cold',
+                schema_preparation_seconds=preparation_seconds)
             row['joint_valid'] = row.get('schema_valid') is True and row['semantic_score'].get('passed') is True
             write_immutable(destination/mode/'result.json', row)
             rows.append(row)
