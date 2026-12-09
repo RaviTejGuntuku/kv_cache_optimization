@@ -102,7 +102,9 @@ class LocalEvaluator:
             template_sha256=hashlib.sha256(self.tokenizer.get_chat_template().encode()).hexdigest()))
 
     def seconds_remaining(self):
-        seconds = min(self.args.generation_seconds, self.args.session_deadline-time.time())
+        seconds = self.args.generation_seconds
+        if self.args.session_deadline is not None:
+            seconds = min(seconds, self.args.session_deadline-time.time())
         if seconds <= 0:
             raise TimeoutError('ADMINISTRATIVE_SESSION_LIMIT')
         return seconds
@@ -214,7 +216,8 @@ def main():
     p.add_argument('--ids', nargs='+')
     p.add_argument('--seed', type=int, default=0)
     p.add_argument('--generation-seconds', type=float, default=300)
-    p.add_argument('--session-deadline', type=float, required=True)
+    p.add_argument('--session-deadline', type=float,
+                   help='Optional administrative epoch deadline; omitted only for explicitly authorized uncapped sessions')
     p.add_argument('--source-revision', required=True)
     p.add_argument('--dry-run', action='store_true')
     p.add_argument('--strict-determinism', action='store_true')

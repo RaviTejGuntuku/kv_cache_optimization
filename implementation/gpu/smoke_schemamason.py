@@ -10,7 +10,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--model', required=True)
     p.add_argument('--output', type=Path, required=True)
-    p.add_argument('--session-deadline', type=float, required=True)
+    p.add_argument('--session-deadline', type=float)
     p.add_argument('--max-hole-tokens', type=int)
     p.add_argument('--context-headroom-tokens',type=int,default=0)
     a = p.parse_args()

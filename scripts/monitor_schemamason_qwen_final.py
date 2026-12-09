@@ -2,15 +2,17 @@
 import hashlib
 import base64
 import json
+import os
 from pathlib import Path
 import shlex
 import subprocess
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-RUN = ROOT / 'experiments/results/schemamason-qwen-final-20261209'
-REMOTE = '/workspace/schemamason-final-token/results'
+RUN = Path(os.environ.get('SCHEMAMASON_RUN_ROOT', ROOT / 'experiments/results/schemamason-qwen-final-20261209'))
 PODS = json.loads((RUN / 'pods.json').read_text())
+REMOTE = PODS[0].get('remote_results', '/workspace/schemamason-final-token/results')
+assert all(p.get('remote_results', REMOTE) == REMOTE for p in PODS)
 KEY = str(Path.home() / '.ssh/id_ed25519')
 
 
@@ -134,7 +136,8 @@ def main():
                 states[key] = snapshot(pod)
                 sync(pod, final=states[key]['exit'] is not None)
                 if not states[key].get('released') and states[key].get('smoke', {}) and states[key]['smoke'].get('passed') and not states[key]['exit']:
-                    extend_waiting_worker(pod)
+                    if pod['worker_deadline'] is not None:
+                        extend_waiting_worker(pod)
                     if not (RUN / 'HOLD_FULL_RUN').exists():
                         ssh(pod, 'touch ' + REMOTE + '/RELEASE_FULL_RUN')
                         states[key]['released'] = True

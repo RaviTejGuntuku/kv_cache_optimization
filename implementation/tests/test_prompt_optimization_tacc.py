@@ -28,6 +28,11 @@ class PromptOptimizationTests(unittest.TestCase):
         evaluator.counter=0;evaluator.reflections=0
         return evaluator
 
+    def test_no_administrative_deadline_preserves_generation_cap(self):
+        evaluator = self.evaluator(Path('.'))
+        evaluator.args.session_deadline = None
+        self.assertEqual(evaluator.seconds_remaining(), 300)
+
     def test_split_rejects_overlap_unknown_duplicate_and_empty(self):
         tasks=[{'id':name} for name in ('a','b','c')]
         split={'train':['a'],'validation':['b'],'screen':['c']}
