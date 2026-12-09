@@ -1072,3 +1072,7 @@ The eight TOKEN_FIELDWISE_COMPLETION_UNCERTIFIED records (four tasks on each Qwe
 ## Context admission overconservatism audit — 2026-12-09
 
 See CONTEXT_ADMISSION_OVERCONSERVATISM.md. Of 45 refusals/model, 14 have small modeled hole counts but inflated generic prompt envelopes; 31 expand open-object navigation to over 100000 holes. M-eval-277 charges the same named scalar prompt 506 vs 28539 tokens across static/generic branch records. No admission change or new GPU run; preserve certified all-path upper bounds while replacing global envelopes with path-sensitive bounds. Gates remain 3/7.
+
+## Per-hole repair validated locally; GPU pilot running — 2026-12-09
+
+Source ac67b3785 fixes shared-path generic overcharging and enforces explicit per-hole token caps in both Python and C++ local masks. A seeded random whitespace test caught the missing C++ cap in the first patch; corrected before GPU measurements. 66 regressions and 20 real-tokenizer adversarial checks pass. Both 60-task CPU sweeps admit 13 rather than 8, recovering M-eval-277, M-eval-283, M-eval-290, M-eval-293 and T12. Forty context and seven AOT/preparation refusals remain per model. Two existing Secure A100 pods restarted at $2.19/h each; no new duplicate pods. GPU smoke/pilot in progress, full release held; guards disabled per prior user instruction. See experiments/results/schemamason-per-hole-20261209/CONFIGURATION_AND_RESULTS.md and CPU_VALIDATION.json. Gates remain 3/7.

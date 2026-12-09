@@ -613,3 +613,13 @@ Both models completed 240/240 cells, worker exit 0. Raw results synced locally u
 ## Final analysis — December 9, 2026
 
 480/480 cells complete and verified; both experiment pods EXITED. Reproducible local report: schemamason-preparation-fix-20261209/analysis/RESULTS.md; browser dashboard: schemamason-preparation-fix-20261209/analysis/index.html; slide-ready PNG/SVG and all-graphs.pdf; all 480 cell records in schemamason-preparation-fix-20261209/analysis/cells.csv. SchemaMason: 8/60 valid outputs, 7/60 joint schema+semantic passes, 1 unresolved semantic score per model; 45 context refusals and 7 AOT/compiler refusals per model. Matched schema-valid precompiled speedup vs XGrammar: 1.484x (8B), 1.431x (4B), n=8 each; compilation-inclusive 0.792x / 0.771x (slower). One measurement per cell, no stability claim. CPU masking on M-eval-140 is 7.1–7.3s of a 14.7s request. Broader gates remain 3/7.
+
+Monitor 2026-12-09T20:23:24Z: full release=False; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 0, False, True), ('qwen4b', 0, False, True)]. Detail: schemamason-per-hole-20261209/live-status.json.
+
+Monitor 2026-12-09T20:23:57Z: full release=False; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 0, False, False), ('qwen4b', 0, False, True)]. Detail: schemamason-per-hole-20261209/live-status.json.
+
+Monitor 2026-12-09T20:24:31Z: full release=False; (model, cells, confirmed stopped, monitor error)=[('qwen8b', 0, False, False), ('qwen4b', 0, False, False)]. Detail: schemamason-per-hole-20261209/live-status.json.
+
+## Per-hole rerun active — 2026-12-09
+
+Explicit user-authorized targeted rerun. Existing Secure A100 pods restarted via maintained interactive START: qwen8b rt6slyqmjwdsl3 (154.54.102.53:12077), qwen4b 7y0m7my24649mc (154.54.102.47:18416), $2.19/h each. Both RUNNING, setup in progress; 0 measured cells. Guards and administrative deadlines remain disabled per user instruction; stop manually when work completes. New results root experiments/results/schemamason-per-hole-20261209; raw/<model> synced incrementally, pilot and full measured results remain separate from historical cohort. Local 65 regressions pass; Qwen8 sweep 60/60 yields 13 admissions (8 old +5 recovered), 40 context refusals, 7 preparation/AOT refusals. Qwen4 sweep in progress. Twelve initial adversarial checks passed (3 tasks x 2 selectors x 2 tokenizers); additional two recovered tasks under stress. GPU smoke plus three-task generation pilot required before release.
