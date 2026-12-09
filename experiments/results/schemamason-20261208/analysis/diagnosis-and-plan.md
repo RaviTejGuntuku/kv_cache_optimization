@@ -30,7 +30,7 @@
 
 **Acceptance:** Mask equivalence and identical greedy tokens on deterministic regression traces; preserve removed-mass accounting and EOS behavior. Then measure end-to-end paired latency and validity on held-out tasks, including instrumentation-on/off conditions. A local microbenchmark alone is not a GPU speedup claim.
 
-**Status:** A measured hot region and concrete source path are identified today; the contribution of each subcomponent is not isolated yet.
+**Status:** Implemented compact bitset transport for local and fieldwise native masks, host-side diagnostics, and removal of scalar-mask copies/repeated reductions. Native build and 46 targeted tests passed. CPU transport microbenchmark records 767720→32818 bytes and 6.37→0.10 ms at 131072 entries. This excludes native computation/encoding, IPC and GPU; end-to-end GPU validation remains outstanding. Prompts and effective masks are preserved.
 
 ## P2 — Reduce artifact preparation without changing the comparison silently
 

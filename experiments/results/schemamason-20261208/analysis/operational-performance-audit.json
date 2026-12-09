@@ -39,5 +39,17 @@
   ],
   "implemented": "LocalAnswerEngine computes mask hash, cardinality and EOS diagnostics from the original host mask, then uploads once. Argmax is computed once. Effective mask, removed-mass calculation, prompt construction and decoding settings are unchanged.",
   "validation": "27 targeted CPU tests passed, including exact mask/logit/greedy-choice/fingerprint/mass equivalence and native compiler/runtime regressions. CUDA equivalence test runs automatically when CUDA is available; not exercised on this Mac.",
-  "limitations": "No measured GPU speedup or end-to-end generated-token equivalence claim yet. Host and GPU timing regions overlap and cannot be added or subtracted as independent costs. Context-admission correctness remains unresolved."
+  "limitations": "No measured GPU speedup or end-to-end generated-token equivalence claim yet. Host and GPU timing regions overlap and cannot be added or subtracted as independent costs. Context-admission correctness remains unresolved.",
+  "additional_optimizations": {
+    "native_transport": "Opt-in LSB-first hex bitsets replace per-vocabulary JSON boolean arrays in both local-answer and fieldwise-record mask responses. Legacy callers retain the original format; the Python client accepts old frozen runtimes.",
+    "scalar_mask_engine": "Removed original-logit clone and masked-output copy. Reuse one argmax and the existing CPU mask snapshot for count, EOS and fingerprint diagnostics. Probability reductions remain unchanged.",
+    "verification": "Native runtime rebuilt. 46 targeted tests passed, including native old/new mask equivalence at every scripted token state, fieldwise unique records, EOS, greedy selection, fingerprints, removed mass and context admission. Scalar mask tests rechecked after adding an exact fingerprint assertion: 13 passed.",
+    "cpu_microbenchmark": "At 131072 entries: payload 767720 to 32818 bytes; median JSON decode/host construction/hash 0.006373914550931658 to 0.00010307915072189644 seconds. Synthetic CPU component measurement only; excludes native computation/encoding, IPC and GPU.",
+    "raw_microbenchmark": "mask-transport-cpu-benchmark.json",
+    "source_commits": [
+      "3c0e2c82a",
+      "836701bfc"
+    ],
+    "gpu_validation": "Not run; no new pod provisioned. End-to-end speedup and model trajectory equivalence remain unmeasured."
+  }
 }

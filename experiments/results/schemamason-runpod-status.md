@@ -99,3 +99,20 @@ removed-mass formula, precision or decoding setting change. 27 targeted CPU test
 passed; exact GPU trajectory equivalence and latency benefit are not yet measured.
 No new GPU pod provisioned; eight-case correctness rerun still outstanding.
 Audit: `experiments/results/schemamason-20261208/analysis/operational-performance-audit.json`.
+
+## Additional prompt-preserving optimizations — December 8 Central
+
+Commits 3c0e2c82a and 836701bfc remove scalar-mask tensor copies/repeated
+diagnostic reductions and add compact native mask transport for both local answers
+and fieldwise records. Older callers retain boolean-array responses; the client
+also accepts older frozen runtimes. No prompt sequence or mask semantics changed.
+Native runtime rebuilt; 46 targeted tests passed, comparing both transport formats
+at actual scripted token states, including fieldwise unique records. Scalar tests
+rechecked after adding fingerprint assertion: 13 passed (overlap, not extra cases).
+
+CPU component benchmark, 131072 entries: 767720→32818 payload bytes; median
+decode/construction/hash 6.37→0.10 ms. Excludes native computation/encoding, IPC and
+GPU, so this is NOT an end-to-end speedup. Raw local artifact:
+`experiments/results/schemamason-20261208/analysis/mask-transport-cpu-benchmark.json`.
+No new billed session started. Original GPU results unchanged; context-admission
+repair and the authorized eight-case corrected rerun remain outstanding.
