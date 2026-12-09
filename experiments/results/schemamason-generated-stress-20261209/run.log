@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/analysis/schemamason_generated_termination_stress.py", line 73, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/analysis/schemamason_generated_termination_stress.py", line 53, in main
+    session=Selector(tok,vocabulary,1_000_000,'',strategy)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/analysis/schemamason_termination_stress.py", line 36, in __init__
+    super().__init__(tok,vocab,context);self.model_id=model
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/analysis/schemamason_adversarial_termination.py", line 35, in __init__
+    self.eos = {tokenizer.eos_token_id}
+                ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ByteChatTokenizer' object has no attribute 'eos_token_id'

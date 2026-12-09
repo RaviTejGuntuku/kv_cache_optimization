@@ -20,7 +20,7 @@ from implementation.semantic_question_prompt import (build_context, _annotation_
 from implementation.prompt_model_catalog import adapt_context
 from implementation.sequential_holes import CHAT_TEMPLATE_OPTIONS
 
-VERSION = 'preserved-local-context-v3'
+VERSION = 'preserved-local-context-v4'
 
 
 def size(text):
@@ -28,11 +28,18 @@ def size(text):
 
 
 def fixed_text(function):
-    # Each fixed instruction is charged, including mutually exclusive branches.
-    # Repeated option/field/exclusion entries are charged separately below.
-    strings = [n.value for n in ast.walk(ast.parse(inspect.getsource(function)))
-               if isinstance(n, ast.Constant) and isinstance(n.value, str)]
-    return sum(size(s)+1 for s in strings)
+    # At most one arm of each conditional executes per invocation. Keep all
+    # condition literals and both sides of loops; dynamic repetitions remain
+    # charged by the menu/field/exclusion terms. Never infer a convenient branch.
+    def bound(node):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            return size(node.value)+1
+        if isinstance(node, ast.If):
+            return bound(node.test)+max(sum(map(bound,node.body)),sum(map(bound,node.orelse)))
+        if isinstance(node, ast.IfExp):
+            return bound(node.test)+max(bound(node.body),bound(node.orelse))
+        return sum(bound(child) for child in ast.iter_child_nodes(node))
+    return bound(ast.parse(inspect.getsource(function)))
 
 
 def native_constraints(node, procedures):
@@ -174,7 +181,8 @@ class PreservedPromptAdmission:
         exclusions=0
         if hole.role in {'additional_field_presence','additional_field_key'} or hole.op=='canonical_dfa':
             exclusions=30*self.document_bytes+6*self.field_names
-        question=self.fixed+path+2*self.constraints+self.description+2*self.field_names+menu+exclusions
+        constraints=0 if hole.kind in {'CHOICE','PRESENCE'} else 2*self.constraints
+        question=self.fixed+path+constraints+self.description+2*self.field_names+menu+exclusions
         ack=size('Previous accepted choice:\nField : accepted option  — \n\n')+path+self.index_bytes+max(option_sizes,default=0) if hole.option_count else 0
         answer=max(hole.answer_tokens,self.literal_bytes+1) if hole.option_count else hole.answer_tokens
         tokens=self.profile.bound(question+ack+self.framing)+answer

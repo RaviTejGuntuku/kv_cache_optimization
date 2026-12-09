@@ -1,4 +1,6 @@
 """Admission must precede generation and preserve the original v3 token sequence."""
+import ast
+import inspect
 import json
 from pathlib import Path
 import tempfile
@@ -10,6 +12,17 @@ from implementation.prepared_schema import PreparedSchema
 from implementation.tests.test_literal_choice_prompt import BUNDLE
 from implementation.tests.test_semantic_question_generation import ScriptedAnswers
 from implementation.tests.test_context_admission import ResistantAnswers
+
+
+def conditional_instructions(choice):
+    if choice:
+        return 'first branch instruction'
+    else:
+        return 'second branch instruction'
+
+
+def conditional_expression(choice):
+    return 'longer instruction' if choice else 'short'
 
 
 class PreservedAdmissionTests(unittest.TestCase):
@@ -67,6 +80,16 @@ class PreservedAdmissionTests(unittest.TestCase):
             for handle in (h,loaded):
                 session=ScriptedAnswers(self.tokenizer,['[]']);session.context=10**15
                 self.assertTrue(self.generate(handle,session,'preserve')['schema_valid'])
+
+    def test_static_envelope_uses_maximum_of_exclusive_branches(self):
+        from implementation.preserved_context_admission import fixed_text
+        for function in (conditional_instructions,conditional_expression):
+            old=sum(len(n.value.encode())+1 for n in ast.walk(ast.parse(inspect.getsource(function)))
+                    if isinstance(n,ast.Constant) and isinstance(n.value,str))
+            bound=fixed_text(function)
+            self.assertLess(bound,old)
+            for choice in (False,True):
+                self.assertGreaterEqual(bound,len(function(choice).encode()))
 
     def test_exact_boundary_rejects_before_native_or_model(self):
         h=self.prepare(dict(type='array',items=dict(type='string'),minItems=2,maxItems=2))
