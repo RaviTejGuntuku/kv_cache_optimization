@@ -1,0 +1,98 @@
+{
+  "contract": "Every accepted request terminates within its declared token/context limits with a schema-conformant serialized JSON document, assuming the backend continues to execute.",
+  "contract_established": false,
+  "schema_compilation_is_not_request_admission": true,
+  "original_schema_mason_outcomes": {
+    "valid_completion": 227,
+    "compiler_rejection": 4,
+    "context_exhaustion": 8,
+    "generation_deadline": 1
+  },
+  "context_exhaustion_tasks": [
+    "B-kb_899_Normalized",
+    "B-kb_831_Normalized",
+    "B-kb_1028_Normalized",
+    "B-kb_95_Normalized",
+    "B-kb_97_Normalized",
+    "B-kb_47_Normalized",
+    "T19",
+    "T11"
+  ],
+  "timeout": {
+    "task": "B-kb_859_Normalized",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "completed_eos_calls": 252,
+    "calls": 253,
+    "last_calls": [
+      {
+        "call_id": 250,
+        "hole": {
+          "target": "/items/0/subjects/1/kind",
+          "kind": "VALUE",
+          "index": 250
+        },
+        "phase": "final",
+        "finish_reason": "eos",
+        "seconds": 1.730060942005366,
+        "prefill_wall_seconds": 0.5900870349723846,
+        "decode_wall_seconds": 1.1399730648845434,
+        "time_to_first_token_seconds": 0.5921847170684487,
+        "logical_input_tokens": 31551,
+        "reused_prefix_tokens": 31453,
+        "actual_model_input_tokens": 102,
+        "output_tokens": 5,
+        "output_text": "\"ServiceAccount\"</s>"
+      },
+      {
+        "call_id": 251,
+        "hole": {
+          "target": "/items/0/subjects/1/name",
+          "kind": "VALUE",
+          "index": 251
+        },
+        "phase": "final",
+        "finish_reason": "eos",
+        "seconds": 1.386775747872889,
+        "prefill_wall_seconds": 0.5335422859061509,
+        "decode_wall_seconds": 0.8532327110879123,
+        "time_to_first_token_seconds": 0.5356047418899834,
+        "logical_input_tokens": 31627,
+        "reused_prefix_tokens": 31555,
+        "actual_model_input_tokens": 75,
+        "output_tokens": 4,
+        "output_text": "\"default\"</s>"
+      },
+      {
+        "call_id": 252,
+        "hole": {
+          "target": "/items/0/subjects/1/apiVersion",
+          "kind": "OPTIONAL_VALUE",
+          "index": 252
+        },
+        "phase": "final",
+        "finish_reason": "incomplete",
+        "seconds": 5.4607261419296265,
+        "prefill_wall_seconds": 0.6300814440473914,
+        "decode_wall_seconds": null,
+        "time_to_first_token_seconds": 0.6392074630130082,
+        "logical_input_tokens": 31745,
+        "reused_prefix_tokens": 31630,
+        "actual_model_input_tokens": 129,
+        "output_tokens": 14,
+        "output_text": "\"rbac.authorization.k8s.io/v"
+      }
+    ],
+    "interpretation": "Observed ongoing fieldwise progress at the external cutoff; not evidence of an infinite loop, nor proof of bounded completion."
+  },
+  "root_cause": "The original runner omitted context_mode. The generator therefore bypassed ContextAdmission. Existing admission supports a different short-question renderer and explicitly refuses template bundles; enabling it unchanged would alter or reject the frozen v3 configuration.",
+  "fix_verified": "Validate actual serialized output with strict JSON parsing and the original schema, in addition to the internal value. This enforces an output postcondition, not the missing termination theorem.",
+  "remaining_obligations": [
+    "Static all-path context envelope for the unchanged v3 renderer, including history, acknowledgments, dynamic field paths, literal menus, and maximum hole answers.",
+    "Mandatory request admission before any model call; artifact preparation must not be labeled request acceptance.",
+    "Inductive preservation of global schema feasibility under every permitted model choice, and a decreasing finite progress measure for holes and tokens.",
+    "Adversarial production-mask regressions for EOS resistance, longest paths, repeated collections, dynamic keys, and context boundaries.",
+    "Original eight-case corrected rerun only after admission is implemented and checked; original results remain immutable."
+  ],
+  "rerun_status": "not_started",
+  "new_gpu_session_started": false
+}

@@ -51,3 +51,36 @@ Four separate Secure Cloud L40S pods, one pinned model per pod. Approved cap: th
 - One redundant periodic sync attempted after Mistral7B was already stopped and received connection refused. Its preceding complete sync and SHA-256 verification had passed; no artifacts were lost.
 - Independent schema validation agreed on 960/960 records. Trace audit covered 6,529 calls, 179,216 output positions, and 504 baseline prompt-pair comparisons with zero issues.
 - No GPU jobs remain active. Automatic semantic review cases remain unresolved and are explicitly reported; no adjudicated accuracy claims are made.
+
+## Failure and latency diagnostics
+
+- Expanded local website: http://127.0.0.1:8771/schemamason-results
+- `schemamason-20261208/analysis/diagnostics.json`: all 960 cells, exclusive schema outcomes, direct warm/cold windows, means/medians/P95 with explicit cohorts, and component timers.
+- `schemamason-20261208/analysis/details/`: one inspection record per cell with original schema/input, returned versus partial output, independent validation errors, and per-call evidence.
+- `schemamason-20261208/analysis/presentation-figures.zip`: 25 diagnostic figures as PNG/SVG plus the earlier headline graph, data CSV, and plan.
+- `schemamason-20261208/analysis/diagnosis-and-plan.md`: measured failure mechanisms, conformance claim limits, and prioritized actions with acceptance criteria. No additional GPU cells were run.
+
+## Completion-contract audit — December 8 Central
+
+The required contract is request acceptance implies bounded termination and a
+schema-conformant serialized document, under explicit backend-progress assumptions.
+This contract is **not established** by the original run: 227 valid completions,
+four compiler rejections, eight context exhaustions and one timeout. The original
+runner bypasses whole-request admission (`context_mode=None`); the existing static
+certificate covers a different prompt backend, not frozen deterministic-local-v3.
+Changing prompts or silently reclassifying failures is not an acceptable repair.
+
+The timeout B-kb_859_Normalized completed 252 field answers and was generating the
+253rd at the 300-second cutoff. This demonstrates observed progress, not a theorem
+of termination or a hard latency bound. The eight requested corrected reruns have
+not started. No new billed pod has been provisioned for this repair.
+
+Fixed a separate postcondition gap: strictly parse and independently validate the
+serialized JSON returned to callers, not only the runtime's internal value.
+Malformed JSON, duplicate keys and schema-invalid serialized documents cannot
+report success. 41 targeted CPU tests passed; no GPU or formal-proof claim.
+
+Local audit: `experiments/results/schemamason-20261208/analysis/completion-contract-audit.json`.
+Website remediation plan updated. Remaining: implement and validate the exact v3
+all-path admission envelope, audit global feasibility/progress, then rerun the
+eight authorized cases without overwriting original measurements.
