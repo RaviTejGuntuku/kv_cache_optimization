@@ -238,28 +238,6 @@ class VistaPipelineTest(unittest.TestCase):
             with self.assertRaisesRegex(PipelineError, "submitted script"):
                 pipeline.attach_job(state, "123")
 
-    def test_attach_accepts_script_relative_to_verified_workdir(self) -> None:
-        with TemporaryDirectory() as directory:
-            pipeline = FakePipeline(Path(directory))
-            state = {
-                "run_id": RUN_ID,
-                "job_name": "h2x-20260925120000",
-                "remote_repo": "/scratch/11504/ravitejg/source",
-                "history": [],
-            }
-            pipeline.remote = mock.Mock(
-                return_value=(
-                    "JobId=123 JobName=h2x-20260925120000 UserId=ravitejg(1) "
-                    "WorkDir=/scratch/11504/ravitejg/source "
-                    "Command=.vista_pipeline/job.slurm"
-                )
-            )
-
-            pipeline.attach_job(state, "123")
-
-            self.assertEqual(state["job_id"], "123")
-            self.assertEqual(state["gate"], "QUEUED")
-
     def test_watch_records_running_state_without_resubmitting(self) -> None:
         with TemporaryDirectory() as directory:
             pipeline = FakePipeline(Path(directory))

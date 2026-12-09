@@ -13,7 +13,9 @@ IMAGE="${IMAGE:-$SCRATCH/containers/kv-cache-research_vista-cu128.sif}"
 REPO_ROOT="${REPO_ROOT:-$SCRATCH/kv_cache_research}"
 MODE="${MODE:-pilot}"
 
+set +u
 module load tacc-apptainer
+set -u
 mkdir -p "$SCRATCH/hf_home" "$SCRATCH/headroom_results"
 cd "$REPO_ROOT"
 

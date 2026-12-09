@@ -1,16 +1,13 @@
-# Active Specs
+# JSON Schema Specs
 
-The active specs are:
+- [Structured generation](structured_generation_headroom/EXPERIMENT.md): active
+  comparison, manual backend inputs, 44-case suite and continuation studies.
+- [24 stress cases](20261108__schema_stress_24/README.md): frozen original schemas
+  and validator examples.
+- [Initial stress suite](20261108__benchmark_schema_stress/README.md).
+- `20261108__schema_first_attempt/`: first-attempt study inputs.
+- `cfg_json_attention/` and `grammar_aware_compaction_headroom/`: earlier JSON
+  attention and schema studies retained for provenance.
 
-- `prefix_perfect_prefetch_oracle/`
-- `marginal_counterfactuals/`
-- `missed_opportunity_accounting/`
-- `constrained_replay/`
-- `queue_information_visibility/`
-- `queue_prefetch_transfer_capacity/`
-- `effective_residency_sweep/`
-- `recomputation_microbenchmark/`
-- `experiment_4_concurrency_tension/`
-- `unified_prefetch_headroom/`
-- `sglang_strata_asap_prefetch/`
-- `2026-09-01_headroom_studies/`
+Prefetching, eviction, queue and older cache headroom specs are preserved under
+[archive/kv-cache/experiments/specs](../../archive/kv-cache/experiments/specs/).

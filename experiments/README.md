@@ -1,6 +1,6 @@
 # Experiments
 
-This is the only active experiment root.
+This is the active JSON Schema experiment root.
 
 Use:
 
@@ -8,6 +8,6 @@ Use:
 - `results/` for synced result bundles
 - `runs/` for fresh raw runs you are actively producing
 
-If something is about Belady, eviction-policy benchmarking, or other no-longer-active work, it belongs in:
+Prefetching, eviction, queue-visibility and older KV-cache studies are preserved in:
 
-- `../archive/`
+- `../archive/kv-cache/`

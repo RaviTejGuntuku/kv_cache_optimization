@@ -16,7 +16,7 @@ import sys
 import time
 from contextlib import contextmanager
 from datetime import datetime, timezone
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 from typing import Any, Iterator, Sequence
 
 
@@ -789,12 +789,7 @@ echo "Created image digest sidecar: $SIDECAR"
             failures.append("job owner")
         if fields.get("WorkDir") != state["remote_repo"]:
             failures.append("working directory")
-        reported_command = fields.get("Command", "")
-        if reported_command and not reported_command.startswith("/"):
-            reported_command = str(
-                PurePosixPath(fields.get("WorkDir", "")) / reported_command
-            )
-        if reported_command != expected_command:
+        if fields.get("Command") != expected_command:
             failures.append("submitted script")
         if failures:
             raise PipelineError("Refusing mismatched Slurm job: " + ", ".join(failures))
