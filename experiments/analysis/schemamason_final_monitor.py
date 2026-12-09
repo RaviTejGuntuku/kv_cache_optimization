@@ -50,7 +50,12 @@ def stop(p):
  return record
 
 def main():
- stopped={};released=False
+ stopped={};released=(RUN/'release.json').exists()
+ for p in PODS:
+  record=RUN/(p['model']+'-stop.json')
+  if record.exists():
+   data=json.loads(record.read_text())
+   if data.get('confirmed_stopped'):stopped[p['model']]=data
  while len(stopped)<len(PODS):
   active=[p for p in PODS if p['model'] not in stopped]
   with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:rows=list(pool.map(snapshot,active))
@@ -74,7 +79,12 @@ def main():
    (RUN/'release.json').write_text(json.dumps(dict(released_at=time.time(),gate='four synced GPU smoke checks passed'))+'\n')
   for p in active:
    row=next(r for r in rows if r['model']==p['model'])
-   if row.get('worker_exit'):
+   if 'status=EXITED' in row.get('error','') and p['pod_id'] in row['error']:
+    record=dict(pod_id=p['pod_id'],confirmed_stopped=True,checked_at=time.time(),note='Stopped endpoint observed; verify prior sync records. Deadline-stopped disks retain unsynced artifacts.')
+    previous=RUN/(p['model']+'-stop.json')
+    if previous.exists():record={**json.loads(previous.read_text()),**record}
+    previous.write_text(json.dumps(record,indent=2)+'\n');stopped[p['model']]=record
+   elif row.get('worker_exit'):
     try:stopped[p['model']]=stop(p)
     except Exception as e:print('STOP_CHECK',p['model'],repr(e),flush=True)
   # A failed smoke blocks the full run. Stop waiting peers rather than bill idle time.
@@ -87,4 +97,6 @@ def main():
    raise RuntimeError('PRE_FULL_GATE_FAILED; peers stopped through lifecycle guard; inspect retained evidence')
   if len(stopped)<len(PODS):time.sleep(30)
  (RUN/'monitor-completed.json').write_text(json.dumps(stopped,indent=2)+'\n')
+ status=ROOT/'experiments/results/schemamason-runpod-status.md'
+ status.write_text(status.read_text()+'\nFinal monitor: all four pod stops confirmed. Verification records: `schemamason-final-token-20261209/*-stop.json`. Inspect each record for SHA256 verification versus deadline-stop recovery requirements.\n')
 if __name__=='__main__':main()
