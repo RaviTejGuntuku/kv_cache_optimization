@@ -17,6 +17,16 @@ class ContextPlanTests(unittest.TestCase):
         self.assertFalse(holes[0].path_is_static)
         self.assertEqual(holes[0].static_paths,('/a','/long_name'))
 
+    def test_bounded_array_paths_cover_every_index_and_large_arrays_fall_back(self):
+        for count in (3,65):
+            p=dict(op='array',min_items=0,max_items=count,
+                   item=obj([slot('x',scalar())]),completion_max_bytes=1000)
+            holes=[]
+            fold_cost(lower(p),lambda h:holes.append(h) or 0)
+            value=next(h for h in holes if h.kind=='VALUE')
+            self.assertEqual(value.static_paths,tuple('/'+str(i)+'/x' for i in range(count)) if count==3 else ())
+            self.assertEqual(fold_cost(lower(p),lambda h:1).max_holes,count+1)
+
     def test_alternative_combines_branch_cost(self):
         a=Hole('VALUE','string',{},'',0,3);b=Hole('VALUE','string',{},'',0,20)
         plan=Alternative((Sequence((a,a,a)),b))

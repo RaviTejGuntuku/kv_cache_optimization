@@ -9,10 +9,13 @@ from implementation.run_semantic_tasks import exact_json, parse_json
 VERSION = 'token-completion-v1'
 
 
-def hole_token_limit(policy, path, *, path_is_static=True, proof=False):
+def hole_token_limit(policy, path, *, path_is_static=True, proof=False, static_paths=()):
     limits=policy.get('hole_token_limits',{})
     if path_is_static:
         return limits.get(path,policy['max_hole_tokens'])
+    if static_paths:
+        caps=[limits.get(p,policy['max_hole_tokens']) for p in static_paths]
+        return min(caps) if proof else max(caps)
     # A compact shared/dynamic plan can represent multiple concrete paths.
     # Prove feasibility at the smallest possible cap; reserve the largest.
     return min([policy['max_hole_tokens'],*limits.values()]) if proof else policy['max_hole_tokens']
@@ -89,7 +92,7 @@ def certify_tokens(masks, inventory, token_policy):
         masks.client.command(op='cancel',id=name,generation=result['generation'])
     def visit(hole):
         nonlocal tokens
-        tokens=hole_token_limit(token_policy,hole.path,path_is_static=hole.path_is_static,proof=True)
+        tokens=hole_token_limit(token_policy,hole.path,path_is_static=hole.path_is_static,proof=True,static_paths=hole.static_paths)
         if hole.kind in {'CHOICE','PRESENCE','COUNT'}:
             # Every reachable index/count must fit, including a singleton menu
             # selected by previous choices. Byte fallback is a sufficient token

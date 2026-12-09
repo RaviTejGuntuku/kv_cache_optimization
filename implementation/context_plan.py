@@ -299,13 +299,19 @@ def lower_context_plan(artifact, semantic_index_capacity):
         for child,suffix,delta in adjacency[id(p)]:
             incoming=static_paths[id(p)]
             previous=static_paths.get(id(child),set())
-            if incoming is None or previous is None or '*' in suffix:
+            indexed=suffix=='/*' and p.get('op') in {'array','tuple','partitioned_array','distinct_array','distinct_matching_array'}
+            if incoming is None or previous is None or ('*' in suffix and not indexed):
                 static_paths[id(child)]=None
             else:
-                paths=previous | {x+suffix for x in incoming}
+                if indexed:
+                    start=len(p['prefix']) if p['op']=='tuple' else 0
+                    stop=bound(p,'max_items')
+                    # Large arrays retain a sound symbolic envelope, never a truncated index set.
+                    paths=None if stop-start>64 else previous | {x+'/'+str(i) for x in incoming for i in range(start,stop)}
+                else:paths=previous | {x+suffix for x in incoming}
                 # Enumeration is only an optimization. Large reference DAGs
                 # retain the generic sound envelope, never a truncated path set.
-                static_paths[id(child)]=paths if len(paths)<=64 else None
+                static_paths[id(child)]=paths if paths is not None and len(paths)<=64 else None
             proposed=(path+suffix,size+delta)
             if id(p) in ambiguous_paths or (id(child) in coordinates and coordinates[id(child)][0]!=proposed[0]):
                 ambiguous_paths.add(id(child))

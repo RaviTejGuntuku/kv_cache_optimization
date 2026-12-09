@@ -158,6 +158,22 @@ class PreservedAdmissionTests(unittest.TestCase):
                     self.assertLessEqual(len(row['question'].encode()),max(r['question_max_bytes'] for r in candidates)+previous_ack)
                     previous_ack=max(r['acknowledgment_max_bytes'] for r in candidates)
 
+    def test_bounded_record_array_questions_cover_all_indices_and_reference_items(self):
+        record=dict(type='object',properties={'v':dict(type='string',maxLength=3)},
+                    required=['v'],additionalProperties=False)
+        for item in (record,{'$ref':'#/$defs/record'}):
+            schema=dict(type='array',items=item,maxItems=3)
+            schema['$defs']={'record':record}
+            h=self.prepare(schema);cert=self.certificate(h)
+            self.assertTrue(all(r['question_bound_kind']=='rendered-static' for r in cert['per_hole_bounds']))
+            session=ScriptedAnswers(self.tokenizer,['3','"a"','"b"','"c"'])
+            session.context=cert['required_context_tokens']+1
+            result=self.generate(h,session,'preserve')
+            self.assertTrue(result['schema_valid'])
+            for row in result['trace']:
+                bounds=[r for r in cert['per_hole_bounds'] if r['kind']==row['decision']['kind']]
+                self.assertLessEqual(len(row['question'].encode()),max(r['question_max_bytes'] for r in bounds),repr(row))
+
     def test_dynamic_metadata_keeps_generic_fallback(self):
         for schema in [dict(type='object',additionalProperties=dict(type='string'))]:
             h=self.prepare(schema);cert=self.certificate(h)

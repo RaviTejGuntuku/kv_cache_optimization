@@ -65,6 +65,25 @@ class TokenCompletionTests(unittest.TestCase):
             self.assertEqual(h.manifest['token_completion']['hole_token_limits'],limits)
             self.generate(h,tok,vocab)
 
+    def test_static_alias_limits_use_minimum_for_proof_and_maximum_for_reservation(self):
+        from implementation.token_completion import hole_token_limit
+        policy={'max_hole_tokens':64,'hole_token_limits':{'/0/x':5,'/1/x':9}}
+        args=dict(path_is_static=False,static_paths=('/0/x','/1/x'))
+        self.assertEqual(hole_token_limit(policy,'/*/x',**args),9)
+        self.assertEqual(hole_token_limit(policy,'/*/x',proof=True,**args),5)
+        args['static_paths']=('/0/x','/2/x')
+        self.assertEqual(hole_token_limit(policy,'/*/x',**args),64)
+
+    def test_array_indices_enforce_distinct_token_budgets(self):
+        tok,vocab,path=self.profile()
+        item=dict(type='object',properties={'x':dict(type='string')},required=['x'],additionalProperties=False)
+        schema=dict(type='array',items=item,minItems=2,maxItems=2)
+        with PreparedSchema.prepare(schema,path,tok,len(vocab),max_hole_tokens=64,
+                hole_token_limits={'/0/x':5,'/1/x':9},measure_mass=False) as h:
+            result,session=self.generate(h,tok,vocab)
+            self.assertEqual([len(c['output_ids']) for c in session.calls],[5,9])
+            self.assertEqual(result['context_certificate']['per_hole_bounds'][0]['answer_tokens'],9)
+
     def test_impossible_per_hole_budget_rejects_at_preparation(self):
         tok,vocab,path=self.profile()
         schema=dict(type='object',properties={'long':dict(type='string',pattern='^abcdefghij$')},

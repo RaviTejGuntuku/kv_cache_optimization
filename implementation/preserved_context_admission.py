@@ -20,7 +20,7 @@ from implementation.semantic_question_prompt import (build_context, _annotation_
 from implementation.prompt_model_catalog import adapt_context
 from implementation.sequential_holes import CHAT_TEMPLATE_OPTIONS
 
-VERSION = 'preserved-local-context-v9-per-hole-policy'
+VERSION = 'preserved-local-context-v10-bounded-array-paths'
 
 
 def size(text):
@@ -96,8 +96,8 @@ def static_question_bounds(artifact, plan, schema, capacity, profile):
         if op in {'string','string_dfa','number','number_dfa'}:return True
         if op=='finite':return all(not isinstance(v,(dict,list)) for v in node['values'])
         if op=='literal_choices':return all(not isinstance(parse_json(v),(dict,list)) for v in node['wires'])
-        if op=='array':return node['item'] is None or scalar(node['item'])
-        if op=='tuple':return all(scalar(c) for c in node['prefix']) and (node['tail'] is None or scalar(node['tail']))
+        if op=='array':return node['item'] is None or closed(node['item'])
+        if op=='tuple':return all(closed(c) for c in node['prefix']) and (node['tail'] is None or closed(node['tail']))
         if op in {'unique_array','matching_array'}:return all(not isinstance(v,(dict,list)) for v in node['values'])
         if op=='distinct_array':return scalar(node['item'])
         if op=='partitioned_array':return all(node[k] is None or scalar(node[k]) for k in ('matching_item','other_item'))
@@ -130,7 +130,7 @@ def static_question_bounds(artifact, plan, schema, capacity, profile):
     case=dict(id='static-envelope',schema=schema,task='',source='',
               max_output_bytes=artifact['max_output_bytes'])
     def local_constraints(node):
-        result=native_constraints(node,[])
+        result=native_constraints(node,procedures)
         if node['op']=='union':result={'anyOf':[local_constraints(b['plan']) for b in node['branches']]}
         if node['op'] in {'number','number_dfa'}:
             result={'type':'integer' if node.get('integer') else 'number'}
@@ -154,9 +154,10 @@ def static_question_bounds(artifact, plan, schema, capacity, profile):
         if (id(node) not in eligible and not root_choice) or not hole.path_is_static:return 0
         if hole.options and node['op'] in {'union','dispatch'} and not root_choice:return 0
         decision=dict(path=hole.path,kind=hole.kind,committed={})
+        if hole.kind=='COUNT':decision.update(min_count=node.get('min_items',0),max_count=node['max_items'])
         if hole.options:
             decision['options']=list(hole.options)
-        else:
+        elif hole.kind!='COUNT':
             constraints=local_constraints(node)
             if node['op'] in {'number','number_dfa'}:
                 constraints={'type':'integer' if node.get('integer') else 'number'}
@@ -323,7 +324,7 @@ class PreservedPromptAdmission:
         answer=max(hole.answer_tokens,self.literal_bytes+1) if hole.option_count else hole.answer_tokens
         if self.token_policy:
             from implementation.token_completion import hole_token_limit
-            answer=min(answer,hole_token_limit(self.token_policy,hole.path,path_is_static=hole.path_is_static))
+            answer=min(answer,hole_token_limit(self.token_policy,hole.path,path_is_static=hole.path_is_static,static_paths=hole.static_paths))
         tokens=self.profile.bound(question+ack+self.framing)+answer
         if id(hole) in self.static_questions:
             tokens=min(tokens,self.static_questions[id(hole)][1]+self.profile.bound(ack+self.framing)+answer)

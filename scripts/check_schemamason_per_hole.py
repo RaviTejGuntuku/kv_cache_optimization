@@ -27,6 +27,12 @@ def hole_limits(schema):
         limits[path]=max(limits.get(path,0),cap)
         for name,child in node.get('properties',{}).items():
             visit(child,path+'/'+name.replace('~','~0').replace('/','~1'))
+        if typ=='array' or 'items' in node or 'prefixItems' in node:
+            maximum=node.get('maxItems',max(node.get('minItems',0),16))
+            if type(maximum) is int and 0<=maximum<=64:
+                prefix=node.get('prefixItems',[])
+                for index in range(maximum):
+                    visit(prefix[index] if index<len(prefix) else node.get('items'),path+'/'+str(index))
         for key in ['allOf','anyOf','oneOf']:
             for child in node.get(key,[]):visit(child,path)
         for key in ['if','then','else']:visit(node.get(key),path)
@@ -35,8 +41,8 @@ def hole_limits(schema):
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--model',choices=['qwen8b','qwen4b'],required=True);parser.add_argument('--tasks',nargs='*');args=parser.parse_args()
-    root=Path('experiments/results/schemamason-per-hole-20261209/cpu')/args.model;root.mkdir(parents=True,exist_ok=True)
+    parser=argparse.ArgumentParser();parser.add_argument('--model',choices=['qwen8b','qwen4b'],required=True);parser.add_argument('--tasks',nargs='*');parser.add_argument('--output',type=Path);args=parser.parse_args()
+    root=(args.output or Path('experiments/results/schemamason-per-hole-20261209/cpu'))/args.model;root.mkdir(parents=True,exist_ok=True)
     model='Qwen/Qwen3-'+('8B' if args.model=='qwen8b' else '4B')
     tok=AutoTokenizer.from_pretrained(model,revision=PINS[model],local_files_only=True)
     vocab=Path('experiments/results/schemamason-preparation-fix-20261209/raw')/args.model/'full/vocabulary.json'
