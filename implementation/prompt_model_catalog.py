@@ -2,6 +2,7 @@
 import re
 
 PINS = {
+    'mistralai/Ministral-8B-Instruct-2410': '2f494a194c5b980dfb9772cb92d26cbb671fce5a',
     'mistralai/Mistral-Nemo-Instruct-2407': '04d8a90549d23fc6bd7f642064003592df51e9b3',
     'Qwen/Qwen3-8B': 'b968826d9c46dd6066d109eabc6255188de91218',
     'Qwen/Qwen3-14B': '40c069824f4251a91eefaf281ebe4c544efd3e18',

@@ -279,3 +279,8 @@ Final allocation confirmed 06:37 Central: all four pods RUNNING, $3.59/hour comp
 Removed the unnecessary cleanup command: the deployment already excludes Mac build caches, and incremental dune build avoids the failing mounted-directory deletion. Attempting to resume the same Nemo pod returned HTTP400: not enough free GPUs on its host. Live Secure catalog currently shows no L40/L40S/A40 stock. No replacement resources provisioned; original deadlines remain the cap. Qwen14 final sync changed during shutdown, so its disk is retained for recovery; other guard syncs reported zero diffs. Per-pod initial-stop records and monitor log are in `schemamason-final-token-20261209/`.
 
 Final recheck: restart requests for **all four** original pods returned HTTP400, `not enough free GPUs on the host machine`. All remain EXITED. No full-run release file was created and 0/960 scheduled cells ran. CPU admission audits continue locally. No automatic GPU restart is armed; maintained lifecycle guards remain enabled for stopped-pod cleanup/retention. Launch outcome: `schemamason-final-token-20261209/launch-outcome.json`.
+
+
+## Revised lineup and deadline
+
+User requires two Qwen and two Mistral models, excluding Nemo, with a hard stop by December 9 at 1 p.m. Central. Selected pinned Ministral-8B-Instruct-2410 as replacement; tokenizer/cache/mask validation and GPU smoke pending. Authoritative next-run configuration/results document: `schemamason-final-ministral-20261209/CONFIGURATION_AND_RESULTS.md`. No new pods or measured cells in this replacement cohort. Existing runtime/spend caps still apply.
