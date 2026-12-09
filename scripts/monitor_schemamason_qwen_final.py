@@ -34,6 +34,7 @@ def read(name):
  f=p/name
  return json.loads(f.read_text()) if f.exists() else None
 print(json.dumps(dict(smoke=read('smoke/smoke-checks.json'),exit=read('worker.exit.json'),
+ preparation_pilot=read('preparation-pilot.json'),
  released=(p/'RELEASE_FULL_RUN').exists(),
  cells=len(list((p/'full').glob('**/result.json'))),
  log_tail=(p/'worker.log').read_text()[-1200:] if (p/'worker.log').exists() else 'waiting')))
@@ -138,7 +139,8 @@ def main():
                 if not states[key].get('released') and states[key].get('smoke', {}) and states[key]['smoke'].get('passed') and not states[key]['exit']:
                     if pod['worker_deadline'] is not None:
                         extend_waiting_worker(pod)
-                    if not (RUN / 'HOLD_FULL_RUN').exists():
+                    pilot_passed = not pod.get('require_preparation_pilot') or (states[key].get('preparation_pilot') or {}).get('passed')
+                    if not (RUN / 'HOLD_FULL_RUN').exists() and pilot_passed:
                         ssh(pod, 'touch ' + REMOTE + '/RELEASE_FULL_RUN')
                         states[key]['released'] = True
                 if not (RUN / 'AUTOMATIC_STOPS_DISABLED').exists() and states[key]['exit'] is not None and states[key]['exit'].get('exit_code') == 0 and states[key]['exit'].get('stage') == 'complete':
@@ -157,7 +159,7 @@ def main():
             with (ROOT / 'experiments/results/schemamason-runpod-status.md').open('a') as f:
                 f.write('\nMonitor ' + time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
                         + ': full release=' + str(released) + '; (model, cells, confirmed stopped, monitor error)='
-                        + repr(progress) + '. Detail: schemamason-qwen-final-20261209/live-status.json.\n')
+                        + repr(progress) + '. Detail: ' + RUN.name + '/live-status.json.\n')
             previous = summary
         if not (RUN / 'AUTOMATIC_STOPS_DISABLED').exists() and time.time() > max(p['stop_at'] for p in PODS) + 120:
             # Deadline guards stop even if SSH/sync cannot complete. Leave disks for recovery.

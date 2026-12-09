@@ -1,5 +1,13 @@
 # SchemaMason handoff — December 9, 2026
 
+## CURRENT: preparation fix and fresh rerun
+
+## Fresh GPU cohort — 2026-12-09T12:13:31-06:00
+
+Two Secure A100-SXM4-80GB pods allocated via maintained interactive CREATE: Qwen8 rt6slyqmjwdsl3 and Qwen4 7y0m7my24649mc, $2.19/hour each ($4.38/hour experiment total; separate demo excluded). Both new workers launched setup with no administrative deadline. Automatic guards/stops remain disabled per explicit user authorization accepting continued billing. Per-cell 300-second generation cap remains unchanged. No scheduled cells yet. Per-model release requires all synthetic GPU smoke gates plus five-schema preparation pilot: identical token bounds/admission decisions and each preparation under 120s. This performance threshold gates experiment scaling only; it never changes compiler admission or truncates compilation. Sync/status monitor active, PID in monitor.pid. Local raw roots raw/qwen8b and raw/qwen4b; remote results /workspace/schemamason-preparation-fix/results.
+
+Performance fix: docs/optimization/PREPARATION_PERFORMANCE_FIX.md. Latest run root experiments/results/schemamason-preparation-fix-20261209. Prior cohort was manually stopped and final-synced (16 Qwen8, 29 Qwen4 results); all old live-run descriptions below are superseded. Token caps and context admission are unchanged, verified on five real-tokenizer cases. Source checkpoints 9dda8db37 and a18bca59a.
+
 ## Start here: latest user request supersedes older plans
 
 The immediate experiment is **Qwen/Qwen3-8B and Qwen/Qwen3-4B**, each on the same hardware across four arms: SchemaMason, LLGuidance, XGrammar **any_order=True and jump-forward enabled**, and unconstrained decoding. Use revised60: 60 tasks × 2 models × 4 arms = **480 scheduled cells**. The latest delivery deadline is **December 9, 2026, 2 p.m. America/Chicago (20:00 UTC)**, superseding 1 p.m. and the earlier four-model/960-cell launch. Do not accidentally execute the older Qwen14/Nemo/Ministral configuration as the latest request.
