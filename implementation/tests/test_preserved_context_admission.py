@@ -32,6 +32,42 @@ class PreservedAdmissionTests(unittest.TestCase):
         return handle.generate_semantic(session,'Extract the supplied values.',schema_context='omit',
             template_bundle=BUNDLE,context_mode=mode)
 
+    def test_prepared_envelope_matches_fresh_and_keeps_request_state_separate(self):
+        from implementation.preserved_context_admission import PreservedPromptAdmission
+        h=self.prepare(dict(type='array',items=dict(enum=['雪','x']),maxItems=3))
+        path=Path(self.tmp.name)/'prepared.json';h.save(path)
+        loaded=PreparedSchema.load(path,self.vocab,self.tokenizer,257)
+        self.addCleanup(loaded.close)
+        for handle in (h,loaded):
+            for source in ('', '雪 '+('__PRESERVED_CONTEXT_QUESTION__ '*10)):
+                case=dict(handle._prepared['case'],task='Extract.',source=source)
+                args=(handle._masks.artifact,handle._masks.manifest['semantic_index_capacity'],
+                      case,self.tokenizer,10**15)
+                expected=PreservedPromptAdmission(*args,template_bundle=BUNDLE).certificate
+                with patch('implementation.preserved_context_admission.PreparedPromptEnvelope',
+                           side_effect=AssertionError('runtime schema/profile reconstruction')):
+                    actual=handle.preflight_context('Extract.',source,context_limit=10**15,
+                        mode='preserve',template_bundle=BUNDLE)
+                    first=PreservedPromptAdmission(*args,template_bundle=BUNDLE,
+                        _envelope=handle._preserved_envelope)
+                    second=PreservedPromptAdmission(*args,template_bundle=BUNDLE,
+                        _envelope=handle._preserved_envelope)
+                self.assertEqual(expected,actual)
+                self.assertEqual(expected,first.certificate)
+                first.check_call([],1)
+                self.assertEqual(second.calls,0)
+                first.certificate['per_hole_bounds'].clear()
+                self.assertEqual(expected,second.certificate)
+                with self.assertRaises(ContextAdmissionError) as caught:
+                    handle.preflight_context('Extract.',source,context_limit=actual['required_context_tokens'],
+                        mode='preserve',template_bundle=BUNDLE)
+                self.assertEqual(caught.exception.certificate['status'],'rejected')
+        with patch('implementation.preserved_context_admission.PreparedPromptEnvelope',
+                   side_effect=AssertionError('runtime schema/profile reconstruction')):
+            for handle in (h,loaded):
+                session=ScriptedAnswers(self.tokenizer,['[]']);session.context=10**15
+                self.assertTrue(self.generate(handle,session,'preserve')['schema_valid'])
+
     def test_exact_boundary_rejects_before_native_or_model(self):
         h=self.prepare(dict(type='array',items=dict(type='string'),minItems=2,maxItems=2))
         cert=self.certificate(h);needed=cert['required_context_tokens']

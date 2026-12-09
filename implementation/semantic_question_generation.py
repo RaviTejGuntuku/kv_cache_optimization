@@ -101,7 +101,7 @@ class LocalAnswerEngine:
 
 def generate_semantic_questions(session, prepared, holes, linked, artifact_path, *,
                                 measure_mass=True, observer=None, schema_context='include', template_bundle=None,
-                                context_mode=None):
+                                context_mode=None, _preserved_envelope=None):
     """Reasoning off, fresh document context, exact answer tokens retained in KV."""
     if session.ids or session.calls or getattr(session, 'cache', None) is not None:
         raise ValueError('FRESH_MODEL_SESSION_REQUIRED')
@@ -118,7 +118,7 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
         observe('context_admission_start')
         admission = PreservedPromptAdmission(linked.artifact, linked.manifest['semantic_index_capacity'],
             case, session.tokenizer, session.context, model_id=model_id,
-            schema_context=schema_context, template_bundle=template_bundle)
+            schema_context=schema_context, template_bundle=template_bundle, _envelope=_preserved_envelope)
         observe('context_admission_done')
         context_metadata.update(context_mode=context_mode, prompt_backend=template_bundle.renderer,
             context_admission={key:admission.certificate[key] for key in

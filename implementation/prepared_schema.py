@@ -86,6 +86,18 @@ class PreparedSchema:
         self.identity, self.policy = identity, policy
         self.mask_mode, self.measure_mass = mode, measure
         self.timings = timings
+        envelope_started = time.perf_counter()
+        from implementation.preserved_context_admission import PreparedPromptEnvelope
+        try:
+            self._preserved_envelope = PreparedPromptEnvelope(masks.artifact,
+                masks.manifest['semantic_index_capacity'], prepared['case']['schema'], holes.tokenizer)
+        except ValueError:
+            # Other generation modes support profiles/plans that preserve mode
+            # cannot certify. Preserve mode still performs its original rejection.
+            self._preserved_envelope = None
+        self.timings['context_prepare_seconds'] = time.perf_counter()-envelope_started
+        total_key = 'load_seconds' if timings['mode'] == 'disk' else 'prepare_seconds'
+        self.timings[total_key] += self.timings['context_prepare_seconds']
         self._lock = threading.Lock()
         self._closed = False
         self._runtime_directory = tempfile.TemporaryDirectory(prefix='prepared-schema-')
@@ -189,7 +201,7 @@ class PreparedSchema:
                 from implementation.preserved_context_admission import PreservedPromptAdmission
                 return PreservedPromptAdmission(self._masks.artifact, self._masks.manifest['semantic_index_capacity'],
                     case, self._holes.tokenizer, context_limit, model_id=model_id,
-                    schema_context=schema_context, template_bundle=template_bundle).certificate
+                    schema_context=schema_context, template_bundle=template_bundle, _envelope=self._preserved_envelope).certificate
             return ContextAdmission(self._masks.artifact, self._masks.manifest['semantic_index_capacity'],
                 case, self._holes.tokenizer, context_limit, mode=mode, model_id=model_id,
                 schema_context=schema_context).certificate
@@ -215,7 +227,7 @@ class PreparedSchema:
             prepared['case'].update(task=task, source=source, id=task_id)
             result = generate_semantic_questions(session, prepared, self._holes, self._masks,
                 self._runtime_artifact, measure_mass=self.measure_mass, observer=observer, schema_context=schema_context, template_bundle=template_bundle,
-                context_mode=context_mode)
+                context_mode=context_mode, _preserved_envelope=self._preserved_envelope)
             result['artifact_reuse'] = dict(schema_plan_reused=True, scalar_tables_reused=True,
                 local_constructor_token_tables_reused=False, loaded_from=self.timings['mode'],
                 schema_sha256=digest(prepared['case']['schema']))

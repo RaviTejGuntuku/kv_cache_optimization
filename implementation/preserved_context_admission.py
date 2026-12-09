@@ -7,13 +7,14 @@ It does not change prompt tokenization or select an easier execution path.
 import ast
 from copy import deepcopy
 import inspect
+import hashlib
 
 from implementation.context_admission import (ContextAdmissionError, EncodingProfile,
-    _metadata_nodes, digest)
+    _metadata_nodes)
 from implementation.context_plan import lower_context_plan, fold_cost
 from implementation.deterministic_local_prompt import (_clauses, _constraints,
     _record_constraints, render_local_question)
-from implementation.run_semantic_tasks import parse_json, prompt_packet
+from implementation.run_semantic_tasks import parse_json, prompt_packet, exact_json
 from implementation.semantic_question_lowering import lower_decision
 from implementation.semantic_question_prompt import (build_context, _annotation_text, _option_text)
 from implementation.prompt_model_catalog import adapt_context
@@ -62,16 +63,18 @@ def native_constraints(node, procedures):
     return {}
 
 
-class PreservedPromptAdmission:
-    def __init__(self, artifact, capacity, case, tokenizer, context_limit, *,
-                 model_id='', schema_context='omit', template_bundle=None):
-        if type(context_limit) is not int or context_limit<1:raise ValueError('INVALID_CONTEXT_LIMIT')
-        if template_bundle is None or template_bundle.renderer not in {'deterministic-local-v3','deterministic-local-v4'}:
-            raise ValueError('PRESERVED_CONTEXT_REQUIRES_LOCAL_V3_OR_V4')
-        if schema_context!='omit':raise ValueError('PRESERVED_CONTEXT_REQUIRES_SCHEMA_OMIT')
-        self.limit=context_limit;self.profile=EncodingProfile(tokenizer);self.calls=0
-        plan=lower_context_plan(artifact,capacity)  # Validate bounded/nonrecursive IR first.
-        nodes=list(_metadata_nodes(case['schema']))+list(_metadata_nodes(artifact))
+class PreparedPromptEnvelope:
+    """Private prepared-handle data; schema, artifact and tokenizer stay fixed.
+
+    Request text, chat framing, limits, certificates and counters are never shared.
+    """
+    def __init__(self, artifact, capacity, schema, tokenizer):
+        self.profile=EncodingProfile(tokenizer)
+        # Preserve the exact legacy certificate hash, but serialize the large
+        # immutable automaton only once. Each request copies this SHA256 state.
+        self._identity_prefix=hashlib.sha256(('{"artifact":'+exact_json(artifact)+',').encode())
+        self.plan=lower_context_plan(artifact,capacity)  # Validate bounded/nonrecursive IR first.
+        nodes=list(_metadata_nodes(schema))+list(_metadata_nodes(artifact))
         def schema_nodes(schema):
             if not isinstance(schema,dict):return
             yield schema
@@ -81,7 +84,7 @@ class PreservedPromptAdmission:
                 for child in schema.get(key,[]):yield from schema_nodes(child)
             for key in ('items','contains','additionalProperties','unevaluatedProperties','propertyNames','if','then','else','not'):
                 yield from schema_nodes(schema.get(key))
-        candidates=list(schema_nodes(case['schema']))
+        candidates=list(schema_nodes(schema))
         for node in nodes:
             for key,value in node.items():
                 if (key.endswith('schema_json') or key=='constraints_json') and isinstance(value,str):
@@ -110,6 +113,18 @@ class PreservedPromptAdmission:
         self.index_bytes=len(str(max(0,capacity-1)))
         from implementation.literal_choice_prompt import literal_inventory
         self.literal_bytes=max((size(w) for w in literal_inventory(artifact)),default=0)
+
+
+class PreservedPromptAdmission:
+    def __init__(self, artifact, capacity, case, tokenizer, context_limit, *,
+                 model_id='', schema_context='omit', template_bundle=None, _envelope=None):
+        if type(context_limit) is not int or context_limit<1:raise ValueError('INVALID_CONTEXT_LIMIT')
+        if template_bundle is None or template_bundle.renderer not in {'deterministic-local-v3','deterministic-local-v4'}:
+            raise ValueError('PRESERVED_CONTEXT_REQUIRES_LOCAL_V3_OR_V4')
+        if schema_context!='omit':raise ValueError('PRESERVED_CONTEXT_REQUIRES_SCHEMA_OMIT')
+        self.limit=context_limit;self.calls=0
+        envelope = _envelope or PreparedPromptEnvelope(artifact,capacity,case['schema'],tokenizer)
+        self.__dict__.update(vars(envelope))
         self.rows=[]
         # Audited templates are text-only and append fixed turn framing. Charge
         # UTF-8 envelopes, not separately tokenized pieces: generation continues
@@ -129,7 +144,7 @@ class PreservedPromptAdmission:
         if suffix.count(marker)!=1:raise ValueError('CONTEXT_CHAT_FRAMING_UNSUPPORTED')
         self.framing=max(size(after),size(suffix.replace(marker,'')))
         prefix=self.profile.bound(size(before))
-        cost=fold_cost(plan,self._cost)
+        cost=fold_cost(self.plan,self._cost)
         needed=prefix+cost.max_tokens if cost.max_holes else 0
         self.certificate=dict(version=VERSION,status='admitted' if needed<context_limit else 'rejected',
             rejection_scope='execution_configuration',context_mode='preserve',required_context_tokens=needed,
@@ -137,9 +152,14 @@ class PreservedPromptAdmission:
             initial_prefix_tokens=prefix,per_hole_bounds=self.rows,prompt_backend=template_bundle.renderer,
             source_truncated=False,prompt_sequence_changed=False,
             bound_kind='conservative-all-executions-upper-bound',tokenizer_profile=self.profile.identity,
-            identity=digest(dict(artifact=artifact,case=case,template=template_bundle.to_dict(),
+            identity=self._identity(dict(case=case,template=template_bundle.to_dict(),
                 profile=self.profile.identity,version=VERSION,limit=context_limit)))
         if needed>=context_limit:raise ContextAdmissionError(self.certificate)
+
+    def _identity(self, suffix):
+        state=self._identity_prefix.copy()
+        state.update(exact_json(suffix)[1:].encode())
+        return state.hexdigest()
 
     def _cost(self,hole):
         path=max(1,hole.path_max_bytes)+(self.controller_path if hole.kind=='CHOICE' else 0)

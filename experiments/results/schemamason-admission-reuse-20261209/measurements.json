@@ -1,0 +1,406 @@
+{
+  "scope": "CPU admission only; byte-reference compiled artifact and actual pinned tokenizers; no model/GPU execution",
+  "baseline_commit": "aedd5f73c",
+  "baseline_source_sha256": "7395143674dd46bdb7291671d2fda0a7770b42daacb71ae654e2443edf5a6803",
+  "optimized_source_sha256": "9ea03aadfc862d5f204194602a0116f57f865f501d632ef0893d1f44a7fdf9a6",
+  "repetitions": 5,
+  "order": "alternated; one unmeasured comparison first",
+  "rows": [
+    {
+      "task": "B-sp_266_Normalized",
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+      "status": "admitted",
+      "required_context_tokens": 63392,
+      "envelope_prepare_seconds": 0.2062103339994792,
+      "seconds": {
+        "baseline": [
+          0.1729497500055004,
+          0.17433295800583437,
+          0.17244416699395515,
+          0.17538358399178833,
+          0.1839420420001261
+        ],
+        "prepared": [
+          0.0004330420051701367,
+          0.000301499996567145,
+          0.00041020801290869713,
+          0.00028966699028387666,
+          0.00042100000428035855
+        ]
+      },
+      "mean_seconds": {
+        "baseline": 0.17581050019944086,
+        "prepared": 0.0003710834018420428
+      },
+      "median_seconds": {
+        "baseline": 0.17433295800583437,
+        "prepared": 0.00041020801290869713
+      },
+      "certificates_equal": true
+    },
+    {
+      "task": "B-sp_266_Normalized",
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "status": "rejected",
+      "required_context_tokens": 173624,
+      "envelope_prepare_seconds": 0.0885977090219967,
+      "seconds": {
+        "baseline": [
+          0.08594504199572839,
+          0.08714725001482293,
+          0.08396154100773856,
+          0.0844767919916194,
+          0.08613212499767542
+        ],
+        "prepared": [
+          0.0003962079936172813,
+          0.0003232909948565066,
+          0.00037112500285729766,
+          0.0002797089982777834,
+          0.00038154100184328854
+        ]
+      },
+      "mean_seconds": {
+        "baseline": 0.08553255000151694,
+        "prepared": 0.0003503747982904315
+      },
+      "median_seconds": {
+        "baseline": 0.08594504199572839,
+        "prepared": 0.00037112500285729766
+      },
+      "certificates_equal": true
+    },
+    {
+      "task": "M-eval-042",
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+      "status": "admitted",
+      "required_context_tokens": 63798,
+      "envelope_prepare_seconds": 0.1678066669846885,
+      "seconds": {
+        "baseline": [
+          0.1584635420003906,
+          0.15947175002656877,
+          0.1774125839874614,
+          0.164642333984375,
+          0.16397737499210052
+        ],
+        "prepared": [
+          0.0004194169887341559,
+          0.00031212501926347613,
+          0.0004210420011077076,
+          0.00030899999546818435,
+          0.0004139999800827354
+        ]
+      },
+      "mean_seconds": {
+        "baseline": 0.16479351699817926,
+        "prepared": 0.0003751167969312519
+      },
+      "median_seconds": {
+        "baseline": 0.16397737499210052,
+        "prepared": 0.0004139999800827354
+      },
+      "certificates_equal": true
+    },
+    {
+      "task": "M-eval-042",
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "status": "rejected",
+      "required_context_tokens": 190712,
+      "envelope_prepare_seconds": 0.09210924999206327,
+      "seconds": {
+        "baseline": [
+          0.09309141698759049,
+          0.09286470798542723,
+          0.09386424999684095,
+          0.09265312500065193,
+          0.09170695900684223
+        ],
+        "prepared": [
+          0.00042925000889226794,
+          0.0003223750100005418,
+          0.00043399998685345054,
+          0.0003181659849360585,
+          0.00044254199019633234
+        ]
+      },
+      "mean_seconds": {
+        "baseline": 0.09283609179547056,
+        "prepared": 0.00038926659617573024
+      },
+      "median_seconds": {
+        "baseline": 0.09286470798542723,
+        "prepared": 0.00042925000889226794
+      },
+      "certificates_equal": true
+    },
+    {
+      "task": "M-eval-052",
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+      "status": "admitted",
+      "required_context_tokens": 88598,
+      "envelope_prepare_seconds": 0.21799391601234674,
+      "seconds": {
+        "baseline": [
+          0.20730779200675897,
+          0.20811829098965973,
+          0.21604054101044312,
+          0.2020665839954745,
+          0.2078661659907084
+        ],
+        "prepared": [
+          0.00046804099110886455,
+          0.00036275002639740705,
+          0.0005274169961921871,
+          0.0003836670075543225,
+          0.0005432089965324849
+        ]
+      },
+      "mean_seconds": {
+        "baseline": 0.20827987479860893,
+        "prepared": 0.00045701680355705323
+      },
+      "median_seconds": {
+        "baseline": 0.2078661659907084,
+        "prepared": 0.00046804099110886455
+      },
+      "certificates_equal": true
+    },
+    {
+      "task": "M-eval-052",
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "status": "rejected",
+      "required_context_tokens": 262694,
+      "envelope_prepare_seconds": 0.14758012499078177,
+      "seconds": {
+        "baseline": [
+          0.14005037499009632,
+          0.14070874999742955,
+          0.13989720898098312,
+          0.14013695900212042,
+          0.13887579101719894
+        ],
+        "prepared": [
+          0.0004450000124052167,
+          0.0003607909893617034,
+          0.0004946659901179373,
+          0.00036812498001381755,
+          0.0004890830023214221
+        ]
+      },
+      "mean_seconds": {
+        "baseline": 0.13993381679756567,
+        "prepared": 0.00043153299484401943
+      },
+      "median_seconds": {
+        "baseline": 0.14005037499009632,
+        "prepared": 0.0004450000124052167
+      },
+      "certificates_equal": true
+    },
+    {
+      "task": "M-eval-140",
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+      "status": "admitted",
+      "required_context_tokens": 102919,
+      "envelope_prepare_seconds": 0.11928949999855831,
+      "seconds": {
+        "baseline": [
+          0.11768683398258872,
+          0.11764716601464897,
+          0.12370916598592885,
+          0.12165370798902586,
+          0.12873254201258533
+        ],
+        "prepared": [
+          0.0005500000261235982,
+          0.00039666699012741446,
+          0.0005042919947300106,
+          0.0003968750243075192,
+          0.0004968330031260848
+        ]
+      },
+      "mean_seconds": {
+        "baseline": 0.12188588319695555,
+        "prepared": 0.00046893340768292544
+      },
+      "median_seconds": {
+        "baseline": 0.12165370798902586,
+        "prepared": 0.0004968330031260848
+      },
+      "certificates_equal": true
+    },
+    {
+      "task": "M-eval-140",
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "status": "rejected",
+      "required_context_tokens": 292195,
+      "envelope_prepare_seconds": 0.06042374999378808,
+      "seconds": {
+        "baseline": [
+          0.056357207999099046,
+          0.05721712499507703,
+          0.05724758398719132,
+          0.05695008300244808,
+          0.05656654201447964
+        ],
+        "prepared": [
+          0.0005924589931964874,
+          0.00041179198888130486,
+          0.000509250006871298,
+          0.00039333300082944334,
+          0.00047154200728982687
+        ]
+      },
+      "mean_seconds": {
+        "baseline": 0.056867708399659024,
+        "prepared": 0.0004756751994136721
+      },
+      "median_seconds": {
+        "baseline": 0.05695008300244808,
+        "prepared": 0.00047154200728982687
+      },
+      "certificates_equal": true
+    },
+    {
+      "task": "M-eval-277",
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+      "status": "admitted",
+      "required_context_tokens": 130892,
+      "envelope_prepare_seconds": 0.2204103340045549,
+      "seconds": {
+        "baseline": [
+          0.2252075000142213,
+          0.21764008299214765,
+          0.22020362500916235,
+          0.2220190410153009,
+          0.22121962500386871
+        ],
+        "prepared": [
+          0.0006704170082230121,
+          0.0005556250107474625,
+          0.0007856249867472798,
+          0.0005948340112809092,
+          0.0007119999791029841
+        ]
+      },
+      "mean_seconds": {
+        "baseline": 0.22125797480694018,
+        "prepared": 0.0006637001992203295
+      },
+      "median_seconds": {
+        "baseline": 0.22121962500386871,
+        "prepared": 0.0006704170082230121
+      },
+      "certificates_equal": true
+    },
+    {
+      "task": "M-eval-277",
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "status": "rejected",
+      "required_context_tokens": 392278,
+      "envelope_prepare_seconds": 0.15050508399144746,
+      "seconds": {
+        "baseline": [
+          0.15291179201449268,
+          0.15243783401092514,
+          0.1543299589829985,
+          0.15219499997328967,
+          0.1540017910010647
+        ],
+        "prepared": [
+          0.0007720419962424785,
+          0.0005799999926239252,
+          0.0006972919800318778,
+          0.0005851250025443733,
+          0.0006957919977139682
+        ]
+      },
+      "mean_seconds": {
+        "baseline": 0.15317527519655413,
+        "prepared": 0.0006660501938313245
+      },
+      "median_seconds": {
+        "baseline": 0.15291179201449268,
+        "prepared": 0.0006957919977139682
+      },
+      "certificates_equal": true
+    },
+    {
+      "task": "M-eval-283",
+      "model": "mistralai/Mistral-Nemo-Instruct-2407",
+      "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+      "status": "admitted",
+      "required_context_tokens": 113691,
+      "envelope_prepare_seconds": 0.19168329099193215,
+      "seconds": {
+        "baseline": [
+          0.1869462500035297,
+          0.18620399999781512,
+          0.18481391700333916,
+          0.19454308299464174,
+          0.20000666700070724
+        ],
+        "prepared": [
+          0.0006765839934814721,
+          0.0005764590168837458,
+          0.0006778329843655229,
+          0.0005537079996429384,
+          0.0008774999878369272
+        ]
+      },
+      "mean_seconds": {
+        "baseline": 0.1905027834000066,
+        "prepared": 0.0006724167964421212
+      },
+      "median_seconds": {
+        "baseline": 0.1869462500035297,
+        "prepared": 0.0006765839934814721
+      },
+      "certificates_equal": true
+    },
+    {
+      "task": "M-eval-283",
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "status": "rejected",
+      "required_context_tokens": 340685,
+      "envelope_prepare_seconds": 0.1384404170094058,
+      "seconds": {
+        "baseline": [
+          0.13677450001705438,
+          0.13532179198227823,
+          0.13529612502316013,
+          0.13188775000162423,
+          0.1329083750024438
+        ],
+        "prepared": [
+          0.0007241659914143384,
+          0.0006238750065676868,
+          0.0007207920134533197,
+          0.000628041016170755,
+          0.0006983750208746642
+        ]
+      },
+      "mean_seconds": {
+        "baseline": 0.13443770840531216,
+        "prepared": 0.0006790498096961528
+      },
+      "median_seconds": {
+        "baseline": 0.13529612502316013,
+        "prepared": 0.0006983750208746642
+      },
+      "certificates_equal": true
+    }
+  ]
+}
