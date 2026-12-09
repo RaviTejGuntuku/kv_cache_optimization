@@ -327,3 +327,17 @@ Monitor 2026-12-09T17:34:46Z: full release=False; (model, cells, confirmed stopp
 Monitor 2026-12-09T17:35:21Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b_retry1', 0, False, False), ('qwen4b', 13, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
 
 11:36 Central: BOTH models passed all synthetic smoke checks including strict determinism and synthetic facts; full runs released independently. Qwen4 >=13/240 cells, Qwen8 replacement measured run starting. M-eval-088 SchemaMason Qwen4 compilation ~453s then context admission rejection (no generation); retain as rejection, not timeout or successful document. All live worker deadlines 1:59 p.m., guard deadlines 2 p.m. Continuous sync healthy, Mac idle sleep inhibited for monitor lifetime. Full completion before 2 p.m. remains uncertain; no stable latency or overall-validity claim yet. Gates remain 3/7.
+
+Monitor 2026-12-09T17:36:29Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b_retry1', 2, False, False), ('qwen4b', 13, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
+
+Monitor 2026-12-09T17:37:03Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b_retry1', 6, False, False), ('qwen4b', 13, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
+
+Monitor 2026-12-09T17:37:37Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b_retry1', 7, False, False), ('qwen4b', 13, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
+
+Monitor 2026-12-09T17:40:38Z: full release=True; (model, cells, confirmed stopped, monitor error)=[('qwen8b_retry1', 7, False, False), ('qwen4b', 16, False, False)]. Detail: schemamason-qwen-final-20261209/live-status.json.
+
+## Guard deactivation authorized — 2026-12-09T17:42:15.795374+00:00
+
+User explicitly answered: "Yes—disable both; I accept continued billing". Unloaded launchd services for current Qwen4 and replacement Qwen8, plus original failed Qwen8 guard. Verified no schemamason-qwen-final service remains loaded. Other unrelated pod guards remain untouched; default backup profile resolves a different historical pod name and refuses unrelated pods. AUTOMATIC_STOPS_DISABLED exists in this run folder. Monitor now syncs/reports only and will not stop pods on completion or at 2 p.m.; it does not exit at the old deadline. Billing can continue until manual stop or guards are restored. Monitor PID is in monitor.pid; Mac idle sleep inhibited for its lifetime.
+
+IMPORTANT remaining limit: already-running Python workers retain their original 1796846340 (1:59 p.m.) internal administrative deadline. It cannot be changed merely by unloading launchd or editing the on-disk script. No active measured cell was interrupted or restarted. If still incomplete then, preserve reserved/unfinished cells and continue only unattempted cells in a separate segment; never repeat measured attempts. This continuation has NOT yet been implemented or armed. Per-cell 300-second generation limits and strict determinism are unchanged.

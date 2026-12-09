@@ -138,7 +138,7 @@ def main():
                     if not (RUN / 'HOLD_FULL_RUN').exists():
                         ssh(pod, 'touch ' + REMOTE + '/RELEASE_FULL_RUN')
                         states[key]['released'] = True
-                if states[key]['exit'] is not None and states[key]['exit'].get('exit_code') == 0 and states[key]['exit'].get('stage') == 'complete':
+                if not (RUN / 'AUTOMATIC_STOPS_DISABLED').exists() and states[key]['exit'] is not None and states[key]['exit'].get('exit_code') == 0 and states[key]['exit'].get('stage') == 'complete':
                     stop(pod)
                     stopped.add(key)
             except Exception as exc:
@@ -156,7 +156,7 @@ def main():
                         + ': full release=' + str(released) + '; (model, cells, confirmed stopped, monitor error)='
                         + repr(progress) + '. Detail: schemamason-qwen-final-20261209/live-status.json.\n')
             previous = summary
-        if time.time() > max(p['stop_at'] for p in PODS) + 120:
+        if not (RUN / 'AUTOMATIC_STOPS_DISABLED').exists() and time.time() > max(p['stop_at'] for p in PODS) + 120:
             # Deadline guards stop even if SSH/sync cannot complete. Leave disks for recovery.
             break
         time.sleep(30)
