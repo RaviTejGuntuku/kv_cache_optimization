@@ -4,8 +4,8 @@ from pathlib import Path
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('root',type=Path);p.add_argument('--mode',choices=['smoke','measured'],required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--expected-cells',type=int);a=p.parse_args()
-    inventory=json.loads((a.root/(a.mode+'-inventory.json')).read_text())
+    p=argparse.ArgumentParser();p.add_argument('root',type=Path);p.add_argument('--mode',choices=['smoke','measured'],required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--expected-cells',type=int);p.add_argument('--inventory');a=p.parse_args()
+    inventory=json.loads((a.root/(a.inventory or a.mode+'-inventory.json')).read_text())
     for name,expected in inventory['files'].items():
         assert hashlib.sha256((a.root/name).read_bytes()).hexdigest()==expected,name
     rows=[json.loads(p.read_text()) for p in sorted((a.root/a.mode).rglob('evaluations/*.json'))]
