@@ -40,7 +40,7 @@ class ComparisonTests(unittest.TestCase):
                         timing={'resident_request_seconds': 1})
         with tempfile.TemporaryDirectory() as tmp:
             ev = SimpleNamespace(args=SimpleNamespace(output=Path(tmp), seed=0, weight_precision='bf16'),
-                tokenizer=None, model=SimpleNamespace(config=SimpleNamespace(vocab_size=1)), eos={0},
+                tokenizer=SimpleNamespace(encode=lambda *a, **k: []), model=SimpleNamespace(config=SimpleNamespace(vocab_size=1)), eos={0},
                 vocabulary=None, backend=None, session_type=None, model_id='Qwen/Qwen3-8B',
                 revision='pinned', counter=0, seconds_remaining=lambda: 300)
             baseline = SimpleNamespace(compilers={})

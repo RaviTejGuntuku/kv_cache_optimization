@@ -60,6 +60,9 @@ def unlimited_session_class(frozen_module):
                         engine.accept(token)
                         if self.instrument:
                             self.component_times['accept_host_seconds'] += time.monotonic() - accept_start
+                    if hasattr(self, 'trace_token'):
+                        self.trace_token(call, token, engine=engine,
+                                         argmax=int(logits.argmax().item()) if engine is None else None)
                     if token == boundary:
                         call['finish_reason'] = 'reasoning_boundary'
                         break

@@ -4,6 +4,7 @@ The runtime still checks every answer in every mode. This module never repairs
 an answer or changes a compiled plan. Diagnostics precede top-k/top-p sampling.
 """
 import math
+import hashlib
 
 
 def syntax_schema(schema):
@@ -106,6 +107,7 @@ class MaskEngine:
             def removed(bits):
                 return max(0.0, min(1.0, float(probabilities[~bits].sum().item())))
             row = dict(removed_mass=removed(active_allowed),
+                       mask_sha256=hashlib.sha256(bytes(active_allowed.cpu().tolist())).hexdigest(),
                        argmax_blocked=not bool(active_allowed[original.argmax()].item()),
                        argmax_token=int(original.argmax()), allowed_tokens=int(active_allowed.sum()))
             if self.eos_ids is not None:

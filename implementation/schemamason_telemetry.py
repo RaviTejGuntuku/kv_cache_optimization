@@ -57,6 +57,10 @@ def session_class(base):
 def finish(row, tokenizer):
     calls = row.get('calls', [])
     for call in calls:
+        steps = call.get('mask_metrics', row.get('mask_metrics', {})).get('per_step', [])
+        for event in call.get('token_events', []):
+            if 'mask_step' in event:
+                event['mask_measurement'] = steps[event['mask_step']]
         call['output_text'] = tokenizer.decode(call['output_ids'], skip_special_tokens=False)
         call['actual_model_input_tokens'] = sum(len(e['token_ids']) for e in call.get('model_inputs', []))
         call['forced_prefill_tokens'] = sum(len(s['token_ids']) for s in call.get('forced_spans', []))
@@ -67,6 +71,11 @@ def finish(row, tokenizer):
          'actual_model_input_tokens', 'forced_prefill_tokens', 'model_selected_output_tokens', 'eos_tokens')}
     row['final_document_token_ids'] = tokenizer.encode(row.get('output', ''), add_special_tokens=False)
     row['token_accounting']['final_document_tokens'] = len(row['final_document_token_ids'])
+    if row.get('system') == 'ours':
+        row['constructor_emission'] = dict(origin='constructor_serialization',
+            token_ids=row['final_document_token_ids'], removed_mass=None,
+            mask_applicability='not_applicable_no_logits',
+            note='Entire returned document is serialized by constructor; model answers are retained separately by hole.')
     row['telemetry'] = dict(version='schemamason-v1', clock='monotonic_seconds',
                             latency='instrumented', stages_overlap=True,
                             gpu_times='components GPU events; wall timings are not GPU time')

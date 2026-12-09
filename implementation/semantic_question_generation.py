@@ -271,6 +271,11 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
                 elif decision.get('response_codec') in ('json_number_text', 'json_object_text', 'json_value_text'):
                     answer = wire
                 runtime.send(answer)
+    serialization_started = time.monotonic()
+    output = result.get('json_text')
+    if output is None:
+        output = exact_json(result['value']) if result['status'] == 'success' else ''
+    serialization_seconds = time.monotonic() - serialization_started
     observe('generation_done')
     observe('validation_start')
     valid = validator_for(case['schema']).is_valid(result['value']) if result['status'] == 'success' else None
@@ -279,7 +284,7 @@ def generate_semantic_questions(session, prepared, holes, linked, artifact_path,
     observe('validation_done')
     return dict(result=result, trace=trace, messages=messages, protocol=PROTOCOL, schema_valid=valid,
                 schema_context=schema_context, context_metadata=context_metadata,
-                output=result.get('json_text', exact_json(result['value']) if result['status']=='success' else ''),
+                output=output, serialization_seconds=serialization_seconds,
                 mask_metrics=aggregate_mask_metrics(trace), generated_tokens=generated_tokens,
                 sampled_tokens=generated_tokens, inserted_tokens=0,
                 semantic_mask_setup_seconds=mask_prepare_seconds, reasoning_enabled=False, retries=0,

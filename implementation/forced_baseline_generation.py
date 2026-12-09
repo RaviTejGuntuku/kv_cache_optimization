@@ -79,7 +79,10 @@ def generate_forced_baseline(session, ids, *, engine, system, token_bytes, budge
                 call['forced_spans'].append(dict(output_offset=len(call['output_ids']),
                     token_ids=extra, bytes_hex=b''.join(vocabulary[t] for t in extra).hex(),
                     after_sampled_tokens=len(call['sampled_ids'])))
-                call['output_ids'].extend(extra)
+                for token in extra:
+                    call['output_ids'].append(token)
+                    if hasattr(session, 'trace_token'):
+                        session.trace_token(call, token, origin='forced')
                 call.setdefault('time_to_first_token_seconds', time.monotonic() - started)
                 before = time.monotonic()
                 # These are real model input tokens, not zero-cost output edits.
@@ -99,6 +102,8 @@ def generate_forced_baseline(session, ids, *, engine, system, token_bytes, budge
             before = time.monotonic()
             engine.accept(token)
             session.component_times['accept_host_seconds'] += time.monotonic() - before
+            if hasattr(session, 'trace_token'):
+                session.trace_token(call, token, engine=engine)
             if token in session.eos:
                 call['finish_reason'] = 'eos'
                 break

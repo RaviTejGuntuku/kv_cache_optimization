@@ -90,12 +90,15 @@ class LocalEvaluator:
         if bool(getattr(self.model, 'is_loaded_in_4bit', False)) != (args.weight_precision == 'nf4'):
             raise RuntimeError('PRECISION_MISMATCH')
         self.session_type = resident.timed_session_class(backend)
+        if args.stage == 'compare':
+            from implementation.schemamason_telemetry import session_class
+            self.session_type = session_class(self.session_type)
         self.artifacts, self.counter, self.reflections = {}, 0, 0
         import importlib.metadata as md
         write_immutable(args.output/'startup.json', dict(model=args.model, revision=self.revision,
             weight_precision=args.weight_precision, determinism=determinism, load_seconds=time.monotonic()-started,
             gpu=torch.cuda.get_device_name(0), context_tokens=config.max_position_embeddings,
-            versions={p: md.version(p) for p in ('torch','transformers','xgrammar','gepa')},
+            versions={p: md.version(p) for p in ('torch','transformers','xgrammar','llguidance','jsonschema')},
             template_sha256=hashlib.sha256(self.tokenizer.get_chat_template().encode()).hexdigest()))
 
     def seconds_remaining(self):

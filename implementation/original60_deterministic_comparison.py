@@ -50,6 +50,7 @@ def run(evaluator, tasks, bundle):
         print(f'STAGE comparison {index}/{total} {task["id"]} {system}', flush=True)
         artifact = None
         try:
+            request_started_at = time.monotonic()
             artifact, prep = shared.prepare(task, system, baselines, evaluator.vocabulary,
                 evaluator.tokenizer, evaluator.model.config.vocab_size,
                 policy_values({'max_value_bytes': 4096}))
@@ -66,7 +67,10 @@ def run(evaluator, tasks, bundle):
                     weight_precision=args.weight_precision,
                     template_bundle=bundle if system == 'ours' else None,
                     baseline_forced_tokens=system in {'xgrammar_ordered', 'xgrammar_any_order'},
+                    request_started_at=request_started_at,
                     checkpoint=lambda snap: write_immutable(cell/'checkpoints'/f'{time.time_ns()}.json', snap))
+            from implementation.schemamason_telemetry import finish
+            finish(row, evaluator.tokenizer)
             row['legacy_semantic_score'] = row.pop('semantic_score', None)
             started = time.monotonic()
             row['semantic_score'], row['semantic_extraction'] = semantic_result(task, row)

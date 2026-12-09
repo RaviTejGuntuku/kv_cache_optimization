@@ -198,7 +198,7 @@ def disk_check(system, artifact, path, baselines, vocabulary, tokenizer, vocab_s
 
 
 def evaluate(task, system, artifact, baselines, model, tokenizer, backend, session_type, seconds, seed,
-             checkpoint=None, interface="questions", prompt_style="upstream", decoding="sampled", schema_context="include", model_id=MODEL, model_revision=REVISION, weight_precision="bf16", template_bundle=None, baseline_forced_tokens=False, context_mode=None):
+             checkpoint=None, interface="questions", prompt_style="upstream", decoding="sampled", schema_context="include", model_id=MODEL, model_revision=REVISION, weight_precision="bf16", template_bundle=None, baseline_forced_tokens=False, context_mode=None, request_started_at=None):
     if type(baseline_forced_tokens) is not bool:
         raise ValueError('baseline_forced_tokens must be a boolean')
     if baseline_forced_tokens and system not in {'xgrammar_ordered', 'xgrammar_any_order', 'llguidance'}:
@@ -317,6 +317,11 @@ def evaluate(task, system, artifact, baselines, model, tokenizer, backend, sessi
             validated_request_seconds=ended-started)
         if 'context_admission_start' in events:
             row['timing']['context_admission_seconds'] = events.get('context_admission_done', ended)-events['context_admission_start']
+        if request_started_at is not None:
+            row['timing']['warm_compilation_to_fulfillment_seconds'] = done-request_started_at
+            row['timing']['cold_generation_with_static_artifact_seconds'] = done-started
+            row['timing']['boundaries'] = dict(request_started_at=request_started_at,
+                artifact_ready_request_started_at=started, fulfillment_at=done)
         row['calls'], row['work'] = session.calls, session.counters
         row['components'] = session.measured_components()
         final_memory = memory.finish()

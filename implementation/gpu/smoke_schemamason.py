@@ -46,6 +46,27 @@ def main():
         expected = {'torch':'2.9.0+cu128','transformers':'4.57.1','xgrammar':'0.2.8','llguidance':'1.9.1'}
         checks['pinned_software'] = all(startup['versions'][k]==v for k,v in expected.items())
         checks['strict_determinism'] = startup['determinism']['deterministic_algorithms'] and not startup['determinism']['tf32']
+        # A small separate synthetic probe measures the incremental trace cost.
+        # Both sides retain the same existing GPU-event instrumentation.
+        from implementation import resident_experiment as resident
+        probe_rows = []
+        for index in range(4):
+            for traced in ((False, True) if index % 2 == 0 else (True, False)):
+                cls = ev.session_type if traced else resident.timed_session_class(ev.backend)
+                session = cls(ev.model, ev.tokenizer, ev.model_id, generation_seconds=120, instrument=True)
+                session.config.update(resident.sampling_config('greedy'))
+                ev.backend.seed_phase(0)
+                session.sync()
+                before = time.monotonic()
+                call = session.generate(prompts[0], 32, phase='final')
+                session.sync()
+                probe_rows.append(dict(traced=traced, seconds=time.monotonic()-before,
+                                       output_ids=call['output_ids']))
+                session.cache = session.logits = None
+        checks['trace_probe_same_tokens'] = all(r['output_ids']==probe_rows[0]['output_ids'] for r in probe_rows)
+        write_immutable(a.output/'trace-overhead.json', dict(probes=probe_rows,
+            boundary='same prompt, fresh KV, bounded synthetic generation; both sides use GPU events',
+            order='counterbalanced; first pair is warmup; raw timings retained'))
         write_immutable(a.output/'smoke-checks.json', dict(checks=checks, passed=all(checks.values()),
             scope='Synthetic smoke only; no scheduled cell attempted', finished_at=time.time()))
         print(json.dumps(checks), flush=True)
