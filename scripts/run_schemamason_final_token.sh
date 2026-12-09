@@ -10,9 +10,16 @@ mkdir -p "$results"
 stage=setup
 finish() { code=$?; python -c 'import json,sys,time; from pathlib import Path; Path(sys.argv[1]).write_text(json.dumps(dict(exit_code=int(sys.argv[2]),stage=sys.argv[3],finished_at=time.time())))' "$results/worker.exit.json" "$code" "$stage"; }
 trap finish EXIT
-bash scripts/setup_schemamason_runpod.sh "$results/setup"
-stage=smoke
-python -m implementation.gpu.smoke_schemamason --model "$model" --output "$results/smoke" --session-deadline "$deadline" --max-hole-tokens 4096 --context-headroom-tokens 8
+if [[ "${SCHEMAMASON_RESUME_AFTER_SMOKE:-0}" == 1 ]]; then
+  # Replace only the waiting supervisor after an authorized deadline extension.
+  # Preserve setup and smoke artifacts; no measured cell may already exist.
+  test ! -e "$results/full"
+  python -c 'import json,sys; assert json.load(open(sys.argv[1]))["passed"] is True' "$results/smoke/smoke-checks.json"
+else
+  bash scripts/setup_schemamason_runpod.sh "$results/setup"
+  stage=smoke
+  python -m implementation.gpu.smoke_schemamason --model "$model" --output "$results/smoke" --session-deadline "$deadline" --max-hole-tokens 4096 --context-headroom-tokens 8
+fi
 stage=waiting-for-four-model-smoke-gate
 printf '%s\n' 'STAGE waiting-for-four-model-smoke-gate'
 # The Mac controller releases this only after inspecting all four smoke results.

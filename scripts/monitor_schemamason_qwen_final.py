@@ -1,5 +1,6 @@
 """Monitor the authorized Dec 9 two-Qwen run; maintained guard owns pod stops."""
 import hashlib
+import base64
 import json
 from pathlib import Path
 import shlex
@@ -35,6 +36,47 @@ print(json.dumps(dict(smoke=read('smoke/smoke-checks.json'),exit=read('worker.ex
  log_tail=(p/'worker.log').read_text()[-1200:] if (p/'worker.log').exists() else 'waiting')))
 """ % REMOTE
     return json.loads(ssh(pod, 'python -c ' + shlex.quote(code)))
+
+
+def extend_waiting_worker(pod):
+    """Keep completed smoke; replace only its idle shell with the new deadline."""
+    runner = base64.b64encode((ROOT / 'scripts/run_schemamason_final_token.sh').read_bytes()).decode()
+    code = r"""
+import base64,json,os,signal,subprocess,time
+from pathlib import Path
+root=Path('/workspace/schemamason-final-token/source'); results=Path(%r)
+assert not (results/'RELEASE_FULL_RUN').exists() and not (results/'full').exists()
+assert json.loads((results/'smoke/smoke-checks.json').read_text())['passed'] is True
+workers=[]
+for path in Path('/proc').glob('[0-9]*/cmdline'):
+ try:
+  args=path.read_bytes().split(b'\0'); args=[a.decode() for a in args if a]
+  if len(args)>4 and args[:2]==['bash','scripts/run_schemamason_final_token.sh']:
+   workers.append((int(path.parent.name),args))
+ except (FileNotFoundError,ProcessLookupError): pass
+assert len(workers)==1,workers
+pid,args=workers[0]
+if int(args[3])==%d:
+ print('deadline already current'); raise SystemExit(0)
+for path in Path('/proc').glob('[0-9]*/status'):
+ try:
+  status=path.read_text()
+  if '\nPPid:\t'+str(pid)+'\n' in status:
+   child=(path.parent/'cmdline').read_bytes().split(b'\0')[0]
+   assert child in (b'sleep',b''),('worker still completing smoke',child)
+ except (FileNotFoundError,ProcessLookupError): pass
+replacement=root/'scripts/run_schemamason_final_token.sh.new'
+replacement.write_bytes(base64.b64decode(%r))
+replacement.replace(root/'scripts/run_schemamason_final_token.sh')
+os.kill(pid,signal.SIGKILL)
+args[3]=str(%d)
+env=dict(os.environ,SCHEMAMASON_RESUME_AFTER_SMOKE='1')
+with (results/'worker.log').open('a') as log:
+ new=subprocess.Popen(args,cwd=root,env=env,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+(results/'worker-extension.json').write_text(json.dumps(dict(old_pid=pid,new_pid=new.pid,deadline=int(args[3]),at=time.time(),smoke_repeated=False)))
+print('updated waiting worker',new.pid)
+""" % (REMOTE, pod['worker_deadline'], runner, pod['worker_deadline'])
+    ssh(pod, 'python -c ' + shlex.quote(code))
 
 
 def sync(pod, final=False):
@@ -90,12 +132,14 @@ def main():
             try:
                 states[key] = snapshot(pod)
                 sync(pod, final=states[key]['exit'] is not None)
+                if not released and states[key].get('smoke', {}) and states[key]['smoke'].get('passed') and not states[key]['exit']:
+                    extend_waiting_worker(pod)
                 if states[key]['exit'] is not None:
                     stop(pod)
                     stopped.add(key)
             except Exception as exc:
                 states.setdefault(key, {})['monitor_error'] = str(exc)[-1500:]
-        if not released and len(states) == len(PODS) and all(
+        if not released and not (RUN / 'HOLD_FULL_RUN').exists() and len(states) == len(PODS) and all(
                 s.get('smoke') and s['smoke'].get('passed') and not s.get('exit')
                 and not s.get('monitor_error') for s in states.values()):
             for pod in PODS:
