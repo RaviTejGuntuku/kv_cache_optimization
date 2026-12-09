@@ -1,0 +1,826 @@
+[
+  {
+    "attempt_id": "b7a3a94f3ccefc7f38591508",
+    "model": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "task_id": "benchmark-control-19",
+    "system": "xgrammar",
+    "status": "schema_error",
+    "json_syntax_ok": true,
+    "schema_ok": false,
+    "errors": [
+      {
+        "validator": "type",
+        "message": "\">// The JSON instance must include required fields: date, territory_id, power, scraped_at. It must include either file_urls or file_requests. It must have at least one file with url, path, checksum, and status. Here's a valid example.// {\" is not of type 'object'",
+        "path": [],
+        "schema_path": [
+          "type"
+        ],
+        "context": []
+      }
+    ],
+    "compiler_warnings": [],
+    "effective_generation_config": {
+      "max_length": 20,
+      "max_new_tokens": null,
+      "min_length": 0,
+      "min_new_tokens": null,
+      "early_stopping": false,
+      "max_time": null,
+      "stop_strings": null,
+      "do_sample": true,
+      "num_beams": 1,
+      "use_cache": true,
+      "cache_implementation": null,
+      "cache_config": null,
+      "return_legacy_cache": null,
+      "prefill_chunk_size": null,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95,
+      "min_p": null,
+      "typical_p": 1.0,
+      "epsilon_cutoff": 0.0,
+      "eta_cutoff": 0.0,
+      "repetition_penalty": 1.0,
+      "encoder_repetition_penalty": 1.0,
+      "length_penalty": 1.0,
+      "no_repeat_ngram_size": 0,
+      "bad_words_ids": null,
+      "renormalize_logits": false,
+      "forced_bos_token_id": null,
+      "forced_eos_token_id": null,
+      "remove_invalid_values": false,
+      "exponential_decay_length_penalty": null,
+      "suppress_tokens": null,
+      "begin_suppress_tokens": null,
+      "sequence_bias": null,
+      "token_healing": false,
+      "guidance_scale": null,
+      "watermarking_config": null,
+      "num_return_sequences": 1,
+      "output_attentions": false,
+      "output_hidden_states": false,
+      "output_scores": false,
+      "output_logits": null,
+      "return_dict_in_generate": false,
+      "pad_token_id": 151643,
+      "bos_token_id": 151643,
+      "eos_token_id": [
+        151645,
+        151643
+      ],
+      "encoder_no_repeat_ngram_size": 0,
+      "decoder_start_token_id": null,
+      "is_assistant": false,
+      "num_assistant_tokens": 20,
+      "num_assistant_tokens_schedule": "constant",
+      "assistant_confidence_threshold": 0.4,
+      "prompt_lookup_num_tokens": null,
+      "max_matching_ngram_size": null,
+      "assistant_early_exit": null,
+      "assistant_lookbehind": 10,
+      "target_lookbehind": 10,
+      "disable_compile": false,
+      "low_memory": null,
+      "penalty_alpha": null,
+      "dola_layers": null,
+      "diversity_penalty": 0.0,
+      "num_beam_groups": 1,
+      "constraints": null,
+      "force_words_ids": null,
+      "_from_model_config": false,
+      "transformers_version": "4.57.1"
+    },
+    "raw_path": "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/results/20261112T203524Z__structured_generation_headroom_full/raw/b7a3a94f3ccefc7f38591508/final.json",
+    "raw_sha256": "db9e7f13c7e10343a718e64791716c15ecb5979808f26cb0596ee560ce97e065",
+    "independent_schema_errors": [
+      {
+        "validator": "type",
+        "path": [],
+        "message": "\">// The JSON instance must include required fields: date, territory_id, power, scraped_at. It must include either file_urls or file_requests. It must have at least one file with url, path, checksum, and status. Here's a valid example.// {\" is not of type 'object'"
+      }
+    ],
+    "trailing_whitespace_characters": 0,
+    "calls": [
+      {
+        "phase": "reasoning",
+        "output_tokens": 1041,
+        "finish_reason": "reasoning_boundary"
+      },
+      {
+        "phase": "final",
+        "output_tokens": 55,
+        "finish_reason": "eos"
+      }
+    ]
+  },
+  {
+    "attempt_id": "3a8e2ad6c3ce09517c0fa5ca",
+    "model": "mistralai/Mistral-Small-24B-Instruct-2501",
+    "revision": "9527884be6e5616bdd54de542f9ae13384489724",
+    "task_id": "benchmark-stress-44",
+    "system": "xgrammar",
+    "status": "schema_error",
+    "json_syntax_ok": true,
+    "schema_ok": false,
+    "errors": [
+      {
+        "validator": "required",
+        "message": "'opacity' is a required property",
+        "path": [
+          "decorations",
+          0
+        ],
+        "schema_path": [
+          "properties",
+          "decorations",
+          "items",
+          "required"
+        ],
+        "context": []
+      }
+    ],
+    "compiler_warnings": [
+      "[20:57:25] /project/cpp/json_schema_converter.cc:3510: Warning: Support for allOf with multiple options is still ongoing",
+      "[20:57:25] /project/cpp/json_schema_converter.cc:3510: Warning: Support for allOf with multiple options is still ongoing",
+      "[20:57:25] /project/cpp/json_schema_converter.cc:3510: Warning: Support for allOf with multiple options is still ongoing"
+    ],
+    "effective_generation_config": {
+      "max_length": 20,
+      "max_new_tokens": null,
+      "min_length": 0,
+      "min_new_tokens": null,
+      "early_stopping": false,
+      "max_time": null,
+      "stop_strings": null,
+      "do_sample": true,
+      "num_beams": 1,
+      "use_cache": true,
+      "cache_implementation": null,
+      "cache_config": null,
+      "return_legacy_cache": null,
+      "prefill_chunk_size": null,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95,
+      "min_p": null,
+      "typical_p": 1.0,
+      "epsilon_cutoff": 0.0,
+      "eta_cutoff": 0.0,
+      "repetition_penalty": 1.0,
+      "encoder_repetition_penalty": 1.0,
+      "length_penalty": 1.0,
+      "no_repeat_ngram_size": 0,
+      "bad_words_ids": null,
+      "renormalize_logits": false,
+      "forced_bos_token_id": null,
+      "forced_eos_token_id": null,
+      "remove_invalid_values": false,
+      "exponential_decay_length_penalty": null,
+      "suppress_tokens": null,
+      "begin_suppress_tokens": null,
+      "sequence_bias": null,
+      "token_healing": false,
+      "guidance_scale": null,
+      "watermarking_config": null,
+      "num_return_sequences": 1,
+      "output_attentions": false,
+      "output_hidden_states": false,
+      "output_scores": false,
+      "output_logits": null,
+      "return_dict_in_generate": false,
+      "pad_token_id": null,
+      "bos_token_id": 1,
+      "eos_token_id": 2,
+      "encoder_no_repeat_ngram_size": 0,
+      "decoder_start_token_id": null,
+      "is_assistant": false,
+      "num_assistant_tokens": 20,
+      "num_assistant_tokens_schedule": "constant",
+      "assistant_confidence_threshold": 0.4,
+      "prompt_lookup_num_tokens": null,
+      "max_matching_ngram_size": null,
+      "assistant_early_exit": null,
+      "assistant_lookbehind": 10,
+      "target_lookbehind": 10,
+      "disable_compile": false,
+      "low_memory": null,
+      "penalty_alpha": null,
+      "dola_layers": null,
+      "diversity_penalty": 0.0,
+      "num_beam_groups": 1,
+      "constraints": null,
+      "force_words_ids": null,
+      "_from_model_config": true,
+      "transformers_version": "4.57.1"
+    },
+    "raw_path": "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/results/20261112T203524Z__structured_generation_headroom_full/raw/3a8e2ad6c3ce09517c0fa5ca/final.json",
+    "raw_sha256": "bdb1e7114f021b9630e9b046e3bf8470eda83ebcf5e60d4781f019e60ee13c42",
+    "independent_schema_errors": [
+      {
+        "validator": "required",
+        "path": [
+          "decorations",
+          0
+        ],
+        "message": "'opacity' is a required property"
+      }
+    ],
+    "trailing_whitespace_characters": 0,
+    "calls": [
+      {
+        "phase": "reasoning",
+        "output_tokens": 1217,
+        "finish_reason": "eos"
+      },
+      {
+        "phase": "final",
+        "output_tokens": 1152,
+        "finish_reason": "eos"
+      }
+    ]
+  },
+  {
+    "attempt_id": "aa124ceef39059fd4436d5aa",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "task_id": "benchmark-control-04",
+    "system": "xgrammar",
+    "status": "incomplete",
+    "json_syntax_ok": null,
+    "schema_ok": null,
+    "errors": null,
+    "compiler_warnings": [],
+    "effective_generation_config": {
+      "max_length": 20,
+      "max_new_tokens": null,
+      "min_length": 0,
+      "min_new_tokens": null,
+      "early_stopping": false,
+      "max_time": null,
+      "stop_strings": null,
+      "do_sample": true,
+      "num_beams": 1,
+      "use_cache": true,
+      "cache_implementation": null,
+      "cache_config": null,
+      "return_legacy_cache": null,
+      "prefill_chunk_size": null,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95,
+      "min_p": null,
+      "typical_p": 1.0,
+      "epsilon_cutoff": 0.0,
+      "eta_cutoff": 0.0,
+      "repetition_penalty": 1.0,
+      "encoder_repetition_penalty": 1.0,
+      "length_penalty": 1.0,
+      "no_repeat_ngram_size": 0,
+      "bad_words_ids": null,
+      "renormalize_logits": false,
+      "forced_bos_token_id": null,
+      "forced_eos_token_id": null,
+      "remove_invalid_values": false,
+      "exponential_decay_length_penalty": null,
+      "suppress_tokens": null,
+      "begin_suppress_tokens": null,
+      "sequence_bias": null,
+      "token_healing": false,
+      "guidance_scale": null,
+      "watermarking_config": null,
+      "num_return_sequences": 1,
+      "output_attentions": false,
+      "output_hidden_states": false,
+      "output_scores": false,
+      "output_logits": null,
+      "return_dict_in_generate": false,
+      "pad_token_id": null,
+      "bos_token_id": 1,
+      "eos_token_id": 2,
+      "encoder_no_repeat_ngram_size": 0,
+      "decoder_start_token_id": null,
+      "is_assistant": false,
+      "num_assistant_tokens": 20,
+      "num_assistant_tokens_schedule": "constant",
+      "assistant_confidence_threshold": 0.4,
+      "prompt_lookup_num_tokens": null,
+      "max_matching_ngram_size": null,
+      "assistant_early_exit": null,
+      "assistant_lookbehind": 10,
+      "target_lookbehind": 10,
+      "disable_compile": false,
+      "low_memory": null,
+      "penalty_alpha": null,
+      "dola_layers": null,
+      "diversity_penalty": 0.0,
+      "num_beam_groups": 1,
+      "constraints": null,
+      "force_words_ids": null,
+      "_from_model_config": true,
+      "transformers_version": "4.57.1"
+    },
+    "raw_path": "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/results/20261112T203524Z__structured_generation_headroom_full/raw/aa124ceef39059fd4436d5aa/final.json",
+    "raw_sha256": "86169316e8e6b05db9638155df8b9f73be400f8331e95a5b04a8557436facd1a",
+    "independent_schema_errors": [],
+    "trailing_whitespace_characters": 4079,
+    "calls": [
+      {
+        "phase": "reasoning",
+        "output_tokens": 335,
+        "finish_reason": "eos"
+      },
+      {
+        "phase": "final",
+        "output_tokens": 4096,
+        "finish_reason": "token_limit"
+      }
+    ]
+  },
+  {
+    "attempt_id": "30511d5a15fc8e50e4a3eeb2",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "task_id": "benchmark-control-04",
+    "system": "llguidance",
+    "status": "incomplete",
+    "json_syntax_ok": null,
+    "schema_ok": null,
+    "errors": null,
+    "compiler_warnings": [],
+    "effective_generation_config": {
+      "max_length": 20,
+      "max_new_tokens": null,
+      "min_length": 0,
+      "min_new_tokens": null,
+      "early_stopping": false,
+      "max_time": null,
+      "stop_strings": null,
+      "do_sample": true,
+      "num_beams": 1,
+      "use_cache": true,
+      "cache_implementation": null,
+      "cache_config": null,
+      "return_legacy_cache": null,
+      "prefill_chunk_size": null,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95,
+      "min_p": null,
+      "typical_p": 1.0,
+      "epsilon_cutoff": 0.0,
+      "eta_cutoff": 0.0,
+      "repetition_penalty": 1.0,
+      "encoder_repetition_penalty": 1.0,
+      "length_penalty": 1.0,
+      "no_repeat_ngram_size": 0,
+      "bad_words_ids": null,
+      "renormalize_logits": false,
+      "forced_bos_token_id": null,
+      "forced_eos_token_id": null,
+      "remove_invalid_values": false,
+      "exponential_decay_length_penalty": null,
+      "suppress_tokens": null,
+      "begin_suppress_tokens": null,
+      "sequence_bias": null,
+      "token_healing": false,
+      "guidance_scale": null,
+      "watermarking_config": null,
+      "num_return_sequences": 1,
+      "output_attentions": false,
+      "output_hidden_states": false,
+      "output_scores": false,
+      "output_logits": null,
+      "return_dict_in_generate": false,
+      "pad_token_id": null,
+      "bos_token_id": 1,
+      "eos_token_id": 2,
+      "encoder_no_repeat_ngram_size": 0,
+      "decoder_start_token_id": null,
+      "is_assistant": false,
+      "num_assistant_tokens": 20,
+      "num_assistant_tokens_schedule": "constant",
+      "assistant_confidence_threshold": 0.4,
+      "prompt_lookup_num_tokens": null,
+      "max_matching_ngram_size": null,
+      "assistant_early_exit": null,
+      "assistant_lookbehind": 10,
+      "target_lookbehind": 10,
+      "disable_compile": false,
+      "low_memory": null,
+      "penalty_alpha": null,
+      "dola_layers": null,
+      "diversity_penalty": 0.0,
+      "num_beam_groups": 1,
+      "constraints": null,
+      "force_words_ids": null,
+      "_from_model_config": true,
+      "transformers_version": "4.57.1"
+    },
+    "raw_path": "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/results/20261112T203524Z__structured_generation_headroom_full/raw/30511d5a15fc8e50e4a3eeb2/final.json",
+    "raw_sha256": "d9bd26df2b88159aa492f087252a5fff579088fe3c7e9184e1d56e1c59c19c54",
+    "independent_schema_errors": [],
+    "trailing_whitespace_characters": 4079,
+    "calls": [
+      {
+        "phase": "reasoning",
+        "output_tokens": 335,
+        "finish_reason": "eos"
+      },
+      {
+        "phase": "final",
+        "output_tokens": 4096,
+        "finish_reason": "token_limit"
+      }
+    ]
+  },
+  {
+    "attempt_id": "9267d3647a48ef7cecaf9895",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "task_id": "benchmark-control-15",
+    "system": "unconstrained",
+    "status": "schema_error",
+    "json_syntax_ok": true,
+    "schema_ok": false,
+    "errors": [
+      {
+        "validator": "required",
+        "message": "'tracker_ignore_label.UNKNOWN' is a required property",
+        "path": [
+          "/**",
+          "ros__parameters"
+        ],
+        "schema_path": [
+          "properties",
+          "/**",
+          "properties",
+          "ros__parameters",
+          "required"
+        ],
+        "context": []
+      },
+      {
+        "validator": "required",
+        "message": "'tracker_ignore_label.CAR' is a required property",
+        "path": [
+          "/**",
+          "ros__parameters"
+        ],
+        "schema_path": [
+          "properties",
+          "/**",
+          "properties",
+          "ros__parameters",
+          "required"
+        ],
+        "context": []
+      },
+      {
+        "validator": "required",
+        "message": "'tracker_ignore_label.PEDESTRIAN' is a required property",
+        "path": [
+          "/**",
+          "ros__parameters"
+        ],
+        "schema_path": [
+          "properties",
+          "/**",
+          "properties",
+          "ros__parameters",
+          "required"
+        ],
+        "context": []
+      },
+      {
+        "validator": "required",
+        "message": "'tracker_ignore_label.BICYCLE' is a required property",
+        "path": [
+          "/**",
+          "ros__parameters"
+        ],
+        "schema_path": [
+          "properties",
+          "/**",
+          "properties",
+          "ros__parameters",
+          "required"
+        ],
+        "context": []
+      },
+      {
+        "validator": "required",
+        "message": "'tracker_ignore_label.MOTORCYCLE' is a required property",
+        "path": [
+          "/**",
+          "ros__parameters"
+        ],
+        "schema_path": [
+          "properties",
+          "/**",
+          "properties",
+          "ros__parameters",
+          "required"
+        ],
+        "context": []
+      },
+      {
+        "validator": "required",
+        "message": "'tracker_ignore_label.BUS' is a required property",
+        "path": [
+          "/**",
+          "ros__parameters"
+        ],
+        "schema_path": [
+          "properties",
+          "/**",
+          "properties",
+          "ros__parameters",
+          "required"
+        ],
+        "context": []
+      },
+      {
+        "validator": "required",
+        "message": "'tracker_ignore_label.TRUCK' is a required property",
+        "path": [
+          "/**",
+          "ros__parameters"
+        ],
+        "schema_path": [
+          "properties",
+          "/**",
+          "properties",
+          "ros__parameters",
+          "required"
+        ],
+        "context": []
+      },
+      {
+        "validator": "required",
+        "message": "'tracker_ignore_label.TRAILER' is a required property",
+        "path": [
+          "/**",
+          "ros__parameters"
+        ],
+        "schema_path": [
+          "properties",
+          "/**",
+          "properties",
+          "ros__parameters",
+          "required"
+        ],
+        "context": []
+      }
+    ],
+    "compiler_warnings": null,
+    "effective_generation_config": {
+      "max_length": 20,
+      "max_new_tokens": null,
+      "min_length": 0,
+      "min_new_tokens": null,
+      "early_stopping": false,
+      "max_time": null,
+      "stop_strings": null,
+      "do_sample": true,
+      "num_beams": 1,
+      "use_cache": true,
+      "cache_implementation": null,
+      "cache_config": null,
+      "return_legacy_cache": null,
+      "prefill_chunk_size": null,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95,
+      "min_p": null,
+      "typical_p": 1.0,
+      "epsilon_cutoff": 0.0,
+      "eta_cutoff": 0.0,
+      "repetition_penalty": 1.0,
+      "encoder_repetition_penalty": 1.0,
+      "length_penalty": 1.0,
+      "no_repeat_ngram_size": 0,
+      "bad_words_ids": null,
+      "renormalize_logits": false,
+      "forced_bos_token_id": null,
+      "forced_eos_token_id": null,
+      "remove_invalid_values": false,
+      "exponential_decay_length_penalty": null,
+      "suppress_tokens": null,
+      "begin_suppress_tokens": null,
+      "sequence_bias": null,
+      "token_healing": false,
+      "guidance_scale": null,
+      "watermarking_config": null,
+      "num_return_sequences": 1,
+      "output_attentions": false,
+      "output_hidden_states": false,
+      "output_scores": false,
+      "output_logits": null,
+      "return_dict_in_generate": false,
+      "pad_token_id": null,
+      "bos_token_id": 1,
+      "eos_token_id": 2,
+      "encoder_no_repeat_ngram_size": 0,
+      "decoder_start_token_id": null,
+      "is_assistant": false,
+      "num_assistant_tokens": 20,
+      "num_assistant_tokens_schedule": "constant",
+      "assistant_confidence_threshold": 0.4,
+      "prompt_lookup_num_tokens": null,
+      "max_matching_ngram_size": null,
+      "assistant_early_exit": null,
+      "assistant_lookbehind": 10,
+      "target_lookbehind": 10,
+      "disable_compile": false,
+      "low_memory": null,
+      "penalty_alpha": null,
+      "dola_layers": null,
+      "diversity_penalty": 0.0,
+      "num_beam_groups": 1,
+      "constraints": null,
+      "force_words_ids": null,
+      "_from_model_config": true,
+      "transformers_version": "4.57.1"
+    },
+    "raw_path": "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/results/20261112T203524Z__structured_generation_headroom_full/raw/9267d3647a48ef7cecaf9895/final.json",
+    "raw_sha256": "e5c9afa918aa8ff0530d390f50c8931c3aa86dbfb4c4f5e31c42177032c4130f",
+    "independent_schema_errors": [
+      {
+        "validator": "required",
+        "path": [
+          "/**",
+          "ros__parameters"
+        ],
+        "message": "'tracker_ignore_label.UNKNOWN' is a required property"
+      },
+      {
+        "validator": "required",
+        "path": [
+          "/**",
+          "ros__parameters"
+        ],
+        "message": "'tracker_ignore_label.CAR' is a required property"
+      },
+      {
+        "validator": "required",
+        "path": [
+          "/**",
+          "ros__parameters"
+        ],
+        "message": "'tracker_ignore_label.PEDESTRIAN' is a required property"
+      },
+      {
+        "validator": "required",
+        "path": [
+          "/**",
+          "ros__parameters"
+        ],
+        "message": "'tracker_ignore_label.BICYCLE' is a required property"
+      },
+      {
+        "validator": "required",
+        "path": [
+          "/**",
+          "ros__parameters"
+        ],
+        "message": "'tracker_ignore_label.MOTORCYCLE' is a required property"
+      },
+      {
+        "validator": "required",
+        "path": [
+          "/**",
+          "ros__parameters"
+        ],
+        "message": "'tracker_ignore_label.BUS' is a required property"
+      },
+      {
+        "validator": "required",
+        "path": [
+          "/**",
+          "ros__parameters"
+        ],
+        "message": "'tracker_ignore_label.TRUCK' is a required property"
+      },
+      {
+        "validator": "required",
+        "path": [
+          "/**",
+          "ros__parameters"
+        ],
+        "message": "'tracker_ignore_label.TRAILER' is a required property"
+      }
+    ],
+    "trailing_whitespace_characters": 0,
+    "calls": [
+      {
+        "phase": "reasoning",
+        "output_tokens": 306,
+        "finish_reason": "eos"
+      },
+      {
+        "phase": "final",
+        "output_tokens": 115,
+        "finish_reason": "eos"
+      }
+    ]
+  },
+  {
+    "attempt_id": "16c4a285d6974870f035ac2b",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "task_id": "benchmark-stress-40",
+    "system": "unconstrained",
+    "status": "incomplete",
+    "json_syntax_ok": null,
+    "schema_ok": null,
+    "errors": null,
+    "compiler_warnings": null,
+    "effective_generation_config": {
+      "max_length": 20,
+      "max_new_tokens": null,
+      "min_length": 0,
+      "min_new_tokens": null,
+      "early_stopping": false,
+      "max_time": null,
+      "stop_strings": null,
+      "do_sample": true,
+      "num_beams": 1,
+      "use_cache": true,
+      "cache_implementation": null,
+      "cache_config": null,
+      "return_legacy_cache": null,
+      "prefill_chunk_size": null,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95,
+      "min_p": null,
+      "typical_p": 1.0,
+      "epsilon_cutoff": 0.0,
+      "eta_cutoff": 0.0,
+      "repetition_penalty": 1.0,
+      "encoder_repetition_penalty": 1.0,
+      "length_penalty": 1.0,
+      "no_repeat_ngram_size": 0,
+      "bad_words_ids": null,
+      "renormalize_logits": false,
+      "forced_bos_token_id": null,
+      "forced_eos_token_id": null,
+      "remove_invalid_values": false,
+      "exponential_decay_length_penalty": null,
+      "suppress_tokens": null,
+      "begin_suppress_tokens": null,
+      "sequence_bias": null,
+      "token_healing": false,
+      "guidance_scale": null,
+      "watermarking_config": null,
+      "num_return_sequences": 1,
+      "output_attentions": false,
+      "output_hidden_states": false,
+      "output_scores": false,
+      "output_logits": null,
+      "return_dict_in_generate": false,
+      "pad_token_id": null,
+      "bos_token_id": 1,
+      "eos_token_id": 2,
+      "encoder_no_repeat_ngram_size": 0,
+      "decoder_start_token_id": null,
+      "is_assistant": false,
+      "num_assistant_tokens": 20,
+      "num_assistant_tokens_schedule": "constant",
+      "assistant_confidence_threshold": 0.4,
+      "prompt_lookup_num_tokens": null,
+      "max_matching_ngram_size": null,
+      "assistant_early_exit": null,
+      "assistant_lookbehind": 10,
+      "target_lookbehind": 10,
+      "disable_compile": false,
+      "low_memory": null,
+      "penalty_alpha": null,
+      "dola_layers": null,
+      "diversity_penalty": 0.0,
+      "num_beam_groups": 1,
+      "constraints": null,
+      "force_words_ids": null,
+      "_from_model_config": true,
+      "transformers_version": "4.57.1"
+    },
+    "raw_path": "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/results/20261112T203524Z__structured_generation_headroom_full/raw/16c4a285d6974870f035ac2b/final.json",
+    "raw_sha256": "7f4cc5c5cc4cef89dccf2b23bfb0e6bb0a9b372a7c3b677d8b27cee42e421066",
+    "independent_schema_errors": [],
+    "trailing_whitespace_characters": 0,
+    "calls": [
+      {
+        "phase": "reasoning",
+        "output_tokens": 719,
+        "finish_reason": "eos"
+      },
+      {
+        "phase": "final",
+        "output_tokens": 4096,
+        "finish_reason": "token_limit"
+      }
+    ]
+  }
+]

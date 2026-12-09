@@ -1,0 +1,566 @@
+```json
+{
+  "$defs": {
+    "AgentMorpheusInput": {
+      "description": "Inputs required by the Agent Morpheus pipeline.",
+      "properties": {
+        "scan": {
+          "$ref": "#/$defs/ScanInfoInput"
+        },
+        "image": {
+          "$ref": "#/$defs/ImageInfoInput"
+        }
+      },
+      "required": ["scan", "image"],
+      "title": "AgentMorpheusInput",
+      "type": "object"
+    },
+    "EngineAgentConfig": {
+      "properties": {
+        "model": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/NeMoLLMModelConfig"
+            },
+            {
+              "$ref": "#/$defs/OpenAIModelConfig"
+            },
+            {
+              "$ref": "#/$defs/NVFoundationLLMModelConfig"
+            }
+          ],
+          "title": "Model"
+        },
+        "version_compare_tool": {
+          "default": false,
+          "title": "Version Compare Tool",
+          "type": "boolean"
+        },
+        "prompt_examples": {
+          "default": false,
+          "title": "Prompt Examples",
+          "type": "boolean"
+        },
+        "verbose": {
+          "default": false,
+          "title": "Verbose",
+          "type": "boolean"
+        },
+        "return_intermediate_steps": {
+          "default": false,
+          "title": "Return Intermediate Steps",
+          "type": "boolean"
+        },
+        "return_source_documents": {
+          "default": false,
+          "title": "Return Source Documents",
+          "type": "boolean"
+        }
+      },
+      "required": ["model"],
+      "title": "EngineAgentConfig",
+      "type": "object"
+    },
+    "EngineConfig": {
+      "properties": {
+        "agent": {
+          "$ref": "#/$defs/EngineAgentConfig"
+        },
+        "checklist_model": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/NeMoLLMModelConfig"
+            },
+            {
+              "$ref": "#/$defs/OpenAIModelConfig"
+            },
+            {
+              "$ref": "#/$defs/NVFoundationLLMModelConfig"
+            }
+          ],
+          "title": "Checklist Model"
+        },
+        "justification_model": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/NeMoLLMModelConfig"
+            },
+            {
+              "$ref": "#/$defs/OpenAIModelConfig"
+            },
+            {
+              "$ref": "#/$defs/NVFoundationLLMModelConfig"
+            }
+          ],
+          "title": "Justification Model"
+        },
+        "rag_embedding": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/HuggingFaceEmbeddingModelConfig"
+            },
+            {
+              "$ref": "#/$defs/OpenAIEmbeddingModelConfig"
+            },
+            {
+              "$ref": "#/$defs/NIMEmbeddingModelConfig"
+            }
+          ],
+          "title": "Rag Embedding"
+        },
+        "sbom_faiss_dir": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sbom Faiss Dir"
+        },
+        "summary_model": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/NeMoLLMModelConfig"
+            },
+            {
+              "$ref": "#/$defs/OpenAIModelConfig"
+            },
+            {
+              "$ref": "#/$defs/NVFoundationLLMModelConfig"
+            }
+          ],
+          "title": "Summary Model"
+        }
+      },
+      "required": ["agent", "checklist_model", "justification_model", "rag_embedding", "summary_model"],
+      "title": "EngineConfig",
+      "type": "object"
+    },
+    "FileInputConfig": {
+      "properties": {
+        "_type": {
+          "const": "file",
+          "default": "file",
+          "description": "The type of the object",
+          "title": "Type"
+        },
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "repeat_count": {
+          "default": 1,
+          "title": "Repeat Count",
+          "type": "integer"
+        }
+      },
+      "required": ["file"],
+      "title": "FileInputConfig",
+      "type": "object"
+    },
+    "FileSBOMInfoInput": {
+      "description": "A file path pointing to a Software Bill of Materials file.",
+      "properties": {
+        "_type": {
+          "const": "file",
+          "default": "file",
+          "description": "The type of the object",
+          "title": "Type"
+        },
+        "file_path": {
+          "title": "File Path",
+          "type": "string"
+        }
+      },
+      "required": ["file_path"],
+      "title": "FileSBOMInfoInput",
+      "type": "object"
+    },
+    "GeneralConfig": {
+      "properties": {
+        "base_vdb_dir": {
+          "default": "/tmp/am_cache/vdb",
+          "title": "Base Vdb Dir",
+          "type": "string"
+        },
+        "base_git_dir": {
+          "default": "/tmp/am_cache/git",
+          "title": "Base Git Dir",
+          "type": "string"
+        },
+        "enable_llm_list_parsing": {
+          "default": false,
+          "title": "Enable Llm List Parsing",
+          "type": "boolean"
+        },
+        "cache_dir": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cache Dir"
+        },
+        "ignore_build_vdb_errors": {
+          "default": false,
+          "title": "Ignore Build Vdb Errors",
+          "type": "boolean"
+        },
+        "max_retries": {
+          "default": 10,
+          "minimum": 0,
+          "title": "Max Retries",
+          "type": "integer"
+        },
+        "model_max_batch_size": {
+          "default": 64,
+          "exclusiveMinimum": 0,
+          "title": "Model Max Batch Size",
+          "type": "integer"
+        },
+        "num_threads": {
+          "exclusiveMinimum": 0,
+          "title": "Num Threads",
+          "type": "integer"
+        },
+        "pipeline_batch_size": {
+          "default": 1024,
+          "exclusiveMinimum": 0,
+          "title": "Pipeline Batch Size",
+          "type": "integer"
+        },
+        "use_uvloop": {
+          "default": true,
+          "title": "Use Uvloop",
+          "type": "boolean"
+        },
+        "code_search_tool": {
+          "default": false,
+          "title": "Code Search Tool",
+          "type": "boolean"
+        }
+      },
+      "title": "GeneralConfig",
+      "type": "object"
+    },
+    "HTTPMethod": {
+      "description": "Not a complete list of HTTP methods, just the ones we use.",
+      "enum": ["GET", "PATCH", "POST", "PUT"],
+      "title": "HTTPMethod",
+      "type": "string"
+    },
+    "HttpInputConfig": {
+      "properties": {
+        "_type": {
+          "const": "http",
+          "default": "http",
+          "description": "The type of the object",
+          "title": "Type"
+        },
+        "address": {
+          "default": "127.0.0.1",
+          "title": "Address",
+          "type": "string"
+        },
+        "endpoint": {
+          "default": "/scan",
+          "title": "Endpoint",
+          "type": "string"
+        },
+        "port": {
+          "default": 8080,
+          "title": "Port",
+          "type": "integer"
+        },
+        "http_method": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/HTTPMethod"
+            }
+          ],
+          "default": "POST"
+        },
+        "stop_after": {
+          "default": 0,
+          "title": "Stop After",
+          "type": "integer"
+        }
+      },
+      "title": "HttpInputConfig",
+      "type": "object"
+    },
+    "HuggingFaceEmbeddingModelConfig": {
+      "properties": {
+        "_type": {
+          "const": "huggingface",
+          "default": "huggingface",
+          "description": "The type of the object",
+          "title": "Type"
+        },
+        "model_name": {
+          "title": "Model Name",
+          "type": "string"
+        },
+        "model_kwargs": {
+          "default": {},
+          "title": "Model Kwargs",
+          "type": "object"
+        },
+        "encode_kwargs": {
+          "default": {},
+          "title": "Encode Kwargs",
+          "type": "object"
+        }
+      },
+      "required": ["model_name"],
+      "title": "HuggingFaceEmbeddingModelConfig",
+      "type": "object"
+    },
+    "ImageInfoInput": {
+      "description": "Information about a container image, including the source information and sbom information.",
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "tag": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tag"
+        },
+        "digest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Digest"
+        },
+        "platform": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Platform"
+        },
+        "feed_group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Feed Group"
+        },
+        "source_info": {
+          "items": {
+            "$ref": "#/$defs/SourceDocumentsInfo"
+          },
+          "title": "Source Info",
+          "type": "array"
+        },
+        "sbom_info": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ManualSBOMInfoInput"
+            },
+            {
+              "$ref": "#/$defs/FileSBOMInfoInput"
+            }
+          ],
+          "title": "Sbom Info"
+        }
+      },
+      "required": ["source_info", "sbom_info"],
+      "title": "ImageInfoInput",
+      "type": "object"
+    },
+    "ManualInputConfig": {
+      "properties": {
+        "_type": {
+          "const": "manual",
+          "default": "manual",
+          "description": "The type of the object",
+          "title": "Type"
+        },
+        "message": {
+          "$ref": "#/$defs/AgentMorpheusInput"
+        },
+        "repeat_count": {
+          "default": 1,
+          "title": "Repeat Count",
+          "type": "integer"
+        }
+      },
+      "required": ["message"],
+      "title": "ManualInputConfig",
+      "type": "object"
+    },
+    "ManualSBOMInfoInput": {
+      "description": "Manually provided Software Bill of Materials, consisting of a list of SBOMPackage objects.",
+      "properties": {
+        "_type": {
+          "const": "manual",
+          "default": "manual",
+          "description": "The type of the object",
+          "title": "Type"
+        },
+        "packages": {
+          "items": {
+            "$ref": "#/$defs/SBOMPackage"
+          },
+          "title": "Packages",
+          "type": "array"
+        }
+      },
+      "required": ["packages"],
+      "title": "ManualSBOMInfoInput",
+      "type": "object"
+    },
+    "NIMEmbeddingModelConfig": {
+      "properties": {
+        "_type": {
+          "const": "nim",
+          "default": "nim",
+          "description": "The type of the object",
+          "title": "Type"
+        },
+        "api_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Api Key"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "truncate": {
+          "default": "END",
+          "enum": ["NONE", "START", "END"],
+          "title": "Truncate",
+          "type": "string"
+        },
+        "max_batch_size": {
+          "default": 128,
+          "title": "Max Batch Size",
+          "type": "integer"
+        }
+      },
+      "required": ["model"],
+      "title": "NIMEmbeddingModelConfig",
+      "type": "object"
+    },
+    "NVFoundationLLMModelConfig": {
+      "properties": {
+        "_type": {
+          "const": "nvfoundation",
+          "default": "nvfoundation",
+          "description": "The type of the object",
+          "title": "Type"
+        },
+        "service": {
+          "$ref": "#/$defs/NVFoundationLLMServiceConfig"
+        },
+        "model_name": {
+          "title": "Model Name",
+          "type": "string"
+        },
+        "prompt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt"
+        },
+        "temperature": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Temperature",
+          "type": "number"
+        },
+        "top_k": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Top K",
+          "type": "integer"
+        },
+        "top_p": {
+          "default": 1.0,
+          "title": "Top P",
+          "type": "number"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed"
+        },
+        "tokens_to_generate": {
+          "default": 300,
+          "title": "Tokens To Generate",
+          "type": "integer"
+        },
+        "beam_search_diversity_rate": {
+          "default": 0.0,
+          "title": "Beam Search Diversity Rate",
+          "type": "number"
+        },
+        "beam_width": {
+          "default": 1,
+          "title": "Beam Width",
+          "type": "integer"
+        },
+        "repetition

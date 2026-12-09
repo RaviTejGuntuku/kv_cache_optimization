@@ -1,0 +1,156 @@
+{
+  "areas": [
+    {
+      "border-color": {
+        "red": 255,
+        "green": 0,
+        "blue": 0
+      },
+      "border-mode": "solid",
+      "fill-color": {
+        "red": 0,
+        "green": 255,
+        "blue": 0
+      },
+      "fill-mode": "solid",
+      "height": 100,
+      "id": 1,
+      "name": "Area 1",
+      "points": [
+        { "x": 0, "y": 0 },
+        { "x": 100, "y": 0 },
+        { "x": 100, "y": 100 },
+        { "x": 0, "y": 100 }
+      ],
+      "type": "rectangular-area"
+    }
+  ],
+  "buildings": [
+    {
+      "bounds": {
+        "x": { "max": 50, "min": 0 },
+        "y": { "max": 50, "min": 0 },
+        "z": { "max": 10, "min": 0 }
+      },
+      "color": {
+        "red": 100,
+        "green": 100,
+        "blue": 100
+      },
+      "floors": 3,
+      "id": 1,
+      "rooms": { "x": 5, "y": 5 },
+      "type": "building",
+      "visible": true
+    }
+  ],
+  "configuration": {
+    "module-version": {
+      "major": 1,
+      "minor": 0,
+      "patch": 0,
+      "suffix": "alpha"
+    }
+  },
+  "decorations": [
+    {
+      "target-scale": {
+        "keep-ratio": true
+      },
+      "id": 1,
+      "model": "tree",
+      "orientation": { "x": 0, "y": 0, "z": 0 },
+      "position": { "x": 50, "y": 50, "z": 0 },
+      "scale": 1.0,
+      "type": "decoration"
+    }
+  ],
+  "events": [
+    {
+      "nanoseconds": 1672531199,
+      "type": "node-position",
+      "id": 1,
+      "x": 10,
+      "y": 20,
+      "z": 0
+    }
+  ],
+  "nodes": [
+    {
+      "target-scale": {
+        "keep-ratio": true
+      },
+      "id": 1,
+      "model": "car",
+      "name": "Node 1",
+      "offset": { "x": 0, "y": 0, "z": 0 },
+      "orientation": { "x": 0, "y": 0, "z": 0 },
+      "position": { "x": 10, "y": 20, "z": 0 },
+      "base-color": { "red": 255, "green": 255, "blue": 255 },
+      "highlight-color": { "red": 255, "green": 0, "blue": 0 },
+      "trail-enabled": true,
+      "trail-color": { "red": 0, "green": 0, "blue": 255 },
+      "scale": 1.0,
+      "visible": true,
+      "type": "node"
+    }
+  ],
+  "series": [
+    {
+      "color": {
+        "alpha": 255,
+        "red": 255,
+        "green": 0,
+        "blue": 0
+      },
+      "connection": "line",
+      "id": 1,
+      "labels": "shown",
+      "legend": "Series 1",
+      "name": "Series 1",
+      "visible": true,
+      "x-axis": {
+        "bound-mode": "fixed",
+        "max": 100,
+        "min": 0,
+        "name": "X Axis",
+        "scale": "linear"
+      },
+      "y-axis": {
+        "bound-mode": "fixed",
+        "max": 100,
+        "min": 0,
+        "name": "Y Axis",
+        "scale": "linear"
+      },
+      "type": "xy-series"
+    }
+  ],
+  "streams": [
+    {
+      "color": {
+        "red": 0,
+        "green": 255,
+        "blue": 0
+      },
+      "id": 1,
+      "name": "Stream 1",
+      "type": "stream",
+      "visible": true
+    }
+  ],
+  "links": [
+    {
+      "type": "logical",
+      "id": 1,
+      "color": {
+        "red": 0,
+        "green": 0,
+        "blue": 255
+      },
+      "active": true,
+      "diameter": 5,
+      "nodes": [1, 2]
+    }
+  ]
+}
