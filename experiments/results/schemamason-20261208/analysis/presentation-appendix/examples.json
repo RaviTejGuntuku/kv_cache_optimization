@@ -1,0 +1,119 @@
+[
+  {
+    "slug": "mistral7b",
+    "task": "T06",
+    "method": "ours",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "raw_path": "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/results/schemamason-20261208/raw/g3fu5nvpr60tf8/__remote_paths/workspace/schemamason/results/full/evaluations/T06__ours/result.json",
+    "source": {
+      "kind": "extraction",
+      "prompt_or_description": "Extract the required fields from the following text and output a JSON object that exactly conforms to the given JSON Schema. Output only the JSON object, no extra text.\n\nText:\nDuring the latest maturation run the wheel was placed in cave aisle North Passage 3, where it will be monitored closely. The team scheduled an affinage period of 16 weeks to reach the target creaminess and rind development. On the latest check the rind exhibited a clear microlattice structure, so rind_microlattice is true for this batch. Because that microlattice formation is associated with the specific starter culture, the lab recorded the culture_lineage as \"Lactococcus lactis subsp. cremoris - Alpine strain CL-17\". Standard temperature and humidity profiles were maintained throughout, and the batch was logged into inventory under the designated aisle.\n\nJSON Schema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"cave_aisle\": {\n      \"type\": \"string\"\n    },\n    \"affinage_weeks\": {\n      \"type\": \"number\"\n    },\n    \"rind_microlattice\": {\n      \"type\": \"boolean\"\n    },\n    \"culture_lineage\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"cave_aisle\",\n    \"affinage_weeks\"\n  ],\n  \"if\": {\n    \"properties\": {\n      \"rind_microlattice\": {\n        \"const\": true\n      }\n    }\n  },\n  \"then\": {\n    \"required\": [\n      \"culture_lineage\"\n    ]\n  }\n}\n\nPlease produce the JSON now."
+    },
+    "output": "{\"rind_microlattice\":true,\"cave_aisle\":\"North Passage 3\",\"affinage_weeks\":16,\"culture_lineage\":\"Lactococcus lactis subsp. cremoris - Alpine strain CL-17\",\"standard_temperature\":\"20 degrees Celsius\",\"humidity_percentage\":\"60%\",\"inventory_location\":\"Aisle 3\"}",
+    "adjudication": {
+      "passed": false,
+      "status": "semantic_fail",
+      "basis": "source_review",
+      "reason": "The source gives no numeric temperature or humidity. 20 degrees Celsius and 60% are invented; Aisle 3 also loses the specified North Passage qualifier.",
+      "review_version": "adjudicated-review-2026-12-08-v2"
+    },
+    "config": {
+      "model_revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "weight_precision": "bf16",
+      "reasoning": false,
+      "mask_mode": 2,
+      "retries": 0,
+      "decoding": "greedy",
+      "schema_context": "omit",
+      "baseline_forced_tokens": false,
+      "generation_cap_seconds": 300.0,
+      "generation_interface": "semantic_questions",
+      "template_sha256": "4f8d6c31615d0a6efeed0f9f1a5c6abcac6a8ca833b06d3385fb4a7c71ca5a95"
+    },
+    "manifest": {
+      "source_revision": "9fadaf2e3-plus-frozen-source-hashes",
+      "seed": 0,
+      "strict_determinism": true,
+      "repetitions": 1,
+      "task_manifest_sha256": "2a2669c5cfb0a260903434c94666a297b1413b666fb97fcb7680ff8740f65843"
+    }
+  },
+  {
+    "slug": "mistral7b",
+    "task": "M-eval-176",
+    "method": "xgrammar_any_order",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "raw_path": "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/results/schemamason-20261208/raw/g3fu5nvpr60tf8/__remote_paths/workspace/schemamason/results/full/evaluations/M-eval-176__xgrammar_any_order/result.json",
+    "source": {
+      "kind": "extraction",
+      "prompt_or_description": "Paragraph:\nAt Brighton Valley Loft the spring training cohort \"Brighton-Valley-2026\" prepared a small team of birds for a sequence of club races. For this report, the loft_cohort is Brighton-Valley-2026 and the birds were trained on a middle-distance wing profile. Records for four race legs were kept: pigeon token BV-232 completed the first leg in 12600 seconds, BV-233 finished the second leg in 14400 seconds, BV-234 returned from the third leg in 16250 seconds, and BV-235 closed the fourth leg in 18030 seconds. The records reflect flight seconds measured from release to loft return under standard club timing. Use these details to produce the JSON.\n\nSchema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"loft_cohort\": {\n      \"type\": \"string\"\n    },\n    \"race_leg_records\": {\n      \"type\": \"array\",\n      \"minItems\": 1,\n      \"maxItems\": 6,\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"pigeon_token\": {\n            \"type\": \"string\"\n          },\n          \"flight_seconds\": {\n            \"type\": \"number\"\n          }\n        },\n        \"required\": [\n          \"pigeon_token\",\n          \"flight_seconds\"\n        ]\n      }\n    },\n    \"wing_profile\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"homing-sprint\",\n        \"long-distance\",\n        \"middle-distance\"\n      ]\n    }\n  },\n  \"required\": [\n    \"loft_cohort\",\n    \"race_leg_records\"\n  ]\n}\n\nTask:\nExtract the information from the paragraph and output a single JSON object that exactly conforms to the schema above. Include loft_cohort, race_leg_records (1\u20136 items) with pigeon_token as strings and flight_seconds as numbers, and include wing_profile (use the value from the paragraph). Output only the JSON object and nothing else."
+    },
+    "output": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"loft_cohort\": {\n      \"type\": \"string\"\n    },\n    \"race_leg_records\": {\n      \"type\": \"array\",\n      \"minItems\": 1,\n      \"maxItems\": 6,\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"pigeon_token\": {\n            \"type\": \"string\"\n          },\n          \"flight_seconds\": {\n            \"type\": \"number\"\n          }\n        },\n        \"required\": [\n          \"pigeon_token\",\n          \"flight_seconds\"\n        ]\n      }\n    },\n    \"wing_profile\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"homing-sprint\",\n        \"long-distance\",\n        \"middle-distance\"\n      ]\n    }\n  },\n  \"required\": [\n    \"loft_cohort\",\n    \"race_leg_records\"\n  ],\n  \"loft_cohort\": \"Brighton-Valley-2026\",\n  \"race_leg_records\": [\n    {\n      \"pigeon_token\": \"BV-232\",\n      \"flight_seconds\": 12600\n    },\n    {\n      \"pigeon_token\": \"BV-233\",\n      \"flight_seconds\": 14400\n    },\n    {\n      \"pigeon_token\": \"BV-234\",\n      \"flight_seconds\": 16250\n    },\n    {\n      \"pigeon_token\": \"BV-235\",\n      \"flight_seconds\": 18030\n    }\n  ],\n  \"wing_profile\": \"middle-distance\"\n}",
+    "adjudication": {
+      "passed": false,
+      "status": "semantic_fail",
+      "basis": "source_review",
+      "reason": "The output copies schema declarations (type, properties, required) into the instance. These describe the schema, not the birds or flight measurements.",
+      "review_version": "adjudicated-review-2026-12-08-v2"
+    },
+    "config": {
+      "model_revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "weight_precision": "bf16",
+      "reasoning": false,
+      "mask_mode": null,
+      "retries": 0,
+      "decoding": "greedy",
+      "schema_context": "include",
+      "baseline_forced_tokens": true,
+      "generation_cap_seconds": 300.0,
+      "generation_interface": null,
+      "template_sha256": null
+    },
+    "manifest": {
+      "source_revision": "9fadaf2e3-plus-frozen-source-hashes",
+      "seed": 0,
+      "strict_determinism": true,
+      "repetitions": 1,
+      "task_manifest_sha256": "2a2669c5cfb0a260903434c94666a297b1413b666fb97fcb7680ff8740f65843"
+    }
+  },
+  {
+    "slug": "mistralnemo",
+    "task": "B-kb_97_Normalized",
+    "method": "unconstrained",
+    "model": "mistralai/Mistral-Nemo-Instruct-2407",
+    "raw_path": "/Users/tejguntuku/TEJ/CS_Independent_Research/kv_cache_research/experiments/results/schemamason-20261208/raw/xl4s9y49nma7n8/__remote_paths/workspace/schemamason/results/full/evaluations/B-kb_97_Normalized__unconstrained/result.json",
+    "source": {
+      "kind": "create_by_description",
+      "prompt_or_description": "The object you are looking at is a ClusterRoleList from the RBAC API version **rbac.authorization.k8s.io/v1beta1**. Its kind is **ClusterRoleList**, and the list metadata reports a resource version of **12345** with the self\u2011link **/apis/rbac.authorization.k8s.io/v1beta1/clusterroles**.\n\nWithin this list there is a single ClusterRole named **example\u2011clusterrole** (UID **a1b2c3d4-5678-90ab-cdef-1234567890ab**), created at **2023-09-01T12:34:56Z**. The role carries the label **app=myapp** and the annotation **description=Provides read access to pods and services**. It defines an aggregation rule that selects other ClusterRoles using the label selector **rbac.example.com/aggregate-to-read-pods=true**. The role\u2019s policy rules are twofold: the first rule applies to the core API group (the empty string) and grants the verbs **get**, **list**, and **watch** on the resources **pods** and **services**; the second rule is a non\u2011resource URL rule that allows the verb **get** on **/healthz** and **/metrics**."
+    },
+    "output": "{\n  \"apiVersion\": \"rbac.authorization.k8s.io/v1beta1\",\n  \"items\": [\n    {\n      \"apiVersion\": \"rbac.authorization.k8s.io/v1beta1\",\n      \"kind\": \"ClusterRole\",\n      \"metadata\": {\n        \"annotations\": {\n          \"description\": \"Provides read access to pods and services\"\n        },\n        \"creationTimestamp\": \"2023-09-01T12:34:56Z\",\n        \"labels\": {\n          \"app\": \"myapp\"\n        },\n        \"name\": \"example-clusterrole\",\n        \"resourceVersion\": \"12345\",\n        \"selfLink\": \"/apis/rbac.authorization.k8s.io/v1beta1/clusterroles/example-clusterrole\",\n        \"uid\": \"a1b2c3d4-5678-90ab-cdef-1234567890ab\"\n      },\n      \"rules\": [\n        {\n          \"apiGroups\": [\n            \"\"\n          ],\n          \"resources\": [\n            \"pods\",\n            \"services\"\n          ],\n          \"verbs\": [\n            \"get\",\n            \"list\",\n            \"watch\"\n          ]\n        },\n        {\n          \"nonResourceURLs\": [\n            \"/healthz\",\n            \"/metrics\"\n          ],\n          \"verbs\": [\n            \"get\"\n          ]\n        }\n      ],\n      \"aggregationRule\": {\n        \"clusterRoleSelectors\": [\n          {\n            \"matchLabels\": {\n              \"rbac.example.com/aggregate-to-read-pods\": \"true\"\n            }\n          }\n        ]\n      }\n    }\n  ],\n  \"kind\": \"ClusterRoleList\",\n  \"metadata\": {\n    \"resourceVersion\": \"12345\",\n    \"selfLink\": \"/apis/rbac.authorization.k8s.io/v1beta1/clusterroles\"\n  }\n}",
+    "adjudication": {
+      "passed": false,
+      "status": "semantic_fail",
+      "basis": "source_review",
+      "reason": "The source assigns resourceVersion 12345 and the self-link to the list. Copying or inventing these as member metadata is not source-supported.",
+      "review_version": "adjudicated-review-2026-12-08-v2"
+    },
+    "config": {
+      "model_revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+      "weight_precision": "bf16",
+      "reasoning": false,
+      "mask_mode": null,
+      "retries": 0,
+      "decoding": "greedy",
+      "schema_context": "include",
+      "baseline_forced_tokens": false,
+      "generation_cap_seconds": 300.0,
+      "generation_interface": null,
+      "template_sha256": null
+    },
+    "manifest": {
+      "source_revision": "07199c928-plus-frozen-source-hashes",
+      "seed": 0,
+      "strict_determinism": true,
+      "repetitions": 1,
+      "task_manifest_sha256": "2a2669c5cfb0a260903434c94666a297b1413b666fb97fcb7680ff8740f65843"
+    }
+  }
+]
