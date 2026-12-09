@@ -39,8 +39,8 @@ tar -xf "$json_tmp/json.tar.xz" -C "$json_tmp/source" --strip-components=1
 cmake -S "$json_tmp/source" -B "$json_tmp/build" -DJSON_BuildTests=OFF
 cmake --install "$json_tmp/build"
 stage native-linux-build
-# Clean only generated OCaml artifacts: transferred Mac caches cannot be used.
-opam exec --switch=default -- dune clean --root implementation
+# Deployment excludes Mac build caches. Do not run dune clean on the pod mount:
+# NFS can retain .nfs files and make its final rmdir fail; dune build is incremental.
 opam exec --switch=default -- dune build --root implementation
 opam exec --switch=default -- dune runtest --root implementation
 cmake -S implementation -B implementation/build-linux -DCMAKE_BUILD_TYPE=Release

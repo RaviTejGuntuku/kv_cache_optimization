@@ -270,3 +270,10 @@ Stock changed during provisioning: first L40 accepted, second L40 rejected; two 
 Run root: `experiments/results/schemamason-final-token-20261209/`. Raw sync roots: `raw/qwen8b`, `raw/qwen14b`, `raw/mistral7b`, `raw/mistralnemo` beneath that directory. No raw measurements yet. Remote results: `/workspace/schemamason-final-token/results`. Source manifest frozen locally. Hardware differs across models; compare arms within each model/GPU only.
 
 Final allocation confirmed 06:37 Central: all four pods RUNNING, $3.59/hour compute, maximum $10.77 for three hours each plus storage. Per-pod deadlines and guard profiles: `experiments/results/schemamason-final-token-20261209/pods.json`. Fourth pod A40 became available on a fresh catalog check. All full-run release gates remain closed during setup.
+
+
+## Final launch interruption — 2026-12-09 06:46 Central
+
+**All four pods confirmed EXITED; compute billing stopped. Zero of 960 scheduled cells released.** Nemo setup failed at `dune clean`: mounted filesystem returned `rmdir(_build): Directory not empty`. The smoke-gate monitor stopped all peers, synced logs/results, and preserved disks. Mistral7 GPU smoke passed every operational gate, including token-policy admission, hole token caps, valid JSON across all four arms, direct timing windows, strict settings, prompt equality and trace coverage. Its synthetic factual check was false and remains visible; it was never a scheduled semantic trial.
+
+Removed the unnecessary cleanup command: the deployment already excludes Mac build caches, and incremental dune build avoids the failing mounted-directory deletion. Attempting to resume the same Nemo pod returned HTTP400: not enough free GPUs on its host. Live Secure catalog currently shows no L40/L40S/A40 stock. No replacement resources provisioned; original deadlines remain the cap. Qwen14 final sync changed during shutdown, so its disk is retained for recovery; other guard syncs reported zero diffs. Per-pod initial-stop records and monitor log are in `schemamason-final-token-20261209/`.
